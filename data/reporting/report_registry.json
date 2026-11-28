@@ -123,8 +123,7 @@
       "markdown_path": "reports/price_history/sandero_stepway_catalogue_price_history_2026.md",
       "depends_on": [],
       "depends_on_paths": [
-        "data/reporting/sandero_stepway_price_list_20261001_reconciliation_001.json",
-        "project/sources/sandero_stepway_catalogue_price_history_review.json"
+        "data/reporting/sandero_stepway_price_list_20261001_reconciliation_001.json"
       ]
     },
     {
