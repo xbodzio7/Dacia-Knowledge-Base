@@ -207,7 +207,7 @@ class BigsterBrochureFullAssimilationTests(unittest.TestCase):
             state["baseline"]["rows"],
             sum(
                 1
-                for path in MASTER.glob("*.csv")
+                for path in MASTER.rglob("*.csv")  # Include nested enum CSVs, matching canonical baseline statistics.
                 for _ in csv.DictReader(path.open(encoding="utf-8-sig", newline=""))
             ),
         )
