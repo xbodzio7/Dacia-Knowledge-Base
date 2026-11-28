@@ -12,16 +12,7 @@ DEFAULT_JSON = ROOT / "reports" / "price_history" / "sandero_stepway_catalogue_p
 DEFAULT_MD = ROOT / "reports" / "price_history" / "sandero_stepway_catalogue_price_history_2026.md"
 OLD = "src_pl_sandero_stepway_price_my26_20260811"
 NEW = "src_pl_sandero_stepway_price_my26_20261102"
-REPORT_METADATA = {
-    "schema_version": 1,
-    "report_id": "sandero_stepway_catalogue_price_history_2026",
-    "generated_at": "2026-11-24T23:50:27.266Z",
-    "reviewed_on": "2026-11-25",
-    "repository": "xbodzio7/Dacia-Knowledge-Base",
-    "base_commit_sha": "b56be440a9c2de592842aae600674a1a964e7e3a",
-    "scope": "Official Polish MY26 catalogue gross prices for 19 exact Sandero and Sandero Stepway configurations, comparing the complete 2026-08-11 baseline with the 2026-11-02 cennik; promotions, financing, leasing, accessories and dealer offers are excluded.",
-    "status": "current"
-}
+REVIEW_SPEC = ROOT / "project" / "sources" / "sandero_stepway_catalogue_price_history_review.json"
 
 INPUT_PATHS = (
     "data/master/configuration_prices.csv",
@@ -29,6 +20,7 @@ INPUT_PATHS = (
     "project/sources/sandero_stepway_price_my26_20261102_import_spec.json",
     "project/sources/sandero_stepway_price_my26_20260811_full_extract.json",
     "data/reporting/sandero_stepway_price_list_20261001_reconciliation_001.json",
+    "project/sources/sandero_stepway_catalogue_price_history_review.json",
 )
 
 def input_provenance():
@@ -55,9 +47,40 @@ def build_history():
     prices = read_csv(MASTER / "configuration_prices.csv")
     sources = {r["code"]: r for r in read_csv(MASTER / "sources.csv")}
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
-    report_metadata = {**REPORT_METADATA, "input_files": input_provenance()}
+    review = json.loads(REVIEW_SPEC.read_text(encoding="utf-8"))
+    required_review_fields = {
+        "schema_version", "report_id", "generated_at", "reviewed_on",
+        "repository", "base_commit_sha", "scope", "status", "review_note",
+        "source_registrations",
+    }
+    if set(review) != required_review_fields or review["schema_version"] != 1:
+        raise HistoryError("Price-history review record has an invalid schema")
+    if review["report_id"] != "sandero_stepway_catalogue_price_history_2026":
+        raise HistoryError("Price-history review record has an unexpected report ID")
+    if review["repository"] != "xbodzio7/Dacia-Knowledge-Base":
+        raise HistoryError("Price-history review record has an unexpected repository")
+    if review["status"] not in {"current", "needs_review"}:
+        raise HistoryError("Price-history review record has an invalid status")
+    report_metadata = {
+        key: review[key]
+        for key in (
+            "schema_version", "report_id", "generated_at", "reviewed_on",
+            "repository", "base_commit_sha", "scope", "status", "review_note",
+        )
+    }
+    report_metadata["input_files"] = input_provenance()
+    reviewed_registrations = review["source_registrations"]
+    if set(reviewed_registrations) != {OLD, NEW}:
+        raise HistoryError("Review record must cover exactly the two Sandero price sources")
     for code, date in ((OLD, "2026-08-11"), (NEW, "2026-11-02")):
         source = sources.get(code)
+        expected = reviewed_registrations[code]
+        actual = {
+            field: source.get(field) if source else None
+            for field in ("document_date", "market", "status", "sha256", "external_reference")
+        }
+        if actual != expected:
+            raise HistoryError("Reviewed Sandero source registration changed: " + code)
         if (source is None or source["document_date"] != date or source["market"] != "PL"
                 or source["status"] != "active" or not source["sha256"]
                 or not source["external_reference"]):
@@ -161,7 +184,8 @@ def render_markdown(data):
         f"Generated: {data['report_metadata']['generated_at']}",
         f"Analysed commit: {data['report_metadata']['base_commit_sha']}",
         f"Status: {data['report_metadata']['status']}",
-        f"Scope: {data['report_metadata']['scope']}", "",
+        f"Scope: {data['report_metadata']['scope']}",
+        f"Review note: {data['report_metadata']['review_note']}", "",
         "**Rynek:** Polska · **Porównanie:** 11.08.2026 → 02.11.2026 · **Waluta:** PLN brutto", "",
         "## Podsumowanie", "",
         f"- Porównywalne konfiguracje: **{c['comparable_configurations']}**",

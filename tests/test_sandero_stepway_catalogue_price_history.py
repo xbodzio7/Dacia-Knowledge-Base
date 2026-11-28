@@ -33,8 +33,15 @@ class SanderoCataloguePriceHistoryTests(unittest.TestCase):
             data = json.loads(first_json)
             self.assertEqual(len(data["events"]), 19)
             self.assertEqual(data["report_metadata"]["base_commit_sha"],
-                             "b56be440a9c2de592842aae600674a1a964e7e3a")
+                             "53ef9c776fa366fe2353c268bc13783fc31b2d49")
+            self.assertEqual(data["report_metadata"]["reviewed_on"], "2026-11-29")
+            self.assertEqual(data["report_metadata"]["generated_at"], "2026-11-29T15:00:00Z")
             self.assertEqual(data["report_metadata"]["status"], "current")
+            self.assertIn("nie dotyczyły", data["report_metadata"]["review_note"])
+            self.assertIn(
+                "project/sources/sandero_stepway_catalogue_price_history_review.json",
+                {item["path"] for item in data["report_metadata"]["input_files"]},
+            )
             for item in data["report_metadata"]["input_files"]:
                 input_bytes = (ROOT / item["path"]).read_bytes()
                 self.assertEqual(item["sha256"], hashlib.sha256(input_bytes).hexdigest())
@@ -45,7 +52,7 @@ class SanderoCataloguePriceHistoryTests(unittest.TestCase):
                 )
             self.assertIn("Report ID: sandero_stepway_catalogue_price_history_2026",
                           first_markdown)
-            self.assertIn("Analysed commit: b56be440a9c2de592842aae600674a1a964e7e3a",
+            self.assertIn("Analysed commit: 53ef9c776fa366fe2353c268bc13783fc31b2d49",
                           first_markdown)
             self.assertEqual(data["scope"]["coverage"]["changed"], 15)
             self.assertEqual(data["scope"]["coverage"]["unchanged"], 4)
