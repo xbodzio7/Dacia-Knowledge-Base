@@ -3,11 +3,14 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import sys
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(ROOT / "tools"))
+
 from tools import import_configuration_value_ranges as range_importer
-from tools.documentation_baseline import discover_test_count
+from documentation_baseline import discover_test_count
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
