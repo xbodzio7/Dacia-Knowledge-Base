@@ -149,6 +149,8 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
             / "data/reporting/existing_configuration_missing_data_analysis.metadata.json"
         )
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        self.assertEqual(metadata["report_id"], analysis.REPORT_ID)
+        self.assertEqual(len(metadata["input_files"]), 43)
         self.assertEqual(document, self.payload)
         self.assertEqual(
             markdown.read_text(encoding="utf-8"),
