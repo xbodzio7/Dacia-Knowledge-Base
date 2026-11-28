@@ -16,7 +16,7 @@ AS_OF = "2026-06-26"
 SPEC = REPOSITORY / "data/reporting/sandero_stepway_ecog120_automatic_completeness.json"
 EVIDENCE = REPOSITORY / "data/reporting/sandero_stepway_ecog120_automatic_gap_evidence.json"
 CONFIGURATIONS = {"sandero_stepway_iii_expression_ecog120_automatic", "sandero_stepway_iii_extreme_ecog120_automatic"}
-EXPECTED_TECHNICAL = {'applicable': 116, 'coverage_percent': '96.55', 'denominator': 116, 'missing': 4, 'not_applicable': 0, 'present': 112}
+EXPECTED_TECHNICAL = {'applicable': 120, 'coverage_percent': '96.67', 'denominator': 120, 'missing': 4, 'not_applicable': 0, 'present': 116}
 EXPECTED_EQUIPMENT = {'applicable': 138,
  'coverage_percent': '89.13',
  'denominator': 138,
@@ -31,7 +31,7 @@ EXPECTED_SOURCE_REGISTRATION = {'expected': 2, 'future': 0, 'inactive': 0, 'meta
 EXPECTED_AREAS = {'covered': 4, 'denominator': 8, 'missing': 0, 'partial': 4, 'source_missing': 0}
 EXPECTED_SECTIONS = {'covered': 59, 'denominator': 70, 'missing': 2, 'not_applicable': 0, 'partial': 9, 'source_missing': 0}
 EXPECTED_COMPARISON_SUMMARY = {'prices': {'comparisons': 1, 'equal': 0, 'different': 1, 'not_comparable': 0},
- 'technical': {'comparisons': 63, 'equal': 53, 'different': 8, 'not_comparable': 2},
+ 'technical': {'comparisons': 65, 'equal': 55, 'different': 8, 'not_comparable': 2},
  'equipment': {'comparisons': 69, 'equal': 56, 'different': 1, 'not_comparable': 12},
  'total_differences': 10}
 EXPECTED_EVIDENCE_SUMMARY = {'total': 19, 'ambiguous': 0, 'found': 0, 'not_stated': 11, 'out_of_scope': 8}
@@ -54,7 +54,7 @@ class SanderoStepwayEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         scope = self.completeness["scope"]
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
         self.assertEqual(scope["reporting_configurations"], 2)
-        self.assertEqual(scope["technical_slots"], 58)
+        self.assertEqual(scope["technical_slots"], 60)
         self.assertEqual(scope["equipment_attributes"], 69)
         self.assertEqual(scope["sources"], 2)
 

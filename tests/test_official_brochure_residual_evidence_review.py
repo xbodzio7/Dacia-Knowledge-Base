@@ -45,6 +45,7 @@ class OfficialBrochureResidualEvidenceReviewTests(unittest.TestCase):
         cls.values = [
             row for row in rows(MASTER / "configuration_attribute_values.csv")
             if not 8290 <= int(row.get("id", "0")) <= 8415  # Imported after the July 2026 review.
+            and not 8970 <= int(row.get("id", "0")) <= 8984  # Imported after the July 2026 review.
         ]
         versions = {row["code"]: row for row in rows(MASTER / "versions.csv")}
         cls.models = {
@@ -110,6 +111,7 @@ class OfficialBrochureResidualEvidenceReviewTests(unittest.TestCase):
                 if self.models.get(row["configuration_code"]) == model
                 and row["attribute_code"] in CORE_DIMENSIONS
                 and row.get("observation_date", "") <= "2026-07-26"
+                and not 8970 <= int(row.get("id", "0")) <= 8984  # Separate 2026-11-26 page-20 import.
             ]
             for model in {"sandero_iii", "sandero_stepway_iii", "jogger", "bigster", "duster_iii"}
         }
@@ -137,6 +139,7 @@ class OfficialBrochureResidualEvidenceReviewTests(unittest.TestCase):
             for row in self.values
             if row["source_code"] in brochure_sources
             and row["attribute_code"] in CORE_DIMENSIONS
+            and not 8970 <= int(row["id"]) <= 8984  # Later page-20 import, outside the July review.
         ]
         approved = [row for row in generic if 2568 <= int(row["id"]) <= 2949]
         self.assertEqual(len(generic), 396)

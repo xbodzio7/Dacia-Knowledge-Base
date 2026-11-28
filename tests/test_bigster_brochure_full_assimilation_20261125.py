@@ -3,12 +3,15 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import sys
 import unittest
 from pathlib import Path
 
-from tools import import_configuration_value_ranges as range_importer
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from tools import import_configuration_value_ranges as range_importer
+from documentation_baseline import discover_test_count
 MASTER = ROOT / "data" / "master"
 SOURCE = "src_pl_bigster_brochure_20251210"
 SOURCE_SHA = "76795d4ea524172a324fd44b6a630ffbb14be9d151df8c95de79a8dd4e6aed74"
@@ -199,8 +202,15 @@ class BigsterBrochureFullAssimilationTests(unittest.TestCase):
         )
 
         state = json.loads((ROOT / "project" / "state.json").read_text(encoding="utf-8"))
-        self.assertEqual(state["baseline"]["tests"], 2055)
-        self.assertEqual(state["baseline"]["rows"], 23490)
+        self.assertEqual(state["baseline"]["tests"], discover_test_count(ROOT))
+        self.assertEqual(
+            state["baseline"]["rows"],
+            sum(
+                1
+                for path in MASTER.rglob("*.csv")  # Include nested enum CSVs, matching canonical baseline statistics.
+                for _ in csv.DictReader(path.open(encoding="utf-8-sig", newline=""))
+            ),
+        )
         self.assertEqual(state["baseline"]["configuration_value_ranges"], 472)
         # The Spring closeout is complete; the portfolio review is the next planned package.
         self.assertEqual(state["next_package"]["status"], "planned")

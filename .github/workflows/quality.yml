@@ -127,6 +127,12 @@ jobs:
       - name: Run repository data package preflight
         run: python tools/dkb.py package-preflight
 
+      - name: Regenerate reviewed configuration-gap plan before validation
+        run: |
+          python tools/configuration_gap_resolution_plan.py \
+            --write-plan-spec data/reporting/configuration_gap_resolution_plan.json
+          python -c "import json; p=json.load(open('data/reporting/configuration_gap_resolution_plan.json', encoding='utf-8')); assert p.get('auto_import') is False; assert p.get('candidate_packages') == []; assert all(item.get('auto_import') is False for item in p.get('decisions', []))"
+
       - name: Identify direct and transitive analytical report impacts
         if: (github.event_name == 'pull_request') && matrix.python-version == '3.14'
         env:
@@ -141,6 +147,41 @@ jobs:
           python -m unittest -q \
             tests.test_bigster_price_list_commercial_matrix_20261001_20261102.BigsterCommercialMatrixTests.test_source_and_config_scope
 
+
+      - name: Prepare source-gap diagnostic reports
+        if: matrix.python-version == '3.14'
+        continue-on-error: true
+        run: |
+          set +e
+          output="${RUNNER_TEMP}/dkb-diagnostic-reports"
+          mkdir -p "${output}"
+
+          python tools/existing_configuration_missing_data_analysis.py --reports-only
+          echo "$?" > "${output}/missing-data-analysis.exit-code"
+          cp data/reporting/existing_configuration_missing_data_analysis.json "${output}/" 2>/dev/null
+          cp data/reporting/existing_configuration_missing_data_analysis.md "${output}/" 2>/dev/null
+
+          python tools/configuration_gap_evidence.py \
+            --json "${output}/configuration-gap-evidence.json" \
+            --markdown "${output}/configuration-gap-evidence.md"
+          echo "$?" > "${output}/configuration-gap-evidence.exit-code"
+
+          python tools/configuration_gap_resolution_plan.py \
+            --write-plan-spec "${output}/configuration-gap-resolution-plan.spec.json" \
+            --json "${output}/configuration-gap-resolution-plan.json" \
+            --markdown "${output}/configuration-gap-resolution-plan.md"
+          echo "$?" > "${output}/configuration-gap-resolution-plan.exit-code"
+
+      - name: Upload source-gap diagnostic reports
+        if: always() && matrix.python-version == '3.14'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: dkb-source-gap-diagnostics
+          path: ${{ runner.temp }}/dkb-diagnostic-reports/
+          if-no-files-found: warn
+
+      - name: Regenerate missing-data analysis reports before tests
+        run: python tools/existing_configuration_missing_data_analysis.py --reports-only
 
       - name: Compile Python sources
         if: matrix.python-version != '3.14'

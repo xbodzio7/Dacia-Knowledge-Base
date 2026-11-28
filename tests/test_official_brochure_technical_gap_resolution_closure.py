@@ -68,6 +68,7 @@ class OfficialBrochureTechnicalGapResolutionClosureTests(unittest.TestCase):
             row
             for row in rows(MASTER / "configuration_attribute_values.csv")
             if row["source_code"] in SOURCES
+            and not 8970 <= int(row["id"]) <= 8984  # Later page-20 import, outside the July review.
         ]
         cls.ranges = [
             row
