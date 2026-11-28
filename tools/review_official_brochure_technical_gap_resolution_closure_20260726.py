@@ -209,6 +209,7 @@ def verify_current_coverage() -> None:
         row
         for row in rows(MASTER / "configuration_attribute_values.csv")
         if row.get("source_code") in SOURCES
+        and not 8970 <= int(row.get("id", "0")) <= 8984  # Added after the 2026-07-26 review cutoff.
     ]
     ranges = [
         row
