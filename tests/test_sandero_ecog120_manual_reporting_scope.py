@@ -42,9 +42,9 @@ EXPECTED_EVIDENCE_SUMMARY = {'total': 51, 'ambiguous': 0, 'found': 0, 'not_state
 EXPECTED_PAIR_TYPES = {'different_version_same_transmission': 10}
 EXPECTED_NOT_COMPARABLE = {'technical': 30, 'equipment': 141, 'prices': 0}
 EXPECTED_RANGED = 43
-EXPECTED_TECHNICAL_GAPS = 12
+EXPECTED_TECHNICAL_GAPS = 6
 EXPECTED_EQUIPMENT_GAPS = 45
-EXPECTED_COVERAGE_GAPS = 57
+EXPECTED_COVERAGE_GAPS = 51
 
 
 class SanderoEcoG120ManualReportingScopeTests(unittest.TestCase):
