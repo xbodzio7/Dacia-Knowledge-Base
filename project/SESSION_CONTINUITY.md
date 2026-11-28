@@ -123,3 +123,13 @@ Treat the one-word command as:
 > Resume from the latest durable checkpoint. Verify current GitHub state and only the changes since that checkpoint. If valid, perform the next action without repeating completed analysis or asking the owner to restate known constraints. Update the checkpoint as work progresses.
 
 It does not mean “skip validation”; it means “do not repeat validation whose exact evidence remains valid.”
+
+## Generated-report freshness work — 2026-11-28
+
+- PR #922 was merged into main as commit `a7652798e3ec257f4c48d5703bdeda76ff19ffb1`; its 15 Sandero Stepway exterior-dimension observations are now canonical.
+- The report-freshness implementation and missing-data report registration are being carried forward from PR #929 onto this updated main baseline. The consolidated change includes constrained dynamic report-input globs, a fingerprinted provenance sidecar, bounded `--reports-only` regeneration and read-only `--check` behavior.
+- A stale-branch test failure was corrected: deterministic regeneration may legitimately leave one or more allowlisted outputs byte-identical. The regression now requires at least one output change and rejects any changed path outside the three declared report outputs.
+- CI must regenerate the missing-data report and its metadata sidecar **before** report-impact and report-freshness validation, because the merged Stepway import changes fingerprinted inputs. The workflow step is ordered accordingly.
+- The current exact branch and check results must be re-read from GitHub before any merge. Do not treat old PR #929 or #928 check results as validation of the rebased branch.
+
+Execution constraints remain unchanged: no local repository, terminal, Work/Codex or TinyFish; do not modify branch protection or required checks; do not merge without all six required checks passing on the exact final head.

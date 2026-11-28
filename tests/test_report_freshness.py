@@ -383,6 +383,141 @@ class ReportFreshnessTests(unittest.TestCase):
         )
         self.assertFalse(any(upstream_id in error for error in errors))
 
+    def case_metadata_sidecar_keeps_report_payload_separate(self) -> None:
+        document = json.loads(self.json_path.read_text(encoding="utf-8"))
+        metadata = document.pop("report_metadata")
+        self.json_path.write_text(json.dumps(document), encoding="utf-8")
+        metadata_path = self.root / "data" / "reporting" / "sample.metadata.json"
+        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+        registry = json.loads(self.registry_path.read_text(encoding="utf-8"))
+        registry["reports"][0]["metadata_path"] = (
+            "data/reporting/sample.metadata.json"
+        )
+        self.registry_path.write_text(json.dumps(registry), encoding="utf-8")
+
+        self.assertNotIn(
+            "report_metadata",
+            json.loads(self.json_path.read_text(encoding="utf-8")),
+        )
+        self.assertEqual(validate_registry(self.root, self.registry_path), [])
+
+    def case_dependency_glob_requires_every_current_match_in_metadata(self) -> None:
+        registry = json.loads(self.registry_path.read_text(encoding="utf-8"))
+        registry["reports"][0]["depends_on_globs"] = [
+            "data/reporting/*_completeness.json"
+        ]
+        self.registry_path.write_text(json.dumps(registry), encoding="utf-8")
+
+        def add_input(filename: str) -> None:
+            path = self.root / "data" / "reporting" / filename
+            path.write_text('{"scope":"fixture"}\n', encoding="utf-8")
+            data = path.read_bytes()
+            document = json.loads(self.json_path.read_text(encoding="utf-8"))
+            document["report_metadata"]["input_files"].append({
+                "path": f"data/reporting/{filename}",
+                "git_blob_sha": hashlib.sha1(
+                    f"blob {len(data)}\0".encode() + data
+                ).hexdigest(),
+                "sha256": hashlib.sha256(data).hexdigest(),
+            })
+            self.json_path.write_text(json.dumps(document), encoding="utf-8")
+
+        add_input("alpha_completeness.json")
+        self.assertEqual(validate_registry(self.root, self.registry_path), [])
+
+        (self.root / "data" / "reporting" / "beta_completeness.json").write_text(
+            '{"scope":"new fixture"}\n',
+            encoding="utf-8",
+        )
+        errors = validate_registry(self.root, self.registry_path)
+        self.assertTrue(any(
+            "beta_completeness.json, which is missing from report_metadata.input_files" in error
+            for error in errors
+        ))
+
+        add_input("beta_completeness.json")
+        self.assertEqual(validate_registry(self.root, self.registry_path), [])
+
+    def case_dependency_glob_rejects_unsafe_and_unmatched_patterns(self) -> None:
+        registry = json.loads(self.registry_path.read_text(encoding="utf-8"))
+        registry["reports"][0]["depends_on_globs"] = ["../data/reporting/*.json"]
+        self.registry_path.write_text(json.dumps(registry), encoding="utf-8")
+        errors = validate_registry(self.root, self.registry_path)
+        self.assertTrue(any("unsafe report dependency glob" in error for error in errors))
+
+        registry["reports"][0]["depends_on_globs"] = [
+            "data/reporting/no_match_*.json"
+        ]
+        self.registry_path.write_text(json.dumps(registry), encoding="utf-8")
+        errors = validate_registry(self.root, self.registry_path)
+        self.assertTrue(any("matches no files" in error for error in errors))
+
+    def case_report_impact_detects_new_glob_match(self) -> None:
+        document = json.loads(self.json_path.read_text(encoding="utf-8"))
+        metadata = document.pop("report_metadata")
+        self.json_path.write_text(json.dumps(document), encoding="utf-8")
+        metadata_path = self.root / "data" / "reporting" / "sample.metadata.json"
+        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+        registry = json.loads(self.registry_path.read_text(encoding="utf-8"))
+        registry["reports"][0]["metadata_path"] = (
+            "data/reporting/sample.metadata.json"
+        )
+        registry["reports"][0]["depends_on_globs"] = [
+            "data/reporting/*_completeness.json"
+        ]
+        self.registry_path.write_text(json.dumps(registry), encoding="utf-8")
+
+        impacted, errors = analyze_report_impact(
+            self.root,
+            self.registry_path,
+            ["data/reporting/new_scope_completeness.json"],
+        )
+        self.assertEqual(
+            {item["report_id"] for item in impacted},
+            {self.report_id},
+        )
+        self.assertTrue(any(self.report_id in error for error in errors))
+        self.assertEqual(
+            impacted[0]["direct_inputs_changed"],
+            ["data/reporting/new_scope_completeness.json"],
+        )
+        self.assertEqual(
+            impacted[0]["metadata_path"],
+            "data/reporting/sample.metadata.json",
+        )
+
+        all_outputs_changed, output_errors = analyze_report_impact(
+            self.root,
+            self.registry_path,
+            [
+                "data/reporting/new_scope_completeness.json",
+                "data/reporting/sample.json",
+                "data/reporting/sample.md",
+                "data/reporting/sample.metadata.json",
+            ],
+        )
+        self.assertTrue(all_outputs_changed[0]["report_outputs_changed"])
+        self.assertEqual(output_errors, [])
+
+        sidecar_only, sidecar_errors = analyze_report_impact(
+            self.root,
+            self.registry_path,
+            [
+                "data/reporting/new_scope_completeness.json",
+                "data/reporting/sample.metadata.json",
+            ],
+        )
+        self.assertTrue(sidecar_only[0]["report_outputs_changed"])
+        self.assertEqual(sidecar_errors, [])
+
+        nested, nested_errors = analyze_report_impact(
+            self.root,
+            self.registry_path,
+            ["data/reporting/archive/new_scope_completeness.json"],
+        )
+        self.assertEqual(nested, [])
+        self.assertEqual(nested_errors, [])
+
     def case_legacy_report_cannot_claim_current(self) -> None:
         self._write_report(status="current")
         registry = json.loads(self.registry_path.read_text(encoding="utf-8"))
@@ -408,6 +543,10 @@ def run_contract_cases() -> None:
         "case_legacy_report_is_allowed_but_not_current",
         "case_legacy_report_metadata_still_closes_report_inputs",
         "case_legacy_report_cannot_claim_current",
+        "case_metadata_sidecar_keeps_report_payload_separate",
+        "case_dependency_glob_requires_every_current_match_in_metadata",
+        "case_dependency_glob_rejects_unsafe_and_unmatched_patterns",
+        "case_report_impact_detects_new_glob_match",
         "case_report_impact_detects_direct_and_transitive_consumers_and_allows_needs_review",
         "case_dependency_declaration_is_required",
         "case_dependency_path_declaration_is_required",

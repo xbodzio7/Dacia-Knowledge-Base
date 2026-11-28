@@ -133,6 +133,9 @@ jobs:
             --write-plan-spec data/reporting/configuration_gap_resolution_plan.json
           python -c "import json; p=json.load(open('data/reporting/configuration_gap_resolution_plan.json', encoding='utf-8')); assert p.get('auto_import') is False; assert p.get('candidate_packages') == []; assert all(item.get('auto_import') is False for item in p.get('decisions', []))"
 
+      - name: Regenerate missing-data analysis reports before tests
+        run: python tools/existing_configuration_missing_data_analysis.py --reports-only
+
       - name: Identify direct and transitive analytical report impacts
         if: (github.event_name == 'pull_request') && matrix.python-version == '3.14'
         env:
@@ -179,9 +182,6 @@ jobs:
           name: dkb-source-gap-diagnostics
           path: ${{ runner.temp }}/dkb-diagnostic-reports/
           if-no-files-found: warn
-
-      - name: Regenerate missing-data analysis reports before tests
-        run: python tools/existing_configuration_missing_data_analysis.py --reports-only
 
       - name: Compile Python sources
         if: matrix.python-version != '3.14'
