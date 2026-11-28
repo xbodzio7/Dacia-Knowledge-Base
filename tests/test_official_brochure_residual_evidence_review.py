@@ -45,6 +45,7 @@ class OfficialBrochureResidualEvidenceReviewTests(unittest.TestCase):
         cls.values = [
             row for row in rows(MASTER / "configuration_attribute_values.csv")
             if not 8290 <= int(row.get("id", "0")) <= 8415  # Imported after the July 2026 review.
+            and not 8970 <= int(row.get("id", "0")) <= 8984  # Imported after the July 2026 review.
         ]
         versions = {row["code"]: row for row in rows(MASTER / "versions.csv")}
         cls.models = {
