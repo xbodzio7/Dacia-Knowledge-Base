@@ -379,6 +379,13 @@ jobs:
             --markdown "${RUNNER_TEMP}/duster-ecog120-comparison.md" \
             --csv "${RUNNER_TEMP}/duster-ecog120-comparison-differences.csv"
 
+      - name: Generate Sandero catalogue price history artifact
+        if: matrix.python-version == '3.14'
+        run: |
+          python tools/sandero_stepway_catalogue_price_history.py \\
+            --json "${RUNNER_TEMP}/sandero-stepway-catalogue-price-history.json" \\
+            --markdown "${RUNNER_TEMP}/sandero-stepway-catalogue-price-history.md"
+
       - name: Generate Quality artifact manifest
         if: matrix.python-version == '3.14'
         run: |
@@ -535,6 +542,8 @@ jobs:
             ${{ runner.temp }}/duster-ecog120-comparison.md
             ${{ runner.temp }}/duster-ecog120-comparison-differences.csv
             ${{ runner.temp }}/artifact-manifest.json
+            ${{ runner.temp }}/sandero-stepway-catalogue-price-history.json
+            ${{ runner.temp }}/sandero-stepway-catalogue-price-history.md
             reports/validation_report.md
           if-no-files-found: error
           retention-days: 7
