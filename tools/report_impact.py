@@ -208,8 +208,15 @@ def analyze_report_impact(
         output_paths = [entry["json_path"], entry["markdown_path"]]
         metadata_path = entry.get("metadata_path")
         if isinstance(metadata_path, str):
+            json_changed = entry["json_path"] in changed_paths_set
+            markdown_changed = entry["markdown_path"] in changed_paths_set
+            outputs_changed = (
+                metadata_path in changed_paths_set
+                and json_changed == markdown_changed
+            )
             output_paths.append(metadata_path)
-        outputs_changed = all(path in changed_paths_set for path in output_paths)
+        else:
+            outputs_changed = all(path in changed_paths_set for path in output_paths)
         reasons = sorted(direct_reasons.get(report_id, set()))
         results.append({
             "report_id": report_id,
@@ -223,8 +230,10 @@ def analyze_report_impact(
         if status not in REVIEWABLE_STATUSES and not outputs_changed:
             cause = ", ".join(reasons) if reasons else "an upstream report changed"
             if isinstance(metadata_path, str):
-                output_description = ", ".join(output_paths)
-                requirement = f"regenerate all report outputs ({output_description})"
+                requirement = (
+                    f"refresh {metadata_path} and keep the JSON/Markdown payloads paired "
+                    "(both changed or both unchanged)"
+                )
             else:
                 requirement = (
                     f"regenerate both {entry['json_path']} and {entry['markdown_path']}"
