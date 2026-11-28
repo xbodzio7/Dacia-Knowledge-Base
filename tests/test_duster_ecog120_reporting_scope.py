@@ -300,7 +300,8 @@ class DusterReportingScopeTests(unittest.TestCase):
         )
         self.assertEqual(default["scope"]["reporting_configurations"], 7)
         self.assertEqual(len(default["pairs"]), 21)
-        self.assertEqual(default["summary"]["total_differences"], 411)
+        # Gear-specific technical observations are now compared in distinct contexts.
+        self.assertEqual(default["summary"]["total_differences"], 431)
         scope_sets = [scope["configurations"] for scope in SCOPES.values()]
         for index, current in enumerate(scope_sets):
             for other in scope_sets[index + 1:]:
