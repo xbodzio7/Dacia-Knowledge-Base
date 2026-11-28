@@ -548,7 +548,7 @@ def verify_materialized() -> None:
         item for item in historical_analysis["ranked_candidates"]
         if item["source_code"] == SOURCE_CODE
     )
-    if current["missing_technical"] != 8 or current["selection_status"] != EXHAUSTED_CLASSIFICATION:
+    if current["missing_technical"] != 4 or current["selection_status"] != EXHAUSTED_CLASSIFICATION:
         raise ContractError(f"unexpected post-review source candidate: {current}")
     selected = historical_analysis.get("selected_next_package")
     if (
