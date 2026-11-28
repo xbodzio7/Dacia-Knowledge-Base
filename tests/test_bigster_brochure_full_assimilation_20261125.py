@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 from tools import import_configuration_value_ranges as range_importer
+from tools.documentation_baseline import discover_test_count
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
@@ -199,7 +200,7 @@ class BigsterBrochureFullAssimilationTests(unittest.TestCase):
         )
 
         state = json.loads((ROOT / "project" / "state.json").read_text(encoding="utf-8"))
-        self.assertEqual(state["baseline"]["tests"], 2055)
+        self.assertEqual(state["baseline"]["tests"], discover_test_count(ROOT))
         self.assertEqual(
             state["baseline"]["rows"],
             sum(
