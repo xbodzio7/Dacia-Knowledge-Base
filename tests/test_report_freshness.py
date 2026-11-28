@@ -383,6 +383,24 @@ class ReportFreshnessTests(unittest.TestCase):
         )
         self.assertFalse(any(upstream_id in error for error in errors))
 
+    def case_metadata_sidecar_keeps_report_payload_separate(self) -> None:
+        document = json.loads(self.json_path.read_text(encoding="utf-8"))
+        metadata = document.pop("report_metadata")
+        self.json_path.write_text(json.dumps(document), encoding="utf-8")
+        metadata_path = self.root / "data" / "reporting" / "sample.metadata.json"
+        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+        registry = json.loads(self.registry_path.read_text(encoding="utf-8"))
+        registry["reports"][0]["metadata_path"] = (
+            "data/reporting/sample.metadata.json"
+        )
+        self.registry_path.write_text(json.dumps(registry), encoding="utf-8")
+
+        self.assertNotIn(
+            "report_metadata",
+            json.loads(self.json_path.read_text(encoding="utf-8")),
+        )
+        self.assertEqual(validate_registry(self.root, self.registry_path), [])
+
     def case_dependency_glob_requires_every_current_match_in_metadata(self) -> None:
         registry = json.loads(self.registry_path.read_text(encoding="utf-8"))
         registry["reports"][0]["depends_on_globs"] = [
@@ -435,7 +453,15 @@ class ReportFreshnessTests(unittest.TestCase):
         self.assertTrue(any("matches no files" in error for error in errors))
 
     def case_report_impact_detects_new_glob_match(self) -> None:
+        document = json.loads(self.json_path.read_text(encoding="utf-8"))
+        metadata = document.pop("report_metadata")
+        self.json_path.write_text(json.dumps(document), encoding="utf-8")
+        metadata_path = self.root / "data" / "reporting" / "sample.metadata.json"
+        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
         registry = json.loads(self.registry_path.read_text(encoding="utf-8"))
+        registry["reports"][0]["metadata_path"] = (
+            "data/reporting/sample.metadata.json"
+        )
         registry["reports"][0]["depends_on_globs"] = [
             "data/reporting/*_completeness.json"
         ]
@@ -455,6 +481,23 @@ class ReportFreshnessTests(unittest.TestCase):
             impacted[0]["direct_inputs_changed"],
             ["data/reporting/new_scope_completeness.json"],
         )
+        self.assertEqual(
+            impacted[0]["metadata_path"],
+            "data/reporting/sample.metadata.json",
+        )
+
+        all_outputs_changed, output_errors = analyze_report_impact(
+            self.root,
+            self.registry_path,
+            [
+                "data/reporting/new_scope_completeness.json",
+                "data/reporting/sample.json",
+                "data/reporting/sample.md",
+                "data/reporting/sample.metadata.json",
+            ],
+        )
+        self.assertTrue(all_outputs_changed[0]["report_outputs_changed"])
+        self.assertEqual(output_errors, [])
 
         nested, nested_errors = analyze_report_impact(
             self.root,
@@ -489,6 +532,7 @@ def run_contract_cases() -> None:
         "case_legacy_report_is_allowed_but_not_current",
         "case_legacy_report_metadata_still_closes_report_inputs",
         "case_legacy_report_cannot_claim_current",
+        "case_metadata_sidecar_keeps_report_payload_separate",
         "case_dependency_glob_requires_every_current_match_in_metadata",
         "case_dependency_glob_rejects_unsafe_and_unmatched_patterns",
         "case_report_impact_detects_new_glob_match",
