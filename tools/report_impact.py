@@ -199,7 +199,11 @@ def analyze_report_impact(
     for report_id in sorted(impacted):
         entry = by_id[report_id]
         document = _read_json(repository / entry["json_path"])
-        metadata = document.get("report_metadata", {}) if isinstance(document, dict) else {}
+        metadata_relative = entry.get("metadata_path")
+        if isinstance(metadata_relative, str):
+            metadata = _read_json(repository / metadata_relative)
+        else:
+            metadata = document.get("report_metadata", {}) if isinstance(document, dict) else {}
         status = metadata.get("status") if isinstance(metadata, dict) else None
         output_paths = [entry["json_path"], entry["markdown_path"]]
         metadata_path = entry.get("metadata_path")
