@@ -499,6 +499,17 @@ class ReportFreshnessTests(unittest.TestCase):
         self.assertTrue(all_outputs_changed[0]["report_outputs_changed"])
         self.assertEqual(output_errors, [])
 
+        sidecar_only, sidecar_errors = analyze_report_impact(
+            self.root,
+            self.registry_path,
+            [
+                "data/reporting/new_scope_completeness.json",
+                "data/reporting/sample.metadata.json",
+            ],
+        )
+        self.assertTrue(sidecar_only[0]["report_outputs_changed"])
+        self.assertEqual(sidecar_errors, [])
+
         nested, nested_errors = analyze_report_impact(
             self.root,
             self.registry_path,
