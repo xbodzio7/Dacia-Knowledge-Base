@@ -138,6 +138,7 @@ class OfficialBrochureResidualEvidenceReviewTests(unittest.TestCase):
             for row in self.values
             if row["source_code"] in brochure_sources
             and row["attribute_code"] in CORE_DIMENSIONS
+            and not 8970 <= int(row["id"]) <= 8984  # Later page-20 import, outside the July review.
         ]
         approved = [row for row in generic if 2568 <= int(row["id"]) <= 2949]
         self.assertEqual(len(generic), 396)
