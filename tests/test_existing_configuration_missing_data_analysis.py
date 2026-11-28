@@ -143,6 +143,14 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
                 ROOT / "project",
                 temporary_root / "project",
             )
+            # Provenance records the generator itself as an input, so the
+            # isolated repository fixture must contain that tracked source.
+            temporary_tools = temporary_root / "tools"
+            temporary_tools.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(
+                ROOT / "tools" / "existing_configuration_missing_data_analysis.py",
+                temporary_tools / "existing_configuration_missing_data_analysis.py",
+            )
             state_path = temporary_root / "project" / "state.json"
             package_path = (
                 temporary_root
