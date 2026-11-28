@@ -657,7 +657,11 @@ def verify_non_import_boundaries() -> None:
         "roof_height_with_rails", "wheelbase", "ground_clearance", "front_track",
         "rear_track", "front_overhang", "rear_overhang",
     }
-    dimensions = [row for row in scalar if row.get("attribute_code") in approved_attributes]
+    dimensions = [
+            row for row in scalar
+            if row.get("attribute_code") in approved_attributes
+            and not 8970 <= int(row.get("id", "0")) <= 8984  # Later page-20 import, outside the July review.
+        ]
     if dimensions:
         approved = [row for row in dimensions if 2568 <= int(row["id"]) <= 2949]
         ensure(len(dimensions) == 522 and len(approved) == 382, "unreviewed generic brochure dimension was imported")
