@@ -127,6 +127,12 @@ jobs:
       - name: Run repository data package preflight
         run: python tools/dkb.py package-preflight
 
+      - name: Regenerate reviewed configuration-gap plan before validation
+        run: |
+          python tools/configuration_gap_resolution_plan.py \
+            --write-plan-spec data/reporting/configuration_gap_resolution_plan.json
+          python -c "import json; p=json.load(open('data/reporting/configuration_gap_resolution_plan.json', encoding='utf-8')); assert p.get('auto_import') is False; assert p.get('candidate_packages') == []; assert all(item.get('auto_import') is False for item in p.get('decisions', []))"
+
       - name: Identify direct and transitive analytical report impacts
         if: (github.event_name == 'pull_request') && matrix.python-version == '3.14'
         env:
