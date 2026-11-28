@@ -156,6 +156,8 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
             payload = analysis.apply(
                 temporary_root,
                 update_project_state=False,
+                generated_at="2026-11-28T18:00:00+00:00",
+                base_commit_sha="a" * 40,
             )
 
             self.assertEqual(state_path.read_bytes(), state_before)
