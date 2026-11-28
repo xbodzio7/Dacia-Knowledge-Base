@@ -7,12 +7,11 @@ import sys
 import unittest
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from tools import import_configuration_value_ranges as range_importer
 from documentation_baseline import discover_test_count
-
-ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
 SOURCE = "src_pl_bigster_brochure_20251210"
 SOURCE_SHA = "76795d4ea524172a324fd44b6a630ffbb14be9d151df8c95de79a8dd4e6aed74"
