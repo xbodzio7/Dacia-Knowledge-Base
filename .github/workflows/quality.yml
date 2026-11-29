@@ -384,6 +384,10 @@ jobs:
         run: |
           python tools/sandero_stepway_catalogue_price_history.py --json "${RUNNER_TEMP}/sandero-stepway-catalogue-price-history.json" --markdown "${RUNNER_TEMP}/sandero-stepway-catalogue-price-history.md"
 
+      - name: Check tracked Sandero catalogue price history freshness
+        if: matrix.python-version == '3.14'
+        run: python tools/sandero_stepway_catalogue_price_history.py --check
+
       - name: Generate Quality artifact manifest
         if: matrix.python-version == '3.14'
         run: |
