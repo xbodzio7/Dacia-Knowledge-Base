@@ -35,8 +35,9 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
+          import os
 
-          source = Path("${RUNNER_TEMP}/sandero-history/_temp")
+          source = Path(os.environ["RUNNER_TEMP"]) / "sandero-history" / "_temp"
           report = json.loads((source / "sandero-stepway-catalogue-price-history.json").read_text(encoding="utf-8"))
           metadata = report["report_metadata"]
           assert metadata["status"] == "current"
