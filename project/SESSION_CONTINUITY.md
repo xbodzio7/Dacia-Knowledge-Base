@@ -250,3 +250,20 @@ Execution constraints remain unchanged: no local repository, terminal, Work/Code
 **Execution constraints:** GitHub-first only; no local sync, Git Bash, terminal, Work/Codex or TinyFish; do not change branch protection or required checks. Data-analysis functionality remains unavailable. ZIP byte comparison, Duster report regeneration/diff review and visual PDF inspection remain unfinished. Do not use another executor to evade the restriction.
 
 **Next action:** resume the Stepway residual brochure reconciliation only when exact source-page visual verification and current-master gap reconciliation are available. Keep PR #939 blocked pending canonical Duster report regeneration.
+
+
+## Latest durable checkpoint — 2026-11-29 (PR #953)
+
+**Verified main SHA:** `7d07e71ccc7b4ca19f3c2f6c36e32e8508646263`. PR #953 (`docs: checkpoint verified PR 952 merge`) was squash-merged on 2026-11-29 at 22:19:10 UTC; GitHub confirms `merged=true`, and the `main` ref was re-read at the merge commit. The PR changed only this continuity document.
+
+**Exact-head validation for PR #953:** head `fcb338e5751fe20c649e8fd40598b2e9a511c3f3`, base `4cdc37b3f713dc61312dda310d509a2a68823f07`. All six required checks passed on that exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. Additional reporting, comparison, shortlist, release-verification, workspace-index and Repository Baselines jobs succeeded.
+
+**Post-merge workflows on exact main SHA `7d07e71ccc7b4ca19f3c2f6c36e32e8508646263`:** Repository Baselines run `46317114454` completed successfully. Quality run `46317114518` and Sandero Stepway brochure inventory run `46317114408` were still in progress at the last inspection; do not mark downstream validation or inventory refresh complete until their conclusions and artifacts are inspected.
+
+**Canonical package state:** phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` is complete; next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` is planned. Reuse the 21-page Stepway source, 706-candidate inventory and existing page-17–20 evidence. Do not duplicate prior reviews/imports. Preserve the page-13/page-18 roof-rail conflict and unresolved 1853 mm width/mirror-state question. Do not import without exact source-page visual verification and current-master gap reconciliation.
+
+**Open blocker:** PR #939 is the sole remaining open PR. It remains on stale base `c59e0733d26e7982e10a4266012b4b71a1f9098c` with head `f7c5666bd28c205cf87c8759b38bfe5f1990b40e`; its Duster JSON-versus-generator freshness mismatch is a real output consistency failure. Do not weaken the check or merge it. Once data-analysis capability is restored, regenerate paired Duster JSON/Markdown through the canonical generator, review the complete diff, update the PR to current main, and require all six checks on the final exact head.
+
+**Execution constraints:** GitHub-first only; no local sync, Git Bash, terminal, Work/Codex or TinyFish; do not change branch protection or required checks. Data-analysis functionality remains unavailable. ZIP byte comparison, Duster report regeneration/diff review and visual PDF inspection remain unfinished. Do not use another executor to evade the restriction.
+
+**Next action:** inspect the two pending post-merge workflows on `7d07e71ccc7b4ca19f3c2f6c36e32e8508646263`; then continue only the source/documentation tasks that do not require restricted PDF/data-analysis operations. Keep PR #939 blocked pending canonical Duster report regeneration.
