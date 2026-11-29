@@ -1,0 +1,63 @@
+name: Publish Sandero price history artifact
+
+on:
+  push:
+    branches:
+      - data/sandero-catalogue-price-history-report-20261129
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: publish-sandero-price-history-artifact
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the dedicated publication branch
+        uses: actions/checkout@v4
+        with:
+          ref: data/sandero-catalogue-price-history-report-20261129
+
+      - name: Download the canonical generator output
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 46203530130 --name dacia-knowledge-base-build --dir "${RUNNER_TEMP}/sandero-history"
+          test -s "${RUNNER_TEMP}/sandero-history/_temp/sandero-stepway-catalogue-price-history.json"
+          test -s "${RUNNER_TEMP}/sandero-history/_temp/sandero-stepway-catalogue-price-history.md"
+
+      - name: Validate report scope and copy exact generated files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          source = Path("${RUNNER_TEMP}/sandero-history/_temp")
+          report = json.loads((source / "sandero-stepway-catalogue-price-history.json").read_text(encoding="utf-8"))
+          metadata = report["report_metadata"]
+          assert metadata["status"] == "current"
+          assert metadata["report_id"] == "sandero_stepway_catalogue_price_history_2026"
+          assert len(report["events"]) == 19
+          assert metadata["reviewed_on"] == "2026-11-29"
+          target = Path("reports/price_history")
+          target.mkdir(parents=True, exist_ok=True)
+          (target / "sandero_stepway_catalogue_price_history_2026.json").write_bytes(
+              (source / "sandero-stepway-catalogue-price-history.json").read_bytes()
+          )
+          (target / "sandero_stepway_catalogue_price_history_2026.md").write_bytes(
+              (source / "sandero-stepway-catalogue-price-history.md").read_bytes()
+          )
+          PY
+
+      - name: Commit generated reports to the dedicated branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/price_history/sandero_stepway_catalogue_price_history_2026.json reports/price_history/sandero_stepway_catalogue_price_history_2026.md
+          git diff --cached --check
+          git commit -m "data: publish generated Sandero catalogue price history"
+          git push origin HEAD:data/sandero-catalogue-price-history-report-20261129
