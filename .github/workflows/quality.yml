@@ -388,6 +388,18 @@ jobs:
         if: matrix.python-version == '3.14'
         run: python tools/sandero_stepway_catalogue_price_history.py --check
 
+      - name: Check tracked Bigster catalogue price history freshness
+        if: matrix.python-version == '3.14'
+        run: python tools/bigster_catalogue_price_history.py --check
+
+      - name: Check tracked Duster catalogue price history freshness
+        if: matrix.python-version == '3.14'
+        run: python tools/duster_catalogue_price_history.py --check
+
+      - name: Check tracked Jogger catalogue price history freshness
+        if: matrix.python-version == '3.14'
+        run: python tools/jogger_catalogue_price_history.py --check
+
       - name: Generate Quality artifact manifest
         if: matrix.python-version == '3.14'
         run: |
