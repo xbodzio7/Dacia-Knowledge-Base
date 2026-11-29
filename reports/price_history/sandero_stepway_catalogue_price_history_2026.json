@@ -4,10 +4,13 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "sandero_stepway_catalogue_price_history_2026",
-    "generated_at": "2026-11-24T23:50:27.266Z",
-    "reviewed_on": "2026-11-25",
+    "generated_at": "2026-11-29T15:00:00Z",
+    "reviewed_on": "2026-11-29",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
-    "base_commit_sha": "b56be440a9c2de592842aae600674a1a964e7e3a",
+    "base_commit_sha": "53ef9c776fa366fe2353c268bc13783fc31b2d49",
+    "scope": "Official Polish MY26 catalogue gross prices for 19 exact Sandero and Sandero Stepway configurations, comparing the complete 2026-08-11 baseline with the 2026-11-02 cennik; promotions, financing, leasing, accessories and dealer offers are excluded.",
+    "status": "current",
+    "review_note": "The only changed source-registry rows since the prior report concern the Bigster brochure and Jogger 2026-10-01 cennik. Neither concerns Sandero. The Sandero 2026-08-11 and 2026-11-02 source registrations were checked field by field; their dates, market, active status, PDF SHA-256 values and references are unchanged. configuration_prices.csv, the 2026-11-02 import specification, the 2026-08-11 extract and the 2026-10-01 reconciliation report are byte-identical to the previously analysed commit. The broad sources.csv fingerprint is retained, and this explicit review record captures the unrelated file-level change without treating it as a Sandero price-data change.",
     "input_files": [
       {
         "path": "data/master/configuration_prices.csv",
@@ -16,8 +19,8 @@
       },
       {
         "path": "data/master/sources.csv",
-        "git_blob_sha": "74c8441b6c0170cf4929e9534db2b6072415c3bd",
-        "sha256": "811270c038a5b451228b5fffd9580b24c034762b5b6fccfd885e6b3ef795f58a"
+        "git_blob_sha": "c66773a9d650b8f28455ab2ec81e6c337fd10456",
+        "sha256": "7db867ba5471c3fabc2c9461971b26e2540e30119830e47cecc617c081f5afc6"
       },
       {
         "path": "project/sources/sandero_stepway_price_my26_20261102_import_spec.json",
@@ -33,11 +36,13 @@
         "path": "data/reporting/sandero_stepway_price_list_20261001_reconciliation_001.json",
         "git_blob_sha": "b85898243880ecf964d32e0ee593e4a43e6c3b2a",
         "sha256": "55c61962a09f5ef15bded629777852919c42983f3c5a479eec3c3b16bd1294ff"
+      },
+      {
+        "path": "project/sources/sandero_stepway_catalogue_price_history_review.json",
+        "git_blob_sha": "701dfb4f6ae2cdf786ee86bb0ddeb2c40f200f95",
+        "sha256": "4bf4ec25381324a5cc903a8c1dfe67fb14f3cd6c75dac2faa7f009fd2cbd73d8"
       }
-    ],
-    "scope": "Official Polish MY26 catalogue gross prices for 19 exact Sandero and Sandero Stepway configurations, comparing the complete 2026-08-11 baseline with the 2026-11-02 cennik; promotions, financing, leasing, accessories and dealer offers are excluded.",
-    "status": "needs_review",
-    "review_note": "The shared data/master/sources.csv file changed to record the completed Bigster brochure assimilation. This is a file-level dependency impact, not a change to Sandero or Sandero Stepway price observations. Original input Git blob SHA and SHA-256 fingerprints are intentionally preserved; re-evaluate and regenerate this report before advertising it as current."
+    ]
   },
   "generated_from": [
     "data/master/configuration_prices.csv",
@@ -69,11 +74,11 @@
       "not_comparable": 0
     },
     "limitations": [
-      "This report compares the complete 2026-08-11 and 2026-11-02 official Polish cennik price pair only.",
+      "This MVP compares the complete 2026-08-11 and 2026-11-02 price pair only.",
       "The 2026-10-01 cennik is documentary reconciliation evidence; unchanged prices were not duplicated in master data.",
       "2026-07-03 records have split/partial source coverage and are not a complete baseline for all 19 configurations.",
-      "The four unchanged Hybrid 155 values are source-review confirmations, not duplicate master observations.",
-      "Promotions, financing, leasing, accessories and dealer offers are excluded."
+      "Promotions, financing, leasing, accessories and dealer offers are excluded.",
+      "Missing later rows are not interpreted as removals; four unchanged prices have explicit source-review confirmations."
     ]
   },
   "sources": [
@@ -82,8 +87,8 @@
       "document_date": "2026-08-11",
       "role": "previous_complete_price_baseline",
       "external_reference": "https://cdn.group.renault.com/dac/pl/pdf/cenniki/sandero-stepway-price.pdf.asset.pdf/bd9f9519ce.pdf",
-      "evidence": "catalogue price matrix, printed page 1",
-      "sha256": "c220ab0ff1df848b72121c6ebe0f05fb245bb9b70052a10dbd48068709b2034a"
+      "sha256": "c220ab0ff1df848b72121c6ebe0f05fb245bb9b70052a10dbd48068709b2034a",
+      "evidence": "catalogue price matrix, printed page 1"
     },
     {
       "source_code": "src_pl_sandero_stepway_price_my26_20261102",
@@ -189,7 +194,7 @@
       "previous_evidence": "catalogue price matrix, printed page 1",
       "current_evidence": "catalogue price matrix, printed page 1",
       "current_master_observation_code": null,
-      "notes": "Current price explicitly confirmed unchanged in the reviewed 2026-11-02 source; no duplicate master observation created."
+      "notes": "Current value explicitly confirmed unchanged; no duplicate master price observation created."
     },
     {
       "event_id": "sandero_catalog_price_sandero_iii_expression_tce100_manual_20260811_20261102",
@@ -285,7 +290,7 @@
       "previous_evidence": "catalogue price matrix, printed page 1",
       "current_evidence": "catalogue price matrix, printed page 1",
       "current_master_observation_code": null,
-      "notes": "Current price explicitly confirmed unchanged in the reviewed 2026-11-02 source; no duplicate master observation created."
+      "notes": "Current value explicitly confirmed unchanged; no duplicate master price observation created."
     },
     {
       "event_id": "sandero_catalog_price_sandero_iii_journey_tce100_manual_20260811_20261102",
@@ -429,7 +434,7 @@
       "previous_evidence": "catalogue price matrix, printed page 1",
       "current_evidence": "catalogue price matrix, printed page 1",
       "current_master_observation_code": null,
-      "notes": "Current price explicitly confirmed unchanged in the reviewed 2026-11-02 source; no duplicate master observation created."
+      "notes": "Current value explicitly confirmed unchanged; no duplicate master price observation created."
     },
     {
       "event_id": "sandero_catalog_price_sandero_stepway_iii_expression_tce110_manual_20260811_20261102",
@@ -525,7 +530,7 @@
       "previous_evidence": "catalogue price matrix, printed page 1",
       "current_evidence": "catalogue price matrix, printed page 1",
       "current_master_observation_code": null,
-      "notes": "Current price explicitly confirmed unchanged in the reviewed 2026-11-02 source; no duplicate master observation created."
+      "notes": "Current value explicitly confirmed unchanged; no duplicate master price observation created."
     },
     {
       "event_id": "sandero_catalog_price_sandero_stepway_iii_extreme_tce110_manual_20260811_20261102",

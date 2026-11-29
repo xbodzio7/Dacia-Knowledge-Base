@@ -1,12 +1,11 @@
 # Sandero / Sandero Stepway — historia cen katalogowych MY26
 
 Report ID: sandero_stepway_catalogue_price_history_2026
-Generated: 2026-11-24T23:50:27.266Z
-Analysed commit: b56be440a9c2de592842aae600674a1a964e7e3a
-Status: needs_review
+Generated: 2026-11-29T15:00:00Z
+Analysed commit: 53ef9c776fa366fe2353c268bc13783fc31b2d49
+Status: current
 Scope: Official Polish MY26 catalogue gross prices for 19 exact Sandero and Sandero Stepway configurations, comparing the complete 2026-08-11 baseline with the 2026-11-02 cennik; promotions, financing, leasing, accessories and dealer offers are excluded.
-
-Review note: the shared data/master/sources.csv input changed during the Bigster brochure package. The Sandero price observations and their source-specific data were not changed. Original fingerprints are retained; regenerate/review this report before restoring current status.
+Review note: The only changed source-registry rows since the prior report concern the Bigster brochure and Jogger 2026-10-01 cennik. Neither concerns Sandero. The Sandero 2026-08-11 and 2026-11-02 source registrations were checked field by field; their dates, market, active status, PDF SHA-256 values and references are unchanged. configuration_prices.csv, the 2026-11-02 import specification, the 2026-08-11 extract and the 2026-10-01 reconciliation report are byte-identical to the previously analysed commit. The broad sources.csv fingerprint is retained, and this explicit review record captures the unrelated file-level change without treating it as a Sandero price-data change.
 
 **Rynek:** Polska · **Porównanie:** 11.08.2026 → 02.11.2026 · **Waluta:** PLN brutto
 
@@ -46,8 +45,8 @@ Review note: the shared data/master/sources.csv input changed during the Bigster
 - Poprzedni cennik: 11.08.2026, oficjalny cennik Dacia Polska, strona drukowana 1.
 - Bieżący cennik: 02.11.2026, oficjalny cennik Dacia Polska, strona drukowana 1.
 - Cztery ceny Hybrid 155 potwierdzono jako niezmienione; nie utworzono dla nich dodatkowych rekordów master.
-- Cennik 01.10.2026 stanowi dowód przeglądu dokumentu; nie dodano powielonych obserwacji cen.
+- Cennik 01.10.2026 jest dowodem przeglądu dokumentu; nie dodano powielonych obserwacji cen.
 - Rekordy 03.07.2026 mają niejednorodny zakres źródeł i nie stanowią kompletnej bazy dla 19 konfiguracji.
 - Promocje, finansowanie, leasing, akcesoria i ceny dealerskie są poza zakresem.
 
-Raport jest warstwą pochodną; dane źródłowe pozostają w rejestrze źródeł i `configuration_prices.csv`.
+Raport jest warstwą pochodną; dane źródłowe pozostają w rejestrze źródeł i configuration_prices.csv.
