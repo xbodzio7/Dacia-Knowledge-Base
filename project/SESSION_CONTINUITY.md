@@ -118,3 +118,19 @@ It does not mean “skip validation”; it means “do not repeat validation who
 - The current exact branch and check results must be re-read from GitHub before any merge. Do not treat old PR #929 or #928 check results as validation of the rebased branch.
 
 Execution constraints remain unchanged: no local repository, terminal, Work/Codex or TinyFish; do not modify branch protection or required checks; do not merge without all six required checks passing on the exact final head.
+
+
+## Latest continuation checkpoint — 2026-11-29 (PR #940)
+
+**Verified main SHA:** `87c95242b630fb75c9b8cb3264c43567dfe5b496`  
+**Latest merged work:** PR #940, merge commit `87c95242b630fb75c9b8cb3264c43567dfe5b496`. The PR archives the complete Sandero Hybrid 155 current-web evidence snapshot observed on 2026-09-20 (version 6, 13 decisions) at `data/reporting/sandero_hybrid155_automatic_gap_evidence_20260920.json`. It preserves the findings recovered from old PRs #673 and #675 without importing current-web values into historical master data. All six required checks passed on exact head `7f17528ec1505726663ea51e8aa61a1cd707f69f`; PR was marked ready and merged only after exact-head revalidation.
+
+**Legacy PR disposition:** #673 and #675 are closed because their useful dated evidence is preserved in #940. #754 is closed/deferred; its Bigster page-21/22 crosswalks remain potential future evidence, but unresolved candidate signatures/import contracts prevent import. #634 is closed/not accepted; its 2026-08-09 source capture already exists on main, but its proposed materializer does not compare existing slot values and its idempotency test does not perform a second apply/compare. Old branches were retained for recovery; no branch deletion.
+
+**Only open PRs last enumerated:** #939. PR #940 is now merged. Re-enumerate open PRs before further actions.
+
+**PR #939 blocker:** exact head `f7c5666bd28c205cf87c8759b38bfe5f1990b40e`, based on prior main `c59e0733d26e7982e10a4266012b4b71a1f9098c`. Its Quality workflow fails only at the read-only Duster catalogue-price-history `--check`: generator expected limitation text `No duplicate 2026-11-02 catalogue price observations were created; current values are source-review confirmations.`, while tracked JSON contains `No duplicate 2026-11-02 catalogue price observations were created; current values in this derived report are explicit source-review confirmations.`. This is a generator/report mismatch, not evidence that master source data changed. Do not weaken/skip the Duster check. Correct resolution: regenerate the paired Duster JSON and Markdown using the canonical generator, review the exact diff, then rerun all six required checks on the final head. Do not merge before then.
+
+**Canonical package state:** unchanged by PR #940; `project/state.json` still selects the Sandero Stepway February 2026 brochure residual source-to-master reconciliation package. Continue from the existing 706-candidate inventory and reviewed page-17–20 evidence. Do not repeat completed page-20 imports or page-17–19 reviews. Remaining source review includes pages 2, 4, 6–10, 12 and 16 plus cross-page consistency. Preserve the roof-rail conflict and unresolved 1853 mm width/mirror-state question. Do not import anything without exact visual/source verification and master-gap checks.
+
+**Execution boundary:** GitHub-first only; no local repository, Git Bash, terminal, Work/Codex or TinyFish; do not change branch protection. Text-only repository inspection and documentation/code review may continue. PDF visual review, report regeneration and byte-for-byte artifact checks remain deferred until data-analysis capability is restored; do not substitute another executor to evade that restriction.
