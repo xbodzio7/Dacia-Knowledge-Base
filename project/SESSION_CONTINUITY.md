@@ -159,3 +159,19 @@ Execution constraints remain unchanged: no local repository, terminal, Work/Code
 **Execution constraints:** GitHub-first only; no local repository synchronization, Git Bash, terminal, Work/Codex or TinyFish; do not alter branch protection or required checks. Data-analysis functionality remains unavailable. Do not use another executor to evade the restriction or claim PDF visual review, report regeneration, calculations or byte-level verification. The pending ZIP byte comparison, Duster report regeneration/diff review and visual PDF page inspection remain unfinished.
 
 **Next action:** continue the Stepway residual source-to-master reconciliation only when exact source-page visual verification and current-master gap reconciliation are available. In parallel, retain PR #939 blocked pending canonical Duster report regeneration.
+
+
+## Latest durable checkpoint — 2026-11-29 (PR #947)
+
+**Verified main SHA:** `38e4d1de88c681692c95f8d7c61ef75ee33da66c`.  
+**Latest merged work:** PR #947, `docs: checkpoint verified PR 946 merge`, squash merge commit `38e4d1de88c681692c95f8d7c61ef75ee33da66c`. GitHub confirms `merged=true`, PR closed, and `main` points to this exact commit.
+
+**Exact-head validation for PR #947:** head `a9e4ea848cd0ceba72ade77ea9bd07febea6305d`, base `fc2df5e56b533fded833c95efa18f6cd0da78252`. All six required checks passed on that exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. Reporting, comparison, shortlist, release-verification and repository-baseline workflows also succeeded.
+
+**Canonical package state re-read after merge:** phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` is complete; next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` is planned. No master data or package-state change was made by PR #947.
+
+**Next action:** resume the Stepway residual source-to-master reconciliation only when exact source-page visual verification and current-master gap reconciliation are available. Reuse existing inventory and page-17–20 evidence; do not duplicate imports. Keep the roof-rail conflict and 1853 mm width/mirror-state question unresolved unless authoritative evidence settles them.
+
+**Open blocker:** PR #939 remains open and non-mergeable on stale base; its Duster JSON-versus-generator freshness mismatch must be corrected by canonical paired JSON/Markdown regeneration and reviewed before updating the PR to current main. Do not weaken the check.
+
+**Execution constraints:** GitHub-first only; no local repository synchronization, Git Bash, terminal, Work/Codex or TinyFish; do not alter branch protection or required checks. Data-analysis functionality remains unavailable. Do not use another executor to evade the restriction or claim PDF visual review, report regeneration, calculations or byte-level verification. ZIP byte comparison, Duster report regeneration/diff review and visual PDF inspection remain unfinished.
