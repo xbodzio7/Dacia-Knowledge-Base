@@ -80,8 +80,8 @@ Write concise facts and exact identifiers. Keep historical detail in commits, PR
 
 **Snapshot date:** 2026-11-29  
 **Repository:** `xbodzio7/Dacia-Knowledge-Base`  
-**Last verified default-branch SHA:** `082dee328651d6427118d7fd32240c83b51149de`  
-**Last merged work:** PR #941 — refreshed this continuity checkpoint after PR #940 and recorded the legacy PR dispositions and Duster report blocker. PR #941 was merged on 2026-11-29 as `082dee328651d6427118d7fd32240c83b51149de`. All six required checks passed on exact PR head `d12b673e283c82238214a555330aed4fb071485e`: Python 3.10, 3.13, 3.14, Windows package workflow, `documentation-baseline --check` and `project-state --check`. GitHub confirms PR #941 is merged and `main` points to the merge commit.
+**Last verified default-branch SHA:** `d75f57678e49dda450aa7a9ce22133d788640928`  
+**Last merged work:** PR #942 — refreshed the continuation checkpoint after PR #941 and reconciled the next package description against canonical `project/state.json`. PR #942 was merged on 2026-11-29 as `d75f57678e49dda450aa7a9ce22133d788640928`. All six required checks passed on exact PR head `bb15c8711bc1ccdabab04eee244ab32711c21fce`: Python 3.10, 3.13, 3.14, Windows package workflow, `documentation-baseline --check` and `project-state --check`. GitHub confirms PR #942 is merged and `main` points to the merge commit.
 
 **Canonical package state last read from main:** phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` (`complete`); next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` (`planned`). The 15 page-20 observations for five exact Eco-G 120 configurations are canonical. The PR #941 documentation update does not change canonical source/master package state.
 
@@ -99,8 +99,7 @@ Write concise facts and exact identifiers. Keep historical detail in commits, PR
 
 **Historical PR disposition:** #634, #673, #675 and #754 were closed with explanations; useful Hybrid 155 evidence was archived in #940. Their branches were retained as archival recovery material. Do not treat those PRs as active work or delete their branches automatically.
 
-**Last completed task:** merge and verify PR #941; `main` points to `082dee328651d6427118d7fd32240c83b51149de`.  
-**Next action:** continue the Stepway February-brochure residual review from the existing 706-candidate inventory and previously reviewed evidence, without repeating completed page-17–20 work. Inspect only the candidate groups in the residual scope, build a source-to-master reconciliation with duplicate prevention, and stop before import wherever exact visual/source meaning or configuration applicability cannot be established.  
+**Last completed task:** merge and verify PR #942; `main` points to `d75f57678e49dda450aa7a9ce22133d788640928`. PR #939 remains open and blocked by the exact Duster JSON-versus-generator freshness mismatch described above.
 **Execution constraints:** GitHub-first only; no local repository synchronization, Git Bash, terminal, Work/Codex or TinyFish; do not change `main` branch protection; preserve exact-head six-check validation and merge gates. Data-analysis functionality is temporarily unavailable; do not claim new PDF rendering, extraction, calculations or byte-level artifact verification until that capability is available again.
 
 ## 8. Required behavior for the literal command “kontynuuj”
