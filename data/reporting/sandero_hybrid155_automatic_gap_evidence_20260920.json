@@ -1,0 +1,116 @@
+{
+  "version": 6,
+  "as_of": "2026-09-20",
+  "decisions": [
+    {
+      "id": "current-web-confirmed-hybrid155",
+      "status": "confirmed",
+      "finding": "Official Dacia Poland current model pages still expose Hybrid 155 for Sandero Expression, Sandero Journey, Sandero Stepway Expression and Sandero Stepway Extreme.",
+      "evidence": [
+        "https://www.dacia.pl/samochody/sandero-miejskie/wersje-i-ceny.html?gradeCode=ENS_ACLASS00M%24SERIELIM3",
+        "https://www.dacia.pl/samochody/sandero-miejskie/wersje-i-ceny.html?gradeCode=ENS_ACLASS00M%24SERIESPE1",
+        "https://www.dacia.pl/samochody/sandero-stepway-crossover/wersje-i-ceny.html?gradeCode=ENS_ACLASS00M%24SERIELIM4",
+        "https://www.dacia.pl/samochody/sandero-stepway-crossover/wersje-i-ceny.html?gradeCode=ENS_ACLASS00M%24SERIESPE2"
+      ]
+    },
+    {
+      "id": "current-web-price-parity",
+      "status": "confirmed",
+      "finding": "The current Dacia Poland model pages show the same gross starting prices already materialized from the 11.08.2026 price list: Sandero Expression 84,600 PLN; Sandero Journey 90,200 PLN; Stepway Expression 90,700 PLN; Stepway Extreme 96,800 PLN.",
+      "evidence": "Current official model pages searched on 2026-09-19."
+    },
+    {
+      "id": "official-price-list-20260811",
+      "status": "confirmed",
+      "finding": "The official Polish Sandero and Sandero Stepway price-list PDFs currently served by Dacia are explicitly effective from 11.08.2026. Both list the four Hybrid 155 combinations already materialized in master data and include a common equipment matrix plus a technical engine table. The Sandero price list identifies Hybrid 155 as an automatic Multimode configuration, 1,789 cm3, 4 cylinders/16 valves, 80 kW (108 KM) combustion engine output plus 36 kW (49 KM) E-motor and 15 kW HSG, 4.2 l/100 km for Sandero and 4.4 l/100 km for Stepway, and 96/100 g/km CO2 respectively.",
+      "evidence": [
+        "https://cdn.group.renault.com/dac/pl/pdf/cenniki/sandero-price.pdf.asset.pdf/9ae62ec686.pdf",
+        "https://cdn.group.renault.com/dac/pl/pdf/cenniki/sandero-stepway-price.pdf.asset.pdf/1dadfb7a8f.pdf"
+      ]
+    },
+    {
+      "id": "price-list-equipment-matrix-already-materialized",
+      "status": "confirmed",
+      "finding": "The current master availability file contains 7,544 records and the four Hybrid 155 configurations are already represented with 11.08.2026 observations under source code src_pl_sandero_stepway_price_my26_20260811. The direct official price-list matrix therefore confirms the existing historical source boundary rather than requiring a duplicate import.",
+      "evidence": "Repository master data checked on 2026-09-20; source code src_pl_sandero_stepway_price_my26_20260811."
+    },
+    {
+      "id": "configurator-option-level-gap",
+      "status": "open",
+      "finding": "The public configurator pages are readable and expose current selectable/default equipment for the configurations they expose, but this session does not provide a reliable reproducible mechanism to switch every version/engine combination and enumerate the complete Hybrid 155 option dependency tree. Do not convert the current default configuration into historical 11.08.2026 master observations.",
+      "evidence": "https://www.dacia.pl/samochody/sandero-stepway-crossover/konfigurator.html"
+    },
+    {
+      "id": "historical-boundary",
+      "status": "closed",
+      "finding": "No current-web observation is being written into the dated 11.08.2026 master dataset merely because it is visible now. Historical source boundaries remain intact."
+    },
+    {
+      "id": "current-configurator-engine-scope",
+      "status": "reconciled",
+      "finding": "The current public Sandero configurator exposes four engine choices in the readable engine selector: TCe 100, Eco-G 120, Eco-G 120 auto and hybrid 155. The current public Stepway configurator exposes only TCe 110 and Eco-G 120 in its readable engine selector; Hybrid 155 is not exposed there.",
+      "evidence": [
+        "https://www.dacia.pl/samochody/sandero-miejskie/konfigurator.html?conf=https%3A%2F%2Fpl.co.rplug.renault.com%2Fc%2FBAEZ20AhhAjJXJZJb%2FAj1A&stepType=engines",
+        "https://www.dacia.pl/samochody/sandero-stepway-crossover/konfigurator.html"
+      ]
+    },
+    {
+      "id": "brochure-vs-price-list-scope",
+      "status": "confirmed",
+      "finding": "The current Sandero brochure served from Dacia does not enumerate Hybrid 155 in its engine section, while the official price list effective 11.08.2026 explicitly does. The brochure must therefore not be used as negative evidence against the Hybrid 155 combinations in the 11.08.2026 master dataset.",
+      "evidence": [
+        "https://cdn.group.renault.com/dac/pl/pdf/broszury/sandero-brochure.pdf.asset.pdf/b83cd5df5f.pdf",
+        "https://cdn.group.renault.com/dac/pl/pdf/cenniki/sandero-price.pdf.asset.pdf/9ae62ec686.pdf"
+      ]
+    },
+    {
+      "id": "reassessment-result",
+      "status": "complete",
+      "finding": "The current gap reassessment found no new source-backed master-data change that can be safely added. The historical Hybrid 155 combinations and equipment matrix are already source-backed by the official 11.08.2026 price lists; the remaining gap is interactive option/dependency enumeration."
+    },
+    {
+      "id": "current-web-source-conflict-20260920",
+      "status": "confirmed",
+      "finding": "Current Dacia Poland public sources are internally inconsistent about the present Hybrid 155 scope. The Sandero and Sandero Stepway model pages and dedicated engine pages explicitly expose Hybrid 155, including configuration prompts, while the current Dacia family overview omits Hybrid 155 for Sandero Stepway and the Dacia Shop hybrid inventory filter reports SANDERO F.2 (0) vehicles. These are current-web observations only and do not override the dated 11.08.2026 price-list evidence.",
+      "evidence": [
+        "https://www.dacia.pl/samochody/sandero-miejskie/silniki.html",
+        "https://www.dacia.pl/samochody/sandero-stepway-crossover/silniki.html",
+        "https://www.dacia.pl/samochody-rodzinne.html",
+        "https://www.dacia.pl/katalog-nci.html?energy.group=HEV"
+      ]
+    },
+    {
+      "id": "current-configurator-endpoint-discovery",
+      "status": "partially_resolved",
+      "finding": "A connected Opera session now provides a readable accessibility tree for the public Dacia configurators. The Sandero configurator is directly readable and exposes Hybrid 155 as a selectable engine option. The available browser integration in this session exposes navigation and read/screenshot operations but no action primitive for activating the engine radio button, so a selected Hybrid 155 configuration and its dependent option tree cannot yet be captured reproducibly.",
+      "evidence": [
+        "https://www.dacia.pl/samochody/sandero-miejskie/konfigurator.html?conf=https%3A%2F%2Fpl.co.rplug.renault.com%2Fc%2FBAEZ20AhhAjJXJZJb%2FAj1A&stepType=engines",
+        "https://www.dacia.pl/samochody/sandero-stepway-crossover/konfigurator.html"
+      ]
+    },
+    {
+      "id": "current-configurator-hybrid155-selected-20260920",
+      "status": "confirmed",
+      "finding": "On 2026-09-20 the connected Opera session successfully activated and read the Sandero Hybrid 155 configuration. The selected configuration is SANDERO expression hybrid 155 at 84,600 PLN. The readable state shows full hybrid, automatic transmission, maximum output 80 + 35 (156 KM), WLTP mixed CO2 96 g/km, WLTP mixed fuel consumption 4.2 l/100 km, Alpine White, 16-inch ATARA steel wheels and black fabric upholstery with denim inserts. The current selector exposes 7 colors and the visible optional-equipment area contains MEDIA NAV for 1,600 PLN plus category groups for comfort/interior, driving assistance and heating/ventilation. This is current-web evidence only.",
+      "evidence": [
+        "Connected Opera accessibility capture on 2026-09-20",
+        "https://www.dacia.pl/samochody/sandero-miejskie/konfigurator.html"
+      ]
+    },
+    {
+      "id": "current-configurator-option-groups-20260920",
+      "status": "confirmed",
+      "finding": "After manual expansion of the four visible current configurator option groups for Sandero expression hybrid 155, the readable state exposes one current option in each group: MEDIA NAV 1,600 PLN (MULTIMEDIA), pakiet COMFORT 2,000 PLN (KOMFORT I WNĘTRZE), kamera cofania 700 PLN (PROWADZENIE POJAZDU), and pakiet THERMO 1,900 PLN (OGRZEWANIE I WENTYLACJA). These are current-web observations and are not imported into the dated 11.08.2026 master dataset without historical reconciliation.",
+      "evidence": [
+        "Connected Opera accessibility capture on 2026-09-20",
+        "https://www.dacia.pl/samochody/sandero-miejskie/konfigurator.html"
+      ]
+    }
+  ],
+  "next_actions": [
+    "Reconcile the four current configurator option-level observations against the 11.08.2026 price-list equipment matrix; import only genuinely missing, source-compatible master facts.",
+    "If further completeness is required, expand the current configurator's 'Wyposażenie standardowe' and 'Specyfikacja techniczna' sections and capture their readable content without duplicating existing master data.",
+    "Keep current-web option prices and availability in reporting/provenance unless a dated source establishes their effective date.",
+    "Treat current model-page/engine-page vs family-overview/shop discrepancies as a live-web source conflict, not as a reason to alter historical master data."
+  ]
+}
