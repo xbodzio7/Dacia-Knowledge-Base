@@ -220,3 +220,18 @@ Execution constraints remain unchanged: no local repository, terminal, Work/Code
 **Open blocker:** PR #939 remains open and blocked by the Duster JSON-versus-generator freshness mismatch on a stale base. Do not weaken the check. Once data-analysis capability is restored, regenerate the paired Duster JSON/Markdown with the canonical generator, review the complete diff, update the PR to current main, and require all six checks on the final exact head.
 
 **Execution constraints:** GitHub-first only; no local repository synchronization, Git Bash, terminal, Work/Codex or TinyFish; do not change branch protection or required checks. Data-analysis functionality remains unavailable. ZIP byte comparison, Duster report regeneration/diff review and visual PDF inspection remain unfinished. Do not use another executor to evade the restriction.
+
+
+## Latest durable checkpoint — 2026-11-29 (PR #951)
+
+**Verified main SHA:** `12a95b08fd7bc0ea196bff93717e8f315a9ebf9b`. PR #951 (`docs: checkpoint verified PR 950 merge`) was squash-merged successfully; GitHub confirmed `merged=true`, and `main` was re-read at this merge commit. Documentation-only change to this continuity file.
+
+**Exact-head validation for PR #951:** head `fe3d9bab2596a8d6eaab547035f3fe44a5405f47`, base `74b2007e0e766e3f0b4e3bad772ee6decbc39660`. All six required checks passed on that exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. Quality and Repository Baselines workflows succeeded.
+
+**Canonical package state re-read from main:** phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` is complete; next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` is planned. The baseline recorded in `project/state.json` remains 2,056 tests, 48 CSV files, 23,505 rows, 8,968 configuration values, 238 import specifications, 472 value ranges, 28 range import specifications, 10,399 availability records, 417 attributes and 30 categories. These are stored repository counts, not freshly executed tests.
+
+**Next action:** resume the Stepway residual brochure reconciliation using the existing source, 706-candidate inventory and page-17–20 evidence. Do not duplicate existing reviews/imports. Preserve the page-13/page-18 roof-rail conflict and unresolved 1853 mm width/mirror-state question. No import without exact source-page visual verification and current-master gap reconciliation.
+
+**Open blocker:** PR #939 remains open and blocked by a real Duster JSON-versus-generator freshness mismatch on a stale base. Do not weaken the check; resolve only by canonical paired JSON/Markdown regeneration, full diff review, update to current main, and all six required checks on the final exact head.
+
+**Execution constraints:** GitHub-first only; no local sync, Git Bash, terminal, Work/Codex or TinyFish; do not change branch protection or required checks. Data-analysis functionality remains unavailable. ZIP byte comparison, Duster report regeneration/diff review and visual PDF inspection remain unfinished. Do not use another executor to evade the restriction.
