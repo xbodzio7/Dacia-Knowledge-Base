@@ -78,43 +78,28 @@ Write concise facts and exact identifiers. Keep historical detail in commits, PR
 
 ## 7. Latest durable checkpoint
 
-**Snapshot date:** 2026-11-28  
+**Snapshot date:** 2026-11-29  
 **Repository:** `xbodzio7/Dacia-Knowledge-Base`  
-**Last verified default-branch SHA:** `18579349b065dbaf45bad5c21446569a246c9f37`  
-**Last merged work:** PR #925 — durable fast-resume workflow; merged 2026-11-28. All six required checks passed on exact head `01fede57df05aed68b4086c184d8684e49bd6fad`.
+**Last verified default-branch SHA:** `307607e18b8fcf5169285087284e1744adf31e9b`  
+**Last merged work:** PR #937 — published the canonical Sandero/Sandero Stepway MY26 catalogue-price history JSON/Markdown reports and added the tracked-report freshness gate. Merged 2026-11-29 as `307607e18b8fcf5169285087284e1744adf31e9b`. All six required checks passed on exact PR head `8c80af511bef2bdb663e5f61d10249b6a541ccbe`: Python 3.10, 3.13, 3.14, Windows package workflow, repository-state check and generated-documentation check. Quality also passed the Sandero price-history `--check` step.
 
-**Canonical package state last read from main:** phase `Dacia Official Brochure Assimilation`; current package `official_dacia_brochure_portfolio_readiness_review_20261126_001` (`complete`); next package `sandero_stepway_full_brochure_inventory_and_source_to_master_reconciliation_20261126_001` (`planned`). The active PR branch has a package-scoped state transition; do not treat it as canonical until merged.
+**Canonical package state last read from main:** phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` (`complete`); next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` (`planned`). The 15 page-20 observations for five exact Eco-G 120 configurations are canonical. PR #937 is a reporting publication and does not change the canonical source/master package state.
 
-**Active data work:** PR #922 — [Import missing Sandero Stepway brochure exterior dimensions](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/922)  
-- Branch: `data/sandero-stepway-page20-exterior-dimensions-20261126`
-- Latest verified head before this checkpoint commit: `2f897aaeb23866fe4b58e9459365199ca79bd370`; resolve the exact head dynamically after this update.
-- Exact base: `7e9c5c4c6c6dbcf9a38b75d5985a48c381350a88`; PR remains open and GitHub reports `mergeable=true`.
-- Data package: 15 source-backed scalar observations across front track, rear track and ground clearance for five exact Eco-G 120 configurations; unresolved 1853 mm width/mirror-state conflict remains excluded. Package state on PR branch marks this package complete and selects Sandero Stepway remaining brochure reconciliation next; canonical main state is not advanced until merge.
+**Current next package:** Sandero Stepway Remaining Brochure Source-to-Master Reconciliation  
+- Source: `PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf`  
+- Source ID: `src_pl_sandero_stepway_brochure_20260202`; SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`; 21 pages.  
+- Inventory report: `data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json` (706 candidates; 440 new-scope candidates; 266 candidates on pages 17–19 are explicitly covered by prior reviews and must not be repeated).  
+- Reuse existing page-17 technical review and max-power-RPM closure; page-18 ambiguity review and three unresolved chunks; page-19 two unresolved chunks; page-20 cargo and dimension receipts. Do not duplicate the 15 page-20 imports or already represented cargo/dimension observations.  
+- Residual review scope is pages 2, 4, 6–10, 12 and 16, plus cross-page consistency. Pages 3 and 11 are navigation; page 21 is legal/publishing material; page 5 is cross-reference to page 17.  
+- Preserve the page-13/page-18 roof-rail conflict: do not import the page-13 wording as proof of modular rails in Essential. Preserve the unresolved 1853 mm width/mirror-state question from page 20; do not infer a meaning.  
+- Distinguish descriptive marketing statements, equipment facts, paint names/footnotes, accessory compatibility and exact grade/configuration applicability. Do not infer price surcharges or applicability from brochure omission.  
+- No import is authorized until each candidate is reconciled against current master data and exact source evidence, with explicit dispositions and independent source-page verification.
 
-**Latest exact-head CI before the two safety commits:** head `421c31a1b4bd442ea8ee87c90fe66cb0aaed6429`, Quality run `46171461424`. Windows package workflow, Repository Baselines and cross-platform checks passed; reporting/export/release verification workflows passed (release publishing skipped). Python 3.10, 3.13 and 3.14 Quality jobs all failed with the same 23 failures and 5 errors (2055 tests; 16 skipped). The Tooling change-impact row is no longer the Python 3.14 cause.
+**Open historical PRs reviewed for overlap:** #634 is a draft about 315 technical candidates from a separate 2026-08-09 full-modal capture; #673/#675 are Sandero Hybrid 155 configurator evidence; #754 is Bigster brochure work. They are not the active Stepway February-brochure package and must not be merged or treated as completion evidence for it. Re-check current heads and changed paths if any become relevant.
 
-**Confirmed Quality failure groups and representative assertions:**
-1. Five historical Sandero Stepway source-gap materialization tests error because their shared `existing_configuration_missing_data_analysis.json` is stale. The deterministic-output test independently confirms tracked JSON differs from fresh `collect()` (missing technical count 97 vs tracked 81). Spring importer and Jogger completeness aligner also reject this same stale shared JSON/Markdown.
-2. Bigster, Duster, Jogger and Sandero Stepway cargo checks fail because the versioned configuration-gap resolution plan differs from current evidence/model. Semantic mapping and residual-evidence checks reject the approved generic-dimension package. Inspect evidence spec, plan spec and model derivation before regeneration; do not replace the plan blindly.
-3. Brochure/global count assertions are stale relative to current materialized rows: Bigster expects 23,431 but sees 23,505; approved generic dimensions expects 396 but sees 411; brochure scalar closure expects 1,559 but sees 1,574. These mutable global counts are not automatically proof of bad rows.
-4. Reviewed-gap materialization expects 12 technical review states but sees 2. Determine whether report generation lost states or the expected scope is obsolete.
-5. Sandero Eco-G 120 manual reporting tests contain stale comparison, completeness, evidence and source-coverage expectations (e.g. technical coverage 96%/288 present vs current 98%/294; evidence total 57 vs 51). Sandero Stepway automatic comparison expects 63 technical comparisons but current output has 65.
-6. Duster reporting test expects 411 comparison differences but current report yields 431. Preserve independent denominators; do not merely edit expected numbers.
-7. Jogger aligner explicitly lists only the shared missing-data JSON and Markdown as outdated. Spring common-technical importer fails on the same JSON.
-8. Earlier Tooling matrix failure was corrected. Temporary `extra.txt` / simulated git-push messages are test-fixture output; the dedicated Windows package suite passed.
-
-**Safety implementation added on PR #922 (CI not yet verified):**
-- Commit `bd01d331eafa925d2211452bb775b371236bb63e`: `tools/existing_configuration_missing_data_analysis.py` now supports mutually exclusive `--check` and `--reports-only`. The latter calls `apply(..., update_project_state=False)`, writing only the JSON/Markdown report and returning before touching `project/state.json` or the package markdown. Default apply behavior is preserved.
-- Commit `2f897aaeb23866fe4b58e9459365199ca79bd370`: added a temporary-repository regression test proving reports-only regeneration leaves both canonical state and package metadata byte-for-byte unchanged while updating the report outputs.
-- These commits trigger a new full PR CI run. The latest checks observed immediately after commit `2f897aa...` were queued; no success is claimed yet. This reports-only interface has not been executed against the live repository outputs.
-
-**Remaining generator/dependency caution:** `tools/configuration_gap_evidence.py` and `tools/configuration_gap_resolution_plan.py` need their output/input dependencies inspected before any generation. Resolution-plan `--write-plan-spec` writes a spec and must not be used as a blind repair. The new reports-only option addresses only the missing-data report generator; it does not make downstream evidence, plan, comparison or closure generators safe by default.
-
-**Last completed task:** assertion-level CI diagnosis plus a state-safe reports-only regeneration mode and regression test. No source/master data or canonical state changed.  
-**Next action:** fetch current PR #922 head and wait for its exact-head CI. Confirm the new reports-only regression test and all Quality jobs. If it passes, use the new mode only on an isolated branch/worktree or in an approved remote execution step to regenerate the shared missing-data JSON/Markdown, then inspect the resulting diff before committing. Next inspect evidence/plan dependency graphs and regenerate only proven-stale dependent outputs. Review mutable test expectations separately and preserve source-family regression coverage. Re-run all six required checks on the final exact head. Do not merge until all six pass.
-**Execution constraints:** GitHub-first only; no local repository synchronization, Git Bash, terminal, Work/Codex; do not change `main` branch protection; do not merge without all six required checks passing on the exact final head.
-
----
+**Last completed task:** publish and verify Sandero/Sandero Stepway catalogue-price history; PR #937 is merged and `main` points to its merge commit.  
+**Next action:** continue the Stepway February-brochure residual review from the existing 706-candidate inventory and previously reviewed evidence, without repeating completed page-17–20 work. Inspect only the candidate groups in the residual scope, build a source-to-master reconciliation with duplicate prevention, and stop before import wherever exact visual/source meaning or configuration applicability cannot be established.  
+**Execution constraints:** GitHub-first only; no local repository synchronization, Git Bash, terminal, Work/Codex or TinyFish; do not change `main` branch protection; preserve exact-head six-check validation and merge gates. Data-analysis functionality is temporarily unavailable; do not claim new PDF rendering, extraction, calculations or byte-level artifact verification until that capability is available again.
 
 ## 8. Required behavior for the literal command “kontynuuj”
 
