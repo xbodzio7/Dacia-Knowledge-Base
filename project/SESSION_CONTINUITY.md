@@ -405,3 +405,10 @@ This section supersedes earlier PR #958 checkpoint instructions above where they
 **Execution constraints and unfinished operations:** GitHub-first only; no local repository synchronization, Git Bash, terminal or TinyFish; do not change branch protection or required checks; never merge automatically. The active data-analysis restriction remains in force. ZIP byte comparison, canonical Duster report regeneration/diff review and visual Stepway PDF inspection remain unfinished. Do not use another executor to evade the restriction or claim these tasks completed.
 
 **Next action:** retain PR #939 as blocked; proceed with safe text-only repository work only. Resume Duster regeneration and Stepway evidence reconciliation when the required analysis capability is explicitly available. For any future PR, require all six checks on the exact final head and wait for the Project Owner's explicit merge instruction.
+
+
+## Latest durable checkpoint — 2026-11-30 (PR #939 replacement repair prepared)
+
+PR #961 has been squash-merged as `1800e92c08966c171e7809db175cf01231d5190c`. The Duster price-history freshness repair is being carried on a branch based on that current `main`, so the old PR #939 branch is not used as the basis for final validation. The repair preserves the tracked JSON and Markdown reports and aligns the canonical generator's two `scope.limitations` strings with the reviewed JSON wording. The existing Bigster, Duster and Jogger read-only `--check` steps remain in the Python 3.14 Quality job; no check is weakened or skipped. The guardrails document records the interim unregistered-report coverage boundary.
+
+No generator, tests, report regeneration, PDF inspection or byte comparison has been executed in this session. The source change is a static text alignment only and remains unverified until normal CI runs on the exact final PR head. Do not merge any replacement PR without all six required checks passing on its exact head and a separate explicit Project Owner instruction. The original PR #939 must be treated as superseded once the replacement PR is opened; do not merge both.
