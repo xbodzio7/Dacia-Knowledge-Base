@@ -55,6 +55,38 @@ jobs:
           grep -Fq "pdftotext" "$workflow"
           grep -Fq "pdftoppm" "$workflow"
           grep -Fq "retention-days: 14" "$workflow"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          notebook_path = Path("notebooks/dkb_pdf_analysis_fallback.ipynb")
+          notebook = json.loads(notebook_path.read_text(encoding="utf-8"))
+          if notebook.get("nbformat") != 4 or not notebook.get("cells"):
+              raise SystemExit("Colab fallback must be a non-empty nbformat 4 notebook")
+          code = "\\n".join(
+              "".join(cell.get("source", []))
+              for cell in notebook["cells"]
+              if cell.get("cell_type") == "code"
+          )
+          required = (
+              "SOURCE_COMMIT",
+              "EXPECTED_SHA256",
+              "raw.githubusercontent.com",
+              "hashlib.sha256",
+              "MAX_PAGE_RANGE",
+              "analysis-manifest.json",
+              "files.download",
+              "PyMuPDF==1.24.14",
+          )
+          missing = [token for token in required if token not in code]
+          if missing:
+              raise SystemExit(f"Colab notebook is missing required controls: {missing}")
+          forbidden = ("ghp_", "github_pat_", "GITHUB_TOKEN", "requests.post(", "git push")
+          present = [token for token in forbidden if token in code]
+          if present:
+              raise SystemExit(f"Colab notebook contains forbidden credential/write patterns: {present}")
+          print(f"Validated nbformat {notebook['nbformat']} notebook with {len(notebook['cells'])} cells")
+          PY
 
   analyze:
     if: github.event_name == 'workflow_dispatch'
