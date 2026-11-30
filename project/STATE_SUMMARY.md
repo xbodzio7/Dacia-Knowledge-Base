@@ -8,7 +8,7 @@
 - Default branch: `main`
 - Source of truth: repository
 - Main SHA tracking: dynamic
-- State updated: 2026-11-28
+- State updated: 2026-11-30
 
 ## Phase
 
@@ -50,7 +50,7 @@ Complete classification of non-page-20 residual facts from the 21-page brochure,
 
 Mode: `autonomous_until_action_required`
 
-Standing authorization covers package branches, manifest-scoped edits, tests and quality, package commits, pushes, Pull Requests, in-scope CI repairs, green merges, state updates and generated documentation.
+Standing authorization covers package branches, manifest-scoped edits, tests and quality, package commits, pushes, Pull Request creation and updates, in-scope CI repairs, state updates and generated documentation. Every Pull Request merge requires the Project Owner's explicit approval for that specific PR; green checks alone never authorize a merge.
 
 Work stops only for a real source, access, authentication, policy, architecture, scope, destructive-operation or unresolved-evidence boundary. The stop message must begin with `ACTION_REQUIRED`.
 

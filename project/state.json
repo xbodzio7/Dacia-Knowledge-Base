@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-11-28",
+  "updated_on": "2026-11-30",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -103,7 +103,6 @@
       "push_package_branch",
       "create_and_update_pull_request",
       "repair_in_scope_ci_failures",
-      "merge_green_pull_request",
       "update_project_state_and_generated_documentation"
     ],
     "stop_conditions": [

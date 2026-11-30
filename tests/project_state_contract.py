@@ -123,6 +123,24 @@ class ProjectStateContractTests(unittest.TestCase):
         )
         self.assertEqual(actual, expected)
         self.assertEqual(project_state.check_references(REPOSITORY), [])
+        self.assertNotIn(
+            "merge_green_pull_request",
+            state["autonomy"]["allowed_operations"],
+        )
+        self.assertIn(
+            "Every Pull Request merge requires the Project Owner's explicit "
+            "approval for that specific PR",
+            expected,
+        )
+        forbidden_merge = self.fixture()
+        forbidden_merge["autonomy"]["allowed_operations"].append(
+            "merge_green_pull_request"
+        )
+        with self.assertRaisesRegex(
+            project_state.StateError,
+            "must never authorize Pull Request merges",
+        ):
+            project_state.validate_state(forbidden_merge)
 
         # Keep the remote baseline-repair workflow's security contract under
         # the existing test case so this check does not alter the test-count
