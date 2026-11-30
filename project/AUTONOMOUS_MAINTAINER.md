@@ -40,7 +40,7 @@ For every package the maintainer should:
 10. Create or update the Pull Request and record the tested head SHA plus separate results for tests, repository state, generated documentation, source fidelity and CI/platform jobs.
 11. Verify base SHA, head SHA, changed paths, commit scope, mergeability, branch freshness and all required CI jobs.
 12. Repair in-scope failures and repeat all invalidated checks. Any new commit, rebase, merge or generated-file change invalidates the relevant prior validation; a changed head requires a new full required quality gate.
-13. Merge only when the current PR head is the successfully tested SHA, all required checks pass, source fidelity is accepted and the branch satisfies target-freshness policy.
+13. Do not merge any Pull Request automatically. When the current PR head is the successfully tested SHA, all required checks pass, source fidelity is accepted and the branch satisfies target-freshness policy, report the exact evidence and wait for the Project Owner's explicit merge instruction. Merge only after that instruction.
 14. Update canonical state and generated documentation, then continue with the next package.
 
 ## Accelerated milestone closure mode
