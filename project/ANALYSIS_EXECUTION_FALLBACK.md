@@ -28,13 +28,36 @@ File: `.github/workflows/quality.yml`
 - Uses Python 3.10, 3.13 and 3.14.
 - The Python 3.14 job installs and verifies Poppler 24.02.0 (`pdftotext` and `pdfinfo`).
 - Runs package preflight, report generation/checks, report-freshness checks and the test suite.
-- Produces `dacia-knowledge-base-build` and, when the diagnostic step runs, `dkb-source-gap-diagnostics` artifacts.
-- The build artifact is configured for seven-day retention.
+- Produces `dacia-knowledge-base-build` after the Python 3.14 job reaches its upload step, and `dkb-source-gap-diagnostics` through an `always()` upload step when the diagnostic directory exists.
+- Both artifacts are configured for seven-day retention.
 - Workflow permissions are read-only; generated outputs are run artifacts and are not committed back to the repository.
 
 This is the primary current remote execution path for repository-native analysis and validation. A successful workflow proves only the commands and checks that actually ran on that exact SHA. It does not prove that every source page was visually reviewed or that every domain decision was made.
 
-### 2.2 Existing PDF page-render workflow
+### 2.2 Stepway full-brochure inventory workflow
+
+File: `.github/workflows/sandero-stepway-brochure-inventory.yml`
+
+- Manually dispatchable; also runs for relevant source/workflow pull requests and pushes to `main`.
+- Verifies the registered Stepway brochure through the source receipt and `tools/pdf_candidate_ledger.py`.
+- Uses pinned Poppler 24.02.0, extracts layout-preserving text for all 21 pages and renders all 21 pages to PNG.
+- Checks the extracted and rendered page counts, then uploads PDF metadata, page text, candidate ledger, page inventory and rendered pages.
+- Artifact retention is 14 days.
+
+This is the current full-brochure remote evidence path for the exact registered Stepway source. It creates a review bundle; it does not itself perform human visual review, resolve source conflicts or authorize imports.
+
+### 2.3 Residual Review Bundle workflow
+
+File: `.github/workflows/residual-review-bundle.yml`
+
+- Manually dispatchable with an optional canonical `package_id`; an empty input resolves the default residual-review package from `project/state.json`.
+- Runs the residual bundle contract tests, installs PDF tools, and invokes `tools/residual_review_bundle.py`.
+- Uploads a source-verified bundle with 14-day retention.
+- Uses read-only repository permissions and a pinned checkout action.
+
+This workflow is intended for packages of kind `residual_review`; it is not a general-purpose arbitrary-PDF service.
+
+### 2.4 Existing Jogger page-render workflow
 
 File: `.github/workflows/jogger-historical-cennik-page-render.yml`
 
@@ -43,9 +66,9 @@ File: `.github/workflows/jogger-historical-cennik-page-render.yml`
 - Renders only page 3 and uploads a PNG artifact.
 - Artifact retention is 30 days.
 
-This is a narrow, source-specific example, **not** a general PDF rendering service. It must not be used as evidence that the Stepway brochure or another PDF has been rendered or reviewed.
+This is a narrow, source-specific example, not a general PDF rendering service.
 
-### 2.3 Baseline Repair
+### 2.5 Baseline Repair
 
 The Baseline Repair workflow is a separate trusted-main write-back mechanism for its explicitly allowlisted canonical generated documentation/state files. It is not a general report regeneration or source-data import mechanism. Follow its dedicated procedure in `project/BASELINE_REPAIR_WORKFLOW.md`; never grant PR code write credentials.
 
@@ -105,9 +128,9 @@ When a DKB notebook is introduced, it must:
 
 Do not upload confidential credentials or private material to a third-party notebook. If a source is not public, obtain explicit approval for the chosen hosting and data-handling method before uploading it.
 
-## 6. Missing capability: reusable PDF evidence workflow
+## 6. Remaining gap: reusable PDF evidence workflow
 
-The current PDF renderer is specific to one Jogger price-list page. The next engineering improvement should be a reusable, read-only workflow for approved repository PDFs. It should accept only a validated tracked source path and bounded page range, then:
+DKB already has source-specific remote PDF workflows for the full Stepway brochure, residual-review packages and one historical Jogger price-list page. What is still missing is a reusable, read-only workflow for any approved repository PDF. The next engineering improvement should accept only a validated tracked source path and bounded page range, then:
 
 1. verify the path is tracked and inside an approved source directory;
 2. record SHA-256, byte size, PDF page count and Poppler version;
@@ -134,7 +157,7 @@ As of 2026-11-30:
 
 - Quality workflow is an existing manual remote execution path.
 - The only verified dedicated PDF rendering workflow is the Jogger historical page-3 renderer.
-- A generic Stepway/full-brochure page-render workflow is not yet available.
+- A Stepway-specific full-brochure inventory workflow is available; a reusable renderer for arbitrary approved repository PDFs is not yet available.
 - A reviewed DKB Colab notebook is not yet available.
 - Do not claim that a workflow was dispatched by ChatGPT unless a run ID and exact SHA are returned by GitHub.
 - Keep data-analysis tasks blocked when no permitted runtime exists; continue independent GitHub/documentation work without fabricating results.
