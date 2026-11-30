@@ -32,6 +32,7 @@ Read the following documents and state resources in exactly this order:
 16. `SESSION_STATE.md`
 17. `ROADMAP.md`
 18. `REPOSITORY_GOVERNANCE.md`
+19. `SESSION_FAILURE_PREVENTION.md`
 
 `README.md` may be consulted if additional project context is required.
 
@@ -42,6 +43,8 @@ When narrative documents disagree about the current phase or package, the canoni
 ## Fast resume for “kontynuuj” (mandatory)
 
 A new chat started with “kontynuuj” is a continuation request, not a full-audit request. Follow `project/SESSION_CONTINUITY.md` first: read the canonical `state.json`, reconcile the latest durable checkpoint against current GitHub main/PR/CI state, inspect only changes since that checkpoint, and continue with its next action when valid. Do not repeat completed analysis, extraction or checks whose exact evidence remains valid.
+
+Apply `project/SESSION_FAILURE_PREVENTION.md` to every continuation and repository action. In particular, revalidate exact PR head/check evidence, merge authorization, checkpoint freshness, generated-report consistency and actual tool capabilities. A stale checkpoint or contradictory autonomy text must be reconciled against current GitHub and the latest explicit Project Owner instruction before acting.
 
 The full Required Reading Order and full Workflow Bootstrap below remain mandatory when the checkpoint is missing/invalid or a documented escalation trigger applies. In a fast-resume session, read additional governing documents only when the next task touches their domain or the checkpoint/remote evidence reveals a mismatch. A new chat alone is not an escalation trigger.
 
