@@ -77,8 +77,8 @@ def build_history() -> dict:
             "limitations": [
                 "The report compares the 2026-09-01 and 2026-11-02 official Polish Duster MY26 cenniks only.",
                 "All 16 page-1 catalogue prices in the 2026-11-02 cennik were reconciled with the existing 2026-09-01 master observations and match.",
-                "No duplicate 2026-11-02 catalogue price observations were created; current values are source-review confirmations.",
-                "The 2026-09-01 PDF URL currently redirects to the 2026-11-02 document; the historical baseline uses the previously registered source and preserved observations.",
+                "No duplicate 2026-11-02 catalogue price observations were created; current values in this derived report are explicit source-review confirmations.",
+                "The 2026-09-01 PDF URL currently redirects to the 2026-11-02 document; the historical baseline is taken from the previously registered source and preserved observations, not from the redirected URL.",
                 "The raw 2026-11-02 PDF was not locally archived and has no asserted SHA-256.",
                 "Promotions, financing, leasing, accessories and dealer offers are excluded."
             ]
