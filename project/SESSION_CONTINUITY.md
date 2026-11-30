@@ -309,3 +309,17 @@ Execution constraints remain unchanged: no local repository, terminal, Work/Code
 **Execution constraints and unfinished work:** GitHub-first only; no local sync, Git Bash, terminal, Work/Codex or TinyFish; do not alter branch protection or required checks. Do not merge any PR automatically: after all required checks pass, report exact-head evidence and wait for the Project Owner's explicit merge instruction. Data-analysis functionality remains unavailable. ZIP byte comparison, Duster report regeneration/diff review and visual PDF inspection remain unfinished. Do not use another executor to evade the restriction or claim these tasks completed.
 
 **Next action:** verify all six required checks on the exact final PR #957 head; if green, report readiness and wait for explicit Project Owner merge instruction (never auto-merge). Then continue text-only repository audits and prepare the Stepway reconciliation; do not import facts without source-page visual verification and current-master gap reconciliation. Keep PR #939 blocked pending canonical Duster report regeneration.
+
+## Latest durable checkpoint — 2026-11-30 (PR #958)
+
+**Verified main SHA:** `f65463c1e07d7b8160d6f09d8be2d3d97b8d2cb5`. PR #957 was squash-merged as this commit; the merge was confirmed by GitHub. Its exact-head six-check validation had passed before merge.
+
+**Current documentation-safeguard PR:** #958, branch `docs/session-failure-prevention-20261130`. Initial head before this checkpoint update: `e8ed0b42dc480d62f194634034d23b158626a554`; base: `f65463c1e07d7b8160d6f09d8be2d3d97b8d2cb5`. It adds `project/SESSION_FAILURE_PREVENTION.md` and links it from `project/START_HERE.md`. This checkpoint update is part of the same PR; re-read the final head and all six checks after the commit.
+
+**Confirmed governance defect still open:** `project/state.json` still allows `merge_green_pull_request`; `tools/project_state.py` still generates standing-authorization wording that includes green merges; generated `project/STATE_SUMMARY.md` repeats it. `AUTONOMOUS_MAINTAINER.md` and the quality protocol require explicit Project Owner approval. Operationally, the latest explicit owner instruction controls. Repair all four artifacts coherently with a regression test and canonical summary regeneration; never hand-edit the generated summary.
+
+**Open blocked PR:** #939 remains open and non-mergeable, head `f7c5666bd28c205cf87c8759b38bfe5f1990b40e`, based on stale main `c59e0733d26e7982e10a4266012b4b71a1f9098c`. Its Duster report freshness failure is a real JSON/generator text mismatch in `scope.limitations`, not an environment failure. Keep the gate enabled. Once the data-analysis restriction is lifted, regenerate the paired JSON/Markdown through the canonical generator, review the complete diff, update the branch to current main, and require all six checks on the final exact head.
+
+**Execution constraints:** GitHub-first only; no local sync, Git Bash, terminal, Work/Codex or TinyFish. Do not change branch protection or required checks. Do not use another executor to evade the active data-analysis restriction. Do not claim PDF visual review, byte-level artifact verification or report regeneration until those operations have actually succeeded.
+
+**Next action:** validate the final PR #958 head and six required checks; keep #939 blocked pending canonical Duster pair regeneration; then repair the merge-authorization state/generator/test mismatch as one atomic package.
