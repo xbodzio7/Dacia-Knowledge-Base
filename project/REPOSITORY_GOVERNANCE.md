@@ -12,7 +12,7 @@ The Project Owner confirmed the following main protection settings on 2026-11-26
 - Required approvals: 0.
 - Dismiss stale approvals, Code Owner review and most-recent-push approval: disabled.
 - Required status checks: exactly the six names below.
-- Require branches to be up to date: disabled; Quality independently checks freshness.
+- Require branches to be up to date: enabled (owner-confirmed 2026-11-20); Quality independently checks freshness as defense in depth.
 - Conversation resolution, signed commits, linear history and deployments: not required.
 - Bypass protection: disabled.
 - Force pushes, deletions and branch locking: disabled.
@@ -26,7 +26,7 @@ Required contexts (names are exact):
 5. Package workflow / Windows
 6. Generated documentation / documentation-baseline --check
 
-The repository-level merge configuration is also audited against the observed baseline: Allow update branch enabled; squash, merge-commit and rebase methods enabled; auto-merge disabled; automatic branch deletion disabled. The audit does not change these settings.
+The repository-level merge configuration is also audited against the observed baseline: Allow update branch disabled; squash, merge-commit and rebase methods enabled; auto-merge disabled; automatic branch deletion disabled. This repository-level option is distinct from the `main` branch-protection freshness requirement. The audit does not change these settings.
 
 ## Four automatic safeguards
 
