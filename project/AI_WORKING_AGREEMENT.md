@@ -666,7 +666,7 @@ Before committing or pushing any code or test change, the AI maintainer must fol
 
 This repository is maintained by one project owner. An independent approving review is not required when no other reviewer with write access is available. The AI maintainer performs and records a technical review before every merge instead of treating the absence of a GitHub approval as a reason to bypass review.
 
-The technical review must inspect the complete diff and source evidence; verify the exact current head SHA and target-branch freshness; check for conflicts; review relevant tests and generated artifacts; confirm that every required status check passed on that exact head; and reconcile project state and documentation. The review must identify any unresolved risk or scope mismatch before merge.
+The technical review must inspect the complete diff and source evidence; verify the exact current head SHA and target-branch freshness; check for conflicts; review relevant tests and generated artifacts; confirm that every required status check passed on that exact head; and reconcile project state and documentation. The review must identify any unresolved risk or scope mismatch before merge. A green PR is not authorization to merge: the AI maintainer must report the exact-head evidence and wait for the Project Owner's explicit merge instruction before performing any merge.
 
 The repository's six required branch-protection checks remain mandatory:
 
