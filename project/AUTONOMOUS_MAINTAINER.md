@@ -69,7 +69,7 @@ Within the package declared by `project/state.json`, the maintainer has standing
 - push the package branch,
 - create and update its Pull Request,
 - repair failures that remain inside the accepted package scope,
-- merge the Pull Request after all required checks pass,
+- report the Pull Request as ready after all required checks pass and wait for the Project Owner's explicit merge instruction; never merge automatically,
 - update canonical state and generated documentation.
 
 Authorization does not transfer to unrelated work or expand the milestone automatically.
