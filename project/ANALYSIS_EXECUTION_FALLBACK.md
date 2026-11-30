@@ -1,6 +1,6 @@
 # Independent Analysis Execution and Recovery
 
-**Status:** Operational fallback baseline; GitHub Actions path exists, general-purpose PDF handoff and Colab notebook are not yet implemented.  
+**Status:** GitHub Actions includes a candidate reusable PDF evidence workflow in PR #963; operational acceptance still requires exact-head CI and a successful manual dispatch after the workflow is merged. The Colab notebook remains unimplemented.  
 **Applies to:** Source inspection, PDF extraction/rendering, report generation, deterministic comparisons and validation when ChatGPT's interactive data-analysis capability is unavailable.  
 **Authority:** The repository and exact GitHub commit remain the source of truth. This document does not authorize changes to branch protection, required checks, merge policy or source-evidence standards.
 
@@ -128,19 +128,25 @@ When a DKB notebook is introduced, it must:
 
 Do not upload confidential credentials or private material to a third-party notebook. If a source is not public, obtain explicit approval for the chosen hosting and data-handling method before uploading it.
 
-## 6. Remaining gap: reusable PDF evidence workflow
+## 6. Reusable PDF evidence workflow — candidate implementation
 
-DKB already has source-specific remote PDF workflows for the full Stepway brochure, residual-review packages and one historical Jogger price-list page. What is still missing is a reusable, read-only workflow for any approved repository PDF. The next engineering improvement should accept only a validated tracked source path and bounded page range, then:
+Candidate file: `.github/workflows/reusable-pdf-source-analysis.yml` (added to PR #963).
 
-1. verify the path is tracked and inside an approved source directory;
-2. record SHA-256, byte size, PDF page count and Poppler version;
-3. extract page text and render only the requested pages;
-4. create an artifact manifest with source identity and page mapping;
-5. upload text, rendered images and manifest as a short-lived artifact;
-6. reject path traversal, untracked files, empty ranges and out-of-document pages;
-7. never modify source files, master data, reports or project state.
+The workflow is manually dispatched and accepts a repository-relative PDF path, the expected SHA-256 and a bounded 1-based page range. Its analysis job:
 
-This workflow must be implemented with focused tests and reviewed in a PR before it is treated as an operational fallback. It must not weaken existing CI or branch protection.
+1. checks out the selected immutable commit without persisted credentials;
+2. accepts only tracked PDFs under approved repository roots and rejects traversal, symbolic links, non-PDF signatures, files over 100 MiB and SHA-256 mismatches;
+3. verifies Poppler `pdftotext` and `pdfinfo` version 24.02.0;
+4. rejects invalid page ranges and ranges longer than 25 pages;
+5. extracts layout-preserving text and renders the selected pages;
+6. checks extracted/rendered page counts and writes a provenance manifest with source path/hash, commit, run, page range and tool versions;
+7. uploads the review bundle with 14-day retention.
+
+The workflow has read-only repository permissions, no write token, no repository mutation and no automatic import. Its pull-request trigger performs a safety-contract check; the actual PDF analysis runs only on `workflow_dispatch`. The first iteration deliberately does not perform OCR or semantic interpretation. Those are later extensions that require pinned tooling and independent validation.
+
+**Acceptance status:** the workflow file is present on PR #963, but it is not yet operationally accepted. GitHub must validate the PR workflow and all six required checks on the final exact head. After the workflow reaches the default branch, perform a manual dispatch against a known archived PDF using its independently verified SHA-256 and inspect the artifact before calling this fallback operational. The current connector exposes workflow-run inspection and rerun, but not a manual workflow-dispatch action; do not claim that a dispatch has occurred unless GitHub returns a run ID.
+
+The workflow does not replace source-fidelity review, OCR where needed, the Stepway-specific candidate ledger, residual-review contracts, report freshness, package manifests or the independent data-quality gates. It must not weaken existing CI or branch protection.
 
 ## 7. Recovery decision table
 
@@ -156,8 +162,8 @@ This workflow must be implemented with focused tests and reviewed in a PR before
 As of 2026-11-30:
 
 - Quality workflow is an existing manual remote execution path.
-- The only verified dedicated PDF rendering workflow is the Jogger historical page-3 renderer.
-- A Stepway-specific full-brochure inventory workflow is available; a reusable renderer for arbitrary approved repository PDFs is not yet available.
+- Dedicated PDF paths include the Jogger historical page-3 renderer and the Stepway full-brochure inventory workflow.
+- A reusable read-only PDF analysis workflow is now proposed in PR #963; it has not yet been manually dispatched or accepted as operational.
 - A reviewed DKB Colab notebook is not yet available.
 - Do not claim that a workflow was dispatched by ChatGPT unless a run ID and exact SHA are returned by GitHub.
 - Keep data-analysis tasks blocked when no permitted runtime exists; continue independent GitHub/documentation work without fabricating results.
