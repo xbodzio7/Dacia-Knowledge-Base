@@ -1,6 +1,6 @@
 # Independent Analysis Execution and Recovery
 
-**Status:** GitHub Actions includes a candidate reusable PDF evidence workflow in PR #963; operational acceptance still requires exact-head CI and a successful manual dispatch after the workflow is merged. The Colab notebook remains unimplemented.  
+**Status:** PR #963 contains a candidate reusable GitHub Actions PDF workflow and a versioned Colab fallback notebook. Neither route is operationally accepted until its prescribed runtime validation is completed.  
 **Applies to:** Source inspection, PDF extraction/rendering, report generation, deterministic comparisons and validation when ChatGPT's interactive data-analysis capability is unavailable.  
 **Authority:** The repository and exact GitHub commit remain the source of truth. This document does not authorize changes to branch protection, required checks, merge policy or source-evidence standards.
 
@@ -112,9 +112,9 @@ Never combine a passing result from one SHA with a later PR head. Any commit/hea
 
 ## 5. Google Colab as a secondary interactive adapter
 
-Google Colab can provide a browser-based Python runtime without requiring a local repository checkout. However, DKB does not currently have a reviewed, versioned Colab notebook or an authenticated Colab connector. Treat this as a future implementation, not as a currently operational fallback.
+Google Colab can provide a browser-based Python runtime without requiring a local repository checkout. A candidate versioned notebook now exists at `notebooks/dkb_pdf_analysis_fallback.ipynb` in PR #963. It has not yet been executed in Colab or accepted as an operational fallback. It downloads only public GitHub raw content at an exact commit SHA, verifies the expected SHA-256, extracts and renders a bounded page range, and packages the outputs with a manifest. It does not need a GitHub token or a local checkout.
 
-When a DKB notebook is introduced, it must:
+The notebook must:
 
 - accept an exact repository commit or a versioned source bundle and print the resolved SHA;
 - use only read-only public repository access by default; never request or embed a personal access token;
@@ -148,6 +148,8 @@ The workflow has read-only repository permissions, no write token, no repository
 
 The workflow does not replace source-fidelity review, OCR where needed, the Stepway-specific candidate ledger, residual-review contracts, report freshness, package manifests or the independent data-quality gates. It must not weaken existing CI or branch protection.
 
+The Colab notebook uses pinned `requests` and `PyMuPDF` versions, writes into a temporary runtime directory, creates a downloadable ZIP and never pushes results to GitHub. Its outputs follow the same core provenance contract (repository, exact commit, source path/hash, page range, tool versions, outputs and limitations). It remains a candidate until a real Colab execution is observed and its manifest/artifact reviewed.
+
 ## 7. Recovery decision table
 
 | Available capability | Permitted work | Work that remains blocked |
@@ -164,7 +166,7 @@ As of 2026-11-30:
 - Quality workflow is an existing manual remote execution path.
 - Dedicated PDF paths include the Jogger historical page-3 renderer and the Stepway full-brochure inventory workflow.
 - A reusable read-only PDF analysis workflow is now proposed in PR #963; it has not yet been manually dispatched or accepted as operational.
-- A reviewed DKB Colab notebook is not yet available.
+- A candidate DKB Colab notebook is included in PR #963, but it has not yet been executed in Colab or validated against a real archived PDF.
 - Do not claim that a workflow was dispatched by ChatGPT unless a run ID and exact SHA are returned by GitHub.
 - Keep data-analysis tasks blocked when no permitted runtime exists; continue independent GitHub/documentation work without fabricating results.
 
