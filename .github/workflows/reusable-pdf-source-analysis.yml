@@ -24,6 +24,7 @@ on:
   pull_request:
     paths:
       - ".github/workflows/reusable-pdf-source-analysis.yml"
+      - "notebooks/dkb_pdf_analysis_fallback.ipynb"
 
 permissions:
   contents: read
