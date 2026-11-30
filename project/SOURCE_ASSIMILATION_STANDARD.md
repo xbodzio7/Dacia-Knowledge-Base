@@ -206,3 +206,29 @@ Positive regression cases must show that equivalent evidence with different expl
 The data/master/sources.csv registry is canonical for structured source identity. Import specifications may repeat those fields for reviewability, but importer comparisons must use tools/source_registry_contract.py and exclude only the free-form notes field. Notes are explanatory provenance, not source identity; wording or punctuation edits must not block a valid import. SHA-256, archive path, document date, market, source code and all other structured identity fields remain strict and fail closed.
 
 Add positive tests (editorial notes differ, structured identity still matches) and negative tests (a changed digest or other identity field is rejected).
+
+## Candidate status is not evidence status
+
+Automated PDF inventories, OCR/text extraction, image inventories and search results create **review candidates**, not verified source facts. Their counts, labels, extracted text and page thumbnails are navigation aids only.
+
+Use explicit, non-interchangeable review states for every candidate or bounded candidate group:
+
+- `unreviewed_candidate`: discovered mechanically; no source claim is accepted.
+- `page_reviewed`: the exact source page or relevant rendered visual has been inspected; this alone does not establish applicability or importability.
+- `evidence_verified`: wording, table cell, footnote, symbol or visual has been checked against the exact source; page reference, source identity and applicability are recorded.
+- `reconciled_existing`: verified evidence was compared with current master data and is already represented correctly; no duplicate import is permitted.
+- `import_candidate`: verified evidence is a genuine current-master gap with exact configuration applicability and provenance; it still requires the package's import approval and validation.
+- `imported`: the accepted observation is present in canonical master data and linked to its import receipt/commit.
+- `deferred_unresolved`: evidence is ambiguous, conflicting, outside scope or not safely representable; preserve the reason and next verification action.
+
+Rules:
+
+1. Never promote a candidate because it appears in an inventory report, extracted text, a generated summary or a successful workflow artifact.
+2. A page-level review is not the same as a complete document review. Record uncovered pages, visuals, footnotes and deliberate exclusions explicitly.
+3. Import requires both exact source verification and a current-master gap check. A source-backed fact already present in master data is `reconciled_existing`, not an import candidate.
+4. Contradictions and unresolved semantics remain `deferred_unresolved`; do not choose the most convenient interpretation or silently discard the conflicting evidence.
+5. Reports must expose the number of candidates in each state. Never describe a candidate count as a count of verified facts, accepted observations or importable records.
+6. A successful inventory/capture workflow proves only that its declared workflow steps completed. It does not prove that the document's content was visually reviewed or assimilated.
+7. When source-page visual inspection or current-master comparison is unavailable, stop the affected promotion/import step. Continue only with independent documentation or code review and state the exact limitation.
+
+These states describe evidence workflow progress; they must not be written into typed vehicle master-data values or availability fields.
