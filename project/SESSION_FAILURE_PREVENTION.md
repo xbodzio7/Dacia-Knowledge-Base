@@ -19,14 +19,10 @@ This document converts recurring session-level failure modes into checks that mu
 
 1. Green CI is a technical prerequisite, not user authorization. Never infer merge consent from a standing autonomy list, previous merge, PR readiness, or a generic request to continue.
 2. Require an explicit owner instruction applicable to the PR being merged. Preserve all six required checks, target freshness and conflict gates. Never bypass them or change branch protection as a shortcut.
-3. Treat the latest explicit Project Owner instruction as operationally controlling when older repository text conflicts, but do not silently leave the canonical state inconsistent.
-4. The following governance mismatch was confirmed on 2026-11-30 and remains an open repair until corrected in one validated package:
-   - `project/state.json` still includes `merge_green_pull_request` in `autonomy.allowed_operations`;
-   - `tools/project_state.py` still generates standing-authorization wording that includes green merges;
-   - `project/STATE_SUMMARY.md` consequently repeats that wording;
-   - `project/AUTONOMOUS_MAINTAINER.md` and the quality protocol already require explicit owner approval.
-5. Repair this mismatch atomically: update canonical `state.json`, update the canonical summary generator, add a regression test that rejects automatic/standing merge authorization, regenerate `STATE_SUMMARY.md` with the canonical generator, and pass state/documentation checks. Never hand-edit the generated summary or change only one of these files.
-6. Until the repair is merged, do not interpret `merge_green_pull_request` as effective authorization. Do not select or execute merge operations based on that obsolete state value.
+3. Treat the latest explicit Project Owner instruction as operationally controlling when older repository text conflicts, but record and reconcile any stale narrative documentation.
+4. **Resolved on 2026-11-30 by PR #959** (squash commit `1863a28f5b3b8c17acc995a15cb6dae899e4822b`): `merge_green_pull_request` was removed from canonical `project/state.json`; `tools/project_state.py` now rejects that operation and generates wording requiring explicit Project Owner approval; regression assertions were added to the existing contract test; and `project/STATE_SUMMARY.md` was regenerated through the canonical Baseline Repair workflow.
+5. GitHub confirmed PR #959 merged, and `main` now points to the merge commit. The six required checks passed on the exact final PR head before merge. No branch-protection setting or required-check name was changed.
+6. If this safeguard is discussed in older checkpoint/history text, treat those statements as historical snapshots superseded by PR #959. Do not reopen the resolved state/generator/test repair unless new repository evidence demonstrates a regression.
 
 ## 3. Checkpoint freshness and continuation
 
@@ -80,3 +76,17 @@ Every repair or preventive package should record:
 - any still-blocked operation and why it remains blocked.
 
 A safeguard is not complete merely because it was described in chat. It is complete only when its repository implementation, tests/CI enforcement and durable checkpoint are verified.
+
+## 9. Cross-document consistency preflight
+
+Before starting a governed package, changing repository policy, or declaring a milestone ready, perform a scope-limited consistency pass across the documents that govern that work. This is a review gate, not a reason to repeat the full repository audit.
+
+1. Read canonical `project/state.json` and identify the current/next package, autonomy policy, execution restrictions and required checks. Treat generated summaries and session notes as explanatory snapshots, never as competing canonical state.
+2. Compare the applicable instructions in `START_HERE.md`, `AUTONOMOUS_MAINTAINER.md`, `AI_WORKING_AGREEMENT.md`, `WORKFLOW_PROFILES.md`, this file and the relevant domain standard. Include any document named by the active package.
+3. Search for direct contradictions in operational verbs and permissions, especially: merge/approval, branch protection, check bypass, source priority, import authorization, generated-file editing, execution tools and claims of completion. A newer explicit owner instruction governs immediate action, but the stale repository instruction must be corrected in the same bounded documentation package.
+4. Check generated documents by their declared generator/managed-block contract. Never resolve a generated-summary mismatch by hand-editing generated output; repair its source and use the canonical workflow.
+5. Record each conflict as `found → authoritative rule → corrected location → validation`. If no conflict is found, record the documents and scope checked; do not claim a repository-wide audit.
+6. Re-run this pass after changing a governing rule and inspect the complete diff for every changed document. A correction in one file does not establish that parallel instructions are consistent.
+7. Do not modify branch protection, required-check names or security settings as part of this consistency repair. Escalate a genuinely new policy decision to the Project Owner.
+
+A documentation safeguard is complete only when the changed instructions agree, generated content is refreshed through its canonical path where applicable, the resulting PR is checked on its exact final head, and the checkpoint records any remaining limitation.
