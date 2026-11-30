@@ -323,3 +323,15 @@ Execution constraints remain unchanged: no local repository, terminal, Work/Code
 **Execution constraints:** GitHub-first only; no local sync, Git Bash, terminal, Work/Codex or TinyFish. Do not change branch protection or required checks. Do not use another executor to evade the active data-analysis restriction. Do not claim PDF visual review, byte-level artifact verification or report regeneration until those operations have actually succeeded.
 
 **Next action:** validate the final PR #958 head and six required checks; keep #939 blocked pending canonical Duster pair regeneration; then repair the merge-authorization state/generator/test mismatch as one atomic package.
+
+
+## Superseding verification checkpoint — 2026-11-30 (PR #958 exact-head validation)
+
+This section supersedes earlier PR #958 checkpoint instructions above where they refer to the initial or intermediate head, or ask to validate PR #957.
+
+- Current verified `main` SHA at this check: `f65463c1e07d7b8160d6f09d8be2d3d97b8d2cb5`.
+- PR #958 remains open and unmerged; branch `docs/session-failure-prevention-20261130`; current verified head: `c9fee724e82e8398f346e0173bb6c747cb47d98c`; base SHA: `f65463c1e07d7b8160d6f09d8be2d3d97b8d2cb5`; GitHub reports `mergeable=true`, `mergeable_state=clean`.
+- All six required checks completed with `success` on this exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check. Other applicable build/reporting jobs also passed; `publish-release` and repository governance integrity job were skipped and are not release evidence.
+- PR #958 has not been merged. Do not merge automatically; require the Project Owner's explicit instruction for this PR.
+- PR #939 remains open, dirty and based on stale main; Python 3.14 failed on its exact recorded head. Keep blocked pending canonical Duster JSON/Markdown regeneration and complete revalidation.
+- Next technical priority after PR #958 disposition: reconcile `merge_green_pull_request` in `state.json`, generated standing-authorization wording in `tools/project_state.py`, a regression test, and canonical regeneration of `STATE_SUMMARY.md` as one package. The data-analysis restriction still prevents ZIP byte comparison, Duster report regeneration/diff review and visual PDF inspection; do not use another executor to evade it.
