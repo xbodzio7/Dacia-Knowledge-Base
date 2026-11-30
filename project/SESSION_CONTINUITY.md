@@ -383,3 +383,25 @@ This section supersedes earlier PR #958 checkpoint instructions above where they
 **PR #939:** remains blocked by the real Duster JSON-versus-generator freshness mismatch and stale base. Do not weaken the check. Resume only when the canonical generator can be run, both JSON and Markdown outputs reviewed together, branch updated to current main, and all six checks pass on the final exact head.
 
 **Next action:** verify the final diff and current exact-head checks for PR #960; then continue only safe text-only review until the data-analysis capability is restored. Do not restart completed audits or repeat source extraction.
+
+
+
+## Latest durable checkpoint — 2026-11-30 (PR #960 merged; post-merge recovery)
+
+**Verified default branch:** `main` at `307b5c867bf463e60f761754356498c6bbdd2d1a`. GitHub commit metadata identifies this as the squash merge commit for PR #960, `docs: reconcile post-PR-959 governance checkpoint`. PR #960 is merged; its final required-check validation and merge were confirmed in the preceding project checkpoint. This section supersedes earlier entries in this file that say PR #960 is open/unmerged or instruct the next session to validate/merge it.
+
+**Latest merged safeguards (PR #960):**
+- `project/SESSION_FAILURE_PREVENTION.md` section 9 adds a scope-limited cross-document consistency preflight.
+- `project/SOURCE_ASSIMILATION_STANDARD.md` distinguishes mechanically discovered candidates from page-reviewed, evidence-verified, reconciled, importable, imported and unresolved evidence states.
+- `project/START_HERE.md` now correctly states that autonomous work includes PR creation, CI repair and readiness review, but every merge waits for explicit Project Owner approval.
+- PR #959's explicit-approval safeguard remains canonical and active. Green CI never authorizes a merge. No branch protection or required-check setting was changed.
+
+**Canonical package state (re-read from `project/state.json` on main):** phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` is complete; next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` is planned. Continue only when exact source-page verification and current-master gap reconciliation are available. Reuse page-17–20 evidence; do not duplicate the 15 page-20 observations or existing cargo/dimension observations. Preserve the page-13/page-18 roof-rail conflict and unresolved 1853 mm width/mirror-state semantics.
+
+**Open blocked PR #939:** `ci/price-history-legacy-report-freshness-20261129`, URL https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/939. Keep it open and unmerged. Recorded head `f7c5666bd28c205cf87c8759b38bfe5f1990b40e`; recorded base `c59e0733d26e7982e10a4266012b4b71a1f9098c` predates current main. Its Python 3.14 Quality failure is a real Duster JSON-versus-canonical-generator freshness mismatch. Do not weaken/skip the check. Resume only when data-analysis capability is available: regenerate paired JSON and Markdown through the canonical generator, inspect the complete diff, update the branch to current main, and require all six checks on the final exact head. No merge without separate explicit owner approval.
+
+**Repository-level setting discrepancy — observed, not changed:** the live GitHub repository metadata response returned `allow_update_branch=true`. `project/REPOSITORY_GOVERNANCE.md` records the owner-confirmed baseline as **Allow update branch disabled** (false), and `START_HERE.md` repeats that owner-confirmed value. These are repository-level merge settings, not the `main` branch-protection option **Require branches to be up to date before merging**. The six required checks and the owner-confirmed branch-protection freshness requirement remain unchanged. The live metadata observation conflicts with the recorded owner baseline; do not toggle the setting or rewrite the owner-confirmed baseline based on this single metadata read. Leave it explicitly unresolved pending owner confirmation/read-only authoritative verification. No settings were changed during this checkpoint.
+
+**Execution constraints and unfinished operations:** GitHub-first only; no local repository synchronization, Git Bash, terminal or TinyFish; do not change branch protection or required checks; never merge automatically. The active data-analysis restriction remains in force. ZIP byte comparison, canonical Duster report regeneration/diff review and visual Stepway PDF inspection remain unfinished. Do not use another executor to evade the restriction or claim these tasks completed.
+
+**Next action:** retain PR #939 as blocked; proceed with safe text-only repository work only. Resume Duster regeneration and Stepway evidence reconciliation when the required analysis capability is explicitly available. For any future PR, require all six checks on the exact final head and wait for the Project Owner's explicit merge instruction.
