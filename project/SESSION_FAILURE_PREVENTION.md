@@ -76,3 +76,17 @@ Every repair or preventive package should record:
 - any still-blocked operation and why it remains blocked.
 
 A safeguard is not complete merely because it was described in chat. It is complete only when its repository implementation, tests/CI enforcement and durable checkpoint are verified.
+
+## 9. Cross-document consistency preflight
+
+Before starting a governed package, changing repository policy, or declaring a milestone ready, perform a scope-limited consistency pass across the documents that govern that work. This is a review gate, not a reason to repeat the full repository audit.
+
+1. Read canonical `project/state.json` and identify the current/next package, autonomy policy, execution restrictions and required checks. Treat generated summaries and session notes as explanatory snapshots, never as competing canonical state.
+2. Compare the applicable instructions in `START_HERE.md`, `AUTONOMOUS_MAINTAINER.md`, `AI_WORKING_AGREEMENT.md`, `WORKFLOW_PROFILES.md`, this file and the relevant domain standard. Include any document named by the active package.
+3. Search for direct contradictions in operational verbs and permissions, especially: merge/approval, branch protection, check bypass, source priority, import authorization, generated-file editing, execution tools and claims of completion. A newer explicit owner instruction governs immediate action, but the stale repository instruction must be corrected in the same bounded documentation package.
+4. Check generated documents by their declared generator/managed-block contract. Never resolve a generated-summary mismatch by hand-editing generated output; repair its source and use the canonical workflow.
+5. Record each conflict as `found → authoritative rule → corrected location → validation`. If no conflict is found, record the documents and scope checked; do not claim a repository-wide audit.
+6. Re-run this pass after changing a governing rule and inspect the complete diff for every changed document. A correction in one file does not establish that parallel instructions are consistent.
+7. Do not modify branch protection, required-check names or security settings as part of this consistency repair. Escalate a genuinely new policy decision to the Project Owner.
+
+A documentation safeguard is complete only when the changed instructions agree, generated content is refreshed through its canonical path where applicable, the resulting PR is checked on its exact final head, and the checkpoint records any remaining limitation.
