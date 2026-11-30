@@ -19,14 +19,10 @@ This document converts recurring session-level failure modes into checks that mu
 
 1. Green CI is a technical prerequisite, not user authorization. Never infer merge consent from a standing autonomy list, previous merge, PR readiness, or a generic request to continue.
 2. Require an explicit owner instruction applicable to the PR being merged. Preserve all six required checks, target freshness and conflict gates. Never bypass them or change branch protection as a shortcut.
-3. Treat the latest explicit Project Owner instruction as operationally controlling when older repository text conflicts, but do not silently leave the canonical state inconsistent.
-4. The following governance mismatch was confirmed on 2026-11-30 and remains an open repair until corrected in one validated package:
-   - `project/state.json` still includes `merge_green_pull_request` in `autonomy.allowed_operations`;
-   - `tools/project_state.py` still generates standing-authorization wording that includes green merges;
-   - `project/STATE_SUMMARY.md` consequently repeats that wording;
-   - `project/AUTONOMOUS_MAINTAINER.md` and the quality protocol already require explicit owner approval.
-5. Repair this mismatch atomically: update canonical `state.json`, update the canonical summary generator, add a regression test that rejects automatic/standing merge authorization, regenerate `STATE_SUMMARY.md` with the canonical generator, and pass state/documentation checks. Never hand-edit the generated summary or change only one of these files.
-6. Until the repair is merged, do not interpret `merge_green_pull_request` as effective authorization. Do not select or execute merge operations based on that obsolete state value.
+3. Treat the latest explicit Project Owner instruction as operationally controlling when older repository text conflicts, but record and reconcile any stale narrative documentation.
+4. **Resolved on 2026-11-30 by PR #959** (squash commit `1863a28f5b3b8c17acc995a15cb6dae899e4822b`): `merge_green_pull_request` was removed from canonical `project/state.json`; `tools/project_state.py` now rejects that operation and generates wording requiring explicit Project Owner approval; regression assertions were added to the existing contract test; and `project/STATE_SUMMARY.md` was regenerated through the canonical Baseline Repair workflow.
+5. GitHub confirmed PR #959 merged, and `main` now points to the merge commit. The six required checks passed on the exact final PR head before merge. No branch-protection setting or required-check name was changed.
+6. If this safeguard is discussed in older checkpoint/history text, treat those statements as historical snapshots superseded by PR #959. Do not reopen the resolved state/generator/test repair unless new repository evidence demonstrates a regression.
 
 ## 3. Checkpoint freshness and continuation
 
