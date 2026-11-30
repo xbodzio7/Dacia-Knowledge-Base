@@ -335,3 +335,15 @@ This section supersedes earlier PR #958 checkpoint instructions above where they
 - PR #958 has not been merged. Do not merge automatically; require the Project Owner's explicit instruction for this PR.
 - PR #939 remains open, dirty and based on stale main; Python 3.14 failed on its exact recorded head. Keep blocked pending canonical Duster JSON/Markdown regeneration and complete revalidation.
 - Next technical priority after PR #958 disposition: reconcile `merge_green_pull_request` in `state.json`, generated standing-authorization wording in `tools/project_state.py`, a regression test, and canonical regeneration of `STATE_SUMMARY.md` as one package. The data-analysis restriction still prevents ZIP byte comparison, Duster report regeneration/diff review and visual PDF inspection; do not use another executor to evade it.
+
+
+## Latest durable checkpoint — 2026-11-30 (PR #959 owner-approval safeguard)
+
+**Verified main SHA:** `0b71042b5c9f4b62529be4552faf58c60a400c90` (PR #958 merged and independently confirmed by GitHub).  
+**Active PR:** #959 — [require explicit owner approval for every PR merge](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/959).  
+**Branch:** `fix/explicit-owner-merge-authorization-20261130`.  
+**Scope:** remove `merge_green_pull_request` from canonical `project/state.json`; reject that operation in `tools/project_state.py`; change generated summary wording so green CI never authorizes a merge; add regression assertions inside the existing contract test without increasing the test count.  
+**Generated files:** `project/STATE_SUMMARY.md` is intentionally not hand-edited. Run the existing `Baseline Repair` workflow from `main` with PR number `959`; it verifies the exact open PR/head/base, applies canonical generators, and writes back only its allowlisted generated files.  
+**Validation:** at checkpoint creation, all six required checks on the then-current head were queued. The baseline-repair workflow will update the PR head and dispatch Quality and Repository Baselines for the exact resulting SHA; re-read all six required checks after that update.  
+**Merge rule:** no automatic merge. Even after all six checks pass, wait for the Project Owner's explicit approval for PR #959. Never change branch protection or required-check names.  
+**Next action:** Project Owner runs Actions → Baseline Repair → Run workflow, selects branch `main`, enters PR number `959`, and starts the workflow. Then resume by checking its run, resulting PR head, generated diff, and all six required checks.
