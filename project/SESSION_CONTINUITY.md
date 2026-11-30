@@ -420,3 +420,16 @@ This section supersedes earlier PR #958 checkpoint instructions above where they
 **Next actions:** (1) inspect PR #963 exact-head CI and repair only documentation issues if any; (2) diagnose the Jogger freshness failure on PR #962 independently; (3) after the documentation PR is reviewed and merged by explicit owner instruction, implement and test a reusable read-only PDF evidence workflow as a separate scoped PR. Continue the canonical Stepway package only when the required source-page evidence review and data-analysis capability are available.
 
 **Governance:** no automatic merge; no branch-protection or required-check changes; all six existing required checks remain mandatory on the exact final PR head. No local synchronization, Git Bash, terminal or Work/Codex.
+
+
+## 2026-11-30 — reusable PDF workflow candidate
+
+- PR #963 current work now includes `.github/workflows/reusable-pdf-source-analysis.yml`, a manually dispatched, read-only generic PDF evidence workflow.
+- Inputs: tracked repository-relative PDF path, independently known expected SHA-256, and 1-based page range (maximum 25 pages).
+- Safety: approved repository roots only; rejects path traversal, symlinks, non-PDF signatures, files over 100 MiB, SHA mismatch, invalid ranges and untracked files; Poppler 24.02.0 is checked; actions are pinned; checkout credentials are not persisted; repository permission is read-only.
+- Outputs: selected-page layout text, rendered PNGs, validation details and a provenance manifest; artifact retention 14 days. No OCR, semantic review, repository mutation or import is performed.
+- PR-triggered workflow-contract job checks required safety controls. The actual analysis job is workflow_dispatch-only.
+- Exact-head CI for the prior PR #963 head `f88b52beaa60c917da60532912c7511df659f5e9` passed all six required checks: Quality's four jobs and Repository Baselines' two jobs. New commits for the workflow invalidate that result; rerun the complete six-check matrix on the new exact head.
+- The current connector exposes workflow-run inspection and rerun but no manual workflow-dispatch action. The workflow must not be described as operationally accepted until a manual run after it is on the default branch produces a reviewed artifact.
+- Colab notebook remains unimplemented. This is a staged improvement, not completion of the full analysis-resilience objective.
+- No branch-protection changes and no PR merge were made.
