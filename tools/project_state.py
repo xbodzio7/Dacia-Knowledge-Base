@@ -180,7 +180,17 @@ def validate_state(state: Mapping[str, Any]) -> None:
             "state.autonomy.mode must equal "
             "'autonomous_until_action_required'"
         )
-    _string_list(autonomy, "allowed_operations", "state.autonomy")
+    allowed_operations = _string_list(
+        autonomy,
+        "allowed_operations",
+        "state.autonomy",
+    )
+    if "merge_green_pull_request" in allowed_operations:
+        raise StateError(
+            "state.autonomy.allowed_operations must never authorize "
+            "Pull Request merges; explicit Project Owner approval is required "
+            "for each PR"
+        )
     _string_list(autonomy, "stop_conditions", "state.autonomy")
     action_fields = _string_list(
         autonomy,
@@ -384,9 +394,11 @@ def render_summary(state: Mapping[str, Any]) -> str:
         "",
         (
             "Standing authorization covers package branches, manifest-scoped "
-            "edits, tests and quality, package commits, pushes, Pull Requests, "
-            "in-scope CI repairs, green merges, state updates and generated "
-            "documentation."
+            "edits, tests and quality, package commits, pushes, Pull Request "
+            "creation and updates, in-scope CI repairs, state updates and "
+            "generated documentation. Every Pull Request merge requires the "
+            "Project Owner's explicit approval for that specific PR; green "
+            "checks alone never authorize a merge."
         ),
         "",
         (
