@@ -110,7 +110,7 @@ The Project Owner confirmed on 2026-11-20 that the `main` branch protection rule
 5. `Python 3.13`
 6. `Python 3.14`
 
-The setting **Require branches to be up to date before merging** is disabled. This is the owner-confirmed protection setting from the 2026-11-26 screenshot. The required Quality workflow independently rejects a PR branch that is behind the current target branch, so exact branch freshness remains a CI requirement even though GitHub branch protection does not require it. This is a durable, owner-confirmed repository fact. Do not ask the Project Owner to reconfirm it in future sessions merely because the current GitHub connector cannot inspect the setting (including a 403 response). Verify the six checks and branch freshness on each exact PR head as usual. Reconfirm with the Project Owner only if concrete evidence indicates that the protection rule has changed; otherwise, any available API re-check should be silent.
+The setting **Require branches to be up to date before merging** is enabled (owner-confirmed 2026-11-20). A later 2026-11-26 screenshot review initially appeared to suggest otherwise, but the follow-up correction established that the false value referred to the separate repository-level **Allow update branch** option, not the `main` branch-protection rule. Keep these settings distinct: branch protection requires PR branches to be up to date before merge; repository-level **Allow update branch** was confirmed false. The Quality workflow independently validates target freshness as defense in depth. Do not ask the Project Owner to reconfirm or alter either setting. If API access returns 403, retain this owner-confirmed baseline rather than infer a change. Verify all six checks and exact-head freshness as usual.
 
 ---
 
