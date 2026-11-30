@@ -364,3 +364,22 @@ This section supersedes earlier PR #958 checkpoint instructions above where they
 **Execution constraints and unfinished operations:** GitHub-first only; no local repository synchronization, Git Bash, terminal, Work/Codex or TinyFish; do not change main branch protection or required checks; never merge automatically. Data-analysis functionality remains unavailable. ZIP byte-for-byte comparison, Duster report regeneration/diff review and visual inspection of the Stepway PDF remain unfinished. Do not use another executor to evade the restriction or claim these tasks completed.
 
 **Next action:** retain PR #939 as blocked; continue safe text-only GitHub review and documentation maintenance. Resume canonical Duster regeneration only when data-analysis capability is explicitly available; then return to the Stepway residual package.
+
+## Preventive safeguards checkpoint — 2026-11-30
+
+**Purpose:** preserve the new controls introduced after the cross-document and source-inventory audit. This is a documentation checkpoint; it does not claim that runtime tests, PDF inspection, report regeneration or byte-level artifact verification were performed.
+
+**Repository baseline:** `main` base SHA `1863a28f5b3b8c17acc995a15cb6dae899e4822b`. Documentation branch: `docs/reconcile-post-959-project-checkpoint-20261130`, associated PR #960. Immediately before this checkpoint update, the branch included commits `e342825d58a867c7eeec25611461bf564f160cd3` (cross-document consistency preflight) and `724fbb64a50503e988de825ccf2bd86fe14e91e6` (candidate/evidence status distinctions). This checkpoint commit itself advances the branch; always read the live PR head SHA from GitHub before interpreting CI results.
+
+**New durable controls:**
+- `project/SESSION_FAILURE_PREVENTION.md`, section 9: scope-limited cross-document consistency preflight. Compare canonical state and all applicable governance/domain instructions; explicitly resolve contradictions; inspect every changed document; never hand-edit generated output; do not alter branch protection or required checks.
+- `project/SOURCE_ASSIMILATION_STANDARD.md`, section `Candidate status is not evidence status`: distinguish `unreviewed_candidate`, `page_reviewed`, `evidence_verified`, `reconciled_existing`, `import_candidate`, `imported` and `deferred_unresolved`. Inventory counts and extracted text are navigation aids, never proof of verified or importable facts.
+- Existing exact-HEAD CI, canonical generator, stale-checkpoint, source-evidence and merge-approval safeguards remain in force; these additions do not replace them.
+
+**Validation boundary:** changes were written directly through GitHub and are documentation-only. No tests or generators were executed in this session. The active data-analysis restriction still blocks PDF visual review, Duster report regeneration/diff review and byte-for-byte artifact comparison. Do not route around that restriction.
+
+**PR #960:** keep open and unmerged. Re-read its current head and require all six required checks on that exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. Any further commit invalidates the previous exact-head validation. Even after all checks pass, wait for the Project Owner's explicit instruction; never merge automatically.
+
+**PR #939:** remains blocked by the real Duster JSON-versus-generator freshness mismatch and stale base. Do not weaken the check. Resume only when the canonical generator can be run, both JSON and Markdown outputs reviewed together, branch updated to current main, and all six checks pass on the final exact head.
+
+**Next action:** verify the final diff and current exact-head checks for PR #960; then continue only safe text-only review until the data-analysis capability is restored. Do not restart completed audits or repeat source extraction.
