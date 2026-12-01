@@ -224,8 +224,7 @@ jobs:
             "$SOURCE_PATH" "$OUTPUT_DIR/selected-pages-layout.txt" \
             2>"$OUTPUT_DIR/selected-pages-layout.stderr.txt"; then
             RANGE_EXTRACTION_STATUS=failed
-            echo "::warning::Range-wide pdftotext failed; per-page extraction will still run."
-            cat "$OUTPUT_DIR/selected-pages-layout.stderr.txt"
+            echo "::warning::Range-wide pdftotext failed; per-page extraction will still run; see the retained stderr file in the artifact."
           fi
           export RANGE_EXTRACTION_STATUS
           # The helper preserves every page independently, including empty/error outputs.
