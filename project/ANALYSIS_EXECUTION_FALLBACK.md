@@ -188,6 +188,6 @@ The implementation adds:
 - explicit empty-page, suspiciously short OCR, rendering failure, extraction failure and OCR failure records. Empty outputs are retained, never silently dropped;
 - artifact upload with `always()` so page-level failure evidence is retained even when OCR or rendering fails.
 
-The helper is `tools/dkb_pdf_source_analysis.py`; focused contract tests are in `tools/test_dkb_pdf_source_analysis.py` and run in the workflow-contract job. OCR is mechanical candidate text only. Tables, equipment symbols, footnotes, values and visual meaning still require human page review before any data import.
+The helper is `tools/dkb_pdf_source_analysis.py`; focused contract tests are in `tools/test_dkb_pdf_source_analysis.py`; they run in the workflow-contract job and in every Python version of the required Quality matrix. OCR is mechanical candidate text only. Tables, equipment symbols, footnotes, values and visual meaning still require human page review before any data import.
 
 **Acceptance status:** implementation is tracked in PR #966 on a dedicated, unmerged branch. The first workflow-contract run passed, but that run predates subsequent branch adjustments; the final focused test result and all six required checks must be re-read on the latest exact PR head. Do not describe the extension as operational until final exact-head validation passes and a manual dispatch produces an inspected artifact. The existing main branch protection and six required checks remain unchanged. No PR is merged automatically.
