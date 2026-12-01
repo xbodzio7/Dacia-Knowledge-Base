@@ -137,7 +137,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Download verified candidate
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8b0b5a5461e7c # v8
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
         with:
           name: versioned-data-product-release-candidate
           path: release-candidate
