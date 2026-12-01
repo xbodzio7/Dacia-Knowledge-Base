@@ -184,7 +184,7 @@ jobs:
             fi
             if [[ "${output}" != *"(HTTP 404)"* ]]; then
               echo "Unable to prove ${label} absence; refusing publication." >&2
-              printf '%s\\n' "${output}" >&2
+              printf '%s\n' "${output}" >&2
               exit 1
             fi
           }
