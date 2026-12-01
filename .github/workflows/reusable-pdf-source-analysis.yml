@@ -212,9 +212,17 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          # Keep the original range-wide layout extraction for compatibility.
-          pdftotext -f "$START_PAGE" -l "$END_PAGE" -layout -enc UTF-8 \
-            "$SOURCE_PATH" "$OUTPUT_DIR/selected-pages-layout.txt"
+          # Keep the original range-wide layout extraction for compatibility, but
+          # do not let its form-feed/trailing-blank behavior block per-page outputs.
+          RANGE_EXTRACTION_STATUS=success
+          if ! pdftotext -f "$START_PAGE" -l "$END_PAGE" -layout -enc UTF-8 \
+            "$SOURCE_PATH" "$OUTPUT_DIR/selected-pages-layout.txt" \
+            2>"$OUTPUT_DIR/selected-pages-layout.stderr.txt"; then
+            RANGE_EXTRACTION_STATUS=failed
+            echo "::warning::Range-wide pdftotext failed; per-page extraction will still run."
+            cat "$OUTPUT_DIR/selected-pages-layout.stderr.txt"
+          fi
+          export RANGE_EXTRACTION_STATUS
           # The helper preserves every page independently, including empty/error outputs.
           python tools/dkb_pdf_source_analysis.py \
             --source "$SOURCE_PATH" \
