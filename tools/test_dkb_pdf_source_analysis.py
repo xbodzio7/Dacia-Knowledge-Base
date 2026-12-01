@@ -15,9 +15,10 @@ from tools.dkb_pdf_source_analysis import analyze_pages
 
 
 class PdfAnalysisRunner:
-    def __init__(self, fail_ocr_pages=(), fail_render_pages=()):
+    def __init__(self, fail_ocr_pages=(), fail_render_pages=(), fail_extraction_pages=()):
         self.fail_ocr_pages = set(fail_ocr_pages)
         self.fail_render_pages = set(fail_render_pages)
+        self.fail_extraction_pages = set(fail_extraction_pages)
 
     def __call__(self, command, **kwargs):
         command = list(command)
@@ -30,9 +31,11 @@ class PdfAnalysisRunner:
             return subprocess.CompletedProcess(command, 0, stdout="List of available languages (2):\neng\npol\n", stderr="")
         if command[0] == "pdftotext":
             page = int(command[command.index("-f") + 1])
+            if page in self.fail_extraction_pages:
+                return subprocess.CompletedProcess(command, 1, stdout="", stderr="extraction failure")
             target = Path(command[-1])
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(("Extracted source text " * 8) if page == 1 else "", encoding="utf-8")
+            target.write_text(("Equipment table\\nFeature | Essential | Expression\\n" + ("Extracted source text " * 8)) if page == 1 else "", encoding="utf-8")
             return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
         if command[0] == "pdftoppm":
             page = int(command[command.index("-f") + 1])
@@ -67,6 +70,7 @@ class PdfSourceAnalysisTests(unittest.TestCase):
             self.assertTrue((output / "pages/page-001.png").is_file())
             self.assertTrue((output / "pages/page-001-extracted.txt").is_file())
             self.assertTrue((output / "pages/page-001-ocr.txt").is_file())
+            self.assertIn("Feature | Essential | Expression", (output / "pages/page-001-extracted.txt").read_text(encoding="utf-8"))
             self.assertEqual((output / "pages/page-002-extracted.txt").read_text(encoding="utf-8"), "")
             self.assertEqual((output / "pages/page-002-ocr.txt").read_text(encoding="utf-8"), "")
             self.assertIn("both_text_outputs_empty", manifest["pages"][1]["warnings"])
@@ -107,8 +111,26 @@ class PdfSourceAnalysisTests(unittest.TestCase):
             page = manifest["pages"][0]
             self.assertEqual(page["render_status"], "failed")
             self.assertEqual(page["ocr_status"], "skipped_no_image")
+            self.assertFalse(manifest["page_count_complete"])
             self.assertTrue((output / page["ocr_text_file"]).is_file())
             self.assertTrue((output / page["render_stderr_file"]).is_file())
+
+    def test_extraction_failure_is_recorded_and_keeps_empty_text_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source.pdf"
+            source.write_bytes(b"%PDF-fake")
+            output = root / "output"
+            manifest, status = analyze_pages(
+                source, output, 1, 1, runner=PdfAnalysisRunner(fail_extraction_pages={1})
+            )
+
+            self.assertEqual(status, 1)
+            page = manifest["pages"][0]
+            self.assertEqual(page["extraction_status"], "failed")
+            self.assertTrue((output / page["extracted_text_file"]).is_file())
+            self.assertTrue((output / page["extraction_stderr_file"]).is_file())
+            self.assertIn("page 1: text extraction", manifest["failed_operations"])
 
 
 if __name__ == "__main__":
