@@ -173,7 +173,7 @@ def analyze_pages(
 
         record = {
             "page_number": page_number,
-            "image_file": image_path.relative_to(output_dir).as_posix() if image_path.exists() else None,
+            "image_file": image_path.relative_to(output_dir).as_posix() if render_status == "success" else None,
             "extracted_text_file": extracted_path.relative_to(output_dir).as_posix(),
             "ocr_text_file": ocr_path.relative_to(output_dir).as_posix(),
             "extraction_stderr_file": extraction_error_path.relative_to(output_dir).as_posix() if extraction_error_path.exists() else None,
@@ -189,10 +189,16 @@ def analyze_pages(
         page_results.append(record)
 
         print(f"===== PAGE {page_number:03d} / TEXT EXTRACTION ({extraction_status}) BEGIN =====", flush=True)
+        extraction_token = f"dkb_extract_{page_number}_{os.environ.get('RUN_ID', 'local')}"
+        print(f"::stop-commands::{extraction_token}", flush=True)
         print(extracted_text if extracted_text else "[EMPTY TEXT EXTRACTION]", flush=True)
+        print(f"::{extraction_token}::", flush=True)
         print(f"===== PAGE {page_number:03d} / TEXT EXTRACTION END =====", flush=True)
         print(f"===== PAGE {page_number:03d} / OCR {OCR_LANGUAGES} ({ocr_status}) BEGIN =====", flush=True)
+        ocr_token = f"dkb_ocr_{page_number}_{os.environ.get('RUN_ID', 'local')}"
+        print(f"::stop-commands::{ocr_token}", flush=True)
         print(ocr_text if ocr_text else "[EMPTY OCR OUTPUT]", flush=True)
+        print(f"::{ocr_token}::", flush=True)
         print(f"===== PAGE {page_number:03d} / OCR END =====", flush=True)
         if warnings:
             print(f"PAGE {page_number:03d} WARNINGS: {', '.join(warnings)}", flush=True)
