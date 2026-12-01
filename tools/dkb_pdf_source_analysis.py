@@ -207,12 +207,18 @@ def analyze_pages(
         print(f"===== PAGE {page_number:03d} / OCR END =====", flush=True)
         if warnings:
             print(f"PAGE {page_number:03d} WARNINGS: {', '.join(warnings)}", flush=True)
-        if extraction_stderr.strip():
-            print(f"PAGE {page_number:03d} EXTRACTION STDERR: {extraction_stderr}", flush=True)
-        if render_stderr.strip():
-            print(f"PAGE {page_number:03d} RENDER STDERR: {render_stderr}", flush=True)
-        if ocr_stderr.strip():
-            print(f"PAGE {page_number:03d} OCR STDERR: {ocr_stderr}", flush=True)
+        for error_label, error_text in (
+            ("EXTRACTION STDERR", extraction_stderr),
+            ("RENDER STDERR", render_stderr),
+            ("OCR STDERR", ocr_stderr),
+        ):
+            if error_text.strip():
+                error_token = f"dkb_error_{page_number}_{error_label.split()[0].lower()}_{os.environ.get('RUN_ID', 'local')}"
+                print(f"PAGE {page_number:03d} {error_label} BEGIN", flush=True)
+                print(f"::stop-commands::{error_token}", flush=True)
+                print(error_text, flush=True)
+                print(f"::{error_token}::", flush=True)
+                print(f"PAGE {page_number:03d} {error_label} END", flush=True)
 
     rendered_count = sum(1 for item in page_results if item["image_file"])
     extracted_file_count = sum(1 for item in page_results if Path(output_dir / item["extracted_text_file"]).is_file())
