@@ -70,6 +70,7 @@ jobs:
           grep -Fq "page_count_complete" "tools/dkb_pdf_source_analysis.py"
           grep -Fq "python tools/test_dkb_pdf_source_analysis.py" ".github/workflows/quality.yml"
           grep -Fq "if: always()" "$workflow"
+          ! grep -Fq 'cat "$OUTPUT_DIR/selected-pages-layout.stderr.txt"' "$workflow"
           grep -Fq "retention-days: 14" "$workflow"
           python tools/test_dkb_pdf_source_analysis.py -v
           python - <<'PY'
