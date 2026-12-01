@@ -168,8 +168,13 @@ def analyze_pages(
             warnings.append("both_text_outputs_empty")
         if len(extracted_text.strip()) >= SHORT_OCR_SOURCE_THRESHOLD and len(ocr_text.strip()) < MIN_SUSPICIOUS_OCR_CHARS:
             warnings.append("ocr_suspiciously_short")
-        if "\ufffd" in extracted_text or "\ufffd" in ocr_text:
-            warnings.append("replacement_character_detected")
+        combined_text = extracted_text + ocr_text
+        replacement_count = combined_text.count("\ufffd")
+        if replacement_count >= 3 or (combined_text and replacement_count / len(combined_text) >= 0.01):
+            warnings.append("high_replacement_character_ratio")
+        control_count = sum(1 for char in combined_text if ord(char) < 32 and char not in "\\n\\r\\t\\f")
+        if control_count >= 3 or (combined_text and control_count / len(combined_text) >= 0.01):
+            warnings.append("unexpected_control_characters")
 
         record = {
             "page_number": page_number,
@@ -210,8 +215,10 @@ def analyze_pages(
             print(f"PAGE {page_number:03d} OCR STDERR: {ocr_stderr}", flush=True)
 
     rendered_count = sum(1 for item in page_results if item["image_file"])
-    extracted_count = sum(1 for item in page_results if Path(output_dir / item["extracted_text_file"]).is_file())
-    ocr_count = sum(1 for item in page_results if Path(output_dir / item["ocr_text_file"]).is_file())
+    extracted_file_count = sum(1 for item in page_results if Path(output_dir / item["extracted_text_file"]).is_file())
+    ocr_file_count = sum(1 for item in page_results if Path(output_dir / item["ocr_text_file"]).is_file())
+    extracted_count = sum(1 for item in page_results if item["extraction_status"] in {"success", "empty"})
+    ocr_count = sum(1 for item in page_results if item["ocr_status"] in {"success", "empty"})
     languages = _language_list(runner)
     required_languages_available = set(OCR_LANGUAGES.split("+")).issubset(set(languages))
     if not required_languages_available:
@@ -229,9 +236,11 @@ def analyze_pages(
         "workflow_run_attempt": os.environ.get("RUN_ATTEMPT"),
         "expected_page_count": expected_count,
         "extracted_page_count": extracted_count,
+        "extracted_output_file_count": extracted_file_count,
         "rendered_page_count": rendered_count,
-        "ocr_output_page_count": ocr_count,
-        "page_count_complete": len(page_results) == expected_count and extracted_count == expected_count and rendered_count == expected_count and ocr_count == expected_count,
+        "ocr_page_count": ocr_count,
+        "ocr_output_file_count": ocr_file_count,
+        "page_count_complete": len(page_results) == expected_count and extracted_file_count == expected_count and rendered_count == expected_count and ocr_file_count == expected_count,
         "page_range": {"start": start_page, "end": end_page},
         "selected_page_range": {"start": start_page, "end": end_page},
         "range_wide_extraction_status": os.environ.get("RANGE_EXTRACTION_STATUS", "not_recorded"),
