@@ -403,29 +403,42 @@ This section supersedes earlier PR #958 checkpoint instructions above where they
 **Next action:** retain PR #939 as blocked; proceed with safe text-only repository work only. Resume Duster regeneration and Stepway evidence reconciliation when the required analysis capability is explicitly available. For any future PR, require all six checks on the exact final head and wait for the Project Owner's explicit merge instruction.
 
 
-## Latest durable checkpoint — 2026-11-30 (analysis execution fallback PR #963)
+## Latest durable checkpoint — 2026-12-01 (PR #962 Jogger freshness repair)
 
-**Verified default branch:** `main` at `1800e92c08966c171e7809db175cf01231d5190c`. The canonical `project/state.json` on that SHA records phase `Dacia Official Brochure Assimilation`, current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` complete, and next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` planned. Its recorded baseline is 2,056 tests, 48 master CSV files, 23,505 rows, 8,968 configuration values, 238 import specs, 472 ranges, 28 range import specs, 10,399 availability records, 417 attributes and 30 categories; these are repository-recorded counts, not a fresh execution.
+**Canonical main:** `main` currently points to `07d87c21d2019445c363d232c18732568a781b76`. PR #963 (analysis execution fallback) and PR #964 (PDF workflow continuation checkpoint) have been squash-merged. Their changes are part of main. Main branch protection and its six required checks remain unchanged.
 
-**New analysis fallback documentation:** PR #963 — https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/963, branch `docs/analysis-execution-fallback-20261130`. The PR adds `project/ANALYSIS_EXECUTION_FALLBACK.md`, links it in `project/START_HERE.md`, and documents the current GitHub Actions Quality workflow, the narrowly scoped Jogger page-3 PDF renderer, exact-run/artifact provenance, and a future Colab adapter. It initially documented the missing generic PDF workflow; the latest PR update now adds a candidate reusable workflow at `.github/workflows/reusable-pdf-source-analysis.yml`. A candidate Colab notebook now exists at `notebooks/dkb_pdf_analysis_fallback.ipynb`; it has not yet been executed in Colab or validated against a real PDF. This PR now includes one workflow plus the fallback documentation and continuity updates; it still changes no source/master data, report payloads, branch protection or required checks. On exact head `d9063c9e39a3d716561fccfda29a84874180b9fe`, Quality run `46506604346` passed all four jobs (Python 3.10, Python 3.13, Python 3.14 and Package workflow / Windows); Repository Baselines run `46506604208` passed both required checks (Generated documentation / documentation-baseline --check and Repository state / project-state --check). Thus all six required checks passed on that exact head. PR remains open and unmerged; any new commit invalidates this validation and requires a fresh complete exact-head matrix. Do not merge without a separate explicit Project Owner instruction.
+**Active repair:** PR #962 — https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/962
+Branch: `ci/legacy-price-history-freshness-repair-20261130`.
 
-**Current independent CI issue:** PR #962 — https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/962 — remains open and unmerged on head `9371934259f8895fb6fb9dc42bf9f791a0c7e16e`, based on `1800e92c08966c171e7809db175cf01231d5190c`. Quality run `46503071279` completed with failure in Python 3.14 at `python tools/jogger_catalogue_price_history.py --check`: `HistoryError: JSON history report is missing or stale`. The other Python jobs and Windows package job passed; Repository Baselines run `46503070402` passed both required documentation/state checks. Do not transfer these results to another SHA, weaken the freshness check or hand-edit generated reports. Diagnose and repair through the canonical Jogger generator on its own PR.
+The branch originally failed the Python 3.14 Quality job because the tracked Jogger JSON price-history report was stale. The canonical source registry already contained the correct historical CDN reference:
+`https://cdn.group.renault.com/dac/pl/pdf/cenniki/jogger-price.pdf.asset.pdf/f5cdbd7878.pdf`
 
-**Analysis execution facts verified on main:** `.github/workflows/quality.yml` supports manual `workflow_dispatch`, installs and verifies Poppler 24.02.0 in Python 3.14, and uploads build/diagnostic artifacts. The Stepway-specific `.github/workflows/sandero-stepway-brochure-inventory.yml` extracts and renders all 21 pages of the registered Stepway brochure; `.github/workflows/residual-review-bundle.yml` creates bundles for canonical `residual_review` packages; and the Jogger historical renderer handles only page 3 of its named PDF. A reusable read-only PDF workflow is now proposed in PR #963; it accepts a tracked PDF path, expected SHA-256 and a maximum 25-page range, then produces text, PNGs and a provenance manifest. It has not yet been manually dispatched or accepted as operational. A candidate Colab notebook is included in PR #963, but no real Colab run has been observed; it is not yet operationally accepted. Follow `project/ANALYSIS_EXECUTION_FALLBACK.md`; do not claim a workflow was dispatched unless a run ID and exact SHA are available.
+The archived source PDF and its SHA-256 were not changed. The canonical generator `tools/jogger_catalogue_price_history.py` was used to regenerate the reports. It generated 22 events. The Markdown report required no changes; the JSON report required exactly one change, replacing the obsolete `https://www.dacia.pl/cenniki.html` reference with the canonical historical CDN URL. No source registry or source PDF was modified.
 
-**Next actions:** (1) validate the candidate reusable PDF workflow in PR #963 on its new exact head; (2) after it reaches the default branch by explicit owner-authorized merge, manually dispatch it against a known archived PDF using its independently verified SHA-256 and review the artifact; (3) implement the Colab adapter against the same manifest/output contract; (4) diagnose the Jogger freshness failure on PR #962 independently. Continue the canonical Stepway package only when the required source-page evidence review and data-analysis capability are available.
+**Local validation completed in GitHub Codespaces:**
+- Python 3.14.2.
+- `python tools/jogger_catalogue_price_history.py` — generated 22 events.
+- `python tools/jogger_catalogue_price_history.py --check` — PASS.
+- `python -m unittest -v tests.test_jogger_catalogue_price_history` — PASS (1 test).
+- `git diff --check` — PASS.
+- The reviewed change was limited to `reports/price_history/jogger_catalogue_price_history_2026.json`, one line changed.
 
-**Governance:** no automatic merge; no branch-protection or required-check changes; all six existing required checks remain mandatory on the exact final PR head. No local synchronization, Git Bash, terminal or Work/Codex.
+**Repair commit:** `31a6d4cb5b0924c886482cc3e075fc8eb54d643d`
+Message: `fix: regenerate Jogger catalogue price history report`.
+The commit was pushed successfully to the PR #962 branch.
 
+**Current integration operation:** the PR branch was behind main by two commits (`4db46b5f` and `07d87c21`). A normal merge of `origin/main` into the PR branch was started to bring it up to date without rewriting its history. Git reported a content conflict in `project/SESSION_CONTINUITY.md`; this checkpoint is the conflict-resolution replacement. The merge has not yet been committed or pushed. After resolving the file, verify that no conflict markers remain, inspect the staged merge result, and complete the merge commit. Do not discard the Jogger repair commit.
 
-## 2026-11-30 — reusable PDF workflow candidate
+**CI status:** the previous Quality failure was observed on the old PR head `9371934259f8895fb6fb9dc42bf9f791a0c7e16e`. The new Jogger repair commit has passed the local generator check and dedicated unit test, but no GitHub CI result has yet been verified for the updated branch. All six required checks must pass on the exact final PR head:
+1. Python 3.10
+2. Python 3.13
+3. Python 3.14
+4. Package workflow / Windows
+5. Generated documentation / documentation-baseline --check
+6. Repository state / project-state --check
 
-- PR #963 current work now includes `.github/workflows/reusable-pdf-source-analysis.yml`, a manually dispatched, read-only generic PDF evidence workflow.
-- Inputs: tracked repository-relative PDF path, independently known expected SHA-256, and 1-based page range (maximum 25 pages).
-- Safety: approved repository roots only; rejects path traversal, symlinks, non-PDF signatures, files over 100 MiB, SHA mismatch, invalid ranges and untracked files; Poppler 24.02.0 is checked; actions are pinned; checkout credentials are not persisted; repository permission is read-only.
-- Outputs: selected-page layout text, rendered PNGs, validation details and a provenance manifest; artifact retention 14 days. No OCR, semantic review, repository mutation or import is performed.
-- PR-triggered workflow-contract job checks required safety controls. The actual analysis job is workflow_dispatch-only.
-- Exact-head CI for the prior PR #963 head `f88b52beaa60c917da60532912c7511df659f5e9` passed all six required checks: Quality's four jobs and Repository Baselines' two jobs. New commits for the workflow invalidate that result; rerun the complete six-check matrix on the new exact head.
-- The current connector exposes workflow-run inspection and rerun but no manual workflow-dispatch action. The workflow must not be described as operationally accepted until a manual run after it is on the default branch produces a reviewed artifact.
-- Candidate Colab notebook `notebooks/dkb_pdf_analysis_fallback.ipynb` now downloads public source bytes from an exact commit, verifies SHA-256, extracts/renders a bounded range and creates a provenance ZIP. It uses pinned `requests==2.32.3` and `PyMuPDF==1.24.14`; no token, GitHub write, push or import. The notebook has not been executed in Colab; structural contract validation is being added to the PR workflow. This is not yet an operationally tested fallback.
-- No branch-protection changes and no PR merge were made.
+Do not weaken, skip or change any required check. Do not change main branch protection. Do not merge PR #962 without a separate explicit Project Owner instruction.
+
+**Canonical project state:** `project/state.json` remains authoritative for package selection. The next planned package is `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001`. Reuse existing page-17–20 evidence, exclude the 15 page-20 imports and existing cargo/dimension observations, preserve the page-13/page-18 roof-rail conflict, and do not infer unresolved 1853 mm width semantics.
+
+**Governance:** GitHub-first workflow. Use Codespaces only for operations requiring an execution environment. Do not hand-edit generated reports, re-download historical PDFs unnecessarily, claim tests or CI passed without evidence, or merge PRs automatically. Keep durable project documentation synchronized with verified repository state.

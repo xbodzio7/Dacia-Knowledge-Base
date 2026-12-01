@@ -118,6 +118,11 @@ The missing-data analysis is now registered as a current report. Its generator f
 
 Do **not** register `configuration_gap_evidence.json` or `configuration_gap_resolution_plan.json` as generated reports: on `main` these are versioned review/plan specifications consumed by their generators. The evidence and resolution-plan commands emit optional JSON/Markdown exports only when the caller supplies output paths; those exports are not currently committed repository artifacts. They are inputs/specifications and must retain their reviewed semantics.
 
+
+Three older catalogue-price history reports are intentionally not yet in the provenance registry: `reports/price_history/bigster_catalogue_price_history_2026.{json,md}`, `duster_catalogue_price_history_2026.{json,md}` and `jogger_catalogue_price_history_2026.{json,md}`. Their generators already provide deterministic `--check` modes, but their payloads do not yet carry the required `report_metadata` fingerprints and review provenance. Until each family is upgraded and independently reviewed, Quality must run each existing `--check` on Python 3.14. This is a bounded freshness guard, not a substitute for registry provenance or report-impact dependency tracking. Do not mark these reports as registry-covered until that contract exists.
+
+The first CI enforcement attempt exposed a pre-existing Duster report mismatch. The canonical generator's JSON wording must remain aligned with the reviewed tracked JSON, and both JSON and Markdown outputs must continue to be checked together. Do not weaken or skip the check. The canonical generator should produce the tracked pair deterministically; review any future output change as a paired artifact change, not by manually editing generated files.
+
 The next technical package should inventory the remaining report-producing generators and outputs, classify them as live, historical, reviewed specifications or exports, and register only those repository artifacts whose input dependencies and scope have been verified. Extend regression coverage to each family; do not register caller-supplied exports or reviewed specifications as generated reports. Do not invent input dependencies or regenerate unrelated outputs.
 
 The next protection work is coverage expansion and gap closure, not duplicating the existing checker:
