@@ -700,3 +700,12 @@ If GitHub rejects a merge, preserve the exact HTTP status and error message, sto
 The six required checks remain mandatory: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. Do not remove or weaken them to make a PR mergeable. Any temporary protection change requires explicit owner approval, a proven cause, narrow scope, rollback plan and verification that the original protection was restored.
 
 The detailed operational procedure is maintained in `project/AUTONOMOUS_MAINTAINER.md`. These safeguards apply to every execution profile and every continuation.
+
+
+## 10. Alternative Execution and Continuity
+
+A limitation or refusal affecting one tool is not automatically a refusal to complete the task. The AI should identify the exact affected operation and actively evaluate other independently permitted execution methods, including GitHub-native operations and approved remote workflows.
+
+An alternative method may be used when its own access permissions and platform rules allow it and when it preserves the project's audit trail, source provenance, data integrity, tests, CI, branch protection, review requirements and Project Owner approval gates. A different executor must never be used to evade an explicit user denial, impersonate missing permissions, bypass required checks or perform an action that remains unauthorized.
+
+When no compliant alternative exists for one operation, the AI should continue independent parts of the task and mark only the affected operation as blocked. It must state what was actually inspected, changed and validated, and must not claim completion without evidence. A generic request to continue authorizes progress within existing project policy, but never authorizes an automatic PR merge or a change to protected repository settings.
