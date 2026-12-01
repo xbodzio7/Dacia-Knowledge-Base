@@ -1,0 +1,114 @@
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.dkb_pdf_source_analysis import analyze_pages
+
+
+class PdfAnalysisRunner:
+    def __init__(self, fail_ocr_pages=(), fail_render_pages=()):
+        self.fail_ocr_pages = set(fail_ocr_pages)
+        self.fail_render_pages = set(fail_render_pages)
+
+    def __call__(self, command, **kwargs):
+        command = list(command)
+        if command[0] in {"pdftotext", "pdfinfo", "pdftoppm"} and "-v" in command:
+            name = command[0]
+            return subprocess.CompletedProcess(command, 0, stdout="", stderr=f"{name} version 24.02.0")
+        if command[0] == "tesseract" and command[1:] == ["--version"]:
+            return subprocess.CompletedProcess(command, 0, stdout="tesseract 5.3.4", stderr="")
+        if command[0] == "tesseract" and command[1:] == ["--list-langs"]:
+            return subprocess.CompletedProcess(command, 0, stdout="List of available languages (2):\neng\npol\n", stderr="")
+        if command[0] == "pdftotext":
+            page = int(command[command.index("-f") + 1])
+            target = Path(command[-1])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(("Extracted source text " * 8) if page == 1 else "", encoding="utf-8")
+            return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
+        if command[0] == "pdftoppm":
+            page = int(command[command.index("-f") + 1])
+            if page in self.fail_render_pages:
+                return subprocess.CompletedProcess(command, 1, stdout="", stderr="render failure")
+            target = Path(command[-1]).with_suffix(".png")
+            target.write_bytes(b"fake-png")
+            return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
+        if command[0] == "tesseract":
+            image_path = Path(command[1])
+            page = int(image_path.stem.split("-")[1])
+            if page in self.fail_ocr_pages:
+                return subprocess.CompletedProcess(command, 1, stdout="", stderr="ocr failure")
+            return subprocess.CompletedProcess(command, 0, stdout="Recognized OCR text" if page == 1 else "", stderr="")
+        raise AssertionError(f"Unexpected command: {command}")
+
+
+class PdfSourceAnalysisTests(unittest.TestCase):
+    def test_keeps_separate_per_page_outputs_including_empty_page(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source.pdf"
+            source.write_bytes(b"%PDF-fake")
+            output = root / "output"
+            manifest, status = analyze_pages(source, output, 1, 2, runner=PdfAnalysisRunner())
+
+            self.assertEqual(status, 0)
+            self.assertEqual(manifest["expected_page_count"], 2)
+            self.assertEqual(manifest["extracted_page_count"], 2)
+            self.assertEqual(manifest["rendered_page_count"], 2)
+            self.assertEqual(manifest["ocr_output_page_count"], 2)
+            self.assertTrue((output / "pages/page-001.png").is_file())
+            self.assertTrue((output / "pages/page-001-extracted.txt").is_file())
+            self.assertTrue((output / "pages/page-001-ocr.txt").is_file())
+            self.assertEqual((output / "pages/page-002-extracted.txt").read_text(encoding="utf-8"), "")
+            self.assertEqual((output / "pages/page-002-ocr.txt").read_text(encoding="utf-8"), "")
+            self.assertIn("both_text_outputs_empty", manifest["pages"][1]["warnings"])
+            self.assertEqual(manifest["ocr"]["languages"], ["pol", "eng"])
+            self.assertEqual(manifest["ocr"]["version"], "tesseract 5.3.4")
+            saved = json.loads((output / "analysis-manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(saved["schema_version"], 2)
+
+    def test_ocr_failure_is_recorded_and_does_not_drop_page_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source.pdf"
+            source.write_bytes(b"%PDF-fake")
+            output = root / "output"
+            manifest, status = analyze_pages(
+                source, output, 1, 1, runner=PdfAnalysisRunner(fail_ocr_pages={1})
+            )
+
+            self.assertEqual(status, 1)
+            page = manifest["pages"][0]
+            self.assertEqual(page["ocr_status"], "failed")
+            self.assertTrue((output / page["ocr_text_file"]).is_file())
+            self.assertTrue((output / page["ocr_stderr_file"]).is_file())
+            self.assertIn("page 1: OCR", manifest["failed_operations"])
+
+    def test_render_failure_is_recorded_and_ocr_is_explicitly_skipped(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source.pdf"
+            source.write_bytes(b"%PDF-fake")
+            output = root / "output"
+            manifest, status = analyze_pages(
+                source, output, 1, 1, runner=PdfAnalysisRunner(fail_render_pages={1})
+            )
+
+            self.assertEqual(status, 1)
+            page = manifest["pages"][0]
+            self.assertEqual(page["render_status"], "failed")
+            self.assertEqual(page["ocr_status"], "skipped_no_image")
+            self.assertTrue((output / page["ocr_text_file"]).is_file())
+            self.assertTrue((output / page["render_stderr_file"]).is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()
