@@ -32,17 +32,17 @@ class DataProductReleaseContractTests(unittest.TestCase):
         text = (
             REPOSITORY / ".github" / "workflows" / "data-product-release.yml"
         ).read_text(encoding="utf-8")
-        self.assertIn("  pull_request:\\n", text)
-        self.assertIn("  workflow_dispatch:\\n", text)
-        self.assertNotIn("\\n  push:\\n", text)
-        self.assertNotIn("\\n  schedule:\\n", text)
-        self.assertIn("permissions:\\n  contents: read\\n", text)
+        self.assertIn("  pull_request:\n", text)
+        self.assertIn("  workflow_dispatch:\n", text)
+        self.assertNotIn("\n  push:\n", text)
+        self.assertNotIn("\n  schedule:\n", text)
+        self.assertIn("permissions:\n  contents: read\n", text)
         self.assertIn(
-            "  publish-release:\\n"
+            "  publish-release:\n"
             "    if: github.event_name == 'workflow_dispatch'",
             text,
         )
-        self.assertIn("    permissions:\\n      contents: write\\n", text)
+        self.assertIn("    permissions:\n      contents: write\n", text)
         self.assertIn('if [[ "${GITHUB_REF}" != "refs/heads/main" ]]', text)
         self.assertIn("Reject existing tag or release", text)
         self.assertIn('if [[ "${output}" != *"(HTTP 404)"* ]]', text)
