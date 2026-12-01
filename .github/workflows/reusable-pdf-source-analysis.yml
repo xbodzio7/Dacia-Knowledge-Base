@@ -61,11 +61,15 @@ jobs:
           grep -Fq "hashlib.sha256" "$workflow"
           grep -Fq "pdftotext" "$workflow"
           grep -Fq "pdftoppm" "$workflow"
-          grep -Fq "tesseract" "$workflow"
+          grep -Fq "tesseract-ocr=5.3.4-1build5" "$workflow"
+          grep -Fq "tesseract-ocr-eng=1:4.1.0-2" "$workflow"
+          grep -Fq "tesseract-ocr-pol=1:4.1.0-2" "$workflow"
+          grep -Fq "tesseract --list-langs" "$workflow"
           grep -Fq "pol+eng" "tools/dkb_pdf_source_analysis.py"
           grep -Fq "analysis-manifest.json" "tools/dkb_pdf_source_analysis.py"
           grep -Fq "page_count_complete" "tools/dkb_pdf_source_analysis.py"
           grep -Fq "python tools/test_dkb_pdf_source_analysis.py" ".github/workflows/quality.yml"
+          grep -Fq "if: always()" "$workflow"
           grep -Fq "retention-days: 14" "$workflow"
           python tools/test_dkb_pdf_source_analysis.py -v
           python - <<'PY'
