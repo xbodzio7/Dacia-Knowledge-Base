@@ -28,21 +28,21 @@ class DataProductReleaseContractTests(unittest.TestCase):
         self.assertIn("--commit-sha", completed.stdout)
         self.assertIn("--verify", completed.stdout)
 
-    def test_release_workflow_is_manual_write_and_read_only_on_prs(self) -> None:
+    def test_release_workflow_is_manual_write_and_reproducibly_verified(self) -> None:
         text = (
             REPOSITORY / ".github" / "workflows" / "data-product-release.yml"
         ).read_text(encoding="utf-8")
-        self.assertIn("  pull_request:\n", text)
-        self.assertIn("  workflow_dispatch:\n", text)
-        self.assertNotIn("\n  push:\n", text)
-        self.assertNotIn("\n  schedule:\n", text)
-        self.assertIn("permissions:\n  contents: read\n", text)
+        self.assertIn("  pull_request:\\n", text)
+        self.assertIn("  workflow_dispatch:\\n", text)
+        self.assertNotIn("\\n  push:\\n", text)
+        self.assertNotIn("\\n  schedule:\\n", text)
+        self.assertIn("permissions:\\n  contents: read\\n", text)
         self.assertIn(
-            "  publish-release:\n"
+            "  publish-release:\\n"
             "    if: github.event_name == 'workflow_dispatch'",
             text,
         )
-        self.assertIn("    permissions:\n      contents: write\n", text)
+        self.assertIn("    permissions:\\n      contents: write\\n", text)
         self.assertIn('if [[ "${GITHUB_REF}" != "refs/heads/main" ]]', text)
         self.assertIn("Reject existing tag or release", text)
         self.assertIn('if [[ "${output}" != *"(HTTP 404)"* ]]', text)
@@ -50,6 +50,28 @@ class DataProductReleaseContractTests(unittest.TestCase):
         self.assertIn("gh release create", text)
         self.assertIn("data-product-release-manifest.json", text)
         self.assertIn("SHA256SUMS", text)
+
+        self.assertIn("RELEASE_DIR_A: release-candidate-a", text)
+        self.assertIn("RELEASE_DIR_B: release-candidate-b", text)
+        self.assertIn("Build first independent release candidate", text)
+        self.assertIn("Build second independent release candidate", text)
+        self.assertIn("Verify first release candidate", text)
+        self.assertIn("Verify second release candidate", text)
+        self.assertIn(
+            'diff -qr "${RELEASE_DIR_A}" "${RELEASE_DIR_B}"',
+            text,
+        )
+        self.assertIn("Materialize both offline workspaces", text)
+        self.assertIn("write_workspace_index", text)
+        self.assertIn(
+            "data-product-workspace-verify --workspace-directory candidate-workspace-a",
+            text,
+        )
+        self.assertIn(
+            "data-product-workspace-verify --workspace-directory candidate-workspace-b",
+            text,
+        )
+        self.assertIn("path: release-candidate-a", text)
 
         publisher_path = (
             REPOSITORY / "tools" / "publish_data_products_v1_15_0_20260804.sh"
