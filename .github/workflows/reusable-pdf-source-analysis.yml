@@ -26,7 +26,7 @@ on:
       - ".github/workflows/reusable-pdf-source-analysis.yml"
       - "notebooks/dkb_pdf_analysis_fallback.ipynb"
       - "tools/dkb_pdf_source_analysis.py"
-      - "tests/test_dkb_pdf_source_analysis.py"
+      - "tools/test_dkb_pdf_source_analysis.py"
       - "project/SESSION_FAILURE_PREVENTION.md"
       - "project/SESSION_CONTINUITY.md"
       - "project/AI_WORKING_AGREEMENT.md"
@@ -66,7 +66,7 @@ jobs:
           grep -Fq "analysis-manifest.json" "tools/dkb_pdf_source_analysis.py"
           grep -Fq "page_count_complete" "tools/dkb_pdf_source_analysis.py"
           grep -Fq "retention-days: 14" "$workflow"
-          python -m unittest discover -s tests -p "test_dkb_pdf_source_analysis.py" -v
+          python tools/test_dkb_pdf_source_analysis.py -v
           python - <<'PY'
           import json
           from pathlib import Path
