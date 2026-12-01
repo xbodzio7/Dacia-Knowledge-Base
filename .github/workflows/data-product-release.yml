@@ -67,6 +67,9 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import shutil
+          import sys
+
+          sys.path.insert(0, str(Path.cwd() / "tools"))
 
           from reporting.data_product_release_download import (
               _extract_verified_contents,
