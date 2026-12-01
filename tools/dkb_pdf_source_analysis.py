@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -206,20 +207,33 @@ def analyze_pages(
     extracted_count = sum(1 for item in page_results if Path(output_dir / item["extracted_text_file"]).is_file())
     ocr_count = sum(1 for item in page_results if Path(output_dir / item["ocr_text_file"]).is_file())
     languages = _language_list(runner)
+    required_languages_available = set(OCR_LANGUAGES.split("+")).issubset(set(languages))
+    if not required_languages_available:
+        failed_operations.append("required Tesseract language data missing")
     manifest = {
         "schema_version": 2,
         "analysis_method": "per_page_text_extraction_plus_ocr",
+        "repository": os.environ.get("GITHUB_REPOSITORY"),
+        "source_path": os.environ.get("SOURCE_PATH", str(source)),
+        "source_sha256": os.environ.get("EXPECTED_SHA256", "").lower() or None,
+        "source_commit_sha": os.environ.get("SOURCE_COMMIT"),
+        "source_ref": os.environ.get("SOURCE_REF"),
+        "event": os.environ.get("EVENT_NAME"),
+        "workflow_run_id": os.environ.get("RUN_ID"),
+        "workflow_run_attempt": os.environ.get("RUN_ATTEMPT"),
         "expected_page_count": expected_count,
         "extracted_page_count": extracted_count,
         "rendered_page_count": rendered_count,
         "ocr_output_page_count": ocr_count,
-        "page_count_complete": len(page_results) == expected_count and extracted_count == expected_count and ocr_count == expected_count,
+        "page_count_complete": len(page_results) == expected_count and extracted_count == expected_count and rendered_count == expected_count and ocr_count == expected_count,
         "page_range": {"start": start_page, "end": end_page},
         "ocr": {
             "engine": "Tesseract",
             "version": _version(runner, ["tesseract", "--version"]),
             "languages": OCR_LANGUAGES.split("+"),
+            "required_languages_available": required_languages_available,
             "installed_languages": languages,
+            "engine_package_version": "5.3.4-1build5",
             "language_data_packages": {
                 "tesseract-ocr-eng": "1:4.1.0-2",
                 "tesseract-ocr-pol": "1:4.1.0-2",
@@ -253,7 +267,7 @@ def analyze_pages(
     print("===== ANALYSIS MANIFEST SUMMARY END =====", flush=True)
 
     complete = manifest["page_count_complete"]
-    return manifest, 1 if failed_operations or not complete else 0
+    return manifest, 1 if failed_operations or not complete or not manifest["ocr"]["required_languages_available"] else 0
 
 
 def main() -> int:
