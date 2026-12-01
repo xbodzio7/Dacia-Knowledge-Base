@@ -207,6 +207,9 @@ jobs:
             tests.configuration_comparison_context_filter_contract \
             tests.configuration_comparison_pair_summary_contract
 
+      - name: Run reusable PDF source analysis contract tests
+        run: python tools/test_dkb_pdf_source_analysis.py -q
+
       - name: Check canonical project state
         if: matrix.python-version != '3.14'
         run: python tools/dkb.py project-state --check
