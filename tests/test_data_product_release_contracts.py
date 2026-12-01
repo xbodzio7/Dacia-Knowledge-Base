@@ -63,6 +63,7 @@ class DataProductReleaseContractTests(unittest.TestCase):
         )
         self.assertIn("Materialize both offline workspaces", text)
         self.assertIn("write_workspace_index", text)
+        self.assertIn("sys.path.insert(0, str(Path.cwd() / \"tools\"))", text)
         self.assertIn(
             "data-product-workspace-verify --workspace-directory candidate-workspace-a",
             text,
