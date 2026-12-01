@@ -26,27 +26,30 @@ zweryfikowane linie CI i warunki późniejszego podniesienia minimum opisuje
 
 ## Gotowe produkty offline
 
-Najnowsze zweryfikowane publiczne wydanie `data-products-v1.19.1` można pobrać, sprawdzić
+Najnowsze zweryfikowane publiczne wydanie `data-products-v1.20.0` (opublikowane 27 października 2026 r.; snapshot danych z 1 października 2026 r.) można pobrać, sprawdzić
 oraz bezpiecznie rozpakować jedną komendą:
 
 ```bash
 python tools/dkb.py data-product-release-download \
-  --version 1.19.1 \
-  --output-directory ../dkb-data-products-v1.19.1
+  --version 1.20.0 \
+  --output-directory ../dkb-data-products-v1.20.0
 ```
 
 Komenda wymaga jawnej, niezmiennej wersji. Sprawdza tag GitHub, dokładny zestaw
 trzech assetów, manifest, `SHA256SUMS`, każdy element archiwum i powiązanie z
-commitem źródłowym. Po sukcesie tworzy lokalny `index.html` i wskazuje gotowe do
-otwarcia: interaktywną shortlistę HTML, przekrojową nawigację pięciu rodzin
-modeli, skoroszyt XLSX porównań, manifest pakietu i notatki wydania.
+commitem źródłowym. Wydanie v1.20.0 zawiera 94 konfiguracje i 26 niezależnych
+zakresów raportowych (25 porównywalnych oraz jeden singleton). Po sukcesie
+komenda tworzy lokalny `index.html` i wskazuje gotowe do otwarcia: interaktywną
+shortlistę HTML, przekrojową nawigację modeli i zakresów, skoroszyt XLSX
+porównań, manifest pakietu i notatki wydania. Jest to snapshot v1.20.0, a nie
+bieżący stan gałęzi `main`.
 
 Integralność istniejącego workspace można później sprawdzić całkowicie offline
 i bez modyfikowania plików:
 
 ```bash
 python tools/dkb.py data-product-workspace-verify \
-  --workspace-directory ../dkb-data-products-v1.19.1
+  --workspace-directory ../dkb-data-products-v1.20.0
 ```
 
 Opcja `--json` zwraca deterministyczny raport dla automatyzacji. Weryfikator
