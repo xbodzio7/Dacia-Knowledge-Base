@@ -503,3 +503,23 @@ For the current OCR work, the approved scope remains the existing reusable PDF s
 **Release boundary:** v1.21.0 has not been built or published. The manual `workflow_dispatch` workflow publishes on dispatch from `main`; it is not a dry-run tool. Exact-SHA double-build, archive/offline-workspace verification and public-download byte verification remain required before publication. This GitHub connector cannot dispatch workflows or execute the local Python release builder.
 
 **Canonical data queue:** `project/state.json` remains authoritative and still selects Sandero Stepway Remaining Brochure Source-to-Master Reconciliation as the next data package. The release-readiness audit is a separate delivery track and must not overwrite the canonical package state.
+
+
+## Latest durable checkpoint — 2026-12-02 (reproducible release preflight PR #968)
+
+**PR #968 merged:** https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/968 — `ci(release): verify reproducible builds and offline workspaces`. Exact PR head `af6971a43825cc25c82263884f1b292307bf1c33`; all six required checks passed on that exact head, additional non-skipped checks passed, and compare confirmed `behind_by: 0`. Merge commit and resulting main SHA: `65471a2adc555e534fc5484d92d57a07ea417487`.
+
+The PR adds two independent release-candidate builds, independent verification, byte-for-byte directory comparison, materialization of two offline workspaces, and offline verification of both before artifact upload. The release workflow contract test protects these steps. The PR CI run passed the double-build and workspace-verification sequence using the PR's test version `0.0.0`. This does not constitute a build or publication of `data-products-v1.21.0`.
+
+Immediately after merge, all six required checks on the new main SHA were queued. Verify their exact-main conclusions before considering the post-merge baseline green. Branch protection and required checks were not changed. Do not dispatch the publishing workflow as a dry run: manual dispatch from main publishes. Continue to require exact-final-SHA double-build, offline workspace verification and public asset/download verification before recording v1.21.0 as released.
+
+**Separate canonical data queue:** `project/state.json` still selects `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001`. Do not change this package state as part of release readiness work. The uploaded archive `dkb-pdf-analysis-46733887654.zip` is an earlier pre-OCR artifact: 21 PNGs and extracted layout text, no per-page OCR text; it cannot validate the Tesseract implementation. A current schema-version-2 OCR run and artifact inspection remain pending. Do not repeat the earlier mechanical inventory as semantic reconciliation.
+
+
+## Real Stepway PDF OCR artifact received — 2026-12-02
+
+**Artifact:** `dkb-pdf-analysis-46768881727.zip`, Actions run #46768881727. ZIP integrity PASS (68 entries); schema v2; source PDF SHA-256 matches the canonical 21-page Stepway brochure; source commit recorded by the run: `4a931bbef3189c370ddd830b5529c576eba07f7f`. Tesseract 5.3.4, languages `pol+eng`; 21/21 extraction outputs, rendered PNGs and OCR outputs; manifest `page_count_complete: true`; no failed operations. The run's OCR job completed successfully.
+
+**Interpretation:** real-PDF pipeline execution is validated. OCR is not validated as an authoritative transcription. Page 1 is expected empty (cover); pages 12–15 show OCR omissions/substitutions; pages 17–20 show severe loss of table content and structure relative to native extraction. The visual pages and native extraction must be used together. Do not import from OCR alone. Page 13 stderr contains `Detected 54 diacritics` while operation status remains success. The manifest's `unexpected_control_characters` warning is overly broad: all pages have a form-feed page delimiter, while pages 13–15 additionally contain U+0007 control characters (36/20/23 occurrences). Preserve raw output; distinguish expected U+000C from suspicious controls in future checks. Details and recommended safeguard are recorded in `project/DATA_PRODUCT_RELEASE_READINESS_20261201.md` under “Real-PDF OCR artifact review”.
+
+**Next data task remains unchanged:** `project/state.json` selects `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001`. The OCR run does not complete this package. Continue page 1–16 and 21 source-to-master reconciliation using existing evidence, native extraction and page images; reuse completed p17–19 reviews and p20 crosswalk; preserve p13/p18 roof-rail conflict and unresolved 1853 mm width semantics. Do not repeat the mechanical inventory or re-import p20 observations.

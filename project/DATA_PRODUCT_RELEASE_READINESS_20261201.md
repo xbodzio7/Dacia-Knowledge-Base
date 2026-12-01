@@ -64,3 +64,34 @@ A user-operated workflow dispatch is a final publication action, not permission 
 - Release workflow: `.github/workflows/data-product-release.yml`, with manual `workflow_dispatch` publication and a main-branch guard.
 - Current release regression contract: `tests/test_data_product_release.py`.
 - Historical snapshot contract: `tests/test_portfolio_model_family_summary.py`.
+
+
+## Reproducible preflight implementation — 2026-12-02
+
+PR #968 (https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/968) was merged after all six required checks passed on its exact head `af6971a43825cc25c82263884f1b292307bf1c33`, all additional non-skipped checks passed, and the branch was confirmed current with `main` (`behind_by: 0`). Merge commit: `65471a2adc555e534fc5484d92d57a07ea417487`.
+
+The release workflow now builds two independent candidates in empty output directories, verifies each candidate, compares the complete candidate directories byte-for-byte, materializes two offline workspaces from the verified assets, and runs the offline workspace verifier on both before uploading candidate A. The workflow contract test protects these gates. The PR workflow run completed successfully, including both workspace verifications and the byte-for-byte comparison. Its PR test version was `0.0.0`; this is evidence that the preflight workflow path works, not evidence that the actual `1.21.0` release candidate was built or published.
+
+Publication remains deliberately separate: `workflow_dispatch` from `main` publishes immediately. The exact final-main candidate still needs to pass the double-build and offline-workspace gates in that manual run, followed by public tag/release/asset and download-byte verification. No release tag or public `v1.21.0` release was created by PR #968.
+
+**Verified merge state:** `main` advanced to `65471a2adc555e534fc5484d92d57a07ea417487`. The six required checks on the resulting main commit were queued immediately after merge; their completion must be verified before treating the new main baseline as fully green. Branch protection and required checks were not modified.
+
+
+## Real-PDF OCR artifact review — 2026-12-02
+
+**Artifact:** `dkb-pdf-analysis-46768881727.zip`, workflow run [#46768881727](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/46768881727). The ZIP passed archive integrity validation (68 entries, no corrupt member). Its manifest is schema version 2, method `per_page_text_extraction_plus_ocr`, event `workflow_dispatch`, run attempt 1. It identifies the source PDF as `PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf`, SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`, source commit `4a931bbef3189c370ddd830b5529c576eba07f7f`, pages 1–21. The PDF hash matches the canonical source fingerprint. Tesseract 5.3.4 ran with `pol+eng`; the required language data was available. All 21 pages have extraction, rendered PNG and OCR output files, and the manifest reports `page_count_complete: true`, with no failed operations.
+
+**Technical execution result:** PASS for the 21-page extraction/render/OCR pipeline. Page 1 is explicitly recorded as OCR-empty; it is a cover page and the empty result is retained rather than silently omitted. Page 13 has a retained OCR stderr file containing `Detected 54 diacritics`, but its OCR operation is recorded as successful and there are no failed operations. The OCR stderr must remain available for diagnosis.
+
+**Quality boundary:** successful execution is not equivalent to accurate transcription. Review of the extracted text, OCR text and rendered page images shows materially weaker OCR on dense or structured content:
+
+- Pages 2–11, 16 and 21 generally track the native text extraction closely; still treat OCR as a candidate, not an authority.
+- Page 12 (colour names and footnotes) has visibly incomplete OCR and should be read against the page image and native extraction.
+- Pages 13–15 (equipment-version summaries) contain OCR omissions and character substitutions. The native extraction preserves substantially more text; page 13 also contains repeated U+0007 control characters in extracted text.
+- Pages 17–20 (technical data, equipment matrices and dimensions) are especially unsuitable for OCR-only import. OCR text is much shorter than native extraction: page 17 2,469 vs 5,682 characters; page 18 3,257 vs 8,415; page 19 2,711 vs 5,052; page 20 399 vs 1,189. Table alignment, configuration columns, values and equipment markers can be lost or confused. The rendered pages and native extraction must be used together for any fact extraction.
+
+The manifest emits `unexpected_control_characters` warnings on all 21 pages. Inspection of `tools/dkb_pdf_source_analysis.py` identifies a detector bug: the exclusion string is written as `"\\n\\r\\t\\f"`, so it contains literal backslash-letter pairs rather than actual newline, carriage-return, tab and form-feed characters. Consequently ordinary line breaks are counted as unexpected controls on every page. Pages 13–15 also contain genuine U+0007 controls (36, 20 and 23 occurrences respectively). The warning is therefore noisy but not wholly spurious. Correct the detector to compare against actual whitespace control characters, then separately report unexpected C0 code points and counts per page. Preserve raw extraction; do not silently strip controls.
+
+**Operational disposition:** the OCR workflow is validated as an executable pipeline on the real PDF. Semantic/visual validation of OCR as a reliable standalone transcription is not passed. OCR remains a secondary search aid only; native PDF text extraction and rendered source pages remain the evidence basis. Do not import data directly from OCR text. For pages 12–20, use the page PNG plus native extraction, preserve unresolved ambiguities, and review table cells/footnotes visually before creating observations. This review does not itself reconcile pages 1–16 and 21 to master data or close the Stepway brochure package.
+
+**Follow-up safeguard:** add a test/manifest rule that differentiates expected U+000C page delimiters from unexpected C0 control characters, retaining raw outputs and per-page counts. Treat low OCR-to-extraction character ratios as review signals, not pass/fail accuracy scores. The current run demonstrates that character volume alone cannot certify table transcription.
