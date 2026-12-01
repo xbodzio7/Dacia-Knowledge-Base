@@ -21,7 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       RELEASE_VERSION: ${{ github.event.inputs.version || '0.0.0' }}
-      RELEASE_DIR: release-candidate
+      RELEASE_DIR_A: release-candidate-a
+      RELEASE_DIR_B: release-candidate-b
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -33,24 +34,81 @@ jobs:
           python-version: "3.13"
       - name: Run release regression tests
         run: python -m unittest -q tests.test_data_product_release
-      - name: Build release candidate
+      - name: Build first independent release candidate
         run: |
           python tools/data_product_release.py \
             --version "${RELEASE_VERSION}" \
             --commit-sha "${GITHUB_SHA}" \
-            --output-directory "${RELEASE_DIR}"
-      - name: Verify release candidate
+            --output-directory "${RELEASE_DIR_A}"
+      - name: Verify first release candidate
         run: |
           python tools/data_product_release.py \
             --verify \
             --version "${RELEASE_VERSION}" \
             --commit-sha "${GITHUB_SHA}" \
-            --output-directory "${RELEASE_DIR}"
+            --output-directory "${RELEASE_DIR_A}"
+      - name: Build second independent release candidate
+        run: |
+          python tools/data_product_release.py \
+            --version "${RELEASE_VERSION}" \
+            --commit-sha "${GITHUB_SHA}" \
+            --output-directory "${RELEASE_DIR_B}"
+      - name: Verify second release candidate
+        run: |
+          python tools/data_product_release.py \
+            --verify \
+            --version "${RELEASE_VERSION}" \
+            --commit-sha "${GITHUB_SHA}" \
+            --output-directory "${RELEASE_DIR_B}"
+      - name: Compare independent candidate assets byte-for-byte
+        run: diff -qr "${RELEASE_DIR_A}" "${RELEASE_DIR_B}"
+      - name: Materialize both offline workspaces from verified candidates
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          import sys
+
+          sys.path.insert(0, str(Path.cwd() / "tools"))
+
+          from reporting.data_product_release_download import (
+              _extract_verified_contents,
+          )
+          from reporting.data_product_release_model import verify_release_assets
+          from reporting.data_product_workspace_index import write_workspace_index
+
+          for label in ("a", "b"):
+              assets = Path(f"release-candidate-{label}")
+              workspace = Path(f"candidate-workspace-{label}")
+              manifest = verify_release_assets(assets)
+              workspace.mkdir()
+              shutil.copytree(assets, workspace / "assets")
+              _extract_verified_contents(
+                  assets,
+                  workspace / "contents",
+                  manifest,
+              )
+              tag = str(manifest["release_tag"])
+              metadata = {
+                  "release_version": manifest["release_version"],
+                  "release_tag": tag,
+                  "repository_commit": manifest["repository_commit"],
+                  "release_url": (
+                      "https://github.com/xbodzio7/Dacia-Knowledge-Base/"
+                      f"releases/tag/{tag}"
+                  ),
+              }
+              write_workspace_index(workspace, manifest, metadata)
+          PY
+      - name: Verify first complete offline workspace
+        run: python tools/dkb.py data-product-workspace-verify --workspace-directory candidate-workspace-a --json
+      - name: Verify second complete offline workspace
+        run: python tools/dkb.py data-product-workspace-verify --workspace-directory candidate-workspace-b --json
       - name: Upload verified release candidate
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: versioned-data-product-release-candidate
-          path: release-candidate
+          path: release-candidate-a
           if-no-files-found: error
           retention-days: 7
 
