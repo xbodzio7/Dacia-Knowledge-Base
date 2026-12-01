@@ -25,14 +25,15 @@ Read the following documents and state resources in exactly this order:
 9. `SOURCE_FIRST_EXTRACTION_WORKFLOW.md`
 10. `QUALITY_AND_SOURCE_VALIDATION_PROTOCOL.md`
 11. `GENERATED_ARTIFACT_FRESHNESS_GUARDRAILS.md`
-12. `DOCUMENTATION_STANDARD.md`
-13. `DOCUMENT_TYPES.md`
-14. `GLOSSARY.md`
-15. `DECISIONS.md`
-16. `SESSION_STATE.md`
-17. `ROADMAP.md`
-18. `REPOSITORY_GOVERNANCE.md`
-19. `SESSION_FAILURE_PREVENTION.md`
+12. `ANALYSIS_EXECUTION_FALLBACK.md`
+13. `DOCUMENTATION_STANDARD.md`
+14. `DOCUMENT_TYPES.md`
+15. `GLOSSARY.md`
+16. `DECISIONS.md`
+17. `SESSION_STATE.md`
+18. `ROADMAP.md`
+19. `REPOSITORY_GOVERNANCE.md`
+20. `SESSION_FAILURE_PREVENTION.md`
 
 `README.md` may be consulted if additional project context is required.
 
@@ -48,7 +49,7 @@ Apply `project/SESSION_FAILURE_PREVENTION.md` to every continuation and reposito
 
 The full Required Reading Order and full Workflow Bootstrap below remain mandatory when the checkpoint is missing/invalid or a documented escalation trigger applies. In a fast-resume session, read additional governing documents only when the next task touches their domain or the checkpoint/remote evidence reveals a mismatch. A new chat alone is not an escalation trigger.
 
-When local execution is unavailable or prohibited by the Project Owner, use approved GitHub/remote validation. Do not require terminal, Git Bash or local synchronization; do not claim local validation that was not performed. Exact-head CI and all existing safety/merge gates remain mandatory.
+When local execution is unavailable or prohibited by the Project Owner, follow `project/ANALYSIS_EXECUTION_FALLBACK.md`: use the existing trusted GitHub Actions paths first, record exact-run provenance and artifacts, and keep unsupported analysis explicitly blocked. Do not require terminal, Git Bash or local synchronization; do not claim local validation that was not performed. Exact-head CI and all existing safety/merge gates remain mandatory.
 
 ---
 

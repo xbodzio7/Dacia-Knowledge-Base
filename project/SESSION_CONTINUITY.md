@@ -78,30 +78,26 @@ Write concise facts and exact identifiers. Keep historical detail in commits, PR
 
 ## 7. Latest durable checkpoint
 
-**Snapshot date:** 2026-11-29  
+**Snapshot date:** 2026-11-30  
 **Repository:** `xbodzio7/Dacia-Knowledge-Base`  
-**Last verified default-branch SHA:** `d75f57678e49dda450aa7a9ce22133d788640928`  
-**Last merged work:** PR #942 — refreshed the continuation checkpoint after PR #941 and reconciled the next package description against canonical `project/state.json`. PR #942 was merged on 2026-11-29 as `d75f57678e49dda450aa7a9ce22133d788640928`. All six required checks passed on exact PR head `bb15c8711bc1ccdabab04eee244ab32711c21fce`: Python 3.10, 3.13, 3.14, Windows package workflow, `documentation-baseline --check` and `project-state --check`. GitHub confirms PR #942 is merged and `main` points to the merge commit.
+**Last verified default-branch SHA:** `4db46b5f11f09e96c58ad91a2accc427c5dda210` (PR #963 squash merge; `main` verified at this SHA).
 
-**Canonical package state last read from main:** phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` (`complete`); next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` (`planned`). The 15 page-20 observations for five exact Eco-G 120 configurations are canonical. The PR #941 documentation update does not change canonical source/master package state.
+**Canonical package state from `project/state.json`:** phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` (`complete`); next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` (`planned`). Baseline last recorded in state: 2,056 tests; 48 master CSV files; 23,505 rows; 8,968 configuration values; 238 configuration import specs; 472 ranges; 28 range import specs; 10,399 availability records; 417 attributes; 30 categories.
+
+**Latest completed operational validation:** PR #963 added the read-only reusable PDF analysis workflow and Colab fallback notebook. PR #963 was explicitly authorized, squash-merged, and verified on `main` at the SHA above. User-dispatched workflow run [#46523052813](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/46523052813) completed with `success` on that exact main SHA. The source was `PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf`, source ID `src_pl_sandero_stepway_brochure_20260202`, expected SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`, selected pages 1–21. Job logs confirm 21 extracted pages and 21 rendered PNG files, and the provenance manifest was created. Artifact `dkb-pdf-analysis-46523052813` (ID `15428921092`, 61,842,699 bytes, SHA-256 `9d8f90e2f1852dcf693b1bbe5e4bc8a98fddb77e88460a7c64ca4085ef1989dc`) is available until 2026-12-14: [artifact](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/46523052813/artifacts/15428921092). This proves mechanical extraction/rendering and output coverage only; the rendered pages and extracted content have not received human visual/semantic review, and no new facts are authorized for import from this artifact alone.
 
 **Current next package:** Sandero Stepway Remaining Brochure Source-to-Master Reconciliation  
-- Source: `PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf`  
-- Source ID: `src_pl_sandero_stepway_brochure_20260202`; SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`; 21 pages.  
-- Inventory report: `data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json` (706 candidates; 440 new-scope candidates; 266 candidates on pages 17–19 are covered by prior reviews and must not be repeated).  
-- Reuse existing page-17 technical review and max-power-RPM closure; page-18 ambiguity review and three unresolved chunks; page-19 two unresolved chunks; page-20 cargo and dimension receipts. Do not duplicate the 15 page-20 imports or already represented cargo/dimension observations.  
-- Remaining source scope from canonical `state.json`: pages 1–16 and 21, excluding page 17–20 work already reviewed/imported; the actionable inventory pages are 2, 4, 6–10, 12 and 16, plus cross-page consistency. Pages 3 and 11 are navigation; page 5 is a cross-reference to page 17; page 13–15 must be reconciled against the existing page-18/19 reviews rather than independently imported; page 21 is legal/publishing material.  
-- Preserve the page-13/page-18 roof-rail conflict: do not import the page-13 wording as proof of modular rails in Essential. Preserve the unresolved 1853 mm width/mirror-state question from page 20; do not infer a meaning.  
-- Distinguish descriptive marketing statements, equipment facts, paint names/footnotes, accessory compatibility and exact grade/configuration applicability. Do not infer price surcharges or applicability from brochure omission.  
-- No import is authorized until each candidate is reconciled against current master data and exact source evidence, with explicit dispositions and independent source-page verification.
+- Source: `PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf`; 21 pages; SHA-256 recorded above.
+- Reuse the existing page-17 technical/max-power review, page-18 equipment ambiguity and unresolved chunks, page-19 unresolved chunks, and page-20 cargo/dimension receipts.
+- Reconcile remaining non-page-20 scope on pages 1–16 and 21 plus cross-page consistency. Do not duplicate the 15 page-20 observations or previously reviewed/imported facts.
+- Preserve the page-13/page-18 roof-rail conflict and unresolved 1853 mm width/mirror-state semantics. Do not infer price surcharges, equipment applicability or discontinuation from omissions.
+- The PDF workflow artifact is an evidence-preparation bundle, not a reviewed report or import package. Semantic review remains pending.
 
-**Open blocker:** PR #939 (`ci/price-history-legacy-report-freshness-20261129`, head `f7c5666bd28c205cf87c8759b38bfe5f1990b40e`) remains open and unmerged. Its Python 3.14 Quality failure is a real Duster JSON-versus-generator freshness mismatch, not an environment failure. Resolve by canonical regeneration of paired JSON + Markdown, review the complete diff, and rerun the six required checks on the final exact head. Do not disable or weaken the Duster check. Exact byte-level verification of the generated pair remains unfinished while data-analysis capability is unavailable.
+**Open CI repair PR:** [#962](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/962), branch `ci/legacy-price-history-freshness-repair-20261130`, head `9371934259f8895fb6fb9dc42bf9f791a0c7e16e`, based on old main SHA `1800e92c08966c171e7809db175cf01231d5190c`. Current main is one commit ahead of the PR branch (PR compare: 5 commits ahead, 1 behind); do not assume the branch is up to date. Exact-head Python 3.14 Quality failed at `python tools/jogger_catalogue_price_history.py --check` with `HistoryError: JSON history report is missing or stale`. Python 3.10, Python 3.13, Windows package workflow, documentation baseline and project-state checks passed on that exact head. The failure is a real generated-report freshness mismatch. Repair only through canonical regeneration of the paired Jogger JSON + Markdown outputs, inspect the complete diff, and rerun all six required checks on the final exact head. Do not hand-edit generated files, weaken/skip the freshness check, alter branch protection, or merge without a separate explicit Project Owner instruction. PR #962 remains open and unmerged.
 
-**Historical PR disposition:** #634, #673, #675 and #754 were closed with explanations; useful Hybrid 155 evidence was archived in #940. Their branches were retained as archival recovery material. Do not treat those PRs as active work or delete their branches automatically.
+**Unfinished verification:** the PDF artifact's internal ZIP contents have not been independently inspected; no visual review of the 21 rendered pages has occurred. Byte-level generated-report comparisons and canonical regeneration tasks remain blocked while the data-analysis execution capability is unavailable. Do not use another executor to bypass that restriction. Continue independent GitHub-side text review and documentation work where safe.
 
-**Last completed task:** merge and verify PR #942; `main` points to `d75f57678e49dda450aa7a9ce22133d788640928`. PR #939 remains open and blocked by the exact Duster JSON-versus-generator freshness mismatch described above.
-**Execution constraints:** GitHub-first only; no local repository synchronization, Git Bash, terminal, Work/Codex or TinyFish; do not change `main` branch protection; preserve exact-head six-check validation and merge gates. Data-analysis functionality is temporarily unavailable; do not claim new PDF rendering, extraction, calculations or byte-level artifact verification until that capability is available again.
-
+**Execution constraints:** GitHub-first only; no local repository synchronization, Git Bash, terminal, Work/Codex or TinyFish. Keep all six main protection checks and up-to-date requirements unchanged. Never merge a PR automatically. Do not claim tests, regeneration, visual review or artifact inspection without direct evidence.
 ## 8. Required behavior for the literal command “kontynuuj”
 
 Treat the one-word command as:
@@ -407,23 +403,42 @@ This section supersedes earlier PR #958 checkpoint instructions above where they
 **Next action:** retain PR #939 as blocked; proceed with safe text-only repository work only. Resume Duster regeneration and Stepway evidence reconciliation when the required analysis capability is explicitly available. For any future PR, require all six checks on the exact final head and wait for the Project Owner's explicit merge instruction.
 
 
-## Latest durable checkpoint — 2026-11-30 (PR #939 replacement repair prepared)
+## Latest durable checkpoint — 2026-12-01 (PR #962 Jogger freshness repair)
 
-PR #961 has been squash-merged as `1800e92c08966c171e7809db175cf01231d5190c`. The Duster price-history freshness repair is being carried on a branch based on that current `main`, so the old PR #939 branch is not used as the basis for final validation. The repair preserves the tracked JSON and Markdown reports and aligns the canonical generator's two `scope.limitations` strings with the reviewed JSON wording. The existing Bigster, Duster and Jogger read-only `--check` steps remain in the Python 3.14 Quality job; no check is weakened or skipped. The guardrails document records the interim unregistered-report coverage boundary.
+**Canonical main:** `main` currently points to `07d87c21d2019445c363d232c18732568a781b76`. PR #963 (analysis execution fallback) and PR #964 (PDF workflow continuation checkpoint) have been squash-merged. Their changes are part of main. Main branch protection and its six required checks remain unchanged.
 
-No generator, tests, report regeneration, PDF inspection or byte comparison has been executed in this session. The source change is a static text alignment only and remains unverified until normal CI runs on the exact final PR head. Do not merge any replacement PR without all six required checks passing on its exact head and a separate explicit Project Owner instruction. The original PR #939 must be treated as superseded once the replacement PR is opened; do not merge both.
+**Active repair:** PR #962 — https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/962
+Branch: `ci/legacy-price-history-freshness-repair-20261130`.
 
+The branch originally failed the Python 3.14 Quality job because the tracked Jogger JSON price-history report was stale. The canonical source registry already contained the correct historical CDN reference:
+`https://cdn.group.renault.com/dac/pl/pdf/cenniki/jogger-price.pdf.asset.pdf/f5cdbd7878.pdf`
 
-## Latest durable checkpoint — 2026-11-30 (PR #962 exact-head CI review)
+The archived source PDF and its SHA-256 were not changed. The canonical generator `tools/jogger_catalogue_price_history.py` was used to regenerate the reports. It generated 22 events. The Markdown report required no changes; the JSON report required exactly one change, replacing the obsolete `https://www.dacia.pl/cenniki.html` reference with the canonical historical CDN URL. No source registry or source PDF was modified.
 
-This checkpoint supersedes earlier statements in this file that describe PR #939 as currently open or as the next active repair target.
+**Local validation completed in GitHub Codespaces:**
+- Python 3.14.2.
+- `python tools/jogger_catalogue_price_history.py` — generated 22 events.
+- `python tools/jogger_catalogue_price_history.py --check` — PASS.
+- `python -m unittest -v tests.test_jogger_catalogue_price_history` — PASS (1 test).
+- `git diff --check` — PASS.
+- The reviewed change was limited to `reports/price_history/jogger_catalogue_price_history_2026.json`, one line changed.
 
-**Pull requests:** PR #939 is closed and unmerged (superseded by PR #962). PR #962 is open and unmerged at head `4873de7cd4a6a93827c6b66695b35a790a4ae418`, based on current `main` `1800e92c08966c171e7809db175cf01231d5190c`. Do not merge either PR without the Project Owner's separate explicit instruction; PR #939 must remain closed.
+**Repair commit:** `31a6d4cb5b0924c886482cc3e075fc8eb54d643d`
+Message: `fix: regenerate Jogger catalogue price history report`.
+The commit was pushed successfully to the PR #962 branch.
 
-**Exact-head CI evidence:** Quality run `46482918408` completed on the exact PR #962 head and failed only in the Python 3.14 job's `Check tracked Jogger catalogue price history freshness` step. In that job, Sandero, Bigster and Duster freshness checks passed. Python 3.10, Python 3.13 and Package workflow / Windows passed. Repository Baselines run `46482918335` passed both required jobs: `Generated documentation / documentation-baseline --check` and `Repository state / project-state --check`. Thus five of the six required checks passed and Python 3.14 failed; the PR is not merge-ready. Other reporting/release workflows on this SHA completed successfully, but they do not replace the six required checks.
+**Current integration operation:** the PR branch was behind main by two commits (`4db46b5f` and `07d87c21`). A normal merge of `origin/main` into the PR branch was started to bring it up to date without rewriting its history. Git reported a content conflict in `project/SESSION_CONTINUITY.md`; this checkpoint is the conflict-resolution replacement. The merge has not yet been committed or pushed. After resolving the file, verify that no conflict markers remain, inspect the staged merge result, and complete the merge commit. Do not discard the Jogger repair commit.
 
-**Jogger freshness diagnosis:** the canonical generator is `tools/jogger_catalogue_price_history.py`; its tracked outputs are `reports/price_history/jogger_catalogue_price_history_2026.json` and `.md`. Its `--check` compares both outputs byte-for-byte with deterministic generated text and reports `JSON history report is missing or stale` first. The JSON currently matches the visible generator's top-level scope/limitations text, so the exact mismatch has not yet been isolated. Do not edit either generated report manually, weaken the check, or infer that Markdown is stale from the JSON-first failure. Resume by running the canonical generator/check in an authorized environment and reviewing the JSON/Markdown pair together.
+**CI status:** the previous Quality failure was observed on the old PR head `9371934259f8895fb6fb9dc42bf9f791a0c7e16e`. The new Jogger repair commit has passed the local generator check and dedicated unit test, but no GitHub CI result has yet been verified for the updated branch. All six required checks must pass on the exact final PR head:
+1. Python 3.10
+2. Python 3.13
+3. Python 3.14
+4. Package workflow / Windows
+5. Generated documentation / documentation-baseline --check
+6. Repository state / project-state --check
 
-**Canonical project state:** `project/state.json` on main still selects `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` as the next package. Reuse existing page-17–20 evidence, exclude the 15 page-20 imports and existing cargo/dimension observations, preserve the page-13/page-18 roof-rail conflict, and do not infer unresolved 1853 mm width semantics.
+Do not weaken, skip or change any required check. Do not change main branch protection. Do not merge PR #962 without a separate explicit Project Owner instruction.
 
-**Governance:** main remains at `1800e92c08966c171e7809db175cf01231d5190c`; its six required checks and branch protection are unchanged. GitHub-first workflow remains in force. No local repository, terminal, Work/Codex or TinyFish. Do not merge automatically. Continue safe GitHub-side review and non-generated documentation maintenance; defer only operations that genuinely require unavailable execution or source inspection.
+**Canonical project state:** `project/state.json` remains authoritative for package selection. The next planned package is `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001`. Reuse existing page-17–20 evidence, exclude the 15 page-20 imports and existing cargo/dimension observations, preserve the page-13/page-18 roof-rail conflict, and do not infer unresolved 1853 mm width semantics.
+
+**Governance:** GitHub-first workflow. Use Codespaces only for operations requiring an execution environment. Do not hand-edit generated reports, re-download historical PDFs unnecessarily, claim tests or CI passed without evidence, or merge PRs automatically. Keep durable project documentation synchronized with verified repository state.

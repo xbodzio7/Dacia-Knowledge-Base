@@ -1,0 +1,278 @@
+name: Reusable PDF source analysis
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_path:
+        description: Tracked repository-relative PDF path under an approved source directory
+        required: true
+        type: string
+      expected_sha256:
+        description: Expected SHA-256 of the exact archived PDF bytes
+        required: true
+        type: string
+      start_page:
+        description: First page to extract and render (1-based)
+        required: true
+        default: 1
+        type: number
+      end_page:
+        description: Last page to extract and render (1-based, maximum 25-page range)
+        required: true
+        default: 1
+        type: number
+  pull_request:
+    paths:
+      - ".github/workflows/reusable-pdf-source-analysis.yml"
+      - "notebooks/dkb_pdf_analysis_fallback.ipynb"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reusable-pdf-source-analysis-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  workflow-contract:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out exact pull-request head without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify required safety and evidence controls are present
+        run: |
+          set -euo pipefail
+          workflow=".github/workflows/reusable-pdf-source-analysis.yml"
+          grep -Fq "workflow_dispatch:" "$workflow"
+          grep -Fq "contents: read" "$workflow"
+          grep -Fq "persist-credentials: false" "$workflow"
+          grep -Fq "expected_sha256" "$workflow"
+          grep -Fq "git ls-files --error-unmatch" "$workflow"
+          grep -Fq "hashlib.sha256" "$workflow"
+          grep -Fq "pdftotext" "$workflow"
+          grep -Fq "pdftoppm" "$workflow"
+          grep -Fq "retention-days: 14" "$workflow"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          notebook_path = Path("notebooks/dkb_pdf_analysis_fallback.ipynb")
+          notebook = json.loads(notebook_path.read_text(encoding="utf-8"))
+          if notebook.get("nbformat") != 4 or not notebook.get("cells"):
+              raise SystemExit("Colab fallback must be a non-empty nbformat 4 notebook")
+          code = "\\n".join(
+              "".join(cell.get("source", []))
+              for cell in notebook["cells"]
+              if cell.get("cell_type") == "code"
+          )
+          required = (
+              "SOURCE_COMMIT",
+              "EXPECTED_SHA256",
+              "raw.githubusercontent.com",
+              "hashlib.sha256",
+              "MAX_PAGE_RANGE",
+              "analysis-manifest.json",
+              "files.download",
+              "PyMuPDF==1.24.14",
+          )
+          missing = [token for token in required if token not in code]
+          if missing:
+              raise SystemExit(f"Colab notebook is missing required controls: {missing}")
+          forbidden = ("ghp_", "github_pat_", "GITHUB_TOKEN", "requests.post(", "git push")
+          present = [token for token in forbidden if token in code]
+          if present:
+              raise SystemExit(f"Colab notebook contains forbidden credential/write patterns: {present}")
+          print(f"Validated nbformat {notebook['nbformat']} notebook with {len(notebook['cells'])} cells")
+          PY
+
+  analyze:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the selected immutable ref without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Install and verify pinned PDF tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends poppler-utils
+          test "$(pdftotext -v 2>&1 | head -n 1)" = "pdftotext version 24.02.0"
+          test "$(pdfinfo -v 2>&1 | head -n 1)" = "pdfinfo version 24.02.0"
+
+      - name: Validate source identity, path and requested page range
+        id: source
+        env:
+          SOURCE_PATH: ${{ inputs.source_path }}
+          EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+          START_PAGE: ${{ inputs.start_page }}
+          END_PAGE: ${{ inputs.end_page }}
+          OUTPUT_DIR: ${{ runner.temp }}/dkb-pdf-analysis
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUTPUT_DIR"
+          git ls-files --error-unmatch -- "$SOURCE_PATH" >/dev/null
+          python - <<'PY'
+          import hashlib
+          import os
+          import re
+          import subprocess
+          from pathlib import Path, PurePosixPath
+
+          raw = os.environ["SOURCE_PATH"]
+          expected = os.environ["EXPECTED_SHA256"].lower()
+          start = int(os.environ["START_PAGE"])
+          end = int(os.environ["END_PAGE"])
+          if not re.fullmatch(r"[0-9a-f]{64}", expected):
+              raise SystemExit("expected_sha256 must contain exactly 64 hexadecimal characters")
+          if not raw or any(ord(char) < 32 for char in raw) or "\\" in raw:
+              raise SystemExit("source_path contains an invalid character")
+          relative = PurePosixPath(raw)
+          if relative.is_absolute() or ".." in relative.parts or "." in relative.parts:
+              raise SystemExit("source_path must be a normalized repository-relative path")
+          allowed_roots = {"PDF", "sources", "owner_supplied", "data", "project"}
+          if not relative.parts or relative.parts[0] not in allowed_roots:
+              raise SystemExit("source_path must be under PDF/, sources/, owner_supplied/, data/ or project/")
+          if relative.suffix.lower() != ".pdf":
+              raise SystemExit("source_path must identify a .pdf file")
+          root = Path.cwd().resolve()
+          candidate = root.joinpath(*relative.parts)
+          current = root
+          for part in relative.parts:
+              current = current / part
+              if current.is_symlink():
+                  raise SystemExit("symbolic links are not accepted as PDF sources")
+          resolved = candidate.resolve(strict=True)
+          if not resolved.is_relative_to(root) or not resolved.is_file():
+              raise SystemExit("source_path must resolve to a regular file inside the checkout")
+          size = resolved.stat().st_size
+          if size <= 0 or size > 100 * 1024 * 1024:
+              raise SystemExit(f"PDF size outside accepted range: {size} bytes")
+          with resolved.open("rb") as stream:
+              if stream.read(5) != b"%PDF-":
+                  raise SystemExit("source file does not have a PDF signature")
+          digest = hashlib.sha256(resolved.read_bytes()).hexdigest()
+          if digest != expected:
+              raise SystemExit(f"SHA-256 mismatch: expected {expected}, got {digest}")
+          info = subprocess.run(["pdfinfo", str(resolved)], check=True, capture_output=True, text=True).stdout
+          match = re.search(r"^Pages:\s+(\d+)\s*$", info, re.MULTILINE)
+          if not match:
+              raise SystemExit("pdfinfo did not report a valid page count")
+          total_pages = int(match.group(1))
+          if start < 1 or end < start or end > total_pages:
+              raise SystemExit(f"invalid page range {start}-{end}; PDF has {total_pages} pages")
+          if end - start + 1 > 25:
+              raise SystemExit("requested range exceeds the 25-page safety limit")
+          output = Path(os.environ["OUTPUT_DIR"])
+          (output / "source-validation.txt").write_text(
+              f"source_path={raw}\nsha256={digest}\nsize_bytes={size}\npdf_pages={total_pages}\n"
+              f"selected_pages={start}-{end}\n",
+              encoding="utf-8",
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+              handle.write(f"pdf_pages={total_pages}\n")
+          PY
+
+      - name: Extract selected pages and render review images
+        env:
+          SOURCE_PATH: ${{ inputs.source_path }}
+          START_PAGE: ${{ inputs.start_page }}
+          END_PAGE: ${{ inputs.end_page }}
+          OUTPUT_DIR: ${{ runner.temp }}/dkb-pdf-analysis
+        run: |
+          set -euo pipefail
+          pdftotext -f "$START_PAGE" -l "$END_PAGE" -layout -enc UTF-8 \
+            "$SOURCE_PATH" "$OUTPUT_DIR/selected-pages-layout.txt"
+          pdftoppm -f "$START_PAGE" -l "$END_PAGE" -png -r 110 \
+            "$SOURCE_PATH" "$OUTPUT_DIR/page"
+
+      - name: Build provenance manifest and verify output coverage
+        env:
+          SOURCE_PATH: ${{ inputs.source_path }}
+          EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+          START_PAGE: ${{ inputs.start_page }}
+          END_PAGE: ${{ inputs.end_page }}
+          OUTPUT_DIR: ${{ runner.temp }}/dkb-pdf-analysis
+          SOURCE_COMMIT: ${{ github.sha }}
+          SOURCE_REF: ${{ github.ref }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          import platform
+          import subprocess
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          output = Path(os.environ["OUTPUT_DIR"])
+          start = int(os.environ["START_PAGE"])
+          end = int(os.environ["END_PAGE"])
+          text_path = output / "selected-pages-layout.txt"
+          extracted = text_path.read_text(encoding="utf-8")
+          pages = extracted.split("\f")
+          while pages and not pages[-1].strip():
+              pages.pop()
+          rendered = sorted(output.glob("page-*.png"))
+          expected_pages = end - start + 1
+          if len(pages) != expected_pages:
+              raise SystemExit(f"Expected {expected_pages} extracted pages, got {len(pages)}")
+          if len(rendered) != expected_pages:
+              raise SystemExit(f"Expected {expected_pages} rendered pages, got {len(rendered)}")
+          pdftotext_version = subprocess.run(
+              ["pdftotext", "-v"], check=False, capture_output=True, text=True
+          ).stderr.splitlines()[0]
+          pdfinfo_version = subprocess.run(
+              ["pdfinfo", "-v"], check=False, capture_output=True, text=True
+          ).stderr.splitlines()[0]
+          manifest = {
+              "schema_version": 1,
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "source_path": os.environ["SOURCE_PATH"],
+              "source_sha256": os.environ["EXPECTED_SHA256"].lower(),
+              "source_commit_sha": os.environ["SOURCE_COMMIT"],
+              "source_ref": os.environ["SOURCE_REF"],
+              "event": os.environ["EVENT_NAME"],
+              "workflow_run_id": os.environ["RUN_ID"],
+              "workflow_run_attempt": os.environ["RUN_ATTEMPT"],
+              "selected_page_range": {"start": start, "end": end},
+              "extracted_page_count": len(pages),
+              "rendered_page_count": len(rendered),
+              "page_text_characters": [len(page) for page in pages],
+              "rendered_files": [path.name for path in rendered],
+              "python_version": platform.python_version(),
+              "pdftotext_version": pdftotext_version,
+              "pdfinfo_version": pdfinfo_version,
+              "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+              "limitations": [
+                  "Text extraction and page rendering are mechanical evidence preparation, not human visual review.",
+                  "OCR is not performed by this workflow.",
+                  "No source, master data, report, project state or repository file is modified.",
+                  "The artifact does not authorize an import or resolve semantic conflicts."
+              ]
+          }
+          (output / "analysis-manifest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          print(json.dumps(manifest, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Upload provenance-labelled analysis bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dkb-pdf-analysis-${{ github.run_id }}
+          path: ${{ runner.temp }}/dkb-pdf-analysis/
+          if-no-files-found: error
+          retention-days: 14
