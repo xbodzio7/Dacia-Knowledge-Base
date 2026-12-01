@@ -14,7 +14,7 @@ Use the strongest available path in this order:
 2. **A separately prepared hosted notebook (Google Colab)** only for interactive analysis that cannot reasonably be expressed as a repository workflow. The notebook is a planned secondary adapter, not an available or connected DKB integration yet.
 3. **Human-operated external review** of downloaded, provenance-labelled artifacts when neither ChatGPT nor a connected runtime can inspect them.
 
-Do not use a different executor to evade an active platform restriction. A fallback is valid only when it is permitted by the active environment and its outputs can be verified.
+A restriction applies to the specific operation it governs, not automatically to the entire task. Seek another independently permitted executor or route when available, provided it respects the active permissions and user decisions and preserves provenance, auditability, source integrity, CI, branch protection and approval gates. Never use an alternative to impersonate missing permissions or evade an explicit denial. If no compliant alternative exists, continue independent work and mark only the affected operation blocked.
 
 ## 2. Existing GitHub Actions capabilities
 
@@ -128,7 +128,7 @@ The notebook must:
 
 Do not upload confidential credentials or private material to a third-party notebook. If a source is not public, obtain explicit approval for the chosen hosting and data-handling method before uploading it.
 
-## 6. Reusable PDF evidence workflow — candidate implementation
+## 6. Reusable PDF evidence workflow — initial implementation (historical snapshot)
 
 Candidate file: `.github/workflows/reusable-pdf-source-analysis.yml` (added to PR #963).
 
@@ -142,7 +142,7 @@ The workflow is manually dispatched and accepts a repository-relative PDF path, 
 6. checks extracted/rendered page counts and writes a provenance manifest with source path/hash, commit, run, page range and tool versions;
 7. uploads the review bundle with 14-day retention.
 
-The workflow has read-only repository permissions, no write token, no repository mutation and no automatic import. Its pull-request trigger performs a safety-contract check; the actual PDF analysis runs only on `workflow_dispatch`. The first iteration deliberately does not perform OCR or semantic interpretation. Those are later extensions that require pinned tooling and independent validation.
+The workflow has read-only repository permissions, no write token, no repository mutation and no automatic import. Its pull-request trigger performs a safety-contract check; the actual PDF analysis runs only on `workflow_dispatch`. The initial rollout did not perform OCR. The separately versioned OCR extension and its current acceptance status are recorded in section 9 below.
 
 **Acceptance status:** the workflow file is present on PR #963, but it is not yet operationally accepted. GitHub must validate the PR workflow and all six required checks on the final exact head. After the workflow reaches the default branch, perform a manual dispatch against a known archived PDF using its independently verified SHA-256 and inspect the artifact before calling this fallback operational. The current connector exposes workflow-run inspection and rerun, but not a manual workflow-dispatch action; do not claim that a dispatch has occurred unless GitHub returns a run ID.
 
@@ -171,3 +171,23 @@ As of 2026-11-30:
 - Keep data-analysis tasks blocked when no permitted runtime exists; continue independent GitHub/documentation work without fabricating results.
 
 **Acceptance criterion for the fallback programme:** a future maintainer can select a documented workflow, reproduce the analysis from a pinned source snapshot, download a provenance-complete artifact and prepare a reviewed PR without relying on ChatGPT's interactive data-analysis feature or a local Git checkout.
+
+
+## 9. Per-page OCR extension — 2026-12-01
+
+The approved extension keeps the existing manually dispatched, read-only reusable workflow and its source-path, PDF-signature, SHA-256, page-count and 25-page-range validations. It does not replace the source-validation stage or modify repository data.
+
+The implementation adds:
+
+- the existing range-wide layout text output for compatibility, plus independent `pages/page-NNN-extracted.txt` files generated one PDF page at a time;
+- one rendered `pages/page-NNN.png` image per requested page;
+- independent `pages/page-NNN-ocr.txt` output using Tesseract `pol+eng`; extraction and OCR are never merged or substituted for one another;
+- Tesseract 5.3.4 (`tesseract-ocr=5.3.4-1build5`) and language data packages `tesseract-ocr-eng=1:4.1.0-2` and `tesseract-ocr-pol=1:4.1.0-2`, with runtime version/language checks;
+- a schema-version-2 `analysis-manifest.json` recording source/run provenance, selected page range, tool versions, OCR engine/languages, per-page file names, character counts, statuses, warnings and failures;
+- page-separated full text logs in GitHub Actions. Untrusted extracted/OCR text is wrapped in GitHub Actions stop-commands markers so PDF content cannot inject workflow log commands;
+- explicit empty-page, suspiciously short OCR, rendering failure, extraction failure and OCR failure records. Empty outputs are retained, never silently dropped;
+- artifact upload with `always()` so page-level failure evidence is retained even when OCR or rendering fails.
+
+The helper is `tools/dkb_pdf_source_analysis.py`; focused contract tests are in `tests/test_dkb_pdf_source_analysis.py` and run in the workflow-contract job. OCR is mechanical candidate text only. Tables, equipment symbols, footnotes, values and visual meaning still require human page review before any data import.
+
+**Acceptance status:** implementation is on a dedicated, unmerged branch pending PR creation and exact-head CI. Do not describe the extension as tested or operational until the focused tests and all six required PR checks have passed on the final exact head. The existing main branch protection and six required checks remain unchanged. No PR is merged automatically.
