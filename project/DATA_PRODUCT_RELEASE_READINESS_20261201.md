@@ -64,3 +64,14 @@ A user-operated workflow dispatch is a final publication action, not permission 
 - Release workflow: `.github/workflows/data-product-release.yml`, with manual `workflow_dispatch` publication and a main-branch guard.
 - Current release regression contract: `tests/test_data_product_release.py`.
 - Historical snapshot contract: `tests/test_portfolio_model_family_summary.py`.
+
+
+## Reproducible preflight implementation — 2026-12-02
+
+PR #968 (https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/968) was merged after all six required checks passed on its exact head `af6971a43825cc25c82263884f1b292307bf1c33`, all additional non-skipped checks passed, and the branch was confirmed current with `main` (`behind_by: 0`). Merge commit: `65471a2adc555e534fc5484d92d57a07ea417487`.
+
+The release workflow now builds two independent candidates in empty output directories, verifies each candidate, compares the complete candidate directories byte-for-byte, materializes two offline workspaces from the verified assets, and runs the offline workspace verifier on both before uploading candidate A. The workflow contract test protects these gates. The PR workflow run completed successfully, including both workspace verifications and the byte-for-byte comparison. Its PR test version was `0.0.0`; this is evidence that the preflight workflow path works, not evidence that the actual `1.21.0` release candidate was built or published.
+
+Publication remains deliberately separate: `workflow_dispatch` from `main` publishes immediately. The exact final-main candidate still needs to pass the double-build and offline-workspace gates in that manual run, followed by public tag/release/asset and download-byte verification. No release tag or public `v1.21.0` release was created by PR #968.
+
+**Verified merge state:** `main` advanced to `65471a2adc555e534fc5484d92d57a07ea417487`. The six required checks on the resulting main commit were queued immediately after merge; their completion must be verified before treating the new main baseline as fully green. Branch protection and required checks were not modified.
