@@ -456,6 +456,20 @@ Do not weaken, skip or change any required check. Do not change main branch prot
 
 **Remaining package scope:** reconcile non-page-20 residual facts on pages 1–16 and 21, reuse page-17–19 evidence, and compare candidates against current master data and report registry before any import. Existing inventory dispositions are triage only; the 440 candidates in its distinct new scope have not been semantically reviewed. Do not treat marketing/descriptive text as technical attributes, infer equipment availability from omissions, or duplicate page-20/cargo facts.
 
-**Current session capability boundary:** only GitHub text/API inspection is available for this continuation. The PDF/ZIP/PNG artifact bytes and rendered pages cannot be inspected here, and no permitted analysis executor is available. Therefore the required page-level semantic/visual review and source-to-master reconciliation are blocked; no new facts, import specs, master-data edits, tests or visual-review claims are made. Do not use another executor to evade this restriction. Resume the review when a permitted evidence-inspection capability is available; meanwhile only safe GitHub text/documentation review may proceed.
+**Historical capability boundary (superseded policy wording):** the earlier statement that another executor must never be used to continue a restricted task is superseded by the Alternative Execution and Continuity Policy dated 2026-12-01. The factual limitation remains: this session has not inspected PDF/ZIP/PNG artifact bytes or rendered pages, so no page-level semantic/visual review or source-to-master reconciliation is claimed. Continue by evaluating independently permitted alternatives; preserve source validation, provenance, review and all CI/merge gates. If no compliant inspection route is available, keep only the inspection-dependent operation blocked and continue independent work.
 
 **Next action:** retain the Stepway package as planned but not started. Do not change `state.json`, generated summaries, source coverage status or master data until the canonical source-page review and current-master reconciliation can be completed and validated. After that, follow the mandatory quality protocol and exact-head six-check gate; wait for explicit owner approval before any PR merge.
+
+
+## Alternative Execution and Continuity Policy — 2026-12-01
+
+This policy supersedes any older wording in this document that could be read as prohibiting the use of a different executor merely because another executor is unavailable or was declined.
+
+1. A tool limitation applies to the operation and capability it actually restricts; it does not automatically suspend the whole task or project.
+2. Diagnose the exact restriction, then seek another independently permitted route. Options may include GitHub-native branch/file/PR operations, approved GitHub Actions workflows, connected applications or another authorized runtime.
+3. An alternative is acceptable only when its own permissions and platform rules allow it, it does not circumvent an explicit user denial or access boundary, and it preserves provenance, auditability, source integrity, tests, CI, branch protection and required owner approvals.
+4. Do not use an alternative tool to impersonate missing permissions, bypass required checks, change protected settings, access data outside the granted scope or merge without explicit approval.
+5. Split work where necessary. Complete independent documentation, code review, static checks and other permitted steps while recording only the genuinely unavailable operation as blocked.
+6. Record the chosen route, why it is permitted, evidence obtained and remaining limitations in the PR/checkpoint. Never claim execution, inspection or validation that did not occur.
+
+For the current OCR work, the approved scope remains the existing reusable PDF source-analysis workflow: preserve SHA-256 and page-range checks; add per-page text extraction and OCR as separate outputs; retain PNGs; record OCR engine/version/languages and per-page status in the manifest; log page-batched text without silently truncating; flag empty/short/suspicious OCR results; test output completeness and failure handling; do not treat OCR text as verified source facts. Use a separate branch and PR, then require all six checks on the exact final head. No automatic merge.
