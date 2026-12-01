@@ -25,6 +25,12 @@ on:
     paths:
       - ".github/workflows/reusable-pdf-source-analysis.yml"
       - "notebooks/dkb_pdf_analysis_fallback.ipynb"
+      - "tools/dkb_pdf_source_analysis.py"
+      - "tests/test_dkb_pdf_source_analysis.py"
+      - "project/SESSION_FAILURE_PREVENTION.md"
+      - "project/SESSION_CONTINUITY.md"
+      - "project/AI_WORKING_AGREEMENT.md"
+      - "project/ANALYSIS_EXECUTION_FALLBACK.md"
 
 permissions:
   contents: read
@@ -55,7 +61,12 @@ jobs:
           grep -Fq "hashlib.sha256" "$workflow"
           grep -Fq "pdftotext" "$workflow"
           grep -Fq "pdftoppm" "$workflow"
+          grep -Fq "tesseract" "$workflow"
+          grep -Fq "pol+eng" "tools/dkb_pdf_source_analysis.py"
+          grep -Fq "analysis-manifest.json" "tools/dkb_pdf_source_analysis.py"
+          grep -Fq "page_count_complete" "tools/dkb_pdf_source_analysis.py"
           grep -Fq "retention-days: 14" "$workflow"
+          python -m unittest discover -s tests -p "test_dkb_pdf_source_analysis.py" -v
           python - <<'PY'
           import json
           from pathlib import Path
@@ -104,9 +115,15 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends poppler-utils
+          sudo apt-get install --yes --no-install-recommends \
+            poppler-utils tesseract-ocr=5.3.4-1build5 \
+            tesseract-ocr-eng=1:4.1.0-2 tesseract-ocr-pol=1:4.1.0-2 \
+            tesseract-ocr-osd=1:4.1.0-2
           test "$(pdftotext -v 2>&1 | head -n 1)" = "pdftotext version 24.02.0"
           test "$(pdfinfo -v 2>&1 | head -n 1)" = "pdfinfo version 24.02.0"
+          test "$(tesseract --version | head -n 1)" = "tesseract 5.3.4"
+          tesseract --list-langs | grep -Fxq "eng"
+          tesseract --list-langs | grep -Fxq "pol"
 
       - name: Validate source identity, path and requested page range
         id: source
@@ -181,20 +198,7 @@ jobs:
               handle.write(f"pdf_pages={total_pages}\n")
           PY
 
-      - name: Extract selected pages and render review images
-        env:
-          SOURCE_PATH: ${{ inputs.source_path }}
-          START_PAGE: ${{ inputs.start_page }}
-          END_PAGE: ${{ inputs.end_page }}
-          OUTPUT_DIR: ${{ runner.temp }}/dkb-pdf-analysis
-        run: |
-          set -euo pipefail
-          pdftotext -f "$START_PAGE" -l "$END_PAGE" -layout -enc UTF-8 \
-            "$SOURCE_PATH" "$OUTPUT_DIR/selected-pages-layout.txt"
-          pdftoppm -f "$START_PAGE" -l "$END_PAGE" -png -r 110 \
-            "$SOURCE_PATH" "$OUTPUT_DIR/page"
-
-      - name: Build provenance manifest and verify output coverage
+      - name: Extract text, render images and OCR each page independently
         env:
           SOURCE_PATH: ${{ inputs.source_path }}
           EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
@@ -208,71 +212,21 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          python - <<'PY'
-          import json
-          import os
-          import platform
-          import subprocess
-          from datetime import datetime, timezone
-          from pathlib import Path
-
-          output = Path(os.environ["OUTPUT_DIR"])
-          start = int(os.environ["START_PAGE"])
-          end = int(os.environ["END_PAGE"])
-          text_path = output / "selected-pages-layout.txt"
-          extracted = text_path.read_text(encoding="utf-8")
-          pages = extracted.split("\f")
-          while pages and not pages[-1].strip():
-              pages.pop()
-          rendered = sorted(output.glob("page-*.png"))
-          expected_pages = end - start + 1
-          if len(pages) != expected_pages:
-              raise SystemExit(f"Expected {expected_pages} extracted pages, got {len(pages)}")
-          if len(rendered) != expected_pages:
-              raise SystemExit(f"Expected {expected_pages} rendered pages, got {len(rendered)}")
-          pdftotext_version = subprocess.run(
-              ["pdftotext", "-v"], check=False, capture_output=True, text=True
-          ).stderr.splitlines()[0]
-          pdfinfo_version = subprocess.run(
-              ["pdfinfo", "-v"], check=False, capture_output=True, text=True
-          ).stderr.splitlines()[0]
-          manifest = {
-              "schema_version": 1,
-              "repository": os.environ["GITHUB_REPOSITORY"],
-              "source_path": os.environ["SOURCE_PATH"],
-              "source_sha256": os.environ["EXPECTED_SHA256"].lower(),
-              "source_commit_sha": os.environ["SOURCE_COMMIT"],
-              "source_ref": os.environ["SOURCE_REF"],
-              "event": os.environ["EVENT_NAME"],
-              "workflow_run_id": os.environ["RUN_ID"],
-              "workflow_run_attempt": os.environ["RUN_ATTEMPT"],
-              "selected_page_range": {"start": start, "end": end},
-              "extracted_page_count": len(pages),
-              "rendered_page_count": len(rendered),
-              "page_text_characters": [len(page) for page in pages],
-              "rendered_files": [path.name for path in rendered],
-              "python_version": platform.python_version(),
-              "pdftotext_version": pdftotext_version,
-              "pdfinfo_version": pdfinfo_version,
-              "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-              "limitations": [
-                  "Text extraction and page rendering are mechanical evidence preparation, not human visual review.",
-                  "OCR is not performed by this workflow.",
-                  "No source, master data, report, project state or repository file is modified.",
-                  "The artifact does not authorize an import or resolve semantic conflicts."
-              ]
-          }
-          (output / "analysis-manifest.json").write_text(
-              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-              encoding="utf-8",
-          )
-          print(json.dumps(manifest, ensure_ascii=False, indent=2))
-          PY
+          # Keep the original range-wide layout extraction for compatibility.
+          pdftotext -f "$START_PAGE" -l "$END_PAGE" -layout -enc UTF-8 \
+            "$SOURCE_PATH" "$OUTPUT_DIR/selected-pages-layout.txt"
+          # The helper preserves every page independently, including empty/error outputs.
+          python tools/dkb_pdf_source_analysis.py \
+            --source "$SOURCE_PATH" \
+            --output-dir "$OUTPUT_DIR" \
+            --start-page "$START_PAGE" \
+            --end-page "$END_PAGE"
 
       - name: Upload provenance-labelled analysis bundle
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: dkb-pdf-analysis-${{ github.run_id }}
           path: ${{ runner.temp }}/dkb-pdf-analysis/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
+        if: always()
