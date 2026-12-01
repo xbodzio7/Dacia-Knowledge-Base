@@ -90,3 +90,13 @@ Before starting a governed package, changing repository policy, or declaring a m
 7. Do not modify branch protection, required-check names or security settings as part of this consistency repair. Escalate a genuinely new policy decision to the Project Owner.
 
 A documentation safeguard is complete only when the changed instructions agree, generated content is refreshed through its canonical path where applicable, the resulting PR is checked on its exact final head, and the checkpoint records any remaining limitation.
+
+
+## 10. Historical snapshot versus stale generated output
+
+1. A report's older `as_of` date or smaller denominator does not, by itself, prove that it is stale. Before classifying it, inspect its generator, declared purpose, source boundary, registry status and tests.
+2. Distinguish at least: current live report, intentionally frozen historical snapshot, reviewed decision/specification, and disposable export. Record the classification and exact as-of/source boundary.
+3. Tests that explicitly preserve a historical snapshot are part of its contract. Do not remove fixed historical counts, regenerate its files from current master data, or register it as a current report merely to make totals agree.
+4. Current release products must state their own snapshot date and denominator. Do not conflate dynamic current shortlists/comparison bundles with separately packaged historical portfolio reports.
+5. If an archive includes both current and historical products, its navigation and release notes must label the historical products with their as-of date and explain that their counts are not current catalogue totals.
+6. Only a report declared current/live should be refreshed through the report-freshness workflow. Historical artifacts remain immutable unless a separately scoped decision explicitly replaces or versions them.
