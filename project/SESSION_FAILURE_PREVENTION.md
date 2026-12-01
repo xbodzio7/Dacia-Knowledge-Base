@@ -100,3 +100,10 @@ A documentation safeguard is complete only when the changed instructions agree, 
 4. Current release products must state their own snapshot date and denominator. Do not conflate dynamic current shortlists/comparison bundles with separately packaged historical portfolio reports.
 5. If an archive includes both current and historical products, its navigation and release notes must label the historical products with their as-of date and explain that their counts are not current catalogue totals.
 6. Only a report declared current/live should be refreshed through the report-freshness workflow. Historical artifacts remain immutable unless a separately scoped decision explicitly replaces or versions them.
+
+
+## PDF OCR quality and control-character safeguards — 2026-12-02
+
+A successful OCR process exit and complete page manifest prove execution coverage, not transcription accuracy. For real-PDF validation, check all three artifacts per page (native extracted text, OCR text, rendered PNG), and visually review dense tables, equipment markers, numeric specifications, dimensions and footnotes. OCR must remain candidate/search text and must never be the sole basis for master-data imports. Character-count ratios or text similarity are triage signals only; they cannot establish correctness of table alignment or symbols.
+
+Preserve raw extracted/OCR text and stderr. Control-character checks must distinguish the expected U+000C form-feed page delimiter from unexpected C0 controls (for example U+0007); do not issue the same undifferentiated warning for both. Report per-page control-character code points and counts. Keep empty OCR outputs explicitly recorded (for example a cover page), and retain per-page OCR stderr even when the process exit status is successful. A complete run can therefore be pipeline-PASS while semantic OCR quality remains unverified or fails review.
