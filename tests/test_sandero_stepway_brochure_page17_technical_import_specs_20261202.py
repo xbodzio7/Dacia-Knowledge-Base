@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import csv
 import json
+import shutil
 from pathlib import Path
 
-from tools.import_configuration_values import load_spec, plan_import
+from tools.import_configuration_values import apply_import, load_spec, plan_import
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_CODE = "src_pl_sandero_stepway_brochure_20260202"
@@ -16,13 +17,19 @@ CONFIGURATIONS = (
     "sandero_stepway_iii_extreme_ecog120_manual",
     "sandero_stepway_iii_extreme_ecog120_automatic",
 )
-INJECTION_SPEC = ROOT / "data/imports/configuration_values/sandero-stepway-page17-injection-type-20260202.json"
-MASS_SPEC = ROOT / "data/imports/configuration_values/sandero-stepway-page17-minimum-kerb-weight-20260202.json"
+SPEC_ROOT = ROOT / "project/packages/sandero_stepway_page17_technical_values_20261202_001/proposed_import_specs"
+INJECTION_SPEC = SPEC_ROOT / "sandero-stepway-page17-injection-type-20260202.json"
+MASS_SPEC = SPEC_ROOT / "sandero-stepway-page17-minimum-kerb-weight-20260202.json"
 
 
 def read_rows(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8-sig", newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def isolated_repository(tmp_path: Path) -> Path:
+    shutil.copytree(ROOT / "data/master", tmp_path / "data/master")
+    return tmp_path
 
 
 def test_page17_specs_are_bound_to_the_exact_brochure_and_five_configs() -> None:
@@ -72,9 +79,13 @@ def test_injection_spec_has_ten_fuel_specific_rows_and_valid_enum_values() -> No
     assert all(row["source_code"] == SOURCE_CODE for row in plan.expected_rows)
 
 
-def test_minimum_kerb_weight_spec_preserves_later_configurator_observations() -> None:
+def test_minimum_kerb_weight_spec_preserves_later_configurator_observations(tmp_path: Path) -> None:
+    repository = isolated_repository(tmp_path)
+    # The second specification is intentionally contiguous after the first.
+    # Simulate the first import only in an isolated temporary master copy.
+    apply_import(repository, load_spec(INJECTION_SPEC))
     spec = load_spec(MASS_SPEC)
-    plan = plan_import(ROOT, spec)
+    plan = plan_import(repository, spec)
     assert spec.attribute_code == "minimum_kerb_weight"
     assert len(plan.expected_rows) == 5
     assert len(plan.missing_rows) == 5
@@ -91,7 +102,7 @@ def test_minimum_kerb_weight_spec_preserves_later_configurator_observations() ->
     assert actual == expected
     assert {row["id"] for row in plan.expected_rows} == {str(value) for value in range(8995, 9000)}
 
-    master = read_rows(ROOT / "data/master/configuration_attribute_values.csv")
+    master = read_rows(repository / "data/master/configuration_attribute_values.csv")
     later = [
         row for row in master
         if row["configuration_code"] in CONFIGURATIONS
@@ -103,13 +114,20 @@ def test_minimum_kerb_weight_spec_preserves_later_configurator_observations() ->
     assert all(row["source_code"].startswith("src_pl_cfgpdf_") for row in later)
 
 
-def test_page17_imports_are_proposals_only_and_do_not_mutate_master() -> None:
-    master = read_rows(ROOT / "data/master/configuration_attribute_values.csv")
-    before = len(master)
-    for path in (INJECTION_SPEC, MASS_SPEC):
-        spec = load_spec(path)
-        plan = plan_import(ROOT, spec)
-        assert len(plan.missing_rows) == len(plan.expected_rows)
-        assert not plan.existing_rows
-    assert len(read_rows(ROOT / "data/master/configuration_attribute_values.csv")) == before
-    assert max(int(row["id"]) for row in master) == 8984
+def test_page17_specs_are_proposals_and_do_not_mutate_canonical_master(tmp_path: Path) -> None:
+    original = read_rows(ROOT / "data/master/configuration_attribute_values.csv")
+    repository = isolated_repository(tmp_path)
+    injection = load_spec(INJECTION_SPEC)
+    injection_plan = plan_import(repository, injection)
+    assert len(injection_plan.missing_rows) == 10
+    assert not injection_plan.existing_rows
+
+    # Sequential ID allocation is checked without changing the repository master.
+    apply_import(repository, injection)
+    mass_plan = plan_import(repository, load_spec(MASS_SPEC))
+    assert len(mass_plan.missing_rows) == 5
+    assert {row["id"] for row in mass_plan.missing_rows} == {str(value) for value in range(8995, 9000)}
+
+    canonical = read_rows(ROOT / "data/master/configuration_attribute_values.csv")
+    assert canonical == original
+    assert max(int(row["id"]) for row in canonical) == 8984
