@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "kind": "configuration_attribute_values",
+  "id_start": 8995,
+  "attribute_code": "minimum_kerb_weight",
+  "attribute_contract": {
+    "data_type": "integer",
+    "unit": "kg",
+    "status": "active"
+  },
+  "observation_date": "2026-02-02",
+  "fuel_type_code": "",
+  "source_page": 17,
+  "source_section": "06. SILNIKI — ZAWIESZENIE / MASY I POJEMNOŚCI",
+  "notes_template": "Official Stepway brochure, page {page}, section {section}: minimum mass of vehicle ready to drive; {source_text}",
+  "rows": [
+    {
+      "configuration_code": "sandero_stepway_iii_essential_ecog120_manual",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "value": "1194",
+      "source_text": "1194"
+    },
+    {
+      "configuration_code": "sandero_stepway_iii_expression_ecog120_manual",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "value": "1194",
+      "source_text": "1194"
+    },
+    {
+      "configuration_code": "sandero_stepway_iii_expression_ecog120_automatic",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "value": "1222",
+      "source_text": "1222"
+    },
+    {
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_manual",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "value": "1194",
+      "source_text": "1194"
+    },
+    {
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "value": "1222",
+      "source_text": "1222"
+    }
+  ]
+}
