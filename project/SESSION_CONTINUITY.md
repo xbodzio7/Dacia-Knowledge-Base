@@ -744,3 +744,24 @@ Immediately after merge, all six required checks on the new main SHA were queued
 **Interpretation boundary:** this current-master crosswalk is separate from the authored unresolved candidate-fragment reports. Those reports remain valid for their original attached-signature scope (zero signatures in the 49 unresolved technical chunks). The crosswalk demonstrates that many candidate values are already represented elsewhere; it does not retroactively change their review decisions or justify copying values between adjacent rows. No master data, import specification, source registry or `project/state.json` was changed. The canonical next package remains `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` (`planned`).
 
 **Next bounded action:** prepare the new page-17 visual review for the two remaining subjects, using the archived PDF's exact rendered page and row/column coordinates. If that visual artifact is not accessible in the active GitHub-only workflow, record the exact evidence-access blocker rather than reconstructing it from OCR text or the unresolved candidate fragments.
+
+
+### Page-17 direct visual cross-check and exact remaining facts — 2026-12-02
+
+The official 21-page brochure PDF was opened at the exact external reference recorded for source ID 26; page 17 was visually inspected. This is a visual cross-check against the prior authored review and source registry. The current CDN response was not independently re-hashed in this session; the archived repository PDF and its registered SHA-256 remain the canonical bytes for any import.
+
+**Visible page-17 row values and column structure:**
+- Powertrain columns: TCe 110; 120 Eco-G manual split into LPG/petrol subcolumns; 120 Eco-G auto split into LPG/petrol subcolumns.
+- Injection row: TCe 110 = direct injection with turbo; Eco-G manual = indirect for LPG and direct for petrol; Eco-G automatic = indirect for LPG and direct for petrol.
+- Minimum mass of vehicle ready to drive: TCe 110 = 1095 kg; Eco-G manual = 1194 kg; Eco-G automatic = 1222 kg. This mass row has one value per powertrain group, not separate LPG/petrol values.
+- Maximum mass of vehicle ready to drive: 1149 / 1225 / 1249 kg for TCe / Eco-G manual / Eco-G automatic.
+- Gross train mass: 2685 / 2760 / 2785 kg; gross vehicle mass: 1585 / 1660 / 1685 kg; maximum braked trailer mass: 1100 kg for all three powertrain groups.
+- The visual row boundaries confirm the prior distinction between minimum and maximum ready-to-drive mass. Do not attach the maximum-mass signatures to the minimum-mass row.
+
+**Exact remaining candidate rows after master coverage comparison:**
+1. **Injection type — 10 observations:** the five Eco-G configurations each have two fuel-specific values. Map source term "Pośredni" to existing enum `port_injection` and "Bezpośredni" to `direct_injection`. This is consistent with the existing DKB enum definitions and the already-applied Jogger official-price-list mapping of the same Polish terms; it does not infer Stepway applicability from Jogger. TCe 110 direct-injection values are already represented for all three TCe configurations and are not duplicated.
+2. **Minimum ready-to-drive mass — 5 observations:** Eco-G manual = 1194 kg for Essential, Expression and Extreme manual; Eco-G automatic = 1222 kg for Expression and Extreme automatic. The TCe 110 value 1095 kg is already present for all three TCe configurations from the same brochure-derived TCe slice. The five Eco-G values are absent from current master. Later 2026-08 configuration-PDF `minimum_kerb_weight` observations are different and must remain as separate dated evidence; do not overwrite or equate them.
+
+The prior page-17 candidate fragments are now visually understood for these two rows (injection candidate `87406586fce74b615f827facc15054d0be6ed2fdf0df8ebca0a093ac019ec124`; minimum-mass candidate `142dcad00906e420e554f558092509354e221a4a255e777e1a3394f8923b4968`). This cross-check does not change other unresolved page-17 candidate decisions or authorize an automatic import.
+
+**Execution boundary:** 15 source-backed candidate observations are identified (10 injection + 5 minimum mass), but no import specification or master row has been created/applied. The repository's supported application path is the `tools/dkb.py import-configuration-values` CLI. The connected GitHub tools provide file/PR/Actions read-write operations but no workflow-dispatch or command-execution action for this importer; the project instruction also excludes local terminal/Work execution. Do not bypass the importer by editing master CSVs directly. Keep the package `planned` until the 15-row declarative specs can be applied and verified through the supported importer, with a completed change-impact matrix and exact-SHA checks. No master data, imports, source registry or `project/state.json` changed in this visual cross-check.
