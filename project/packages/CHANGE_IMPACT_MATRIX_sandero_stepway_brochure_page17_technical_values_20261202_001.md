@@ -3,9 +3,9 @@
 ## Package identity
 
 - Package: `sandero_stepway_brochure_page17_technical_values_20261202_001`
-- PR: pending
+- PR: #982
 - Base SHA: `bf68ff5ff2b08da4b379eafa9bbcef2b40dc8973`
-- Candidate head SHA: pending final matrix and continuity checkpoint commits
+- Candidate head SHA: `a7edd8504856483552a369b18fa53b52234a58ae` (pre-repair; revalidate after repair)
 - Change owner: DKB maintainer
 - Source/evidence IDs: `src_pl_sandero_stepway_brochure_20260202`; PDF SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`; printed page 17; injection candidate `87406586fce74b615f827facc15054d0be6ed2fdf0df8ebca0a093ac019ec124`; minimum-mass candidate `142dcad00906e420e554f558092509354e221a4a255e777e1a3394f8923b4968`
 
@@ -26,13 +26,13 @@
 | Area | Required evidence | Result (PASS / FAIL / N/A) | Evidence (command: ... / artifact: ...) | Notes / unresolved items |
 |---|---|---|---|---|
 | Canonical registries | Exact IDs and referential integrity | PASS | artifact: data/master/source_configurations.csv | Observed: source ID 26 links exactly to the five Stepway Eco-G 120 configurations in scope; source SHA/date/status and both attribute contracts were read from the canonical registries |
-| Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/imports/configuration_values/sandero-stepway-page17-injection-type-20260202.json | Observed: the two specs cover exactly five linked configurations; injection is split into petrol/direct and LPG/port-injection values, while minimum mass is 1194 kg for three manuals and 1222 kg for two automatics |
+| Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: project/packages/sandero_stepway_page17_technical_values_20261202_001/proposed_import_specs/sandero-stepway-page17-injection-type-20260202.json | Observed: the two specs cover exactly five linked configurations; injection is split into petrol/direct and LPG/port-injection values, while minimum mass is 1194 kg for three manuals and 1222 kg for two automatics |
 | Portfolio summaries | Derived counts reconcile with emitted records | N/A | artifact: project/state.json | No master observations or portfolio entity counts are changed; the specs are declarative and remain unapplied |
 | Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: project/state.json | No comparison-scope definitions, completeness decisions or pair totals are modified |
 | Reports | Direct/transitive consumers reviewed; findings re-evaluated | N/A | artifact: project/SESSION_CONTINUITY.md | No generated analytical report is regenerated or modified; the page-17 visual crosswalk and remaining ambiguity boundary are recorded in the session checkpoint |
 | Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: project/state.json | No release asset, export schema or published data product is changed |
 | Historical tests | Package-owned fixtures unchanged and passing | N/A | artifact: tests/test_sandero_stepway_brochure_page17_technical_import_specs_20261202.py | Exact test contract is added but has not yet been executed in this environment; exact-head Quality CI must establish PASS |
-| Tooling | Isolated package/importer tests; no real remote access | N/A | artifact: tools/import_configuration_values.py | The specs conform to the existing scalar-import schema and the test exercises load_spec/plan_import; source-PDF hash/text verification and importer application have not been executed here, and no direct master-CSV editing is permitted |
+| Tooling | Isolated package/importer tests; no real remote access | N/A | artifact: tools/import_configuration_values.py | The proposals conform to the scalar-import schema but are stored outside the active import-spec registry until an authorized apply package is ready. The regression test simulates sequential ID allocation only in a temporary copy; source-PDF hash/text verification and canonical importer application have not been executed here, and no direct master-CSV editing is permitted |
 | Generated documentation | Canonical generators and baseline checks pass | N/A | artifact: project/state.json | No canonical generated summary or documentation baseline is changed by the declarative specs; baseline validation remains an exact-head CI gate |
 | CI | Required checks pass on exact final head SHA | N/A | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | This matrix is prepared before CI. Do not treat this N/A as acceptance; all six required checks must pass on the final PR head |
 
@@ -49,7 +49,7 @@
 - [x] Negative-path fixtures cannot contaminate success-path tests.
 - [x] The final diff was reviewed against the exact base SHA.
 
-**Applicability note:** This PR adds two declarative scalar import specifications and a bounded regression test only. It does not modify master CSVs, source registry, state, report registry, comparison scopes, generated documentation, release assets or importer implementation. The importer supports source-hash and source-page text checks, but those checks have not yet been executed for these two specs.
+**Applicability note:** This PR adds two declarative scalar import specifications and a bounded regression test only. It does not modify master CSVs, source registry, state, report registry, comparison scopes, generated documentation, release assets or importer implementation. The importer supports source-hash and source-page text checks, but those checks have not yet been executed for these two proposals.
 
 ## Failure classification
 
