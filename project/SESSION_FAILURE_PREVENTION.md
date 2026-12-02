@@ -135,3 +135,15 @@ Repository test-contract scanners that inspect changed paths from `git diff --na
 4. Do not weaken the scanner's checks for test modules that still exist. Continue applying the full shared-master assertions to every existing changed test file.
 
 This safeguard was added after PR #983 removed a top-level test function that the canonical `unittest discover` command did not execute. The shared-master guard initially failed while trying to parse that now-deleted path; the correction filters nonexistent paths and covers the behavior in its self-test.
+
+
+## 13. Validate importer field names against canonical CSV headers
+
+Before implementing an importer or data validator, inspect the actual canonical CSV header and representative exact rows from the target branch. Do not infer field names from natural-language concepts or another table's schema.
+
+- Use the exact declared field names (for example, configuration records use `powertrain_label` and `transmission_type`, not `powertrain` and `gearbox`).
+- Add a contract test that exercises the real master fixture through the importer validation path, not only a mocked or hand-built record.
+- When CI reports a missing/incompatible entity, inspect the failing line and canonical header before changing source data or weakening validation.
+- Preserve exact semantic checks and fix the schema mapping; never bypass the validation to make CI green.
+
+This was added after the page-19 availability importer correctly rejected its own test fixture because two guessed configuration field names did not exist in the canonical master schema.
