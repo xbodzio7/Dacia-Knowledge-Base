@@ -208,7 +208,7 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
         self.assertEqual(len(availability_plan), 15)
         self.assertEqual(
             [row["id"] for row in availability_plan],
-            [str(value) for value in range(10400, 10415)],
+            list(range(10400, 10415)),
         )
         self.assertEqual(
             {row["attribute_code"] for row in availability_plan},
