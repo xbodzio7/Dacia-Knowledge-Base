@@ -870,3 +870,12 @@ Extended the existing `tests/test_configuration_value_import_specs.py` shared un
 **Canonical package state:** `project/state.json` still selects `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` as `planned`; current page-20 package remains complete. No package lifecycle transition was made.
 
 **Next action:** inspect the complete importer follow-up diff and create a focused PR. Require all six checks on the exact final head and branch current/mergeable before considering merge under the current explicit-owner authorization rule. Refresh post-merge workflows for #982. Keep all page-19 and page-17 proposals unapplied until their respective supported importers have been executed and independently verified through an authorized execution path. Do not use local terminal/Work/Codex or another executor to evade the current GitHub-first execution boundary.
+
+
+## PR #983 — Stepway page-19 availability importer opened (2026-12-03)
+
+- PR [#983](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/983) is open: `tools/stepway-page19-availability-importer-20261203` → `main`.
+- Initial head `a93f1b35ef25f6c86c98504526bcc5bc1018b864`; base `4e7dde3b7dc24ccda512f95951abedd359e66e36`. Re-read the live PR head after this checkpoint commit; previous exact-head checks do not transfer to a changed head.
+- Scope is limited to the dedicated page-19 availability importer, shared unittest contract extension, package matrix and preventive documentation. The 15 page-19 rows remain prepared/not applied.
+- PR #983 is not authorized for automatic merge. After all six required checks pass on the final exact head and the branch is current/mergeable, report readiness and wait for explicit Project Owner approval.
+- The post-merge Quality workflow #46990631863 on PR #982's merge SHA was still running at the last inspection; Repository Baselines #46990631873 and Stepway inventory #46990631965 succeeded. Refresh Quality and all applicable jobs for exact main SHA `4e7dde3b7dc24ccda512f95951abedd359e66e36`.
