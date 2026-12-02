@@ -70,3 +70,15 @@ Do not mass-update expected counts or refresh report fingerprints until the chan
 - Required checks: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Repository state / project-state --check, Generated documentation / documentation-baseline --check.
 - Unresolved findings: no supported availability importer is available for this specification; the proposal remains prepared_not_applied.
 - Merge decision: do not merge until the repaired matrix passes and all six required checks pass on the exact final PR head, with the branch current and mergeable.
+
+
+## Follow-up implementation — dedicated availability importer (2026-12-03)
+
+- Follow-up branch: `tools/stepway-page19-availability-importer-20261203`, based on current main `4e7dde3b7dc24ccda512f95951abedd359e66e36`.
+- Added `tools/import_sandero_stepway_brochure_page19_historical_availability.py`.
+- The importer provides `--plan`, `--apply` and `--check` modes. It verifies the archived PDF SHA-256, registered source identity, exact five source/configuration links, active configuration/version/powertrain/gearbox scope, active boolean attributes, active availability vocabulary, all 15 exact page-19 row/grade states, explicit non-import decisions, duplicate natural keys/codes/IDs and the current master ID suffix.
+- `--apply` writes through a temporary CSV followed by atomic replacement, then calls the strict post-write check. It refuses a partial or conflicting prior import and does not overwrite later dated observations.
+- Extended the existing `tests/test_configuration_value_import_specs.py` shared unittest method to call the importer's read-only planning contract, assert the 15 proposed IDs/three attributes and verify the canonical availability master remains byte-for-byte unchanged. No new test method was added, preserving the 2056-test baseline.
+- This is an importer implementation and CI contract, **not an executed import**. No master CSV, source registry, `project/state.json` or generated report was changed. The 15 observations remain unapplied.
+- Validation status: exact-head CI pending. No claim is made that the importer has executed against the live master or that the 15 rows have been applied.
+- Next: inspect the complete branch diff, open a focused PR, require all six checks on the exact final head, then retain the application boundary until an authorized supported execution path is available.
