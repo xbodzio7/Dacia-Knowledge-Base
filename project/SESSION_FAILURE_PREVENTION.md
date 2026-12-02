@@ -123,3 +123,15 @@ Dedicated availability importers must enforce the same provenance and no-overwri
 8. A passing importer contract test proves the implementation contract only. It does not prove that the real `--apply` operation has run. Record planned, applied and independently checked states separately; keep `project/state.json` unchanged until the master import and downstream reconciliation are complete.
 
 These safeguards are intended to prevent source/date conflation, grade-scope leakage, silent duplicate rows, historical overwrite and claims of application based only on CI.
+
+
+## 12. Deleted-test handling in CI contract scanners
+
+Repository test-contract scanners that inspect changed paths from `git diff --name-only` must distinguish added/modified files from deleted files.
+
+1. Before parsing a changed path, confirm that it exists in the candidate working tree. A deleted test module is not a malformed Python test and must not be passed to an AST parser.
+2. Keep deletion visible in the reviewed diff; skipping the absent file from source parsing must not hide the deletion itself from PR review.
+3. Add a scanner self-test for a deleted/nonexistent test path so the guard cannot regress to treating a legitimate removal as a parser failure.
+4. Do not weaken the scanner's checks for test modules that still exist. Continue applying the full shared-master assertions to every existing changed test file.
+
+This safeguard was added after PR #983 removed a top-level test function that the canonical `unittest discover` command did not execute. The shared-master guard initially failed while trying to parse that now-deleted path; the correction filters nonexistent paths and covers the behavior in its self-test.
