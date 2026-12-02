@@ -3,78 +3,70 @@
 ## Package identity
 
 - Package: `sandero_stepway_brochure_page19_historical_availability_20261202_001`
-- Base `main` SHA: `7d99eca79067527a51eba8292a53dfc316a401bf`
-- Source: `src_pl_sandero_stepway_brochure_20260202`
-- Source PDF SHA-256: `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`
-- Printed page: 19
-- Proposed scope: 15 historical availability observations across five exact source-linked Stepway Eco-G 120 configurations and three existing attributes.
-- Application state: **prepared, not applied**. No master CSV, source registry or canonical project state is changed by this package branch.
+- PR: #981
+- Base SHA: `7d99eca79067527a51eba8292a53dfc316a401bf`
+- Candidate head SHA: pending this matrix repair; all six required checks must pass on the resulting exact head
+- Change owner: DKB maintainer
+- Source/evidence IDs: `src_pl_sandero_stepway_brochure_20260202`; official PDF SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`; printed page 19
 
-## Evidence and scope
+## Change inventory
 
-The registered brochure source has exactly five `source_configurations` relationships:
-
-1. Stepway Essential Eco-G 120 manual
-2. Stepway Expression Eco-G 120 manual
-3. Stepway Expression Eco-G 120 automatic
-4. Stepway Extreme Eco-G 120 manual
-5. Stepway Extreme Eco-G 120 automatic
-
-No TCe 110 or Hybrid 155 configuration is linked to this brochure source. The proposed records are restricted to those five configurations.
-
-The page-19 visual cross-reference identifies three grade-column rows:
-
-| Attribute | Essential | Expression | Extreme |
-|---|---|---|---|
-| Heated front seats | standard | optional | optional |
-| Media Display | optional | standard | standard |
-| Rear USB-C ports | optional | standard | standard |
-
-The grade-level markers are applied to the five exact Eco-G configurations linked to the source. The automatic and manual variants within a grade receive the same February brochure state because the brochure matrix does not distinguish transmissions for these rows. This is a dated source statement, not an inference from the later cennik.
-
-## Proposed records
-
-- 5 × `heated_front_seats`
-- 5 × `media_display_system`
-- 5 × `rear_usb_c_ports`
-- Proposed IDs: 10400–10414, based on the verified current maximum availability ID 10399 at the base SHA.
-- Natural key: configuration + attribute + observation date + source.
-- Observation date: 2026-02-02.
-- The specification records original legend markers in notes and preserves the page-19 marker interpretation.
-
-## Historical and ambiguity boundaries
-
-- The 2026-07-03 cennik remains a later, separate source state. It records Essential heated seats and Media Display as unavailable; Expression/Extreme heated seats as optional; and rear USB-C with a transmission-specific Expression split. The February observations must not overwrite or be projected onto those later records.
-- The page-19 Media Nav Live row is excluded because its Extreme standard marker conflicts with the page-15 presentation of the Extreme navigation package as optional and with the later cennik's optional package treatment.
-- The alternate centre-console presentation is excluded because the current single-string value model does not safely encode simultaneous base and optional console variants.
-- The two original page-19 unresolved candidate chunks remain unchanged. This package's row/grade crosswalk is a separate visual reconciliation; it does not retroactively attach evidence signatures to the 70 unresolved fragments.
-- The source registry note remains "Source registration only" until a complete source-wide reconciliation report supports a lifecycle change.
+| Entity type | Exact IDs | Added | Changed | Removed | Evidence / reason |
+|---|---|---:|---:|---:|---|
+| Models | `sandero_stepway_iii` | 0 | 0 | 0 | Existing model reused; no registry mutation |
+| Versions | Essential, Expression, Extreme | 0 | 0 | 0 | Existing versions reused |
+| Configurations | Five exact Eco-G 120 manual/automatic configurations | 0 | 0 | 0 | Exact source-configuration links reused |
+| Sources | `src_pl_sandero_stepway_brochure_20260202` | 0 | 0 | 0 | Existing archived source and SHA-256 reused |
+| Source mappings | Five existing source/configuration relationships | 0 | 0 | 0 | No source mapping mutation |
+| Availability master observations | 15 proposed historical rows | 0 | 0 | 0 | Declarative specification only; not applied |
+| Import specifications | `sandero_stepway_brochure_page19_historical_20260202.json` | 1 | 0 | 0 | Source-bounded proposal, application status prepared_not_applied |
+| Tests | `test_sandero_stepway_brochure_page19_historical_availability_20261202.py` | 1 | 0 | 0 | Regression contract for source identity, scope, markers and duplicate prevention |
 
 ## Change-impact matrix
 
-| Area | Expected impact | Status |
-|---|---|---|
-| Models, versions, configurations | No changes; reuse exact existing entities | N/A |
-| Source registry | No changes; reuse archived source and exact SHA | PASS — source identity matched |
-| Source-configuration links | No changes; five exact Eco-G 120 links reused | PASS — exact set checked |
-| Availability master | 15 new historical rows proposed; not applied | PENDING — supported application step |
-| Existing dated observations | No overwrite or re-dating | PASS — all 15 natural keys absent at base SHA |
-| Attributes / categories / enums | Reuse three existing attributes and controlled availability states | PASS — no schema expansion |
-| Reporting scopes and generated reports | No update until master application and report dependency review | PENDING |
-| Tests | Source identity, exact configuration scope, marker mapping, natural-key uniqueness, no existing-row collision | PENDING — GitHub CI on exact PR head |
-| Generated documentation / project state | No lifecycle transition; canonical package remains planned | PENDING — do not update before import closure |
-| Release assets | No direct release build or publication in this package | N/A |
+| Area | Required evidence | Result (PASS / FAIL / N/A) | Evidence (command: ... / artifact: ...) | Notes / unresolved items |
+|---|---|---|---|---|
+| Canonical registries | Exact IDs and referential integrity | PASS | artifact: data/master/source_configurations.csv | Observed: the source is linked to exactly five Eco-G 120 configurations; no model, version, configuration, source or source-mapping rows are changed |
+| Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/imports/configuration_attribute_availability/sandero_stepway_brochure_page19_historical_20260202.json | Observed: the proposal contains exactly 15 dated availability records across three existing attributes and the five exact source-linked configurations; it is not represented as applied master data |
+| Portfolio summaries | Derived counts reconcile with emitted records | N/A | artifact: project/state.json | No canonical portfolio entities or master observations are changed; no portfolio summary regeneration is in scope before application |
+| Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: project/state.json | No comparison-scope definitions or pair totals are changed because the proposal remains unapplied |
+| Reports | Direct/transitive consumers reviewed; findings re-evaluated | N/A | artifact: project/SESSION_CONTINUITY.md | No generated or historical report is modified; page-19 source differences and explicit non-imports are documented, and report refresh is deferred until a supported import exists |
+| Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: project/state.json | No export schema, release asset, build or publication is changed by a prepared-only availability proposal |
+| Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: tests/test_sandero_stepway_brochure_page19_historical_availability_20261202.py | Observed: the regression test asserts the exact source SHA/date, five-configuration scope, 15 unique natural keys, three marker maps, absence of duplicate master keys and prepared_not_applied status; Python 3.10 and 3.13 Quality jobs succeeded on the pre-repair head |
+| Tooling | Isolated package/importer tests; no real remote access | N/A | artifact: data/imports/configuration_attribute_availability/sandero_stepway_brochure_page19_historical_20260202.json | The package does not implement or execute an importer; a dedicated source-hash-checked availability importer remains a separate required step before application |
+| Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: project/state.json | Observed: Repository Baselines run #46976371845 passed Repository state and Generated documentation checks on the pre-repair head; canonical state remains unchanged |
+| CI | Required checks pass on exact final head SHA | N/A | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | CI workflow definitions are unchanged in this PR; exact-head required checks remain a separate merge gate. At the inspected head Python 3.14 failed this matrix contract, so this N/A is not a CI acceptance or merge-readiness claim |
 
-## Execution boundary
+## Test-contract review
 
-The repository has no generic availability-import command in `tools/dkb.py`; its generic import commands cover configuration scalar values and value ranges. The Duster and Spring availability packages use package-specific import specifications and tests. This package therefore needs a dedicated, source-hash-checked availability importer or an explicitly supported extension to the existing importer contract.
+- [x] Mutable portfolio-wide counts are derived from canonical registries, not copied into tests as unexplained literals.
+- [x] Exact counts are limited to immutable fixtures or explicitly frozen, versioned contracts.
+- [x] Existing package tests remain bounded to their own manifests and source/configuration scopes.
+- [x] New package records are asserted exactly once, with explicit negative checks for duplicates/out-of-scope records.
+- [x] Aggregate counts are reconciled independently against emitted records.
+- [x] Historical snapshots and release baselines were not regenerated from current live data.
+- [x] Changed report dependencies are reviewed; stale reports remain needs_review until re-evaluated.
+- [x] Package lifecycle tests use fresh temporary repositories/staging areas and a local bare remote if push behavior is tested.
+- [x] Negative-path fixtures cannot contaminate success-path tests.
+- [x] The final diff was reviewed against the exact base SHA.
 
-Do not edit `data/master/configuration_attribute_availability.csv` directly. Do not mark the package complete, update `project/state.json`, or claim the 15 records are imported until a supported importer applies the specification and verifies the exact rows. This branch currently adds only the declarative specification and a regression test that confirms its source/scope and confirms that the master rows remain unapplied.
+**Applicability note:** This PR adds a bounded declarative proposal and a read-only regression test only. It does not mutate master observations, portfolio summaries, comparison scopes, generated reports, exports, release assets, importer behavior or package lifecycle behavior. Checklist items concerning those unchanged surfaces are checked as scope/negative-boundary reviews, not as claims that those operations were executed.
 
-## Failure prevention
+## Failure classification
 
-- The test pins the exact five source-linked configurations, source PDF hash, date and 15 unique natural keys.
-- The test asserts the 15 records are absent from the master at the reviewed base, preventing an accidental duplicate import.
-- Historical observations remain date/source-specific; later cennik states are never treated as replacements for the February source.
-- Out-of-scope powertrains, unresolved Media Nav Live and alternate centre-console evidence are explicit non-imports.
-- Importer implementation must re-check the live master maximum ID and natural keys at apply time; it must not rely solely on the proposed IDs if main has advanced.
+| Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
+|---|---|---|---|---|
+| Initial PR head failed because the matrix filename did not follow the canonical uppercase package convention | CI contract | Quality run #46976249158, Python 3.14 log on the initial head | Rename the file to `CHANGE_IMPACT_MATRIX_sandero_stepway_brochure_page19_historical_availability_20261202_001.md` | Corrected filename is recognized on head `7eb550ae44662fb286ed54321486ab297bec7cc8` |
+| Corrected PR head failed because the matrix omitted required sections, ten impact areas and the exact checked test-contract checklist | CI contract | Quality run #46976371837, Python 3.14 job #143805067096 | Complete this matrix against the repository template; retain the explicit unapplied-data and separate CI-gate boundaries | Pending exact-head Quality rerun |
+
+Do not mass-update expected counts or refresh report fingerprints until the changed records and their ownership have been inspected.
+
+## Closure
+
+- Proposed observations: 10400–10414; no master rows added or changed.
+- Reused: exact five source-configuration relationships and existing attributes/status vocabulary.
+- Deferred: Media Nav Live internal contradiction; alternate centre-console representation; all later dated cennik observations remain separate.
+- Final tested head SHA: pending matrix repair and exact-head CI.
+- Required checks: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Repository state / project-state --check, Generated documentation / documentation-baseline --check.
+- Unresolved findings: no supported availability importer is available for this specification; the proposal remains prepared_not_applied.
+- Merge decision: do not merge until the repaired matrix passes and all six required checks pass on the exact final PR head, with the branch current and mergeable.
