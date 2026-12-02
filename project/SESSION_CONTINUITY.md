@@ -909,3 +909,11 @@ Extended the existing `tests/test_configuration_value_import_specs.py` shared un
 - Last observed job state: all four Quality jobs and both required Baselines jobs in progress; governance job skipped in PR context. No failures observed yet on this exact head. Do not reuse the previous failed run #46991655323 (superseded head `44101e...`).
 - The importer source/configuration relationship set was independently rechecked: exactly five Stepway Eco-G 120 configurations, matching the importer's declared scope. The proposed JSON is present under the active generic data-import proposal directory, but remains marked `prepared_not_applied`; the dedicated importer is the only supported apply path for this schema.
 - No merge, data import, master/source registry change or `state.json` transition has occurred. Wait for all six required checks on this exact head; report readiness and wait for explicit approval before merging.
+
+
+## PR #983 — final test assertion correction (2026-12-03)
+
+- CI on exact head `75632d199af7987e0b51a476b80a77e476fbebf7` failed the three Python required jobs on the same single assertion in `test_specs_use_registered_source_configuration_pairs`.
+- The importer plan returns integer observation IDs; the added assertion incorrectly expected strings. The source schema and importer were correct. Updated the assertion to `list(range(10400, 10415))`, matching the typed plan contract.
+- Fix commit: `6d83a4901607c21a61d144a4746859952aaab856`; package matrix records the diagnosis. Re-run all six required checks on the final updated head before considering merge.
+- No importer execution, master CSV, source registry or `state.json` mutation occurred.
