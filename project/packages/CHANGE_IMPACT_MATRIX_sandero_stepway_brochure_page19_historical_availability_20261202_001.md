@@ -40,6 +40,9 @@
 
 | Follow-up CI failure: deleted test module was still parsed by the shared-master guard | CI tooling / deleted-file handling | Quality run #46991420858, Python 3.14 job #143859196355, step `Reject brittle shared-master test contracts` | Update `tools/check_shared_master_test_contracts.py` to inspect only changed test paths that still exist in the candidate tree; add a self-test for deleted paths | Corrected guard implementation committed; exact-head CI rerun pending |
 
+
+| Follow-up CI failure: importer used non-existent configuration field names | Importer / canonical master schema | Quality run #46991655323, Python 3.10/3.13 unit tests and Python 3.14 full quality gate | Change validation to use `powertrain_label` and `transmission_type`, matching `data/master/configurations.csv` header; keep exact values and scope checks | Corrected in commit `0e705f749c64c33ad9bdfd2a8e16dba13b43e236`; exact-head CI pending |
+
 ## Test-contract review
 
 - [x] Mutable portfolio-wide counts are derived from canonical registries, not copied into tests as unexplained literals.
