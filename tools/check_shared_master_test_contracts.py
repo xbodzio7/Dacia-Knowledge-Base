@@ -163,6 +163,17 @@ def inspect_test(path: Path) -> list[str]:
     return problems
 
 
+def changed_test_paths(names: list[str]) -> list[Path]:
+    """Return only changed test modules that still exist in the candidate tree."""
+    return [
+        ROOT / name
+        for name in names
+        if name.startswith("tests/test_")
+        and name.endswith(".py")
+        and (ROOT / name).is_file()
+    ]
+
+
 def self_test() -> None:
     tree = ast.parse(
         """
@@ -188,6 +199,12 @@ class Example:
     if not sourced or not _has_exact_source_scope(fields, scoped):
         raise AssertionError("exact source-code filter was not recognized")
 
+    deleted_test = "tests/test_removed_file_for_contract_guard_self_test.py"
+    if (ROOT / deleted_test).exists():
+        raise AssertionError("deleted-test self-test fixture unexpectedly exists")
+    if changed_test_paths([deleted_test]):
+        raise AssertionError("deleted test modules must not be parsed from the candidate tree")
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -211,11 +228,7 @@ def main() -> int:
     if completed.returncode:
         print(completed.stderr, file=sys.stderr)
         return completed.returncode
-    changed_tests = [
-        ROOT / name
-        for name in completed.stdout.splitlines()
-        if name.startswith("tests/test_") and name.endswith(".py")
-    ]
+    changed_tests = changed_test_paths(completed.stdout.splitlines())
     if not changed_tests:
         print("PASS: no changed test modules require shared-master contract review")
         return 0
