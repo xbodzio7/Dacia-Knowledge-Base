@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "package_id": "sandero_stepway_brochure_page19_historical_availability_20261202_001",
+  "source": {
+    "source_code": "src_pl_sandero_stepway_brochure_20260202",
+    "title": "DACIA SANDERO STEPWAY broszura",
+    "publisher": "Dacia",
+    "market": "PL",
+    "document_date": "2026-02-02",
+    "url": "https://cdn.group.renault.com/dac/pl/pdf/broszury/sandero-stepway-brochure.pdf.asset.pdf/e154a3e830.pdf",
+    "file_path": "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
+    "sha256": "800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48"
+  },
+  "scope": {
+    "printed_pages": [
+      19
+    ],
+    "availability_records": 15,
+    "configuration_count": 5,
+    "attributes": [
+      "heated_front_seats",
+      "media_display_system",
+      "rear_usb_c_ports"
+    ],
+    "configurations": [
+      "sandero_stepway_iii_essential_ecog120_manual",
+      "sandero_stepway_iii_expression_ecog120_manual",
+      "sandero_stepway_iii_expression_ecog120_automatic",
+      "sandero_stepway_iii_extreme_ecog120_manual",
+      "sandero_stepway_iii_extreme_ecog120_automatic"
+    ]
+  },
+  "records": [
+    {
+      "id": 10400,
+      "code": "sandero_stepway_iii_essential_ecog120_manual_heated_front_seats_20260202",
+      "configuration_code": "sandero_stepway_iii_essential_ecog120_manual",
+      "attribute_code": "heated_front_seats",
+      "availability_status": "standard",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Podgrzewane przednie fotele\", Essential grade column. Original marker \"•\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10401,
+      "code": "sandero_stepway_iii_expression_ecog120_manual_heated_front_seats_20260202",
+      "configuration_code": "sandero_stepway_iii_expression_ecog120_manual",
+      "attribute_code": "heated_front_seats",
+      "availability_status": "optional",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Podgrzewane przednie fotele\", Expression grade column. Original marker \"o\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10402,
+      "code": "sandero_stepway_iii_expression_ecog120_automatic_heated_front_seats_20260202",
+      "configuration_code": "sandero_stepway_iii_expression_ecog120_automatic",
+      "attribute_code": "heated_front_seats",
+      "availability_status": "optional",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Podgrzewane przednie fotele\", Expression grade column. Original marker \"o\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10403,
+      "code": "sandero_stepway_iii_extreme_ecog120_manual_heated_front_seats_20260202",
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_manual",
+      "attribute_code": "heated_front_seats",
+      "availability_status": "optional",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Podgrzewane przednie fotele\", Extreme grade column. Original marker \"o\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10404,
+      "code": "sandero_stepway_iii_extreme_ecog120_automatic_heated_front_seats_20260202",
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
+      "attribute_code": "heated_front_seats",
+      "availability_status": "optional",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Podgrzewane przednie fotele\", Extreme grade column. Original marker \"o\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10405,
+      "code": "sandero_stepway_iii_essential_ecog120_manual_media_display_system_20260202",
+      "configuration_code": "sandero_stepway_iii_essential_ecog120_manual",
+      "attribute_code": "media_display_system",
+      "availability_status": "optional",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Media Display\", Essential grade column. Original marker \"o\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10406,
+      "code": "sandero_stepway_iii_expression_ecog120_manual_media_display_system_20260202",
+      "configuration_code": "sandero_stepway_iii_expression_ecog120_manual",
+      "attribute_code": "media_display_system",
+      "availability_status": "standard",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Media Display\", Expression grade column. Original marker \"•\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10407,
+      "code": "sandero_stepway_iii_expression_ecog120_automatic_media_display_system_20260202",
+      "configuration_code": "sandero_stepway_iii_expression_ecog120_automatic",
+      "attribute_code": "media_display_system",
+      "availability_status": "standard",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Media Display\", Expression grade column. Original marker \"•\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10408,
+      "code": "sandero_stepway_iii_extreme_ecog120_manual_media_display_system_20260202",
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_manual",
+      "attribute_code": "media_display_system",
+      "availability_status": "standard",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Media Display\", Extreme grade column. Original marker \"•\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10409,
+      "code": "sandero_stepway_iii_extreme_ecog120_automatic_media_display_system_20260202",
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
+      "attribute_code": "media_display_system",
+      "availability_status": "standard",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Media Display\", Extreme grade column. Original marker \"•\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10410,
+      "code": "sandero_stepway_iii_essential_ecog120_manual_rear_usb_c_ports_20260202",
+      "configuration_code": "sandero_stepway_iii_essential_ecog120_manual",
+      "attribute_code": "rear_usb_c_ports",
+      "availability_status": "optional",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Tylne gniazda USB-C\", Essential grade column. Original marker \"o\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10411,
+      "code": "sandero_stepway_iii_expression_ecog120_manual_rear_usb_c_ports_20260202",
+      "configuration_code": "sandero_stepway_iii_expression_ecog120_manual",
+      "attribute_code": "rear_usb_c_ports",
+      "availability_status": "standard",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Tylne gniazda USB-C\", Expression grade column. Original marker \"•\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10412,
+      "code": "sandero_stepway_iii_expression_ecog120_automatic_rear_usb_c_ports_20260202",
+      "configuration_code": "sandero_stepway_iii_expression_ecog120_automatic",
+      "attribute_code": "rear_usb_c_ports",
+      "availability_status": "standard",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Tylne gniazda USB-C\", Expression grade column. Original marker \"•\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10413,
+      "code": "sandero_stepway_iii_extreme_ecog120_manual_rear_usb_c_ports_20260202",
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_manual",
+      "attribute_code": "rear_usb_c_ports",
+      "availability_status": "standard",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Tylne gniazda USB-C\", Extreme grade column. Original marker \"•\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    },
+    {
+      "id": 10414,
+      "code": "sandero_stepway_iii_extreme_ecog120_automatic_rear_usb_c_ports_20260202",
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
+      "attribute_code": "rear_usb_c_ports",
+      "availability_status": "standard",
+      "observation_date": "2026-02-02",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Tylne gniazda USB-C\", Extreme grade column. Original marker \"•\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    }
+  ],
+  "explicit_non_imports": [
+    {
+      "attribute_code": "navigation_system",
+      "status": "deferred",
+      "reason": "The page-19 Media Nav Live marker conflicts internally with the page-15 Extreme navigation-package presentation; do not promote the page-19 marker."
+    },
+    {
+      "attribute_code": "centre_console_variant",
+      "status": "deferred",
+      "reason": "The source presents multiple console variants, including an optional alternate; the current single-string value model does not safely represent the alternative."
+    }
+  ],
+  "historical_policy": {
+    "preserve_later_observations": true,
+    "later_source_code": "src_pl_sandero_stepway_catalog_tce_slice_20260703",
+    "later_observation_date": "2026-07-03",
+    "rule": "Retain each February observation as a separate dated source fact. Never overwrite or reinterpret July/August observations. No inheritance outside the five source-linked Eco-G 120 configurations.",
+    "unresolved_candidate_fragments": "The original page-19 unresolved review chunks remain unchanged; this specification is a separate row/grade visual crosswalk and does not retroactively attach signatures to the 70 candidate fragments.",
+    "application_status": "prepared_not_applied"
+  }
+}
