@@ -4,7 +4,9 @@ import csv
 import hashlib
 import json
 import re
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -127,6 +129,74 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                         (row.source_code, row.configuration_code),
                         pairs,
                     )
+
+        # Unapplied Stepway page-17 proposals live outside the active import
+        # registry. Validate them here without increasing the canonical test
+        # count or making the shared active-import contract treat them as done.
+        proposal_root = (
+            ROOT / "project" / "packages"
+            / "sandero_stepway_page17_technical_values_20261202_001"
+            / "proposed_import_specs"
+        )
+        proposal_paths = sorted(proposal_root.glob("*.json"))
+        self.assertEqual(
+            [path.name for path in proposal_paths],
+            [
+                "sandero-stepway-page17-injection-type-20260202.json",
+                "sandero-stepway-page17-minimum-kerb-weight-20260202.json",
+            ],
+        )
+        proposal_specs = [importer.load_spec(path) for path in proposal_paths]
+        expected_configurations = {
+            "sandero_stepway_iii_essential_ecog120_manual",
+            "sandero_stepway_iii_expression_ecog120_manual",
+            "sandero_stepway_iii_expression_ecog120_automatic",
+            "sandero_stepway_iii_extreme_ecog120_manual",
+            "sandero_stepway_iii_extreme_ecog120_automatic",
+        }
+        for proposal in proposal_specs:
+            self.assertEqual(proposal.observation_date, "2026-02-02")
+            self.assertEqual(
+                {row.source_code for row in proposal.rows},
+                {"src_pl_sandero_stepway_brochure_20260202"},
+            )
+            self.assertEqual(
+                {row.configuration_code for row in proposal.rows},
+                expected_configurations,
+            )
+            self.assertEqual(
+                sources["src_pl_sandero_stepway_brochure_20260202"]["sha256"],
+                "800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48",
+            )
+
+        canonical_values_path = MASTER / "configuration_attribute_values.csv"
+        canonical_values_before = canonical_values_path.read_bytes()
+        with tempfile.TemporaryDirectory() as directory:
+            isolated = Path(directory)
+            shutil.copytree(MASTER, isolated / "data" / "master")
+            injection = next(
+                spec for spec in proposal_specs
+                if spec.attribute_code == "injection_type"
+            )
+            minimum_mass = next(
+                spec for spec in proposal_specs
+                if spec.attribute_code == "minimum_kerb_weight"
+            )
+            injection_plan = importer.plan_import(isolated, injection)
+            self.assertEqual(len(injection_plan.missing_rows), 10)
+            self.assertEqual(
+                {row["id"] for row in injection_plan.missing_rows},
+                {str(value) for value in range(8985, 8995)},
+            )
+            importer.apply_import(isolated, injection)
+            mass_plan = importer.plan_import(isolated, minimum_mass)
+            self.assertEqual(len(mass_plan.missing_rows), 5)
+            self.assertEqual(
+                {row["id"] for row in mass_plan.missing_rows},
+                {str(value) for value in range(8995, 9000)},
+            )
+
+        self.assertEqual(canonical_values_path.read_bytes(), canonical_values_before)
 
     def test_registered_source_files_match_declared_hashes(self) -> None:
         for spec in self.specs:
