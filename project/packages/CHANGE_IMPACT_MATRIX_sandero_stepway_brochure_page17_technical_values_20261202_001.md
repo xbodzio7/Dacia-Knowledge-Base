@@ -69,3 +69,21 @@ Do not mass-update expected counts or refresh report fingerprints until the chan
 - Required checks: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Repository state / project-state --check, Generated documentation / documentation-baseline --check.
 - Unresolved findings: importer apply/verify and registered-PDF hash/text validation have not been executed; original candidate reports remain unchanged.
 - Merge decision: do not merge until the test and matrix pass on exact final head, all six required checks succeed, and branch is current and mergeable. No branch protection changes.
+
+
+## CI failure analysis and corrective change
+
+The first exact-head CI attempt exposed a registry-boundary defect in the proposal packaging, not a defect in the source values:
+
+- The two unapplied proposals were placed in `data/imports/configuration_values/`, whose shared contract means every file is an active, already-applied import. This caused the shared import-spec test to expect 15 rows in master and the repository's exact active-spec inventory to reject the additions.
+- The second proposal starts at ID 8995 and must be planned after the first proposal's 10 rows have been applied. Planning both independently against the unchanged master (maximum ID 8984) correctly rejects the second ID range as non-contiguous.
+- Because the two proposals inflated the active import-spec count from 238 to 240 without updating canonical state/generated documentation, Repository State and Documentation Baseline failed.
+
+Correction: move both files to `project/packages/sandero_stepway_page17_technical_values_20261202_001/proposed_import_specs/`, outside the active import registry. Keep them declarative and unapplied. The package regression test now uses unittest discovery and simulates sequential application only in a temporary copy of `data/master`; the canonical master remains unchanged. This restores the active import registry count to 238 and avoids refreshing generated state for proposals that are not applied.
+
+The first run also showed the new package test used standalone pytest-style functions and therefore was not included in the repository's unittest discovery. It has been converted to a `unittest.TestCase` so the Quality workflow actually executes it.
+
+- Initial failing PR Quality run: #46984852332.
+- Initial failing PR Repository Baselines run: #46984852195.
+- Corrective branch head after this matrix update: pending final push/check.
+- Re-run results: pending. Do not merge until all six required checks pass on the exact final head.
