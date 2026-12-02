@@ -899,3 +899,13 @@ Extended the existing `tests/test_configuration_value_import_specs.py` shared un
 - Verified the actual CSV header and exact five configuration rows directly from the branch. Updated the importer to validate the canonical column names while retaining exact expected values (`Eco-G 120`, manual/automatic) and exact configuration/version scope.
 - Fix commit: `0e705f749c64c33ad9bdfd2a8e16dba13b43e236`; package change-impact matrix records the diagnosis. A second 409 conflict during the matrix update was resolved by re-fetching the current branch file and applying the update against its fresh SHA.
 - The previous CI failure belongs only to superseded head `44101e...`. Await the new exact-head Quality and Repository Baselines runs before judging the fix. No importer execution, master CSV, source registry or `state.json` change has occurred.
+
+
+## PR #983 — latest exact-head validation checkpoint (2026-12-03)
+
+- Latest exact head: `f8750cd2d8e6fc867f4a872db3186a8f49500e6e`; main/base SHA remains `4e7dde3b7dc24ccda512f95951abedd359e66e36`.
+- Branch comparison: 18 commits ahead, 0 behind; PR open, non-draft, mergeable true.
+- The second schema correction uses canonical configuration fields `powertrain_label` and `transmission_type`. The current CI run set for this exact head is Quality #46992843597 and Repository Baselines #46992843783.
+- Last observed job state: all four Quality jobs and both required Baselines jobs in progress; governance job skipped in PR context. No failures observed yet on this exact head. Do not reuse the previous failed run #46991655323 (superseded head `44101e...`).
+- The importer source/configuration relationship set was independently rechecked: exactly five Stepway Eco-G 120 configurations, matching the importer's declared scope. The proposed JSON is present under the active generic data-import proposal directory, but remains marked `prepared_not_applied`; the dedicated importer is the only supported apply path for this schema.
+- No merge, data import, master/source registry change or `state.json` transition has occurred. Wait for all six required checks on this exact head; report readiness and wait for explicit approval before merging.
