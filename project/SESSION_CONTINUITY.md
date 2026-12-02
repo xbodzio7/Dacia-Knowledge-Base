@@ -879,3 +879,14 @@ Extended the existing `tests/test_configuration_value_import_specs.py` shared un
 - Scope is limited to the dedicated page-19 availability importer, shared unittest contract extension, package matrix and preventive documentation. The 15 page-19 rows remain prepared/not applied.
 - PR #983 is not authorized for automatic merge. After all six required checks pass on the final exact head and the branch is current/mergeable, report readiness and wait for explicit Project Owner approval.
 - The post-merge Quality workflow #46990631863 on PR #982's merge SHA was still running at the last inspection; Repository Baselines #46990631873 and Stepway inventory #46990631965 succeeded. Refresh Quality and all applicable jobs for exact main SHA `4e7dde3b7dc24ccda512f95951abedd359e66e36`.
+
+
+## PR #983 — deleted-test guard failure and correction (2026-12-03)
+
+- Exact head `f916b76dd570c7cc439e7efc3cf0f66b6b516c7c` failed Python 3.14 Quality job `143859196355`, run #46991420858, step `Reject brittle shared-master test contracts`.
+- Root cause: the PR correctly removed the old page-19 test module because it used a top-level pytest-style function, while the repository's canonical Quality command is `python -m unittest discover -s tests -p "test_*.py"`. The shared-master contract scanner enumerated changed test paths from Git diff and attempted to parse the deleted path from the candidate tree, producing `FileNotFoundError`. This was a CI guard defect, not an importer/test failure.
+- Corrective change: `tools/check_shared_master_test_contracts.py` now filters changed paths to existing files before AST parsing. Its self-test covers a deleted/nonexistent test path while retaining checks for every existing changed test module.
+- Added the failure and corrective evidence to the package change-impact matrix and section 12 of `project/SESSION_FAILURE_PREVENTION.md`.
+- The page-19 contract remains integrated into an existing shared unittest method; the 2056-test baseline is preserved. No new test method or master-data mutation was introduced.
+- PR #983 head changed after this repair; re-read the exact live head and wait for new Quality and Repository Baselines runs. The previous failure applies only to the superseded SHA `f916b76dd570c7cc439e7efc3cf0f66b6b516c7c`.
+- PR #982 post-merge push workflows on main SHA `4e7dde3b7dc24ccda512f95951abedd359e66e36` subsequently completed successfully: Quality run #46990631863, Repository Baselines #46990631873, and Stepway brochure inventory #46990631965. All applicable jobs in those runs succeeded.
