@@ -890,3 +890,12 @@ Extended the existing `tests/test_configuration_value_import_specs.py` shared un
 - The page-19 contract remains integrated into an existing shared unittest method; the 2056-test baseline is preserved. No new test method or master-data mutation was introduced.
 - PR #983 head changed after this repair; re-read the exact live head and wait for new Quality and Repository Baselines runs. The previous failure applies only to the superseded SHA `f916b76dd570c7cc439e7efc3cf0f66b6b516c7c`.
 - PR #982 post-merge push workflows on main SHA `4e7dde3b7dc24ccda512f95951abedd359e66e36` subsequently completed successfully: Quality run #46990631863, Repository Baselines #46990631873, and Stepway brochure inventory #46990631965. All applicable jobs in those runs succeeded.
+
+
+## PR #983 — configuration schema mismatch diagnosed and fixed (2026-12-03)
+
+- PR #983 exact head `44101e469386b89179a9dd1ef2eb90734f6d7e5d` failed the three Python required jobs. Repository Baselines succeeded; Windows succeeded.
+- Python 3.10/3.13 unit tests and Python 3.14 full quality gate exposed the same importer contract error: the importer looked up configuration columns `powertrain` and `gearbox`, but canonical `data/master/configurations.csv` defines `powertrain_label` and `transmission_type`.
+- Verified the actual CSV header and exact five configuration rows directly from the branch. Updated the importer to validate the canonical column names while retaining exact expected values (`Eco-G 120`, manual/automatic) and exact configuration/version scope.
+- Fix commit: `0e705f749c64c33ad9bdfd2a8e16dba13b43e236`; package change-impact matrix records the diagnosis. A second 409 conflict during the matrix update was resolved by re-fetching the current branch file and applying the update against its fresh SHA.
+- The previous CI failure belongs only to superseded head `44101e...`. Await the new exact-head Quality and Repository Baselines runs before judging the fix. No importer execution, master CSV, source registry or `state.json` change has occurred.
