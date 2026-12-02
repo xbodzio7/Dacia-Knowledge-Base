@@ -1,0 +1,71 @@
+# Change-impact matrix — Stepway brochure page-17 technical values
+
+## Package identity
+
+- Package: `sandero_stepway_brochure_page17_technical_values_20261202_001`
+- PR: pending
+- Base SHA: `bf68ff5ff2b08da4b379eafa9bbcef2b40dc8973`
+- Candidate head SHA: pending final matrix and continuity checkpoint commits
+- Change owner: DKB maintainer
+- Source/evidence IDs: `src_pl_sandero_stepway_brochure_20260202`; PDF SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`; printed page 17; injection candidate `87406586fce74b615f827facc15054d0be6ed2fdf0df8ebca0a093ac019ec124`; minimum-mass candidate `142dcad00906e420e554f558092509354e221a4a255e777e1a3394f8923b4968`
+
+## Change inventory
+
+| Entity type | Exact IDs | Added | Changed | Removed | Evidence / reason |
+|---|---|---:|---:|---:|---|
+| Models | `sandero_stepway_iii` | 0 | 0 | 0 | Existing model reused |
+| Versions | Essential, Expression, Extreme | 0 | 0 | 0 | Existing versions reused |
+| Configurations | Five source-linked Eco-G 120 manual/automatic configurations | 0 | 0 | 0 | Exact source relationships reused |
+| Sources | `src_pl_sandero_stepway_brochure_20260202` | 0 | 0 | 0 | Existing archived brochure and SHA reused |
+| Source mappings | Existing IDs 169–173 | 0 | 0 | 0 | No source mapping mutation |
+| Scalar import specifications | `injection_type` (10 rows); `minimum_kerb_weight` (5 rows) | 2 | 0 | 0 | Prepared only; no master rows applied |
+| Master observations | Proposed IDs 8985–8999 | 0 | 0 | 0 | No master CSV mutation |
+
+## Change-impact matrix
+
+| Area | Required evidence | Result (PASS / FAIL / N/A) | Evidence (command: ... / artifact: ...) | Notes / unresolved items |
+|---|---|---|---|---|
+| Canonical registries | Exact IDs and referential integrity | PASS | artifact: data/master/source_configurations.csv | Observed: source ID 26 links exactly to the five Stepway Eco-G 120 configurations in scope; source SHA/date/status and both attribute contracts were read from the canonical registries |
+| Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/imports/configuration_values/sandero-stepway-page17-injection-type-20260202.json | Observed: the two specs cover exactly five linked configurations; injection is split into petrol/direct and LPG/port-injection values, while minimum mass is 1194 kg for three manuals and 1222 kg for two automatics |
+| Portfolio summaries | Derived counts reconcile with emitted records | N/A | artifact: project/state.json | No master observations or portfolio entity counts are changed; the specs are declarative and remain unapplied |
+| Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: project/state.json | No comparison-scope definitions, completeness decisions or pair totals are modified |
+| Reports | Direct/transitive consumers reviewed; findings re-evaluated | N/A | artifact: project/SESSION_CONTINUITY.md | No generated analytical report is regenerated or modified; the page-17 visual crosswalk and remaining ambiguity boundary are recorded in the session checkpoint |
+| Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: project/state.json | No release asset, export schema or published data product is changed |
+| Historical tests | Package-owned fixtures unchanged and passing | N/A | artifact: tests/test_sandero_stepway_brochure_page17_technical_import_specs_20261202.py | Exact test contract is added but has not yet been executed in this environment; exact-head Quality CI must establish PASS |
+| Tooling | Isolated package/importer tests; no real remote access | N/A | artifact: tools/import_configuration_values.py | The specs conform to the existing scalar-import schema and the test exercises load_spec/plan_import; source-PDF hash/text verification and importer application have not been executed here, and no direct master-CSV editing is permitted |
+| Generated documentation | Canonical generators and baseline checks pass | N/A | artifact: project/state.json | No canonical generated summary or documentation baseline is changed by the declarative specs; baseline validation remains an exact-head CI gate |
+| CI | Required checks pass on exact final head SHA | N/A | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | This matrix is prepared before CI. Do not treat this N/A as acceptance; all six required checks must pass on the final PR head |
+
+## Test-contract review
+
+- [x] Mutable portfolio-wide counts are derived from canonical registries, not copied into tests as unexplained literals.
+- [x] Exact counts are limited to immutable fixtures or explicitly frozen, versioned contracts.
+- [x] Existing package tests remain bounded to their own manifests and source/configuration scopes.
+- [x] New package records are asserted exactly once, with explicit negative checks for duplicates/out-of-scope records.
+- [x] Aggregate counts are reconciled independently against emitted records.
+- [x] Historical snapshots and release baselines were not regenerated from current live data.
+- [x] Changed report dependencies are reviewed; stale reports remain needs_review until re-evaluated.
+- [x] Package lifecycle tests use fresh temporary repositories/staging areas and a local bare remote if push behavior is tested.
+- [x] Negative-path fixtures cannot contaminate success-path tests.
+- [x] The final diff was reviewed against the exact base SHA.
+
+**Applicability note:** This PR adds two declarative scalar import specifications and a bounded regression test only. It does not modify master CSVs, source registry, state, report registry, comparison scopes, generated documentation, release assets or importer implementation. The importer supports source-hash and source-page text checks, but those checks have not yet been executed for these two specs.
+
+## Failure classification
+
+| Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
+|---|---|---|---|---|
+| The prior candidate ledger attached the minimum-mass continuation fragment to maximum-kerb-weight signatures and therefore marked the candidate unresolved | evidence-link ambiguity | `data/reporting/sandero_stepway_technical_page17_ambiguity_review.json`; page-17 visual crosswalk recorded in `project/SESSION_CONTINUITY.md` | Keep the original unresolved candidate review unchanged; use a separate authored visual crosswalk to distinguish the minimum-mass row from the maximum-mass row and preserve the original candidate ID as provenance | Pending exact-head review; do not treat the original candidate status as rewritten |
+| Importer execution is unavailable through the connected GitHub workflow tools | environment / execution capability | `tools/dkb.py`; `tools/import_configuration_values.py`; current connected GitHub action inventory | Prepare specs and tests only; do not bypass the supported importer by editing master CSVs | Not executed; importer apply/verify remains a separate action-required step |
+
+Do not mass-update expected counts or refresh report fingerprints until the changed records and their ownership have been inspected.
+
+## Closure
+
+- Proposed observations: IDs 8985–8994 (10 fuel-specific injection values) and 8995–8999 (5 minimum-mass values); none are applied.
+- Existing evidence reused: five exact source-configuration links; TCe 110 minimum-mass observations of 1095 kg remain untouched; 2026-08-09 configurator PDF values remain separate dated observations.
+- Deferred: any source-page candidate fragments outside the two visually cross-checked rows; no projection to TCe 110 or Hybrid 155; no source lifecycle promotion.
+- Final tested head SHA: pending.
+- Required checks: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Repository state / project-state --check, Generated documentation / documentation-baseline --check.
+- Unresolved findings: importer apply/verify and registered-PDF hash/text validation have not been executed; original candidate reports remain unchanged.
+- Merge decision: do not merge until the test and matrix pass on exact final head, all six required checks succeed, and branch is current and mergeable. No branch protection changes.
