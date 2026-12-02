@@ -43,6 +43,9 @@
 
 | Follow-up CI failure: importer used non-existent configuration field names | Importer / canonical master schema | Quality run #46991655323, Python 3.10/3.13 unit tests and Python 3.14 full quality gate | Change validation to use `powertrain_label` and `transmission_type`, matching `data/master/configurations.csv` header; keep exact values and scope checks | Corrected in commit `0e705f749c64c33ad9bdfd2a8e16dba13b43e236`; exact-head CI pending |
 
+
+| Follow-up CI failure: assertion expected string IDs while importer plan returns integers | Shared unittest / plan API contract | Quality run #46993012538; Python 3.10/3.13 `Run unit tests`, Python 3.14 `Run full quality gate` | Compare planned IDs using integer range `list(range(10400, 10415))`, matching the importer's typed plan records | Corrected in commit `6d83a4901607c21a61d144a4746859952aaab856`; exact-head CI pending |
+
 ## Test-contract review
 
 - [x] Mutable portfolio-wide counts are derived from canonical registries, not copied into tests as unexplained literals.
