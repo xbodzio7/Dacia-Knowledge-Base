@@ -81,7 +81,7 @@ The first exact-head CI attempt exposed a registry-boundary defect in the propos
 
 Correction: move both files to `project/packages/sandero_stepway_page17_technical_values_20261202_001/proposed_import_specs/`, outside the active import registry. Keep them declarative and unapplied. The package-specific checks are folded into the existing shared unittest method, preserving the canonical test count of 2056; sequential application is simulated only in a temporary copy of `data/master`, and the canonical master remains unchanged. This restores the active import registry count to 238 and avoids refreshing generated state for proposals that are not applied.
 
-The first run also showed the new package test used standalone pytest-style functions and therefore was not included in the repository's unittest discovery. Its assertions are integrated into an existing `unittest.TestCase` method so the Quality workflow executes them without changing the canonical test count.
+The first run also showed the initial standalone pytest-style package test was not included in unittest discovery. An intermediate unittest conversion exposed a test-baseline increase from 2056 to 2060. The final implementation removes that separate file and integrates its four groups of assertions into an existing `unittest.TestCase` method, so the Quality workflow executes the checks while preserving the canonical test count of 2056.
 
 - Initial failing PR Quality run: #46984852332.
 - Initial failing PR Repository Baselines run: #46984852195.
