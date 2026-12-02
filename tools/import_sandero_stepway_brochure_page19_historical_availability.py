@@ -249,6 +249,13 @@ def plan_import(root: Path = ROOT) -> list[dict[str, str]]:
     if actual_rows:
         if len(actual_rows) != len(records) or actual_semantic != expected_semantic:
             raise ContractError("partial or conflicting Stepway page-19 observations already exist")
+        try:
+            actual_ids = sorted(int(row["id"]) for row in actual_rows)
+            expected_ids = sorted(int(row["id"]) for row in records)
+        except (KeyError, ValueError) as exc:
+            raise ContractError("stored Stepway page-19 IDs must be integers") from exc
+        if actual_ids != expected_ids:
+            raise ContractError("stored Stepway page-19 IDs differ from the exact specification")
         return []
 
     existing_keys = {
