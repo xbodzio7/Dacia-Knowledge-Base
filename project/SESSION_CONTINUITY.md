@@ -662,3 +662,14 @@ Immediately after merge, all six required checks on the new main SHA were queued
 - `automatic_emergency_braking`, `lane_keep_assist` and `traffic_sign_recognition`: 15 records each across 5/5 configurations, all standard. `driver_attention_monitoring` and `lane_departure_warning`: 5 records each across 5/5 configurations, standard. No `forward_collision_warning` availability rows were found; do not derive it from AEBS.
 - The value table has no `gear_shift_type` or `gearbox_control` observations for these five configurations; page-6 e-shifter prose alone does not establish a normalized value or applicability.
 - These are existing observations from dated cennik/configurator/full-modal sources (2026-06-26, 2026-07-03, 2026-07-23 and/or 2026-08-09 as applicable), not newly imported 2026-02-02 brochure observations. Their presence reduces current master-data gaps but does not attach the page-18/19 unresolved candidate fragments to exact evidence signatures or settle the brochure's own marker/row ambiguity. Do not duplicate or silently re-date them.
+
+
+**Exact five-configuration status crosswalk for the page-6–10 coverage audit:** the existing 2026-07-03 MY26 price-list availability rows provide the following current-master states (configuration order: Essential Eco-G 120 manual; Expression Eco-G 120 manual/automatic; Extreme Eco-G 120 manual/automatic):
+- Rear-seat folding: standard in all five.
+- YouClip phone holder: standard in all five. Mount-point count remains unrecorded.
+- Media Control: standard in Essential; not available in Expression and Extreme (both transmissions). Media Display: not available in Essential; standard in Expression and Extreme (both transmissions).
+- Touchscreen: not available in Essential; standard in Expression and Extreme (both transmissions).
+- Instrument cluster: TFT 3.5-inch standard in Essential and Expression, not available in Extreme; 7-inch colour standard in Extreme, not available in Essential and Expression.
+- ADAS: AEBS, lane-departure warning, lane-keeping assist, driver-attention monitoring and traffic-sign recognition are standard in all five according to the existing price-list rows.
+- Roof rails: plain rails standard only in Essential; modular rails not available in Essential and standard in Expression and Extreme (both transmissions).
+- This crosswalk reports already-stored 2026-07-03 price-list states, with corroborating later dated records where present. It is not a reconstruction of the February brochure's ambiguous page-18/19 marker fragments. In particular, it does not supply Media Nav Live, a numeric YouClip mount count, e-shifter semantics, or a separate forward-collision-warning value.
