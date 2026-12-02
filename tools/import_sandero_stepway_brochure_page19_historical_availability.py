@@ -207,8 +207,8 @@ def validate_environment(root: Path, payload: dict[str, Any]) -> None:
             not row
             or row.get("status") != "active"
             or row.get("version_code") != version
-            or row.get("powertrain") != "Eco-G 120"
-            or row.get("gearbox") != gearbox
+            or row.get("powertrain_label") != "Eco-G 120"
+            or row.get("transmission_type") != gearbox
         ):
             raise ContractError(f"missing or incompatible exact Stepway configuration: {code}")
 
