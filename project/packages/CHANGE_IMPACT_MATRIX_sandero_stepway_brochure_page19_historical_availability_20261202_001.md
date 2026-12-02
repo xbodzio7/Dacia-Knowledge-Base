@@ -82,3 +82,11 @@ Do not mass-update expected counts or refresh report fingerprints until the chan
 - This is an importer implementation and CI contract, **not an executed import**. No master CSV, source registry, `project/state.json` or generated report was changed. The 15 observations remain unapplied.
 - Validation status: exact-head CI pending. No claim is made that the importer has executed against the live master or that the 15 rows have been applied.
 - Next: inspect the complete branch diff, open a focused PR, require all six checks on the exact final head, then retain the application boundary until an authorized supported execution path is available.
+
+
+### PR #983 tracking
+
+- PR [#983](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/983) is open on branch `tools/stepway-page19-availability-importer-20261203`, based on main `4e7dde3b7dc24ccda512f95951abedd359e66e36`.
+- Initial PR head: `a93f1b35ef25f6c86c98504526bcc5bc1018b864`; the final head must be re-read after this checkpoint update.
+- Exact-head CI is pending; no merge-readiness claim is made.
+- PR #983 is an importer implementation only. The 15 observations remain unapplied; the source lifecycle and canonical package remain unchanged.
