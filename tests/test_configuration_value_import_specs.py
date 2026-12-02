@@ -17,6 +17,7 @@ MASTER = ROOT / "data" / "master"
 
 sys.path.insert(0, str(TOOLS))
 import import_configuration_values as importer  # noqa: E402
+import import_sandero_stepway_brochure_page19_historical_availability as availability_importer  # noqa: E402
 from source_registry_contract import (  # noqa: E402
     source_registry_identity_differences,
     source_registry_identity_matches,
@@ -197,6 +198,23 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
             )
 
         self.assertEqual(canonical_values_path.read_bytes(), canonical_values_before)
+
+        # The February page-19 availability proposal has its own strict,
+        # source-hash-checked importer. Validate the complete plan without
+        # mutating the canonical availability master.
+        availability_path = MASTER / "configuration_attribute_availability.csv"
+        availability_before = availability_path.read_bytes()
+        availability_plan = availability_importer.plan_import(ROOT)
+        self.assertEqual(len(availability_plan), 15)
+        self.assertEqual(
+            [row["id"] for row in availability_plan],
+            [str(value) for value in range(10400, 10415)],
+        )
+        self.assertEqual(
+            {row["attribute_code"] for row in availability_plan},
+            {"heated_front_seats", "media_display_system", "rear_usb_c_ports"},
+        )
+        self.assertEqual(availability_path.read_bytes(), availability_before)
 
     def test_registered_source_files_match_declared_hashes(self) -> None:
         for spec in self.specs:
