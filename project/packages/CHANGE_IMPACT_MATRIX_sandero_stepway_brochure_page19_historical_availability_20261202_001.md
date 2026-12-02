@@ -37,6 +37,9 @@
 | Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: project/state.json | Observed: Repository Baselines run #46976371845 passed Repository state and Generated documentation checks on the pre-repair head; canonical state remains unchanged |
 | CI | Required checks pass on exact final head SHA | N/A | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | CI workflow definitions are unchanged in this PR; exact-head required checks remain a separate merge gate. At the inspected head Python 3.14 failed this matrix contract, so this N/A is not a CI acceptance or merge-readiness claim |
 
+
+| Follow-up CI failure: deleted test module was still parsed by the shared-master guard | CI tooling / deleted-file handling | Quality run #46991420858, Python 3.14 job #143859196355, step `Reject brittle shared-master test contracts` | Update `tools/check_shared_master_test_contracts.py` to inspect only changed test paths that still exist in the candidate tree; add a self-test for deleted paths | Corrected guard implementation committed; exact-head CI rerun pending |
+
 ## Test-contract review
 
 - [x] Mutable portfolio-wide counts are derived from canonical registries, not copied into tests as unexplained literals.
