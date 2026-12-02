@@ -18,31 +18,31 @@
       "configuration_code": "sandero_stepway_iii_essential_ecog120_manual",
       "source_code": "src_pl_sandero_stepway_brochure_20260202",
       "value": "1194",
-      "source_text": "1194 kg"
+      "source_text": "1194"
     },
     {
       "configuration_code": "sandero_stepway_iii_expression_ecog120_manual",
       "source_code": "src_pl_sandero_stepway_brochure_20260202",
       "value": "1194",
-      "source_text": "1194 kg"
+      "source_text": "1194"
     },
     {
       "configuration_code": "sandero_stepway_iii_expression_ecog120_automatic",
       "source_code": "src_pl_sandero_stepway_brochure_20260202",
       "value": "1222",
-      "source_text": "1222 kg"
+      "source_text": "1222"
     },
     {
       "configuration_code": "sandero_stepway_iii_extreme_ecog120_manual",
       "source_code": "src_pl_sandero_stepway_brochure_20260202",
       "value": "1194",
-      "source_text": "1194 kg"
+      "source_text": "1194"
     },
     {
       "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
       "source_code": "src_pl_sandero_stepway_brochure_20260202",
       "value": "1222",
-      "source_text": "1222 kg"
+      "source_text": "1222"
     }
   ]
 }
