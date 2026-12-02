@@ -15,10 +15,11 @@ from tools.dkb_pdf_source_analysis import analyze_pages
 
 
 class PdfAnalysisRunner:
-    def __init__(self, fail_ocr_pages=(), fail_render_pages=(), fail_extraction_pages=()):
+    def __init__(self, fail_ocr_pages=(), fail_render_pages=(), fail_extraction_pages=(), extracted_text_by_page=None):
         self.fail_ocr_pages = set(fail_ocr_pages)
         self.fail_render_pages = set(fail_render_pages)
         self.fail_extraction_pages = set(fail_extraction_pages)
+        self.extracted_text_by_page = extracted_text_by_page or {}
 
     def __call__(self, command, **kwargs):
         command = list(command)
@@ -35,7 +36,7 @@ class PdfAnalysisRunner:
                 return subprocess.CompletedProcess(command, 1, stdout="", stderr="extraction failure")
             target = Path(command[-1])
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(("Equipment table\\nFeature | Essential | Expression\\n" + ("Extracted source text " * 8)) if page == 1 else "", encoding="utf-8")
+            target.write_text(self.extracted_text_by_page.get(page, "Equipment table\nFeature | Essential | Expression\n" + ("Extracted source text " * 8) if page == 1 else ""), encoding="utf-8")
             return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
         if command[0] == "pdftoppm":
             page = int(command[command.index("-f") + 1])
@@ -79,6 +80,40 @@ class PdfSourceAnalysisTests(unittest.TestCase):
             self.assertEqual(manifest["ocr"]["version"], "tesseract 5.3.4")
             saved = json.loads((output / "analysis-manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(saved["schema_version"], 2)
+
+    def test_normal_text_whitespace_does_not_trigger_control_warning(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source.pdf"
+            source.write_bytes(b"%PDF-fake")
+            output = root / "output"
+            manifest, status = analyze_pages(source, output, 1, 1, runner=PdfAnalysisRunner())
+
+            self.assertEqual(status, 0)
+            page = manifest["pages"][0]
+            self.assertNotIn("unexpected_control_characters", page["warnings"])
+            self.assertEqual(page["unexpected_control_characters"], {})
+
+    def test_unexpected_control_characters_are_counted_without_mutating_text(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source.pdf"
+            source.write_bytes(b"%PDF-fake")
+            output = root / "output"
+            source_text = "Equipment table\nFeature | Essential | Expression\n" + ("Extracted source text " * 8) + "\x07\x07\x07"
+            manifest, status = analyze_pages(
+                source,
+                output,
+                1,
+                1,
+                runner=PdfAnalysisRunner(extracted_text_by_page={1: source_text}),
+            )
+
+            self.assertEqual(status, 0)
+            page = manifest["pages"][0]
+            self.assertIn("unexpected_control_characters", page["warnings"])
+            self.assertEqual(page["unexpected_control_characters"], {"U+0007": 3})
+            self.assertEqual((output / page["extracted_text_file"]).read_text(encoding="utf-8"), source_text)
 
     def test_ocr_failure_is_recorded_and_does_not_drop_page_files(self):
         with tempfile.TemporaryDirectory() as temporary:

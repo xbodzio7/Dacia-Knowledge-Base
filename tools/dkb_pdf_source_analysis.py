@@ -172,7 +172,12 @@ def analyze_pages(
         replacement_count = combined_text.count("\ufffd")
         if replacement_count >= 3 or (combined_text and replacement_count / len(combined_text) >= 0.01):
             warnings.append("high_replacement_character_ratio")
-        control_count = sum(1 for char in combined_text if ord(char) < 32 and char not in "\\n\\r\\t\\f")
+        control_character_counts: dict[str, int] = {}
+        for char in combined_text:
+            if ord(char) < 32 and char not in "\n\r\t\f":
+                code_point = f"U+{ord(char):04X}"
+                control_character_counts[code_point] = control_character_counts.get(code_point, 0) + 1
+        control_count = sum(control_character_counts.values())
         if control_count >= 3 or (combined_text and control_count / len(combined_text) >= 0.01):
             warnings.append("unexpected_control_characters")
 
@@ -189,6 +194,7 @@ def analyze_pages(
             "ocr_status": ocr_status,
             "extracted_text_characters": len(extracted_text),
             "ocr_text_characters": len(ocr_text),
+            "unexpected_control_characters": control_character_counts,
             "warnings": warnings,
         }
         page_results.append(record)
