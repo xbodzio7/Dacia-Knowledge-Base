@@ -49,7 +49,7 @@ Apply `project/SESSION_FAILURE_PREVENTION.md` to every continuation and reposito
 
 The full Required Reading Order and full Workflow Bootstrap below remain mandatory when the checkpoint is missing/invalid or a documented escalation trigger applies. In a fast-resume session, read additional governing documents only when the next task touches their domain or the checkpoint/remote evidence reveals a mismatch. A new chat alone is not an escalation trigger.
 
-When local execution is unavailable or prohibited by the Project Owner, follow `project/ANALYSIS_EXECUTION_FALLBACK.md`: use the existing trusted GitHub Actions paths first, record exact-run provenance and artifacts, and keep unsupported analysis explicitly blocked. Do not require terminal, Git Bash or local synchronization; do not claim local validation that was not performed. Exact-head CI and all existing safety/merge gates remain mandatory.
+When repository execution or multi-file implementation is needed, select ChatGPT or Codex according to section 25 of `project/AI_WORKING_AGREEMENT.md`; use Codex only when its technical advantage is material and return its evidence-based completion report to ChatGPT. When local execution is unavailable or prohibited, follow `project/ANALYSIS_EXECUTION_FALLBACK.md`: use the existing trusted GitHub Actions paths where appropriate, record exact-run provenance and artifacts, and keep unsupported analysis explicitly blocked. Do not require terminal, Git Bash or local synchronization; do not claim validation that was not performed. Exact-head CI and all existing safety/merge gates remain mandatory.
 
 ---
 
@@ -245,3 +245,10 @@ After every merge:
 
 Never hand-edit generated summaries or copy counters from stale local output. If the canonical generator cannot be executed or validated, record the exact blocker and do not claim state synchronization or silently select work from the stale queue.
 
+
+
+## ChatGPT and Codex — environment selection
+
+Follow section 25 of `project/AI_WORKING_AGREEMENT.md` and section 8 of `project/SESSION_CONTINUITY.md`. ChatGPT manages analysis, project continuity, task planning, lightweight GitHub work and review. Use Codex only when repository-workspace access, multi-file implementation or executable validation gives it a material advantage. ChatGPT must decide which environment is appropriate and provide a ready-to-paste Codex prompt when a handoff is needed; the Project Owner should not have to compose technical instructions.
+
+After Codex work, return its concise report and relevant GitHub links to ChatGPT. Verify the exact branch, commit and PR state before treating work as delivered. GitHub remains the canonical source of truth. A generic `kontynuuj` never authorizes a merge, data import/apply, separately gated workflow dispatch or branch-protection change.
