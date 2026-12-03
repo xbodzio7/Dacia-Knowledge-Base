@@ -5,7 +5,7 @@
 - Package: `sandero_stepway_brochure_page19_historical_availability_20261202_001`
 - PR: #989
 - Base SHA: `ea77bfc1c677372b75eef00b6540f75af3d07fd9`
-- Candidate head SHA: `b41bd6f9c77c95dd3eae28cde73fbcb487fb3c8e` (ID-to-natural-key hardening added; exact-head CI pending)
+- Candidate head SHA: `7f703f43946ad410c155b30fd39696786db7d757` (final exact-head validation: all six required checks passed)
 - Change owner: DKB maintainer
 - Source/evidence IDs: `src_pl_sandero_stepway_brochure_20260202`; official PDF SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`; printed page 19
 
@@ -32,10 +32,10 @@
 | Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: project/state.json | No comparison-scope definitions or pair totals are changed because the proposal remains unapplied |
 | Reports | Direct/transitive consumers reviewed; findings re-evaluated | N/A | artifact: project/SESSION_CONTINUITY.md | No generated or historical report is modified; page-19 source differences and explicit non-imports are documented, and report refresh is deferred until a supported import exists |
 | Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: project/state.json | No export schema, release asset, build or publication is changed by a prepared-only availability proposal |
-| Historical tests | Shared unittest discovery executes the page-19 contract | PASS | artifact: tests/test_configuration_value_import_specs.py | Observed: Python 3.10 and Python 3.13 `Run unit tests` succeeded in Quality run #47173526201 at exact PR #989 head `69b4bcce8afc2264b5110631319b2c50796465dd`; Python 3.14 stopped earlier at matrix validation and did not execute the test suite |
+| Historical tests | Shared unittest discovery executes the page-19 contract | PASS | artifact: tests/test_configuration_value_import_specs.py | Observed: Python 3.10, Python 3.13 and Python 3.14 required checks passed on exact final PR #989 head `7f703f43946ad410c155b30fd39696786db7d757`; Python 3.10/3.13 unit tests and Python 3.14 full quality gate succeeded |
 | Tooling | Isolated package/importer tests; no real remote access | N/A | artifact: tools/import_sandero_stepway_brochure_page19_historical_availability.py | The source-hash-checked importer is implemented with read-only `--plan` and `--check` modes plus a separately gated `--apply`; no `--apply` or live import was executed in this PR |
-| Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: project/state.json | Observed: Repository Baselines run #47175201881 passed Generated documentation / documentation-baseline --check on exact PR #989 head `f64634e6869ac8432afe95c87386e369308dfced`; canonical state remains unchanged |
-| CI | Required checks pass on exact final head SHA | N/A | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | CI workflow definitions are unchanged in this PR; exact-head required checks remain a separate merge gate. At the inspected head Python 3.14 failed this matrix contract, so this N/A is not a CI acceptance or merge-readiness claim |
+| Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: project/state.json | Observed: Generated documentation / documentation-baseline --check passed on exact final PR #989 head `7f703f43946ad410c155b30fd39696786db7d757`; canonical state remains unchanged |
+| CI | Required checks pass on exact final head SHA | PASS | command: GitHub Actions check-runs for exact HEAD `7f703f43946ad410c155b30fd39696786db7d757` | Observed: all six branch-protection checks passed on the exact final PR #989 HEAD; PR remains Draft and unmerged pending explicit Project Owner approval |
 
 
 | Follow-up CI failure: deleted test module was still parsed by the shared-master guard | CI tooling / deleted-file handling | Quality run #46991420858, Python 3.14 job #143859196355, step `Reject brittle shared-master test contracts` | Update `tools/check_shared_master_test_contracts.py` to inspect only changed test paths that still exist in the candidate tree; add a self-test for deleted paths | Corrected guard implementation committed; exact-head CI rerun pending |
@@ -79,10 +79,10 @@ Do not mass-update expected counts or refresh report fingerprints until the chan
 - Active proposed observations: 10400–10409 (10 rows). Excluded audit-only USB-C candidates: 10410–10414 (five original objects); none is importable. No master rows added or changed.
 - Reused: exact five source-configuration relationships and existing attributes/status vocabulary.
 - Deferred: Media Nav Live internal contradiction; alternate centre-console representation; all later dated cennik observations remain separate.
-- Final tested head SHA: pending exact-head CI after ID-to-natural-key hardening.
+- Final tested head SHA: `7f703f43946ad410c155b30fd39696786db7d757`; all six required checks passed on this exact SHA.
 - Required checks: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Repository state / project-state --check, Generated documentation / documentation-baseline --check.
 - Unresolved finding: rear USB-C component scope remains owner-unresolved and excluded from import. The 10-row proposal remains prepared_not_applied.
-- Merge decision: do not merge until all six required checks pass on the exact final PR head, the branch is current and mergeable, and the Project Owner explicitly approves.
+- Merge decision: all six required checks have passed on the exact final PR head and the branch is current/mergeable; keep the PR Draft and unmerged until the Project Owner explicitly approves.
 
 
 ## Follow-up implementation — dedicated availability importer (2026-12-03)
@@ -141,3 +141,13 @@ Do not mass-update expected counts or refresh report fingerprints until the chan
 - The matrix now uses the exact changed test file as its evidence artifact and records the observed Python 3.10/3.13 unit-test result in Notes with the required prefix. The test inventory row now references the actual shared unittest file; the tooling row reflects the implemented importer and explicitly states that no apply was run.
 - This is documentation/CI-contract correction only. No tests were run manually, no import was applied, and no master data, state, source registry, workflows, branch protection or merge state was changed.
 - Exact-head CI rerun required; Python 3.14 remains unaccepted until its full Quality job succeeds.
+
+
+### Final exact-head CI verification — PR #989 (2026-12-03)
+
+- Exact PR head: `7f703f43946ad410c155b30fd39696786db7d757`; base/main: `ea77bfc1c677372b75eef00b6540f75af3d07fd9`.
+- Required checks on that exact head: Python 3.10 PASS; Python 3.13 PASS; Python 3.14 PASS; Package workflow / Windows PASS; Repository state / project-state --check PASS; Generated documentation / documentation-baseline --check PASS.
+- Python 3.14 completed the full Quality gate, including matrix validation, static checks, repository preflight and generated reporting artifacts. Python 3.10 and 3.13 completed unit and orchestration tests.
+- The branch is 0 commits behind the recorded main base and GitHub reports it mergeable. The PR remains Draft/open/unmerged; no import, `--apply`, master-data mutation, `project/state.json` change or branch-protection change was performed.
+- This final status supersedes earlier dated notes in this matrix that describe exact-head CI as pending or Python 3.14 as failed. Those notes are retained as chronological failure history.
+- Merge remains prohibited until explicit Project Owner approval.
