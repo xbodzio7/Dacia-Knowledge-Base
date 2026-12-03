@@ -147,3 +147,27 @@ Before implementing an importer or data validator, inspect the actual canonical 
 - Preserve exact semantic checks and fix the schema mapping; never bypass the validation to make CI green.
 
 This was added after the page-19 availability importer correctly rejected its own test fixture because two guessed configuration field names did not exist in the canonical master schema.
+
+
+## 14. Test workflow security invariants, not incidental source spelling
+
+A workflow contract test must verify the security property implemented by the workflow, not assume a particular positive/negative comparison spelling.
+
+1. For fail-closed guards, assert the rejection condition and the protected values it compares. For example, a guard that throws when `mainRef.object.sha !== base` is the correct inverse form of a requirement that the current main SHA equals the expected base; do not assert that the source must literally contain `mainRef.object.sha === base`.
+2. Where practical, extract a small pure validation helper and test its behavior with matching and mismatching inputs. If a static workflow contract is necessary, assert all relevant identity dimensions (PR open state, base branch, base SHA, head SHA, repository identity and branch) without overfitting whitespace or equivalent syntax.
+3. Keep the workflow's actual fail-closed semantics authoritative. Never weaken a runtime guard merely to satisfy a brittle string assertion.
+4. When a contract test fails, inspect the exact workflow text and test assertion before editing either. Record whether the defect is in runtime behavior, the test contract or both.
+5. Re-run the affected test suite and all six required checks on the new exact PR head. A previous PASS or failure cannot be carried forward to a changed head.
+
+This safeguard was added after PR #985's first Quality run failed across Python 3.10, 3.13, 3.14 and Windows because the test expected the literal positive comparison `mainRef.object.sha === base`, while the workflow correctly used the fail-fast condition `mainRef.object.sha !== base`. The runtime workflow guard was not defective; the contract assertion was overfitted to source spelling.
+
+
+## 15. Mandatory three-stage closure for every newly discovered failure
+
+Every material failure discovered during repository work must be closed through all three stages before the affected package is declared complete:
+
+1. **Repair the observed failure.** Preserve the failing exact SHA, workflow/run/job/step, error excerpt and affected input. Correct the actual defect; do not hide it by weakening a valid check, deleting useful coverage or reclassifying a failure as a skip.
+2. **Identify and close the prevention gap.** Explain why the existing test, validator, workflow or documentation did not catch the issue earlier. Add the smallest effective preventive control in the correct layer: input validation, regression test, workflow guard, source/schema contract or maintained instruction.
+3. **Prove the control and preserve the evidence.** Add or extend a test that would fail if the defect returned. Run the relevant validation through an authorized execution path, then require all six standard checks on the final exact PR head. Record the correction, control, test, exact head and check conclusions in the failure-prevention log and session continuity.
+
+Use explicit lifecycle labels: `observed`, `diagnosed`, `fixed`, `guard_added`, `validated`, and `closed`. A failure is not `closed` merely because its code fix was committed; the preventive control and evidence must also be present. If execution or CI is pending/blocked, retain the accurate intermediate status and continue independent work. Never change branch protection or bypass a required check to close a failure.
