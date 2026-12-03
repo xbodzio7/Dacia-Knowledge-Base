@@ -308,7 +308,7 @@ def validate_existing_id_mapping(
         key = tuple(row.get(field, "") for field in key_fields)
         if key in actual_by_key:
             raise ContractError("duplicate Stepway page-19 natural key in stored observations")
-        actual_by_key[key] = row.get("id", "")
+        actual_by_key[key] = str(row.get("id", ""))
     if actual_by_key != expected_by_key:
         raise ContractError("stored Stepway page-19 IDs are not attached to their exact natural keys")
 
