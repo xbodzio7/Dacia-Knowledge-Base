@@ -917,3 +917,16 @@ Extended the existing `tests/test_configuration_value_import_specs.py` shared un
 - The importer plan returns integer observation IDs; the added assertion incorrectly expected strings. The source schema and importer were correct. Updated the assertion to `list(range(10400, 10415))`, matching the typed plan contract.
 - Fix commit: `6d83a4901607c21a61d144a4746859952aaab856`; package matrix records the diagnosis. Re-run all six required checks on the final updated head before considering merge.
 - No importer execution, master CSV, source registry or `state.json` mutation occurred.
+
+
+## PR #983 — merged and post-merge validation complete (2026-12-03)
+
+- PR [#983](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/983) was squash-merged after explicit Project Owner approval to merge when ready.
+- Final PR head: `86df850175e79fd2724a4e442d131a53d70101cb`; all six required checks succeeded on that exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check.
+- Merge commit and resulting `main` SHA: `6f05016aca0a17fc5f367bfa41fd6b360b45650e`.
+- Post-merge push workflows for that exact main SHA all completed successfully: Quality run #47052125874 (all four jobs success), Repository Baselines run #47052125848 (Repository governance, Repository state and Generated documentation success), and Sandero Stepway brochure inventory run #47052125847 (inventory job success).
+- PR #983 delivers the dedicated page-19 historical availability importer, shared unittest contract and preventive documentation. The importer was not executed: 15 proposed observations (IDs 10400–10414) remain unapplied. No master availability CSV, source registry or `project/state.json` transition was made.
+- The 15 page-17 scalar proposals (IDs 8985–8999) also remain prepared/not applied. Do not mark either set complete until a supported authorized importer execution and independent master verification are evidenced.
+- Canonical `project/state.json` still selects `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` as `planned`; page-20 package remains complete. No state transition is justified yet.
+- Execution boundary remains: GitHub connector can inspect/update repository content and PRs but has no repository command execution or workflow-dispatch capability. Do not use local terminal/Work/Codex or another executor to evade the GitHub-first boundary. Do not edit master CSV directly.
+- Next useful work: continue source-to-master reconciliation only where it can be evidenced from existing archived sources and repository records; separately identify an authorized supported execution path for the two prepared imports. Keep v1.21.0 release separate and unbuilt/unpublished.
