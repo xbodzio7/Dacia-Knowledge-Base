@@ -125,6 +125,7 @@ jobs:
           python tools/dkb.py import-configuration-values --spec "$injection_spec" --verify
           python tools/dkb.py import-configuration-values --spec "$mass_spec" --verify
           python tools/import_sandero_stepway_brochure_page19_historical_availability.py --check
+          python -m unittest -q tests.test_configuration_value_import_specs
 
           # Only canonical generators may refresh repository counters and managed documentation.
           python tools/dkb.py project-state --apply
