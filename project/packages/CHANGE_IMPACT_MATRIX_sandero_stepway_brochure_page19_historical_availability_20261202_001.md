@@ -3,9 +3,9 @@
 ## Package identity
 
 - Package: `sandero_stepway_brochure_page19_historical_availability_20261202_001`
-- PR: #981
-- Base SHA: `7d99eca79067527a51eba8292a53dfc316a401bf`
-- Candidate head SHA: pending this matrix repair; all six required checks must pass on the resulting exact head
+- PR: #989
+- Base SHA: `ea77bfc1c677372b75eef00b6540f75af3d07fd9`
+- Candidate head SHA: `25b51bce4e5bec5c28e13f21f36a53230cde7400` (ID-to-natural-key hardening added; exact-head CI pending)
 - Change owner: DKB maintainer
 - Source/evidence IDs: `src_pl_sandero_stepway_brochure_20260202`; official PDF SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`; printed page 19
 
@@ -54,6 +54,7 @@
 - [x] Exact counts are limited to immutable fixtures or explicitly frozen, versioned contracts.
 - [x] Existing package tests remain bounded to their own manifests and source/configuration scopes.
 - [x] New package records are asserted exactly once, with explicit negative checks for duplicates/out-of-scope records.
+- [x] Active and excluded proposal IDs are bound to their exact configuration/attribute natural keys; existing master rows must retain the same ID-to-key mapping.
 - [x] Aggregate counts are reconciled independently against emitted records.
 - [x] Historical snapshots and release baselines were not regenerated from current live data.
 - [x] Changed report dependencies are reviewed; stale reports remain needs_review until re-evaluated.
@@ -61,7 +62,7 @@
 - [x] Negative-path fixtures cannot contaminate success-path tests.
 - [x] The final diff was reviewed against the exact base SHA.
 
-**Applicability note:** This PR adds a bounded declarative proposal and a read-only regression test only. It does not mutate master observations, portfolio summaries, comparison scopes, generated reports, exports, release assets, importer behavior or package lifecycle behavior. Checklist items concerning those unchanged surfaces are checked as scope/negative-boundary reviews, not as claims that those operations were executed.
+**Applicability note:** This PR adds a bounded declarative proposal, a source-hash-checked importer and read-only regression coverage. It does not mutate master observations, portfolio summaries, comparison scopes, generated reports, exports, release assets or package lifecycle state. The importer has not been run with `--apply`; checklist items concerning unchanged surfaces are scope/negative-boundary reviews, not claims that those operations were executed.
 
 ## Failure classification
 
@@ -77,10 +78,10 @@ Do not mass-update expected counts or refresh report fingerprints until the chan
 - Active proposed observations: 10400–10409 (10 rows). Excluded audit-only USB-C candidates: 10410–10414 (five original objects); none is importable. No master rows added or changed.
 - Reused: exact five source-configuration relationships and existing attributes/status vocabulary.
 - Deferred: Media Nav Live internal contradiction; alternate centre-console representation; all later dated cennik observations remain separate.
-- Final tested head SHA: pending matrix repair and exact-head CI.
+- Final tested head SHA: pending exact-head CI after ID-to-natural-key hardening.
 - Required checks: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Repository state / project-state --check, Generated documentation / documentation-baseline --check.
-- Unresolved findings: no supported availability importer is available for this specification; the proposal remains prepared_not_applied.
-- Merge decision: do not merge until the repaired matrix passes and all six required checks pass on the exact final PR head, with the branch current and mergeable.
+- Unresolved finding: rear USB-C component scope remains owner-unresolved and excluded from import. The 10-row proposal remains prepared_not_applied.
+- Merge decision: do not merge until all six required checks pass on the exact final PR head, the branch is current and mergeable, and the Project Owner explicitly approves.
 
 
 ## Follow-up implementation — dedicated availability importer (2026-12-03)
@@ -113,6 +114,15 @@ Do not mass-update expected counts or refresh report fingerprints until the chan
 - Exclusion reason: `owner_unresolved_component_scope`. The importer validates the complete five-record set, exact original IDs/natural keys/source/date/status/notes, exact exclusion metadata, and rejects USB-C in active records or excluded IDs in the active plan.
 - Shared unittest contract verifies the exact 10-row plan, exact five exclusions, tamper/missing/duplicate/active-USB-C/ID-reuse negative cases, and byte-for-byte non-mutation of the canonical availability master.
 - No import, `--apply`, workflow dispatch, master CSV change, source registry change or `project/state.json` transition is part of this PR.
+
+
+### Exact-head review hardening — ID-to-natural-key integrity (2026-12-03)
+
+- Code review found that checking the active/excluded ID ranges as sets did not prove that each ID remained attached to its original configuration/attribute natural key.
+- The importer now enforces the explicit active ID map (10400–10409) and excluded USB-C ID map (10410–10414) by configuration/attribute; a swap between records is rejected even when the overall ID set is unchanged.
+- When the observations are already present in the master, the importer now verifies the ID-to-natural-key mapping rather than comparing only the sorted ID set.
+- The existing shared unittest contract now includes active-ID swap, excluded-ID swap and stored-master ID-swap negative cases. The canonical availability master remains byte-for-byte unchanged.
+- This is contract hardening only. No `--apply`, data import, master mutation, state transition or branch-protection change was performed. Exact-head CI is pending for head `25b51bce4e5bec5c28e13f21f36a53230cde7400`.
 
 
 ### Exact-head CI follow-up — PR #989 (2026-12-03)
