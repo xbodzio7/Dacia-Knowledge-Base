@@ -971,3 +971,36 @@ Adopted the Project Owner's approval to make the three-stage failure response pe
 - The guarded workflow is now present on main, but it has not been dispatched. Neither `plan` nor `apply` was run. Page-17 proposals (IDs 8985–8999) and page-19 availability proposals (IDs 10400–10414) remain unapplied; master CSVs and canonical package state were not changed by this PR.
 - Canonical `project/state.json` still selects `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` as `planned`; page-20 package remains complete. The existing baseline counters and package selector remain as recorded in that file. Do not mark the source-wide package complete or advance state based only on the workflow addition.
 - Next action: continue the residual source-to-master reconciliation using the existing archived brochure and reviewed reports, excluding page-20 imports and reusing page-17–19 evidence. Preserve the page-13/page-18 roof-rail conflict and page-20 width ambiguity. Do not dispatch the import workflow until the Project Owner explicitly authorizes the operation; an `apply` dispatch is a separate data mutation authorization.
+
+
+## 8. ChatGPT–Codex handoff protocol
+
+Use section 25 of `project/AI_WORKING_AGREEMENT.md` to choose the execution environment for each next step. ChatGPT owns project coordination, analysis, continuity, GitHub review and preparation of precise task prompts. Codex is reserved for bounded work that benefits from repository-workspace access, multi-file inspection/editing or code/test execution. Do not spend Codex usage on routine GitHub checks, simple explanations, repeated audits or reports that can be prepared from already verified evidence.
+
+Before handing off, ChatGPT supplies a ready-to-paste prompt containing the exact task, repository/base SHA, governing paths, accepted decisions, unresolved questions, scope limits, tests and approval boundaries. Codex must verify its actual workspace, branch, HEAD and dirty state before editing. The Project Owner returns the concise Codex completion report and relevant GitHub links to ChatGPT for independent verification. A workspace result is not a GitHub delivery until its branch/commit/PR is confirmed remotely.
+
+The Project Owner should not have to choose the environment or compose technical prompts. ChatGPT must explicitly say whether to continue in ChatGPT or switch to Codex and why. Codex is used only when its technical advantage is material; related work should be batched to conserve usage.
+
+This handoff protocol does not weaken the GitHub-first source-of-truth rule, the six required checks, exact-head validation, the prohibition on changing `main` protection, or the requirement for explicit owner approval before any PR merge. A generic `kontynuuj` is not authorization to merge, apply data imports, dispatch separately gated workflows or perform irreversible actions.
+
+## Latest durable checkpoint — 2026-12-03 (ChatGPT–Codex collaboration protocol)
+
+**Last verified main SHA:** `ea77bfc1c677372b75eef00b6540f75af3d07fd9` (PR #987 squash merge).
+
+**Canonical state:** `project/state.json` still selects `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` as `planned`; the page-20 dimension package remains complete. The state and generated summary last record 2026-11-30. This documentation-only handoff update does not alter canonical package state, master data, source registry or generated counters.
+
+**Verified GitHub activity on the current main SHA:** push runs #47142177479 (Repository Baselines), #47142177502 (Quality) and #47142177394 (Sandero Stepway brochure inventory) completed with conclusion `success` on `ea77bfc1c677372b75eef00b6540f75af3d07fd9`. These workflow conclusions do not replace exact-head validation for a future PR.
+
+**Accepted collaboration model:** ChatGPT is the primary coordinator for analysis, project continuity, lightweight GitHub operations, task design and review. Codex is reserved for technical work where repository-workspace access, multi-file changes or executable validation provide a material advantage. ChatGPT prepares the handoff prompt; Codex returns an evidence-based completion report; ChatGPT verifies the result against GitHub. The Project Owner should not need to choose the environment or write technical prompts.
+
+**Current Stepway owner decisions to preserve:**
+- Page-17 injection-type and minimum-kerb-weight proposals remain historical observations from the 2026-02-02 brochure. Do not overwrite them with later configurator values or decide whether the difference represents an error or a product change.
+- Preserve the existing `unresolved_signature_mismatch` candidate status. A visual reading of the row/columns alone does not close that evidence-status finding.
+- On page 19, heated-front-seat and Media Display states may be assigned to manual and automatic configurations only as the Project Owner's explicit assumption that these items are independent of gearbox.
+- Rear USB-C remains unresolved and must stay out of any import until its meaning (port, console or multimedia-system description) is clarified.
+- The owner defines `O` as an option and the hollow-circle marker as a package option. Do not collapse these markers into one meaning.
+- The owner's earlier questions 5 and 7 remain unanswered; do not infer their intended meaning.
+
+**Execution boundary:** the guarded Stepway import workflow is present on `main`, but neither `plan` nor `apply` has been dispatched. Page-17 proposals 8985–8999 and page-19 proposals 10400–10414 remain unapplied. PR #985 remains open but superseded by merged PR #986 and based on an old main SHA; do not merge or close it automatically. No branch-protection settings have changed.
+
+**Next action after this documentation change:** continue the bounded Stepway source-to-master reconciliation using the existing archived brochure and reviewed evidence, without repeating the completed OCR/page audits. First reconcile the exact current repository state and the owner's page-17/page-19 decisions. Keep the USB-C item unresolved, preserve historical masses and the signature-mismatch status, and do not dispatch the import workflow or change master data/state without the separately required authorization and evidence.

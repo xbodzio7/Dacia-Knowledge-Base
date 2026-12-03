@@ -709,3 +709,80 @@ A limitation or refusal affecting one tool is not automatically a refusal to com
 An alternative method may be used when its own access permissions and platform rules allow it and when it preserves the project's audit trail, source provenance, data integrity, tests, CI, branch protection, review requirements and Project Owner approval gates. A different executor must never be used to evade an explicit user denial, impersonate missing permissions, bypass required checks or perform an action that remains unauthorized.
 
 When no compliant alternative exists for one operation, the AI should continue independent parts of the task and mark only the affected operation as blocked. It must state what was actually inspected, changed and validated, and must not claim completion without evidence. A generic request to continue authorizes progress within existing project policy, but never authorizes an automatic PR merge or a change to protected repository settings.
+
+
+## 25. ChatGPT–Codex division of work and handoff protocol
+
+The Project Owner uses ChatGPT and Codex as complementary environments. ChatGPT remains the primary project coordinator and continuity owner; Codex is a specialist execution environment for tasks that materially benefit from direct repository-workspace access, multi-file editing or code execution. Neither environment replaces GitHub as the canonical source of truth.
+
+### 25.1 Responsibilities
+
+**ChatGPT — coordination, analysis and review**
+
+- Maintain the project plan, durable context and session continuity against current repository evidence.
+- Analyse requirements, source evidence already available in the conversation or repository, data semantics, risks and proposed changes.
+- Perform lightweight GitHub inspection and supported GitHub-native operations when these are more efficient than using Codex.
+- Decide whether a task should remain in ChatGPT or be handed to Codex; explain the reason in plain language.
+- When Codex is appropriate, prepare a complete, ready-to-paste task prompt with scope, context, constraints and acceptance criteria.
+- Review Codex's execution report, inspect relevant GitHub diffs/PRs and exact-head CI evidence, and select the next project step.
+- Preserve the distinction between proposed, edited, committed, pushed, opened as a PR, merged and validated work.
+
+**Codex — repository and implementation execution**
+
+Use Codex when the task materially benefits from a repository workspace, multi-file inspection, code changes, deterministic scripts, test execution, generated-file updates, or detailed review of local artifacts that ChatGPT cannot inspect or execute directly.
+
+Typical Codex tasks include:
+- inspecting a large set of related repository files and tracing cross-file dependencies;
+- implementing a bounded code, test, data-specification or documentation package;
+- running focused tests, validators, generators and relevant quality checks;
+- reviewing a complete diff and producing a reproducible technical execution report;
+- inspecting source files or rendered artifacts when the required workspace capability is available.
+
+Codex is not the default for simple explanations, analysis of content already supplied in the conversation, routine GitHub status checks available through the connector, or producing a report that ChatGPT can already prepare from verified evidence.
+
+### 25.2 Efficient use of Codex
+
+- Batch related technical work into one coherent task with a clear definition of done; avoid spending separate Codex sessions on trivial sequential steps.
+- Do not repeat completed audits, reload unrelated project history or ask Codex to regenerate reports without a concrete evidence gap.
+- Give Codex only the context required for the assigned task, including links and exact repository paths to authoritative project documents.
+- Prefer focused tests during development and the repository's required full validation on the final candidate head.
+- Do not use Codex merely to create a second summary of work already adequately documented in ChatGPT.
+- If Codex is unavailable or its workspace cannot access the required repository state, report that limitation. Do not claim execution and do not silently substitute another executor to evade an explicit restriction.
+
+### 25.3 Required handoff from ChatGPT to Codex
+
+Every handoff prompt must state:
+1. repository and target branch, plus the exact known base SHA or an instruction to verify the current remote base before editing;
+2. the task objective and why Codex is the more efficient execution environment;
+3. the relevant canonical documents, source paths, reports and prior decisions;
+4. the exact in-scope and out-of-scope files or operations;
+5. accepted owner decisions and unresolved questions, without inventing answers;
+6. required tests, validators, generators and acceptance criteria;
+7. safety boundaries: no direct push to protected `main`, no branch-protection changes, no automatic PR merge, and no data import, workflow dispatch or other separately gated mutation unless explicitly authorized;
+8. the required final execution-report format.
+
+Before editing, Codex must inspect the actual repository/workspace identity, branch, HEAD SHA and working-tree state. A Codex workspace is not automatically synchronized with GitHub and is not itself the source of truth. Never assume that a local or hosted workspace is current, clean or identical to remote `main`; preserve unrelated existing changes and stop if the target state cannot be established safely.
+
+Codex must read the governing project documents for the assigned task, make only in-scope changes, inspect the complete final diff, run the applicable checks and report exact outcomes. Any validation performed before the final edit must be repeated when affected by that edit.
+
+### 25.4 Required Codex completion report and return handoff
+
+The completion report returned to ChatGPT must include:
+- repository, branch, base SHA and final HEAD SHA;
+- initial workspace state and any pre-existing changes that were preserved;
+- files changed and a concise description of each change;
+- commands, validators and tests actually run, with exact pass/fail results;
+- checks not run and the reason;
+- unresolved evidence gaps, assumptions and risks;
+- commit and PR links, if created, plus current PR base/head SHAs;
+- explicit confirmation of operations not performed, especially imports, workflow dispatches, protected-branch writes and merges.
+
+The Project Owner can return this report and the relevant GitHub links to the existing ChatGPT conversation. A full transcript or a new general-purpose audit is not required. ChatGPT then verifies the report against repository and GitHub evidence before continuing.
+
+### 25.5 Environment selection and approval boundaries
+
+The Project Owner does not need to decide which environment is technically preferable. ChatGPT should state one of two clear instructions: continue here in ChatGPT, or switch to Codex and use the prepared prompt. Explain any required user action plainly.
+
+A generic `kontynuuj` authorizes progress only within the already approved project scope. It does not authorize a PR merge, a data-import/apply operation, a workflow dispatch that performs a separately gated action, a branch-protection change, or an irreversible operation. Existing six required `main` checks, exact-head validation and explicit owner merge approval remain mandatory.
+
+GitHub remains the canonical publication and review surface. Codex work is not considered delivered to the project until its branch/commit/PR state is verified on GitHub. Never claim that a local or ephemeral result has been published, merged or validated remotely without evidence.
