@@ -1,0 +1,340 @@
+name: Stepway Brochure Import Runner
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "Open same-repository PR containing the reviewed Stepway import specs"
+        required: true
+        type: number
+      operation:
+        description: "plan validates in a disposable copy; apply writes only after a separate approval input"
+        required: true
+        type: choice
+        options:
+          - plan
+          - apply
+        default: plan
+      confirm_apply:
+        description: "Must be true when operation is apply"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stepway-brochure-import-runner-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-import:
+    name: Validate source and prepare exact import artifact (read-only PR credentials)
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      pr_number: ${{ steps.verify.outputs.pr_number }}
+      branch: ${{ steps.verify.outputs.branch }}
+      head_sha: ${{ steps.verify.outputs.head_sha }}
+      base_sha: ${{ steps.verify.outputs.base_sha }}
+      operation: ${{ steps.verify.outputs.operation }}
+    steps:
+      - name: Verify open same-repository PR and exact current base
+        id: verify
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
+        env:
+          PR_NUMBER: ${{ inputs.pr_number }}
+          OPERATION: ${{ inputs.operation }}
+          CONFIRM_APPLY: ${{ inputs.confirm_apply }}
+        with:
+          script: |
+            const number = Number(process.env.PR_NUMBER);
+            const operation = String(process.env.OPERATION || "");
+            const confirmed = process.env.CONFIRM_APPLY === "true";
+            if (!Number.isSafeInteger(number) || number < 1 ||
+                !["plan", "apply"].includes(operation) ||
+                (operation === "apply" && !confirmed)) {
+              throw new Error("Invalid PR number or apply confirmation; apply requires confirm_apply=true.");
+            }
+            const { data: pr } = await github.rest.pulls.get({
+              owner: context.repo.owner, repo: context.repo.repo, pull_number: number
+            });
+            const { data: mainRef } = await github.rest.git.getRef({
+              owner: context.repo.owner, repo: context.repo.repo, ref: "heads/main"
+            });
+            if (pr.state !== "open" || pr.base.ref !== "main" ||
+                pr.base.sha !== mainRef.object.sha ||
+                !pr.head.repo ||
+                pr.head.repo.full_name.toLowerCase() !== `${context.repo.owner}/${context.repo.repo}`.toLowerCase() ||
+                !/^[0-9a-f]{40}$/.test(pr.head.sha) ||
+                !/^[A-Za-z0-9._/-]{1,200}$/.test(pr.head.ref) ||
+                pr.head.ref.startsWith("-") || pr.head.ref.includes("..")) {
+              throw new Error("PR must be open, same-repository, target main and use the exact current main base.");
+            }
+            core.setOutput("pr_number", String(number));
+            core.setOutput("branch", pr.head.ref);
+            core.setOutput("head_sha", pr.head.sha);
+            core.setOutput("base_sha", mainRef.object.sha);
+            core.setOutput("operation", operation);
+            core.notice(`Verified PR #${number}, branch ${pr.head.ref}, head ${pr.head.sha}, base ${mainRef.object.sha}, operation ${operation}.`);
+
+      - name: Check out the verified immutable PR head without write credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ steps.verify.outputs.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install source-text extraction dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends poppler-utils
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: "3.14"
+
+      - name: Validate immutable source inputs and execute importers in disposable staging copy
+        id: prepare
+        shell: bash
+        env:
+          EXPECTED_HEAD_SHA: ${{ steps.verify.outputs.head_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_HEAD_SHA" ]]
+          git fetch --no-tags origin "refs/heads/main:refs/remotes/origin/main"
+          git merge-base --is-ancestor refs/remotes/origin/main HEAD
+          staging="${RUNNER_TEMP}/dkb-stepway-import-staging"
+          mkdir -p "$staging"
+          cp -a "$GITHUB_WORKSPACE/." "$staging/"
+          cd "$staging"
+
+          injection_spec="project/packages/sandero_stepway_page17_technical_values_20261202_001/proposed_import_specs/sandero-stepway-page17-injection-type-20260202.json"
+          mass_spec="project/packages/sandero_stepway_page17_technical_values_20261202_001/proposed_import_specs/sandero-stepway-page17-minimum-kerb-weight-20260202.json"
+
+          # IDs 8995-8999 intentionally depend on the first import's 8985-8994 rows.
+          python tools/dkb.py import-configuration-values --spec "$injection_spec" --apply
+          python tools/dkb.py import-configuration-values --spec "$mass_spec" --apply
+          python tools/import_sandero_stepway_brochure_page19_historical_availability.py --apply
+
+          python tools/dkb.py import-configuration-values --spec "$injection_spec" --verify
+          python tools/dkb.py import-configuration-values --spec "$mass_spec" --verify
+          python tools/import_sandero_stepway_brochure_page19_historical_availability.py --check
+          python -m unittest -q tests.test_configuration_value_import_specs
+
+          # Refresh the canonical report whose inputs include the changed master tables.
+          python tools/existing_configuration_missing_data_analysis.py --reports-only
+
+          # Only canonical generators may refresh repository counters and managed documentation.
+          python tools/dkb.py project-state --apply
+          python tools/dkb.py documentation-baseline --apply
+          python tools/dkb.py project-state --check
+          python tools/dkb.py documentation-baseline --check
+
+          # Freeze the exact staging result so dependency and freshness checks inspect the data change.
+          git add -A
+          git diff --cached --check
+          git -c user.name="DKB Import Staging" -c user.email="dkb-import-staging@users.noreply.github.com" commit -m "staging: validate Stepway brochure imports"
+          python tools/dkb.py report-impact --base-ref origin/main --head-ref HEAD
+          python tools/dkb.py report-freshness
+
+          # Exact allowlist: two master tables and the six canonical generated baseline files.
+          actual="$(git diff --name-only "$EXPECTED_HEAD_SHA"...HEAD | LC_ALL=C sort)"
+          while IFS= read -r path; do
+            case "$path" in
+              CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|data/master/configuration_attribute_availability.csv|data/reporting/existing_configuration_missing_data_analysis.json|data/reporting/existing_configuration_missing_data_analysis.md|project/ROADMAP.md|project/SESSION_STATE.md|project/state.json|project/STATE_SUMMARY.md) ;;
+              *) echo "Unexpected staged path: $path" >&2; exit 1 ;;
+            esac
+          done <<< "$actual"
+          grep -Fxq "data/master/configuration_attribute_values.csv" <<< "$actual"
+          grep -Fxq "data/master/configuration_attribute_availability.csv" <<< "$actual"
+          mkdir -p "$RUNNER_TEMP/stepway-import-artifact"
+          while IFS= read -r path; do
+            install -D -- "$path" "$RUNNER_TEMP/stepway-import-artifact/$path"
+          done <<< "$actual"
+          (
+            cd "$RUNNER_TEMP/stepway-import-artifact"
+            find . -type f -print0 | sort -z | xargs -0 sha256sum > MANIFEST.sha256
+          )
+          echo "artifact_dir=$RUNNER_TEMP/stepway-import-artifact" >> "$GITHUB_OUTPUT"
+
+      - name: Upload exact validated import artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: stepway-brochure-import
+          path: ${{ steps.prepare.outputs.artifact_dir }}/
+          if-no-files-found: error
+          retention-days: 1
+
+  write-back-import:
+    name: Apply validated artifact to the verified PR branch
+    needs: prepare-import
+    if: needs.prepare-import.result == 'success' && needs.prepare-import.outputs.operation == 'apply' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: read
+      actions: write
+    steps:
+      - name: Re-verify PR identity, branch, exact head and base before write-back
+        id: verify
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
+        env:
+          PR_NUMBER: ${{ needs.prepare-import.outputs.pr_number }}
+          PR_BRANCH: ${{ needs.prepare-import.outputs.branch }}
+          EXPECTED_HEAD_SHA: ${{ needs.prepare-import.outputs.head_sha }}
+          EXPECTED_BASE_SHA: ${{ needs.prepare-import.outputs.base_sha }}
+        with:
+          script: |
+            const number = Number(process.env.PR_NUMBER);
+            const branch = String(process.env.PR_BRANCH || "");
+            const head = String(process.env.EXPECTED_HEAD_SHA || "");
+            const base = String(process.env.EXPECTED_BASE_SHA || "");
+            if (!Number.isInteger(number) || number < 1 ||
+                !/^[A-Za-z0-9._/-]{1,200}$/.test(branch) || branch.startsWith("-") ||
+                branch.includes("..") || !/^[0-9a-f]{40}$/.test(head) ||
+                !/^[0-9a-f]{40}$/.test(base)) {
+              throw new Error("Invalid verified PR write-back inputs.");
+            }
+            const { data: pr } = await github.rest.pulls.get({
+              owner: context.repo.owner, repo: context.repo.repo, pull_number: number
+            });
+            const { data: mainRef } = await github.rest.git.getRef({
+              owner: context.repo.owner, repo: context.repo.repo, ref: "heads/main"
+            });
+            if (pr.state !== "open" || pr.base.ref !== "main" || pr.base.sha !== base ||
+                mainRef.object.sha !== base || pr.head.ref !== branch || pr.head.sha !== head ||
+                !pr.head.repo ||
+                pr.head.repo.full_name.toLowerCase() !== `${context.repo.owner}/${context.repo.repo}`.toLowerCase()) {
+              throw new Error("PR identity, head or base changed; refusing import write-back.");
+            }
+            core.setOutput("branch", branch);
+            core.setOutput("head_sha", head);
+
+      - name: Check out exact verified PR head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ steps.verify.outputs.head_sha }}
+          fetch-depth: 0
+          persist-credentials: true
+          token: ${{ github.token }}
+
+      - name: Download validated import artifact
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: stepway-brochure-import
+          path: stepway-import
+
+      - name: Validate manifest and install only allowlisted files
+        id: apply
+        shell: bash
+        env:
+          EXPECTED_HEAD_SHA: ${{ steps.verify.outputs.head_sha }}
+          EXPECTED_BASE_SHA: ${{ needs.prepare-import.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_HEAD_SHA" ]]
+          git fetch --no-tags origin "refs/heads/main:refs/remotes/origin/main"
+          [[ "$(git rev-parse refs/remotes/origin/main)" == "$EXPECTED_BASE_SHA" ]]
+          git merge-base --is-ancestor refs/remotes/origin/main HEAD
+          [[ -z "$(find stepway-import -type l -print -quit)" ]]
+          (
+            cd stepway-import
+            sha256sum --check MANIFEST.sha256
+            rm MANIFEST.sha256
+          )
+          actual="$(find stepway-import -type f -printf '%P\n' | LC_ALL=C sort)"
+          while IFS= read -r path; do
+            case "$path" in
+              CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|data/master/configuration_attribute_availability.csv|data/reporting/existing_configuration_missing_data_analysis.json|data/reporting/existing_configuration_missing_data_analysis.md|project/ROADMAP.md|project/SESSION_STATE.md|project/state.json|project/STATE_SUMMARY.md) ;;
+              *) echo "Unexpected artifact path: $path" >&2; exit 1 ;;
+            esac
+          done <<< "$actual"
+          grep -Fxq "data/master/configuration_attribute_values.csv" <<< "$actual"
+          grep -Fxq "data/master/configuration_attribute_availability.csv" <<< "$actual"
+          [[ -z "$(git status --porcelain --untracked-files=all -- . ':(exclude)stepway-import/**')" ]]
+          mapfile -t paths <<< "$actual"
+          for path in "${paths[@]}"; do
+            install -D -- "stepway-import/$path" "$path"
+          done
+          git add -- "${paths[@]}"
+          git diff --cached --check
+          git diff --cached --quiet && {
+            echo "No changes to apply; refusing to create an empty import commit." >&2
+            exit 1
+          }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: import reviewed Stepway brochure page 17 and 19 evidence"
+          echo "target_head_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Push without force to the verified PR branch
+        env:
+          PR_BRANCH: ${{ steps.verify.outputs.branch }}
+        run: git push origin "HEAD:refs/heads/$PR_BRANCH"
+
+      - name: Verify exact resulting PR head and dispatch standard required workflows
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
+        env:
+          PR_NUMBER: ${{ needs.prepare-import.outputs.pr_number }}
+          PR_BRANCH: ${{ steps.verify.outputs.branch }}
+          TARGET_HEAD_SHA: ${{ steps.apply.outputs.target_head_sha }}
+          EXPECTED_BASE_SHA: ${{ needs.prepare-import.outputs.base_sha }}
+        with:
+          script: |
+            const number = Number(process.env.PR_NUMBER);
+            const branch = String(process.env.PR_BRANCH || "");
+            const targetHead = String(process.env.TARGET_HEAD_SHA || "");
+            const expectedBase = String(process.env.EXPECTED_BASE_SHA || "");
+            if (!/^[0-9a-f]{40}$/.test(targetHead)) {
+              throw new Error("Missing exact post-write head SHA.");
+            }
+            let verified = false;
+            for (let attempt = 1; attempt <= 10; attempt += 1) {
+              const { data: pr } = await github.rest.pulls.get({
+                owner: context.repo.owner, repo: context.repo.repo, pull_number: number
+              });
+              const { data: mainRef } = await github.rest.git.getRef({
+                owner: context.repo.owner, repo: context.repo.repo, ref: "heads/main"
+              });
+              const identityMatches = pr.state === "open" && pr.base.ref === "main" &&
+                pr.base.sha === expectedBase && mainRef.object.sha === expectedBase &&
+                pr.head.ref === branch && pr.head.repo &&
+                pr.head.repo.full_name.toLowerCase() === `${context.repo.owner}/${context.repo.repo}`.toLowerCase();
+              if (!identityMatches) {
+                throw new Error("PR identity, branch or base changed after import write-back.");
+              }
+              if (pr.head.sha === targetHead) {
+                verified = true;
+                break;
+              }
+              if (attempt < 10) await new Promise(resolve => setTimeout(resolve, 2000));
+            }
+            if (!verified) throw new Error("GitHub did not expose the exact import commit; no CI dispatch performed.");
+            for (const workflow_id of ["quality.yml", "repository-baselines.yml"]) {
+              await github.rest.actions.createWorkflowDispatch({
+                owner: context.repo.owner, repo: context.repo.repo,
+                workflow_id, ref: branch
+              });
+              core.notice(`Dispatched ${workflow_id} for exact PR head ${targetHead}.`);
+            }
+            core.notice(`Import commit ${targetHead} is on PR #${number}; wait for all six normal required checks.`);
+
+  plan-summary:
+    name: Report validated plan without modifying the PR branch
+    needs: prepare-import
+    if: needs.prepare-import.result == 'success' && needs.prepare-import.outputs.operation == 'plan'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Explain non-mutating plan result
+        run: |
+          echo "The source-verified import artifact was prepared in disposable staging only."
+          echo "No PR branch or master CSV was changed."
+          echo "To write the artifact to the same verified PR branch, rerun with operation=apply and confirm_apply=true."

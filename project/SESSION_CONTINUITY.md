@@ -930,3 +930,32 @@ Extended the existing `tests/test_configuration_value_import_specs.py` shared un
 - Canonical `project/state.json` still selects `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` as `planned`; page-20 package remains complete. No state transition is justified yet.
 - Execution boundary remains: GitHub connector can inspect/update repository content and PRs but has no repository command execution or workflow-dispatch capability. Do not use local terminal/Work/Codex or another executor to evade the GitHub-first boundary. Do not edit master CSV directly.
 - Next useful work: continue source-to-master reconciliation only where it can be evidenced from existing archived sources and repository records; separately identify an authorized supported execution path for the two prepared imports. Keep v1.21.0 release separate and unbuilt/unpublished.
+
+## Guarded Stepway brochure import runner prepared (2026-12-03)
+
+- Project Owner approved adding a dedicated GitHub Actions execution path for the reviewed but unapplied Stepway page-17 and page-19 proposals.
+- Branch: `automation/stepway-brochure-import-runner-20261203`, based on main `6f05016aca0a17fc5f367bfa41fd6b360b45650e`.
+- Added `.github/workflows/stepway-brochure-import-runner.yml` with two explicit modes: default `plan` (disposable staging only) and `apply` (requires `confirm_apply=true`). It is dispatchable only from trusted `main`.
+- The read-only staging job verifies an open same-repository PR, exact current base SHA and immutable PR head; verifies the archived PDF through the two generic source-checked page-17 imports and the dedicated page-19 importer; applies the two page-17 specs sequentially (IDs 8985–8994 before 8995–8999); applies the 15 page-19 availability rows (IDs 10400–10414); regenerates canonical state/documentation; and runs report-impact plus report-freshness before preparing an artifact.
+- The separate write-enabled job does not execute PR code. It rechecks PR identity/head/base, validates the artifact checksum and strict path allowlist, writes only the two relevant master CSVs plus changed canonical baseline files to the same PR branch without force, then dispatches Quality and Repository Baselines for the exact resulting head.
+- Added a security-contract assertion to the existing `tests/test_package_workflow.py` method; no new unittest method was added. Added the workflow execution and safety contract to `project/ANALYSIS_EXECUTION_FALLBACK.md`.
+- No import was executed against a live PR branch, no master data or `state.json` on main was changed, and no workflow run was dispatched. The plan/apply workflow is not operational until its own PR is reviewed, all six required checks pass, and it is merged to main.
+- Important fail-closed behavior: any importer, source hash/text, report-impact/freshness, generated baseline, artifact-manifest, PR identity or base-SHA failure stops before write-back. A successful plan is not an applied import; a successful import commit is not package completion.
+- Opened PR [#985](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/985) from this branch. Initial PR head `2ab669bcd6ea2ddee1d92fcdeb7ff404e72bfd9c`, base/main `6f05016aca0a17fc5f367bfa41fd6b360b45650e`; branch comparison was 14 commits ahead, 0 behind. The six required checks were still running at the last inspection (documentation baseline had passed); re-read the exact head after any further change. Do not merge automatically. Keep the 15 page-17 and 15 page-19 proposals unapplied until a separately authorized `apply` dispatch succeeds and the resulting records pass independent source-fidelity review.
+
+
+## PR #985 — workflow contract assertion failure and correction (2026-12-03)
+
+- Verified main SHA at this checkpoint: `6f05016aca0a17fc5f367bfa41fd6b360b45650e`. PR #985 branch: `automation/stepway-brochure-import-runner-20261203`; exact head before correction: `72316c45677fe8d73447d2af2204c3861f441e56`.
+- Quality run #47057702430 failed all four required jobs (Python 3.10, 3.13, 3.14 and Package workflow / Windows) at the same assertion in `tests/test_package_workflow.py`: it expected the literal text `mainRef.object.sha === base` in the workflow.
+- Inspected the workflow and confirmed its write-back guard correctly fails closed with `mainRef.object.sha !== base`; the first staging guard also rejects a mismatching PR base SHA. This was a brittle test contract, not a workflow security defect.
+- Corrected the existing test to assert both the mismatch rejection condition `mainRef.object.sha !== base` and the PR-base/main comparison `pr.base.sha !== mainRef.object.sha`. No runtime guard was weakened and no new test method was added.
+- Added section 14 to `project/SESSION_FAILURE_PREVENTION.md`: workflow security tests must verify invariants rather than incidental source spelling; prefer behavioral tests where practical.
+- Repository Baselines run #47057702354 passed both required baseline jobs on the pre-fix head. That result does not transfer to the corrected head.
+- The correction has been committed to the existing PR #985 branch. Re-read its exact new head and require all six required checks to pass on that head. PR #985 remains unmerged; no import, master-data mutation, state transition or branch-protection change occurred.
+
+
+## DKB failure-prevention operating rule (2026-12-03)
+
+Adopted the Project Owner's approval to make the three-stage failure response permanent: repair the observed defect; identify and close the prevention gap with a targeted guard; prove the guard with a regression test and exact-head CI evidence. Section 15 of `project/SESSION_FAILURE_PREVENTION.md` defines lifecycle states `observed`, `diagnosed`, `fixed`, `guard_added`, `validated`, `closed`. Do not mark a failure closed while CI or the preventive test remains pending. Keep branch protection unchanged and never bypass required checks.
+

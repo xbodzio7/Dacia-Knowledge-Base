@@ -220,6 +220,30 @@ class PackageWorkflowTests(unittest.TestCase):
         self.assertIn("No-op repairs and dispatch guarantees", guidance)
         self.assertIn("unchanged head SHA", guidance)
         self.assertIn("bounded GitHub API reads", guidance)
+        stepway = (
+            REPOSITORY / ".github" / "workflows" / "stepway-brochure-import-runner.yml"
+        ).read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", stepway)
+        self.assertIn("default: plan", stepway)
+        self.assertIn('operation === "apply" && !confirmed', stepway)
+        self.assertIn('cp -a "$GITHUB_WORKSPACE/." "$staging/"', stepway)
+        self.assertIn("persist-credentials: false", stepway)
+        self.assertIn("refs/heads/main", stepway)
+        self.assertIn("git diff --name-only \"$EXPECTED_HEAD_SHA\"...HEAD", stepway)
+        self.assertIn("data/master/configuration_attribute_values.csv", stepway)
+        self.assertIn("data/master/configuration_attribute_availability.csv", stepway)
+        self.assertIn("project/state.json", stepway)
+        self.assertIn("tests.test_configuration_value_import_specs", stepway)
+        self.assertIn("existing_configuration_missing_data_analysis.py --reports-only", stepway)
+        self.assertIn("data/reporting/existing_configuration_missing_data_analysis.json", stepway)
+        self.assertIn("mainRef.object.sha !== base", stepway)
+        self.assertIn("pr.base.sha !== mainRef.object.sha", stepway)
+        self.assertIn("permissions:\n      contents: write", stepway)
+        self.assertNotIn("pull_request_target:", stepway)
+        self.assertNotIn("workflow_run:", stepway)
+        self.assertIn('workflow_id, ref: branch', stepway)
+        self.assertIn('"quality.yml", "repository-baselines.yml"', stepway)
+
         quality = (
             REPOSITORY / ".github" / "workflows" / "quality.yml"
         ).read_text(encoding="utf-8")
