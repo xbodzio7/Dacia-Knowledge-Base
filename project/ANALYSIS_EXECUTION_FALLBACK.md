@@ -207,7 +207,7 @@ Security and execution contract:
 1. Dispatch only from the trusted `main` ref and provide an open same-repository PR number whose base SHA exactly equals current `main`.
 2. The default `plan` operation applies both proposals only in a disposable copy of the exact PR head, verifies the source archive, importer results, canonical project-state/documentation generators, report-impact and report-freshness, then uploads a short-lived artifact. It does not write to the PR branch.
 3. The `apply` operation requires the separate `confirm_apply=true` input. The staging job still has read-only credentials and executes PR code only in that unprivileged job.
-4. A separate write-enabled job rechecks PR identity, branch, exact original head and base SHA. It does not execute PR code. It verifies artifact checksums and a strict path allowlist before writing only the two master CSVs and any changed canonical generated-baseline files.
+4. A separate write-enabled job rechecks PR identity, branch, exact original head and base SHA. It does not execute PR code. It verifies artifact checksums and a strict path allowlist before writing only the two master CSVs, the refreshed existing-configuration source-gap report pair, and any changed canonical generated-baseline files.
 5. The write-back is a normal non-force commit to the verified PR branch, never to `main`. The workflow re-reads the exact resulting PR head and dispatches the ordinary Quality and Repository Baselines workflows for that branch.
 6. All six normal required checks remain mandatory on the resulting exact head. This runner does not merge a PR, change branch protection, mark the package complete, resolve unrelated report findings or replace independent source-fidelity review.
 
