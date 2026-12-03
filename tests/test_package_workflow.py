@@ -226,7 +226,7 @@ class PackageWorkflowTests(unittest.TestCase):
         self.assertIn("workflow_dispatch:", stepway)
         self.assertIn("default: plan", stepway)
         self.assertIn('operation === "apply" && !confirmed', stepway)
-        self.assertIn("cp -a \"$GITHUB_WORKSPACE/.\" \"$staging/", stepway)
+        self.assertIn("cp -a \\"$GITHUB_WORKSPACE/.\\" \\"$staging/\\"", stepway)
         self.assertIn("persist-credentials: false", stepway)
         self.assertIn("refs/heads/main", stepway)
         self.assertIn("git diff --name-only \"$EXPECTED_HEAD_SHA\"...HEAD", stepway)
