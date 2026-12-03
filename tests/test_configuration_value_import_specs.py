@@ -239,6 +239,19 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                     availability_importer.load_spec(Path(directory))
 
         assert_invalid_proposal(lambda value: value["excluded_proposal_records"].pop())
+
+        def swap_ids(records, first: int, second: int) -> None:
+            records[first]["id"], records[second]["id"] = (
+                records[second]["id"],
+                records[first]["id"],
+            )
+
+        assert_invalid_proposal(
+            lambda value: swap_ids(value["records"], 0, 1)
+        )
+        assert_invalid_proposal(
+            lambda value: swap_ids(value["excluded_proposal_records"], 0, 1)
+        )
         assert_invalid_proposal(
             lambda value: value["excluded_proposal_records"].append(
                 dict(value["excluded_proposal_records"][0])
@@ -265,6 +278,14 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                 {"reason": "resolved_without_owner_approval"}
             )
         )
+
+        swapped_master_rows = [dict(row) for row in active_records]
+        swap_ids(swapped_master_rows, 0, 1)
+        with self.assertRaises(availability_importer.ContractError):
+            availability_importer.validate_existing_id_mapping(
+                active_records,
+                swapped_master_rows,
+            )
         self.assertEqual(availability_path.read_bytes(), availability_before)
 
     def test_registered_source_files_match_declared_hashes(self) -> None:
