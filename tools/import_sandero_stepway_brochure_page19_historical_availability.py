@@ -53,6 +53,16 @@ OUTPUT_FIELDS = (
 )
 SEMANTIC_FIELDS = OUTPUT_FIELDS[1:]
 ATTRIBUTE_CODES = frozenset(EXPECTED)
+CONFIGURATION_ORDER = tuple(CONFIGURATIONS)
+ACTIVE_ID_BY_KEY = {
+    (configuration, attribute): 10400 + attribute_index * len(CONFIGURATION_ORDER) + configuration_index
+    for attribute_index, attribute in enumerate(("heated_front_seats", "media_display_system"))
+    for configuration_index, configuration in enumerate(CONFIGURATION_ORDER)
+}
+EXCLUDED_ID_BY_CONFIGURATION = {
+    configuration: 10410 + index
+    for index, configuration in enumerate(CONFIGURATION_ORDER)
+}
 
 
 class ContractError(RuntimeError):
@@ -138,11 +148,14 @@ def load_spec(root: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
         try:
             key = (row["configuration_code"], row["attribute_code"])
             status = row["availability_status"]
-            seen_ids.append(int(row["id"]))
+            identifier = int(row["id"])
+            seen_ids.append(identifier)
         except (KeyError, TypeError, ValueError) as exc:
             raise ContractError("malformed page-19 availability record") from exc
         if key in actual or status not in STATUSES:
             raise ContractError(f"duplicate key or invalid availability status: {key}")
+        if identifier != ACTIVE_ID_BY_KEY.get(key):
+            raise ContractError(f"page-19 active ID does not match its exact configuration/attribute key: {key}")
         actual[key] = status
         if row.get("observation_date") != SOURCE_DATE or row.get("source_code") != SOURCE_CODE:
             raise ContractError(f"wrong source/date on page-19 record: {key}")
@@ -197,7 +210,7 @@ def load_spec(root: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
         )
         key = (configuration, row.get("attribute_code", ""))
         if (
-            identifier not in EXCLUDED_IDS
+            identifier != EXCLUDED_ID_BY_CONFIGURATION.get(configuration)
             or key in excluded_keys
             or row.get("attribute_code") != EXCLUDED_ATTRIBUTE_CODE
             or status != expected_status
@@ -280,6 +293,26 @@ def validate_environment(root: Path, payload: dict[str, Any]) -> None:
         raise ContractError("required availability status vocabulary is not active")
 
 
+def validate_existing_id_mapping(
+    expected_records: list[dict[str, str]],
+    actual_rows: list[dict[str, str]],
+) -> None:
+    """Require each stored ID to remain attached to its exact natural key."""
+    key_fields = ("configuration_code", "attribute_code", "observation_date", "source_code")
+    expected_by_key = {
+        tuple(row[field] for field in key_fields): str(row["id"])
+        for row in expected_records
+    }
+    actual_by_key: dict[tuple[str, ...], str] = {}
+    for row in actual_rows:
+        key = tuple(row.get(field, "") for field in key_fields)
+        if key in actual_by_key:
+            raise ContractError("duplicate Stepway page-19 natural key in stored observations")
+        actual_by_key[key] = row.get("id", "")
+    if actual_by_key != expected_by_key:
+        raise ContractError("stored Stepway page-19 IDs are not attached to their exact natural keys")
+
+
 def plan_import(root: Path = ROOT) -> list[dict[str, str]]:
     payload, records = load_spec(root)
     validate_environment(root, payload)
@@ -309,6 +342,7 @@ def plan_import(root: Path = ROOT) -> list[dict[str, str]]:
             raise ContractError("stored Stepway page-19 IDs must be integers") from exc
         if actual_ids != expected_ids:
             raise ContractError("stored Stepway page-19 IDs differ from the exact specification")
+        validate_existing_id_mapping(records, actual_rows)
         return []
 
     existing_keys = {
