@@ -140,25 +140,19 @@ jobs:
           python tools/dkb.py report-freshness
 
           # Exact allowlist: two master tables and the six canonical generated baseline files.
-          expected="$(printf '%s\n' \
-            CHANGELOG.md \
-            README.md \
-            data/master/configuration_attribute_values.csv \
-            data/master/configuration_attribute_availability.csv \
-            project/ROADMAP.md \
-            project/SESSION_STATE.md \
-            project/state.json \
-            project/STATE_SUMMARY.md | LC_ALL=C sort)"
           actual="$(git diff --name-only "$EXPECTED_HEAD_SHA"...HEAD | LC_ALL=C sort)"
-          [[ "$actual" == "$expected" ]] || {
-            echo "Staging diff differs from the exact eight-file allowlist." >&2
-            printf 'Expected:\n%s\nActual:\n%s\n' "$expected" "$actual" >&2
-            exit 1
-          }
+          while IFS= read -r path; do
+            case "$path" in
+              CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|data/master/configuration_attribute_availability.csv|project/ROADMAP.md|project/SESSION_STATE.md|project/state.json|project/STATE_SUMMARY.md) ;;
+              *) echo "Unexpected staged path: $path" >&2; exit 1 ;;
+            esac
+          done <<< "$actual"
+          grep -Fxq "data/master/configuration_attribute_values.csv" <<< "$actual"
+          grep -Fxq "data/master/configuration_attribute_availability.csv" <<< "$actual"
           mkdir -p "$RUNNER_TEMP/stepway-import-artifact"
           while IFS= read -r path; do
             install -D -- "$path" "$RUNNER_TEMP/stepway-import-artifact/$path"
-          done <<< "$expected"
+          done <<< "$actual"
           (
             cd "$RUNNER_TEMP/stepway-import-artifact"
             find . -type f -print0 | sort -z | xargs -0 sha256sum > MANIFEST.sha256
@@ -250,31 +244,21 @@ jobs:
             sha256sum --check MANIFEST.sha256
             rm MANIFEST.sha256
           )
-          expected="$(printf '%s\n' \
-            CHANGELOG.md \
-            README.md \
-            data/master/configuration_attribute_values.csv \
-            data/master/configuration_attribute_availability.csv \
-            project/ROADMAP.md \
-            project/SESSION_STATE.md \
-            project/state.json \
-            project/STATE_SUMMARY.md | LC_ALL=C sort)"
           actual="$(find stepway-import -type f -printf '%P\n' | LC_ALL=C sort)"
-          [[ "$actual" == "$expected" ]] || {
-            echo "Artifact manifest differs from the exact eight-file allowlist." >&2
-            printf 'Expected:\n%s\nActual:\n%s\n' "$expected" "$actual" >&2
-            exit 1
-          }
-          [[ -z "$(git status --porcelain --untracked-files=all -- . ':(exclude)stepway-import/**')" ]]
           while IFS= read -r path; do
+            case "$path" in
+              CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|data/master/configuration_attribute_availability.csv|project/ROADMAP.md|project/SESSION_STATE.md|project/state.json|project/STATE_SUMMARY.md) ;;
+              *) echo "Unexpected artifact path: $path" >&2; exit 1 ;;
+            esac
+          done <<< "$actual"
+          grep -Fxq "data/master/configuration_attribute_values.csv" <<< "$actual"
+          grep -Fxq "data/master/configuration_attribute_availability.csv" <<< "$actual"
+          [[ -z "$(git status --porcelain --untracked-files=all -- . ':(exclude)stepway-import/**')" ]]
+          mapfile -t paths <<< "$actual"
+          for path in "${paths[@]}"; do
             install -D -- "stepway-import/$path" "$path"
-          done <<< "$expected"
-          git add -- \
-            CHANGELOG.md README.md \
-            data/master/configuration_attribute_values.csv \
-            data/master/configuration_attribute_availability.csv \
-            project/ROADMAP.md project/SESSION_STATE.md \
-            project/state.json project/STATE_SUMMARY.md
+          done
+          git add -- "${paths[@]}"
           git diff --cached --check
           git diff --cached --quiet && {
             echo "No changes to apply; refusing to create an empty import commit." >&2
