@@ -191,3 +191,24 @@ The implementation adds:
 The helper is `tools/dkb_pdf_source_analysis.py`; focused contract tests are in `tools/test_dkb_pdf_source_analysis.py`; they run in the workflow-contract job and in every Python version of the required Quality matrix. OCR is mechanical candidate text only. Tables, equipment symbols, footnotes, values and visual meaning still require human page review before any data import.
 
 **Acceptance status (updated 2026-12-01):** implementation remains in open, unmerged PR #966. On exact head `aa56cb2f0959fcaf3989f63d22e7082fddf6d3d4`, all six required checks passed: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. The additional `workflow-contract` job also passed. This validates the code/test gates, not real-PDF OCR. Operational acceptance remains pending a manual dispatch and inspection of its artifact. Main branch protection and required checks remain unchanged; no PR is merged automatically.
+
+
+### 2.6 Guarded Stepway brochure import runner
+
+File: `.github/workflows/stepway-brochure-import-runner.yml`
+
+This workflow is a source-specific, manually dispatched route for the two reviewed but unapplied Stepway brochure proposals:
+
+- printed page 17: ten fuel-specific injection observations followed by five minimum-kerb-weight observations; the second specification is deliberately applied only after the first because its IDs depend on the first import;
+- printed page 19: fifteen historical availability observations through the dedicated source-hash-checked importer.
+
+Security and execution contract:
+
+1. Dispatch only from the trusted `main` ref and provide an open same-repository PR number whose base SHA exactly equals current `main`.
+2. The default `plan` operation applies both proposals only in a disposable copy of the exact PR head, verifies the source archive, importer results, canonical project-state/documentation generators, report-impact and report-freshness, then uploads a short-lived artifact. It does not write to the PR branch.
+3. The `apply` operation requires the separate `confirm_apply=true` input. The staging job still has read-only credentials and executes PR code only in that unprivileged job.
+4. A separate write-enabled job rechecks PR identity, branch, exact original head and base SHA. It does not execute PR code. It verifies artifact checksums and a strict path allowlist before writing only the two master CSVs and any changed canonical generated-baseline files.
+5. The write-back is a normal non-force commit to the verified PR branch, never to `main`. The workflow re-reads the exact resulting PR head and dispatches the ordinary Quality and Repository Baselines workflows for that branch.
+6. All six normal required checks remain mandatory on the resulting exact head. This runner does not merge a PR, change branch protection, mark the package complete, resolve unrelated report findings or replace independent source-fidelity review.
+
+If source extraction, any importer, canonical generator, report-impact/freshness check, exact path allowlist, checksum, PR identity or base freshness check fails, the workflow stops before write-back. A successful `plan` is not an applied import; a successful write-back is not package completion.
