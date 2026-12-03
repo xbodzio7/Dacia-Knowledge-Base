@@ -20,7 +20,7 @@
 | Source mappings | Five existing source/configuration relationships | 0 | 0 | 0 | No source mapping mutation |
 | Availability master observations | 10 active proposed historical rows; five USB-C candidates excluded audit-only | 0 | 0 | 0 | Declarative specification only; not applied |
 | Import specifications | `sandero_stepway_brochure_page19_historical_20260202.json` | 1 | 0 | 0 | Source-bounded proposal, application status prepared_not_applied |
-| Tests | `test_sandero_stepway_brochure_page19_historical_availability_20261202.py` | 1 | 0 | 0 | Regression contract for source identity, scope, markers and duplicate prevention |
+| Tests | `tests/test_configuration_value_import_specs.py` | 0 | 1 | 0 | Existing shared unittest contract extended for page-19 source identity, active/excluded scope, negative cases and no-write guarantee |
 
 ## Change-impact matrix
 
@@ -32,9 +32,9 @@
 | Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: project/state.json | No comparison-scope definitions or pair totals are changed because the proposal remains unapplied |
 | Reports | Direct/transitive consumers reviewed; findings re-evaluated | N/A | artifact: project/SESSION_CONTINUITY.md | No generated or historical report is modified; page-19 source differences and explicit non-imports are documented, and report refresh is deferred until a supported import exists |
 | Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: project/state.json | No export schema, release asset, build or publication is changed by a prepared-only availability proposal |
-| Historical tests | Shared unittest discovery executes the page-19 contract | PASS | artifact: tests/test_configuration_value_import_specs.py; Quality run #47173526201, Python 3.10 and Python 3.13 `Run unit tests` | The shared unittest contract executed successfully on Python 3.10 and 3.13 at exact PR #989 head `69b4bcce8afc2264b5110631319b2c50796465dd`; Python 3.14 stopped earlier at matrix validation and did not execute the test suite |
-| Tooling | Isolated package/importer tests; no real remote access | N/A | artifact: data/imports/configuration_attribute_availability/sandero_stepway_brochure_page19_historical_20260202.json | The package does not implement or execute an importer; a dedicated source-hash-checked availability importer remains a separate required step before application |
-| Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: project/state.json | Observed: Repository Baselines run #46976371845 passed Repository state and Generated documentation checks on the pre-repair head; canonical state remains unchanged |
+| Historical tests | Shared unittest discovery executes the page-19 contract | PASS | artifact: `tests/test_configuration_value_import_specs.py` | Observed: Python 3.10 and Python 3.13 `Run unit tests` succeeded in Quality run #47173526201 at exact PR #989 head `69b4bcce8afc2264b5110631319b2c50796465dd`; Python 3.14 stopped earlier at matrix validation and did not execute the test suite |
+| Tooling | Isolated package/importer tests; no real remote access | N/A | artifact: `tools/import_sandero_stepway_brochure_page19_historical_availability.py` | The source-hash-checked importer is implemented with read-only `--plan` and `--check` modes plus a separately gated `--apply`; no `--apply` or live import was executed in this PR |
+| Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: `project/state.json` | Observed: Repository Baselines run #47175201881 passed Generated documentation / documentation-baseline --check on exact PR #989 head `f64634e6869ac8432afe95c87386e369308dfced`; canonical state remains unchanged |
 | CI | Required checks pass on exact final head SHA | N/A | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | CI workflow definitions are unchanged in this PR; exact-head required checks remain a separate merge gate. At the inspected head Python 3.14 failed this matrix contract, so this N/A is not a CI acceptance or merge-readiness claim |
 
 
@@ -122,3 +122,11 @@ Do not mass-update expected counts or refresh report fingerprints until the chan
 - Python 3.14 failed before running tests because the matrix parser rejected the non-canonical Historical tests result text. The matrix wording has been corrected to the supported `PASS` value, supported by successful Python 3.10 and 3.13 unit-test execution on this exact head; Python 3.14 test execution remains to be confirmed on the rerun.
 - No import or `--apply` was executed. No master data, `project/state.json`, source registry, workflows, branch protection, or merge state was changed by this correction.
 - Next: rerun exact-head CI after this matrix-only correction; require all six checks to pass before any review-readiness decision. Merge still requires explicit Project Owner approval.
+
+
+### Exact-head CI follow-up — matrix evidence correction (2026-12-03)
+
+- Python 3.14 job #144499029041 passed project-state transition self-test and project-state validation, then rejected the matrix because its historical-test evidence field combined an artifact path and workflow-run text, and because the Notes field lacked the required `Observed:` prefix.
+- The matrix now uses the exact changed test file as its evidence artifact and records the observed Python 3.10/3.13 unit-test result in Notes with the required prefix. The test inventory row now references the actual shared unittest file; the tooling row reflects the implemented importer and explicitly states that no apply was run.
+- This is documentation/CI-contract correction only. No tests were run manually, no import was applied, and no master data, state, source registry, workflows, branch protection or merge state was changed.
+- Exact-head CI rerun required; Python 3.14 remains unaccepted until its full Quality job succeeds.
