@@ -127,6 +127,9 @@ jobs:
           python tools/import_sandero_stepway_brochure_page19_historical_availability.py --check
           python -m unittest -q tests.test_configuration_value_import_specs
 
+          # Refresh the canonical report whose inputs include the changed master tables.
+          python tools/existing_configuration_missing_data_analysis.py --reports-only
+
           # Only canonical generators may refresh repository counters and managed documentation.
           python tools/dkb.py project-state --apply
           python tools/dkb.py documentation-baseline --apply
@@ -144,7 +147,7 @@ jobs:
           actual="$(git diff --name-only "$EXPECTED_HEAD_SHA"...HEAD | LC_ALL=C sort)"
           while IFS= read -r path; do
             case "$path" in
-              CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|data/master/configuration_attribute_availability.csv|project/ROADMAP.md|project/SESSION_STATE.md|project/state.json|project/STATE_SUMMARY.md) ;;
+              CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|data/master/configuration_attribute_availability.csv|data/reporting/existing_configuration_missing_data_analysis.json|data/reporting/existing_configuration_missing_data_analysis.md|project/ROADMAP.md|project/SESSION_STATE.md|project/state.json|project/STATE_SUMMARY.md) ;;
               *) echo "Unexpected staged path: $path" >&2; exit 1 ;;
             esac
           done <<< "$actual"
@@ -248,7 +251,7 @@ jobs:
           actual="$(find stepway-import -type f -printf '%P\n' | LC_ALL=C sort)"
           while IFS= read -r path; do
             case "$path" in
-              CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|data/master/configuration_attribute_availability.csv|project/ROADMAP.md|project/SESSION_STATE.md|project/state.json|project/STATE_SUMMARY.md) ;;
+              CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|data/master/configuration_attribute_availability.csv|data/reporting/existing_configuration_missing_data_analysis.json|data/reporting/existing_configuration_missing_data_analysis.md|project/ROADMAP.md|project/SESSION_STATE.md|project/state.json|project/STATE_SUMMARY.md) ;;
               *) echo "Unexpected artifact path: $path" >&2; exit 1 ;;
             esac
           done <<< "$actual"
