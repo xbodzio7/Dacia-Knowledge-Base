@@ -149,7 +149,7 @@ jobs:
             project/SESSION_STATE.md \
             project/state.json \
             project/STATE_SUMMARY.md | LC_ALL=C sort)"
-          actual="$(git diff --name-only origin/main...HEAD | LC_ALL=C sort)"
+          actual="$(git diff --name-only "$EXPECTED_HEAD_SHA"...HEAD | LC_ALL=C sort)"
           [[ "$actual" == "$expected" ]] || {
             echo "Staging diff differs from the exact eight-file allowlist." >&2
             printf 'Expected:\n%s\nActual:\n%s\n' "$expected" "$actual" >&2
