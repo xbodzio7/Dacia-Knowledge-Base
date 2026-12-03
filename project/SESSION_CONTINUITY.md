@@ -959,3 +959,15 @@ Extended the existing `tests/test_configuration_value_import_specs.py` shared un
 
 Adopted the Project Owner's approval to make the three-stage failure response permanent: repair the observed defect; identify and close the prevention gap with a targeted guard; prove the guard with a regression test and exact-head CI evidence. Section 15 of `project/SESSION_FAILURE_PREVENTION.md` defines lifecycle states `observed`, `diagnosed`, `fixed`, `guard_added`, `validated`, `closed`. Do not mark a failure closed while CI or the preventive test remains pending. Keep branch protection unchanged and never bypass required checks.
 
+
+
+## PR #986 merged and post-merge validation complete (2026-12-03)
+
+- Refreshed the guarded Stepway import runner on current main in PR [#986](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/986), branch `stepway-import-runner-refresh-20261203`.
+- Exact final PR head: `e1b10ca3dc3874f07d2b6d3cfc6450045b36a7b6`; all six required checks passed on that exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check.
+- PR #986 was squash-merged. Merge commit and resulting `main` SHA: `925cf88c591fc0759cfdbb77811786409259f183`.
+- Post-merge push workflows on that exact main SHA all completed successfully: Quality run #47139471175, Repository Baselines run #47139471129, and Sandero Stepway brochure inventory run #47139471633. The exact commit's check-runs include all six required checks with `completed/success`; inventory and governance checks also succeeded.
+- PR #985 remains open but is superseded by PR #986. It is based on the old main SHA `6f05016aca0a17fc5f367bfa41fd6b360b45650e`, so do not treat it as an active delivery or merge it separately. No branch protection was changed.
+- The guarded workflow is now present on main, but it has not been dispatched. Neither `plan` nor `apply` was run. Page-17 proposals (IDs 8985–8999) and page-19 availability proposals (IDs 10400–10414) remain unapplied; master CSVs and canonical package state were not changed by this PR.
+- Canonical `project/state.json` still selects `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` as `planned`; page-20 package remains complete. The existing baseline counters and package selector remain as recorded in that file. Do not mark the source-wide package complete or advance state based only on the workflow addition.
+- Next action: continue the residual source-to-master reconciliation using the existing archived brochure and reviewed reports, excluding page-20 imports and reusing page-17–19 evidence. Preserve the page-13/page-18 roof-rail conflict and page-20 width ambiguity. Do not dispatch the import workflow until the Project Owner explicitly authorizes the operation; an `apply` dispatch is a separate data mutation authorization.
