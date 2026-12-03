@@ -32,7 +32,7 @@
 | Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: project/state.json | No comparison-scope definitions or pair totals are changed because the proposal remains unapplied |
 | Reports | Direct/transitive consumers reviewed; findings re-evaluated | N/A | artifact: project/SESSION_CONTINUITY.md | No generated or historical report is modified; page-19 source differences and explicit non-imports are documented, and report refresh is deferred until a supported import exists |
 | Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: project/state.json | No export schema, release asset, build or publication is changed by a prepared-only availability proposal |
-| Historical tests | Shared unittest discovery executes the page-19 contract | PASS (implementation pending exact-head CI) | artifact: tests/test_configuration_value_import_specs.py | The original standalone file used a plain pytest-style function and was not discovered by the repository's `python -m unittest discover` command. It was removed; the 15-row plan, exact IDs/attributes and no-write guarantee are now asserted inside an existing shared unittest method without increasing the 2056-test baseline |
+| Historical tests | Shared unittest discovery executes the page-19 contract | PASS | artifact: tests/test_configuration_value_import_specs.py; Quality run #47173526201, Python 3.10 and Python 3.13 `Run unit tests` | The shared unittest contract executed successfully on Python 3.10 and 3.13 at exact PR #989 head `69b4bcce8afc2264b5110631319b2c50796465dd`; Python 3.14 stopped earlier at matrix validation and did not execute the test suite |
 | Tooling | Isolated package/importer tests; no real remote access | N/A | artifact: data/imports/configuration_attribute_availability/sandero_stepway_brochure_page19_historical_20260202.json | The package does not implement or execute an importer; a dedicated source-hash-checked availability importer remains a separate required step before application |
 | Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: project/state.json | Observed: Repository Baselines run #46976371845 passed Repository state and Generated documentation checks on the pre-repair head; canonical state remains unchanged |
 | CI | Required checks pass on exact final head SHA | N/A | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | CI workflow definitions are unchanged in this PR; exact-head required checks remain a separate merge gate. At the inspected head Python 3.14 failed this matrix contract, so this N/A is not a CI acceptance or merge-readiness claim |
@@ -45,6 +45,8 @@
 
 
 | Follow-up CI failure: assertion expected string IDs while importer plan returns integers | Shared unittest / plan API contract | Quality run #46993012538; Python 3.10/3.13 `Run unit tests`, Python 3.14 `Run full quality gate` | Compare planned IDs using integer range `list(range(10400, 10415))`, matching the importer's typed plan records | Corrected in commit `6d83a4901607c21a61d144a4746859952aaab856`; exact-head CI pending |
+
+| Exact-head CI matrix validation | Matrix parser accepts only PASS / FAIL / N/A for each result | CI contract | Quality run #47173526201, Python 3.14 job #144493055609, step `Enforce change-impact matrix for source and master-data changes` | The matrix contained the non-canonical result `PASS (implementation pending exact-head CI)`; canonical test runs passed on Python 3.10 and 3.13, so the result was normalized to `PASS` with precise evidence and Python 3.14 execution limitation recorded | Pending exact-head CI rerun |
 
 ## Test-contract review
 
@@ -111,3 +113,12 @@ Do not mass-update expected counts or refresh report fingerprints until the chan
 - Exclusion reason: `owner_unresolved_component_scope`. The importer validates the complete five-record set, exact original IDs/natural keys/source/date/status/notes, exact exclusion metadata, and rejects USB-C in active records or excluded IDs in the active plan.
 - Shared unittest contract verifies the exact 10-row plan, exact five exclusions, tamper/missing/duplicate/active-USB-C/ID-reuse negative cases, and byte-for-byte non-mutation of the canonical availability master.
 - No import, `--apply`, workflow dispatch, master CSV change, source registry change or `project/state.json` transition is part of this PR.
+
+
+### Exact-head CI follow-up — PR #989 (2026-12-03)
+
+- PR #989 head `69b4bcce8afc2264b5110631319b2c50796465dd` is open, draft, unmerged, and contains current `main` base `ea77bfc1c677372b75eef00b6540f75af3d07fd9`.
+- Required checks passed: Python 3.10, Python 3.13, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check.
+- Python 3.14 failed before running tests because the matrix parser rejected the non-canonical Historical tests result text. The matrix wording has been corrected to the supported `PASS` value, supported by successful Python 3.10 and 3.13 unit-test execution on this exact head; Python 3.14 test execution remains to be confirmed on the rerun.
+- No import or `--apply` was executed. No master data, `project/state.json`, source registry, workflows, branch protection, or merge state was changed by this correction.
+- Next: rerun exact-head CI after this matrix-only correction; require all six checks to pass before any review-readiness decision. Merge still requires explicit Project Owner approval.
