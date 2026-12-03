@@ -941,3 +941,8 @@ Extended the existing `tests/test_configuration_value_import_specs.py` shared un
 - Added section 14 to `project/SESSION_FAILURE_PREVENTION.md`: workflow security tests must verify invariants rather than incidental source spelling; prefer behavioral tests where practical.
 - Repository Baselines run #47057702354 passed both required baseline jobs on the pre-fix head. That result does not transfer to the corrected head.
 - The correction has been committed to the existing PR #985 branch. Re-read its exact new head and require all six required checks to pass on that head. PR #985 remains unmerged; no import, master-data mutation, state transition or branch-protection change occurred.
+
+
+## DKB failure-prevention operating rule (2026-12-03)
+
+Adopted the Project Owner's approval to make the three-stage failure response permanent: repair the observed defect; identify and close the prevention gap with a targeted guard; prove the guard with a regression test and exact-head CI evidence. Section 15 of `project/SESSION_FAILURE_PREVENTION.md` defines lifecycle states `observed`, `diagnosed`, `fixed`, `guard_added`, `validated`, `closed`. Do not mark a failure closed while CI or the preventive test remains pending. Keep branch protection unchanged and never bypass required checks.
