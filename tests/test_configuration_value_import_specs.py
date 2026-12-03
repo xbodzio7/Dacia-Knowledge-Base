@@ -205,15 +205,87 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
         availability_path = MASTER / "configuration_attribute_availability.csv"
         availability_before = availability_path.read_bytes()
         availability_plan = availability_importer.plan_import(ROOT)
-        self.assertEqual(len(availability_plan), 15)
+        self.assertEqual(len(availability_plan), 10)
         self.assertEqual(
             [row["id"] for row in availability_plan],
-            list(range(10400, 10415)),
+            list(range(10400, 10410)),
         )
         self.assertEqual(
             {row["attribute_code"] for row in availability_plan},
-            {"heated_front_seats", "media_display_system", "rear_usb_c_ports"},
+            {"heated_front_seats", "media_display_system"},
         )
+        self.assertNotIn(
+            "rear_usb_c_ports",
+            {row["attribute_code"] for row in availability_plan},
+        )
+        proposal_payload, active_records = availability_importer.load_spec(ROOT)
+        excluded_records = proposal_payload["excluded_proposal_records"]
+        self.assertEqual(len(active_records), 10)
+        self.assertEqual([row["id"] for row in excluded_records], list(range(10410, 10415)))
+        self.assertTrue(all(row["attribute_code"] == "rear_usb_c_ports" for row in excluded_records))
+        self.assertEqual(
+            proposal_payload["exclusion_metadata"]["reason"],
+            "owner_unresolved_component_scope",
+        )
+
+        def assert_invalid_proposal(mutator) -> None:
+            candidate = json.loads(json.dumps(proposal_payload))
+            mutator(candidate)
+            with tempfile.TemporaryDirectory() as directory:
+                spec_path = Path(directory) / availability_importer.SPEC_PATH
+                spec_path.parent.mkdir(parents=True)
+                spec_path.write_text(json.dumps(candidate), encoding="utf-8")
+                with self.assertRaises(availability_importer.ContractError):
+                    availability_importer.load_spec(Path(directory))
+
+        assert_invalid_proposal(lambda value: value["excluded_proposal_records"].pop())
+
+        def swap_ids(records, first: int, second: int) -> None:
+            records[first]["id"], records[second]["id"] = (
+                records[second]["id"],
+                records[first]["id"],
+            )
+
+        assert_invalid_proposal(
+            lambda value: swap_ids(value["records"], 0, 1)
+        )
+        assert_invalid_proposal(
+            lambda value: swap_ids(value["excluded_proposal_records"], 0, 1)
+        )
+        assert_invalid_proposal(
+            lambda value: value["excluded_proposal_records"].append(
+                dict(value["excluded_proposal_records"][0])
+            )
+        )
+        assert_invalid_proposal(
+            lambda value: value["excluded_proposal_records"][0].update(
+                {"configuration_code": "sandero_stepway_iii_expression_ecog120_manual"}
+            )
+        )
+        assert_invalid_proposal(
+            lambda value: value["excluded_proposal_records"][0].update(
+                {"notes": value["excluded_proposal_records"][0]["notes"] + " altered"}
+            )
+        )
+        assert_invalid_proposal(
+            lambda value: value["records"][0].update({"attribute_code": "rear_usb_c_ports"})
+        )
+        assert_invalid_proposal(
+            lambda value: value["records"][0].update({"id": 10410})
+        )
+        assert_invalid_proposal(
+            lambda value: value["exclusion_metadata"].update(
+                {"reason": "resolved_without_owner_approval"}
+            )
+        )
+
+        swapped_master_rows = [dict(row) for row in active_records]
+        swap_ids(swapped_master_rows, 0, 1)
+        with self.assertRaises(availability_importer.ContractError):
+            availability_importer.validate_existing_id_mapping(
+                active_records,
+                swapped_master_rows,
+            )
         self.assertEqual(availability_path.read_bytes(), availability_before)
 
     def test_registered_source_files_match_declared_hashes(self) -> None:

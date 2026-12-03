@@ -42,14 +42,10 @@ EXPECTED = {
         "sandero_stepway_iii_extreme_ecog120_manual": "standard",
         "sandero_stepway_iii_extreme_ecog120_automatic": "standard",
     },
-    "rear_usb_c_ports": {
-        "sandero_stepway_iii_essential_ecog120_manual": "optional",
-        "sandero_stepway_iii_expression_ecog120_manual": "standard",
-        "sandero_stepway_iii_expression_ecog120_automatic": "standard",
-        "sandero_stepway_iii_extreme_ecog120_manual": "standard",
-        "sandero_stepway_iii_extreme_ecog120_automatic": "standard",
-    },
 }
+EXCLUDED_ATTRIBUTE_CODE = "rear_usb_c_ports"
+EXCLUDED_REASON = "owner_unresolved_component_scope"
+EXCLUDED_IDS = tuple(range(10410, 10415))
 STATUSES = frozenset({"standard", "optional", "not_available"})
 OUTPUT_FIELDS = (
     "id", "code", "configuration_code", "attribute_code",
@@ -57,6 +53,16 @@ OUTPUT_FIELDS = (
 )
 SEMANTIC_FIELDS = OUTPUT_FIELDS[1:]
 ATTRIBUTE_CODES = frozenset(EXPECTED)
+CONFIGURATION_ORDER = tuple(CONFIGURATIONS)
+ACTIVE_ID_BY_KEY = {
+    (configuration, attribute): 10400 + attribute_index * len(CONFIGURATION_ORDER) + configuration_index
+    for attribute_index, attribute in enumerate(("heated_front_seats", "media_display_system"))
+    for configuration_index, configuration in enumerate(CONFIGURATION_ORDER)
+}
+EXCLUDED_ID_BY_CONFIGURATION = {
+    configuration: 10410 + index
+    for index, configuration in enumerate(CONFIGURATION_ORDER)
+}
 
 
 class ContractError(RuntimeError):
@@ -120,7 +126,12 @@ def load_spec(root: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
             raise ContractError(f"page-19 specification source {key} mismatch")
 
     scope = payload.get("scope", {})
-    if scope.get("printed_pages") != [19] or scope.get("availability_records") != 15:
+    if (
+        scope.get("printed_pages") != [19]
+        or scope.get("availability_records") != 10
+        or scope.get("original_candidate_records") != 15
+        or scope.get("excluded_proposal_records") != 5
+    ):
         raise ContractError("page-19 specification scope/count mismatch")
     if set(scope.get("configurations", [])) != set(CONFIGURATIONS):
         raise ContractError("page-19 specification configuration scope mismatch")
@@ -128,8 +139,8 @@ def load_spec(root: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
         raise ContractError("page-19 specification attribute scope mismatch")
 
     records = payload.get("records")
-    if not isinstance(records, list) or len(records) != 15:
-        raise ContractError("page-19 specification must contain exactly 15 records")
+    if not isinstance(records, list) or len(records) != 10:
+        raise ContractError("page-19 specification must contain exactly 10 active records")
     actual: dict[tuple[str, str], str] = {}
     seen_ids: list[int] = []
     seen_codes: set[str] = set()
@@ -137,11 +148,14 @@ def load_spec(root: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
         try:
             key = (row["configuration_code"], row["attribute_code"])
             status = row["availability_status"]
-            seen_ids.append(int(row["id"]))
+            identifier = int(row["id"])
+            seen_ids.append(identifier)
         except (KeyError, TypeError, ValueError) as exc:
             raise ContractError("malformed page-19 availability record") from exc
         if key in actual or status not in STATUSES:
             raise ContractError(f"duplicate key or invalid availability status: {key}")
+        if identifier != ACTIVE_ID_BY_KEY.get(key):
+            raise ContractError(f"page-19 active ID does not match its exact configuration/attribute key: {key}")
         actual[key] = status
         if row.get("observation_date") != SOURCE_DATE or row.get("source_code") != SOURCE_CODE:
             raise ContractError(f"wrong source/date on page-19 record: {key}")
@@ -159,8 +173,60 @@ def load_spec(root: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
     }
     if actual != expected:
         raise ContractError("page-19 availability markers differ from the reviewed visual crosswalk")
-    if sorted(seen_ids) != list(range(10400, 10415)):
-        raise ContractError("page-19 proposed IDs must be the exact contiguous range 10400-10414")
+    if sorted(seen_ids) != list(range(10400, 10410)):
+        raise ContractError("page-19 active IDs must be the exact contiguous range 10400-10409")
+
+    excluded = payload.get("excluded_proposal_records")
+    metadata = payload.get("exclusion_metadata")
+    if not isinstance(excluded, list) or len(excluded) != 5:
+        raise ContractError("page-19 specification must preserve exactly five excluded USB-C proposal records")
+    if metadata != {
+        "count": 5,
+        "attribute_code": EXCLUDED_ATTRIBUTE_CODE,
+        "reason": EXCLUDED_REASON,
+        "status": "excluded_not_importable",
+        "original_candidate_ids": list(EXCLUDED_IDS),
+    }:
+        raise ContractError("page-19 USB-C exclusion metadata changed")
+    excluded_ids: list[int] = []
+    excluded_keys: set[tuple[str, str]] = set()
+    for row in excluded:
+        if set(row) != set(OUTPUT_FIELDS):
+            raise ContractError("excluded USB-C proposal record fields changed")
+        try:
+            identifier = int(row["id"])
+            configuration = row["configuration_code"]
+            status = row["availability_status"]
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ContractError("malformed excluded USB-C proposal record") from exc
+        grade = configuration.split("_")[3].capitalize() if configuration in CONFIGURATIONS else ""
+        expected_status = "optional" if grade == "Essential" else "standard"
+        marker = "o" if grade == "Essential" else "•"
+        expected_note = (
+            f'Official Dacia Sandero Stepway brochure, printed page 19, row "Tylne gniazda USB-C", '
+            f'{grade} grade column. Original marker "{marker}" is interpreted using the page-19 legend '
+            '(• standard, o optional); this is a historical 2026-02-02 observation, not the later '
+            '2026-07-03 price-list state.'
+        )
+        key = (configuration, row.get("attribute_code", ""))
+        if (
+            identifier != EXCLUDED_ID_BY_CONFIGURATION.get(configuration)
+            or key in excluded_keys
+            or row.get("attribute_code") != EXCLUDED_ATTRIBUTE_CODE
+            or status != expected_status
+            or grade not in {"Essential", "Expression", "Extreme"}
+            or row.get("code") != f"{configuration}_{EXCLUDED_ATTRIBUTE_CODE}_20260202"
+            or row.get("observation_date") != SOURCE_DATE
+            or row.get("source_code") != SOURCE_CODE
+            or row.get("notes") != expected_note
+        ):
+            raise ContractError("excluded USB-C proposal record changed or is outside its original scope")
+        excluded_ids.append(identifier)
+        excluded_keys.add(key)
+    if sorted(excluded_ids) != list(EXCLUDED_IDS) or len(excluded_keys) != 5:
+        raise ContractError("excluded USB-C proposal IDs/natural keys must remain the exact five original candidates")
+    if any(row.get("attribute_code") == EXCLUDED_ATTRIBUTE_CODE for row in records):
+        raise ContractError("USB-C must not appear in active page-19 import records")
 
     non_imports = {
         row.get("attribute_code"): row.get("status")
@@ -227,6 +293,26 @@ def validate_environment(root: Path, payload: dict[str, Any]) -> None:
         raise ContractError("required availability status vocabulary is not active")
 
 
+def validate_existing_id_mapping(
+    expected_records: list[dict[str, str]],
+    actual_rows: list[dict[str, str]],
+) -> None:
+    """Require each stored ID to remain attached to its exact natural key."""
+    key_fields = ("configuration_code", "attribute_code", "observation_date", "source_code")
+    expected_by_key = {
+        tuple(row[field] for field in key_fields): str(row["id"])
+        for row in expected_records
+    }
+    actual_by_key: dict[tuple[str, ...], str] = {}
+    for row in actual_rows:
+        key = tuple(row.get(field, "") for field in key_fields)
+        if key in actual_by_key:
+            raise ContractError("duplicate Stepway page-19 natural key in stored observations")
+        actual_by_key[key] = str(row.get("id", ""))
+    if actual_by_key != expected_by_key:
+        raise ContractError("stored Stepway page-19 IDs are not attached to their exact natural keys")
+
+
 def plan_import(root: Path = ROOT) -> list[dict[str, str]]:
     payload, records = load_spec(root)
     validate_environment(root, payload)
@@ -256,6 +342,7 @@ def plan_import(root: Path = ROOT) -> list[dict[str, str]]:
             raise ContractError("stored Stepway page-19 IDs must be integers") from exc
         if actual_ids != expected_ids:
             raise ContractError("stored Stepway page-19 IDs differ from the exact specification")
+        validate_existing_id_mapping(records, actual_rows)
         return []
 
     existing_keys = {
@@ -274,16 +361,16 @@ def plan_import(root: Path = ROOT) -> list[dict[str, str]]:
         raise ContractError("availability master contains a non-integer ID") from exc
     if maximum_id != 10399:
         raise ContractError(f"expected availability master maximum ID 10399, found {maximum_id}")
-    if [int(row["id"]) for row in records] != list(range(maximum_id + 1, maximum_id + 16)):
-        raise ContractError("proposed page-19 IDs no longer form the exact current master suffix")
+    if [int(row["id"]) for row in records] != list(range(maximum_id + 1, maximum_id + 11)):
+        raise ContractError("active page-19 IDs no longer form the exact current master suffix")
     return records
 
 
 def check_import(root: Path = ROOT) -> None:
     missing = plan_import(root)
     if missing:
-        raise ContractError(f"expected 15 stored Stepway page-19 observations; found {len(missing)} missing")
-    print("Stepway page-19 historical availability: PASS (15 exact source/date observations)")
+        raise ContractError(f"expected 10 stored Stepway page-19 observations; found {len(missing)} missing")
+    print("Stepway page-19 historical availability: PASS (10 exact source/date observations)")
 
 
 def apply_import(root: Path = ROOT) -> None:
@@ -305,15 +392,15 @@ def apply_import(root: Path = ROOT) -> None:
         temporary.unlink(missing_ok=True)
         raise ContractError(f"cannot atomically update availability master: {exc}") from exc
     check_import(root)
-    print("Imported 15 historical Stepway page-19 availability observations.")
+    print("Imported 10 historical Stepway page-19 availability observations.")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--plan", action="store_true", help="validate and show the unapplied source-bounded plan")
-    mode.add_argument("--check", action="store_true", help="require all 15 observations to be present exactly")
-    mode.add_argument("--apply", action="store_true", help="append the 15 observations after full contract validation")
+    mode.add_argument("--check", action="store_true", help="require all 10 active observations to be present exactly")
+    mode.add_argument("--apply", action="store_true", help="append the 10 active observations after full contract validation")
     args = parser.parse_args()
     try:
         if args.plan:

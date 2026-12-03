@@ -15,12 +15,11 @@
     "printed_pages": [
       19
     ],
-    "availability_records": 15,
+    "availability_records": 10,
     "configuration_count": 5,
     "attributes": [
       "heated_front_seats",
-      "media_display_system",
-      "rear_usb_c_ports"
+      "media_display_system"
     ],
     "configurations": [
       "sandero_stepway_iii_essential_ecog120_manual",
@@ -28,7 +27,9 @@
       "sandero_stepway_iii_expression_ecog120_automatic",
       "sandero_stepway_iii_extreme_ecog120_manual",
       "sandero_stepway_iii_extreme_ecog120_automatic"
-    ]
+    ],
+    "original_candidate_records": 15,
+    "excluded_proposal_records": 5
   },
   "records": [
     {
@@ -130,7 +131,30 @@
       "observation_date": "2026-02-02",
       "source_code": "src_pl_sandero_stepway_brochure_20260202",
       "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Media Display\", Extreme grade column. Original marker \"•\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
+    }
+  ],
+  "explicit_non_imports": [
+    {
+      "attribute_code": "navigation_system",
+      "status": "deferred",
+      "reason": "The page-19 Media Nav Live marker conflicts internally with the page-15 Extreme navigation-package presentation; do not promote the page-19 marker."
     },
+    {
+      "attribute_code": "centre_console_variant",
+      "status": "deferred",
+      "reason": "The source presents multiple console variants, including an optional alternate; the current single-string value model does not safely represent the alternative."
+    }
+  ],
+  "historical_policy": {
+    "preserve_later_observations": true,
+    "later_source_code": "src_pl_sandero_stepway_catalog_tce_slice_20260703",
+    "later_observation_date": "2026-07-03",
+    "rule": "Retain each February observation as a separate dated source fact. Never overwrite or reinterpret July/August observations. No inheritance outside the five source-linked Eco-G 120 configurations.",
+    "unresolved_candidate_fragments": "The original page-19 unresolved review chunks remain unchanged; this specification is a separate row/grade visual crosswalk and does not retroactively attach signatures to the 70 candidate fragments.",
+    "application_status": "prepared_not_applied",
+    "owner_decision": "Rear USB-C remains excluded until component scope is resolved; excluded proposal objects are audit-only and never enter the importer plan."
+  },
+  "excluded_proposal_records": [
     {
       "id": 10410,
       "code": "sandero_stepway_iii_essential_ecog120_manual_rear_usb_c_ports_20260202",
@@ -182,24 +206,17 @@
       "notes": "Official Dacia Sandero Stepway brochure, printed page 19, row \"Tylne gniazda USB-C\", Extreme grade column. Original marker \"•\" is interpreted using the page-19 legend (• standard, o optional); this is a historical 2026-02-02 observation, not the later 2026-07-03 price-list state."
     }
   ],
-  "explicit_non_imports": [
-    {
-      "attribute_code": "navigation_system",
-      "status": "deferred",
-      "reason": "The page-19 Media Nav Live marker conflicts internally with the page-15 Extreme navigation-package presentation; do not promote the page-19 marker."
-    },
-    {
-      "attribute_code": "centre_console_variant",
-      "status": "deferred",
-      "reason": "The source presents multiple console variants, including an optional alternate; the current single-string value model does not safely represent the alternative."
-    }
-  ],
-  "historical_policy": {
-    "preserve_later_observations": true,
-    "later_source_code": "src_pl_sandero_stepway_catalog_tce_slice_20260703",
-    "later_observation_date": "2026-07-03",
-    "rule": "Retain each February observation as a separate dated source fact. Never overwrite or reinterpret July/August observations. No inheritance outside the five source-linked Eco-G 120 configurations.",
-    "unresolved_candidate_fragments": "The original page-19 unresolved review chunks remain unchanged; this specification is a separate row/grade visual crosswalk and does not retroactively attach signatures to the 70 candidate fragments.",
-    "application_status": "prepared_not_applied"
+  "exclusion_metadata": {
+    "count": 5,
+    "attribute_code": "rear_usb_c_ports",
+    "reason": "owner_unresolved_component_scope",
+    "status": "excluded_not_importable",
+    "original_candidate_ids": [
+      10410,
+      10411,
+      10412,
+      10413,
+      10414
+    ]
   }
 }
