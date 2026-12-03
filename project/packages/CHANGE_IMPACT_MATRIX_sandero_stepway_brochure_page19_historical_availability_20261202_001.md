@@ -32,10 +32,19 @@
 | Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: project/state.json | No comparison-scope definitions or pair totals are changed because the proposal remains unapplied |
 | Reports | Direct/transitive consumers reviewed; findings re-evaluated | N/A | artifact: project/SESSION_CONTINUITY.md | No generated or historical report is modified; page-19 source differences and explicit non-imports are documented, and report refresh is deferred until a supported import exists |
 | Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: project/state.json | No export schema, release asset, build or publication is changed by a prepared-only availability proposal |
-| Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: tests/test_sandero_stepway_brochure_page19_historical_availability_20261202.py | Observed: the regression test asserts the exact source SHA/date, five-configuration scope, 15 unique natural keys, three marker maps, absence of duplicate master keys and prepared_not_applied status; Python 3.10 and 3.13 Quality jobs succeeded on the pre-repair head |
+| Historical tests | Shared unittest discovery executes the page-19 contract | PASS (implementation pending exact-head CI) | artifact: tests/test_configuration_value_import_specs.py | The original standalone file used a plain pytest-style function and was not discovered by the repository's `python -m unittest discover` command. It was removed; the 15-row plan, exact IDs/attributes and no-write guarantee are now asserted inside an existing shared unittest method without increasing the 2056-test baseline |
 | Tooling | Isolated package/importer tests; no real remote access | N/A | artifact: data/imports/configuration_attribute_availability/sandero_stepway_brochure_page19_historical_20260202.json | The package does not implement or execute an importer; a dedicated source-hash-checked availability importer remains a separate required step before application |
 | Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: project/state.json | Observed: Repository Baselines run #46976371845 passed Repository state and Generated documentation checks on the pre-repair head; canonical state remains unchanged |
 | CI | Required checks pass on exact final head SHA | N/A | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | CI workflow definitions are unchanged in this PR; exact-head required checks remain a separate merge gate. At the inspected head Python 3.14 failed this matrix contract, so this N/A is not a CI acceptance or merge-readiness claim |
+
+
+| Follow-up CI failure: deleted test module was still parsed by the shared-master guard | CI tooling / deleted-file handling | Quality run #46991420858, Python 3.14 job #143859196355, step `Reject brittle shared-master test contracts` | Update `tools/check_shared_master_test_contracts.py` to inspect only changed test paths that still exist in the candidate tree; add a self-test for deleted paths | Corrected guard implementation committed; exact-head CI rerun pending |
+
+
+| Follow-up CI failure: importer used non-existent configuration field names | Importer / canonical master schema | Quality run #46991655323, Python 3.10/3.13 unit tests and Python 3.14 full quality gate | Change validation to use `powertrain_label` and `transmission_type`, matching `data/master/configurations.csv` header; keep exact values and scope checks | Corrected in commit `0e705f749c64c33ad9bdfd2a8e16dba13b43e236`; exact-head CI pending |
+
+
+| Follow-up CI failure: assertion expected string IDs while importer plan returns integers | Shared unittest / plan API contract | Quality run #46993012538; Python 3.10/3.13 `Run unit tests`, Python 3.14 `Run full quality gate` | Compare planned IDs using integer range `list(range(10400, 10415))`, matching the importer's typed plan records | Corrected in commit `6d83a4901607c21a61d144a4746859952aaab856`; exact-head CI pending |
 
 ## Test-contract review
 
@@ -70,3 +79,25 @@ Do not mass-update expected counts or refresh report fingerprints until the chan
 - Required checks: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Repository state / project-state --check, Generated documentation / documentation-baseline --check.
 - Unresolved findings: no supported availability importer is available for this specification; the proposal remains prepared_not_applied.
 - Merge decision: do not merge until the repaired matrix passes and all six required checks pass on the exact final PR head, with the branch current and mergeable.
+
+
+## Follow-up implementation — dedicated availability importer (2026-12-03)
+
+- Test-discovery correction: the original `tests/test_sandero_stepway_brochure_page19_historical_availability_20261202.py` contained a top-level test function, while the repository's Quality workflow uses `python -m unittest discover`. That function was therefore not executed by the canonical test command. The file has been removed and its essential source/scope/plan assertions folded into the existing `ConfigurationValueImportSpecTests.test_specs_use_registered_source_configuration_pairs` method. The canonical test-method count remains 2056.
+
+- Follow-up branch: `tools/stepway-page19-availability-importer-20261203`, based on current main `4e7dde3b7dc24ccda512f95951abedd359e66e36`.
+- Added `tools/import_sandero_stepway_brochure_page19_historical_availability.py`.
+- The importer provides `--plan`, `--apply` and `--check` modes. It verifies the archived PDF SHA-256, registered source identity, exact five source/configuration links, active configuration/version/powertrain/gearbox scope, active boolean attributes, active availability vocabulary, all 15 exact page-19 row/grade states, explicit non-import decisions, duplicate natural keys/codes/IDs and the current master ID suffix.
+- `--apply` writes through a temporary CSV followed by atomic replacement, then calls the strict post-write check. It refuses a partial or conflicting prior import and does not overwrite later dated observations.
+- Extended the existing `tests/test_configuration_value_import_specs.py` shared unittest method to call the importer's read-only planning contract, assert the 15 proposed IDs/three attributes and verify the canonical availability master remains byte-for-byte unchanged. No new test method was added, preserving the 2056-test baseline.
+- This is an importer implementation and CI contract, **not an executed import**. No master CSV, source registry, `project/state.json` or generated report was changed. The 15 observations remain unapplied.
+- Validation status: exact-head CI pending. No claim is made that the importer has executed against the live master or that the 15 rows have been applied.
+- Next: inspect the complete branch diff, open a focused PR, require all six checks on the exact final head, then retain the application boundary until an authorized supported execution path is available.
+
+
+### PR #983 tracking
+
+- PR [#983](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/983) is open on branch `tools/stepway-page19-availability-importer-20261203`, based on main `4e7dde3b7dc24ccda512f95951abedd359e66e36`.
+- Initial PR head: `a93f1b35ef25f6c86c98504526bcc5bc1018b864`; the final head must be re-read after this checkpoint update.
+- Exact-head CI is pending; no merge-readiness claim is made.
+- PR #983 is an importer implementation only. The 15 observations remain unapplied; the source lifecycle and canonical package remain unchanged.

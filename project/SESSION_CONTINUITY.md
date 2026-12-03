@@ -849,3 +849,71 @@ The page-18 and page-19 unresolved candidate reports remain unchanged: 97 page-1
 - Corrective action: move the two unapplied proposal JSON files to `project/packages/sandero_stepway_page17_technical_values_20261202_001/proposed_import_specs/`, outside the active import registry. Keep the 15 rows unapplied. Fold the proposal assertions into an existing shared unittest method (no additional test count) and simulate the two imports sequentially only in a temporary copy of master data; canonical master remains untouched.
 - The proposals remain proposals: source-PDF hash/text verification and canonical importer application have not been run. No direct master edit, state transition or generated baseline update is authorized by this repair.
 - Initial failure runs: Quality #46984852332; Repository Baselines #46984852195. Re-run is required on the new exact head.
+
+
+## Latest durable checkpoint — 2026-12-03 (PR #982 merged; page-19 importer follow-up)
+
+**Verified default branch:** `main` at `4e7dde3b7dc24ccda512f95951abedd359e66e36`, re-read from GitHub after PR #982 was merged.
+
+**PR #982 — Stepway page-17 technical proposals:** PR [#982](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/982) was squash-merged on 2026-12-02 at 23:01:01 UTC. Exact final head `3758428072c72042316494ba08c0a13b2210ca96`; base `bf68ff5ff2b08da4b379eafa9bbcef2b40dc8973`; branch was 0 behind and mergeable. All six required checks passed on that exact head: Quality run #46989472973 (Python 3.10, 3.13, 3.14 and Package workflow / Windows) and Repository Baselines run #46989472978 (Repository state and Generated documentation). Additional applicable reporting jobs succeeded. Merge commit and resulting main SHA: `4e7dde3b7dc24ccda512f95951abedd359e66e36`. No branch-protection or required-check settings changed.
+
+**Post-merge workflow observation:** immediately after merge, `fetch_commit_workflow_runs(event=push)` returned no runs for merge SHA `4e7dde3b7dc24ccda512f95951abedd359e66e36`. This is recorded as no run observed at that time, not as PASS or failure. Refresh exact-main push workflows in the next session.
+
+**PR #982 data boundary:** the 10 injection-type and 5 minimum-kerb-weight specifications are committed under `project/packages/sandero_stepway_page17_technical_values_20261202_001/proposed_import_specs/`, outside the active scalar import registry. They remain prepared, not applied. No master CSV, source registry or `project/state.json` changed. The supported generic scalar importer has not been run against the source PDF or applied; do not directly edit master CSVs.
+
+**Page-19 historical availability importer follow-up:** branch `tools/stepway-page19-availability-importer-20261203`, based on the verified main SHA above. Added `tools/import_sandero_stepway_brochure_page19_historical_availability.py` with `--plan`, `--apply` and `--check` modes. It validates the exact official PDF SHA-256, registered source identity, five exact source/configuration links and active Eco-G 120 manual/automatic configuration scope, active boolean attributes/statuses, all 15 page-19 marker mappings, deferred non-imports, duplicates and the current ID suffix. The apply path uses a temporary CSV and atomic replacement followed by a strict post-write check.
+
+Extended the existing `tests/test_configuration_value_import_specs.py` shared unittest method to validate the 15-row read-only import plan and canonical availability-master immutability. No new test method was added, preserving the 2056-test baseline. Added follow-up details to `project/packages/CHANGE_IMPACT_MATRIX_sandero_stepway_brochure_page19_historical_availability_20261202_001.md` and new source-bounded availability safeguards in section 11 of `project/SESSION_FAILURE_PREVENTION.md`.
+
+**Critical application boundary:** importer implementation and its contract test are not evidence of an executed import. The 15 page-19 rows (IDs 10400–10414) remain unapplied; no master data, source registry, `state.json` or generated reports changed. The importer has not been run with `--apply` or independently checked against the live master. Do not mark the page-19 availability work applied or complete.
+
+**Canonical package state:** `project/state.json` still selects `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` as `planned`; current page-20 package remains complete. No package lifecycle transition was made.
+
+**Next action:** inspect the complete importer follow-up diff and create a focused PR. Require all six checks on the exact final head and branch current/mergeable before considering merge under the current explicit-owner authorization rule. Refresh post-merge workflows for #982. Keep all page-19 and page-17 proposals unapplied until their respective supported importers have been executed and independently verified through an authorized execution path. Do not use local terminal/Work/Codex or another executor to evade the current GitHub-first execution boundary.
+
+
+## PR #983 — Stepway page-19 availability importer opened (2026-12-03)
+
+- PR [#983](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/983) is open: `tools/stepway-page19-availability-importer-20261203` → `main`.
+- Initial head `a93f1b35ef25f6c86c98504526bcc5bc1018b864`; base `4e7dde3b7dc24ccda512f95951abedd359e66e36`. Re-read the live PR head after this checkpoint commit; previous exact-head checks do not transfer to a changed head.
+- Scope is limited to the dedicated page-19 availability importer, shared unittest contract extension, package matrix and preventive documentation. The 15 page-19 rows remain prepared/not applied.
+- PR #983 is not authorized for automatic merge. After all six required checks pass on the final exact head and the branch is current/mergeable, report readiness and wait for explicit Project Owner approval.
+- The post-merge Quality workflow #46990631863 on PR #982's merge SHA was still running at the last inspection; Repository Baselines #46990631873 and Stepway inventory #46990631965 succeeded. Refresh Quality and all applicable jobs for exact main SHA `4e7dde3b7dc24ccda512f95951abedd359e66e36`.
+
+
+## PR #983 — deleted-test guard failure and correction (2026-12-03)
+
+- Exact head `f916b76dd570c7cc439e7efc3cf0f66b6b516c7c` failed Python 3.14 Quality job `143859196355`, run #46991420858, step `Reject brittle shared-master test contracts`.
+- Root cause: the PR correctly removed the old page-19 test module because it used a top-level pytest-style function, while the repository's canonical Quality command is `python -m unittest discover -s tests -p "test_*.py"`. The shared-master contract scanner enumerated changed test paths from Git diff and attempted to parse the deleted path from the candidate tree, producing `FileNotFoundError`. This was a CI guard defect, not an importer/test failure.
+- Corrective change: `tools/check_shared_master_test_contracts.py` now filters changed paths to existing files before AST parsing. Its self-test covers a deleted/nonexistent test path while retaining checks for every existing changed test module.
+- Added the failure and corrective evidence to the package change-impact matrix and section 12 of `project/SESSION_FAILURE_PREVENTION.md`.
+- The page-19 contract remains integrated into an existing shared unittest method; the 2056-test baseline is preserved. No new test method or master-data mutation was introduced.
+- PR #983 head changed after this repair; re-read the exact live head and wait for new Quality and Repository Baselines runs. The previous failure applies only to the superseded SHA `f916b76dd570c7cc439e7efc3cf0f66b6b516c7c`.
+- PR #982 post-merge push workflows on main SHA `4e7dde3b7dc24ccda512f95951abedd359e66e36` subsequently completed successfully: Quality run #46990631863, Repository Baselines #46990631873, and Stepway brochure inventory #46990631965. All applicable jobs in those runs succeeded.
+
+
+## PR #983 — configuration schema mismatch diagnosed and fixed (2026-12-03)
+
+- PR #983 exact head `44101e469386b89179a9dd1ef2eb90734f6d7e5d` failed the three Python required jobs. Repository Baselines succeeded; Windows succeeded.
+- Python 3.10/3.13 unit tests and Python 3.14 full quality gate exposed the same importer contract error: the importer looked up configuration columns `powertrain` and `gearbox`, but canonical `data/master/configurations.csv` defines `powertrain_label` and `transmission_type`.
+- Verified the actual CSV header and exact five configuration rows directly from the branch. Updated the importer to validate the canonical column names while retaining exact expected values (`Eco-G 120`, manual/automatic) and exact configuration/version scope.
+- Fix commit: `0e705f749c64c33ad9bdfd2a8e16dba13b43e236`; package change-impact matrix records the diagnosis. A second 409 conflict during the matrix update was resolved by re-fetching the current branch file and applying the update against its fresh SHA.
+- The previous CI failure belongs only to superseded head `44101e...`. Await the new exact-head Quality and Repository Baselines runs before judging the fix. No importer execution, master CSV, source registry or `state.json` change has occurred.
+
+
+## PR #983 — latest exact-head validation checkpoint (2026-12-03)
+
+- Latest exact head: `f8750cd2d8e6fc867f4a872db3186a8f49500e6e`; main/base SHA remains `4e7dde3b7dc24ccda512f95951abedd359e66e36`.
+- Branch comparison: 18 commits ahead, 0 behind; PR open, non-draft, mergeable true.
+- The second schema correction uses canonical configuration fields `powertrain_label` and `transmission_type`. The current CI run set for this exact head is Quality #46992843597 and Repository Baselines #46992843783.
+- Last observed job state: all four Quality jobs and both required Baselines jobs in progress; governance job skipped in PR context. No failures observed yet on this exact head. Do not reuse the previous failed run #46991655323 (superseded head `44101e...`).
+- The importer source/configuration relationship set was independently rechecked: exactly five Stepway Eco-G 120 configurations, matching the importer's declared scope. The proposed JSON is present under the active generic data-import proposal directory, but remains marked `prepared_not_applied`; the dedicated importer is the only supported apply path for this schema.
+- No merge, data import, master/source registry change or `state.json` transition has occurred. Wait for all six required checks on this exact head; report readiness and wait for explicit approval before merging.
+
+
+## PR #983 — final test assertion correction (2026-12-03)
+
+- CI on exact head `75632d199af7987e0b51a476b80a77e476fbebf7` failed the three Python required jobs on the same single assertion in `test_specs_use_registered_source_configuration_pairs`.
+- The importer plan returns integer observation IDs; the added assertion incorrectly expected strings. The source schema and importer were correct. Updated the assertion to `list(range(10400, 10415))`, matching the typed plan contract.
+- Fix commit: `6d83a4901607c21a61d144a4746859952aaab856`; package matrix records the diagnosis. Re-run all six required checks on the final updated head before considering merge.
+- No importer execution, master CSV, source registry or `state.json` mutation occurred.

@@ -107,3 +107,43 @@ A documentation safeguard is complete only when the changed instructions agree, 
 A successful OCR process exit and complete page manifest prove execution coverage, not transcription accuracy. For real-PDF validation, check all three artifacts per page (native extracted text, OCR text, rendered PNG), and visually review dense tables, equipment markers, numeric specifications, dimensions and footnotes. OCR must remain candidate/search text and must never be the sole basis for master-data imports. Character-count ratios or text similarity are triage signals only; they cannot establish correctness of table alignment or symbols.
 
 The current control-character detector compares characters against the literal string `"\\n\\r\\t\\f"` rather than actual newline, carriage-return, tab and form-feed characters. This incorrectly counts normal line breaks as suspicious controls. Fix the exclusion to use actual control characters, then report genuine unexpected C0 code points and per-page counts separately (the real-PDF sample contains U+0007 in pages 13–15). Preserve raw extracted/OCR text and stderr; never silently strip controls. Keep empty OCR outputs explicitly recorded (for example a cover page), and retain per-page OCR stderr even when the process exit status is successful. A complete run can therefore be pipeline-PASS while semantic OCR quality remains unverified or fails review.
+
+
+## 11. Source-bounded availability import safeguards
+
+Dedicated availability importers must enforce the same provenance and no-overwrite guarantees as scalar/range importers, while respecting the separate availability schema.
+
+1. Bind each importer to one exact source code, archived file path and SHA-256, observation date, printed page scope and explicit configuration set. Verify the archived bytes and registered source identity before planning or writing.
+2. Validate every configuration against active master records and the exact source-to-configuration relationship set. Do not expand grade-level matrix cells to powertrains, transmissions or configurations outside those registered links.
+3. Validate active attribute definitions, compatible data types and active availability-status vocabulary. Treat `standard`, `optional`, `not_available`, `unknown` and `package` as distinct states; never collapse option/package markers into standard equipment.
+4. Require exact row-level marker mappings and source-page notes. Keep internal source contradictions, composite representations and unproven applicability in explicit non-import/deferred records.
+5. Before writing, check the full natural key (`configuration_code`, `attribute_code`, `observation_date`, `source_code`), observation code and ID for duplicates or conflicts. Refuse partial/conflicting prior imports and any unexpected master-ID suffix; never overwrite a later source-dated observation.
+6. Provide a read-only planning mode and a strict post-import check. Apply only the validated missing suffix, write to a temporary file and atomically replace the master; rerun the strict check after the write.
+7. Test the importer through the existing shared unittest contract where possible, including source identity, exact configuration scope, marker mapping, duplicate prevention, no-write planning and canonical-master immutability. Do not add a one-off test module that the repository's unittest discovery does not execute.
+8. A passing importer contract test proves the implementation contract only. It does not prove that the real `--apply` operation has run. Record planned, applied and independently checked states separately; keep `project/state.json` unchanged until the master import and downstream reconciliation are complete.
+
+These safeguards are intended to prevent source/date conflation, grade-scope leakage, silent duplicate rows, historical overwrite and claims of application based only on CI.
+
+
+## 12. Deleted-test handling in CI contract scanners
+
+Repository test-contract scanners that inspect changed paths from `git diff --name-only` must distinguish added/modified files from deleted files.
+
+1. Before parsing a changed path, confirm that it exists in the candidate working tree. A deleted test module is not a malformed Python test and must not be passed to an AST parser.
+2. Keep deletion visible in the reviewed diff; skipping the absent file from source parsing must not hide the deletion itself from PR review.
+3. Add a scanner self-test for a deleted/nonexistent test path so the guard cannot regress to treating a legitimate removal as a parser failure.
+4. Do not weaken the scanner's checks for test modules that still exist. Continue applying the full shared-master assertions to every existing changed test file.
+
+This safeguard was added after PR #983 removed a top-level test function that the canonical `unittest discover` command did not execute. The shared-master guard initially failed while trying to parse that now-deleted path; the correction filters nonexistent paths and covers the behavior in its self-test.
+
+
+## 13. Validate importer field names against canonical CSV headers
+
+Before implementing an importer or data validator, inspect the actual canonical CSV header and representative exact rows from the target branch. Do not infer field names from natural-language concepts or another table's schema.
+
+- Use the exact declared field names (for example, configuration records use `powertrain_label` and `transmission_type`, not `powertrain` and `gearbox`).
+- Add a contract test that exercises the real master fixture through the importer validation path, not only a mocked or hand-built record.
+- When CI reports a missing/incompatible entity, inspect the failing line and canonical header before changing source data or weakening validation.
+- Preserve exact semantic checks and fix the schema mapping; never bypass the validation to make CI green.
+
+This was added after the page-19 availability importer correctly rejected its own test fixture because two guessed configuration field names did not exist in the canonical master schema.
