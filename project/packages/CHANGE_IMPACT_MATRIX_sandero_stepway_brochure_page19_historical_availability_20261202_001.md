@@ -18,7 +18,7 @@
 | Configurations | Five exact Eco-G 120 manual/automatic configurations | 0 | 0 | 0 | Exact source-configuration links reused |
 | Sources | `src_pl_sandero_stepway_brochure_20260202` | 0 | 0 | 0 | Existing archived source and SHA-256 reused |
 | Source mappings | Five existing source/configuration relationships | 0 | 0 | 0 | No source mapping mutation |
-| Availability master observations | 15 proposed historical rows | 0 | 0 | 0 | Declarative specification only; not applied |
+| Availability master observations | 10 active proposed historical rows; five USB-C candidates excluded audit-only | 0 | 0 | 0 | Declarative specification only; not applied |
 | Import specifications | `sandero_stepway_brochure_page19_historical_20260202.json` | 1 | 0 | 0 | Source-bounded proposal, application status prepared_not_applied |
 | Tests | `test_sandero_stepway_brochure_page19_historical_availability_20261202.py` | 1 | 0 | 0 | Regression contract for source identity, scope, markers and duplicate prevention |
 
@@ -27,7 +27,7 @@
 | Area | Required evidence | Result (PASS / FAIL / N/A) | Evidence (command: ... / artifact: ...) | Notes / unresolved items |
 |---|---|---|---|---|
 | Canonical registries | Exact IDs and referential integrity | PASS | artifact: data/master/source_configurations.csv | Observed: the source is linked to exactly five Eco-G 120 configurations; no model, version, configuration, source or source-mapping rows are changed |
-| Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/imports/configuration_attribute_availability/sandero_stepway_brochure_page19_historical_20260202.json | Observed: the proposal contains exactly 15 dated availability records across three existing attributes and the five exact source-linked configurations; it is not represented as applied master data |
+| Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/imports/configuration_attribute_availability/sandero_stepway_brochure_page19_historical_20260202.json | Observed: the proposal contains exactly 10 active dated availability records across two existing attributes, with five USB-C proposal objects retained separately as audit-only exclusions and the five exact source-linked configurations; it is not represented as applied master data |
 | Portfolio summaries | Derived counts reconcile with emitted records | N/A | artifact: project/state.json | No canonical portfolio entities or master observations are changed; no portfolio summary regeneration is in scope before application |
 | Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: project/state.json | No comparison-scope definitions or pair totals are changed because the proposal remains unapplied |
 | Reports | Direct/transitive consumers reviewed; findings re-evaluated | N/A | artifact: project/SESSION_CONTINUITY.md | No generated or historical report is modified; page-19 source differences and explicit non-imports are documented, and report refresh is deferred until a supported import exists |
@@ -72,7 +72,7 @@ Do not mass-update expected counts or refresh report fingerprints until the chan
 
 ## Closure
 
-- Proposed observations: 10400–10414; no master rows added or changed.
+- Active proposed observations: 10400–10409 (10 rows). Excluded audit-only USB-C candidates: 10410–10414 (five original objects); none is importable. No master rows added or changed.
 - Reused: exact five source-configuration relationships and existing attributes/status vocabulary.
 - Deferred: Media Nav Live internal contradiction; alternate centre-console representation; all later dated cennik observations remain separate.
 - Final tested head SHA: pending matrix repair and exact-head CI.
@@ -87,10 +87,10 @@ Do not mass-update expected counts or refresh report fingerprints until the chan
 
 - Follow-up branch: `tools/stepway-page19-availability-importer-20261203`, based on current main `4e7dde3b7dc24ccda512f95951abedd359e66e36`.
 - Added `tools/import_sandero_stepway_brochure_page19_historical_availability.py`.
-- The importer provides `--plan`, `--apply` and `--check` modes. It verifies the archived PDF SHA-256, registered source identity, exact five source/configuration links, active configuration/version/powertrain/gearbox scope, active boolean attributes, active availability vocabulary, all 15 exact page-19 row/grade states, explicit non-import decisions, duplicate natural keys/codes/IDs and the current master ID suffix.
+- The importer provides `--plan`, `--apply` and `--check` modes. It verifies the archived PDF SHA-256, registered source identity, exact five source/configuration links, active configuration/version/powertrain/gearbox scope, active boolean attributes, active availability vocabulary, all 10 active page-19 row/grade states; excluded USB-C candidates are separately validated, explicit non-import decisions, duplicate natural keys/codes/IDs and the current master ID suffix.
 - `--apply` writes through a temporary CSV followed by atomic replacement, then calls the strict post-write check. It refuses a partial or conflicting prior import and does not overwrite later dated observations.
-- Extended the existing `tests/test_configuration_value_import_specs.py` shared unittest method to call the importer's read-only planning contract, assert the 15 proposed IDs/three attributes and verify the canonical availability master remains byte-for-byte unchanged. No new test method was added, preserving the 2056-test baseline.
-- This is an importer implementation and CI contract, **not an executed import**. No master CSV, source registry, `project/state.json` or generated report was changed. The 15 observations remain unapplied.
+- Extended the existing `tests/test_configuration_value_import_specs.py` shared unittest method to call the importer's read-only planning contract, assert the 10 active proposed IDs/two attributes and five excluded audit-only USB-C candidates and verify the canonical availability master remains byte-for-byte unchanged. No new test method was added, preserving the 2056-test baseline.
+- This is an importer implementation and CI contract, **not an executed import**. No master CSV, source registry, `project/state.json` or generated report was changed. The 10 active observations remain unapplied; five USB-C proposals remain excluded and audit-only.
 - Validation status: exact-head CI pending. No claim is made that the importer has executed against the live master or that the 15 rows have been applied.
 - Next: inspect the complete branch diff, open a focused PR, require all six checks on the exact final head, then retain the application boundary until an authorized supported execution path is available.
 
@@ -101,3 +101,13 @@ Do not mass-update expected counts or refresh report fingerprints until the chan
 - Initial PR head: `a93f1b35ef25f6c86c98504526bcc5bc1018b864`; the final head must be re-read after this checkpoint update.
 - Exact-head CI is pending; no merge-readiness claim is made.
 - PR #983 is an importer implementation only. The 15 observations remain unapplied; the source lifecycle and canonical package remain unchanged.
+
+
+## Owner decision — USB-C exclusion hardening (2026-12-03)
+
+- The Project Owner has not resolved whether the page-19 "Tylne gniazda USB-C" item describes ports, a console assembly or a multimedia-system component. It must not be imported or assigned to an attribute.
+- The active proposal is narrowed to exactly 10 records, IDs 10400–10409, for `heated_front_seats` and `media_display_system` across the five source-linked Eco-G 120 configurations.
+- The five original USB-C proposal objects, IDs 10410–10414, are preserved byte-for-byte at the field/value level under `excluded_proposal_records`; they are audit-only, excluded from the active plan and are not master observations.
+- Exclusion reason: `owner_unresolved_component_scope`. The importer validates the complete five-record set, exact original IDs/natural keys/source/date/status/notes, exact exclusion metadata, and rejects USB-C in active records or excluded IDs in the active plan.
+- Shared unittest contract verifies the exact 10-row plan, exact five exclusions, tamper/missing/duplicate/active-USB-C/ID-reuse negative cases, and byte-for-byte non-mutation of the canonical availability master.
+- No import, `--apply`, workflow dispatch, master CSV change, source registry change or `project/state.json` transition is part of this PR.
