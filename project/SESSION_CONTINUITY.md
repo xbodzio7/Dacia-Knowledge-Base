@@ -917,3 +917,16 @@ Extended the existing `tests/test_configuration_value_import_specs.py` shared un
 - The importer plan returns integer observation IDs; the added assertion incorrectly expected strings. The source schema and importer were correct. Updated the assertion to `list(range(10400, 10415))`, matching the typed plan contract.
 - Fix commit: `6d83a4901607c21a61d144a4746859952aaab856`; package matrix records the diagnosis. Re-run all six required checks on the final updated head before considering merge.
 - No importer execution, master CSV, source registry or `state.json` mutation occurred.
+
+
+## Guarded Stepway brochure import runner prepared (2026-12-03)
+
+- Project Owner approved adding a dedicated GitHub Actions execution path for the reviewed but unapplied Stepway page-17 and page-19 proposals.
+- Branch: `automation/stepway-brochure-import-runner-20261203`, based on main `6f05016aca0a17fc5f367bfa41fd6b360b45650e`.
+- Added `.github/workflows/stepway-brochure-import-runner.yml` with two explicit modes: default `plan` (disposable staging only) and `apply` (requires `confirm_apply=true`). It is dispatchable only from trusted `main`.
+- The read-only staging job verifies an open same-repository PR, exact current base SHA and immutable PR head; verifies the archived PDF through the two generic source-checked page-17 imports and the dedicated page-19 importer; applies the two page-17 specs sequentially (IDs 8985–8994 before 8995–8999); applies the 15 page-19 availability rows (IDs 10400–10414); regenerates canonical state/documentation; and runs report-impact plus report-freshness before preparing an artifact.
+- The separate write-enabled job does not execute PR code. It rechecks PR identity/head/base, validates the artifact checksum and strict path allowlist, writes only the two relevant master CSVs plus changed canonical baseline files to the same PR branch without force, then dispatches Quality and Repository Baselines for the exact resulting head.
+- Added a security-contract assertion to the existing `tests/test_package_workflow.py` method; no new unittest method was added. Added the workflow execution and safety contract to `project/ANALYSIS_EXECUTION_FALLBACK.md`.
+- No import was executed against a live PR branch, no master data or `state.json` on main was changed, and no workflow run was dispatched. The plan/apply workflow is not operational until its own PR is reviewed, all six required checks pass, and it is merged to main.
+- Important fail-closed behavior: any importer, source hash/text, report-impact/freshness, generated baseline, artifact-manifest, PR identity or base-SHA failure stops before write-back. A successful plan is not an applied import; a successful import commit is not package completion.
+- Next: inspect the full branch diff, correct any static contract or workflow defects, create a focused PR, then wait for all six checks on its exact final head. Do not merge automatically. Keep the 15 page-17 and 15 page-19 proposals unapplied until a separately authorized `apply` dispatch succeeds and the resulting records pass independent source-fidelity review.
