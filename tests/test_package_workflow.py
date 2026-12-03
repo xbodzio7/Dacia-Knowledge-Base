@@ -233,6 +233,7 @@ class PackageWorkflowTests(unittest.TestCase):
         self.assertIn("data/master/configuration_attribute_values.csv", stepway)
         self.assertIn("data/master/configuration_attribute_availability.csv", stepway)
         self.assertIn("project/state.json", stepway)
+        self.assertIn("tests.test_configuration_value_import_specs", stepway)
         self.assertIn("mainRef.object.sha === base", stepway)
         self.assertIn("permissions:\n      contents: write", stepway)
         self.assertNotIn("pull_request_target:", stepway)
