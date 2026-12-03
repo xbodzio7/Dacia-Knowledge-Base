@@ -5,7 +5,7 @@
 - Package: `sandero_stepway_brochure_page19_historical_availability_20261202_001`
 - PR: #989
 - Base SHA: `ea77bfc1c677372b75eef00b6540f75af3d07fd9`
-- Candidate head SHA: `25b51bce4e5bec5c28e13f21f36a53230cde7400` (ID-to-natural-key hardening added; exact-head CI pending)
+- Candidate head SHA: `b41bd6f9c77c95dd3eae28cde73fbcb487fb3c8e` (ID-to-natural-key hardening added; exact-head CI pending)
 - Change owner: DKB maintainer
 - Source/evidence IDs: `src_pl_sandero_stepway_brochure_20260202`; official PDF SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`; printed page 19
 
@@ -54,7 +54,6 @@
 - [x] Exact counts are limited to immutable fixtures or explicitly frozen, versioned contracts.
 - [x] Existing package tests remain bounded to their own manifests and source/configuration scopes.
 - [x] New package records are asserted exactly once, with explicit negative checks for duplicates/out-of-scope records.
-- [x] Active and excluded proposal IDs are bound to their exact configuration/attribute natural keys; existing master rows must retain the same ID-to-key mapping.
 - [x] Aggregate counts are reconciled independently against emitted records.
 - [x] Historical snapshots and release baselines were not regenerated from current live data.
 - [x] Changed report dependencies are reviewed; stale reports remain needs_review until re-evaluated.
@@ -63,6 +62,8 @@
 - [x] The final diff was reviewed against the exact base SHA.
 
 **Applicability note:** This PR adds a bounded declarative proposal, a source-hash-checked importer and read-only regression coverage. It does not mutate master observations, portfolio summaries, comparison scopes, generated reports, exports, release assets or package lifecycle state. The importer has not been run with `--apply`; checklist items concerning unchanged surfaces are scope/negative-boundary reviews, not claims that those operations were executed.
+
+**Additional integrity safeguard:** Active and excluded proposal IDs are bound to their exact configuration/attribute natural keys; existing master rows must retain the same ID-to-key mapping. Regression tests reject active, excluded and stored-master ID swaps. This package-specific safeguard supplements, and does not alter, the ten-item shared test-contract template.
 
 ## Failure classification
 
