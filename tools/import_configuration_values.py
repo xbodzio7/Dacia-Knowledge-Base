@@ -653,7 +653,12 @@ def _decode_bytes(data: bytes) -> str:
     return data.decode("utf-8", errors="replace")
 
 
-def extract_page_candidates(path: Path, page: int) -> list[tuple[str, str]]:
+def extract_page_candidates(
+    path: Path,
+    page: int,
+    *,
+    include_layout: bool = False,
+) -> list[tuple[str, str]]:
     """Extract one PDF page through available deterministic text backends."""
     candidates: list[tuple[str, str]] = []
     executable = shutil.which("pdftotext")
@@ -689,9 +694,19 @@ def extract_page_candidates(path: Path, page: int) -> list[tuple[str, str]]:
             continue
         reader = module.PdfReader(str(path))
         _ensure(len(reader.pages) >= page, f"PDF has fewer than {page} pages: {path}")
-        text = reader.pages[page - 1].extract_text() or ""
+        page_object = reader.pages[page - 1]
+        text = page_object.extract_text() or ""
         if _compact_text(text):
             candidates.append((module_name, text))
+        if include_layout:
+            try:
+                layout_text = page_object.extract_text(
+                    extraction_mode="layout",
+                ) or ""
+            except (NotImplementedError, TypeError):
+                continue
+            if _compact_text(layout_text):
+                candidates.append((f"{module_name}-layout", layout_text))
 
     unique: list[tuple[str, str]] = []
     signatures: set[str] = set()
@@ -742,6 +757,8 @@ def verify_registered_sources(
     master = repository / "data" / "master"
     _, sources = read_csv(master / "sources.csv")
     sources_by_code = {row["code"]: row for row in sources}
+    candidates_by_page: dict[tuple[Path, int], list[tuple[str, str]]] = {}
+    layout_candidates_by_page: dict[tuple[Path, int], list[tuple[str, str]]] = {}
 
     for row in spec.rows:
         source = sources_by_code.get(row.source_code)
@@ -761,12 +778,30 @@ def verify_registered_sources(
             continue
         required_section = _compact_text(spec.source_section)
         required_text = _compact_text(row.source_text)
+        page_key = (path, spec.source_page)
+        if page_key not in candidates_by_page:
+            candidates_by_page[page_key] = extract_page_candidates(
+                path,
+                spec.source_page,
+            )
         found = False
-        for _, text in extract_page_candidates(path, spec.source_page):
+        for _, text in candidates_by_page[page_key]:
             compact = _compact_text(text)
             if required_section in compact and required_text in compact:
                 found = True
                 break
+        if not found:
+            if page_key not in layout_candidates_by_page:
+                layout_candidates_by_page[page_key] = extract_page_candidates(
+                    path,
+                    spec.source_page,
+                    include_layout=True,
+                )
+            for _, text in layout_candidates_by_page[page_key]:
+                compact = _compact_text(text)
+                if required_section in compact and required_text in compact:
+                    found = True
+                    break
         _ensure(
             found,
             f"page {spec.source_page} does not contain the declared "

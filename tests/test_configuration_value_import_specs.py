@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import importlib.util
 import json
 import re
 import shutil
@@ -155,7 +156,28 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
             "sandero_stepway_iii_extreme_ecog120_manual",
             "sandero_stepway_iii_extreme_ecog120_automatic",
         }
+        proposal_expectations = {
+            "sandero-stepway-page17-injection-type-20260202.json": {
+                "source_section": "06. SILNIKI",
+                "attribute_code": "injection_type",
+                "row_count": 10,
+                "identifier_range": range(8985, 8995),
+            },
+            "sandero-stepway-page17-minimum-kerb-weight-20260202.json": {
+                "source_section": "MASY I POJEMNOŚCI (KG)",
+                "attribute_code": "minimum_kerb_weight",
+                "row_count": 5,
+                "identifier_range": range(8995, 9000),
+            },
+        }
         for proposal in proposal_specs:
+            expectation = proposal_expectations[proposal.path.name]
+            self.assertEqual(proposal.source_section, expectation["source_section"])
+            self.assertEqual(proposal.attribute_code, expectation["attribute_code"])
+            self.assertEqual(len(proposal.rows), expectation["row_count"])
+            expected_identifiers = {
+                str(value) for value in expectation["identifier_range"]
+            }
             self.assertEqual(proposal.observation_date, "2026-02-02")
             self.assertEqual(
                 {row.source_code for row in proposal.rows},
@@ -166,9 +188,21 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                 expected_configurations,
             )
             self.assertEqual(
+                {row["id"] for row in importer.build_expected_rows(ROOT, proposal)},
+                expected_identifiers,
+            )
+            self.assertEqual(
                 sources["src_pl_sandero_stepway_brochure_20260202"]["sha256"],
                 "800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48",
             )
+
+        has_pdf_text_backend = shutil.which("pdftotext") is not None or any(
+            importlib.util.find_spec(module_name) is not None
+            for module_name in ("pypdf", "PyPDF2")
+        )
+        if has_pdf_text_backend:
+            for proposal in proposal_specs:
+                importer.verify_registered_sources(ROOT, proposal)
 
         canonical_values_path = MASTER / "configuration_attribute_values.csv"
         canonical_values_before = canonical_values_path.read_bytes()
