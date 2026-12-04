@@ -586,6 +586,31 @@ class ImportConfigurationValuesTests(unittest.TestCase):
                 verify_text=True,
             )
 
+        with mock.patch.object(
+            importer,
+            "extract_page_candidates",
+            side_effect=[
+                [("pypdf", "Dopuszczalna masa całkowita ... 999")],
+                [(
+                    "pypdf-layout",
+                    "Dopuszczalna masa całkowita: "
+                    "Maksymalna Ładowność (Kg) 373; "
+                    "Maksymalna Ładowność (Kg) 371",
+                )],
+            ],
+        ) as extract_candidates:
+            importer.verify_registered_sources(
+                self.repository,
+                spec,
+                verify_text=True,
+            )
+
+        self.assertEqual(extract_candidates.call_count, 2)
+        self.assertEqual(
+            extract_candidates.call_args_list[1].kwargs,
+            {"include_layout": True},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

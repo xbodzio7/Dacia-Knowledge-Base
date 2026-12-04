@@ -118,7 +118,7 @@ def load_spec(root: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
     expected_source = {
         "source_code": SOURCE_CODE,
         "document_date": SOURCE_DATE,
-        "file_path": str(SOURCE_PATH),
+        "file_path": SOURCE_PATH.as_posix(),
         "sha256": SOURCE_SHA256,
     }
     for key, value in expected_source.items():
