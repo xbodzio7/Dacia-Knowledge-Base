@@ -16,6 +16,7 @@ REPOSITORY = Path(__file__).resolve().parents[1]
 TOOLS_DIRECTORY = REPOSITORY / "tools"
 sys.path.insert(0, str(TOOLS_DIRECTORY))
 import package_workflow  # noqa: E402
+import existing_configuration_missing_data_analysis as missing_data_analysis  # noqa: E402
 
 
 class PackageWorkflowTests(unittest.TestCase):
@@ -223,7 +224,38 @@ class PackageWorkflowTests(unittest.TestCase):
         stepway = (
             REPOSITORY / ".github" / "workflows" / "stepway-brochure-import-runner.yml"
         ).read_text(encoding="utf-8")
+        prepare_job, write_back_job = stepway.split("  write-back-import:", 1)
+        prepare_job = prepare_job.split("  prepare-import:", 1)[1]
+        allowlist_prefix = (
+            "CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|"
+            "data/master/configuration_attribute_availability.csv|"
+        )
+        job_allowlists = []
+        for job in (prepare_job, write_back_job):
+            allowlists = [
+                line.strip().removesuffix(") ;;")
+                for line in job.splitlines()
+                if line.strip().startswith(allowlist_prefix)
+                and line.strip().endswith(") ;;")
+            ]
+            self.assertEqual(len(allowlists), 1)
+            job_allowlists.append(allowlists[0].split("|"))
+        self.assertEqual(job_allowlists[0], job_allowlists[1])
+        declared_report_outputs = {
+            path.relative_to(missing_data_analysis.ROOT).as_posix()
+            for name, path in vars(missing_data_analysis).items()
+            if name.startswith("OUT_") and isinstance(path, Path)
+        }
+        self.assertTrue(declared_report_outputs)
+        for output_path in declared_report_outputs:
+            with self.subTest(output_path=output_path):
+                self.assertIn(output_path, job_allowlists[0])
+                self.assertIn(output_path, job_allowlists[1])
         self.assertIn("workflow_dispatch:", stepway)
+        self.assertIn(
+            "workflow_dispatch with ref=main evaluates this workflow definition from main",
+            stepway,
+        )
         self.assertIn("default: plan", stepway)
         self.assertIn('operation === "apply" && !confirmed', stepway)
         self.assertIn('cp -a "$GITHUB_WORKSPACE/." "$staging/"', stepway)
