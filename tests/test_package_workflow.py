@@ -272,7 +272,7 @@ class PackageWorkflowTests(unittest.TestCase):
         self.assertIn('tar --create --file "$RUNNER_TEMP/stepway-import.tar"', stepway)
         self.assertIn("path: ${{ steps.prepare.outputs.artifact_path }}", stepway)
         self.assertIn("tar --extract --file stepway-import-archive/stepway-import.tar", stepway)
-        self.assertIn('manifest_paths="$(sed -E', stepway)
+        self.assertIn('manifest_paths="$(cut -c 69- MANIFEST.sha256', stepway)
         self.assertIn('[[ "$manifest_paths" == "$actual_paths" ]]', stepway)
         self.assertIn('cp -p -- "$path" "$destination"', stepway)
         self.assertIn('cp -p -- "stepway-import/$path" "$path"', stepway)

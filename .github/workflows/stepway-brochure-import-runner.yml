@@ -253,7 +253,7 @@ jobs:
           (
             cd stepway-import
             sha256sum --check MANIFEST.sha256
-            manifest_paths="$(sed -E 's/^[0-9a-f]{64}  \.\///' MANIFEST.sha256 | LC_ALL=C sort)"
+            manifest_paths="$(cut -c 69- MANIFEST.sha256 | LC_ALL=C sort)"
             actual_paths="$(find . -type f ! -name MANIFEST.sha256 -printf '%P\n' | LC_ALL=C sort)"
             [[ "$manifest_paths" == "$actual_paths" ]]
             rm MANIFEST.sha256
