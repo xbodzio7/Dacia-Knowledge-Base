@@ -1,5 +1,7 @@
 name: Stepway Brochure Import Runner
 
+# workflow_dispatch with ref=main evaluates this workflow definition from main; the PR checkout below only supplies the validated source contents.
+
 on:
   workflow_dispatch:
     inputs:
@@ -147,7 +149,7 @@ jobs:
           actual="$(git diff --name-only "$EXPECTED_HEAD_SHA"...HEAD | LC_ALL=C sort)"
           while IFS= read -r path; do
             case "$path" in
-              CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|data/master/configuration_attribute_availability.csv|data/reporting/existing_configuration_missing_data_analysis.json|data/reporting/existing_configuration_missing_data_analysis.md|project/ROADMAP.md|project/SESSION_STATE.md|project/state.json|project/STATE_SUMMARY.md) ;;
+              CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|data/master/configuration_attribute_availability.csv|data/reporting/existing_configuration_missing_data_analysis.json|data/reporting/existing_configuration_missing_data_analysis.md|data/reporting/existing_configuration_missing_data_analysis.metadata.json|project/ROADMAP.md|project/SESSION_STATE.md|project/state.json|project/STATE_SUMMARY.md) ;;
               *) echo "Unexpected staged path: $path" >&2; exit 1 ;;
             esac
           done <<< "$actual"
@@ -251,7 +253,7 @@ jobs:
           actual="$(find stepway-import -type f -printf '%P\n' | LC_ALL=C sort)"
           while IFS= read -r path; do
             case "$path" in
-              CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|data/master/configuration_attribute_availability.csv|data/reporting/existing_configuration_missing_data_analysis.json|data/reporting/existing_configuration_missing_data_analysis.md|project/ROADMAP.md|project/SESSION_STATE.md|project/state.json|project/STATE_SUMMARY.md) ;;
+              CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|data/master/configuration_attribute_availability.csv|data/reporting/existing_configuration_missing_data_analysis.json|data/reporting/existing_configuration_missing_data_analysis.md|data/reporting/existing_configuration_missing_data_analysis.metadata.json|project/ROADMAP.md|project/SESSION_STATE.md|project/state.json|project/STATE_SUMMARY.md) ;;
               *) echo "Unexpected artifact path: $path" >&2; exit 1 ;;
             esac
           done <<< "$actual"
