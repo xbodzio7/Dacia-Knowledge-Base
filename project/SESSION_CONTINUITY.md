@@ -1016,3 +1016,18 @@ This handoff protocol does not weaken the GitHub-first source-of-truth rule, the
 **PR #990 refresh target:** keep PR #990 open, same-repository, targeting `main`, based exactly on the current main SHA above, and do not merge it. Its remaining test-isolation and checkpoint changes must retain this authorization boundary. Require all six configured checks to pass on its exact refreshed head before dispatching the authorized plan. PR #985 remains stale and must not be used. Run [#5](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47540510189) was dispatched with the authorized plan parameters but failed at the staging allowlist because the main workflow did not yet admit the report metadata path; it failed before artifact assembly. PR #992 now corrects that definition on main. There is no successful plan result or artifact. Do not retry until PR #990 is refreshed and all six checks pass on its exact head; any retry remains limited to the existing plan-only authorization.
 
 **Canonical safety:** do not modify `data/master`, `project/state.json`, source registry, or branch protection as part of this checkpoint or the plan. The workflow is expected to make any proposed changes only in its temporary staging area and return a manifest-backed artifact; independently inspect the run, artifact manifest, staged file allowlist, and importer results before considering any separate future action.
+
+
+## Stepway import artifact integrity safeguards — 2026-12-05
+
+The first successful plan run (#47547713402) exposed two transport defects before any write-back: the SHA-256 manifest included itself, and the upload/download artifact ZIP did not preserve executable file modes (the staging log showed tracked documentation/state paths changing from mode 100755 to 100644).
+
+The guarded workflow now builds the manifest without its own path, verifies every listed digest and exact parity between manifest paths and extracted files, packages the payload inside a tar archive so Unix modes survive the Actions artifact transport, and uses cp -p in staging and write-back. The outer Actions artifact contains only the tar archive; the manifest remains inside the tar payload.
+
+Regression assertions were added to the existing workflow contract test. These source changes are not yet runtime-validated: require all six checks on the exact new PR head and a fresh operation=plan run before treating the safeguards as validated. Do not run apply.
+
+### Report-impact interpretation for the same plan
+
+The Duster page-9 dimension report is explicitly scoped to 16 Duster MY26 configurations and exterior dimensions. Its broad provenance input includes the shared configuration_attribute_values.csv, so Stepway rows trigger a file-level impact match, but they do not change any Duster configuration or Duster dimension observation. Its existing needs_review status is preserved; do not mark it current or regenerate it solely because the shared CSV changed.
+
+The MY26 cennik residual-coverage report explicitly spans Sandero/Sandero Stepway and includes technical and equipment observations among its scope. The Stepway additions therefore intersect its subject matter. The report already has needs_review status and contains unresolved findings; keep that status and its historical outputs unchanged until a focused reassessment is performed. The report-impact engine treats both statuses as reviewable and therefore allows the plan to complete without falsely claiming that either report was refreshed.

@@ -157,19 +157,22 @@ jobs:
           grep -Fxq "data/master/configuration_attribute_availability.csv" <<< "$actual"
           mkdir -p "$RUNNER_TEMP/stepway-import-artifact"
           while IFS= read -r path; do
-            install -D -- "$path" "$RUNNER_TEMP/stepway-import-artifact/$path"
+            destination="$RUNNER_TEMP/stepway-import-artifact/$path"
+            mkdir -p "$(dirname "$destination")"
+            cp -p -- "$path" "$destination"
           done <<< "$actual"
           (
             cd "$RUNNER_TEMP/stepway-import-artifact"
-            find . -type f -print0 | sort -z | xargs -0 sha256sum > MANIFEST.sha256
+            find . -type f ! -name MANIFEST.sha256 -print0 | sort -z | xargs -0 sha256sum > MANIFEST.sha256
           )
-          echo "artifact_dir=$RUNNER_TEMP/stepway-import-artifact" >> "$GITHUB_OUTPUT"
+          tar --create --file "$RUNNER_TEMP/stepway-import.tar" --directory "$RUNNER_TEMP/stepway-import-artifact" .
+          echo "artifact_path=$RUNNER_TEMP/stepway-import.tar" >> "$GITHUB_OUTPUT"
 
       - name: Upload exact validated import artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: stepway-brochure-import
-          path: ${{ steps.prepare.outputs.artifact_dir }}/
+          path: ${{ steps.prepare.outputs.artifact_path }}
           if-no-files-found: error
           retention-days: 1
 
@@ -230,7 +233,7 @@ jobs:
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: stepway-brochure-import
-          path: stepway-import
+          path: stepway-import-archive
 
       - name: Validate manifest and install only allowlisted files
         id: apply
@@ -244,10 +247,15 @@ jobs:
           git fetch --no-tags origin "refs/heads/main:refs/remotes/origin/main"
           [[ "$(git rev-parse refs/remotes/origin/main)" == "$EXPECTED_BASE_SHA" ]]
           git merge-base --is-ancestor refs/remotes/origin/main HEAD
+          mkdir -p stepway-import
+          tar --extract --file stepway-import-archive/stepway-import.tar --directory stepway-import
           [[ -z "$(find stepway-import -type l -print -quit)" ]]
           (
             cd stepway-import
             sha256sum --check MANIFEST.sha256
+            manifest_paths="$(sed -E 's/^[0-9a-f]{64}  \.\///' MANIFEST.sha256 | LC_ALL=C sort)"
+            actual_paths="$(find . -type f ! -name MANIFEST.sha256 -printf '%P\n' | LC_ALL=C sort)"
+            [[ "$manifest_paths" == "$actual_paths" ]]
             rm MANIFEST.sha256
           )
           actual="$(find stepway-import -type f -printf '%P\n' | LC_ALL=C sort)"
@@ -262,7 +270,8 @@ jobs:
           [[ -z "$(git status --porcelain --untracked-files=all -- . ':(exclude)stepway-import/**')" ]]
           mapfile -t paths <<< "$actual"
           for path in "${paths[@]}"; do
-            install -D -- "stepway-import/$path" "$path"
+            mkdir -p "$(dirname "$path")"
+            cp -p -- "stepway-import/$path" "$path"
           done
           git add -- "${paths[@]}"
           git diff --cached --check
