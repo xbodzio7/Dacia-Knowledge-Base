@@ -34,6 +34,17 @@ def csv_rows(name: str) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
+def write_fixture_csv(
+    path: Path,
+    fieldnames: list[str],
+    rows: list[dict[str, str]],
+) -> None:
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 class ConfigurationValueImportSpecTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -206,6 +217,8 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
 
         canonical_values_path = MASTER / "configuration_attribute_values.csv"
         canonical_values_before = canonical_values_path.read_bytes()
+        availability_path = MASTER / "configuration_attribute_availability.csv"
+        availability_before = availability_path.read_bytes()
         with tempfile.TemporaryDirectory() as directory:
             isolated = Path(directory)
             shutil.copytree(MASTER, isolated / "data" / "master")
@@ -217,44 +230,190 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                 spec for spec in proposal_specs
                 if spec.attribute_code == "minimum_kerb_weight"
             )
+
+            injection_expected = importer.build_expected_rows(isolated, injection)
+            expected_injection_ids = {str(value) for value in range(8985, 8995)}
+            self.assertEqual(
+                {row["id"] for row in injection_expected},
+                expected_injection_ids,
+            )
+
+            # Build the mass expectations only after applying injection in a
+            # temporary reference copy, so known fuel types are available even
+            # when the test itself runs against a post-import staging master.
+            reference = isolated / "expected_after_injection"
+            shutil.copytree(MASTER, reference / "data" / "master")
+            reference_injection_expected = importer.build_expected_rows(
+                reference,
+                injection,
+            )
+            self.assertEqual(reference_injection_expected, injection_expected)
+            reference_injection_result = importer.apply_import(reference, injection)
+            self.assertEqual(reference_injection_result.missing_rows, ())
+            self.assertEqual(
+                reference_injection_result.existing_rows,
+                injection_expected,
+            )
+            mass_expected = importer.build_expected_rows(reference, minimum_mass)
+            expected_mass_ids = {str(value) for value in range(8995, 9000)}
+            self.assertEqual(
+                {row["id"] for row in mass_expected},
+                expected_mass_ids,
+            )
+
+            expected_rows_by_id = {
+                row["id"]: row
+                for row in (*injection_expected, *mass_expected)
+            }
+            self.assertEqual(
+                set(expected_rows_by_id),
+                expected_injection_ids | expected_mass_ids,
+            )
+            values_fixture_path = (
+                isolated / "data" / "master" / "configuration_attribute_values.csv"
+            )
+            value_fields, current_values = importer.read_csv(values_fixture_path)
+            fixture_values = []
+            removed_ids: set[str] = set()
+            for current in current_values:
+                expected = expected_rows_by_id.get(current["id"])
+                if expected is None:
+                    fixture_values.append(current)
+                    continue
+                self.assertNotIn(
+                    current["id"],
+                    removed_ids,
+                    f"duplicate target ID {current['id']} in fixture",
+                )
+                self.assertEqual(
+                    current,
+                    expected,
+                    f"conflicting row for target ID {current['id']}",
+                )
+                removed_ids.add(current["id"])
+            write_fixture_csv(values_fixture_path, value_fields, fixture_values)
+
             injection_plan = importer.plan_import(isolated, injection)
+            self.assertEqual(injection_plan.existing_rows, ())
             self.assertEqual(len(injection_plan.missing_rows), 10)
             self.assertEqual(
                 {row["id"] for row in injection_plan.missing_rows},
-                {str(value) for value in range(8985, 8995)},
+                expected_injection_ids,
             )
-            importer.apply_import(isolated, injection)
+            injection_applied = importer.apply_import(isolated, injection)
+            self.assertEqual(injection_applied.missing_rows, ())
+            self.assertEqual(injection_applied.existing_rows, injection_expected)
+            injection_repeat = importer.plan_import(isolated, injection)
+            self.assertEqual(injection_repeat.missing_rows, ())
+            self.assertEqual(injection_repeat.existing_rows, injection_expected)
+
             mass_plan = importer.plan_import(isolated, minimum_mass)
+            self.assertEqual(mass_plan.existing_rows, ())
             self.assertEqual(len(mass_plan.missing_rows), 5)
             self.assertEqual(
                 {row["id"] for row in mass_plan.missing_rows},
-                {str(value) for value in range(8995, 9000)},
+                expected_mass_ids,
             )
+            self.assertEqual(
+                importer.build_expected_rows(isolated, minimum_mass),
+                mass_expected,
+            )
+            mass_applied = importer.apply_import(isolated, minimum_mass)
+            self.assertEqual(mass_applied.missing_rows, ())
+            self.assertEqual(mass_applied.existing_rows, mass_expected)
+            mass_repeat = importer.plan_import(isolated, minimum_mass)
+            self.assertEqual(mass_repeat.missing_rows, ())
+            self.assertEqual(mass_repeat.existing_rows, mass_expected)
 
         self.assertEqual(canonical_values_path.read_bytes(), canonical_values_before)
 
         # The February page-19 availability proposal has its own strict,
-        # source-hash-checked importer. Validate the complete plan without
-        # mutating the canonical availability master.
-        availability_path = MASTER / "configuration_attribute_availability.csv"
-        availability_before = availability_path.read_bytes()
-        availability_plan = availability_importer.plan_import(ROOT)
-        self.assertEqual(len(availability_plan), 10)
-        self.assertEqual(
-            [row["id"] for row in availability_plan],
-            list(range(10400, 10410)),
-        )
-        self.assertEqual(
-            {row["attribute_code"] for row in availability_plan},
-            {"heated_front_seats", "media_display_system"},
-        )
-        self.assertNotIn(
-            "rear_usb_c_ports",
-            {row["attribute_code"] for row in availability_plan},
-        )
-        proposal_payload, active_records = availability_importer.load_spec(ROOT)
-        excluded_records = proposal_payload["excluded_proposal_records"]
-        self.assertEqual(len(active_records), 10)
+        # source-hash-checked importer. Run its complete lifecycle in a second
+        # temporary repository, including the registered PDF and spec.
+        with tempfile.TemporaryDirectory() as directory:
+            isolated = Path(directory)
+            shutil.copytree(MASTER, isolated / "data" / "master")
+            for relative_path in (
+                availability_importer.SPEC_PATH,
+                availability_importer.SOURCE_PATH,
+            ):
+                target = isolated / relative_path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT / relative_path, target)
+
+            proposal_payload, active_records = availability_importer.load_spec(isolated)
+            active_records = [
+                {**row, "id": str(row["id"])} for row in active_records
+            ]
+            excluded_records = proposal_payload["excluded_proposal_records"]
+            self.assertEqual(len(active_records), 10)
+            self.assertEqual(
+                [str(row["id"]) for row in active_records],
+                [str(value) for value in range(10400, 10410)],
+            )
+
+            availability_fixture_path = isolated / availability_importer.OUTPUT_PATH
+            current_availability = availability_importer.read_csv(
+                availability_fixture_path
+            )
+            existing_page19 = [
+                row for row in current_availability
+                if row.get("source_code") == availability_importer.SOURCE_CODE
+                and row.get("observation_date") == availability_importer.SOURCE_DATE
+            ]
+            if existing_page19:
+                self.assertEqual(len(existing_page19), len(active_records))
+                availability_importer.validate_existing_id_mapping(
+                    active_records,
+                    existing_page19,
+                )
+                self.assertEqual(
+                    sorted(existing_page19, key=lambda row: int(row["id"])),
+                    sorted(active_records, key=lambda row: int(row["id"])),
+                    "conflicting page-19 records in fixture",
+                )
+                current_availability = [
+                    row for row in current_availability
+                    if row not in existing_page19
+                ]
+                write_fixture_csv(
+                    availability_fixture_path,
+                    availability_importer.OUTPUT_FIELDS,
+                    current_availability,
+                )
+
+            availability_plan = availability_importer.plan_import(isolated)
+            self.assertEqual(len(availability_plan), 10)
+            self.assertEqual(
+                [str(row["id"]) for row in availability_plan],
+                [str(value) for value in range(10400, 10410)],
+            )
+            self.assertEqual(
+                {row["attribute_code"] for row in availability_plan},
+                {"heated_front_seats", "media_display_system"},
+            )
+            self.assertNotIn(
+                "rear_usb_c_ports",
+                {row["attribute_code"] for row in availability_plan},
+            )
+
+            availability_importer.apply_import(isolated)
+            availability_importer.check_import(isolated)
+            stored_page19 = [
+                row for row in availability_importer.read_csv(availability_fixture_path)
+                if row.get("source_code") == availability_importer.SOURCE_CODE
+                and row.get("observation_date") == availability_importer.SOURCE_DATE
+            ]
+            self.assertEqual(
+                sorted(stored_page19, key=lambda row: int(row["id"])),
+                sorted(active_records, key=lambda row: int(row["id"])),
+            )
+            availability_importer.validate_existing_id_mapping(
+                active_records,
+                stored_page19,
+            )
+            self.assertEqual(availability_importer.plan_import(isolated), [])
+
         self.assertEqual([row["id"] for row in excluded_records], list(range(10410, 10415)))
         self.assertTrue(all(row["attribute_code"] == "rear_usb_c_ports" for row in excluded_records))
         self.assertEqual(
