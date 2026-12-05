@@ -233,7 +233,7 @@ jobs:
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: stepway-brochure-import
-          path: stepway-import-archive
+          path: ${{ runner.temp }}/stepway-import-archive
 
       - name: Validate manifest and install only allowlisted files
         id: apply
@@ -248,7 +248,7 @@ jobs:
           [[ "$(git rev-parse refs/remotes/origin/main)" == "$EXPECTED_BASE_SHA" ]]
           git merge-base --is-ancestor refs/remotes/origin/main HEAD
           mkdir -p stepway-import
-          tar --extract --file stepway-import-archive/stepway-import.tar --directory stepway-import
+          tar --extract --file "$RUNNER_TEMP/stepway-import-archive/stepway-import.tar" --directory stepway-import
           [[ -z "$(find stepway-import -type l -print -quit)" ]]
           (
             cd stepway-import
