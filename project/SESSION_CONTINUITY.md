@@ -1031,3 +1031,26 @@ Regression assertions were added to the existing workflow contract test. These s
 The Duster page-9 dimension report is explicitly scoped to 16 Duster MY26 configurations and exterior dimensions. Its broad provenance input includes the shared configuration_attribute_values.csv, so Stepway rows trigger a file-level impact match, but they do not change any Duster configuration or Duster dimension observation. Its existing needs_review status is preserved; do not mark it current or regenerate it solely because the shared CSV changed.
 
 The MY26 cennik residual-coverage report explicitly spans Sandero/Sandero Stepway and includes technical and equipment observations among its scope. The Stepway additions therefore intersect its subject matter. The report already has needs_review status and contains unresolved findings; keep that status and its historical outputs unchanged until a focused reassessment is performed. The report-impact engine treats both statuses as reviewable and therefore allows the plan to complete without falsely claiming that either report was refreshed.
+
+
+
+## Superseding execution checkpoint — 2026-12-05 (PR #990 merged; import still unapplied)
+
+**Verified remote state:** PR #990 was squash-merged with final head `bcdcec4cbae582b75401bd70fec7ee72505fd4bd`; merge commit and current `main` are `185efc303c74c8b346da1a77c9079b1382e100e9`. This supersedes the earlier instruction in this file to keep PR #990 open and refresh it. PR #990 is closed/merged and cannot be used as the open-PR target required by the guarded runner.
+
+**Exact-head and post-merge validation:**
+- All six required checks succeeded on PR #990's exact final head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check.
+- On merge SHA `185efc303c74c8b346da1a77c9079b1382e100e9`, Quality run #47573913552 passed all four jobs; Repository Baselines run #47573913645 passed Repository governance, Repository state and Generated documentation; Stepway brochure inventory run #47573913684 passed.
+- PR #994's write-back archive-path fix is included in main (merge SHA `22a0c02d8b040785a57113239d59f85b3eb85171`). The artifact is downloaded under `runner.temp`, outside the checkout; the clean-worktree guard remains strict.
+- The current workflow on main contains the TAR transport, manifest self-exclusion, checksum/path-parity validation, mode-preserving copy and temporary archive-path safeguards. Contract changes passed the six required checks on the final PR #990 head. A new plan run against the current workflow has not yet been performed.
+
+**Plan/apply history and authorization boundary:**
+- Plan run #47558466915 succeeded and produced artifact #15948543717. The artifact was verified at the time: 10 manifest-listed files, matching SHA-256 values, no symlinks or unexpected paths, TAR payload preserving modes; it represented 15 page-17 scalar proposals and 10 active page-19 availability proposals. It was generated for PR #990's then-open exact head/base and expires 2026-12-06T19:15:58Z.
+- Subsequent run #47562733568 also completed in `plan` mode; its write-back job was skipped.
+- Apply attempt #47564463954 completed source preparation but failed in the write-back step because the downloaded archive was placed inside the checkout, triggering the clean-worktree guard. It did not write master data or the PR branch. PR #994 corrected this workflow defect.
+- No successful `apply`/write-back run exists. No master CSV, source registry, `project/state.json` or generated report was changed by these plan/apply attempts.
+- The earlier approval was tied to the exact plan artifact/run #47558466915 and PR #990 context. Because PR #990 is now merged/closed and the runner requires an open PR whose base equals current main, that artifact cannot be applied through the current guarded workflow. Do not reuse the approval for a different PR, branch, or newly generated artifact. Do not dispatch `apply`.
+
+**Canonical data state:** `project/state.json` remains unchanged; the Stepway full-brochure source-to-master reconciliation package remains `planned`. Page-17 proposals (15 rows) and page-19 proposals (10 active rows; five USB-C candidates excluded) remain unapplied. PR #985 is stale/superseded and must not be used. The six required checks and branch protection are unchanged.
+
+**Next safe action:** create or identify a fresh, same-repository open PR based exactly on current main as a target for a new plan-only run. Before dispatching that run, obtain the Project Owner's explicit authorization for the new PR number and `operation=plan`, `confirm_apply=false`. Inspect the resulting artifact and source/importer evidence. Any later `apply` requires separate authorization for the exact fresh artifact and target PR. Never infer approval from a generic `kontynuuj`.
