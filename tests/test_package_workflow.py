@@ -239,7 +239,8 @@ class PackageWorkflowTests(unittest.TestCase):
                 and line.strip().endswith(") ;;")
             ]
             self.assertEqual(len(allowlists), 1)
-            job_allowlists.append(set(allowlists[0].split("|")))
+            job_allowlists.append(allowlists[0].split("|"))
+        self.assertEqual(job_allowlists[0], job_allowlists[1])
         declared_report_outputs = {
             path.relative_to(missing_data_analysis.ROOT).as_posix()
             for name, path in vars(missing_data_analysis).items()
@@ -248,9 +249,13 @@ class PackageWorkflowTests(unittest.TestCase):
         self.assertTrue(declared_report_outputs)
         for output_path in declared_report_outputs:
             with self.subTest(output_path=output_path):
-                for allowlist in job_allowlists:
-                    self.assertIn(output_path, allowlist)
+                self.assertIn(output_path, job_allowlists[0])
+                self.assertIn(output_path, job_allowlists[1])
         self.assertIn("workflow_dispatch:", stepway)
+        self.assertIn(
+            "workflow_dispatch with ref=main evaluates this workflow definition from main",
+            stepway,
+        )
         self.assertIn("default: plan", stepway)
         self.assertIn('operation === "apply" && !confirmed', stepway)
         self.assertIn('cp -a "$GITHUB_WORKSPACE/." "$staging/"', stepway)

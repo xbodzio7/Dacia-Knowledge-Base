@@ -1,5 +1,7 @@
 name: Stepway Brochure Import Runner
 
+# workflow_dispatch with ref=main evaluates this workflow definition from main; the PR checkout below only supplies the validated source contents.
+
 on:
   workflow_dispatch:
     inputs:
