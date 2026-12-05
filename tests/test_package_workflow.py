@@ -271,7 +271,7 @@ class PackageWorkflowTests(unittest.TestCase):
         self.assertIn("sha256sum > MANIFEST.sha256", stepway)
         self.assertIn('tar --create --file "$RUNNER_TEMP/stepway-import.tar"', stepway)
         self.assertIn("path: ${{ steps.prepare.outputs.artifact_path }}", stepway)
-        self.assertIn("tar --extract --file stepway-import-archive/stepway-import.tar", stepway)
+        self.assertIn('tar --extract --file "$RUNNER_TEMP/stepway-import-archive/stepway-import.tar"', stepway)
         self.assertIn('manifest_paths="$(cut -c 69- MANIFEST.sha256', stepway)
         self.assertIn('[[ "$manifest_paths" == "$actual_paths" ]]', stepway)
         self.assertIn('cp -p -- "$path" "$destination"', stepway)
