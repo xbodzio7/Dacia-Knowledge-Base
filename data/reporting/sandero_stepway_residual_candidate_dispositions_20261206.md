@@ -26,11 +26,11 @@ Exactly **414** unique candidate IDs are assigned once: pages 1–16, the single
 | 9 | 32 | `descriptive_non_import` | Opis trzech odrębnych systemów Media Control, Media Display i Media Nav Live. Nie scalać systemów; konflikt Media Nav Live między stronami 15 i 19 pozostaje nierozstrzygnięty. |
 | 10 | 30 | `descriptive_non_import` | Opis systemów wspomagania; bez wnioskowania o dostępności w poszczególnych wersjach. |
 | 11 | 9 | `explicit_non_import` | Interaktywne menu wyposażenia — nagłówki/nawigacja, bez obserwacji pojazdu. |
-| 12 | 16 | `requires_entity_mapping` | Paleta siedmiu nazw lakierów i przypisy (metalizowany/niemetalizowany; gwiazdka = niedostępny w Essential). Brak podstaw do mapowania nazw na późniejsze znormalizowane kolory lub cen/dopłat. |
+| 12 | 16 | mixed: 14 `requires_entity_mapping`, 2 `explicit_non_import` | Siedem nazw lakierów i przypisy pozostają do mapowania bez normalizacji ani wnioskowania o dopłatach. „Zdjęcia poglądowe” i „POBIERZ DACIA AR” są wyłączone jako elementy ilustracyjno-nawigacyjne. |
 | 13 | 55 | `requires_existing_evidence_reconciliation` | Podsumowanie Essential; konflikt sformułowania „czarne modułowe relingi dachowe” z odrębnymi wierszami macierzy na stronie 18. Zachować konflikt, nie importować z tej strony. |
 | 14 | 41 | `requires_existing_evidence_reconciliation` | Podsumowanie Expression — wtórne wobec macierzy stron 18–19; ponownie użyć istniejących analiz i nie dublować rozstrzygnięć. |
 | 15 | 44 | `requires_existing_evidence_reconciliation` | Podsumowanie Extreme — wtórne wobec macierzy stron 18–19; zachować rozróżnienie wyposażenia standardowego i pakietów/opcji oraz konflikt Media Nav Live. |
-| 16 | 42 | `requires_entity_mapping` | Akcesoria i twierdzenia o pojemności/udźwigu (Aero Cargo Box 310 l, poprzeczki 80 kg). Brak dowodu kompatybilności i zastosowania do konfiguracji; nie mapować jako wyposażenia standardowego. |
+| 16 | 42 | mixed: 40 `requires_entity_mapping`, 2 `explicit_non_import` | Opisy i parametry akcesoriów wymagają mapowania encji oraz osobnego dowodu kompatybilności/zastosowania; nie są wyposażeniem standardowym. „POBIERZ KATALOG AKCESORIÓW” jest wyłączone jako nawigacja. |
 | 21 | 16 | `explicit_non_import` | Nota prawna, zastrzeżenia rynkowe i wydawnicze — nie są obserwacjami pojazdu. |
 
 | 20 | 1 | `requires_existing_evidence_reconciliation` | Candidate 1853 mm remains open under page-20 crosswalk finding DIM-004: 1784 mm overall_width conflicts with a source describing 1853/2012 mm as folded/unfolded mirror width. Do not import until the visual label and mirror state are verified. |
@@ -39,14 +39,16 @@ Exactly **414** unique candidate IDs are assigned once: pages 1–16, the single
 
 - Page 8: keep three standard YouClip mounts separate from two optional accessory mounts; no per-configuration numeric mapping.
 - Page 9: Media Control, Media Display and Media Nav Live remain distinct; preserve the unresolved page-15/page-19 Media Nav Live conflict.
-- Page 12: preserve the seven literal paint names and the metallic/non-metallic and Essential footnotes; do not infer normalized colour equivalence or surcharges.
+- Page 12: preserve the seven literal paint names and the metallic/non-metallic and Essential footnotes; do not infer normalized colour equivalence or surcharges. The illustrative-photo note and Dacia AR download prompt are explicit non-import navigation/illustration candidates.
 - Page 13: preserve the roof-rail wording conflict with the detailed page-18 matrix; do not import the summary wording.
 - Pages 14–15: reuse detailed page-18/19 evidence; do not infer missing matrix marks or collapse standard/package/option distinctions.
-- Page 16: keep accessory capacity statements as descriptive source claims; do not map accessory claims to standard vehicle attributes without compatibility/applicability evidence.
+- Page 16: map accessory claims only to accessory entities and retain separate compatibility/applicability evidence; never map them as standard vehicle equipment. The accessory-catalogue download prompt is explicit non-import navigation.
 - Page 20: only the 1853 mm candidate is retained as an explicit open reconciliation item; all other 26 page-20 candidates remain covered by the completed crosswalk, existing observations, cargo reconciliation or explicit exclusions.
 - Pages 17–19: no duplicate work or imports in this residual report.
 
 ## Interpretation
+
+Candidate-level review refinement: the page-12 illustrative-photo/Dacia AR prompts and page-16 accessory-catalogue prompt are explicitly classified as non-import navigation/illustration candidates rather than being swept into the page-level entity-mapping group. The JSON summary and per-page decision counts reflect these four exceptions.
 
 This report provides a deterministic, candidate-ID-complete disposition layer by joining each exact ledger candidate to the existing generic review membership and applying the Stepway-specific page decisions from the source inventory and prior findings. “Closed non-import” means the candidate is intentionally retained as descriptive/legal/navigation evidence, not that every associated feature is absent from the vehicle. Deferred decisions remain deferred. No master data, import specification, package state or canonical counters are changed.
 
