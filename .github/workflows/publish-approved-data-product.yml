@@ -1,0 +1,194 @@
+name: Publish Approved Data Product Candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact candidate version, for example 1.21.0
+        required: true
+        type: string
+      source_sha:
+        description: Exact 40-character main commit used to build the candidate
+        required: true
+        type: string
+      candidate_run_id:
+        description: Successful workflow-dispatch run ID of the candidate-only workflow
+        required: true
+        type: string
+      artifact_id:
+        description: Exact artifact ID uploaded by the candidate run
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish-approved-candidate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_VERSION: ${{ inputs.version }}
+      SOURCE_SHA: ${{ inputs.source_sha }}
+      CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+      CANDIDATE_ARTIFACT_ID: ${{ inputs.artifact_id }}
+      RELEASE_DIR: approved-release-candidate
+    steps:
+      - name: Require publication workflow from main
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
+            echo "Publication is allowed only from main." >&2
+            exit 1
+          fi
+
+      - name: Validate approved candidate provenance and current main
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "${SOURCE_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "source_sha must be a lowercase 40-character commit SHA." >&2
+            exit 1
+          fi
+          if [[ ! "${CANDIDATE_RUN_ID}" =~ ^[0-9]+$ ]]; then
+            echo "candidate_run_id must be numeric." >&2
+            exit 1
+          fi
+          if [[ ! "${CANDIDATE_ARTIFACT_ID}" =~ ^[0-9]+$ ]]; then
+            echo "artifact_id must be numeric." >&2
+            exit 1
+          fi
+
+          current_main="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
+          if [[ "${current_main}" != "${SOURCE_SHA}" ]]; then
+            echo "Candidate source SHA is no longer the current main SHA." >&2
+            echo "Expected ${SOURCE_SHA}; current main is ${current_main}." >&2
+            exit 1
+          fi
+
+          run_json="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CANDIDATE_RUN_ID}")"
+          jq -e \
+            --arg sha "${SOURCE_SHA}" \
+            '.path == ".github/workflows/data-product-release.yml"
+             and .event == "workflow_dispatch"
+             and .status == "completed"
+             and .conclusion == "success"
+             and .head_branch == "main"
+             and .head_sha == $sha' \
+            <<< "${run_json}" >/dev/null
+
+          artifacts_json="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CANDIDATE_RUN_ID}/artifacts")"
+          jq -e \
+            --argjson artifact_id "${CANDIDATE_ARTIFACT_ID}" \
+            '[.artifacts[] | select(
+              .id == $artifact_id
+              and .name == "versioned-data-product-release-candidate"
+              and .expired == false
+            )] | length == 1' \
+            <<< "${artifacts_json}" >/dev/null
+
+      - name: Check out the exact approved source commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.source_sha }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: "3.13"
+
+      - name: Download the exact approved artifact
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          artifact-ids: ${{ inputs.artifact_id }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.candidate_run_id }}
+          path: approved-release-candidate
+
+      - name: Verify candidate version, source SHA, manifest and checksums
+        run: |
+          python tools/data_product_release.py \
+            --verify \
+            --version "${RELEASE_VERSION}" \
+            --commit-sha "${SOURCE_SHA}" \
+            --output-directory "${RELEASE_DIR}"
+
+      - name: Resolve release identity and reject existing publication
+        id: identity
+        shell: bash
+        run: |
+          python - <<'PY' >> "${GITHUB_OUTPUT}"
+          import os
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path.cwd() / "tools"))
+          from reporting.data_product_release_model import archive_name, release_tag
+
+          version = os.environ["RELEASE_VERSION"]
+          print(f"tag={release_tag(version)}")
+          print(f"archive={archive_name(version)}")
+          PY
+          release_tag="$(grep '^tag=' "${GITHUB_OUTPUT}" | tail -n 1 | cut -d= -f2-)"
+          check_absent() {
+            local endpoint="$1"
+            local label="$2"
+            local output
+            local status
+            set +e
+            output="$(gh api --silent "${endpoint}" 2>&1)"
+            status=$?
+            set -e
+            if [[ ${status} -eq 0 ]]; then
+              echo "${label} already exists: ${release_tag}" >&2
+              exit 1
+            fi
+            if [[ "${output}" != *"(HTTP 404)"* ]]; then
+              echo "Unable to prove ${label} absence; refusing publication." >&2
+              printf '%s\n' "${output}" >&2
+              exit 1
+            fi
+          }
+          check_absent \
+            "repos/${GITHUB_REPOSITORY}/releases/tags/${release_tag}" \
+            "Release"
+          check_absent \
+            "repos/${GITHUB_REPOSITORY}/git/ref/tags/${release_tag}" \
+            "Tag"
+
+      - name: Extract deterministic release notes
+        shell: bash
+        env:
+          ARCHIVE_NAME: ${{ steps.identity.outputs.archive }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          root = Path(os.environ["RELEASE_DIR"])
+          archive_name = os.environ["ARCHIVE_NAME"]
+          with ZipFile(root / archive_name) as archive:
+              notes = archive.read("RELEASE_NOTES.md")
+          (root / "RELEASE_NOTES.md").write_bytes(notes)
+          PY
+
+      - name: Publish the exact approved immutable GitHub Release
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ steps.identity.outputs.tag }}
+          ARCHIVE_NAME: ${{ steps.identity.outputs.archive }}
+        run: |
+          gh release create "${RELEASE_TAG}" \
+            "${RELEASE_DIR}/${ARCHIVE_NAME}" \
+            "${RELEASE_DIR}/data-product-release-manifest.json" \
+            "${RELEASE_DIR}/SHA256SUMS" \
+            --target "${SOURCE_SHA}" \
+            --title "Dacia Knowledge Base Data Products v${RELEASE_VERSION}" \
+            --notes-file "${RELEASE_DIR}/RELEASE_NOTES.md"

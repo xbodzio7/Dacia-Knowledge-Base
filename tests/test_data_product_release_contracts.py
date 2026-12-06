@@ -28,7 +28,7 @@ class DataProductReleaseContractTests(unittest.TestCase):
         self.assertIn("--commit-sha", completed.stdout)
         self.assertIn("--verify", completed.stdout)
 
-    def test_release_workflow_is_manual_write_and_reproducibly_verified(self) -> None:
+    def test_candidate_workflow_is_non_publishing_and_reproducibly_verified(self) -> None:
         text = (
             REPOSITORY / ".github" / "workflows" / "data-product-release.yml"
         ).read_text(encoding="utf-8")
@@ -38,94 +38,47 @@ class DataProductReleaseContractTests(unittest.TestCase):
         self.assertNotIn("\n  schedule:\n", text)
         self.assertIn("permissions:\n  contents: read\n", text)
         self.assertIn(
-            "  publish-release:\n"
-            "    if: github.event_name == 'workflow_dispatch'",
+            "if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'",
             text,
         )
-        self.assertIn("    permissions:\n      contents: write\n", text)
-        self.assertIn('if [[ "${GITHUB_REF}" != "refs/heads/main" ]]', text)
-        self.assertIn("Reject existing tag or release", text)
-        self.assertIn('if [[ "${output}" != *"(HTTP 404)"* ]]', text)
-        self.assertIn("Unable to prove ${label} absence", text)
-        self.assertIn("gh release create", text)
-        self.assertIn("data-product-release-manifest.json", text)
-        self.assertIn("SHA256SUMS", text)
-
+        self.assertNotIn("publish-release:", text)
+        self.assertNotIn("gh release create", text)
         self.assertIn("RELEASE_DIR_A: release-candidate-a", text)
         self.assertIn("RELEASE_DIR_B: release-candidate-b", text)
         self.assertIn("Build first independent release candidate", text)
         self.assertIn("Build second independent release candidate", text)
         self.assertIn("Verify first release candidate", text)
         self.assertIn("Verify second release candidate", text)
-        self.assertIn(
-            'diff -qr "${RELEASE_DIR_A}" "${RELEASE_DIR_B}"',
-            text,
-        )
+        self.assertIn('diff -qr "${RELEASE_DIR_A}" "${RELEASE_DIR_B}"', text)
         self.assertIn("Materialize both offline workspaces", text)
         self.assertIn("write_workspace_index", text)
-        self.assertIn("sys.path.insert(0, str(Path.cwd() / \"tools\"))", text)
-        self.assertIn(
-            "data-product-workspace-verify --workspace-directory candidate-workspace-a",
-            text,
-        )
-        self.assertIn(
-            "data-product-workspace-verify --workspace-directory candidate-workspace-b",
-            text,
-        )
+        self.assertIn("data-product-workspace-verify --workspace-directory candidate-workspace-a", text)
+        self.assertIn("data-product-workspace-verify --workspace-directory candidate-workspace-b", text)
         self.assertIn("path: release-candidate-a", text)
+        self.assertIn("retention-days: 30", text)
 
-        publisher_path = (
-            REPOSITORY / "tools" / "publish_data_products_v1_15_0_20260804.sh"
+        path = (
+            REPOSITORY / ".github" / "workflows" / "publish-approved-data-product.yml"
         )
-        recorder_path = (
-            REPOSITORY
-            / "tools"
-            / "record_data_products_v1_15_0_publication_20260804.py"
-        )
-        if publisher_path.exists() or recorder_path.exists():
-            self.assertTrue(publisher_path.is_file())
-            self.assertTrue(recorder_path.is_file())
-            publisher = publisher_path.read_text(encoding="utf-8")
-            recorder = recorder_path.read_text(encoding="utf-8")
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("  workflow_dispatch:", text)
+        self.assertNotIn("  pull_request:", text)
+        self.assertIn("      contents: write", text)
+        self.assertIn("      actions: read", text)
+        self.assertIn("github.ref == 'refs/heads/main'", text)
+        self.assertIn("current_main", text)
+        self.assertIn("head_sha == $sha", text)
+        self.assertIn("workflow_dispatch", text)
+        self.assertIn('conclusion == "success"', text)
+        self.assertIn("artifact_id", text)
+        self.assertIn("expired == false", text)
+        self.assertIn("artifact-ids:", text)
+        self.assertIn("--commit-sha", text)
+        self.assertIn("--verify", text)
+        self.assertIn("gh release create", text)
+        self.assertIn('--target "${SOURCE_SHA}"', text)
+        self.assertIn("SHA256SUMS", text)
 
-            self.assertIn(
-                "data_products_v1_15_0_publication_001", publisher
-            )
-            self.assertIn("data-products-v1.15.0", publisher)
-            self.assertIn('actual_sha="$(git rev-parse HEAD)"', publisher)
-            self.assertIn("release-a", publisher)
-            self.assertIn("release-b", publisher)
-            self.assertIn("diff -qr", publisher)
-            self.assertIn("data-product-workspace-verify", publisher)
-            self.assertIn("model_family_summary_html", publisher)
-            self.assertIn(
-                "model_family_comparison_matrix_html", publisher
-            )
-            self.assertIn(
-                "model_version_comparison_matrix_html", publisher
-            )
-            self.assertIn("source_coverage_matrix_html", publisher)
-            self.assertIn("Source coverage matrix", publisher)
-            self.assertIn("gh release create data-products-v1.15.0", publisher)
-            self.assertIn("gh release download data-products-v1.15.0", publisher)
-            self.assertIn(
-                "record_data_products_v1_15_0_publication_20260804.py",
-                publisher,
-            )
-            self.assertIn(
-                "release(data-products): record v1.15.0 publication",
-                publisher,
-            )
-            self.assertIn("data_products_v1_15_0_publication", recorder)
-            self.assertIn(
-                "data_products_v1_15_0_publication.json", recorder
-            )
-            self.assertIn("public_v1_14_1_immutable", recorder)
-            self.assertIn("source_coverage_matrix_html", recorder)
-            self.assertIn(
-                "post_v1_15_0_release_priority_selection_review_001",
-                recorder,
-            )
 
 
 if __name__ == "__main__":
