@@ -15,7 +15,9 @@
     "generic_review": "data/reporting/verified_pdf_candidate_ledger_review.json",
     "generic_review_sha": "4dc70a241f0a99f5ccd3cc3dcc8bb139b5217c88",
     "inventory_review": "data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json",
-    "inventory_review_sha": "21163fe7bfefc4da415318c44ee342fc5d2c3b6c"
+    "inventory_review_sha": "21163fe7bfefc4da415318c44ee342fc5d2c3b6c",
+    "page20_crosswalk": "data/reporting/sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126.json",
+    "page20_crosswalk_sha": "c7d58ce26f630b88012c798f40d6bfaba0fd873d"
   },
   "scope": {
     "included_pages": [
@@ -35,6 +37,7 @@
       14,
       15,
       16,
+      20,
       21
     ],
     "excluded_pages": [
@@ -43,7 +46,7 @@
       19,
       20
     ],
-    "excluded_reason": "Pages 17–19 are covered by existing Stepway technical/equipment reviews; page 20 has completed cargo/dimension reconciliation. No repeat imports."
+    "excluded_reason": "Pages 17–19 are covered by existing Stepway technical/equipment reviews; page 20 is included only for the unresolved 1853 mm width candidate. Other page-20 candidates are covered by the completed cargo/dimension crosswalk, existing observations, or explicit exclusions."
   },
   "policy": {
     "every_candidate_assigned_exactly_once": true,
@@ -53,11 +56,12 @@
     "master_data_changed": false,
     "approved_import_specs_created": false,
     "imports_applied": false,
-    "unresolved_conflicts_preserved": true
+    "unresolved_conflicts_preserved": true,
+    "page20_width_semantics_preserved_as_open_finding": true
   },
   "summary": {
-    "candidate_count": 413,
-    "unique_candidate_ids": 413,
+    "candidate_count": 414,
+    "unique_candidate_ids": 414,
     "by_page": {
       "1": 1,
       "2": 20,
@@ -75,13 +79,14 @@
       "14": 41,
       "15": 44,
       "16": 42,
+      "20": 1,
       "21": 16
     },
     "by_decision": {
       "descriptive_non_import": 180,
       "explicit_non_import": 35,
       "requires_entity_mapping": 58,
-      "requires_existing_evidence_reconciliation": 140
+      "requires_existing_evidence_reconciliation": 141
     },
     "master_data_changed": false
   },
@@ -102,7 +107,8 @@
     "p14:requires_existing_evidence_reconciliation": 41,
     "p15:requires_existing_evidence_reconciliation": 44,
     "p16:requires_entity_mapping": 42,
-    "p21:explicit_non_import": 16
+    "p21:explicit_non_import": 16,
+    "p20:requires_existing_evidence_reconciliation": 1
   },
   "page_rules": {
     "1": {
@@ -184,6 +190,11 @@
       "decision_code": "requires_entity_mapping",
       "decision_status": "deferred_entity_mapping",
       "rationale": "Akcesoria i twierdzenia o pojemności/udźwigu (Aero Cargo Box 310 l, poprzeczki 80 kg). Brak dowodu kompatybilności i zastosowania do konfiguracji; nie mapować jako wyposażenia standardowego."
+    },
+    "20": {
+      "decision_code": "requires_existing_evidence_reconciliation",
+      "decision_status": "deferred_reconciliation",
+      "rationale": "Only candidate 1853 mm is included. Page-20 crosswalk DIM-004 remains needs_review due to unresolved mirror-state semantics; all other page-20 candidates are covered by completed crosswalk, reused exact-source observations, cargo reconciliation or explicit exclusions."
     },
     "21": {
       "decision_code": "explicit_non_import",
@@ -4955,6 +4966,18 @@
       "decision_code": "requires_entity_mapping",
       "decision_status": "deferred_entity_mapping",
       "rationale": "Akcesoria i twierdzenia o pojemności/udźwigu (Aero Cargo Box 310 l, poprzeczki 80 kg). Brak dowodu kompatybilności i zastosowania do konfiguracji; nie mapować jako wyposażenia standardowego."
+    },
+    {
+      "candidate_id": "889b06953634b08ae9864cba43ae12707e93ff27ec78ae5a0f79d6a5b7f84180",
+      "page": 20,
+      "line_start": 16,
+      "line_end": 16,
+      "candidate_kind": "unclassified_text",
+      "exact_text": "                                            1853",
+      "generic_group_id": "sandero_stepway_dimensions_and_cargo",
+      "decision_code": "requires_existing_evidence_reconciliation",
+      "decision_status": "deferred_reconciliation",
+      "rationale": "Wartość 1853 mm pozostaje nierozstrzygnięta: istniejące PDF-y konfiguracji podają overall_width 1784 mm, a inne źródło opisuje 1853/2012 mm jako szerokość z lusterkami złożonymi/rozłożonymi. Raport crosswalk strony 20 (DIM-004) oznacza tę semantykę jako needs_review. Nie importować ani nie zamykać bez wizualnego potwierdzenia etykiety i stanu lusterek."
     },
     {
       "candidate_id": "ce41521f655241cec811392b77063e016b5d4ec13d50b1e395b3ad36368fef03",
