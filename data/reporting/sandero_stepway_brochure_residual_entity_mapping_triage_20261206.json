@@ -49,8 +49,8 @@
     "master_stepway_tce110_base_colour_rows": 3,
     "accessory_catalogue_rows": 99,
     "accessory_catalogue_exact_name_candidate_groups": 1,
-    "accessory_catalogue_partial_or_similar_groups": 4,
-    "accessory_catalogue_no_exact_match_groups": 2,
+    "accessory_catalogue_partial_or_similar_groups": 5,
+    "accessory_catalogue_no_exact_match_groups": 1,
     "master_data_changed": false,
     "imports_applied": 0
   },
