@@ -1143,3 +1143,18 @@ Execution constraints remain unchanged: GitHub-first only; no local sync, termin
 **PDF/data-analysis boundary:** the Stepway brochure source-to-master reconciliation remains blocked for unreviewed pages while the documented analysis restriction is active. Continue only independent GitHub text-only review/documentation; do not use another executor to evade the restriction and do not import unresolved facts.
 
 **Next action:** recover the useful PR #995 documentation onto a fresh branch based on this exact main, then open a focused documentation PR. Keep PR #995 and #985 unmerged until replacement work is reviewed; no master data, import specs, canonical state, source registry, workflows or branch protection are changed by this checkpoint.
+
+
+## Post-merge continuation checkpoint — 2026-12-06 (PR #1000)
+
+**Verified `main`:** `3e616dd64f68a4a68636e1b663f51128e8ff25a2`, created by squash-merging PR #1000. PR #1000 (`docs: reconcile stale Stepway PR recovery and operating rules`) was merged only after all six required checks passed on exact head `045c6e309fd76e87626a61423703f72be8751530`; its base was the then-current main `8d2f0b310b2f71edbfa5842457160516cf7aad1f`, and GitHub reported clean mergeability. No branch protection, required checks, master data, import specs, source registry, canonical state, or workflow implementation was changed by PR #1000.
+
+**Current canonical package selection:** `project/state.json` still selects `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001`. Its status remains planned. Do not treat supporting reports as completion of the full brochure reconciliation.
+
+**PR #995:** remains an obsolete/diverged documentation branch. The still-valid GitHub-first execution policy and recovery guidance have now been recreated on a fresh branch and merged via PR #1000. Do not merge #995; close it only after confirming its remaining unique content has no outstanding value.
+
+**PR #985:** remains open and must not be merged or copied unchanged. Its workflow executes PR-controlled code in the preparation stage and later gives a separate job write permission to commit the resulting artifact. A same-job SHA-256 manifest establishes transport integrity only, not semantic trust in CSV/master-data content. Any replacement must either remain strictly plan-only/read-only or independently validate artifact semantics using trusted code from the protected base before any write-back. Recheck exact PR identity, head and base at every boundary; retain path allowlists and no-force writes. The old PR is also based on stale main and is not mergeable as-is.
+
+**Analysis boundary:** the Stepway PDF/data-analysis restriction remains active. Continue safe GitHub-native text review and documentation only; do not inspect downloaded PDF/ZIP contents using another executor to evade the restriction. No new page evidence or imports are claimed.
+
+**Next action:** continue the security design/review for a safe Stepway import workflow without dispatching it or applying data. Preserve the current canonical package selection and unresolved evidence boundaries. Merge any future PR only after all six required checks pass on the exact final head, its base is current, and GitHub reports clean mergeability. Never change main protection or bypass checks.
