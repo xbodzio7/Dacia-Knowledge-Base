@@ -1089,3 +1089,12 @@ Execution constraints remain unchanged: GitHub-first only; no local sync, termin
 - Next action: verify the new PR #997 exact head and rerun/inspect all six required checks plus relevant optional workflow validation. Do not merge automatically. Continue preserving page-13/page-18 roof-rail conflict, page-15/page-19 Media Nav Live conflict, paint non-normalization, accessory applicability boundaries, YouClip distinction, and page-20 DIM-004.
 
 **Unrelated outstanding PRs:** PR #995 is open but diverged from current main (5 commits ahead, 23 behind) and is reported non-mergeable/dirty; do not merge. PR #985 is stale and based on an older main; do not use it as an active delivery.
+
+
+### Residual colour/accessory entity triage — 2026-12-06
+
+- Added `data/reporting/sandero_stepway_brochure_residual_entity_mapping_triage_20261206.json` and matching Markdown report to the same candidate-disposition PR #997. The review uses visual pages from the archived brochure analysis artifact #15428921092 (run #46523052813).
+- Page 12: 14 candidates reduce to seven literal colour labels and supporting palette/footnote fragments. The existing `exterior_color` attribute (ID 354) is the correct attribute-level target, but the brochure does not specify configuration applicability or surcharges. Four 2026-09-16 Eco-G configurator captures exist, but their batch-006 configuration codes omit the canonical `_iii` segment and the Extreme automatic state is missing. Do not silently alias, normalize Glacier/Pearl names, project between states, or import these current-web captures as historical brochure facts.
+- Page 16: 40 candidates group into seven accessory products. The 2022-10-03 Stepway catalogue provides one exact-name candidate (side steps PN 961009130R), several similar/partial product candidates, and no exact Aero Cargo Box match. Towbar listing contains components, not a confirmed complete matching assembly. No MY26 fitment or current availability is established; no compatibility or price inference.
+- Visual cross-check confirmed page-13/page-18 roof-rail conflict and page-15/page-19 Media Nav Live standard-vs-optional conflict. Both remain explicitly unresolved; no master data/import specs/state changed.
+- Next: verify CI on the latest PR #997 head; do not merge without explicit owner approval. After merge, continue the canonical brochure source-to-master reconciliation, starting with colour alias/missing-state evidence and accessory compatibility boundaries, then the two cross-page conflicts against the exact archived 2026-11-02 cennik.
