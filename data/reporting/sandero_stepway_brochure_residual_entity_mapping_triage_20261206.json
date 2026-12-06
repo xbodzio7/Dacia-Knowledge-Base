@@ -1,0 +1,469 @@
+{
+  "version": 1,
+  "kind": "sandero_stepway_brochure_residual_entity_mapping_triage",
+  "reviewed_on": "2026-12-06",
+  "status": "triage_complete_no_import",
+  "source": {
+    "source_code": "src_pl_sandero_stepway_brochure_20260202",
+    "path": "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
+    "sha256": "800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48",
+    "page_count": 21
+  },
+  "inputs": {
+    "residual_disposition_report": "data/reporting/sandero_stepway_residual_candidate_dispositions_20261206.json",
+    "residual_disposition_report_head": "d050fc78362f774e1369c2b3f2a8e397641757a3",
+    "official_accessory_catalogue": "data/reporting/official_sandero_stepway_accessory_price_catalog_extract_20260806.json",
+    "accessory_catalogue_source_date": "2022-10-03",
+    "colour_access_review": "data/reporting/sandero_stepway_colour_capture_access_review_20260806.json",
+    "exact_colour_capture": "data/reporting/sandero_stepway_exact_default_colour_choice_capture_20260806.json",
+    "stepway_ecog_colour_capture_batch_006": "data/reporting/catalogue_gap_002_sandero_stepway_exact_colour_capture_20260916_batch_006.json",
+    "stepway_tce_colour_capture_batch_007": "data/reporting/catalogue_gap_002_sandero_stepway_exact_colour_capture_20260916_batch_007.json",
+    "current_master_attribute": "data/master/attributes.csv#exterior_color",
+    "current_master_values": "data/master/configuration_attribute_values.csv",
+    "nov_2026_price_import_spec": "project/sources/sandero_stepway_price_my26_20261102_import_spec.json",
+    "visual_evidence": {
+      "workflow_run": 46523052813,
+      "artifact_id": 15428921092,
+      "artifact_name": "dkb-pdf-analysis-46523052813",
+      "pages_reviewed": [
+        12,
+        13,
+        15,
+        16,
+        18,
+        19
+      ],
+      "artifact_expires_on": "2026-12-14"
+    }
+  },
+  "summary": {
+    "page12_candidates": 16,
+    "page16_candidates": 42,
+    "page16_product_groups": 7,
+    "brochure_colour_labels": 7,
+    "exact_stepway_ecog120_colour_capture_states": 4,
+    "canonical_config_code_mismatch_in_batch_006": true,
+    "ecog120_extreme_automatic_colour_capture_missing": true,
+    "nov_2026_import_spec_has_exterior_color": false,
+    "master_stepway_ecog120_base_colour_rows": 5,
+    "master_stepway_tce110_base_colour_rows": 3,
+    "accessory_catalogue_rows": 99,
+    "accessory_catalogue_exact_name_candidate_groups": 1,
+    "accessory_catalogue_partial_or_similar_groups": 5,
+    "accessory_catalogue_no_exact_match_groups": 1,
+    "master_data_changed": false,
+    "imports_applied": 0
+  },
+  "colour_mapping": {
+    "canonical_attribute": {
+      "code": "exterior_color",
+      "id": "354",
+      "data_type": "string",
+      "status": "active"
+    },
+    "brochure_labels": [
+      {
+        "candidate_id": "499ee2dc8a9e5c4a198d37f3ab81a60568da639ddbf48b2fedc02a2eb5bde88d",
+        "line": 1,
+        "text": "06. COLOUR PALETTE",
+        "role": "palette heading/group"
+      },
+      {
+        "candidate_id": "aa67cf26d6cfc0646dc65dcfba36ae232933eec6339fe787c934e9e2c7941ff2",
+        "line": 6,
+        "text": "ŻÓŁTY                     BIAŁY                 CZARNY     SZARY    NIEBIESKI",
+        "role": "palette heading/group"
+      },
+      {
+        "candidate_id": "85e093dd14e7f616d9dd2f0ab617fe00980d1f2c2b5f7a6169d957f1fb13e05f",
+        "line": 7,
+        "text": "AMBER                    GLACIER                 PEARL     SCHIST     IRON",
+        "role": "palette heading/group"
+      },
+      {
+        "candidate_id": "0bb5a0a426f0a2ccf8db3d005b51c31bd926e75cb5f0ac36abe37f7d1f30dd20",
+        "line": 12,
+        "text": "BEŻOWY                    ZIELONY",
+        "role": "palette heading/group"
+      },
+      {
+        "candidate_id": "3adbffe30f2bd756ba7f4d2d27e44e5935f53310d73427660969a1d1ca12c862",
+        "line": 13,
+        "text": "SAFARI                    CEDAR",
+        "role": "palette heading/group"
+      },
+      {
+        "candidate_id": "80c54361aee442aa425737b4debbc98dca343b0c76ec9153b34fdda425782b5b",
+        "line": 18,
+        "text": "ŻÓŁTY AMBER(1)*",
+        "role": "literal colour label"
+      },
+      {
+        "candidate_id": "a3dec47d9878c337cc26d1005063b2baa1666676ffbfbcb1723bd01f4bd7d388",
+        "line": 23,
+        "text": "BIAŁY GLACIER(2)",
+        "role": "literal colour label"
+      },
+      {
+        "candidate_id": "90efeed7d8e9eef3cbc87ff8837c5389c20ca5d9a24558e321e483cbb5392c07",
+        "line": 28,
+        "text": "CZARNY PEARL(1)",
+        "role": "literal colour label"
+      },
+      {
+        "candidate_id": "0a06cd5c52c8244572d7dadfb094db7f431b4db37827e7faef8bf04268c10458",
+        "line": 33,
+        "text": "SZARY SCHIST(1)*",
+        "role": "literal colour label"
+      },
+      {
+        "candidate_id": "f932f102ddcd017ac1d0542814671701711c99ec7365ff280da804619e27b47f",
+        "line": 38,
+        "text": "NIEBIESKI IRON(1)",
+        "role": "literal colour label"
+      },
+      {
+        "candidate_id": "6b753ccff72bbeb282b6e73874115a5d61f7c35f5da6cf3a29a0793a8911153e",
+        "line": 43,
+        "text": "BEŻOWY SAFARI(1)*",
+        "role": "literal colour label"
+      },
+      {
+        "candidate_id": "010ce21d6e15ff04d3b86f0fc1e1c7c82228c9d8467e72c889fdb2be5e1ce30f",
+        "line": 48,
+        "text": "ZIELONY CEDAR(1)*",
+        "role": "literal colour label"
+      },
+      {
+        "candidate_id": "4d088053e005962faaeaebb15994a0704e16e2e536aca6b8aeffbcde4bd33252",
+        "line": 52,
+        "text": "(1) Lakier metalizowany. (2) Lakier niemetalizowany.",
+        "role": "footnote"
+      },
+      {
+        "candidate_id": "df04ea1f68756407dc7c700092d8c91a5abfd9fb77ba5a75867ab1cb9d5e1619",
+        "line": 53,
+        "text": "* Niedostępny w wersji essential.",
+        "role": "footnote"
+      },
+      {
+        "candidate_id": "7b8d77be56f2ac1d3e692312b2a2b81e617c02d35eec170ba26b97405b1dae76",
+        "line": 54,
+        "text": "Zdjęcia poglądowe.",
+        "role": "palette heading/group"
+      },
+      {
+        "candidate_id": "44494733e62495e2cd4f310c13c03009b71a9735396f8a9a3d38ca09c2b2a504",
+        "line": 59,
+        "text": "POBIERZ DACIA AR",
+        "role": "palette heading/group"
+      }
+    ],
+    "configurator_evidence": {
+      "batch_006": {
+        "capture_date": "2026-09-16",
+        "states": [
+          {
+            "configuration_code": "sandero_stepway_essential_ecog120_manual",
+            "visible_colour_count": 3
+          },
+          {
+            "configuration_code": "sandero_stepway_expression_ecog120_manual",
+            "visible_colour_count": 7
+          },
+          {
+            "configuration_code": "sandero_stepway_expression_ecog120_automatic",
+            "visible_colour_count": 7
+          },
+          {
+            "configuration_code": "sandero_stepway_extreme_ecog120_manual",
+            "visible_colour_count": 7
+          }
+        ],
+        "identity_warning": "These four configuration_code values omit the canonical `_iii` model-family segment used by data/master/configurations.csv. No alias mapping was found in the reviewed evidence; do not silently rewrite them."
+      },
+      "missing_target_state": "sandero_stepway_iii_extreme_ecog120_automatic",
+      "batch_007_tce110": {
+        "capture_date": "2026-09-16",
+        "states": [
+          "sandero_stepway_iii_essential_tce110_manual",
+          "sandero_stepway_iii_expression_tce110_manual",
+          "sandero_stepway_iii_extreme_tce110_manual"
+        ],
+        "scope_note": "Separate TCe 110 states; do not project to Eco-G 120."
+      }
+    },
+    "master_state": {
+      "existing_values": "The five canonical Stepway Eco-G 120 configurations currently have only `biel alpejska` base-colour observations (2026-06-26). Three TCe 110 manual configurations have white base-colour observations (2026-08-09).",
+      "nov_2026_cennik_import_spec": "Contains no exterior_color field or brochure colour-name strings."
+    },
+    "disposition": "The brochure maps to the existing exterior_color attribute at the attribute level only. It does not identify which colours apply to which individual grades/engines/transmissions and gives no surcharge table. Preserve all seven literal brochure labels; do not equate Glacier with biel alpejska or Pearl with czarna perła without explicit source identity. The dated 2026-09 configurator captures are separate current-web evidence, not historical brochure values; the batch-006 configuration aliases and missing Extreme automatic state block a complete canonical Eco-G 120 crosswalk. No import."
+  },
+  "accessory_entity_triage": [
+    {
+      "id": "side_steps",
+      "page": 16,
+      "line_range": [
+        6,
+        10
+      ],
+      "candidate_ids": [
+        "6b6825910d8ebee6f851d2002d0355d92bb48b5c617a6ed54897f8bf96fffb63",
+        "be4315e8ecc9c9f323fb0d10ab1b1c1e07d5039a1847868efb8f876978a80a1b",
+        "9a37ff1d00543219894ebc9fa616e7d8fcc5c4a3561b584ed595d32614e4dae0",
+        "151cec27453e5d5a8dd957db39caf26ca8d58ae1d13047d1c99e366960ba4eb9",
+        "afc972c2f98ef6473ff34aec6844fd32615b1056c8739b5d27e1c79ca9daaef0"
+      ],
+      "brochure_heading": "STOPNIE BOCZNE",
+      "catalog_matches": [
+        {
+          "category": "design",
+          "name": "Stopnie boczne",
+          "part_number": "961009130R",
+          "price_pln": 1499,
+          "installation_required": true
+        }
+      ],
+      "match": "exact_name_candidate",
+      "limitation": "The historical 2022-10-03 Stepway accessory list contains the same product name and reference. This does not establish fitment to the 2026-02 brochure vehicle/configuration or current availability."
+    },
+    {
+      "id": "detachable_towbar",
+      "page": 16,
+      "line_range": [
+        15,
+        19
+      ],
+      "candidate_ids": [
+        "a4486b8fc4ad2b3d64ad3fc62b74a5c3c09bd874070b2be187fcd4e65d2849a0",
+        "a7bbe6ccf672536eecbe390fbe53982d59d40786e9519922bcbd9b5f36b8c1ba",
+        "f24d8e992d4d00975dcdf44426941d9a53b60addc178596777a277849075b775",
+        "f70ed90cc4818ddcf571da31e06109099352692de42175508cbe9c805ec80be2",
+        "233b742570dbadd08ce8a2966c4645bcd8318c8f1c209fb75c1105acc4b4907d"
+      ],
+      "brochure_heading": "HAK HOLOWNICZY DEMONTOWANY BEZ UŻYCIA NARZĘDZI",
+      "catalog_matches": [
+        {
+          "category": "transport",
+          "name": "Belka poprzeczna do haka holowniczego demontowanego bez użycia narzędzi",
+          "part_number": "8201734166",
+          "price_pln": 669,
+          "installation_required": true
+        },
+        {
+          "category": "transport",
+          "name": "Zestaw śrub do haka holowniczego demontowanego bez użycia narzędzi",
+          "part_number": "8201734167",
+          "price_pln": 1066,
+          "installation_required": true
+        },
+        {
+          "category": "transport",
+          "name": "Wiązka 7-stykowa do haka holowniczego",
+          "part_number": "8201734129",
+          "price_pln": 1442,
+          "installation_required": true
+        },
+        {
+          "category": "transport",
+          "name": "Wiązka 13-stykowa do haka holowniczego",
+          "part_number": "8201734130",
+          "price_pln": 879,
+          "installation_required": true
+        }
+      ],
+      "match": "components_only",
+      "limitation": "The historical list contains crossbar/bolt-kit and wiring components, not a confirmed complete matching removable towbar assembly. Do not equate components with the brochure product."
+    },
+    {
+      "id": "aero_cargo_box",
+      "page": 16,
+      "line_range": [
+        24,
+        29
+      ],
+      "candidate_ids": [
+        "171df25d9a83e1484d990dc316509302e7c6b13c01751e4f03ad0ced52ae054f",
+        "6e6812d7c00970bd1cd916f3c4dd730aeca0fbe68a50c766804e8f8fa0cc9975",
+        "bedd66f45e52ce806ee6c4891421d13c3a4f0b0869a5bee506c26024019648ec",
+        "8aae9d59b93c7cf6796154c65e425effbac39be258f5e55733b153fc13329bce",
+        "f034937307e929587b7e2c4e0ec0f2223fecadc88eff8e1bab8edce52a35aa5a",
+        "8a26f7bde409cedb5066e6c2dd0f796df42c1f3ac53785977ca00ccc45bb31f7"
+      ],
+      "brochure_heading": "KONTENER DACIA AERO CARGO BOX™ I PLATFORMA DO PRZEWOZU ROWERÓW",
+      "catalog_matches": [],
+      "match": "no_exact_catalogue_match",
+      "limitation": "No exact Aero Cargo Box product/reference found in the 2022-10-03 Stepway price list. Roof boxes and bike carriers are not equivalent products."
+    },
+    {
+      "id": "roof_crossbars",
+      "page": 16,
+      "line_range": [
+        34,
+        38
+      ],
+      "candidate_ids": [
+        "1c988a17f8de33e4bf8e5d96bbb6daadeaecc5ad8be3e6a36258a5d0051ef24b",
+        "0487341348062338de501e3a987cf6400807df0b6010993f59406065902918eb",
+        "8d73da53f301b83766f1af33030ada90c346f18b60648e6ed718e646a9c6e33f",
+        "45a7bb5c31e4def1482a04bc38bb42877e95b56b9f128cf49a0e6a2f44bb1a86",
+        "509dc0cbd77003742e47da57a3dba2617c436ab8b0dded4639a31a5279676927"
+      ],
+      "brochure_heading": "POPRZECZKI DACHOWE MONTOWANE NA STAŁYCH RELINGACH",
+      "catalog_matches": [
+        {
+          "category": "transport",
+          "name": "Poprzeczki dachowe montowane na relingach",
+          "part_number": "8201733998",
+          "price_pln": 940,
+          "installation_required": false
+        }
+      ],
+      "match": "similar_name_candidate",
+      "limitation": "The historical list has a generic crossbar-on-rails product. Exact compatibility with the brochure's fixed rails on Essential is not established by this cross-reference."
+    },
+    {
+      "id": "roof_bicycle_carrier",
+      "page": 16,
+      "line_range": [
+        43,
+        46
+      ],
+      "candidate_ids": [
+        "5f72047c42d7135b29eea3694c251cc8e52f224f18fd48b42ec8f83f178bafd3",
+        "15485bbcf60110ac9a2171a063f4792fa4e1801f903b5b15599e9b46fd1a1e91",
+        "5551dbfa362ab97efb35fcdbc52c82e49e038db0b79047a28bf28911c301555d",
+        "4c63719759bf097a2c982f2329fa1c4f08a370563f15ff7dd56d60d3910e6ca3"
+      ],
+      "brochure_heading": "BAGAŻNIK DACHOWY NA ROWER",
+      "catalog_matches": [
+        {
+          "category": "transport",
+          "name": "Bagażnik rowerowy Peruzzo - montowany na poprzeczki dachowe",
+          "part_number": "7711949992",
+          "price_pln": 589,
+          "installation_required": false
+        }
+      ],
+      "match": "similar_name_candidate",
+      "limitation": "The catalogue lists a Peruzzo bicycle carrier for roof crossbars. Exact product identity and Stepway compatibility are not demonstrated by the brochure text alone."
+    },
+    {
+      "id": "rubber_mats_and_sill_trims",
+      "page": 16,
+      "line_range": [
+        51,
+        57
+      ],
+      "candidate_ids": [
+        "b229488aac339d6f352fd1cde6a5963b0b56a6b3be876529666945877a13b83e",
+        "637fcee2e5f0a6af88d4886206f0ed0c9f6ec44498bfb8680dff84b9979831c2",
+        "d3b78b2614be3162f1c330a3a4bc7eb5d7fcab7f8c1fc3ef755bdb46271ef174",
+        "80babf49edcfa149d45ccec7c7204a911116e82722f3efe9a3fa0f2dbbdd9e26",
+        "7c9a4158ef3f023c707a044c55ab28552fd1266d929d7a23aa2a50ca1a549d67",
+        "645d9c093952021b5bfc223a89fde29cf7ff58b70fcb4834d1212425a74cf8ca",
+        "a75e0660c315f9539c61865b9397069a833700c90bc22265713cbdc1d62baf62"
+      ],
+      "brochure_heading": "GUMOWE DYWANIKI Z WYSOKIMI KRAWĘDZIAMI I NAKŁADKI PROGOWE STEPWAY",
+      "catalog_matches": [
+        {
+          "category": "komfort_i_ochrona",
+          "name": "Dywaniki gumowe Sandero z podwyższonymi krawędziami",
+          "part_number": "749M62947R",
+          "price_pln": 337,
+          "installation_required": false
+        },
+        {
+          "category": "design",
+          "name": "Przednie nakładki progowe Stepway",
+          "part_number": "7711945454",
+          "price_pln": 215,
+          "installation_required": false
+        },
+        {
+          "category": "design",
+          "name": "Podświetlane przednie nakładki progowe Stepway",
+          "part_number": "7711945459",
+          "price_pln": 613,
+          "installation_required": false
+        },
+        {
+          "category": "komfort_i_ochrona",
+          "name": "Dywaniki tekstylne Stepway Comfort",
+          "part_number": "8201737156",
+          "price_pln": 301.02,
+          "installation_required": false
+        },
+        {
+          "category": "komfort_i_ochrona",
+          "name": "Dywaniki tekstylne Stepway Premium",
+          "part_number": "8201737157",
+          "price_pln": 362,
+          "installation_required": false
+        }
+      ],
+      "match": "partial_component_candidates",
+      "limitation": "The historical list has generic Sandero rubber mats, Stepway textile mats, and Stepway front sill trims. It does not prove that the Sandero rubber mats are Stepway-compatible or identical to the brochure's combined rubber-mat/sill-trim presentation."
+    },
+    {
+      "id": "boot_liner_and_sill_protector",
+      "page": 16,
+      "line_range": [
+        62,
+        68
+      ],
+      "candidate_ids": [
+        "4eb07c0453dd67a8b1498b9e006ffc4543ab8068ebf1062e23632c01ed872d2a",
+        "715672db9274f16f728566a1b0d708465c267119acc9844501ce460dbbe6d2d7",
+        "ba242921f9f875fc29bbebd4cc5578503c75b5b1ff64e2db9d39673310f93928",
+        "e4cfed23a0a12ee2fc030b4e899c192a1abf146a3395e7ed236c38cf812454a4",
+        "f374a23cb62d21ecda341e2c888c83c593e7b13464f445fdd7c5c2af85d0ba87",
+        "f397f4bc483a69a153eaae7a5e2f34dd6949906147a0b66de36559487d7b881c",
+        "27ea65ab9fa13e8fa10ad79eefd6f1aae2ef904f2e38b5867da2ac8bcae05296"
+      ],
+      "brochure_heading": "WKŁAD DO BAGAŻNIKA I LISTWA OCHRONNA ZE STALI NIERDZEWNEJ NA PRÓG BAGAŻNIKA",
+      "catalog_matches": [
+        {
+          "category": "komfort_i_ochrona",
+          "name": "Wkład do bagażnika STEPWAY (niekompatybilny z pakietem trunk)",
+          "part_number": "688102602R",
+          "price_pln": 198,
+          "installation_required": false
+        },
+        {
+          "category": "design",
+          "name": "Listwa ochronna na próg bagażnika",
+          "part_number": "8201736348",
+          "price_pln": 329,
+          "installation_required": true
+        }
+      ],
+      "match": "probable_functional_candidates",
+      "limitation": "The historical list includes a Stepway boot liner and a boot-sill protection strip, but the strip's stainless-steel material and exact brochure-product identity are not confirmed by the catalogue entry."
+    }
+  ],
+  "unresolved_reconciliation": {
+    "roof_rails": {
+      "page13": "Essential summary says 'Czarne modułowe relingi dachowe'.",
+      "page18": "Detailed matrix has a separate plain 'Relingi dachowe' row standard only for Essential and a separate 'Modułowe relingi dachowe (szare Megalith)' row standard only for Expression/Extreme.",
+      "decision": "Contradiction retained; do not import summary wording or merge the two attributes."
+    },
+    "media_nav_live": {
+      "page15": "Extreme summary lists 'Pakiet nawigacyjny: Media Nav Live' under optional equipment.",
+      "page19": "Detailed matrix marks Media Nav Live as standard for Extreme, with unavailable markers for Essential/Expression.",
+      "decision": "Conflict retained; do not resolve from summary text or infer package price/availability."
+    },
+    "summary_pages": "Pages 13–15 are grade summaries. Detailed page-18/19 matrix remains the primary brochure evidence for equipment availability; summaries are not promoted to configuration-level facts when the matrix conflicts or is more precise.",
+    "page20": "Only the 1853 mm candidate remains deferred under crosswalk DIM-004; no import."
+  },
+  "safeguards": [
+    "Accessory catalogue is dated 2022-10-03; printed prices are historical and do not establish 2026 compatibility or current availability.",
+    "Do not infer Stepway fitment from Sandero-only part names or cross-model shared catalogue rows.",
+    "Do not treat a matching functional description as exact part-number identity.",
+    "Do not infer colour availability, surcharge or normalization from a palette page without exact configuration scope.",
+    "Do not project TCe 110 configurator colour choices to Eco-G 120 or between manual and automatic states.",
+    "Do not infer standard/optional/unavailable equipment from grade summary pages when the detailed matrix differs.",
+    "No master CSV, import specification, source registry or project state was changed."
+  ],
+  "next_action": "After PR #997 is merged with explicit owner authorization, continue the canonical Sandero Stepway brochure source-to-master reconciliation. First resolve or formally retain the colour-state alias/missing-state gaps and the accessory catalogue identity/compatibility limits; then reconcile the page-13/page-18 roof-rail and page-15/page-19 Media Nav Live conflicts against the exact archived 2026-11-02 cennik and existing evidence. Do not import unresolved facts."
+}

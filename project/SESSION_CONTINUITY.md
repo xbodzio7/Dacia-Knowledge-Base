@@ -1049,3 +1049,55 @@ Dependency review found that report generation reads shared master data and repo
 
  
 The initial CI run on the earlier head failed both repository-baseline jobs because a separate new test module increased the live test count by two (2,058 vs canonical 2,056), which also made generated documentation baseline blocks stale. This was diagnosed from the exact job logs. The new test module was deleted and its path-filter assertions were integrated into an existing test method, preserving the canonical test count. The earlier failed run is historical and does not validate the revised head; all checks must be evaluated again on the final SHA.
+
+
+## Latest durable checkpoint — 2026-12-06 (PR #997)
+
+**Verified main SHA:** `bb61c1cabefdaccd0a28c7d6bb528b8b88fda632` (base SHA of PR #997 at creation; re-read from PR metadata).
+
+**Current continuation:** Sandero Stepway residual brochure candidate dispositions are recorded in open PR [#997](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/997).
+- Branch: `docs/stepway-residual-candidate-dispositions-20261206`
+- Latest verified PR head at checkpoint creation: `0bf510f35635e6ae8a3361f99a281172dcb97b35`
+- Base: `main` at `bb61c1cabefdaccd0a28c7d6bb528b8b88fda632`
+- Report files: `data/reporting/sandero_stepway_residual_candidate_dispositions_20261206.json` and `.md`.
+- The report assigns exactly 413 unique residual candidate IDs from pages 1–16 and 21. The earlier 440-candidate inventory scope included page 20's 27 candidates; page 20 has since been closed, so 413 is the correct remaining count. Pages 17–19 are reused from existing reviews.
+- The report joins exact candidate IDs and extracted text to the generic review groups and adds Stepway-specific page decisions. It is a candidate disposition record, not an import authorization.
+- Key safeguards: preserve the page-13/page-18 roof-rail conflict; keep Media Control, Media Display and Media Nav Live distinct; preserve the page-15/page-19 Media Nav Live conflict; do not normalize paint names or infer surcharges; do not turn YouClip accessory mounts or page-16 accessory capacity claims into per-configuration standard attributes.
+- No master data, import specs, `state.json`, or canonical counters were changed.
+- GitHub PR metadata was re-read after creation: PR open, unmerged, mergeable=true. No workflow runs were returned for the exact head by the commit-run lookup at the time of this checkpoint; do not claim CI validation. Check PR checks on the current exact head before any merge consideration.
+
+**Next action:** inspect exact-head checks and review the candidate disposition report for correctness. Do not merge automatically. Do not mark the canonical Stepway package complete until remaining deferred source evidence and package closure criteria are satisfied.
+
+Execution constraints remain unchanged: GitHub-first only; no local sync, terminal, Work/Codex or TinyFish; do not modify branch protection or required checks.
+
+
+**Correction added 2026-12-06:** the first report draft incorrectly excluded all 27 page-20 candidates. The canonical page-20 crosswalk shows DIM-004 is still `needs_review` for the 1853 mm width/mirror-state semantics, and `project/state.json` explicitly includes that item in the residual scope. The report was corrected to include candidate `889b06953634b08ae9864cba43ae12707e93ff27ec78ae5a0f79d6a5b7f84180` (page 20, line 16, literal `1853`) as a deferred reconciliation. The other 26 page-20 candidates remain covered by the completed crosswalk, existing observations, cargo reconciliation or explicit exclusions. Final count is **414** unique candidates, not 413. Exact candidate/text/page/group validation returned 414 expected, 414 unique, zero missing, zero extra, zero mismatches. Crosswalk blob: `c7d58ce26f630b88012c798f40d6bfaba0fd873d`.
+
+**Current PR #997 head after correction and continuity update:** pending final read-back; do not use earlier head hashes. CI still has not returned runs/statuses for the previously queried exact heads; check the current head again.
+
+
+**Candidate-level semantic refinement — 2026-12-06 (PR #997):** a focused reread found four navigation/illustration candidates incorrectly swept into broad page-level entity-mapping groups. Corrected exact candidate dispositions: page 12 “Zdjęcia poglądowe.” and “POBIERZ DACIA AR”; page 16 “POBIERZ” and “KATALOG AKCESORIÓW”. All four are now `explicit_non_import` / `closed_non_import`. Candidate totals remain 414; unique IDs remain 414. Decision totals are now descriptive_non_import=180, explicit_non_import=39, requires_entity_mapping=54, requires_existing_evidence_reconciliation=141. Page 12: 14 entity-mapping + 2 explicit non-import; page 16: 40 entity-mapping + 2 explicit non-import. Accessory descriptions and technical claims remain deferred for entity/applicability mapping; paint names and footnotes remain deferred without normalization or surcharge inference. This refinement changes only the report and continuity documentation, not master data, import specs or canonical state. PR remains unmerged; validate CI against the new exact head.
+
+
+## Verified continuation checkpoint — 2026-12-06 (PR #997 candidate report review)
+
+- Current canonical main at this review: `bb61c1cabefdaccd0a28c7d6bb528b8b88fda632` (PR #996 merged).
+- PR [#997](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/997), branch `docs/stepway-residual-candidate-dispositions-20261206`, is open and unmerged. Its previously verified head `0119d1f4214ce920c9d2d8bb755a435b2ec2c634` had all six required checks PASS; the report-only changes below create a new head and invalidate that exact-head evidence until CI completes again.
+- Independently compared the 414 report dispositions with the canonical PDF candidate ledger: 414 unique IDs, zero duplicates, zero missing IDs, zero source text/page/line mismatches, and zero missing generic review-group memberships.
+- Review found that JSON `scope.included_pages` and `scope.excluded_pages` both contained page 20 despite the report correctly retaining only one page-20 candidate. Corrected the JSON scope to exclude pages 17–19, mark page 20 as partially included, and explicitly limit its inclusion to the unresolved 1853 mm candidate. Updated the Markdown report to use the same definition. The 1853 mm item remains deferred under crosswalk DIM-004; no import is authorized.
+- Decision totals remain 414 candidates: descriptive_non_import=180, explicit_non_import=39, requires_entity_mapping=54, requires_existing_evidence_reconciliation=141. No master data, import specs, or `project/state.json` changed.
+- Next action: verify the new PR #997 exact head and rerun/inspect all six required checks plus relevant optional workflow validation. Do not merge automatically. Continue preserving page-13/page-18 roof-rail conflict, page-15/page-19 Media Nav Live conflict, paint non-normalization, accessory applicability boundaries, YouClip distinction, and page-20 DIM-004.
+
+**Unrelated outstanding PRs:** PR #995 is open but diverged from current main (5 commits ahead, 23 behind) and is reported non-mergeable/dirty; do not merge. PR #985 is stale and based on an older main; do not use it as an active delivery.
+
+
+### Residual colour/accessory entity triage — 2026-12-06
+
+- Added `data/reporting/sandero_stepway_brochure_residual_entity_mapping_triage_20261206.json` and matching Markdown report to the same candidate-disposition PR #997. The review uses visual pages from the archived brochure analysis artifact #15428921092 (run #46523052813).
+- Page 12: 14 candidates reduce to seven literal colour labels and supporting palette/footnote fragments. The existing `exterior_color` attribute (ID 354) is the correct attribute-level target, but the brochure does not specify configuration applicability or surcharges. Four 2026-09-16 Eco-G configurator captures exist, but their batch-006 configuration codes omit the canonical `_iii` segment and the Extreme automatic state is missing. Do not silently alias, normalize Glacier/Pearl names, project between states, or import these current-web captures as historical brochure facts.
+- Page 16: 40 candidates group into seven accessory products. The 2022-10-03 Stepway catalogue provides one exact-name candidate (side steps PN 961009130R), several similar/partial product candidates, and no exact Aero Cargo Box match. Towbar listing contains components, not a confirmed complete matching assembly. No MY26 fitment or current availability is established; no compatibility or price inference.
+- Visual cross-check confirmed page-13/page-18 roof-rail conflict and page-15/page-19 Media Nav Live standard-vs-optional conflict. Both remain explicitly unresolved; no master data/import specs/state changed.
+- Next: verify CI on the latest PR #997 head; do not merge without explicit owner approval. After merge, continue the canonical brochure source-to-master reconciliation, starting with colour alias/missing-state evidence and accessory compatibility boundaries, then the two cross-page conflicts against the exact archived 2026-11-02 cennik.
+
+
+**Latest PR #997 working head after entity-triage count correction:** `3e7285a394b5b3153ec09c137c8da96be7d061c7` (2026-12-06). The focused triage report now counts accessory catalogue leads as 1 exact-name candidate group, 5 partial/similar candidate groups, and 1 group with no exact catalogue match. This SHA supersedes the earlier `d050fc...` checkpoint head. Exact-head CI for this update is pending and must be checked before any merge decision.
