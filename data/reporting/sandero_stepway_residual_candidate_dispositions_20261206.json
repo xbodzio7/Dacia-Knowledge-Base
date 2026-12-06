@@ -84,8 +84,8 @@
     },
     "by_decision": {
       "descriptive_non_import": 180,
-      "explicit_non_import": 35,
-      "requires_entity_mapping": 58,
+      "explicit_non_import": 39,
+      "requires_entity_mapping": 54,
       "requires_existing_evidence_reconciliation": 141
     },
     "master_data_changed": false
@@ -102,13 +102,15 @@
     "p9:descriptive_non_import": 32,
     "p10:descriptive_non_import": 30,
     "p11:explicit_non_import": 9,
-    "p12:requires_entity_mapping": 16,
+    "p12:requires_entity_mapping": 14,
     "p13:requires_existing_evidence_reconciliation": 55,
     "p14:requires_existing_evidence_reconciliation": 41,
     "p15:requires_existing_evidence_reconciliation": 44,
-    "p16:requires_entity_mapping": 42,
+    "p16:requires_entity_mapping": 40,
     "p21:explicit_non_import": 16,
-    "p20:requires_existing_evidence_reconciliation": 1
+    "p20:requires_existing_evidence_reconciliation": 1,
+    "p12:explicit_non_import": 2,
+    "p16:explicit_non_import": 2
   },
   "page_rules": {
     "1": {
@@ -169,7 +171,7 @@
     "12": {
       "decision_code": "requires_entity_mapping",
       "decision_status": "deferred_entity_mapping",
-      "rationale": "Paleta siedmiu nazw lakierów i przypisy (metalizowany/niemetalizowany; gwiazdka = niedostępny w Essential). Brak podstaw do mapowania nazw na późniejsze znormalizowane kolory lub cen/dopłat."
+      "rationale": "Paleta siedmiu nazw lakierów i przypisy (metalizowany/niemetalizowany; gwiazdka = niedostępny w Essential). Nie mapować na znormalizowane kolory ani ceny/dopłaty. Zdjęcie poglądowe i odnośnik Dacia AR są jawnie wyłączone jako elementy ilustracyjno-nawigacyjne."
     },
     "13": {
       "decision_code": "requires_existing_evidence_reconciliation",
@@ -189,7 +191,7 @@
     "16": {
       "decision_code": "requires_entity_mapping",
       "decision_status": "deferred_entity_mapping",
-      "rationale": "Akcesoria i twierdzenia o pojemności/udźwigu (Aero Cargo Box 310 l, poprzeczki 80 kg). Brak dowodu kompatybilności i zastosowania do konfiguracji; nie mapować jako wyposażenia standardowego."
+      "rationale": "Akcesoria i twierdzenia o pojemności/udźwigu (Aero Cargo Box 310 l, poprzeczki 80 kg) wymagają mapowania encji i dowodu kompatybilności/zastosowania; nie mapować jako wyposażenia standardowego. Odnośnik do katalogu akcesoriów jest jawnie wyłączony jako nawigacja."
     },
     "20": {
       "decision_code": "requires_existing_evidence_reconciliation",
@@ -2767,9 +2769,9 @@
       "candidate_kind": "unclassified_text",
       "exact_text": "Zdjęcia poglądowe.",
       "generic_group_id": "sandero_stepway_catalogue_entities",
-      "decision_code": "requires_entity_mapping",
-      "decision_status": "deferred_entity_mapping",
-      "rationale": "Paleta siedmiu nazw lakierów i przypisy (metalizowany/niemetalizowany; gwiazdka = niedostępny w Essential). Brak podstaw do mapowania nazw na późniejsze znormalizowane kolory lub cen/dopłat."
+      "decision_code": "explicit_non_import",
+      "decision_status": "closed_non_import",
+      "rationale": "Zdjęcie poglądowe lub odnośnik/polecenie pobrania aplikacji Dacia AR; element ilustracyjny/nawigacyjny, nie obserwacja pojazdu ani encja lakieru."
     },
     {
       "candidate_id": "44494733e62495e2cd4f310c13c03009b71a9735396f8a9a3d38ca09c2b2a504",
@@ -2779,9 +2781,9 @@
       "candidate_kind": "heading",
       "exact_text": "                                               POBIERZ DACIA AR",
       "generic_group_id": "sandero_stepway_catalogue_entities",
-      "decision_code": "requires_entity_mapping",
-      "decision_status": "deferred_entity_mapping",
-      "rationale": "Paleta siedmiu nazw lakierów i przypisy (metalizowany/niemetalizowany; gwiazdka = niedostępny w Essential). Brak podstaw do mapowania nazw na późniejsze znormalizowane kolory lub cen/dopłat."
+      "decision_code": "explicit_non_import",
+      "decision_status": "closed_non_import",
+      "rationale": "Zdjęcie poglądowe lub odnośnik/polecenie pobrania aplikacji Dacia AR; element ilustracyjny/nawigacyjny, nie obserwacja pojazdu ani encja lakieru."
     },
     {
       "candidate_id": "74e0f1483c72bb5e6544323726793cc64b8abe91c818e83a6fcee2b72fed8dd9",
@@ -4951,9 +4953,9 @@
       "candidate_kind": "heading",
       "exact_text": "                            POBIERZ",
       "generic_group_id": "sandero_stepway_catalogue_entities",
-      "decision_code": "requires_entity_mapping",
-      "decision_status": "deferred_entity_mapping",
-      "rationale": "Akcesoria i twierdzenia o pojemności/udźwigu (Aero Cargo Box 310 l, poprzeczki 80 kg). Brak dowodu kompatybilności i zastosowania do konfiguracji; nie mapować jako wyposażenia standardowego."
+      "decision_code": "explicit_non_import",
+      "decision_status": "closed_non_import",
+      "rationale": "Odnośnik/polecenie pobrania katalogu akcesoriów; nawigacja publikacji, nie akcesorium ani obserwacja pojazdu."
     },
     {
       "candidate_id": "b661ccf3dfff97ac78d01aa928a619f54210e033d899f7516596f479383d7a65",
@@ -4963,9 +4965,9 @@
       "candidate_kind": "heading",
       "exact_text": "                      KATALOG AKCESORIÓW",
       "generic_group_id": "sandero_stepway_catalogue_entities",
-      "decision_code": "requires_entity_mapping",
-      "decision_status": "deferred_entity_mapping",
-      "rationale": "Akcesoria i twierdzenia o pojemności/udźwigu (Aero Cargo Box 310 l, poprzeczki 80 kg). Brak dowodu kompatybilności i zastosowania do konfiguracji; nie mapować jako wyposażenia standardowego."
+      "decision_code": "explicit_non_import",
+      "decision_status": "closed_non_import",
+      "rationale": "Odnośnik/polecenie pobrania katalogu akcesoriów; nawigacja publikacji, nie akcesorium ani obserwacja pojazdu."
     },
     {
       "candidate_id": "889b06953634b08ae9864cba43ae12707e93ff27ec78ae5a0f79d6a5b7f84180",
