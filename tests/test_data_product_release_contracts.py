@@ -57,7 +57,6 @@ class DataProductReleaseContractTests(unittest.TestCase):
         self.assertIn("path: release-candidate-a", text)
         self.assertIn("retention-days: 30", text)
 
-    def test_publisher_requires_exact_approved_candidate_identity(self) -> None:
         path = (
             REPOSITORY / ".github" / "workflows" / "publish-approved-data-product.yml"
         )
