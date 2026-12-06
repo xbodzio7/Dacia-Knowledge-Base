@@ -1069,3 +1069,8 @@ The initial CI run on the earlier head failed both repository-baseline jobs beca
 **Next action:** inspect exact-head checks and review the candidate disposition report for correctness. Do not merge automatically. Do not mark the canonical Stepway package complete until remaining deferred source evidence and package closure criteria are satisfied.
 
 Execution constraints remain unchanged: GitHub-first only; no local sync, terminal, Work/Codex or TinyFish; do not modify branch protection or required checks.
+
+
+**Correction added 2026-12-06:** the first report draft incorrectly excluded all 27 page-20 candidates. The canonical page-20 crosswalk shows DIM-004 is still `needs_review` for the 1853 mm width/mirror-state semantics, and `project/state.json` explicitly includes that item in the residual scope. The report was corrected to include candidate `889b06953634b08ae9864cba43ae12707e93ff27ec78ae5a0f79d6a5b7f84180` (page 20, line 16, literal `1853`) as a deferred reconciliation. The other 26 page-20 candidates remain covered by the completed crosswalk, existing observations, cargo reconciliation or explicit exclusions. Final count is **414** unique candidates, not 413. Exact candidate/text/page/group validation returned 414 expected, 414 unique, zero missing, zero extra, zero mismatches. Crosswalk blob: `c7d58ce26f630b88012c798f40d6bfaba0fd873d`.
+
+**Current PR #997 head after correction and continuity update:** pending final read-back; do not use earlier head hashes. CI still has not returned runs/statuses for the previously queried exact heads; check the current head again.
