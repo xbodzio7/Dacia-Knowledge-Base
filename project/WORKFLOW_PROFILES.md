@@ -1,5 +1,24 @@
 # Workflow Profiles
 
+# Current Project Owner-selected execution mode — 2026-12-06
+
+**Active mode:** GitHub-first, using ChatGPT for coordination and the supported GitHub connection for repository inspection and changes.
+
+Until the Project Owner explicitly changes this choice:
+
+- Work directly against the remote GitHub repository. Do not assume a local checkout exists or is synchronized.
+- Do not use Git Bash, a terminal, local repository synchronization, Work or Codex.
+- Do not silently switch to another execution profile because a capability is unavailable. Continue with safe GitHub-native or read-only work; report a genuine capability blocker when it prevents progress.
+- Treat current GitHub refs, PRs, files and exact-head CI as the publication evidence. A proposed change is not delivered until its branch/commit/PR state is verified remotely.
+- Never write directly to protected `main`, change its protection, bypass required checks, or merge a PR automatically.
+- Preserve the six required checks: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check.
+- Interpret “kontynuuj” as resume from the latest verified checkpoint and proceed within the already approved scope. It does not authorize data-import `apply`, a separately gated workflow dispatch, a PR merge or another irreversible action.
+
+This owner-selected mode takes precedence over automatic capability-based profile selection below. The other profiles remain documented as dormant alternatives only; they are not permission to switch environments.
+
+---
+
+
 **Project:** Dacia Knowledge Base (DKB)  
 **Status:** Active  
 **Effective date:** 2026-08-11  
@@ -114,7 +133,7 @@ Every implementation sprint still has one logical scope, explicit acceptance cri
 
 ## GITHUB-FIRST
 
-Use when ChatGPT has repository read/write access but local Work/Codex is unavailable or exhausted.
+Use when the Project Owner selects GitHub-first, or when local Work/Codex is unavailable or exhausted.
 
 Flow:
 
@@ -122,7 +141,7 @@ Flow:
 
 Suitable for documentation, data, code and other changes that can be safely made through GitHub APIs without requiring local-only binaries or interactive tools.
 
-The local checkout is not authoritative during this profile. After a merge, it should be synchronized by the owner when convenient.
+The local checkout is not required and must not be assumed to exist. The owner is not expected to synchronize a local copy; GitHub remains the canonical publication and review surface.
 
 ## LOCAL/CODEX
 

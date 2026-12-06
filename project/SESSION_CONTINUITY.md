@@ -1031,3 +1031,88 @@ Regression assertions were added to the existing workflow contract test. These s
 The Duster page-9 dimension report is explicitly scoped to 16 Duster MY26 configurations and exterior dimensions. Its broad provenance input includes the shared configuration_attribute_values.csv, so Stepway rows trigger a file-level impact match, but they do not change any Duster configuration or Duster dimension observation. Its existing needs_review status is preserved; do not mark it current or regenerate it solely because the shared CSV changed.
 
 The MY26 cennik residual-coverage report explicitly spans Sandero/Sandero Stepway and includes technical and equipment observations among its scope. The Stepway additions therefore intersect its subject matter. The report already has needs_review status and contains unresolved findings; keep that status and its historical outputs unchanged until a focused reassessment is performed. The report-impact engine treats both statuses as reviewable and therefore allows the plan to complete without falsely claiming that either report was refreshed.
+
+
+
+## Superseding execution checkpoint — 2026-12-05 (PR #990 merged; import still unapplied)
+
+**Verified remote state:** PR #990 was squash-merged with final head `bcdcec4cbae582b75401bd70fec7ee72505fd4bd`; merge commit and current `main` are `185efc303c74c8b346da1a77c9079b1382e100e9`. This supersedes the earlier instruction in this file to keep PR #990 open and refresh it. PR #990 is closed/merged and cannot be used as the open-PR target required by the guarded runner.
+
+**Exact-head and post-merge validation:**
+- All six required checks succeeded on PR #990's exact final head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check.
+- On merge SHA `185efc303c74c8b346da1a77c9079b1382e100e9`, Quality run #47573913552 passed all four jobs; Repository Baselines run #47573913645 passed Repository governance, Repository state and Generated documentation; Stepway brochure inventory run #47573913684 passed.
+- PR #994's write-back archive-path fix is included in main (merge SHA `22a0c02d8b040785a57113239d59f85b3eb85171`). The artifact is downloaded under `runner.temp`, outside the checkout; the clean-worktree guard remains strict.
+- The current workflow on main contains the TAR transport, manifest self-exclusion, checksum/path-parity validation, mode-preserving copy and temporary archive-path safeguards. Contract changes passed the six required checks on the final PR #990 head. A new plan run against the current workflow has not yet been performed.
+
+**Plan/apply history and authorization boundary:**
+- Plan run #47558466915 succeeded and produced artifact #15948543717. The artifact was verified at the time: 10 manifest-listed files, matching SHA-256 values, no symlinks or unexpected paths, TAR payload preserving modes; it represented 15 page-17 scalar proposals and 10 active page-19 availability proposals. It was generated for PR #990's then-open exact head/base and expires 2026-12-06T19:15:58Z.
+- Subsequent run #47562733568 also completed in `plan` mode; its write-back job was skipped.
+- Apply attempt #47564463954 completed source preparation but failed in the write-back step because the downloaded archive was placed inside the checkout, triggering the clean-worktree guard. It did not write master data or the PR branch. PR #994 corrected this workflow defect.
+- No successful `apply`/write-back run exists. No master CSV, source registry, `project/state.json` or generated report was changed by these plan/apply attempts.
+- The earlier approval was tied to the exact plan artifact/run #47558466915 and PR #990 context. Because PR #990 is now merged/closed and the runner requires an open PR whose base equals current main, that artifact cannot be applied through the current guarded workflow. Do not reuse the approval for a different PR, branch, or newly generated artifact. Do not dispatch `apply`.
+
+**Canonical data state:** `project/state.json` remains unchanged; the Stepway full-brochure source-to-master reconciliation package remains `planned`. Page-17 proposals (15 rows) and page-19 proposals (10 active rows; five USB-C candidates excluded) remain unapplied. PR #985 is stale/superseded and must not be used. The six required checks and branch protection are unchanged.
+
+**Next safe action:** create or identify a fresh, same-repository open PR based exactly on current main as a target for a new plan-only run. Before dispatching that run, obtain the Project Owner's explicit authorization for the new PR number and `operation=plan`, `confirm_apply=false`. Inspect the resulting artifact and source/importer evidence. Any later `apply` requires separate authorization for the exact fresh artifact and target PR. Never infer approval from a generic `kontynuuj`.
+
+
+## Verified Stepway plan run — 2026-12-06 (PR #995; no write-back)
+
+**Remote state at review:** `main` is `185efc303c74c8b346da1a77c9079b1382e100e9`. PR [#995](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/995) is open, same-repository, targets `main`, and at review has head `389e0e786efd817f4150c6bc922b89be8a497a2c` with base SHA equal to current main. It changes only this continuity document. All six required checks passed on that exact PR head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check.
+
+**Observed plan execution:** GitHub Actions run [#47579238168](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47579238168), workflow `Stepway Brochure Import Runner`, was dispatched from trusted `main` and completed successfully. Its staging job verified the open PR #995 and exact base, checked out immutable PR head `389e0e786efd817f4150c6bc922b89be8a497a2c`, verified the archived source and ran both page-17 import specs plus the page-19 availability importer in a disposable copy. The separate “Report validated plan without modifying the PR branch” job succeeded; the write-back job was skipped. No PR branch, main branch, master CSV, canonical state or source registry was changed by this run.
+
+**Inspected artifact:** artifact `stepway-brochure-import`, ID `15957721611`, 415,276 bytes, expires `2026-12-06T22:53:00Z`. The ZIP contains one TAR payload; the TAR contains exactly ten allowlisted files and a SHA-256 manifest. All ten manifest digests were independently verified. The staged CSVs contain the 15 page-17 proposals (IDs 8985–8999) and 10 active page-19 proposals (IDs 10400–10409). The five USB-C proposals (IDs 10410–10414) are excluded and remain unresolved. The artifact's canonical generated counters agree with the staged data: 2,056 tests; 48 master CSVs; 23,530 master rows; 8,983 configuration values; 238 scalar import specs; 472 ranges; 28 range import specs; 10,409 availability records; 417 attributes; 30 categories. Compared with main's pre-plan baseline, this represents +25 master rows (+15 values and +10 availability records). These are staging results only, not current main data.
+
+**Report and scope safeguards:** the regenerated existing-configuration missing-data report records zero eligible candidates after the staged additions. The Duster page-9 dimension report and MY26 cennik residual-coverage report remain `needs_review`; the plan did not falsely mark either current. Preserve the owner's existing page-17 historical-value and signature-mismatch decisions, page-19 gearbox-independence assumption for heated seats and Media Display, and the unresolved rear USB-C meaning. Preserve the page-13/page-18 roof-rail conflict and page-20 width ambiguity.
+
+**Canonical main state:** `project/state.json` on main remains updated 2026-11-30 with baseline 2,056 tests, 23,505 master rows, 8,968 configuration values and 10,399 availability records. The current page-20 package remains complete and the Stepway remaining brochure reconciliation package remains `planned`. The successful plan artifact does not change canonical state or complete the package.
+
+**Approval boundary:** no `operation=apply` was performed. A separate explicit Project Owner approval is required for `operation=apply` with `confirm_apply=true` on the exact current open PR and current base. The plan artifact is run-scoped and must not be treated as a reusable write-back authorization. A generic `kontynuuj` is not approval to apply or merge. PR #995 must remain unmerged until the owner separately approves that specific merge after all six checks pass on its final exact head. Do not change branch protection.
+
+**Next safe action:** retain PR #995 as the documentation checkpoint, refresh its six required checks after any checkpoint update, and wait for explicit approval before a new apply dispatch. Until then, continue only non-mutating residual source reconciliation that does not repeat completed page-17–20 work.
+
+
+## Verified Stepway plan rerun — 2026-12-06 (run #47587138815; no write-back)
+
+**Exact remote context:** PR #995 remains open, same-repository, targets `main`, and the reviewed PR head is `d62e8253ec73478f8ddf4ea987c0857b2ce99833`, based on main `185efc303c74c8b346da1a77c9079b1382e100e9`. All six required checks passed on that exact PR head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. No merge was performed.
+
+**Plan run:** GitHub Actions run [#47587138815](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47587138815) completed successfully. The source/base/PR identity validation and disposable-copy staging both passed; the report-only job passed; the write-back job was skipped. The workflow checked out the immutable PR head and did not modify the PR branch, main, master CSVs, source registry or canonical state.
+
+**Artifact:** [stepway-brochure-import #15960614314](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47587138815) (416,122 bytes; SHA-256 `cf82d6b38cce1deea2da22860bb00ec1408dd7065192f0ca83041db22bde36e8`) contains the ten-file TAR payload and verified manifest. It expires at `2026-12-07T00:20:31Z`; treat it as temporary evidence, not a durable repository source or reusable authorization.
+
+**Staged result only:** the disposable copy contains 15 page-17 scalar proposals (IDs 8985–8999) and 10 active page-19 availability proposals (IDs 10400–10409). The five rear-USB-C candidates (IDs 10410–10414) remain excluded/unresolved. Staged counters are 2,056 tests; 48 master CSVs; 23,530 rows; 8,983 configuration values; 238 scalar import specs; 472 ranges; 28 range import specs; 10,409 availability records; 417 attributes; 30 categories. These are not main-branch counters. The generated missing-data analysis reports zero eligible candidates after staging; this does not authorize or prove a live import.
+
+**Canonical main state remains unchanged:** `project/state.json` still records 2,056 tests, 23,505 rows, 8,968 configuration values and 10,399 availability records; the page-20 package remains complete and `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` remains `planned`. No state transition is justified by a plan artifact.
+
+**Approval boundary:** the earlier plan-only approval does not authorize `operation=apply`. A separate explicit Project Owner approval is required for an apply dispatch with `confirm_apply=true` against the exact current open PR/base. A generic `kontynuuj` is not approval to apply or merge. PR #995 remains unmerged; do not change branch protection.
+
+**Residual source findings retained:** page-12 February brochure colour names remain unresolved against later normalized colour names; page-13/page-18 roof-rail wording remains a source conflict; page-20 1853 mm width/mirror-state semantics remain unresolved. Reuse completed page-17–20 reviews and do not duplicate them.
+
+
+
+## Process-efficiency audit — 2026-12-06
+
+**Verified repository context**
+- Current `main`: `185efc303c74c8b346da1a77c9079b1382e100e9`.
+- PR [#995](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/995) is open, same-repository, targets `main`, is mergeable, and is three commits ahead / zero behind. Its current head is `5aa32cf4ae00dd8cf5eef010e9b56710fd9a6f7a`; its only changed path is `project/SESSION_CONTINUITY.md`.
+- All six required checks passed on that exact PR head. GitHub reported 28 check runs in total, including the required checks and auxiliary workflow jobs; ten PR-triggered workflow runs were associated with this documentation-only change. The release-publish job was skipped, not failed.
+- Stepway plan run [#47652672798](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47652672798) completed successfully in `plan` mode for PR #995 with `confirm_apply=false`. The report-impact gate passed and the write-back step was not performed. Artifact #15989176369 was produced with SHA-256 `9dddc904ce183cfbc7e8e5590a0458fa6226163e07d1b273479405650906c682`.
+- The disposable staging copy contained 15 proposed page-17 values and 10 active page-19 availability observations (+25 rows). These are staging results only. The canonical main baseline remains 23,505 master rows, 8,968 configuration values and 10,399 availability records; `project/state.json` correctly remains unchanged while no apply has occurred.
+
+**Diagnosis**
+1. The process is safe but heavier than necessary. The clearest measured overhead is CI fan-out: a one-file continuity-only PR caused 28 check runs across ten workflows, most of which are not part of the six required merge checks.
+2. The six required checks are healthy on the exact current PR head. The evidence does not indicate that slow progress is caused by recurring failures in the required quality gate.
+3. Plan runs are bound to an exact PR head/base and their artifacts are temporary. Re-running after a relevant head change is correct; repeating a plan without a changed input is avoidable.
+4. The apply workflow's fresh staging/revalidation is an intentional safety boundary. Do not remove it or reuse an artifact from a different run. Reduce wasted work by planning once per stable candidate head and inspecting that result before requesting a separate, exact apply authorization.
+5. Staging counters must never be copied into canonical state. The apparent difference between staged and main counts is expected until a separately authorized apply and subsequent reconciliation succeed.
+
+**Adopted efficiency rules**
+- Keep all six required checks and the existing `main` protection unchanged.
+- For future workflow maintenance, make non-required, product-specific reporting jobs conditional on relevant changed paths or inputs. Keep the six required check contexts reliably emitted on every PR; do not path-filter an entire required workflow in a way that leaves a required context missing or pending.
+- Prefer one coherent branch/PR per logical package. Put continuity updates with the package they describe where practical; avoid creating status-only PRs that trigger the full reporting matrix.
+- Reuse verified evidence and the latest checkpoint. Re-run only the checks invalidated by a changed candidate or required by the final exact-head gate.
+- Keep the guarded plan/apply separation. One plan per stable PR head; apply only after the owner separately authorizes the exact operation, PR and target. Never infer apply or merge permission from “kontynuuj”.
+- Use the currently selected GitHub-first execution mode. Do not require a local clone, terminal or Codex/Work.
+
+**Current boundary:** no apply, master-data write-back, state advancement, branch-protection change or merge was performed. PR #995 remains open and unmerged.
