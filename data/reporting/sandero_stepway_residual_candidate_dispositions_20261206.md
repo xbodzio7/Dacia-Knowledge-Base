@@ -5,12 +5,13 @@
 - Source: `PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf`
 - Source SHA-256: `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`
 - Candidate ledger: `data/reporting/official_dacia_pdf_candidate_ledger.json` (blob 5214f1323e2d3be2a2acde949145e13b9b8bb552)
+- Page-20 crosswalk: `data/reporting/sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126.json` (blob c7d58ce26f630b88012c798f40d6bfaba0fd873d)
 - Existing generic candidate review: `data/reporting/verified_pdf_candidate_ledger_review.json` (blob 4dc70a241f0a99f5ccd3cc3dcc8bb139b5217c88)
 - Source inventory: `data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json` (blob 21163fe7bfefc4da415318c44ee342fc5d2c3b6c)
 
 ## Coverage
 
-Exactly **413** unique candidate IDs are assigned once: pages 1–16 and 21. Pages 17–19 are reused from existing Stepway technical/equipment reviews; page 20 is excluded because its cargo/dimension reconciliation is complete. The earlier 440-candidate “new scope” included page 20's 27 candidates; after that package closed, the residual scope is 413, not 440.
+Exactly **414** unique candidate IDs are assigned once: pages 1–16, the single unresolved page-20 width candidate (1853 mm), and page 21. Pages 17–19 are reused from existing Stepway technical/equipment reviews. The earlier 440-candidate “new scope” included all 27 page-20 candidates; the completed crosswalk resolved/reused/excluded 26 of them, while DIM-004 keeps the 1853 mm mirror-state semantics open. The correct residual scope is therefore 414, not 413.
 
 | Page | Candidates | Decision | Disposition |
 |---:|---:|---|---|
@@ -32,6 +33,8 @@ Exactly **413** unique candidate IDs are assigned once: pages 1–16 and 21. Pag
 | 16 | 42 | `requires_entity_mapping` | Akcesoria i twierdzenia o pojemności/udźwigu (Aero Cargo Box 310 l, poprzeczki 80 kg). Brak dowodu kompatybilności i zastosowania do konfiguracji; nie mapować jako wyposażenia standardowego. |
 | 21 | 16 | `explicit_non_import` | Nota prawna, zastrzeżenia rynkowe i wydawnicze — nie są obserwacjami pojazdu. |
 
+| 20 | 1 | `requires_existing_evidence_reconciliation` | Candidate 1853 mm remains open under page-20 crosswalk finding DIM-004: 1784 mm overall_width conflicts with a source describing 1853/2012 mm as folded/unfolded mirror width. Do not import until the visual label and mirror state are verified. |
+
 ## Required semantic safeguards
 
 - Page 8: keep three standard YouClip mounts separate from two optional accessory mounts; no per-configuration numeric mapping.
@@ -40,10 +43,11 @@ Exactly **413** unique candidate IDs are assigned once: pages 1–16 and 21. Pag
 - Page 13: preserve the roof-rail wording conflict with the detailed page-18 matrix; do not import the summary wording.
 - Pages 14–15: reuse detailed page-18/19 evidence; do not infer missing matrix marks or collapse standard/package/option distinctions.
 - Page 16: keep accessory capacity statements as descriptive source claims; do not map accessory claims to standard vehicle attributes without compatibility/applicability evidence.
-- Pages 17–20: no duplicate work or imports in this residual report.
+- Page 20: only the 1853 mm candidate is retained as an explicit open reconciliation item; all other 26 page-20 candidates remain covered by the completed crosswalk, existing observations, cargo reconciliation or explicit exclusions.
+- Pages 17–19: no duplicate work or imports in this residual report.
 
 ## Interpretation
 
 This report provides a deterministic, candidate-ID-complete disposition layer by joining each exact ledger candidate to the existing generic review membership and applying the Stepway-specific page decisions from the source inventory and prior findings. “Closed non-import” means the candidate is intentionally retained as descriptive/legal/navigation evidence, not that every associated feature is absent from the vehicle. Deferred decisions remain deferred. No master data, import specification, package state or canonical counters are changed.
 
-The JSON sidecar contains all 413 exact candidate IDs, original extracted text, source page/line anchors, generic group membership, and the Stepway-specific decision/rationale. Use it as the machine-readable audit record.
+The JSON sidecar contains all 414 exact candidate IDs, original extracted text, source page/line anchors, generic group membership, and the Stepway-specific decision/rationale. Use it as the machine-readable audit record.
