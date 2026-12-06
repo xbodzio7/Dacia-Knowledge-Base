@@ -1071,3 +1071,20 @@ The MY26 cennik residual-coverage report explicitly spans Sandero/Sandero Stepwa
 **Approval boundary:** no `operation=apply` was performed. A separate explicit Project Owner approval is required for `operation=apply` with `confirm_apply=true` on the exact current open PR and current base. The plan artifact is run-scoped and must not be treated as a reusable write-back authorization. A generic `kontynuuj` is not approval to apply or merge. PR #995 must remain unmerged until the owner separately approves that specific merge after all six checks pass on its final exact head. Do not change branch protection.
 
 **Next safe action:** retain PR #995 as the documentation checkpoint, refresh its six required checks after any checkpoint update, and wait for explicit approval before a new apply dispatch. Until then, continue only non-mutating residual source reconciliation that does not repeat completed page-17–20 work.
+
+
+## Verified Stepway plan rerun — 2026-12-06 (run #47587138815; no write-back)
+
+**Exact remote context:** PR #995 remains open, same-repository, targets `main`, and the reviewed PR head is `d62e8253ec73478f8ddf4ea987c0857b2ce99833`, based on main `185efc303c74c8b346da1a77c9079b1382e100e9`. All six required checks passed on that exact PR head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. No merge was performed.
+
+**Plan run:** GitHub Actions run [#47587138815](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47587138815) completed successfully. The source/base/PR identity validation and disposable-copy staging both passed; the report-only job passed; the write-back job was skipped. The workflow checked out the immutable PR head and did not modify the PR branch, main, master CSVs, source registry or canonical state.
+
+**Artifact:** [stepway-brochure-import #15960614314](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47587138815) (416,122 bytes; SHA-256 `cf82d6b38cce1deea2da22860bb00ec1408dd7065192f0ca83041db22bde36e8`) contains the ten-file TAR payload and verified manifest. It expires at `2026-12-07T00:20:31Z`; treat it as temporary evidence, not a durable repository source or reusable authorization.
+
+**Staged result only:** the disposable copy contains 15 page-17 scalar proposals (IDs 8985–8999) and 10 active page-19 availability proposals (IDs 10400–10409). The five rear-USB-C candidates (IDs 10410–10414) remain excluded/unresolved. Staged counters are 2,056 tests; 48 master CSVs; 23,530 rows; 8,983 configuration values; 238 scalar import specs; 472 ranges; 28 range import specs; 10,409 availability records; 417 attributes; 30 categories. These are not main-branch counters. The generated missing-data analysis reports zero eligible candidates after staging; this does not authorize or prove a live import.
+
+**Canonical main state remains unchanged:** `project/state.json` still records 2,056 tests, 23,505 rows, 8,968 configuration values and 10,399 availability records; the page-20 package remains complete and `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` remains `planned`. No state transition is justified by a plan artifact.
+
+**Approval boundary:** the earlier plan-only approval does not authorize `operation=apply`. A separate explicit Project Owner approval is required for an apply dispatch with `confirm_apply=true` against the exact current open PR/base. A generic `kontynuuj` is not approval to apply or merge. PR #995 remains unmerged; do not change branch protection.
+
+**Residual source findings retained:** page-12 February brochure colour names remain unresolved against later normalized colour names; page-13/page-18 roof-rail wording remains a source conflict; page-20 1853 mm width/mirror-state semantics remain unresolved. Reuse completed page-17–20 reviews and do not duplicate them.
