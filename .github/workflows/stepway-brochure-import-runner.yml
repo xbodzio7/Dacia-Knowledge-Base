@@ -61,7 +61,7 @@ jobs:
             core.setOutput("branch", pr.head.ref);
             core.setOutput("head_sha", pr.head.sha);
             core.setOutput("base_sha", mainRef.object.sha);
-            core.notice(`Verified PR #${number}, branch ${pr.head.ref}, head ${pr.head.sha}, base ${mainRef.object.sha}, operation ${operation}.`);
+            core.notice(`Verified PR #${number}, branch ${pr.head.ref}, head ${pr.head.sha}, base ${mainRef.object.sha}.`);
 
       - name: Check out the verified immutable PR head without write credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
