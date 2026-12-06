@@ -45,7 +45,7 @@ The manual `workflow_dispatch` trigger remains available in all 14 workflows. Ch
 - `.github/workflows/quality.yml` is unchanged and retains unfiltered `pull_request` execution for Python 3.10, 3.13 and 3.14 plus the Windows package job.
 - `.github/workflows/repository-baselines.yml` is unchanged and retains unfiltered `pull_request` execution for generated documentation and canonical project-state checks.
 - No branch-protection rule, required status context, merge policy, data file, or source record is changed.
-- A new static contract test, `tests/test_reporting_workflow_path_filters.py`, verifies that all 14 optional workflows retain the same declared input paths and manual dispatch, and that the two required workflow files remain unfiltered.
+- The existing `tests/data_product_consumer_guide_checks.py` workflow-contract test was extended (without adding a new test case) to verify that all 14 optional workflows retain the same declared input paths and manual dispatch, and that the two required workflow files remain unfiltered.
 - The filters are deliberately conservative rather than model-specific: all data, tools and tests changes continue to trigger the optional workflows. Further narrowing requires a separately evidenced dependency graph and tests.
 
 ## GitHub path-filter limitation
@@ -55,3 +55,8 @@ GitHub evaluates at most the first 300 changed files for path-filtered workflow 
 ## Validation and release boundary
 
 This branch is not yet validated. The complete pull-request CI result must be checked on the final exact head. The change is successful only if the six required checks pass and the 14 optional workflows run for this branch (because it changes their workflow definitions and adds a test). Do not merge automatically. A successful CI run is evidence for the trigger-scope change, not authorization to change branch protection or publish a data product.
+
+
+## Validation-driven adjustment
+
+The first CI attempt exposed an avoidable repository-state issue: adding a standalone test module increased the discovered test count from the canonical 2,056 to 2,058, which correctly caused the generated state/documentation baselines to fail. The standalone module was removed. Its assertions were folded into the existing consumer-guide workflow test method, preserving the existing test count while retaining the path-filter regression guard. No generated baseline or canonical state file was hand-edited.
