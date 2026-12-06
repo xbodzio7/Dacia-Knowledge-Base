@@ -11,7 +11,7 @@
 
 ## Coverage
 
-Exactly **414** unique candidate IDs are assigned once: pages 1–16, the single unresolved page-20 width candidate (1853 mm), and page 21. Pages 17–19 are reused from existing Stepway technical/equipment reviews. The earlier 440-candidate “new scope” included all 27 page-20 candidates; the completed crosswalk resolved/reused/excluded 26 of them, while DIM-004 keeps the 1853 mm mirror-state semantics open. The correct residual scope is therefore 414, not 413.
+Exactly **414** unique candidate IDs are assigned once: pages 1–16, the single unresolved page-20 width candidate (1853 mm), and page 21. Pages 17–19 are reused from existing Stepway technical/equipment reviews. Page 20 is **partially included**, not wholly included or excluded: only the 1853 mm candidate is retained for deferred reconciliation; the other 26 page-20 candidates are already covered by the completed crosswalk, existing observations, cargo reconciliation or explicit exclusions. The earlier 440-candidate “new scope” included all 27 page-20 candidates; DIM-004 keeps the 1853 mm mirror-state semantics open. The correct residual scope is therefore 414, not 413.
 
 | Page | Candidates | Decision | Disposition |
 |---:|---:|---|---|
