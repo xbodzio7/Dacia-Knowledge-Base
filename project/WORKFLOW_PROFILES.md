@@ -1,5 +1,25 @@
 # Workflow Profiles
 
+# Current Project Owner-selected execution mode — 2026-12-06
+
+**Active mode:** GitHub-first. The remote repository is the source of truth; do not assume a local checkout exists or is synchronized.
+
+Until the Project Owner explicitly changes this choice:
+
+- Work directly against GitHub using the supported repository connection.
+- Do not use Git Bash, terminal commands, local repository synchronization, Work or Codex.
+- Do not switch execution profiles merely because a capability is unavailable. Continue independent, safe GitHub-native work and report only the operation that is genuinely blocked.
+- Do not write directly to protected `main`; use scoped branches and pull requests.
+- Do not modify `main` branch protection or any of its six required checks.
+- Preserve the exact required checks: `Python 3.10`, `Python 3.13`, `Python 3.14`, `Package workflow / Windows`, `Generated documentation / documentation-baseline --check`, and `Repository state / project-state --check`.
+- “Kontynuuj” means resume from the latest verified checkpoint and continue the already selected package. It does not authorize an import `apply` operation or a separately gated workflow dispatch.
+- The Project Owner's explicit instruction “jeśli PR będzie gotowy to go scal” authorizes merging a ready PR in this continuation workflow, but only after verifying the exact current head, all six required checks on that exact head, current-main freshness, clean mergeability and no unresolved technical blocker. This does not authorize bypassing checks or changing branch protection.
+- A previous PASS is invalidated by any new commit or head/base movement. Never merge from stale CI evidence.
+
+This section supersedes contradictory historical profile wording. Dormant profiles below are not permission to change the selected GitHub-first mode.
+
+---
+
 **Project:** Dacia Knowledge Base (DKB)  
 **Status:** Active  
 **Effective date:** 2026-08-11  
