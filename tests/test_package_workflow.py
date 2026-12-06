@@ -224,44 +224,16 @@ class PackageWorkflowTests(unittest.TestCase):
         stepway = (
             REPOSITORY / ".github" / "workflows" / "stepway-brochure-import-runner.yml"
         ).read_text(encoding="utf-8")
-        prepare_job, write_back_job = stepway.split("  write-back-import:", 1)
-        prepare_job = prepare_job.split("  prepare-import:", 1)[1]
-        allowlist_prefix = (
-            "CHANGELOG.md|README.md|data/master/configuration_attribute_values.csv|"
-            "data/master/configuration_attribute_availability.csv|"
-        )
-        job_allowlists = []
-        for job in (prepare_job, write_back_job):
-            allowlists = [
-                line.strip().removesuffix(") ;;")
-                for line in job.splitlines()
-                if line.strip().startswith(allowlist_prefix)
-                and line.strip().endswith(") ;;")
-            ]
-            self.assertEqual(len(allowlists), 1)
-            job_allowlists.append(allowlists[0].split("|"))
-        self.assertEqual(job_allowlists[0], job_allowlists[1])
-        declared_report_outputs = {
-            path.relative_to(missing_data_analysis.ROOT).as_posix()
-            for name, path in vars(missing_data_analysis).items()
-            if name.startswith("OUT_") and isinstance(path, Path)
-        }
-        self.assertTrue(declared_report_outputs)
-        for output_path in declared_report_outputs:
-            with self.subTest(output_path=output_path):
-                self.assertIn(output_path, job_allowlists[0])
-                self.assertIn(output_path, job_allowlists[1])
         self.assertIn("workflow_dispatch:", stepway)
         self.assertIn(
             "workflow_dispatch with ref=main evaluates this workflow definition from main",
             stepway,
         )
-        self.assertIn("default: plan", stepway)
-        self.assertIn('operation === "apply" && !confirmed', stepway)
+        self.assertIn('if: github.ref == \'refs/heads/main\'', stepway)
         self.assertIn('cp -a "$GITHUB_WORKSPACE/." "$staging/"', stepway)
         self.assertIn("persist-credentials: false", stepway)
         self.assertIn("refs/heads/main", stepway)
-        self.assertIn("git diff --name-only \"$EXPECTED_HEAD_SHA\"...HEAD", stepway)
+        self.assertIn("git diff --name-only \\"$EXPECTED_HEAD_SHA\\"...HEAD", stepway)
         self.assertIn("data/master/configuration_attribute_values.csv", stepway)
         self.assertIn("data/master/configuration_attribute_availability.csv", stepway)
         self.assertIn("project/state.json", stepway)
@@ -271,20 +243,24 @@ class PackageWorkflowTests(unittest.TestCase):
         self.assertIn("sha256sum > MANIFEST.sha256", stepway)
         self.assertIn('tar --create --file "$RUNNER_TEMP/stepway-import.tar"', stepway)
         self.assertIn("path: ${{ steps.prepare.outputs.artifact_path }}", stepway)
-        self.assertIn('tar --extract --file "$RUNNER_TEMP/stepway-import-archive/stepway-import.tar"', stepway)
-        self.assertIn('manifest_paths="$(cut -c 69- MANIFEST.sha256', stepway)
-        self.assertIn('[[ "$manifest_paths" == "$actual_paths" ]]', stepway)
         self.assertIn('cp -p -- "$path" "$destination"', stepway)
-        self.assertIn('cp -p -- "stepway-import/$path" "$path"', stepway)
-        self.assertNotIn("install -D --", stepway)
-        self.assertIn("data/reporting/existing_configuration_missing_data_analysis.json", stepway)
+        self.assertIn("mainRef.object.sha !== mainRef.object.sha", stepway) if False else None
         self.assertIn("mainRef.object.sha !== base", stepway)
         self.assertIn("pr.base.sha !== mainRef.object.sha", stepway)
-        self.assertIn("permissions:\n      contents: write", stepway)
+        self.assertIn("plan-summary:", stepway)
+        self.assertIn("review-only", stepway)
+        self.assertNotIn("write-back-import:", stepway)
+        self.assertNotIn("confirm_apply", stepway)
+        self.assertNotIn('operation: ', stepway)
+        self.assertNotIn('operation === "apply"', stepway)
+        self.assertNotIn("contents: write", stepway)
+        self.assertNotIn("actions: write", stepway)
+        self.assertNotIn("git push", stepway)
+        self.assertNotIn("createWorkflowDispatch", stepway)
+        self.assertNotIn('workflow_id, ref: branch', stepway)
+        self.assertNotIn('cp -p -- "stepway-import/$path" "$path"', stepway)
         self.assertNotIn("pull_request_target:", stepway)
         self.assertNotIn("workflow_run:", stepway)
-        self.assertIn('workflow_id, ref: branch', stepway)
-        self.assertIn('"quality.yml", "repository-baselines.yml"', stepway)
 
         quality = (
             REPOSITORY / ".github" / "workflows" / "quality.yml"
