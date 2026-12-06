@@ -118,10 +118,10 @@ class DataProductConsumerGuideChecks(unittest.TestCase):
                 candidate = (
                     REPOSITORY / ".github" / "workflows" / filename
                 ).read_text(encoding="utf-8")
-                self.assertIn("  pull_request:\\n    paths:\\n", candidate)
+                self.assertIn("  pull_request:\n    paths:\n", candidate)
                 self.assertNotIn("paths-ignore:", candidate)
                 for expected in expected_paths:
-                    self.assertIn(f"      - {expected}\\n", candidate)
+                    self.assertIn(f"      - {expected}\n", candidate)
                 self.assertIn("  workflow_dispatch:", candidate)
 
         for filename in ("quality.yml", "repository-baselines.yml"):
@@ -129,10 +129,10 @@ class DataProductConsumerGuideChecks(unittest.TestCase):
                 required = (
                     REPOSITORY / ".github" / "workflows" / filename
                 ).read_text(encoding="utf-8")
-                self.assertIn("  pull_request:\\n", required)
+                self.assertIn("  pull_request:\n", required)
                 self.assertNotRegex(
                     required,
-                    r"(?m)^  pull_request:\\n(?:    .+\\n|      .+\\n)*?    paths:",
+                    r"(?m)^  pull_request:\n(?:    .+\n|      .+\n)*?    paths:",
                 )
 
 
