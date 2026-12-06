@@ -95,3 +95,16 @@ The manifest emits `unexpected_control_characters` warnings on all 21 pages. Ins
 **Operational disposition:** the OCR workflow is validated as an executable pipeline on the real PDF. Semantic/visual validation of OCR as a reliable standalone transcription is not passed. OCR remains a secondary search aid only; native PDF text extraction and rendered source pages remain the evidence basis. Do not import data directly from OCR text. For pages 12–20, use the page PNG plus native extraction, preserve unresolved ambiguities, and review table cells/footnotes visually before creating observations. This review does not itself reconcile pages 1–16 and 21 to master data or close the Stepway brochure package.
 
 **Follow-up safeguard:** add a test/manifest rule that differentiates expected U+000C page delimiters from unexpected C0 control characters, retaining raw outputs and per-page counts. Treat low OCR-to-extraction character ratios as review signals, not pass/fail accuracy scores. The current run demonstrates that character volume alone cannot certify table transcription.
+
+
+## Split candidate and publication workflow — 2026-12-07
+
+The release lifecycle is separated into two explicit manual stages:
+
+1. `.github/workflows/data-product-release.yml` is the candidate-only workflow. A pull-request run validates the workflow contract with the existing `0.0.0` test version. A manual run from `main` builds two independent candidates, verifies both, compares all candidate assets byte-for-byte, materializes and verifies both offline workspaces, and uploads only the verified candidate. The artifact retention is 30 days. This workflow has `contents: read` and must never create a tag or GitHub Release.
+2. `.github/workflows/publish-approved-data-product.yml` is the separate publication workflow. It requires the exact version, source commit SHA, candidate workflow run ID and artifact ID. It refuses publication unless the candidate run is a successful `workflow_dispatch` of the candidate-only workflow from `main`, the artifact ID/name is present and unexpired in that run, and the supplied source SHA is still the current `main` SHA. It downloads the exact artifact ID, checks out the exact source SHA, verifies version, manifest and checksums, rejects an existing tag/release, and only then publishes the three canonical assets.
+3. The Project Owner must inspect and accept the exact candidate before manually dispatching the publisher. A successful candidate build is not publication approval. No workflow in this lifecycle publishes as a side effect of candidate generation.
+
+Both workflows use pinned action commit SHAs. The six required branch-protection checks and `main` protection are unchanged. A PR contract test protects the no-publish candidate boundary and exact-artifact publisher preconditions.
+
+**Operational boundary:** this source change does not dispatch either workflow, build `1.21.0`, approve an artifact, or publish a release.
