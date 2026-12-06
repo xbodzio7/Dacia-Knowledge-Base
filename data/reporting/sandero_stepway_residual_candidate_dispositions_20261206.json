@@ -37,16 +37,18 @@
       14,
       15,
       16,
-      20,
       21
     ],
     "excluded_pages": [
       17,
       18,
-      19,
+      19
+    ],
+    "excluded_reason": "Pages 17–19 are covered by existing Stepway technical/equipment reviews and are excluded from repeated work. Page 20 is only partially included as stated above; its other 26 candidates are already covered by prior evidence.",
+    "partially_included_pages": [
       20
     ],
-    "excluded_reason": "Pages 17–19 are covered by existing Stepway technical/equipment reviews; page 20 is included only for the unresolved 1853 mm width candidate. Other page-20 candidates are covered by the completed cargo/dimension crosswalk, existing observations, or explicit exclusions."
+    "partially_included_page_rule": "Only the unresolved 1853 mm width candidate on page 20 is included for deferred reconciliation; the other 26 page-20 candidates are excluded from this residual report because they are already covered by the completed crosswalk, existing observations, cargo reconciliation or explicit exclusions."
   },
   "policy": {
     "every_candidate_assigned_exactly_once": true,
