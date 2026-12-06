@@ -2,10 +2,21 @@ name: Jogger Hybrid 155 Automatic Reporting
 
 on:
   pull_request:
-    paths-ignore:
-      - project/state.json
-      - project/STATE_SUMMARY.md
-      - project/reviews/**
+    paths:
+      - ".github/workflows/**"
+      - ".github/actions/**"
+      - "assets/**"
+      - "data/**"
+      - "project/guides/**"
+      - "project/sources/**"
+      - "tests/**"
+      - "tools/**"
+      - "README.md"
+      - "CHANGELOG.md"
+      - "requirements*.txt"
+      - "pyproject.toml"
+      - "setup.cfg"
+      - "tox.ini"
   workflow_dispatch:
 
 permissions:

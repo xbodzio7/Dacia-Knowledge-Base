@@ -81,6 +81,60 @@ class DataProductConsumerGuideChecks(unittest.TestCase):
         self.assertIn("contents: read", workflow)
         self.assertNotIn("contents: write", workflow)
 
+        expected_paths = (
+            '".github/workflows/**"',
+            '".github/actions/**"',
+            '"assets/**"',
+            '"data/**"',
+            '"project/guides/**"',
+            '"project/sources/**"',
+            '"tests/**"',
+            '"tools/**"',
+            '"README.md"',
+            '"CHANGELOG.md"',
+            '"requirements*.txt"',
+            '"pyproject.toml"',
+            '"setup.cfg"',
+            '"tox.ini"',
+        )
+        reporting_workflows = (
+            "jogger-hybrid155-automatic-reporting.yml",
+            "sandero-stepway-ecog120-automatic-reporting.yml",
+            "jogger-ecog120-automatic-reporting.yml",
+            "jogger-tce110-manual-reporting.yml",
+            "jogger-ecog120-manual-reporting.yml",
+            "sandero-ecog120-manual-reporting.yml",
+            "configuration-selection-export.yml",
+            "configuration-comparison-html.yml",
+            "configuration-comparison-bundle.yml",
+            "configuration-comparison-workbook.yml",
+            "configuration-shortlist.yml",
+            "configuration-shortlist-html.yml",
+            "data-product-release.yml",
+            "data-product-release-download.yml",
+        )
+        for filename in reporting_workflows:
+            with self.subTest(workflow=filename):
+                candidate = (
+                    REPOSITORY / ".github" / "workflows" / filename
+                ).read_text(encoding="utf-8")
+                self.assertIn("  pull_request:\n    paths:\n", candidate)
+                self.assertNotIn("paths-ignore:", candidate)
+                for expected in expected_paths:
+                    self.assertIn(f"      - {expected}\n", candidate)
+                self.assertIn("  workflow_dispatch:", candidate)
+
+        for filename in ("quality.yml", "repository-baselines.yml"):
+            with self.subTest(required_workflow=filename):
+                required = (
+                    REPOSITORY / ".github" / "workflows" / filename
+                ).read_text(encoding="utf-8")
+                self.assertIn("  pull_request:\n", required)
+                self.assertNotRegex(
+                    required,
+                    r"(?m)^  pull_request:\n(?:    .+\n|      .+\n)*?    paths:",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

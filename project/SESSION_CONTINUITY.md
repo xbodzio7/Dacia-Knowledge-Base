@@ -1031,3 +1031,21 @@ Regression assertions were added to the existing workflow contract test. These s
 The Duster page-9 dimension report is explicitly scoped to 16 Duster MY26 configurations and exterior dimensions. Its broad provenance input includes the shared configuration_attribute_values.csv, so Stepway rows trigger a file-level impact match, but they do not change any Duster configuration or Duster dimension observation. Its existing needs_review status is preserved; do not mark it current or regenerate it solely because the shared CSV changed.
 
 The MY26 cennik residual-coverage report explicitly spans Sandero/Sandero Stepway and includes technical and equipment observations among its scope. The Stepway additions therefore intersect its subject matter. The report already has needs_review status and contains unresolved findings; keep that status and its historical outputs unchanged until a focused reassessment is performed. The report-impact engine treats both statuses as reviewable and therefore allows the plan to complete without falsely claiming that either report was refreshed.
+
+## CI reporting trigger-scope reduction — 2026-12-06
+
+**Dedicated PR:** [#996](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/996)  
+**Branch:** `ci/selective-reporting-workflow-triggers-20261206`  
+**Base SHA:** `185efc303c74c8b346da1a77c9079b1382e100e9`  
+**Head before final checkpoint update:** `b533799439f9076ffa8d153bd3fe8cda0c86856a`.
+
+The PR replaces broad pull-request `paths-ignore` behavior with a conservative positive input-path scope in 14 optional workflows: six model reports, six shortlist/comparison workflows and two data-product workflows. The shared path set covers workflow definitions/local actions, `data/`, `tools/`, `tests/`, `assets/`, `project/sources/`, `project/guides/`, README/CHANGELOG and Python environment configuration files. Manual `workflow_dispatch` remains available.
+
+Dependency review found that report generation reads shared master data and report specs; browser shortlist generation additionally reads the model-media source registry, assets and shared JavaScript/CSS; release/download tests inspect the consumer guide, README and workflow definitions. The existing `tests/data_product_consumer_guide_checks.py` contract test was extended in-place; no new test case or test module was added, so the canonical test count is preserved. The detailed evidence and the GitHub 300-changed-file path-filter caveat are recorded in `project/reviews/reporting-workflow-trigger-scope-audit-20261206.md`.
+
+**Required checks remain unfiltered:** `.github/workflows/quality.yml` and `.github/workflows/repository-baselines.yml` were not changed. No branch protection, required context, master data, source registry or release publication was changed. PR #996 is open and unmerged; exact-head CI validation is pending. Do not merge automatically.
+
+**Next action:** inspect the final PR diff and exact-head workflow runs. Confirm that the 14 optional workflows execute for the workflow/test changes and that all six required checks pass on the final exact head. If the static contract or any workflow fails, repair only within this PR's scope and revalidate the new exact head. Preserve PR #995 as the separate documentation-only PR; do not merge either PR without explicit owner approval.
+
+ 
+The initial CI run on the earlier head failed both repository-baseline jobs because a separate new test module increased the live test count by two (2,058 vs canonical 2,056), which also made generated documentation baseline blocks stale. This was diagnosed from the exact job logs. The new test module was deleted and its path-filter assertions were integrated into an existing test method, preserving the canonical test count. The earlier failed run is historical and does not validate the revised head; all checks must be evaluated again on the final SHA.
