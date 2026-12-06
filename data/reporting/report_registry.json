@@ -182,13 +182,14 @@
       "json_path": "data/reporting/sandero_stepway_residual_candidate_dispositions_20261206.json",
       "markdown_path": "data/reporting/sandero_stepway_residual_candidate_dispositions_20261206.md",
       "legacy": true,
-      "depends_on": [],
+      "depends_on": [
+        "sandero_stepway_full_brochure_inventory_review_20261126",
+        "sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126"
+      ],
       "depends_on_paths": [
         "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
         "data/reporting/official_dacia_pdf_candidate_ledger.json",
-        "data/reporting/verified_pdf_candidate_ledger_review.json",
-        "data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json",
-        "data/reporting/sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126.json"
+        "data/reporting/verified_pdf_candidate_ledger_review.json"
       ]
     },
     {
