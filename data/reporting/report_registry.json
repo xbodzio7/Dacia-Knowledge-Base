@@ -176,6 +176,41 @@
         "data/reporting/*_source_gap_review.json"
       ],
       "metadata_path": "data/reporting/existing_configuration_missing_data_analysis.metadata.json"
+    },
+    {
+      "report_id": "sandero_stepway_residual_candidate_dispositions_20261206",
+      "json_path": "data/reporting/sandero_stepway_residual_candidate_dispositions_20261206.json",
+      "markdown_path": "data/reporting/sandero_stepway_residual_candidate_dispositions_20261206.md",
+      "legacy": true,
+      "depends_on": [
+        "sandero_stepway_full_brochure_inventory_review_20261126",
+        "sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126"
+      ],
+      "depends_on_paths": [
+        "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
+        "data/reporting/official_dacia_pdf_candidate_ledger.json",
+        "data/reporting/verified_pdf_candidate_ledger_review.json"
+      ]
+    },
+    {
+      "report_id": "sandero_stepway_brochure_residual_entity_mapping_triage_20261206",
+      "json_path": "data/reporting/sandero_stepway_brochure_residual_entity_mapping_triage_20261206.json",
+      "markdown_path": "data/reporting/sandero_stepway_brochure_residual_entity_mapping_triage_20261206.md",
+      "legacy": true,
+      "depends_on": [
+        "sandero_stepway_residual_candidate_dispositions_20261206"
+      ],
+      "depends_on_paths": [
+        "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
+        "data/reporting/official_sandero_stepway_accessory_price_catalog_extract_20260806.json",
+        "data/reporting/sandero_stepway_colour_capture_access_review_20260806.json",
+        "data/reporting/sandero_stepway_exact_default_colour_choice_capture_20260806.json",
+        "data/reporting/catalogue_gap_002_sandero_stepway_exact_colour_capture_20260916_batch_006.json",
+        "data/reporting/catalogue_gap_002_sandero_stepway_exact_colour_capture_20260916_batch_007.json",
+        "data/master/attributes.csv",
+        "data/master/configuration_attribute_values.csv",
+        "project/sources/sandero_stepway_price_my26_20261102_import_spec.json"
+      ]
     }
   ]
 }
