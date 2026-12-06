@@ -32,11 +32,11 @@ class DataProductReleaseContractTests(unittest.TestCase):
         text = (
             REPOSITORY / ".github" / "workflows" / "data-product-release.yml"
         ).read_text(encoding="utf-8")
-        self.assertIn("  pull_request:\\n", text)
-        self.assertIn("  workflow_dispatch:\\n", text)
-        self.assertNotIn("\\n  push:\\n", text)
-        self.assertNotIn("\\n  schedule:\\n", text)
-        self.assertIn("permissions:\\n  contents: read\\n", text)
+        self.assertIn("  pull_request:\n", text)
+        self.assertIn("  workflow_dispatch:\n", text)
+        self.assertNotIn("\n  push:\n", text)
+        self.assertNotIn("\n  schedule:\n", text)
+        self.assertIn("permissions:\n  contents: read\n", text)
         self.assertIn(
             "if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'",
             text,
