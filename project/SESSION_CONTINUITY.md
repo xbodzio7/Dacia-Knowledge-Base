@@ -1049,3 +1049,23 @@ Dependency review found that report generation reads shared master data and repo
 
  
 The initial CI run on the earlier head failed both repository-baseline jobs because a separate new test module increased the live test count by two (2,058 vs canonical 2,056), which also made generated documentation baseline blocks stale. This was diagnosed from the exact job logs. The new test module was deleted and its path-filter assertions were integrated into an existing test method, preserving the canonical test count. The earlier failed run is historical and does not validate the revised head; all checks must be evaluated again on the final SHA.
+
+
+## Latest durable checkpoint — 2026-12-06 (PR #997)
+
+**Verified main SHA:** `bb61c1cabefdaccd0a28c7d6bb528b8b88fda632` (base SHA of PR #997 at creation; re-read from PR metadata).
+
+**Current continuation:** Sandero Stepway residual brochure candidate dispositions are recorded in open PR [#997](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/997).
+- Branch: `docs/stepway-residual-candidate-dispositions-20261206`
+- Latest verified PR head at checkpoint creation: `0bf510f35635e6ae8a3361f99a281172dcb97b35`
+- Base: `main` at `bb61c1cabefdaccd0a28c7d6bb528b8b88fda632`
+- Report files: `data/reporting/sandero_stepway_residual_candidate_dispositions_20261206.json` and `.md`.
+- The report assigns exactly 413 unique residual candidate IDs from pages 1–16 and 21. The earlier 440-candidate inventory scope included page 20's 27 candidates; page 20 has since been closed, so 413 is the correct remaining count. Pages 17–19 are reused from existing reviews.
+- The report joins exact candidate IDs and extracted text to the generic review groups and adds Stepway-specific page decisions. It is a candidate disposition record, not an import authorization.
+- Key safeguards: preserve the page-13/page-18 roof-rail conflict; keep Media Control, Media Display and Media Nav Live distinct; preserve the page-15/page-19 Media Nav Live conflict; do not normalize paint names or infer surcharges; do not turn YouClip accessory mounts or page-16 accessory capacity claims into per-configuration standard attributes.
+- No master data, import specs, `state.json`, or canonical counters were changed.
+- GitHub PR metadata was re-read after creation: PR open, unmerged, mergeable=true. No workflow runs were returned for the exact head by the commit-run lookup at the time of this checkpoint; do not claim CI validation. Check PR checks on the current exact head before any merge consideration.
+
+**Next action:** inspect exact-head checks and review the candidate disposition report for correctness. Do not merge automatically. Do not mark the canonical Stepway package complete until remaining deferred source evidence and package closure criteria are satisfied.
+
+Execution constraints remain unchanged: GitHub-first only; no local sync, terminal, Work/Codex or TinyFish; do not modify branch protection or required checks.
