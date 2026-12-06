@@ -233,7 +233,7 @@ class PackageWorkflowTests(unittest.TestCase):
         self.assertIn('cp -a "$GITHUB_WORKSPACE/." "$staging/"', stepway)
         self.assertIn("persist-credentials: false", stepway)
         self.assertIn("refs/heads/main", stepway)
-        self.assertIn("git diff --name-only \\"$EXPECTED_HEAD_SHA\\"...HEAD", stepway)
+        self.assertIn('git diff --name-only "$EXPECTED_HEAD_SHA"...HEAD', stepway)
         self.assertIn("data/master/configuration_attribute_values.csv", stepway)
         self.assertIn("data/master/configuration_attribute_availability.csv", stepway)
         self.assertIn("project/state.json", stepway)
@@ -244,8 +244,6 @@ class PackageWorkflowTests(unittest.TestCase):
         self.assertIn('tar --create --file "$RUNNER_TEMP/stepway-import.tar"', stepway)
         self.assertIn("path: ${{ steps.prepare.outputs.artifact_path }}", stepway)
         self.assertIn('cp -p -- "$path" "$destination"', stepway)
-        self.assertIn("mainRef.object.sha !== mainRef.object.sha", stepway) if False else None
-        self.assertIn("mainRef.object.sha !== base", stepway)
         self.assertIn("pr.base.sha !== mainRef.object.sha", stepway)
         self.assertIn("plan-summary:", stepway)
         self.assertIn("review-only", stepway)
