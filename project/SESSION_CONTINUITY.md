@@ -1088,3 +1088,31 @@ The MY26 cennik residual-coverage report explicitly spans Sandero/Sandero Stepwa
 **Approval boundary:** the earlier plan-only approval does not authorize `operation=apply`. A separate explicit Project Owner approval is required for an apply dispatch with `confirm_apply=true` against the exact current open PR/base. A generic `kontynuuj` is not approval to apply or merge. PR #995 remains unmerged; do not change branch protection.
 
 **Residual source findings retained:** page-12 February brochure colour names remain unresolved against later normalized colour names; page-13/page-18 roof-rail wording remains a source conflict; page-20 1853 mm width/mirror-state semantics remain unresolved. Reuse completed page-17–20 reviews and do not duplicate them.
+
+
+
+## Process-efficiency audit — 2026-12-06
+
+**Verified repository context**
+- Current `main`: `185efc303c74c8b346da1a77c9079b1382e100e9`.
+- PR [#995](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/995) is open, same-repository, targets `main`, is mergeable, and is three commits ahead / zero behind. Its current head is `5aa32cf4ae00dd8cf5eef010e9b56710fd9a6f7a`; its only changed path is `project/SESSION_CONTINUITY.md`.
+- All six required checks passed on that exact PR head. GitHub reported 28 check runs in total, including the required checks and auxiliary workflow jobs; ten PR-triggered workflow runs were associated with this documentation-only change. The release-publish job was skipped, not failed.
+- Stepway plan run [#47652672798](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47652672798) completed successfully in `plan` mode for PR #995 with `confirm_apply=false`. The report-impact gate passed and the write-back step was not performed. Artifact #15989176369 was produced with SHA-256 `9dddc904ce183cfbc7e8e5590a0458fa6226163e07d1b273479405650906c682`.
+- The disposable staging copy contained 15 proposed page-17 values and 10 active page-19 availability observations (+25 rows). These are staging results only. The canonical main baseline remains 23,505 master rows, 8,968 configuration values and 10,399 availability records; `project/state.json` correctly remains unchanged while no apply has occurred.
+
+**Diagnosis**
+1. The process is safe but heavier than necessary. The clearest measured overhead is CI fan-out: a one-file continuity-only PR caused 28 check runs across ten workflows, most of which are not part of the six required merge checks.
+2. The six required checks are healthy on the exact current PR head. The evidence does not indicate that slow progress is caused by recurring failures in the required quality gate.
+3. Plan runs are bound to an exact PR head/base and their artifacts are temporary. Re-running after a relevant head change is correct; repeating a plan without a changed input is avoidable.
+4. The apply workflow's fresh staging/revalidation is an intentional safety boundary. Do not remove it or reuse an artifact from a different run. Reduce wasted work by planning once per stable candidate head and inspecting that result before requesting a separate, exact apply authorization.
+5. Staging counters must never be copied into canonical state. The apparent difference between staged and main counts is expected until a separately authorized apply and subsequent reconciliation succeed.
+
+**Adopted efficiency rules**
+- Keep all six required checks and the existing `main` protection unchanged.
+- For future workflow maintenance, make non-required, product-specific reporting jobs conditional on relevant changed paths or inputs. Keep the six required check contexts reliably emitted on every PR; do not path-filter an entire required workflow in a way that leaves a required context missing or pending.
+- Prefer one coherent branch/PR per logical package. Put continuity updates with the package they describe where practical; avoid creating status-only PRs that trigger the full reporting matrix.
+- Reuse verified evidence and the latest checkpoint. Re-run only the checks invalidated by a changed candidate or required by the final exact-head gate.
+- Keep the guarded plan/apply separation. One plan per stable PR head; apply only after the owner separately authorizes the exact operation, PR and target. Never infer apply or merge permission from “kontynuuj”.
+- Use the currently selected GitHub-first execution mode. Do not require a local clone, terminal or Codex/Work.
+
+**Current boundary:** no apply, master-data write-back, state advancement, branch-protection change or merge was performed. PR #995 remains open and unmerged.
