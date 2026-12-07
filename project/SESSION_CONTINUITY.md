@@ -1215,3 +1215,24 @@ Execution constraints remain unchanged: GitHub-first only; no local sync, termin
 **Next action:** after this documentation PR is validated and merged, refresh the legacy Stepway residual reports' provenance through the canonical report workflow when permitted, then reconcile the existing 414-candidate queue against current master data without repeating completed page-17–20 work. Do not use the historical `existing_configuration_missing_data_analysis` as a live all-model inventory until its declared scope and inputs are refreshed by its canonical generator.
 
 **Execution boundaries:** GitHub-first; no local sync, terminal, Git Bash, Work/Codex or TinyFish. Preserve all six required checks and `main` protection. No automatic merge; require explicit Project Owner approval for this specific PR.
+
+
+
+## Latest durable checkpoint — 2026-12-07 (post-merge PR #1008)
+
+**Verified repository:** `xbodzio7/Dacia-Knowledge-Base`; default branch `main`; verified SHA `d2aaa9a8b0c43badbd3b3d40b7259c6bcead2b40`. PR #1008 was squash-merged; its merge commit is the current main SHA. The repository-scoped open-PR query returned no open PRs at checkpoint time.
+
+**Post-merge validation on exact main SHA `d2aaa9a8b0c43badbd3b3d40b7259c6bcead2b40`:**
+- Quality run [#47920508436](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47920508436): completed successfully. Python 3.10, Python 3.13, Python 3.14 and Package workflow / Windows all passed. The Python 3.13 job records 2,056 unit tests plus successful orchestration and reusable PDF-analysis contract tests; these are CI results, not local execution.
+- Repository Baselines run [#47920508332](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47920508332): completed successfully. Generated documentation / documentation-baseline --check, Repository state / project-state --check and Repository governance / main workflow integrity all passed.
+- Sandero Stepway brochure inventory run [#47920508268](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47920508268): completed successfully. The inventory job verified PDF integrity, extracted all 21 pages and uploaded its text/candidate-ledger/rendered-page artifact. This is workflow evidence only; no human visual/semantic review of the artifact is claimed.
+
+**Canonical package state (re-read from main):** `project/state.json` remains unchanged and records phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` is complete; next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` is planned. The file still records `updated_on: 2026-11-30` and baseline counters of 2,056 tests / 23,505 rows; do not present these as freshly recomputed from the December 7 merge. Do not change the selector without the canonical transition workflow.
+
+**Merged documentation delivery:** PR #1008 added `project/DATA_COMPLETION_ACCELERATION.md` and linked it from `project/START_HERE.md` and `project/ACCELERATED_MILESTONE_CLOSURE.md`. It formalizes reuse of existing reports, freshness/scope checks, candidate dispositions and logical batching. It did not change master data, import specifications, source files, workflow definitions, branch protection or required checks.
+
+**Stepway residual evidence boundary:** the 414-candidate disposition remains 180 descriptive non-import, 39 explicit non-import, 54 entity-mapping and 141 existing-evidence reconciliation candidates. The two registered residual reports remain `legacy: true` because mandatory `report_metadata` provenance is absent; treat them as navigation/history aids, not fresh evidence or proof of completed source-to-master reconciliation.
+
+**Active blocker and next action:** PDF/data-analysis execution remains restricted by `project/ANALYSIS_EXECUTION_FALLBACK.md`. Do not inspect PDF/ZIP artifact contents through another executor, dispatch the Stepway importer, or apply imports. Continue only safe GitHub text review and documentation. Resume the planned Sandero Stepway residual reconciliation only when an explicitly permitted PDF visual-review/data-analysis capability is available; then refresh legacy report provenance through the canonical workflow and reconcile the existing 414-candidate queue without repeating completed page-17–20 work.
+
+**Execution and merge constraints:** GitHub-first only; no local sync, terminal, Git Bash, Work/Codex or TinyFish. Preserve all six required checks and `main` protection. No import, workflow dispatch, release publication, tag creation or data change was performed. Any future PR requires explicit Project Owner approval for that specific merge after exact-head six-check PASS, current base and clean mergeability.
