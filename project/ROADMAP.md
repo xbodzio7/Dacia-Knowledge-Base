@@ -173,6 +173,20 @@ Pakiet Spring z 1 sierpnia 2026 r. świadomie wyprzedził planowany import lakie
 - dalsze wyposażenie wersji i konfiguracji,
 - rozszerzanie pokrycia źródłami.
 
+
+## Canonical parameter names and cross-model normalization — deferred until after v1.21.0
+
+- [ ] **Jogger completeness review:** investigate the many product-interface values shown as "brak wpisu w bazie" and determine, for each affected parameter/configuration, whether the source data is genuinely absent, not yet imported, stored under another attribute, or hidden by a naming/mapping mismatch. Do not fill gaps by inference.
+- [ ] **Canonical attribute identity:** define and use one stable canonical identifier for each semantically identical parameter across all model families, independent of the displayed Polish or English label.
+- [ ] **Multilingual labels and aliases:** maintain Polish and English display labels, plus verified historical/source synonyms, as aliases of the canonical attribute instead of creating separate attributes solely because wording or language differs.
+- [ ] **Duplicate detection and consolidation:** identify parameters duplicated under similar names and consolidate only when their meaning, unit, measurement basis, scope and applicability are demonstrably equivalent. Preserve distinct attributes where those semantics differ.
+- [ ] **Evidence-backed mapping:** document every alias-to-canonical mapping with its rationale and source/context; ambiguous cases must remain explicitly unresolved rather than being merged speculatively.
+- [ ] **Cross-model audit:** audit Jogger first, then compare the affected attribute vocabulary and mappings across all supported models so that the same concept is represented consistently without losing model-specific distinctions.
+- [ ] **Data and interface migration:** update canonical metadata, source mappings, reports, filters, comparisons and exports consistently; preserve existing observations and provenance, and ensure legacy labels remain understandable where needed.
+- [ ] **Quality safeguards:** add automated checks for duplicate canonical identities, unmapped aliases, conflicting labels/units, accidental semantic merges, and misleading "brak wpisu w bazie" states; add regression tests for completeness and cross-model consistency.
+
+**Release boundary:** this is a data-model and product-quality workstream for a version after data-products-v1.21.0. Do not modify the existing v1.21.0 candidate, its data snapshot, or its release assets. Begin only after the v1.21.0 release decision, with a reviewed mapping proposal and source-backed migration plan.
+
 ## Data-product interface — deferred until after v1.21.0
 
 - [ ] **Fuel-first engine selection:** in the interactive data-product shortlist/configurator, place the fuel selector before the engine selector.
