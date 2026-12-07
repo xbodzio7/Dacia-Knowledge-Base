@@ -173,6 +173,40 @@ Pakiet Spring z 1 sierpnia 2026 r. świadomie wyprzedził planowany import lakie
 - dalsze wyposażenie wersji i konfiguracji,
 - rozszerzanie pokrycia źródłami.
 
+
+## Canonical parameter names and cross-model normalization — deferred until after v1.21.0
+
+- [ ] **Jogger completeness review:** investigate the many product-interface values shown as "brak wpisu w bazie" and determine, for each affected parameter/configuration, whether the source data is genuinely absent, not yet imported, stored under another attribute, or hidden by a naming/mapping mismatch. Do not fill gaps by inference.
+- [ ] **Canonical attribute identity:** define and use one stable canonical identifier for each semantically identical parameter across all model families, independent of the displayed Polish or English label.
+- [ ] **Multilingual labels and aliases:** maintain Polish and English display labels, plus verified historical/source synonyms, as aliases of the canonical attribute instead of creating separate attributes solely because wording or language differs.
+- [ ] **Duplicate detection and consolidation:** identify parameters duplicated under similar names and consolidate only when their meaning, unit, measurement basis, scope and applicability are demonstrably equivalent. Preserve distinct attributes where those semantics differ.
+- [ ] **Evidence-backed mapping:** document every alias-to-canonical mapping with its rationale and source/context; ambiguous cases must remain explicitly unresolved rather than being merged speculatively.
+- [ ] **Cross-model audit:** audit Jogger first, then compare the affected attribute vocabulary and mappings across all supported models so that the same concept is represented consistently without losing model-specific distinctions.
+- [ ] **Data and interface migration:** update canonical metadata, source mappings, reports, filters, comparisons and exports consistently; preserve existing observations and provenance, and ensure legacy labels remain understandable where needed.
+- [ ] **Quality safeguards:** add automated checks for duplicate canonical identities, unmapped aliases, conflicting labels/units, accidental semantic merges, and misleading "brak wpisu w bazie" states; add regression tests for completeness and cross-model consistency.
+
+**Release boundary:** this is a data-model and product-quality workstream for a version after data-products-v1.21.0. Do not modify the existing v1.21.0 candidate, its data snapshot, or its release assets. Begin only after the v1.21.0 release decision, with a reviewed mapping proposal and source-backed migration plan.
+
+## Data-product interface — deferred until after v1.21.0
+
+- [ ] **Fuel-first engine selection:** in the interactive data-product shortlist/configurator, place the fuel selector before the engine selector.
+- [ ] The selected fuel must dynamically restrict the engine selector to engines compatible with that fuel, using the repository's canonical configuration/compatibility data rather than a duplicated hard-coded mapping.
+- [ ] When the user changes fuel, immediately refresh the available engine choices. If the currently selected engine is no longer compatible, clear it (or select a valid default only when that default is unambiguous and deterministic); never retain an invalid fuel/engine combination.
+- [ ] Keep the behavior consistent for initial page load, changing model/version, clearing filters, and restoring saved selections.
+- [ ] Add automated tests for fuel-to-engine compatibility, option filtering, invalid-selection reset, and regression cases across the supported fuel types.
+- [ ] Verify keyboard/accessibility behavior and that shortlist results, comparison selection, and exported selections respect the active fuel/engine constraints.
+
+**Release boundary:** this is a deferred enhancement for the next data-product version after data-products-v1.21.0. Do not modify or rebuild the already generated v1.21.0 candidate for this item. Implement only after the v1.21.0 release decision is complete, as a separate scoped change with tests and a newly generated candidate.
+
+## Data-product model visuals — deferred until after v1.21.0
+
+- [ ] **Striker model thumbnail:** add a thumbnail for Dacia Striker analogous in purpose, presentation, sizing and visual treatment to the thumbnails used for the other model families in the product interface.
+- [ ] Use an appropriately licensed/officially sourced image or the project's established model-visual asset convention; retain a deterministic local fallback so the model remains identifiable in offline workspaces.
+- [ ] Ensure the thumbnail is connected to the Striker model entry (not merely displayed as a generic placeholder), and verify its appearance in the shortlist, navigation and offline package.
+- [ ] Add or update automated checks for asset presence, deterministic packaging and local/offline references.
+
+**Release boundary:** this is deferred to the next data-product version after data-products-v1.21.0. Do not modify or rebuild the existing v1.21.0 candidate for this item. Implement it after the v1.21.0 release decision as a separate scoped change.
+
 ## Import
 
 - automatyczny potok ekstrakcji PDF,
