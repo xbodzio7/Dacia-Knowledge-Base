@@ -128,6 +128,7 @@
     "one_logical_package_per_pull_request": true,
     "delete_remote_branches_automatically": false,
     "independent_approval_required": false,
+    "automatic_merge_authorized": true,
     "technical_review_required": true,
     "required_status_checks": [
       "Python 3.10",
