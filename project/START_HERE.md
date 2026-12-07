@@ -139,7 +139,7 @@ Before using a PDF, brochure, price list, saved configuration, instruction or eq
 
 For vehicle data-completion work, the documentary source must be assimilated and compared with master data before the interactive configurator is used for gap filling. The configurator is not the default first extraction source.
 
-After implementation begins, work continues autonomously through tests, Pull Request creation, CI repair and readiness review until the package or milestone is complete or a real user action is required. Once the exact final PR head passes all required checks and technical review is complete, report the evidence and wait for the Project Owner's explicit merge instruction; never merge automatically. A generic `continue` or `kontynuuj` command is not required between correctly completed stages.
+After implementation begins, work continues autonomously through tests, Pull Request creation, CI repair and readiness review until the package or milestone is complete or a real user action is required. Once the exact final PR head passes all required checks and technical review is complete, automatically squash-merge only when the Project Owner's standing authorization conditions in `AUTONOMOUS_MAINTAINER.md` are freshly satisfied. Recheck the exact head, current `main` base, zero commits behind, `mergeable=true`, `mergeable_state=clean` and all six required checks immediately before merge; otherwise do not merge. A generic `continue` or `kontynuuj` command is not required between correctly completed stages.
 
 The AI stops only at a boundary defined in `AUTONOMOUS_MAINTAINER.md` and must then use the `ACTION_REQUIRED` format.
 
