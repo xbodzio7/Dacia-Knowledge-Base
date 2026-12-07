@@ -40,7 +40,7 @@ For every package the maintainer should:
 10. Create or update the Pull Request and record the tested head SHA plus separate results for tests, repository state, generated documentation, source fidelity and CI/platform jobs.
 11. Verify base SHA, head SHA, changed paths, commit scope, mergeability, branch freshness and all required CI jobs.
 12. Repair in-scope failures and repeat all invalidated checks. Any new commit, rebase, merge or generated-file change invalidates the relevant prior validation; a changed head requires a new full required quality gate.
-13. Do not merge any Pull Request automatically. When the current PR head is the successfully tested SHA, all required checks pass, source fidelity is accepted and the branch satisfies target-freshness policy, report the exact evidence and wait for the Project Owner's explicit merge instruction. Merge only after that instruction.
+13. Apply the Project Owner's standing authorization dated 2026-12-07: squash-merge a ready PR automatically without per-PR confirmation only after freshly verifying the exact current head, current `main` base, zero commits behind, `mergeable=true`, `mergeable_state=clean`, source-fidelity/package/security gates and all six required checks on that exact head. Re-fetch PR, `main` and checks immediately before merge and pass the exact head as `expected_head_sha`. If any condition is pending, failed, stale or unknown, do not merge.
 14. Update canonical state and generated documentation, then continue with the next package.
 
 ## Accelerated milestone closure mode
@@ -69,7 +69,7 @@ Within the package declared by `project/state.json`, the maintainer has standing
 - push the package branch,
 - create and update its Pull Request,
 - repair failures that remain inside the accepted package scope,
-- report the Pull Request as ready after all required checks pass and wait for the Project Owner's explicit merge instruction; never merge automatically,
+- report the Pull Request as ready after all required checks pass and automatically squash-merge only when the Project Owner's dated standing authorization and every exact-head/current-base/clean-mergeability gate are freshly satisfied; otherwise do not merge,
 - update canonical state and generated documentation.
 
 Authorization does not transfer to unrelated work or expand the milestone automatically.
