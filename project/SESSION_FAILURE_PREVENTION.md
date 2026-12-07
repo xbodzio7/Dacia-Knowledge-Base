@@ -17,11 +17,12 @@ This document converts recurring session-level failure modes into checks that mu
 
 ## 2. Merge authorization and governance consistency
 
-1. Green CI is a technical prerequisite, not user authorization. Never infer merge consent from a standing autonomy list, previous merge, PR readiness, or a generic request to continue.
-2. Require an explicit owner instruction applicable to the PR being merged. Preserve all six required checks, target freshness and conflict gates. Never bypass them or change branch protection as a shortcut.
+1. Green CI is a technical prerequisite, not sufficient authorization by itself. Never infer merge consent from a generic autonomy list, a previous merge, PR readiness or a generic request to continue. Honor the Project Owner's dated standing authorization recorded in `AUTONOMOUS_MAINTAINER.md` (2026-12-07) only when every specified readiness gate is freshly verified.
+2. The standing owner instruction authorizes automatic squash-merge without per-PR confirmation only when the PR is open, non-draft, based on current `main`, zero commits behind, `mergeable=true`, `mergeable_state=clean`, and all six required checks pass on the exact head SHA. If that standing authorization is absent or does not apply, obtain explicit owner instruction. Preserve all six checks, target freshness and conflict gates; never bypass them or change branch protection.
 3. Treat the latest explicit Project Owner instruction as operationally controlling when older repository text conflicts, but record and reconcile any stale narrative documentation.
 4. **Resolved on 2026-11-30 by PR #959** (squash commit `1863a28f5b3b8c17acc995a15cb6dae899e4822b`): `merge_green_pull_request` was removed from canonical `project/state.json`; `tools/project_state.py` now rejects that operation and generates wording requiring explicit Project Owner approval; regression assertions were added to the existing contract test; and `project/STATE_SUMMARY.md` was regenerated through the canonical Baseline Repair workflow.
 5. GitHub confirmed PR #959 merged, and `main` now points to the merge commit. The six required checks passed on the exact final PR head before merge. No branch-protection setting or required-check name was changed.
+6. **Current owner authorization — 2026-12-07, PR #1011:** the Project Owner granted standing authorization for automatic squash-merging when the full readiness gate in `AUTONOMOUS_MAINTAINER.md` passes. This supersedes the per-PR approval requirement described in the historical PR #959 resolution above; it does not weaken any technical or security gate.
 6. If this safeguard is discussed in older checkpoint/history text, treat those statements as historical snapshots superseded by PR #959. Do not reopen the resolved state/generator/test repair unless new repository evidence demonstrates a regression.
 
 ## 3. Checkpoint freshness and continuation
