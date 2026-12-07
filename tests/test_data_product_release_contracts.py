@@ -303,6 +303,88 @@ class ApprovedPublisherDiscoveryTests(unittest.TestCase):
             self.assertEqual(verified[0][0:2], ("1.21.0", source_sha))
 
 
+    def test_resolver_refuses_different_digests_for_same_version_and_sha(self) -> None:
+        import hashlib
+        import json
+        import zipfile
+        from tools.publish_approved_data_product_candidate import resolve_candidate
+
+        source_sha = "c" * 40
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            archives = {}
+            artifact_sets = {}
+            for run_id, artifact_id, extra_file in (
+                (12, 212, "first.txt"),
+                (11, 211, "second.txt"),
+            ):
+                archive_path = root / f"{artifact_id}.zip"
+                with zipfile.ZipFile(archive_path, "w") as archive:
+                    archive.writestr(
+                        "data-product-release-manifest.json",
+                        json.dumps(
+                            {
+                                "release_version": "1.21.0",
+                                "repository_commit": source_sha,
+                            }
+                        ),
+                    )
+                    archive.writestr(extra_file, "different candidate bytes")
+                digest = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+                archives[artifact_id] = archive_path
+                artifact_sets[run_id] = {
+                    "artifacts": [
+                        {
+                            "id": artifact_id,
+                            "name": "versioned-data-product-release-candidate",
+                            "expired": False,
+                            "digest": f"sha256:{digest}",
+                        }
+                    ]
+                }
+
+            runs = {
+                "workflow_runs": [
+                    {
+                        "id": run_id,
+                        "path": ".github/workflows/data-product-release.yml",
+                        "event": "workflow_dispatch",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "head_branch": "main",
+                        "head_sha": source_sha,
+                        "created_at": f"2026-12-07T10:0{index}:00Z",
+                    }
+                    for index, run_id in enumerate((12, 11), start=2)
+                ]
+            }
+
+            def fake_api(*arguments):
+                endpoint = arguments[-1]
+                if endpoint.endswith("/git/ref/heads/main"):
+                    return {"object": {"sha": source_sha}}
+                if "actions/workflows/data-product-release.yml/runs?" in endpoint:
+                    return runs
+                for run_id, artifacts in artifact_sets.items():
+                    if f"/runs/{run_id}/artifacts?" in endpoint:
+                        return artifacts
+                raise AssertionError(f"Unexpected GitHub API endpoint: {endpoint}")
+
+            def fake_download(artifact_id, destination):
+                destination.write_bytes(archives[artifact_id].read_bytes())
+
+            with self.assertRaisesRegex(RuntimeError, "different artifact digests"):
+                resolve_candidate(
+                    "xbodzio7/Dacia-Knowledge-Base",
+                    "1.21.0",
+                    source_sha,
+                    root / "selected",
+                    api_json=fake_api,
+                    download_artifact=fake_download,
+                    verify_candidate=lambda *_: None,
+                )
+
+
 
 if __name__ == "__main__":
     unittest.main()
