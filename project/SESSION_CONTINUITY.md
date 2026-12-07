@@ -1236,3 +1236,21 @@ Execution constraints remain unchanged: GitHub-first only; no local sync, termin
 **Active blocker and next action:** PDF/data-analysis execution remains restricted by `project/ANALYSIS_EXECUTION_FALLBACK.md`. Do not inspect PDF/ZIP artifact contents through another executor, dispatch the Stepway importer, or apply imports. Continue only safe GitHub text review and documentation. Resume the planned Sandero Stepway residual reconciliation only when an explicitly permitted PDF visual-review/data-analysis capability is available; then refresh legacy report provenance through the canonical workflow and reconcile the existing 414-candidate queue without repeating completed page-17–20 work.
 
 **Execution and merge constraints:** GitHub-first only; no local sync, terminal, Git Bash, Work/Codex or TinyFish. Preserve all six required checks and `main` protection. No import, workflow dispatch, release publication, tag creation or data change was performed. Any future PR requires explicit Project Owner approval for that specific merge after exact-head six-check PASS, current base and clean mergeability.
+
+
+## Latest durable checkpoint — 2026-12-07 (post-merge PR #1009)
+
+**Verified repository:** `xbodzio7/Dacia-Knowledge-Base`; default branch `main`; verified SHA `1cea6af06ca5ab3d42ba269e29323af2c0dffbc7`. PR #1009 was squash-merged as `1cea6af06ca5ab3d42ba269e29323af2c0dffbc7`. The repository-scoped open-PR query returned no open PRs.
+
+**Post-merge validation on exact main SHA `1cea6af06ca5ab3d42ba269e29323af2c0dffbc7`:**
+- Quality run [#47927954272](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47927954272): completed successfully. Python 3.10, Python 3.13, Python 3.14 and Package workflow / Windows all passed.
+- Repository Baselines run [#47927954266](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47927954266): completed successfully. Generated documentation / documentation-baseline --check, Repository state / project-state --check and Repository governance / main workflow integrity all passed.
+- Sandero Stepway brochure inventory run [#47927954438](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47927954438): completed successfully. This confirms the inventory workflow job only; it does not establish human visual/semantic review of its artifact.
+
+**Merged documentation delivery:** PR #1009 refreshed this file with the post-PR #1008 checkpoint. It changed only `project/SESSION_CONTINUITY.md`; no master data, import specifications, source files, workflow definitions, branch protection or required checks changed.
+
+**Canonical package state:** `project/state.json` remains unchanged. It still selects phase `Dacia Official Brochure Assimilation`, current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` (complete), and next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` (planned). Its `updated_on: 2026-11-30` and baseline counters remain historical; do not present them as freshly recomputed. Do not change the selector without the canonical transition workflow.
+
+**Active blocker and next action:** PDF/data-analysis execution remains restricted. Do not inspect PDF/ZIP artifact contents through another executor, dispatch the Stepway importer, apply proposed imports or claim new page verification. Continue only safe GitHub text review and documentation. Resume the planned Stepway source-to-master reconciliation only when an explicitly permitted PDF visual-review/data-analysis capability is available; then refresh the legacy residual-report provenance through the canonical workflow and reconcile the existing 414-candidate queue without repeating completed page-17–20 work.
+
+**Execution and merge constraints:** GitHub-first only; no local sync, terminal, Git Bash, Work/Codex or TinyFish. Preserve all six required checks and `main` protection. No import, workflow dispatch, release publication, tag creation or data change was performed. No PR is authorized for automatic merge; require explicit Project Owner approval for each specific PR after exact-head six-check PASS, current base and clean mergeability.
