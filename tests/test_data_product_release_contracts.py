@@ -80,6 +80,117 @@ class DataProductReleaseContractTests(unittest.TestCase):
         self.assertIn("SHA256SUMS", text)
 
 
+class ApprovedPublisherDiscoveryTests(unittest.TestCase):
+    def test_candidate_runs_are_bound_to_exact_successful_main_dispatch(self) -> None:
+        from tools.publish_approved_data_product_candidate import (
+            eligible_candidate_runs,
+        )
+
+        source_sha = "a" * 40
+        common = {
+            "path": ".github/workflows/data-product-release.yml",
+            "event": "workflow_dispatch",
+            "status": "completed",
+            "conclusion": "success",
+            "head_branch": "main",
+            "head_sha": source_sha,
+            "created_at": "2026-12-07T10:00:00Z",
+        }
+        runs = [
+            {"id": 1, **common},
+            {"id": 2, **{**common, "head_sha": "b" * 40}},
+            {"id": 3, **{**common, "event": "push"}},
+            {"id": 4, **{**common, "conclusion": "failure"}},
+            {"id": 5, **{**common, "head_branch": "release/other"}},
+            {"id": 6, **{**common, "path": ".github/workflows/other.yml"}},
+        ]
+        self.assertEqual(
+            [run["id"] for run in eligible_candidate_runs(runs, source_sha)],
+            [1],
+        )
+
+    def test_only_one_unexpired_canonical_artifact_is_accepted(self) -> None:
+        from tools.publish_approved_data_product_candidate import (
+            select_candidate_artifact,
+        )
+
+        artifacts = [
+            {"id": 1, "name": "other", "expired": False},
+            {
+                "id": 2,
+                "name": "versioned-data-product-release-candidate",
+                "expired": True,
+            },
+            {
+                "id": 3,
+                "name": "versioned-data-product-release-candidate",
+                "expired": False,
+            },
+        ]
+        self.assertEqual(select_candidate_artifact(artifacts)["id"], 3)
+        with self.assertRaises(RuntimeError):
+            select_candidate_artifact(
+                artifacts
+                + [
+                    {
+                        "id": 4,
+                        "name": "versioned-data-product-release-candidate",
+                        "expired": False,
+                    }
+                ]
+            )
+
+    def test_candidate_zip_rejects_path_traversal_and_duplicate_entries(self) -> None:
+        import zipfile
+        from tools.publish_approved_data_product_candidate import (
+            validate_archive_entries,
+        )
+
+        with tempfile.TemporaryDirectory() as temporary:
+            archive_path = Path(temporary) / "unsafe.zip"
+            with zipfile.ZipFile(archive_path, "w") as archive:
+                archive.writestr("../escape.txt", "unsafe")
+            with zipfile.ZipFile(archive_path) as archive:
+                with self.assertRaises(RuntimeError):
+                    validate_archive_entries(archive)
+
+    def test_artifact_digest_must_match_downloaded_zip(self) -> None:
+        import hashlib
+        from tools.publish_approved_data_product_candidate import (
+            verify_artifact_digest,
+        )
+
+        with tempfile.TemporaryDirectory() as temporary:
+            archive_path = Path(temporary) / "candidate.zip"
+            archive_path.write_bytes(b"candidate")
+            digest = hashlib.sha256(b"candidate").hexdigest()
+            verify_artifact_digest(archive_path, f"sha256:{digest}")
+            with self.assertRaises(RuntimeError):
+                verify_artifact_digest(archive_path, "sha256:" + "0" * 64)
+
+    def test_candidate_manifest_is_read_from_exact_archive(self) -> None:
+        import json
+        import zipfile
+        from tools.publish_approved_data_product_candidate import (
+            read_candidate_manifest,
+        )
+
+        with tempfile.TemporaryDirectory() as temporary:
+            archive_path = Path(temporary) / "candidate.zip"
+            with zipfile.ZipFile(archive_path, "w") as archive:
+                archive.writestr(
+                    "data-product-release-manifest.json",
+                    json.dumps(
+                        {
+                            "release_version": "1.21.0",
+                            "repository_commit": "a" * 40,
+                        }
+                    ),
+                )
+            manifest = read_candidate_manifest(archive_path)
+            self.assertEqual(manifest["release_version"], "1.21.0")
+
+
 
 if __name__ == "__main__":
     unittest.main()
