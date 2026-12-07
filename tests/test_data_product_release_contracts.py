@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -60,25 +61,36 @@ class DataProductReleaseContractTests(unittest.TestCase):
         path = (
             REPOSITORY / ".github" / "workflows" / "publish-approved-data-product.yml"
         )
-        text = path.read_text(encoding="utf-8")
-        self.assertIn("  workflow_dispatch:", text)
-        self.assertNotIn("  pull_request:", text)
-        self.assertIn("      contents: write", text)
-        self.assertIn("      actions: read", text)
-        self.assertIn("github.ref == 'refs/heads/main'", text)
-        self.assertIn("current_main", text)
-        self.assertIn("head_sha == $sha", text)
-        self.assertIn("workflow_dispatch", text)
-        self.assertIn('conclusion == "success"', text)
-        self.assertIn("artifact_id", text)
-        self.assertIn("expired == false", text)
-        self.assertIn("artifact-ids:", text)
-        self.assertIn("--commit-sha", text)
-        self.assertIn("--verify", text)
-        self.assertIn("gh release create", text)
-        self.assertIn('--target "${SOURCE_SHA}"', text)
-        self.assertIn("SHA256SUMS", text)
+        workflow = path.read_text(encoding="utf-8")
+        self.assertIn("  workflow_dispatch:", workflow)
+        self.assertNotIn("  pull_request:", workflow)
+        self.assertIn("      version:", workflow)
+        self.assertNotIn("      source_sha:", workflow)
+        self.assertNotIn("      candidate_run_id:", workflow)
+        self.assertNotIn("      artifact_id:", workflow)
+        self.assertIn("contents: write", workflow)
+        self.assertIn("actions: read", workflow)
+        self.assertIn("github.ref == 'refs/heads/main'", workflow)
+        self.assertIn("Discover and verify the exact matching candidate", workflow)
+        self.assertIn("Reconfirm main has not moved before publication", workflow)
+        self.assertIn("gh release create", workflow)
+        self.assertIn('--target "${SOURCE_SHA}"', workflow)
+        self.assertIn("SHA256SUMS", workflow)
+        self.assertNotIn("actions/download-artifact", workflow)
 
+        helper = (
+            REPOSITORY / "tools" / "publish_approved_data_product_candidate.py"
+        ).read_text(encoding="utf-8")
+        self.assertIn('run.get("head_sha") == source_sha', helper)
+        self.assertIn('run.get("event") == "workflow_dispatch"', helper)
+        self.assertIn('run.get("conclusion") == "success"', helper)
+        self.assertIn('run.get("head_branch") == "main"', helper)
+        self.assertIn("actions/artifacts/{artifact_id}/zip", helper)
+        self.assertIn("verify_artifact_digest(temporary_zip, digest)", helper)
+        self.assertIn('manifest.get("release_version") != version', helper)
+        self.assertIn('manifest.get("repository_commit") != source_sha', helper)
+        self.assertIn("data_product_release.py", helper)
+        self.assertIn("No unexpired, digest-verified candidate artifact", helper)
 
 class ApprovedPublisherDiscoveryTests(unittest.TestCase):
     def test_candidate_runs_are_bound_to_exact_successful_main_dispatch(self) -> None:
@@ -189,6 +201,106 @@ class ApprovedPublisherDiscoveryTests(unittest.TestCase):
                 )
             manifest = read_candidate_manifest(archive_path)
             self.assertEqual(manifest["release_version"], "1.21.0")
+
+
+    def test_resolver_skips_newer_wrong_version_and_selects_exact_older_candidate(self) -> None:
+        import hashlib
+        import json
+        import zipfile
+        from tools.publish_approved_data_product_candidate import resolve_candidate
+
+        source_sha = "a" * 40
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            archives = {}
+            artifact_metadata = {}
+            for run_id, artifact_id, version in (
+                (10, 110, "1.20.0"),
+                (9, 109, "1.21.0"),
+            ):
+                archive_path = root / f"{artifact_id}.zip"
+                with zipfile.ZipFile(archive_path, "w") as archive:
+                    archive.writestr(
+                        "data-product-release-manifest.json",
+                        json.dumps(
+                            {
+                                "release_version": version,
+                                "repository_commit": source_sha,
+                            }
+                        ),
+                    )
+                digest = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+                archives[artifact_id] = archive_path
+                artifact_metadata[run_id] = {
+                    "artifacts": [
+                        {
+                            "id": artifact_id,
+                            "name": "versioned-data-product-release-candidate",
+                            "expired": False,
+                            "digest": f"sha256:{digest}",
+                        }
+                    ]
+                }
+
+            runs = {
+                "workflow_runs": [
+                    {
+                        "id": 10,
+                        "path": ".github/workflows/data-product-release.yml",
+                        "event": "workflow_dispatch",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "head_branch": "main",
+                        "head_sha": source_sha,
+                        "created_at": "2026-12-07T10:02:00Z",
+                    },
+                    {
+                        "id": 9,
+                        "path": ".github/workflows/data-product-release.yml",
+                        "event": "workflow_dispatch",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "head_branch": "main",
+                        "head_sha": source_sha,
+                        "created_at": "2026-12-07T10:01:00Z",
+                    },
+                ]
+            }
+
+            def fake_api(*arguments):
+                endpoint = arguments[-1]
+                if endpoint.endswith("/git/ref/heads/main"):
+                    return {"object": {"sha": source_sha}}
+                if "actions/workflows/data-product-release.yml/runs?" in endpoint:
+                    return runs
+                if "/runs/10/artifacts?" in endpoint:
+                    return artifact_metadata[10]
+                if "/runs/9/artifacts?" in endpoint:
+                    return artifact_metadata[9]
+                raise AssertionError(f"Unexpected GitHub API endpoint: {endpoint}")
+
+            def fake_download(artifact_id, destination):
+                destination.write_bytes(archives[artifact_id].read_bytes())
+
+            verified = []
+
+            def fake_verify(version, commit_sha, output_directory):
+                verified.append(
+                    (version, commit_sha, sorted(p.name for p in output_directory.iterdir()))
+                )
+
+            selected = resolve_candidate(
+                "xbodzio7/Dacia-Knowledge-Base",
+                "1.21.0",
+                source_sha,
+                root / "selected",
+                api_json=fake_api,
+                download_artifact=fake_download,
+                verify_candidate=fake_verify,
+            )
+            self.assertEqual(selected[0:2], (9, 109))
+            self.assertEqual(selected[2], artifact_metadata[9]["artifacts"][0]["digest"])
+            self.assertEqual(verified[0][0:2], ("1.21.0", source_sha))
 
 
 
