@@ -446,7 +446,7 @@ Do not weaken, skip or change any required check. Do not change main branch prot
 
 ## Latest durable checkpoint — 2026-12-01 (post-PR #962 merge; Stepway brochure resume)
 
-**Verified remote main:** `4c7d1c23dca9a27c5ca5a77b78ba52f7b5622664`. PR #962 is closed and `merged=true`; merge commit is this exact main SHA. PR #962 head was `4b192b43bf3b70c28329838200cf404a251914b2`. Its final exact-head matrix passed all six required checks before merge. The repository currently has no open pull requests. The six required checks and main branch protection were not changed.
+**Verified remote main:** `4c7d1c23dca9a27c5ca5a77b78ba52f7b5622664`. PR #962 is closed and `merged=true`; merge commit is this exact main SHA. PR #962 head was `4b192b43bf3b70c28329838200cf404a251914b2`. Its final exact-head matrix passed all six required checks before merge. Immediately before this checkpoint PR was opened, the repository had no other open pull requests. The six required checks and main branch protection were not changed.
 
 **Canonical package selector:** `project/state.json` on main still records phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` is complete; next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` is planned. `project/STATE_SUMMARY.md` agrees with those package pointers and recorded baseline. Do not select work from older narrative checkpoints.
 
