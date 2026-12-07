@@ -108,3 +108,48 @@ The release lifecycle is separated into two explicit manual stages:
 Both workflows use pinned action commit SHAs. The six required branch-protection checks and `main` protection are unchanged. A PR contract test protects the no-publish candidate boundary and exact-artifact publisher preconditions.
 
 **Operational boundary:** this source change does not dispatch either workflow, build `1.21.0`, approve an artifact, or publish a release.
+
+
+## Current release checkpoint — 2026-12-07 (supersedes earlier workflow instructions above)
+
+This addendum is the current operational status. Where earlier sections describe the old single-stage publication workflow or say that the candidate has not yet been built, this dated checkpoint takes precedence.
+
+### Current main and post-merge checks
+
+- Current `main` SHA: `1603423a86f2e4168f1d2bca14a795bc4de63b9b` (merge commit for PR #1004).
+- PR #1004 records three post-v1.21.0 follow-up scopes in `project/ROADMAP.md`: fuel-first engine filtering, a Striker model thumbnail, and canonical multilingual/cross-model parameter normalization including the Jogger completeness review. These are deferred until after v1.21.0; none is part of the current candidate.
+- Post-merge `push` workflow runs on this SHA completed successfully:
+  - `Repository Baselines` run 47782606985: success; includes `Generated documentation / documentation-baseline --check` and `Repository state / project-state --check`.
+  - `Quality` run 47782606850: success; includes `Python 3.10`, `Python 3.13`, `Python 3.14` and `Package workflow / Windows`.
+  - `Sandero Stepway brochure inventory` run 47782606779: success.
+  - `Repository governance / main workflow integrity` also succeeded in the Repository Baselines run.
+- These results do not alter branch protection or the six required checks.
+
+### Exact v1.21.0 candidate evidence
+
+- Candidate-only workflow run: [#47721423702](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47721423702).
+- Source SHA: `86c8310aeb95da754b2a207e31b1ea2ce44f237e`.
+- Version: `1.21.0`; snapshot date: `2026-11-02`.
+- Candidate workflow conclusion: success. It completed 13 release contract tests, two independent builds, manifest/checksum verification, byte-for-byte comparison, and verification of two offline workspaces.
+- Both workspaces reported: 105 selected configurations, 27 reporting scopes, 128 content files, 117 local index links and 3 canonical assets.
+- Candidate artifact: `versioned-data-product-release-candidate`, artifact ID `16017239758`, size 15,097,828 bytes, SHA-256 `0678af46b9b74884c989067468736fad9dda66dfc122117fa4492f28decf88b0`.
+- Artifact URL: https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47721423702/artifacts/16017239758
+- Artifact expiry: 2027-01-06.
+- The artifact has not been downloaded or visually inspected in this workflow. No claim is made here about manual UI review or independent local inspection of ZIP bytes.
+
+### Current publication procedure and approval boundary
+
+- `.github/workflows/data-product-release.yml` is candidate-only and must not be used to publish.
+- Publication is handled only by `.github/workflows/publish-approved-data-product.yml`, with exact version, source SHA, candidate run ID and artifact ID.
+- Candidate success is not owner approval. Do not dispatch the publisher or create a tag/release without the Project Owner's separate explicit approval.
+- Before any publication attempt, verify that the source SHA is still the current `main`, the candidate run remains successful and the exact artifact ID remains available and unexpired. If `main` has advanced, this candidate is no longer eligible; build a new candidate from the final source SHA.
+- The connector used for this work does not expose a workflow-dispatch action. If publication is approved, the Project Owner must manually dispatch the publisher from `main` using version `1.21.0`, source SHA `86c8310aeb95da754b2a207e31b1ea2ce44f237e`, candidate run ID `47721423702` and artifact ID `16017239758`, but only after the eligibility checks above.
+- The candidate remains unpublished. No tag or v1.21.0 GitHub Release has been created.
+
+### Deferred scope and execution restrictions
+
+- The three interface/data-quality items recorded by PR #1004 remain deferred until after v1.21.0. Do not rebuild or modify the current candidate to include them.
+- No new master-data import, PDF reconciliation or analysis is authorized as part of this release checkpoint.
+- Do not inspect the candidate artifact through an alternate local/runtime execution path while the PDF/data-analysis restriction remains active.
+- A post-merge brochure-inventory workflow also ran automatically on the merge push. Its successful workflow status is recorded above; its generated outputs have not been reviewed or used for data changes in this release track.
+- The next release-track action is the Project Owner's practical review of the exact candidate (shortlist, filters, comparisons, XLSX, navigation and offline behavior). Publication remains a separate approval decision.
