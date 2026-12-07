@@ -8,6 +8,7 @@ import re
 import stat
 import subprocess
 import sys
+import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable
@@ -244,25 +245,29 @@ def resolve_candidate(
         raise RuntimeError(
             f"Candidate output directory is not empty: {output_directory}"
         )
-    output_directory.mkdir(parents=True, exist_ok=True)
+    output_directory.parent.mkdir(parents=True, exist_ok=True)
 
-    for run in runs:
-        run_id = run["id"]
-        artifacts_payload = api_json(
-            f"repos/{repository}/actions/runs/{run_id}/artifacts?per_page=100"
-        )
-        artifact = select_candidate_artifact(
-            _collection(artifacts_payload, "artifacts")
-        )
-        if artifact is None:
-            continue
+    with tempfile.TemporaryDirectory(
+        prefix="dkb-candidate-discovery-",
+        dir=output_directory.parent,
+    ) as temporary_directory:
+        temporary_root = Path(temporary_directory)
+        matching_candidates: list[tuple[int, int, str, Path]] = []
 
-        artifact_id = artifact["id"]
-        digest = artifact.get("digest")
-        temporary_zip = output_directory.parent / (
-            f".dkb-candidate-artifact-{run_id}-{artifact_id}.zip"
-        )
-        try:
+        for run in runs:
+            run_id = run["id"]
+            artifacts_payload = api_json(
+                f"repos/{repository}/actions/runs/{run_id}/artifacts?per_page=100"
+            )
+            artifact = select_candidate_artifact(
+                _collection(artifacts_payload, "artifacts")
+            )
+            if artifact is None:
+                continue
+
+            artifact_id = artifact["id"]
+            digest = artifact.get("digest")
+            temporary_zip = temporary_root / f"candidate-{run_id}-{artifact_id}.zip"
             download_artifact(artifact_id, temporary_zip)
             verify_artifact_digest(temporary_zip, digest)
             manifest = read_candidate_manifest(temporary_zip)
@@ -273,17 +278,29 @@ def resolve_candidate(
                     "Matching-version candidate manifest does not identify "
                     "the exact current main SHA."
                 )
-            _extract_archive(temporary_zip, output_directory)
-            verify_candidate(version, source_sha, output_directory)
-            return run_id, artifact_id, digest
-        finally:
-            temporary_zip.unlink(missing_ok=True)
+            matching_candidates.append(
+                (run_id, artifact_id, digest, temporary_zip)
+            )
 
-    raise RuntimeError(
-        "No unexpired, digest-verified candidate artifact matching version "
-        f"{version} and exact main SHA {source_sha} was found."
-    )
+        if not matching_candidates:
+            raise RuntimeError(
+                "No unexpired, digest-verified candidate artifact matching version "
+                f"{version} and exact main SHA {source_sha} was found."
+            )
 
+        candidate_digests = {candidate[2] for candidate in matching_candidates}
+        if len(candidate_digests) != 1:
+            raise RuntimeError(
+                "Multiple candidates match this version and main SHA but have "
+                "different artifact digests; refusing ambiguous publication."
+            )
+
+        selected_run_id, selected_artifact_id, selected_digest, selected_zip = (
+            matching_candidates[0]
+        )
+        _extract_archive(selected_zip, output_directory)
+        verify_candidate(version, source_sha, output_directory)
+        return selected_run_id, selected_artifact_id, selected_digest
 
 def main() -> int:
     parser = argparse.ArgumentParser(
