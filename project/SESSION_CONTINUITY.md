@@ -446,7 +446,7 @@ Do not weaken, skip or change any required check. Do not change main branch prot
 
 ## Latest durable checkpoint — 2026-12-01 (post-PR #962 merge; Stepway brochure resume)
 
-**Verified remote main:** `4c7d1c23dca9a27c5ca5a77b78ba52f7b5622664`. PR #962 is closed and `merged=true`; merge commit is this exact main SHA. PR #962 head was `4b192b43bf3b70c28329838200cf404a251914b2`. Its final exact-head matrix passed all six required checks before merge. The repository currently has no open pull requests. The six required checks and main branch protection were not changed.
+**Verified remote main:** `4c7d1c23dca9a27c5ca5a77b78ba52f7b5622664`. PR #962 is closed and `merged=true`; merge commit is this exact main SHA. PR #962 head was `4b192b43bf3b70c28329838200cf404a251914b2`. Its final exact-head matrix passed all six required checks before merge. At the time of the 2026-12-01 checkpoint, the repository had no open pull requests. The six required checks and main branch protection were not changed.
 
 **Canonical package selector:** `project/state.json` on main still records phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` is complete; next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` is planned. `project/STATE_SUMMARY.md` agrees with those package pointers and recorded baseline. Do not select work from older narrative checkpoints.
 
@@ -1175,3 +1175,26 @@ Execution constraints remain unchanged: GitHub-first only; no local sync, termin
 **Next action:** verify CI on the live final head of PR #1006. If all six required checks pass and GitHub reports a clean, current mergeable PR, present it for the Project Owner's explicit merge decision. Do not merge automatically.
 
 **Unchanged restrictions:** no PDF inspection, source reconciliation or master-data import under the active analysis boundary. Do not alter the six required checks or `main` protection.
+
+
+## Verified continuation checkpoint — 2026-12-07 (post-merge publisher validation)
+
+**Verified default branch:** `main` points to `22eb67d73cd48c7d181efc9de505569b487c2626`, the squash merge commit for PR #1006. Repository metadata confirms `main` is the default branch. Immediately before this 2026-12-07 checkpoint PR was opened, the repository had no other open pull requests.
+
+**PR #1006:** [`feat(release): simplify approved publisher to one version input`](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1006) is closed and merged. The publisher workflow at `.github/workflows/publish-approved-data-product.yml` is active and exposes only the manual `version` input. It remains separate from the candidate-only workflow. No publisher dispatch was performed and no release/tag was created as part of this follow-up.
+
+**Post-merge validation on exact main SHA 22eb67d73cd48c7d181efc9de505569b487c2626:**
+- Quality run [#47827396685](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47827396685): completed successfully. The Python 3.10, 3.13 and 3.14 jobs and `Package workflow / Windows` all passed.
+- Repository Baselines run [#47827396664](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47827396664): completed successfully. `Generated documentation / documentation-baseline --check` and `Repository state / project-state --check` passed; the repository-governance workflow-integrity audit also passed.
+- Sandero Stepway brochure inventory run [#47827396829](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/47827396829): completed successfully. This confirms the configured inventory workflow ran; it does not authorize or establish PDF visual review, source reconciliation or data import.
+- The Python 3.13 Quality log records the full unit-test command completing with 2,056 tests, plus separate successful orchestration and PDF-analysis contract test commands. These are CI results only; no local test execution is claimed.
+
+**Publisher test boundary:** the merged contract test `tests/test_data_product_release_contracts.py` exercises candidate-run filtering, artifact uniqueness/expiry, ZIP path safety, SHA-256 verification, manifest identity, version-matched selection and refusal of conflicting artifact digests using mocked API/download/verifier dependencies. The post-merge Quality workflow passed. The GitHub publisher workflow is configured for `workflow_dispatch`, but the connected GitHub toolset exposes no workflow-dispatch action; do not simulate dispatch with a generic GET, and do not invoke the publisher merely to test it. A live publisher run would be publication-capable and remains separately gated.
+
+**Canonical data state:** `project/state.json` remains unchanged. It still selects `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` as the planned next package, following the completed page-20 package. Its PDF/data-analysis restriction remains active. Do not inspect PDF/ZIP contents through another executor, infer source facts from extracted text alone, or apply imports. The release-tooling work does not change package selection or master data.
+
+**Execution and approval boundaries:** GitHub-first only; no local sync, terminal, Git Bash, Work/Codex or TinyFish. Do not change `main` protection or its six required checks. Do not merge PRs without explicit Project Owner approval for the specific PR. No workflow dispatch, release publication, tag creation, data import or master-data change was performed in this continuation.
+
+**Stepway runner security state:** PR #985 was closed without merging. PR #1002 (`security: make Stepway import runner plan-only`) was squash-merged as `4cccf6d1facf2082f8d3d529e05081fcdda38952`. The current `.github/workflows/stepway-brochure-import-runner.yml` accepts only a PR number and runs from trusted `main`; it verifies an open same-repository PR against the exact current main base, checks out the immutable PR head without write credentials, and performs importer `--apply` operations only in a disposable staging copy. It uploads a review-only artifact and has no privileged write-back, branch push, commit or chained dispatch. Its artifact/checksum are generated in the same execution domain and therefore remain untrusted for semantic authenticity. PR #985 remains closed/unmerged; do not revive its old design.
+
+**Next action:** preserve the current plan-only boundary. Do not dispatch the Stepway runner or inspect its PDF/ZIP artifacts while the active PDF/data-analysis restriction remains in force. Resume source reconciliation only when an explicitly permitted analysis capability is available and the exact source-page evidence requirements can be met. No importer `--apply` against canonical master data is authorized.
