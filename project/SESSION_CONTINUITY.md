@@ -1320,3 +1320,18 @@ Do not report these three workflows as successful until their exact-run conclusi
 **Current merge policy:** follow the Project Owner's standing authorization recorded in `project/AUTONOMOUS_MAINTAINER.md`: automatically squash-merge only after fresh verification that the PR is open and non-draft, based on current `main`, zero commits behind, `mergeable=true`, `mergeable_state=clean`, and all six required checks pass on the exact current head. Re-fetch PR, `main` and check-runs immediately before merge and use `expected_head_sha`. If any gate is pending, failed, stale or unknown, do not merge. Never change branch protection or required checks.
 
 **Next action:** verify the three post-merge runs above. Then continue safe GitHub-only repository/documentation maintenance. The planned Stepway source-to-master reconciliation remains blocked by the explicit PDF/data-analysis restriction; do not repeat the 414-candidate audit or modify master data.
+
+
+## Latest durable checkpoint — 2026-12-08 (canonical merge-policy summary repair)
+
+**Verified repository:** `xbodzio7/Dacia-Knowledge-Base`; default branch `main`; base SHA `5025c3d634af636c2c13a19dea60d18bdef05a83`. PR #1014 (`fix: align canonical state summary with automatic merge authorization`) is open: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1014. Branch `fix/canonical-automatic-merge-policy-summary-20261208`; current head before this checkpoint append: `bb70e4a79b6eb1b84c1190ea45ade6e3607ad7f1`.
+
+**Governance repair in PR #1014:** canonical `project/state.json` now records `review_policy.automatic_merge_authorized: true`, separate from `independent_approval_required`. `tools/project_state.py` validates the boolean and renders the standing automatic squash-merge authorization only with all strict gates; otherwise it retains explicit per-PR approval wording. The existing contract test was updated without adding a test case. The generated `project/STATE_SUMMARY.md` is intentionally not hand-edited.
+
+**Required next action:** after the final PR head is stable and based on current `main`, manually start the existing `Baseline Repair` workflow from Actions on `main`, supplying PR number `1014`. This workflow checks out the immutable PR head, runs both canonical generators and checks, writes back only its six-file allowlist, re-verifies PR/base/head before write-back, then dispatches Quality and Repository Baselines. This workflow is separate from the restricted PDF-analysis workflow and does not inspect PDFs or import data. The available GitHub connector does not expose a workflow-dispatch action, so the owner must start this one workflow from the GitHub UI.
+
+**Merge gate:** do not merge until the baseline repair has completed, the generated summary is current, and all six required checks pass on the final exact PR head with current-main base, zero commits behind, `mergeable=true` and `mergeable_state=clean`. Standing owner authorization permits automatic squash merge once all gates pass; use `expected_head_sha`.
+
+**Post-merge checks from PR #1013:** Repository Baselines run #47948599579 completed successfully; Sandero Stepway inventory run #47948599742 completed successfully. Quality run #47948599932 remained in progress at last inspection. The inventory success is workflow evidence only, not a human visual/semantic PDF review.
+
+**Data boundary:** canonical next package remains `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001`. PDF/data-analysis remains restricted. No PDF/ZIP inspection, importer dispatch, data import, master-data change, source-registry change, branch-protection change or required-check change was performed.
