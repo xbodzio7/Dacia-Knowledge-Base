@@ -173,6 +173,17 @@ Pakiet Spring z 1 sierpnia 2026 r. świadomie wyprzedził planowany import lakie
 - dalsze wyposażenie wersji i konfiguracji,
 - rozszerzanie pokrycia źródłami.
 
+## Data-product interface — deferred until after v1.21.0
+
+- [ ] **Fuel-first engine selection:** in the interactive data-product shortlist/configurator, place the fuel selector before the engine selector.
+- [ ] The selected fuel must dynamically restrict the engine selector to engines compatible with that fuel, using the repository's canonical configuration/compatibility data rather than a duplicated hard-coded mapping.
+- [ ] When the user changes fuel, immediately refresh the available engine choices. If the currently selected engine is no longer compatible, clear it (or select a valid default only when that default is unambiguous and deterministic); never retain an invalid fuel/engine combination.
+- [ ] Keep the behavior consistent for initial page load, changing model/version, clearing filters, and restoring saved selections.
+- [ ] Add automated tests for fuel-to-engine compatibility, option filtering, invalid-selection reset, and regression cases across the supported fuel types.
+- [ ] Verify keyboard/accessibility behavior and that shortlist results, comparison selection, and exported selections respect the active fuel/engine constraints.
+
+**Release boundary:** this is a deferred enhancement for the next data-product version after data-products-v1.21.0. Do not modify or rebuild the already generated v1.21.0 candidate for this item. Implement only after the v1.21.0 release decision is complete, as a separate scoped change with tests and a newly generated candidate.
+
 ## Import
 
 - automatyczny potok ekstrakcji PDF,
