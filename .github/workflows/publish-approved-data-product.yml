@@ -7,18 +7,6 @@ on:
         description: Exact candidate version, for example 1.21.0
         required: true
         type: string
-      source_sha:
-        description: Exact 40-character main commit used to build the candidate
-        required: true
-        type: string
-      candidate_run_id:
-        description: Successful workflow-dispatch run ID of the candidate-only workflow
-        required: true
-        type: string
-      artifact_id:
-        description: Exact artifact ID uploaded by the candidate run
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -33,9 +21,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       RELEASE_VERSION: ${{ inputs.version }}
-      SOURCE_SHA: ${{ inputs.source_sha }}
-      CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
-      CANDIDATE_ARTIFACT_ID: ${{ inputs.artifact_id }}
+      SOURCE_SHA: ${{ github.sha }}
       RELEASE_DIR: approved-release-candidate
     steps:
       - name: Require publication workflow from main
@@ -46,55 +32,10 @@ jobs:
             exit 1
           fi
 
-      - name: Validate approved candidate provenance and current main
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ ! "${SOURCE_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
-            echo "source_sha must be a lowercase 40-character commit SHA." >&2
-            exit 1
-          fi
-          if [[ ! "${CANDIDATE_RUN_ID}" =~ ^[0-9]+$ ]]; then
-            echo "candidate_run_id must be numeric." >&2
-            exit 1
-          fi
-          if [[ ! "${CANDIDATE_ARTIFACT_ID}" =~ ^[0-9]+$ ]]; then
-            echo "artifact_id must be numeric." >&2
-            exit 1
-          fi
-
-          current_main="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
-          if [[ "${current_main}" != "${SOURCE_SHA}" ]]; then
-            echo "Candidate source SHA is no longer the current main SHA." >&2
-            echo "Expected ${SOURCE_SHA}; current main is ${current_main}." >&2
-            exit 1
-          fi
-
-          run_json="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CANDIDATE_RUN_ID}")"
-          jq -e \
-            --arg sha "${SOURCE_SHA}" \
-            '.path == ".github/workflows/data-product-release.yml"
-             and .event == "workflow_dispatch"
-             and .status == "completed"
-             and .conclusion == "success"
-             and .head_branch == "main"
-             and .head_sha == $sha' \
-            <<< "${run_json}" >/dev/null
-
-          artifacts_json="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CANDIDATE_RUN_ID}/artifacts")"
-          jq -e \
-            --argjson artifact_id "${CANDIDATE_ARTIFACT_ID}" \
-            '[.artifacts[] | select(
-              .id == $artifact_id
-              and .name == "versioned-data-product-release-candidate"
-              and .expired == false
-            )] | length == 1' \
-            <<< "${artifacts_json}" >/dev/null
-
-      - name: Check out the exact approved source commit
+      - name: Check out the exact publisher source commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ inputs.source_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Set up Python
@@ -102,21 +43,15 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Download the exact approved artifact
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
-        with:
-          artifact-ids: ${{ inputs.artifact_id }}
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ inputs.candidate_run_id }}
-          path: approved-release-candidate
-
-      - name: Verify candidate version, source SHA, manifest and checksums
+      - name: Discover and verify the exact matching candidate
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python tools/data_product_release.py \
-            --verify \
+          python tools/publish_approved_data_product_candidate.py \
+            --repository "${GITHUB_REPOSITORY}" \
             --version "${RELEASE_VERSION}" \
-            --commit-sha "${SOURCE_SHA}" \
+            --source-sha "${SOURCE_SHA}" \
             --output-directory "${RELEASE_DIR}"
 
       - name: Resolve release identity and reject existing publication
@@ -162,6 +97,15 @@ jobs:
             "repos/${GITHUB_REPOSITORY}/git/ref/tags/${release_tag}" \
             "Tag"
 
+      - name: Reconfirm main has not moved before publication
+        shell: bash
+        run: |
+          current_main="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
+          if [[ "${current_main}" != "${SOURCE_SHA}" ]]; then
+            echo "main moved during candidate verification; refusing publication." >&2
+            exit 1
+          fi
+
       - name: Extract deterministic release notes
         shell: bash
         env:
@@ -179,12 +123,15 @@ jobs:
           (root / "RELEASE_NOTES.md").write_bytes(notes)
           PY
 
-      - name: Publish the exact approved immutable GitHub Release
+      - name: Publish the exact verified immutable GitHub Release
         shell: bash
         env:
           RELEASE_TAG: ${{ steps.identity.outputs.tag }}
           ARCHIVE_NAME: ${{ steps.identity.outputs.archive }}
+          CANDIDATE_RUN_ID: ${{ steps.candidate.outputs.candidate_run_id }}
+          CANDIDATE_ARTIFACT_ID: ${{ steps.candidate.outputs.artifact_id }}
         run: |
+          echo "Publishing verified candidate run ${CANDIDATE_RUN_ID}, artifact ${CANDIDATE_ARTIFACT_ID}." >> "${GITHUB_STEP_SUMMARY}"
           gh release create "${RELEASE_TAG}" \
             "${RELEASE_DIR}/${ARCHIVE_NAME}" \
             "${RELEASE_DIR}/data-product-release-manifest.json" \

@@ -185,4 +185,24 @@ The v1.21.0 candidate was subsequently approved by the Project Owner and publish
 - The candidate-only / separately approved publisher boundary worked as designed. The publisher was manually dispatched once with the four exact identifiers and completed without failure.
 - The three follow-up items remain deferred: fuel-first engine filtering, Striker thumbnail, and canonical multilingual/cross-model parameter normalization including Jogger completeness review.
 - The Stepway PDF/data-analysis restriction remains active. Publication does not authorize PDF inspection, source reconciliation or new master-data imports.
-- The documentation PR remains open and unmerged pending the Project Owner's explicit merge instruction. Its required checks must be revalidated on the final updated PR head before any merge.
+- PR #1005 was explicitly authorized and squash-merged on 2026-12-07; merge commit: `ca20fff2c555d029f15b9e1c69752678dc586fac`. Its six required checks passed on its exact final head before merge.
+
+
+## One-input publisher implementation — 2026-12-07 (candidate PR; supersedes the four-input procedure above)
+
+The publisher is being simplified so its only manual input is the exact semantic version. The Project Owner still initiates the publisher manually from `main`; candidate generation remains a separate manual action and does not publish.
+
+The implementation in this PR:
+
+- checks out the exact publisher workflow commit and confirms that it is the current `main` SHA;
+- searches all candidate-only workflow-dispatch runs for that exact SHA and accepts only completed successful runs from branch `main` using `.github/workflows/data-product-release.yml`;
+- inspects the canonical candidate artifact in each eligible run, requiring its exact name, a unique unexpired artifact ID and GitHub's SHA-256 digest;
+- downloads each exact artifact ID through the GitHub Actions artifact API, recomputes the ZIP SHA-256, safely validates ZIP member paths, and reads the embedded release manifest;
+- selects only candidates whose manifest version equals the requested version and whose `repository_commit` equals the exact current `main` SHA;
+- if multiple candidate runs match the same version and source SHA, requires identical artifact digests; conflicting candidates cause a hard failure rather than an arbitrary choice;
+- runs the existing canonical release verifier against the selected candidate, including its manifest and checksum validation;
+- checks that `main` has not advanced again immediately before publication, refuses an existing tag/release, and publishes only the three canonical assets.
+
+The helper has focused unit contracts for exact run filtering, artifact uniqueness/expiry, ZIP path safety, downloaded-artifact digest verification, manifest identity, version-matched selection and ambiguity refusal. The workflow retains `actions: read` and `contents: write` only in the publisher job; candidate generation remains read-only. The six required `main` checks and branch protection are not changed.
+
+**Validation status:** implementation is on branch `release/one-input-publisher`; final correctness is pending the six required checks on the final PR head. No workflow was dispatched, no candidate was downloaded outside GitHub Actions, and no release/tag was created by this change. The existing published v1.21.0 release remains unchanged.
