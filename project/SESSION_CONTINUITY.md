@@ -1158,3 +1158,20 @@ Execution constraints remain unchanged: GitHub-first only; no local sync, termin
 **Analysis boundary:** the Stepway PDF/data-analysis restriction remains active. Continue safe GitHub-native text review and documentation only; do not inspect downloaded PDF/ZIP contents using another executor to evade the restriction. No new page evidence or imports are claimed.
 
 **Next action:** continue the security design/review for a safe Stepway import workflow without dispatching it or applying data. Preserve the current canonical package selection and unresolved evidence boundaries. Merge any future PR only after all six required checks pass on the exact final head, its base is current, and GitHub reports clean mergeability. Never change main protection or bypass checks.
+
+
+## Latest durable checkpoint — 2026-12-07 (release publisher follow-up)
+
+**Repository:** `xbodzio7/Dacia-Knowledge-Base`  
+**Last verified default-branch SHA:** `ca20fff2c555d029f15b9e1c69752678dc586fac`  
+**Canonical package state:** unchanged from `project/state.json`; phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` (`complete`); next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` (`planned`). The release-tooling follow-up is a separate delivery track and does not replace or reselect the canonical data package.
+
+**Last completed repository transition:** PR #1005 was explicitly approved and squash-merged. Merge commit and current `main` SHA: `ca20fff2c555d029f15b9e1c69752678dc586fac`. The v1.21.0 release remains published; no new release or tag was created by the current follow-up.
+
+**Active PR:** [#1006](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1006), branch `release/one-input-publisher`, base `main` at `ca20fff2c555d029f15b9e1c69752678dc586fac`. Its last fully validated code head before this checkpoint-only documentation update was `1eb3132e50db6afd48594458d46c13e1fc1b5689`. On that exact head all six required checks passed: Quality run #47803563737 (Python 3.10, 3.13, 3.14 and Package workflow / Windows) and Repository Baselines run #47803563968 (Generated documentation / documentation-baseline --check and Repository state / project-state --check). Candidate-only PR contract/build run #47803564208 also completed successfully. The checkpoint update itself advances the PR head, so these results do **not** validate the resulting new head; resolve the live PR head and recheck all six controls before declaring it ready or considering a merge.
+
+**PR #1006 scope:** four implementation files plus this continuity checkpoint: the manual publisher now accepts only a version, discovers successful candidate-only workflow-dispatch runs for the exact current `main` SHA, verifies exact artifact ID and GitHub SHA-256, matches manifest version/source SHA, rejects conflicting matching artifact digests, invokes the canonical release verifier, and rechecks `main` immediately before publication. Candidate generation remains read-only and separate. No workflow was dispatched, no release was published, no master data was changed, and branch protection was not modified.
+
+**Next action:** verify CI on the live final head of PR #1006. If all six required checks pass and GitHub reports a clean, current mergeable PR, present it for the Project Owner's explicit merge decision. Do not merge automatically.
+
+**Unchanged restrictions:** no PDF inspection, source reconciliation or master-data import under the active analysis boundary. Do not alter the six required checks or `main` protection.
