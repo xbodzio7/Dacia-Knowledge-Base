@@ -230,6 +230,11 @@ def validate_state(state: Mapping[str, Any]) -> None:
         "delete_remote_branches_automatically",
         "state.review_policy",
     )
+    _boolean(
+        review,
+        "automatic_merge_authorized",
+        "state.review_policy",
+    )
 
 
 
@@ -393,12 +398,26 @@ def render_summary(state: Mapping[str, Any]) -> str:
         f"Mode: `{autonomy['mode']}`",
         "",
         (
-            "Standing authorization covers package branches, manifest-scoped "
-            "edits, tests and quality, package commits, pushes, Pull Request "
-            "creation and updates, in-scope CI repairs, state updates and "
-            "generated documentation. Every Pull Request merge requires the "
-            "Project Owner's explicit approval for that specific PR; green "
-            "checks alone never authorize a merge."
+            (
+                "Standing authorization covers package branches, manifest-scoped "
+                "edits, tests and quality, package commits, pushes, Pull Request "
+                "creation and updates, in-scope CI repairs, state updates and "
+                "generated documentation. It also permits automatic squash-merging "
+                "only when the PR targets the current main SHA, is zero commits "
+                "behind, is mergeable and clean, and all six required checks pass "
+                "on the exact head SHA. Re-fetch the PR, main and checks immediately "
+                "before merging and use the expected-head SHA guard; green checks "
+                "alone are not sufficient."
+            )
+            if review["automatic_merge_authorized"]
+            else (
+                "Standing authorization covers package branches, manifest-scoped "
+                "edits, tests and quality, package commits, pushes, Pull Request "
+                "creation and updates, in-scope CI repairs, state updates and "
+                "generated documentation. Every Pull Request merge requires the "
+                "Project Owner's explicit approval for that specific PR; green "
+                "checks alone never authorize a merge."
+            )
         ),
         "",
         (
