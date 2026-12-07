@@ -446,7 +446,7 @@ Do not weaken, skip or change any required check. Do not change main branch prot
 
 ## Latest durable checkpoint — 2026-12-01 (post-PR #962 merge; Stepway brochure resume)
 
-**Verified remote main:** `4c7d1c23dca9a27c5ca5a77b78ba52f7b5622664`. PR #962 is closed and `merged=true`; merge commit is this exact main SHA. PR #962 head was `4b192b43bf3b70c28329838200cf404a251914b2`. Its final exact-head matrix passed all six required checks before merge. Immediately before this checkpoint PR was opened, the repository had no other open pull requests. The six required checks and main branch protection were not changed.
+**Verified remote main:** `4c7d1c23dca9a27c5ca5a77b78ba52f7b5622664`. PR #962 is closed and `merged=true`; merge commit is this exact main SHA. PR #962 head was `4b192b43bf3b70c28329838200cf404a251914b2`. Its final exact-head matrix passed all six required checks before merge. At the time of the 2026-12-01 checkpoint, the repository had no open pull requests. The six required checks and main branch protection were not changed.
 
 **Canonical package selector:** `project/state.json` on main still records phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` is complete; next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` is planned. `project/STATE_SUMMARY.md` agrees with those package pointers and recorded baseline. Do not select work from older narrative checkpoints.
 
@@ -1179,7 +1179,7 @@ Execution constraints remain unchanged: GitHub-first only; no local sync, termin
 
 ## Verified continuation checkpoint — 2026-12-07 (post-merge publisher validation)
 
-**Verified default branch:** `main` points to `22eb67d73cd48c7d181efc9de505569b487c2626`, the squash merge commit for PR #1006. Repository metadata confirms `main` is the default branch. The repository currently has no open pull requests.
+**Verified default branch:** `main` points to `22eb67d73cd48c7d181efc9de505569b487c2626`, the squash merge commit for PR #1006. Repository metadata confirms `main` is the default branch. Immediately before this 2026-12-07 checkpoint PR was opened, the repository had no other open pull requests.
 
 **PR #1006:** [`feat(release): simplify approved publisher to one version input`](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1006) is closed and merged. The publisher workflow at `.github/workflows/publish-approved-data-product.yml` is active and exposes only the manual `version` input. It remains separate from the candidate-only workflow. No publisher dispatch was performed and no release/tag was created as part of this follow-up.
 
