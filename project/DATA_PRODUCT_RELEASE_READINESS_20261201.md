@@ -185,7 +185,7 @@ The v1.21.0 candidate was subsequently approved by the Project Owner and publish
 - The candidate-only / separately approved publisher boundary worked as designed. The publisher was manually dispatched once with the four exact identifiers and completed without failure.
 - The three follow-up items remain deferred: fuel-first engine filtering, Striker thumbnail, and canonical multilingual/cross-model parameter normalization including Jogger completeness review.
 - The Stepway PDF/data-analysis restriction remains active. Publication does not authorize PDF inspection, source reconciliation or new master-data imports.
-- The documentation PR remains open and unmerged pending the Project Owner's explicit merge instruction. Its required checks must be revalidated on the final updated PR head before any merge.
+- PR #1005 was explicitly authorized and squash-merged on 2026-12-07; merge commit: `ca20fff2c555d029f15b9e1c69752678dc586fac`. Its six required checks passed on its exact final head before merge.
 
 
 ## One-input publisher implementation — 2026-12-07 (candidate PR; supersedes the four-input procedure above)
