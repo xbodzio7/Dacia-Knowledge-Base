@@ -87,7 +87,7 @@ def eligible_candidate_runs(
     ]
     return sorted(
         eligible,
-        key=lambda run: str(run.get("created_at", "")),
+        key=lambda run: (str(run.get("created_at", "")), int(run["id"])),
         reverse=True,
     )
 
@@ -212,7 +212,7 @@ def resolve_candidate(
     download_artifact: Callable[[int, Path], None] = _gh_download_artifact,
     verify_candidate: Callable[[str, str, Path], None] = _verify_release_candidate,
 ) -> tuple[int, int, str]:
-    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+    if not re.fullmatch(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", version):
         raise RuntimeError("version must use MAJOR.MINOR.PATCH format.")
     if not re.fullmatch(r"[0-9a-f]{40}", source_sha):
         raise RuntimeError("source SHA must be a lowercase 40-character commit SHA.")
