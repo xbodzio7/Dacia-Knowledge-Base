@@ -1324,7 +1324,7 @@ Do not report these three workflows as successful until their exact-run conclusi
 
 ## Latest durable checkpoint — 2026-12-08 (canonical merge-policy summary repair)
 
-**Verified repository:** `xbodzio7/Dacia-Knowledge-Base`; default branch `main`; base SHA `5025c3d634af636c2c13a19dea60d18bdef05a83`. PR #1014 (`fix: align canonical state summary with automatic merge authorization`) is open: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1014. Branch `fix/canonical-automatic-merge-policy-summary-20261208`; final checkpoint head: `5e49f263a99ab60899885a36a7e587be0c622e71`.
+**Verified repository:** `xbodzio7/Dacia-Knowledge-Base`; default branch `main`; base SHA `5025c3d634af636c2c13a19dea60d18bdef05a83`. PR #1014 (`fix: align canonical state summary with automatic merge authorization`) is open: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1014. Branch `fix/canonical-automatic-merge-policy-summary-20261208`; PR head SHA is intentionally read from the live PR rather than duplicated in this narrative checkpoint.
 
 **Governance repair in PR #1014:** canonical `project/state.json` now records `review_policy.automatic_merge_authorized: true`, separate from `independent_approval_required`. `tools/project_state.py` validates the boolean and renders the standing automatic squash-merge authorization only with all strict gates; otherwise it retains explicit per-PR approval wording. The existing contract test was updated without adding a test case. The generated `project/STATE_SUMMARY.md` is intentionally not hand-edited.
 
