@@ -1,0 +1,100 @@
+# Data Completion Acceleration Workflow
+
+**Project:** Dacia Knowledge Base (DKB)  
+**Status:** Active operating procedure  
+**Scope:** Source-backed completion of missing vehicle data across models, configurations and model years.
+
+## Purpose
+
+Reduce repeated analysis, duplicate reports and avoidable CI cycles by using the repository's existing completeness and source-evidence artifacts as one coordinated work queue. This procedure does not authorize weaker evidence, speculative values or direct imports.
+
+## 1. Reuse existing evidence layers; do not create a duplicate ledger
+
+Use each existing artifact for its intended purpose:
+
+1. `data/reporting/existing_configuration_missing_data_analysis.json` — portfolio-level prioritization of missing technical/equipment slots within its declared historical completeness scopes and `as_of` date. It is not a universal live inventory. Check its metadata sidecar, input fingerprints, report-registry status and scope cutoff before relying on it.
+2. `data/reporting/official_dacia_pdf_candidate_ledger.json` — stable candidate identity, exact extracted text, source/page/line anchors and extraction status. A candidate is not a fact, configuration mapping or import instruction.
+3. Source-specific disposition and entity-triage reports — decisions about candidate scope, duplicate review membership, explicit exclusions, entity-mapping leads and unresolved evidence. Check report-registry dependencies and freshness. A legacy report may be used as a navigation/history aid, not as fresh evidence until it receives complete provenance metadata and is refreshed.
+4. Source-to-master reconciliation reports and proposed import specs — exact configuration/attribute mapping, current-master comparison and proposed changes. These remain separate from approved/applied master data.
+
+Do not create a second cross-repository Gap Ledger while these layers can provide the same information. Add a new shared ledger only if a documented gap remains that cannot be represented by the existing report contracts; first define its owner, inputs, freshness dependencies, stable identifiers and tests.
+
+## 2. Build the work queue from current evidence
+
+Before selecting work:
+
+- read `project/state.json` and use its current/next package selector;
+- verify the current `main` SHA and open PRs;
+- inspect the source registry, report registry, source receipt, relevant completion reports and prior merged PRs;
+- verify report metadata, dependency fingerprints, source identity/hash/date and declared scope;
+- exclude already completed/imported facts and prior dispositions from duplicate work;
+- distinguish historical completeness scopes from current active configurations.
+
+For each candidate, compare the exact slot key against current master data: configuration, attribute, fuel type and gear number where applicable. Check scalar values, ranges and availability separately. An existing value from another source/date is not automatically equivalent to the target observation; retain provenance and validity context.
+
+## 3. Use one disposition per candidate
+
+Use the canonical dispositions required by `QUALITY_AND_SOURCE_VALIDATION_PROTOCOL.md`:
+
+- `already_correct` — represented accurately; no-op, no duplicate row;
+- `missing_importable` — exact source evidence and applicability support an import proposal;
+- `requires_update` — a source-scoped correction is justified; preserve history;
+- `explicitly_unavailable` — the source explicitly states unavailability for the exact scope;
+- `source_conflict` — conflicting authoritative evidence; do not choose silently;
+- `model_limitation` — the schema cannot preserve the meaning; defer and identify the required decision;
+- `out_of_scope` — not part of this package;
+- `Do sprawdzenia` — insufficient evidence; state the next verification action.
+
+Every disposition must retain the candidate/source identifier, exact page/table/line or machine-readable location, source revision/hash, configuration applicability, printed value/unit, interpretation and current-master comparison. Candidate grouping or entity triage never authorizes import by itself.
+
+## 4. Batch by logical closure, not by page or individual row
+
+A package may combine multiple pages and attributes when they share all of the following:
+
+- one source edition, market/model-year and validity scope;
+- one model family and a coherent exact configuration set;
+- compatible source-evidence and acceptance requirements;
+- one reconciliation report and review boundary.
+
+Prefer grouping one attribute across several exact configurations, or several closely related attributes for the same configuration set, rather than creating one package per row/page. Keep unrelated models, source editions, commercial/equipment domains or different validity periods separate. Preserve every configuration boundary and every source conflict.
+
+Use the existing package/PR lifecycle: stabilize the logical package, perform focused checks, batch deterministic generated outputs, then run the full required quality matrix once on the final exact head. One logical closure package maps to one PR.
+
+## 5. Refresh, validate and close the queue
+
+After any master-data or declared report-input change:
+
+1. regenerate affected analytical reports with their canonical generator, not manual edits;
+2. regenerate their provenance metadata and verify all declared input fingerprints;
+3. run report freshness and focused impact tests;
+4. recalculate which candidates are now `already_correct`, `missing_importable` or still unresolved;
+5. inspect the complete JSON/Markdown pair and registry dependency diff;
+6. independently compare proposed/imported records to the original source;
+7. run the full six required checks on the final PR head.
+
+A successful CI run proves technical contracts only. It does not replace visual review when PDF layout, symbols, footnotes or column alignment determine meaning.
+
+## 6. Current Stepway application boundary
+
+The 2026-12-06 residual disposition report covers 414 unique candidates: 180 descriptive non-import, 39 explicit non-import, 54 entity-mapping candidates and 141 candidates requiring reconciliation with existing evidence. The two Stepway residual reports are registered through a legacy compatibility path because they lack the required `report_metadata` block. Therefore their dispositions are useful for navigation and duplicate avoidance but must not be represented as freshly fingerprinted evidence until provenance-complete refresh.
+
+The active PDF/data-analysis restriction remains controlling. Do not inspect archived PDF/ZIP artifacts through another executor, dispatch the Stepway importer, apply proposed imports or claim new page verification while that restriction is active. Continue only independent repository text review and documentation work that does not cross the restricted analysis boundary.
+
+## 7. Efficiency and safety invariants
+
+- Reuse stable candidate IDs and prior exact-scope reviews.
+- Treat a verified no-op as completed work, not an import candidate.
+- Never infer applicability, unavailability, price, surcharge or chronology from omission.
+- Never collapse conflicting source observations or overwrite historical provenance.
+- Do not use stale reports as live completeness evidence.
+- Do not add a new framework when an existing report/generator can be extended safely.
+- Do not weaken the six required checks, branch freshness, source-fidelity review or merge authorization to save time.
+
+## Related documents
+
+- `project/SOURCE_FIRST_EXTRACTION_WORKFLOW.md`
+- `project/SOURCE_ASSIMILATION_STANDARD.md`
+- `project/QUALITY_AND_SOURCE_VALIDATION_PROTOCOL.md`
+- `project/ACCELERATED_MILESTONE_CLOSURE.md`
+- `project/GENERATED_ARTIFACT_FRESHNESS_GUARDRAILS.md`
+- `project/SESSION_CONTINUITY.md`

@@ -91,4 +91,15 @@ An accelerated release may use one Pull Request plus a post-merge publication wo
 
 A failed test or CI job must be diagnosed before any test expectation, importer, data row or validator is changed. Identify the first causal failure, classify its root cause, inspect source and scope, make the smallest justified correction, run the focused reproducer, then rerun the final quality gate on the new exact head. Never treat a green result from an earlier SHA or a subset of jobs as validation of the current head. See `project/QUALITY_AND_SOURCE_VALIDATION_PROTOCOL.md` for the complete mandatory procedure.
 
+
+## Gap-driven data completion and batching
+
+Apply `project/DATA_COMPLETION_ACCELERATION.md` before selecting or batching source-to-master completion work.
+
+The repository already has distinct, reusable evidence layers: the portfolio-level `existing_configuration_missing_data_analysis`, the generic official-PDF candidate ledger, source-specific candidate-disposition reports, and per-source reconciliation reports. These layers have different scopes and freshness requirements; do not create a parallel master gap ledger or treat a candidate disposition as an import decision.
+
+For each logical package, reuse the existing candidate IDs and reports, verify their registered dependencies and freshness, compare only the in-scope configuration/attribute/fuel/gear slots with current master values, ranges and availability, and produce one explicit disposition per candidate. Batch by one source/model/validity scope and coherent acceptance contract, including an attribute across several exact configurations when appropriate. Keep unrelated sources and domains separate.
+
+Refresh the portfolio missing-data report through its canonical generator after changes to its declared inputs. A historical `as_of` cutoff or legacy report registration must be visible and must not be presented as a live completeness result. Run focused validation during development and the full six-check matrix once on the final exact PR head. These efficiency rules do not relax source-fidelity review, provenance, import authorization, branch protection or merge approval.
+
 ## End of document

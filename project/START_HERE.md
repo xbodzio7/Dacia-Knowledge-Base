@@ -34,6 +34,7 @@ Read the following documents and state resources in exactly this order:
 18. `ROADMAP.md`
 19. `REPOSITORY_GOVERNANCE.md`
 20. `SESSION_FAILURE_PREVENTION.md`
+21. `DATA_COMPLETION_ACCELERATION.md`
 
 `README.md` may be consulted if additional project context is required.
 
