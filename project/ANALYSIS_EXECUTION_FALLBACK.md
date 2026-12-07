@@ -14,7 +14,7 @@ Use the strongest available path in this order:
 2. **A separately prepared hosted notebook (Google Colab)** only for interactive analysis that cannot reasonably be expressed as a repository workflow. The notebook is a planned secondary adapter, not an available or connected DKB integration yet.
 3. **Human-operated external review** of downloaded, provenance-labelled artifacts when neither ChatGPT nor a connected runtime can inspect them.
 
-A restriction applies to the specific operation it governs, not automatically to the entire task. Seek another independently permitted executor or route when available, provided it respects the active permissions and user decisions and preserves provenance, auditability, source integrity, CI, branch protection and approval gates. Never use an alternative to impersonate missing permissions or evade an explicit denial. If no compliant alternative exists, continue independent work and mark only the affected operation blocked.
+A restriction applies to the specific operation it governs, not automatically to the entire task. However, the Project Owner has explicitly restricted PDF/data-analysis execution for the current DKB work and prohibited using another executor or route to bypass that restriction. While this dated restriction is active, do not use Colab, OCR, Python, a container, external PDF services or another executor to inspect PDF/ZIP contents, perform visual/source review, regenerate reports or run byte-level comparisons. Do not dispatch the PDF analysis workflow or Stepway importer. Continue independent GitHub text review and documentation only. This project-specific instruction overrides the generic fallback options in this document until the Project Owner explicitly changes it.
 
 ## 2. Existing GitHub Actions capabilities
 
@@ -84,7 +84,7 @@ When ChatGPT cannot run interactive analysis but GitHub Actions remains availabl
 6. Start the run and record its run URL, exact `head_sha`, event, workflow name and conclusion.
 7. Open the run's **Artifacts** section and download the required artifact(s), retaining their original names.
 8. Keep the downloaded outputs as diagnostic evidence until they have been reviewed. Do not copy them into `data/master`, overwrite tracked reports or commit them merely because the workflow succeeded.
-9. For any proposed repository change, use a dedicated branch and PR. Require all six existing checks on the final exact PR head. Never merge automatically.
+9. For any proposed repository change, use a dedicated branch and PR. Require all six existing checks on the final exact PR head. Follow the current Project Owner standing authorization recorded in `project/AUTONOMOUS_MAINTAINER.md`: squash-merge automatically only after every exact-head, current-base and clean-mergeability gate is freshly verified; otherwise do not merge.
 
 ### What the current Quality artifact does and does not provide
 
@@ -190,7 +190,7 @@ The implementation adds:
 
 The helper is `tools/dkb_pdf_source_analysis.py`; focused contract tests are in `tools/test_dkb_pdf_source_analysis.py`; they run in the workflow-contract job and in every Python version of the required Quality matrix. OCR is mechanical candidate text only. Tables, equipment symbols, footnotes, values and visual meaning still require human page review before any data import.
 
-**Acceptance status (updated 2026-12-07):** the OCR extension was merged in PR #966. On its exact final head `aa56cb2f0959fcaf3989f63d22e7082fddf6d3d4`, all six required checks passed: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. The additional `workflow-contract` job also passed. This validates the implementation and test gates, not real-PDF OCR. Operational acceptance remains pending a manual dispatch against a known archived PDF and inspection of its complete artifact. Main branch protection and required checks remain unchanged; no PR is merged automatically.
+**Acceptance status (updated 2026-12-07):** the OCR extension was merged in PR #966. On its exact final head `aa56cb2f0959fcaf3989f63d22e7082fddf6d3d4`, all six required checks passed: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. The additional `workflow-contract` job also passed. This validates the implementation and test gates, not real-PDF OCR. Operational acceptance remains pending a manual dispatch against a known archived PDF and inspection of its complete artifact. Main branch protection and required checks remain unchanged. The Project Owner's standing automatic-merge authorization applies only when all six exact-head checks, current-base freshness and clean mergeability gates pass; see `project/AUTONOMOUS_MAINTAINER.md`.
 
 
 ### 2.6 Guarded Stepway brochure import runner
