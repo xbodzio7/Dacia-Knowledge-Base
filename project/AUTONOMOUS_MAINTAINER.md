@@ -360,3 +360,26 @@ The canonical Baseline Repair workflow is started from `main` with the target PR
 Only the write-back job receives `contents: write` and `actions: write`. It does not execute scripts or build steps from the PR branch. The repair is committed and pushed as a normal fast-forward update; force-push is prohibited. A branch race or changed PR identity fails closed. After verifying the new PR head, the workflow explicitly dispatches `quality.yml` and `repository-baselines.yml` on that branch because pushes made with the workflow's `GITHUB_TOKEN` do not automatically start the normal push/pull-request workflows.
 
 The Project Owner no longer needs to download, extract or upload the repair ZIP. The required six CI checks must still pass on the new exact head before the PR can be merged.
+
+
+## Project Owner authorization update — 2026-12-07
+
+The Project Owner has granted standing authorization to merge Pull Requests automatically when they are ready. This dated instruction supersedes the earlier "never merge automatically" and "wait for explicit merge instruction" statements in this document.
+
+A PR is ready only when all of the following are freshly verified immediately before merge:
+
+1. The PR is open, not draft, and targets the protected `main` branch.
+2. The PR head SHA is the exact SHA on which the required checks completed.
+3. The PR base is the current `main` SHA and the branch is up to date (zero commits behind).
+4. GitHub reports `mergeable=true` and `mergeable_state=clean`.
+5. All six owner-required checks pass on that exact head SHA:
+   - `Python 3.10`
+   - `Python 3.13`
+   - `Python 3.14`
+   - `Package workflow / Windows`
+   - `Generated documentation / documentation-baseline --check`
+   - `Repository state / project-state --check`
+
+When all conditions hold, the maintainer should squash-merge without asking again, using the exact verified head SHA as the expected-head guard. If any condition is pending, failed, stale, unknown, or cannot be verified, do not merge; continue safe work or report the exact blocker. Re-fetch the PR, main SHA and check results immediately before the merge operation.
+
+This authorization does not permit changing branch protection, required checks, bypass rules, or merging a PR with unresolved source-fidelity, data-quality, security, or package-lifecycle blockers. It does not authorize imports or domain-data inference. Remote branches must not be deleted automatically.
