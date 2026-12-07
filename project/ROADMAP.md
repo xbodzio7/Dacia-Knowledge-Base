@@ -184,6 +184,15 @@ Pakiet Spring z 1 sierpnia 2026 r. świadomie wyprzedził planowany import lakie
 
 **Release boundary:** this is a deferred enhancement for the next data-product version after data-products-v1.21.0. Do not modify or rebuild the already generated v1.21.0 candidate for this item. Implement only after the v1.21.0 release decision is complete, as a separate scoped change with tests and a newly generated candidate.
 
+## Data-product model visuals — deferred until after v1.21.0
+
+- [ ] **Striker model thumbnail:** add a thumbnail for Dacia Striker analogous in purpose, presentation, sizing and visual treatment to the thumbnails used for the other model families in the product interface.
+- [ ] Use an appropriately licensed/officially sourced image or the project's established model-visual asset convention; retain a deterministic local fallback so the model remains identifiable in offline workspaces.
+- [ ] Ensure the thumbnail is connected to the Striker model entry (not merely displayed as a generic placeholder), and verify its appearance in the shortlist, navigation and offline package.
+- [ ] Add or update automated checks for asset presence, deterministic packaging and local/offline references.
+
+**Release boundary:** this is deferred to the next data-product version after data-products-v1.21.0. Do not modify or rebuild the existing v1.21.0 candidate for this item. Implement it after the v1.21.0 release decision as a separate scoped change.
+
 ## Import
 
 - automatyczny potok ekstrakcji PDF,
