@@ -132,7 +132,7 @@ Do not upload confidential credentials or private material to a third-party note
 
 Candidate file: `.github/workflows/reusable-pdf-source-analysis.yml` (added to PR #963).
 
-The workflow is manually dispatched and accepts a repository-relative PDF path, the expected SHA-256 and a bounded 1-based page range. Its analysis job:
+The workflow (merged in PR #963) is manually dispatched and accepts a repository-relative PDF path, the expected SHA-256 and a bounded 1-based page range. Its analysis job:
 
 1. checks out the selected immutable commit without persisted credentials;
 2. accepts only tracked PDFs under approved repository roots and rejects traversal, symbolic links, non-PDF signatures, files over 100 MiB and SHA-256 mismatches;
@@ -144,7 +144,7 @@ The workflow is manually dispatched and accepts a repository-relative PDF path, 
 
 The workflow has read-only repository permissions, no write token, no repository mutation and no automatic import. Its pull-request trigger performs a safety-contract check; the actual PDF analysis runs only on `workflow_dispatch`. The initial rollout did not perform OCR. The separately versioned OCR extension and its current acceptance status are recorded in section 9 below.
 
-**Acceptance status (updated 2026-12-01):** the reusable workflow is now present on the default branch following the merges of PRs #963 and #964. Its PR-triggered workflow-contract validation has passed on the current OCR implementation branch, and all six required checks on PR #966's exact head `aa56cb2f0959fcaf3989f63d22e7082fddf6d3d4` are green. The real-PDF operational acceptance remains pending: manually dispatch the workflow against a known archived PDF using its independently verified SHA-256, then inspect the complete artifact before calling the fallback operational. Do not claim a dispatch or artifact inspection until GitHub provides evidence of the run and its outputs.
+**Acceptance status (updated 2026-12-07):** the reusable workflow and per-page OCR extension are present on the default branch following the merges of PRs #963, #964 and #966. The OCR implementation's workflow-contract validation passed, and all six required checks on PR #966's exact head `aa56cb2f0959fcaf3989f63d22e7082fddf6d3d4` passed. This validates the implementation and test gates, not real-PDF operational use. The real-PDF operational acceptance remains pending: manually dispatch the workflow against a known archived PDF using its independently verified SHA-256, then inspect the complete artifact before calling the fallback operational. Do not claim a dispatch or artifact inspection until GitHub provides evidence of the run and its outputs.
 
 The workflow does not replace source-fidelity review, OCR where needed, the Stepway-specific candidate ledger, residual-review contracts, report freshness, package manifests or the independent data-quality gates. It must not weaken existing CI or branch protection.
 
@@ -165,7 +165,7 @@ As of 2026-11-30:
 
 - Quality workflow is an existing manual remote execution path.
 - Dedicated PDF paths include the Jogger historical page-3 renderer and the Stepway full-brochure inventory workflow.
-- A reusable read-only PDF analysis workflow is now proposed in PR #963; it has not yet been manually dispatched or accepted as operational.
+- The reusable read-only PDF analysis workflow was introduced by merged PR #963 and extended with per-page OCR by merged PR #966; it has not yet been accepted as operational because the required real-PDF dispatch and artifact review remain outstanding.
 - A candidate DKB Colab notebook is included in PR #963, but it has not yet been executed in Colab or validated against a real archived PDF.
 - Do not claim that a workflow was dispatched by ChatGPT unless a run ID and exact SHA are returned by GitHub.
 - Keep data-analysis tasks blocked when no permitted runtime exists; continue independent GitHub/documentation work without fabricating results.
@@ -190,7 +190,7 @@ The implementation adds:
 
 The helper is `tools/dkb_pdf_source_analysis.py`; focused contract tests are in `tools/test_dkb_pdf_source_analysis.py`; they run in the workflow-contract job and in every Python version of the required Quality matrix. OCR is mechanical candidate text only. Tables, equipment symbols, footnotes, values and visual meaning still require human page review before any data import.
 
-**Acceptance status (updated 2026-12-01):** implementation remains in open, unmerged PR #966. On exact head `aa56cb2f0959fcaf3989f63d22e7082fddf6d3d4`, all six required checks passed: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. The additional `workflow-contract` job also passed. This validates the code/test gates, not real-PDF OCR. Operational acceptance remains pending a manual dispatch and inspection of its artifact. Main branch protection and required checks remain unchanged; no PR is merged automatically.
+**Acceptance status (updated 2026-12-07):** the OCR extension was merged in PR #966. On its exact final head `aa56cb2f0959fcaf3989f63d22e7082fddf6d3d4`, all six required checks passed: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. The additional `workflow-contract` job also passed. This validates the implementation and test gates, not real-PDF OCR. Operational acceptance remains pending a manual dispatch against a known archived PDF and inspection of its complete artifact. Main branch protection and required checks remain unchanged; no PR is merged automatically.
 
 
 ### 2.6 Guarded Stepway brochure import runner
