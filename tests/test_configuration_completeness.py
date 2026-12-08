@@ -198,13 +198,16 @@ class ConfigurationCompletenessTests(unittest.TestCase):
             payload['technical_slots'].append({
                 'attribute_code': 'engine_torque',
                 'fuel_type_code': 'petrol',
-                'source_code': 'src_not_linked',
+                'source_code': 'src_unlinked',
                 'effective_from': '2026-01-01',
             })
             spec.write_text(json.dumps(payload), encoding='utf-8')
+            sources = repository / 'data' / 'master' / 'sources.csv'
+            with sources.open('a', encoding='utf-8', newline='') as handle:
+                csv.writer(handle).writerow(['3', 'src_unlinked', '2026-01-01', 'active'])
             with self.assertRaisesRegex(
                 completeness.CompletenessError,
-                'technical slot references inactive or missing source',
+                'technical slot source is not registered for any scoped configuration',
             ):
                 completeness.collect_report(repository, spec)
 
