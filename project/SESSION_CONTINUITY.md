@@ -1491,3 +1491,24 @@ Resume the canonical next package above: Sandero Stepway Remaining Brochure Sour
 The prior session failed to append this verified merge result and reconcile stale narrative checkpoints immediately after merge. Section 19 of `SESSION_FAILURE_PREVENTION.md` now defines a mandatory transaction-style close-out: no material task/PR/package may be reported as finished until canonical state, generated summary, session state, continuity checkpoint, exact merge/check evidence and consistency checks are reconciled. If a capability is unavailable, the close-out must be explicitly marked `ACTION_REQUIRED` and the task must not be represented as fully closed.
 
 **Execution constraints remain:** GitHub-first; no local sync, Git Bash, terminal, Work/Codex or TinyFish; do not change main protection; all six required checks and exact-head merge gates remain mandatory.
+
+
+## Verified post-merge close-out — PR #1023 — 2026-12-08 23:25 CET
+
+**PR #1023 merged successfully**
+- PR: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1023 — `docs: enforce transactional project state close-out`.
+- Final PR head: `2509e58f7d9908932e85bc32a9112c5cd39f5ff2`; squash merge commit: `680da9be13b86f3dd2125fecbc233f74dd8ebf36`.
+- Exact-head required checks all completed successfully on `2509e58f7d9908932e85bc32a9112c5cd39f5ff2`: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check. No required check was skipped or failed.
+- Immediately before merge, GitHub reported `mergeable=true`, `mergeable_state=clean`; compare against main was 5 commits ahead / 0 behind. No review threads or submitted reviews were present. Main protection was unchanged.
+
+**Post-merge verification**
+- Re-read live `main`: `680da9be13b86f3dd2125fecbc233f74dd8ebf36`; branch remains protected.
+- Re-read merged `project/state.json`: blob SHA `6ad191cc7775076f960d865467b6c58e35c08f0b`, unchanged as expected for this documentation/governance-only PR. The canonical package lifecycle and master data did not change.
+- Canonical next package remains `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` (planned). Current completed package remains `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126`.
+- The merged Section 19 of `SESSION_FAILURE_PREVENTION.md` is present on main. This checkpoint is the immediate post-merge record required by that section; it supersedes the earlier PR #1023 open/pending-merge checkpoint while preserving it as history.
+- The six checks above validate the PR head. No separate post-merge generator/test execution was run in this session; the post-merge work here verifies the merge SHA and canonical files. Do not describe the recorded baseline counters as freshly executed tests.
+
+**Next action**
+Resume the canonical Stepway full-brochure source-to-master reconciliation. Reuse the registered 21-page brochure, 706-candidate inventory and existing page-17–20 reports/imports; exclude the 15 already imported page-20 observations and do not repeat page-17–19 reviews. Preserve the page-13/page-18 roof-rail conflict and unresolved 1853 mm width/mirror-state question. Recheck live specs/master and use the canonical ID allocator; never force stale IDs 8985–8999.
+
+**Standing execution constraints:** GitHub-first; no local sync, Git Bash, terminal, Work/Codex or TinyFish; do not change main protection; all six required checks on the exact current head remain mandatory before any merge.
