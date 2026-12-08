@@ -663,3 +663,8 @@ The next validation step is the approved `.github/workflows/stepway-brochure-imp
 ## PR #1025 — active Stepway package preparation
 
 Draft PR #1025 is open on `data/stepway-page17-19-imports-20261208`, initially based on main `c61e68bc9d7affc4fb068f7367476c531c440179`. It prepares the page-17 ID reallocation (9015–9029), repairs the historical replay tests, and activates the canonical full-brochure package. No master rows have been imported yet. The PR remains draft until the manually dispatched staging runner produces a verified artifact and its allowlisted outputs are copied into the branch. Re-read the live PR head before dispatch; do not use the initial head SHA from the PR creation response.
+
+
+## Stepway runner artifact — verified, not yet committed
+
+Run #48180326369 succeeded on immutable PR head `af655d22778e730782508157aae02645243b55ee` and exact base `c61e68bc9d7affc4fb068f7367476c531c440179`. Artifact ID `16227830031`; all nine manifest entries match. Staging verified 15 page-17 observations (9015–9029), 10 page-19 availability observations (10400–10409), six focused tests, report-impact and report-freshness checks. Staged master totals are 23,545 rows, 8,998 values, 10,409 availability records. No branch or main data changed. Keep the next package `planned` until the allowlisted artifact files are committed to the PR branch. Two downstream reports were flagged `needs_review` and must be reconciled/deferred explicitly.
