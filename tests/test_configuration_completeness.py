@@ -85,7 +85,18 @@ class ConfigurationCompletenessTests(unittest.TestCase):
                 {'configuration_code': 'cfg_b', 'source_code': 'src_b'},
             ],
             'technical_slots': [
-                {'attribute_code': 'engine_power', 'fuel_type_code': ''},
+                {
+                    'attribute_code': 'engine_power',
+                    'fuel_type_code': '',
+                    'source_code': 'src_a',
+                    'effective_from': '2026-01-01',
+                },
+                {
+                    'attribute_code': 'engine_power',
+                    'fuel_type_code': '',
+                    'source_code': 'src_b',
+                    'effective_from': '2026-01-01',
+                },
                 {'attribute_code': 'engine_torque', 'fuel_type_code': 'petrol'},
                 {'attribute_code': 'vehicle_height', 'fuel_type_code': ''},
             ],
@@ -170,6 +181,32 @@ class ConfigurationCompletenessTests(unittest.TestCase):
                 r'historical scope data/reporting/configuration_completeness.json.*effective_from.*src_b',
             ):
                 completeness.collect_report(repository, spec, '2026-02-01')
+
+    def test_source_scoped_slot_definitions_share_one_denominator_slot(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repository, spec = self.fixture(Path(directory))
+            report = completeness.collect_report(repository, spec)
+        self.assertEqual(report['scope']['technical_slots'], 3)
+        self.assertEqual(report['technical']['denominator'], 6)
+        self.assertEqual(report['technical']['present'], 3)
+        self.assertEqual(report['technical']['missing'], 2)
+
+    def test_rejects_source_scoped_slot_without_configuration_link(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repository, spec = self.fixture(Path(directory))
+            payload = json.loads(spec.read_text(encoding='utf-8'))
+            payload['technical_slots'].append({
+                'attribute_code': 'engine_torque',
+                'fuel_type_code': 'petrol',
+                'source_code': 'src_not_linked',
+                'effective_from': '2026-01-01',
+            })
+            spec.write_text(json.dumps(payload), encoding='utf-8')
+            with self.assertRaisesRegex(
+                completeness.CompletenessError,
+                'technical slot references inactive or missing source',
+            ):
+                completeness.collect_report(repository, spec)
 
     def test_rejects_scope_drift(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

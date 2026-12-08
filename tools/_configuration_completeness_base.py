@@ -223,17 +223,31 @@ def collect_report(
     active_attributes = {
         row['code']: row for row in attributes if row.get('status') == 'active'
     }
-    slots: list[tuple[str, str]] = []
+    slots: list[tuple[str, str, str]] = []
+    seen_slot_definitions: set[tuple[str, str, str, str]] = set()
     for item in spec['technical_slots']:
-        effective_from_value = str(item.get('effective_from', ''))
+        effective_from_value = str(item.get('effective_from', '')).strip()
         if effective_from_value:
             effective_from = iso_date(effective_from_value, 'technical slot effective_from')
             if effective_from > as_of:
                 continue
-        slot = (item.get('attribute_code', ''), item.get('fuel_type_code', ''))
-        if not slot[0] or slot in slots:
-            raise CompletenessError('invalid or duplicate technical slot in spec')
-        slots.append(slot)
+        attribute = str(item.get('attribute_code', '')).strip()
+        fuel = str(item.get('fuel_type_code', '')).strip()
+        source_code = str(item.get('source_code', '')).strip()
+        definition = (attribute, fuel, source_code, effective_from_value)
+        if not attribute or definition in seen_slot_definitions:
+            raise CompletenessError('invalid or duplicate technical slot definition in spec')
+        if source_code:
+            if source_code not in active_sources:
+                raise CompletenessError(
+                    f'technical slot references inactive or missing source: {source_code}'
+                )
+            if not any(source_code in registered_sources[configuration] for configuration in configuration_sources):
+                raise CompletenessError(
+                    f'technical slot source is not registered for any scoped configuration: {source_code}'
+                )
+        seen_slot_definitions.add(definition)
+        slots.append((attribute, fuel, source_code))
     slots.sort()
     equipment = sorted(spec['equipment_attributes'])
     if len(equipment) != len(set(equipment)) or any(not item for item in equipment):
@@ -321,16 +335,27 @@ def collect_report(
         'configuration availability',
     )
 
-    allowed_slots = set(slots)
-    extra_slots = sorted({(key[1], key[2]) for key in current_values} - allowed_slots)
+    allowed_slots_by_configuration = {
+        configuration: {
+            (attribute, fuel)
+            for attribute, fuel, source_code in slots
+            if not source_code or source_code in registered_sources[configuration]
+        }
+        for configuration in active_configurations
+    }
+    extra_slots = sorted(
+        (configuration, attribute, fuel)
+        for configuration, attribute, fuel, *_ in current_values
+        if (attribute, fuel) not in allowed_slots_by_configuration[configuration]
+    )
     if extra_slots:
         raise CompletenessError(
-            f'observed technical slots are absent from spec: {extra_slots}'
+            f'observed technical slots are absent from source-scoped spec: {extra_slots}'
         )
     technical_scope = {
         (configuration, attribute, fuel)
         for configuration in active_configurations
-        for attribute, fuel in slots
+        for attribute, fuel in allowed_slots_by_configuration[configuration]
     }
     equipment_scope = {
         (configuration, attribute)
@@ -544,7 +569,7 @@ def collect_report(
             'configuration_status': status,
             'active_configurations': len(active_configurations),
             'sources': len(set(configuration_sources.values())),
-            'technical_slots': len(slots),
+            'technical_slots': len({(attribute, fuel) for attribute, fuel, _ in slots}),
             'equipment_attributes': len(equipment),
         },
         'technical': dict(sorted(technical.items())),
