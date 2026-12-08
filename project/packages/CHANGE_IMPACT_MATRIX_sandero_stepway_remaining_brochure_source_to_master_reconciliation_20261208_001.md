@@ -18,7 +18,7 @@
 | Configurations | Five source-linked Eco-G 120 configuration codes listed in the reconciliation report | 0 | 0 | 0 | Existing exact configurations; only attribute observations were added. |
 | Sources | `src_pl_sandero_stepway_brochure_20260202` | 0 | 0 | 0 | Existing source and binary reused; SHA-256 verified. |
 | Source mappings | Five existing source/configuration links | 0 | 0 | 0 | No source mapping added or changed. |
-| Reporting scopes | `sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208` | 1 | 0 | 0 | New provenance-bearing reconciliation report and registry record. |
+| Reporting scopes | `sandero_ecog120_manual_completeness.json`; `sandero_stepway_ecog120_automatic_completeness.json` | 0 | 2 | 0 | Two current comparison scopes extended with three newly observed scalar slots; report registry entry is tracked separately. |
 
 ## Change-impact matrix
 
@@ -27,7 +27,7 @@
 | Canonical registries | Exact IDs and referential integrity | PASS | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | Observed: one current report record references four registered report dependencies; prior residual reports remain marked legacy. |
 | Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | Observed: 14 new scalar rows (IDs 9000–9013) match six declarative specs and five exact source-linked Eco-G 120 configurations. |
 | Portfolio summaries | Derived counts reconcile with emitted records | PASS | command: python tools/dkb.py project-state --check | Observed: canonical baseline synchronized to 23519 master rows, 8982 configuration values and 244 scalar import specs. |
-| Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | No comparison-scope definitions, comparison pairs or inclusion rules changed. |
+| Comparison scopes | Supported inclusion and reconciled pair/scope totals | PASS | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | Observed: both current Sandero/Stepway Eco-G 120 scopes now declare `speaker_count`, `usb_ports_count` and `youclip_mount_points`; missing values remain visible where source scope does not support a mapping. |
 | Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | command: python tools/dkb.py report-freshness | Observed: the new report has current input fingerprints and resolves registered report dependencies by report ID; unresolved findings remain explicit. |
 | Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | No export, release asset, product publication or downloadable payload changed. |
 | Historical tests | Package-owned fixtures unchanged and passing | N/A | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | No historical fixtures or release baselines were modified or regenerated. |
@@ -55,6 +55,7 @@
 | Report freshness initially rejected ordinary source/master paths in `depends_on_paths`. | stale report | Quality log #48035861740, Python 3.13 report-freshness step | Use registered report IDs for registered report dependencies; leave `depends_on_paths` empty. | Corrected; final exact-head report-freshness run pending. |
 | Canonical state and generated documentation initially reflected pre-import counts. | product | Quality log #48035861740 and Repository Baselines log #48035861821 | Updated `project/state.json`, `STATE_SUMMARY.md`, README, CHANGELOG and SESSION_STATE baseline blocks. | Corrected; project-state and documentation-baseline checks are rerunning. |
 | Initial impact matrix was in a nested folder and omitted required template sections. | brittle test | Quality log #48036454076, Python 3.14 change-impact step | Removed nested matrix and created the required root-level template-compliant matrix. | Corrected; final exact-head package workflow check pending. |
+| New scalar observations were not declared in the two active comparison scopes. | product | Quality logs #48036843766, #48036843833 and #48036843968 | Added the three observed slots to the current manual and Stepway-automatic completeness scopes; historical mixed scope remains unchanged. | Corrected; final exact-head comparison/reporting runs pending. |
 
 Do not mass-update expected counts or refresh report fingerprints until the changed records and their ownership have been inspected.
 
