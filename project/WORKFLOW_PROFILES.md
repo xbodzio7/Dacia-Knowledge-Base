@@ -352,3 +352,10 @@ When a merge is rejected, do not immediately retry or change repository settings
 Classify the observed blocker before acting. Update a stale branch only when staleness is established, then rerun the complete required matrix on the new head. For a context/App mismatch, obtain the minimum administrator-level correction while preserving all six required checks. If evidence does not establish the cause, keep the PR unmerged and record the blocker as unknown. Never disable branch protection, bypass checks or remove required contexts as a diagnostic experiment.
 
 Before merge, re-fetch the PR and target branch, confirm exact-head check success, target freshness under the configured rule, mergeability and technical review. Any head or target movement requires re-evaluation; any changed head requires a fresh complete required quality matrix.
+
+
+## Mandatory history-aware fast-resume preflight
+
+The fast-resume path is not a memory-only shortcut. Every `kontynuuj` must combine the canonical checkpoint with a search of recent relevant project conversations and a live GitHub reconciliation before choosing work. The assistant must recover the latest owner decisions, completed steps, exact PR/run/artifact identifiers, failures and constraints; then verify them against current `main`, open PRs, Actions jobs/logs/artifacts, source hashes, report fingerprints and master data. Repository evidence is authoritative when there is a mismatch.
+
+A scoped reuse map is required before work: `complete_reuse`, `needs_refresh`, `new_work` or `blocked`. Completed work is not repeated unless an explicit freshness/integrity/regression reason or new owner request is recorded. Reuse valid source-page extraction/OCR/render/review evidence and current report outputs. Import specs must be reconciled against current natural keys and canonical ID allocation before any runner is used. Retry only the failed or invalidated stage. If history retrieval is unavailable, disclose the limitation and do not pretend it was performed.
