@@ -628,3 +628,8 @@ The durable report pair is:
 - `data/reporting/spring_my26_brochure_full_source_to_master_reconciliation_20261125.md`
 
 No master-data rows or source binaries were changed in this reconciliation. The package must not be marked complete in canonical state until its report and state transition are merged and post-merge checks are verified.
+
+
+## Mandatory history-aware resume rule
+
+Every new session and every `kontynuuj` must read `project/state.json` and the newest continuity checkpoint, search recent relevant DKB conversations for owner decisions/completed work/failures/PR-run-artifact IDs, and reconcile those findings with live GitHub before selecting work. Use Section 18 of `SESSION_FAILURE_PREVENTION.md` to create the reuse map. Do not repeat valid completed work or ask the owner to restate details already available. If conversation retrieval is unavailable, say so and rely only on verified repository evidence. This rule is part of the repository bootstrap contract, not a per-chat reminder.
