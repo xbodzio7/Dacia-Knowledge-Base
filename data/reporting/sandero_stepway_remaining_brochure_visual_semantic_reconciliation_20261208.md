@@ -1,7 +1,7 @@
 # Sandero Stepway — remaining brochure visual and semantic reconciliation
 
 Report ID: sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208
-Generated: 2026-12-08T10:12:37.596Z
+Generated: 2026-12-08T10:16:54.598Z
 Analysed commit: 91ade994835ca5e7da202f9d2e5bed558aed8a0d
 Status: current
 Scope: Human visual/semantic review of remaining Sandero Stepway brochure pages 1-16 and 21, reuse of prior page 17-20 receipts, current-master reconciliation, and append-only import of 14 exact scalar observations for five source-linked Eco-G 120 configurations.
@@ -22,15 +22,16 @@ Only five Eco-G 120 configurations explicitly linked to the brochure in `data/ma
 | Source page | Attribute | Value | Configurations | Reason |
 |---:|---|---:|---:|---|
 | 8 | `youclip_mount_points` | 3 | 5 | Three points explicitly standard; two additional points are optional accessories |
+| 13 | `speaker_count` | 2 | Essential | Two speakers stated; a separate 2026-02-02 observation is retained alongside the later 2026-08-09 configurator observation |
 | 13 | `usb_ports_count` | 1 | Essential | One USB-C port stated |
 | 14 | `speaker_count` | 4 | Expression | Four speakers in standard Media Display |
 | 14 | `usb_ports_count` | 3 | Expression | Three USB-C ports stated |
 | 15 | `speaker_count` | 4 | Extreme | Extreme = Expression+; standard Media Display inherited |
 | 15 | `usb_ports_count` | 3 | Extreme | Extreme = Expression+ |
 
-The page-13 Essential two-speaker value was already present for the exact configuration and was not duplicated. The six-speaker Media Nav Live system is optional; it was not stored as the base configuration's speaker count.
+The page-13 Essential two-speaker value was also present in a later 2026-08-09 configurator observation. A separate 2026-02-02 brochure observation was added to preserve source chronology. The six-speaker Media Nav Live system is optional; it was not stored as the base configuration's speaker count.
 
-**New master IDs:** 9000–9013. Six declarative import specifications were added under `data/imports/configuration_values/`; the configuration-value import contract test was extended to register them.
+**New master IDs:** 9000–9014. Seven declarative import specifications were added under `data/imports/configuration_values/`; the configuration-value import contract test was extended to register them.
 
 ## Confirmed but deferred
 
@@ -50,7 +51,7 @@ The two current Sandero/Stepway Eco-G 120 comparison scopes were extended to dec
 - `data/reporting/sandero_ecog120_manual_completeness.json` — covers the three manual Stepway Eco-G 120 configurations plus the two Sandero manual configurations; values remain missing for Sandero where no Stepway evidence applies
 - `data/reporting/sandero_stepway_ecog120_automatic_completeness.json` — covers the two automatic Stepway Eco-G 120 configurations
 
-This prevents comparison/reporting workflows from rejecting observed master slots as undeclared. No value was projected to the Sandero configurations or to TCe 110 / Hybrid 155. The historical mixed `configuration_completeness.json` scope was left unchanged.
+This prevents comparison/reporting workflows from rejecting observed master slots as undeclared. Six missing scalar slots for the two non-Stepway Sandero manual configurations were explicitly classified `not_stated` on already reviewed cennik pages 3–4; no Stepway values were projected to those configurations. No value was projected to TCe 110 / Hybrid 155. The historical mixed `configuration_completeness.json` scope was left unchanged.
 
 ## No other data changes
 
