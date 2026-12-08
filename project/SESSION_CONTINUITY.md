@@ -1536,3 +1536,15 @@ Resume the canonical Stepway full-brochure source-to-master reconciliation. Reus
 - The PR reassigns the 15 pending page-17 observations to IDs 9015–9029, fixes the historical replay fixtures, marks the Stepway package active, and records the runner boundary. No master data has been imported in this PR yet.
 - A final test assertion now accepts only two valid page-17 master states: all 15 observations absent, or all 15 present and byte-for-byte equal to the declarative proposals. Partial/conflicting imports fail.
 - **ACTION_REQUIRED:** manually dispatch the Stepway Brochure Import Runner from `main` with PR number `1025`. It must be run against the exact live PR head and exact current main base. Re-read the live PR head immediately before dispatch; the initial SHA above is superseded by this checkpoint commit. After dispatch, inspect the run, artifact, and `MANIFEST.sha256`; do not copy any output until every artifact path and checksum is verified.
+
+
+## Stepway staging artifact verified — 2026-12-08 (run #48180326369)
+
+- Workflow: https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/48180326369 — completed SUCCESS.
+- Exact validated PR head at run time: `af655d22778e730782508157aae02645243b55ee`; exact base/main: `c61e68bc9d7affc4fb068f7367476c531c440179`.
+- Artifact: `stepway-brochure-import`, artifact ID `16227830031`; uploaded archive digest recorded by Actions: `33a10eebb3c5fbd2822cc43e6b100f16668f8aa44bcb77ad66ba02f54b22ae8e`. All 9 entries in `MANIFEST.sha256` were independently verified against extracted file bytes.
+- Disposable staging result: 15 page-17 scalar observations (IDs 9015–9029) and 10 page-19 availability observations (IDs 10400–10409); 6 focused import-spec tests passed; project-state and documentation-baseline checks passed; report-impact and report-freshness checks passed. Staged totals: 23,545 master rows, 8,998 configuration values, 10,409 availability records.
+- Report impact flagged the Stepway residual visual/semantic reconciliation and the Dacia MY26 residual coverage report as `needs_review`; the existing missing-data report was refreshed. This is not a clean bill for all downstream reports; those two reports must be reviewed or explicitly deferred before package close-out.
+- No repository branch or canonical master was modified by the runner. The artifact is review-only and contains exact allowlisted files.
+- CI on the current PR head failed because `project/state.json` prematurely marked the next package `active` while the master import is not yet committed; the canonical state summary and existing package contract still expect `planned`. State has been returned to `planned` until the validated artifact outputs are committed. This preserves the state/test invariant.
+- **ACTION_REQUIRED:** the artifact outputs must be committed to the PR branch (not main), then generated state/docs and report freshness must be checked again. Do not mark the package complete or merge until all six required PR checks pass on the final head.
