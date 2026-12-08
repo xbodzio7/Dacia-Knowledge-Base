@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "kind": "configuration_attribute_values",
+  "id_start": 9012,
+  "attribute_code": "usb_ports_count",
+  "attribute_contract": {
+    "data_type": "integer",
+    "unit": "",
+    "status": "active"
+  },
+  "observation_date": "2026-02-02",
+  "fuel_type_code": "",
+  "source_page": 15,
+  "source_section": "extreme",
+  "notes_template": "Source PDF page {page}, section {section}: {source_text}; Extreme inherits Expression's {value} USB-C ports from page 14.",
+  "rows": [
+    {
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_manual",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "value": "3",
+      "source_text": "extreme = expression+"
+    },
+    {
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "value": "3",
+      "source_text": "extreme = expression+"
+    }
+  ]
+}

@@ -222,6 +222,14 @@ def verify_current_coverage() -> None:
         imported = load_json(follow_up).get("import_receipt", {}).get("status") == "imported"
     expected_scalar = Counter(EXPECTED_SCALAR_BY_SOURCE)
     expected_total = 736
+    stepway_brochure_import = [row for row in scalar if row.get("source_code") == "src_pl_sandero_stepway_brochure_20260202" and 9000 <= int(row.get("id", "0")) <= 9014]
+    if stepway_brochure_import:
+        ensure(len(stepway_brochure_import) == 15, "Stepway brochure scalar import receipt differs")
+        ensure([int(row["id"]) for row in sorted(stepway_brochure_import, key=lambda row: int(row["id"]))] == list(range(9000, 9015)), "Stepway brochure scalar import IDs differ")
+        ensure(Counter(row.get("attribute_code", "") for row in stepway_brochure_import) == Counter({"youclip_mount_points": 5, "usb_ports_count": 5, "speaker_count": 5}), "Stepway brochure scalar import attribute distribution differs")
+        ensure({row.get("observation_date", "") for row in stepway_brochure_import} == {"2026-02-02"}, "Stepway brochure scalar import observation date differs")
+        expected_scalar.update({"src_pl_sandero_stepway_brochure_20260202": 15})
+        expected_total += 15
     if imported:
         expected_scalar.update(
             {
@@ -230,7 +238,8 @@ def verify_current_coverage() -> None:
                 "src_pl_duster_mini_brochure_20251020": 100,
             }
         )
-        expected_total = 1118
+        # Preserve the separately counted Stepway brochure rows when the generic-dimensions receipt resets the baseline.
+        expected_total = 1118 + len(stepway_brochure_import)
     eco_mode = [
         row
         for row in scalar

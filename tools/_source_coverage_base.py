@@ -112,7 +112,7 @@ def parse_scope(
 ) -> tuple[
     dict[str, str],
     dict[str, tuple[str, str]],
-    list[tuple[str, str]],
+    list[tuple[str, str, str, str]],
     list[str],
     set[tuple[str, str, str]],
     set[tuple[str, str]],
@@ -183,20 +183,28 @@ def parse_scope(
             "spec configurations differ from current active configuration scope"
         )
 
-    technical_slots: list[tuple[str, str]] = []
+    technical_slots: list[tuple[str, str, str, str]] = []
+    seen_technical_definitions: set[tuple[str, str, str, str]] = set()
     for item in require_list(spec.get("technical_slots"), "technical_slots"):
         if not isinstance(item, dict):
             raise SourceCoverageError("technical slot entries must be objects")
         attribute_code = item.get("attribute_code")
         fuel_type_code = item.get("fuel_type_code", "")
+        source_code = item.get("source_code", "")
+        effective_from = item.get("effective_from", "")
         if not isinstance(attribute_code, str) or not attribute_code:
             raise SourceCoverageError("technical attribute_code must be non-empty")
         if not isinstance(fuel_type_code, str):
             raise SourceCoverageError("technical fuel_type_code must be a string")
-        slot = (attribute_code, fuel_type_code)
-        if slot in technical_slots:
-            raise SourceCoverageError(f"duplicate technical slot: {slot}")
-        technical_slots.append(slot)
+        if not isinstance(source_code, str) or not isinstance(effective_from, str):
+            raise SourceCoverageError("technical slot source/effective date must be strings")
+        if effective_from:
+            iso_date(effective_from, f"technical slot {attribute_code} effective_from")
+        definition = (attribute_code, fuel_type_code, source_code, effective_from)
+        if definition in seen_technical_definitions:
+            raise SourceCoverageError(f"duplicate technical slot definition: {definition}")
+        seen_technical_definitions.add(definition)
+        technical_slots.append(definition)
     technical_slots.sort()
 
     raw_equipment = require_list(
@@ -210,7 +218,7 @@ def parse_scope(
         raise SourceCoverageError("equipment_attributes contains duplicates")
 
     scoped_attributes = {
-        attribute_code for attribute_code, _ in technical_slots
+        attribute_code for attribute_code, _, _, _ in technical_slots
     } | set(equipment_attributes)
     missing_attributes = sorted(scoped_attributes - set(attribute_rows))
     if missing_attributes:
@@ -516,9 +524,6 @@ def collect_report(
         for row in source_configurations
     }
 
-    technical_categories: dict[str, list[tuple[str, str]]] = defaultdict(list)
-    for slot in technical_slots:
-        technical_categories[attribute_rows[slot[0]]["category"]].append(slot)
     equipment_categories: dict[str, list[str]] = defaultdict(list)
     for attribute_code in equipment_attributes:
         equipment_categories[attribute_rows[attribute_code]["category"]].append(
@@ -639,6 +644,16 @@ def collect_report(
             int(configuration_present),
         )
         add_section("commercial", "prices", 1, int(price_present))
+
+        technical_categories: dict[str, list[tuple[str, str]]] = defaultdict(list)
+        for attribute_code, fuel_type_code, slot_source, effective_from in technical_slots:
+            if effective_from and iso_date(effective_from, "technical slot effective_from") > as_of:
+                continue
+            if slot_source and slot_source != source_code:
+                continue
+            technical_categories[attribute_rows[attribute_code]["category"]].append(
+                (attribute_code, fuel_type_code)
+            )
 
         technical_expected = 0
         technical_present = 0

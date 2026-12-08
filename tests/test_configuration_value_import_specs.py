@@ -75,9 +75,16 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                 "sandero-standing-km-petrol-20260626.json",
                 "sandero-stepway-brochure-elasticity-80-120-20260202.json",
                 "sandero-stepway-essential-wheel-design-20260626.json",
+                "sandero-stepway-page13-speaker-count-20260202.json",
+                "sandero-stepway-page13-usb-ports-count-20260202.json",
+                "sandero-stepway-page14-speaker-count-20260202.json",
+                "sandero-stepway-page14-usb-ports-count-20260202.json",
+                "sandero-stepway-page15-speaker-count-20260202.json",
+                "sandero-stepway-page15-usb-ports-count-20260202.json",
                 "sandero-stepway-page20-front_track-20260202.json",
                 "sandero-stepway-page20-ground_clearance-20260202.json",
                 "sandero-stepway-page20-rear_track-20260202.json",
+                "sandero-stepway-page8-youclip-mount-points-20260202.json",
                 "sandero-total-valve-count-20260626.json",
             ],
         )
@@ -243,6 +250,24 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
             # when the test itself runs against a post-import staging master.
             reference = isolated / "expected_after_injection"
             shutil.copytree(MASTER, reference / "data" / "master")
+            # Recreate the historical pre-9000 state before replaying the
+            # page-17 proposals. The canonical master already contains the
+            # later page-8–15 observations (9000–9014).
+            reference_values_path = (
+                reference / "data" / "master" / "configuration_attribute_values.csv"
+            )
+            reference_fields, reference_values = importer.read_csv(
+                reference_values_path
+            )
+            reference_values = [
+                row for row in reference_values
+                if not 9000 <= int(row["id"]) <= 9014
+            ]
+            write_fixture_csv(
+                reference_values_path,
+                reference_fields,
+                reference_values,
+            )
             reference_injection_expected = importer.build_expected_rows(
                 reference,
                 injection,
@@ -276,6 +301,10 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
             fixture_values = []
             removed_ids: set[str] = set()
             for current in current_values:
+                # These rows were imported after the historical proposals and
+                # must not remain in the replay fixture's ID sequence.
+                if 9000 <= int(current["id"]) <= 9014:
+                    continue
                 expected = expected_rows_by_id.get(current["id"])
                 if expected is None:
                     fixture_values.append(current)

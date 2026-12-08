@@ -85,7 +85,18 @@ class ConfigurationCompletenessTests(unittest.TestCase):
                 {'configuration_code': 'cfg_b', 'source_code': 'src_b'},
             ],
             'technical_slots': [
-                {'attribute_code': 'engine_power', 'fuel_type_code': ''},
+                {
+                    'attribute_code': 'engine_power',
+                    'fuel_type_code': '',
+                    'source_code': 'src_a',
+                    'effective_from': '2026-01-01',
+                },
+                {
+                    'attribute_code': 'engine_power',
+                    'fuel_type_code': '',
+                    'source_code': 'src_b',
+                    'effective_from': '2026-01-01',
+                },
                 {'attribute_code': 'engine_torque', 'fuel_type_code': 'petrol'},
                 {'attribute_code': 'vehicle_height', 'fuel_type_code': ''},
             ],
@@ -146,8 +157,11 @@ class ConfigurationCompletenessTests(unittest.TestCase):
             spec.write_text(json.dumps(payload), encoding='utf-8')
             report = completeness.collect_report(repository, spec, '2026-02-01')
         self.assertEqual(report['technical']['denominator'], 4)
-        self.assertEqual(report['technical']['applicable'], 3)
+        # The future engine_torque slot is excluded; the two engine_power
+        # and two undated vehicle_height slots remain applicable at this cutoff.
+        self.assertEqual(report['technical']['applicable'], 4)
         self.assertEqual(report['technical']['present'], 1)
+        self.assertEqual(report['technical']['not_applicable'], 0)
 
         with tempfile.TemporaryDirectory() as directory:
             repository, spec = self.fixture(Path(directory))
@@ -171,6 +185,35 @@ class ConfigurationCompletenessTests(unittest.TestCase):
             ):
                 completeness.collect_report(repository, spec, '2026-02-01')
 
+    def test_source_scoped_slot_definitions_share_one_denominator_slot(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repository, spec = self.fixture(Path(directory))
+            report = completeness.collect_report(repository, spec)
+        self.assertEqual(report['scope']['technical_slots'], 3)
+        self.assertEqual(report['technical']['denominator'], 6)
+        self.assertEqual(report['technical']['present'], 3)
+        self.assertEqual(report['technical']['missing'], 2)
+
+    def test_rejects_source_scoped_slot_without_configuration_link(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repository, spec = self.fixture(Path(directory))
+            payload = json.loads(spec.read_text(encoding='utf-8'))
+            payload['technical_slots'].append({
+                'attribute_code': 'engine_torque',
+                'fuel_type_code': 'petrol',
+                'source_code': 'src_unlinked',
+                'effective_from': '2026-01-01',
+            })
+            spec.write_text(json.dumps(payload), encoding='utf-8')
+            sources = repository / 'data' / 'master' / 'sources.csv'
+            with sources.open('a', encoding='utf-8', newline='') as handle:
+                csv.writer(handle).writerow(['3', 'src_unlinked', '2026-01-01', 'active'])
+            with self.assertRaisesRegex(
+                completeness.CompletenessError,
+                'technical slot source is not registered for any scoped configuration',
+            ):
+                completeness.collect_report(repository, spec)
+
     def test_rejects_scope_drift(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             repository, spec = self.fixture(Path(directory))
@@ -186,7 +229,7 @@ class ConfigurationCompletenessTests(unittest.TestCase):
             payload = json.loads(spec.read_text(encoding='utf-8'))
             payload['technical_slots'] = payload['technical_slots'][1:]
             spec.write_text(json.dumps(payload), encoding='utf-8')
-            with self.assertRaisesRegex(completeness.CompletenessError, 'absent from spec'):
+            with self.assertRaisesRegex(completeness.CompletenessError, 'absent from source-scoped spec'):
                 completeness.collect_report(repository, spec)
 
     def test_rejects_record_for_not_applicable(self) -> None:

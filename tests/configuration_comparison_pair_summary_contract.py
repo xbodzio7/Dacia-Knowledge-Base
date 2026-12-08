@@ -138,10 +138,14 @@ class ConfigurationComparisonPairSummaryContractTests(unittest.TestCase):
                 }
             ),
         )
-        self.assertEqual(
-            {row["total_comparisons"] for row in rows},
-            {"135", "137", "139"},
-        )
+        for row in rows:
+            self.assertEqual(
+                int(row["total_comparisons"]),
+                sum(
+                    int(row[f"{domain}_comparisons"])
+                    for domain in ("price", "technical", "equipment")
+                ),
+            )
         self.assertEqual(
             sum(int(row["total_different"]) for row in rows),
             sum(

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "kind": "configuration_attribute_values",
+  "id_start": 9000,
+  "attribute_code": "youclip_mount_points",
+  "attribute_contract": {
+    "data_type": "integer",
+    "unit": "",
+    "status": "active"
+  },
+  "observation_date": "2026-02-02",
+  "fuel_type_code": "",
+  "source_page": 8,
+  "source_section": "O3. WNĘTRZE — SYSTEM MOCOWANIA AKCESORIÓW YOUCLIP",
+  "notes_template": "Source PDF page {page}, section {section}: {source_text}; the two additional points behind the headrests are optional accessories and are excluded from the standard count.",
+  "rows": [
+    {
+      "configuration_code": "sandero_stepway_iii_essential_ecog120_manual",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "value": "3",
+      "source_text": "do trzech zaczepów standardowo"
+    },
+    {
+      "configuration_code": "sandero_stepway_iii_expression_ecog120_manual",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "value": "3",
+      "source_text": "do trzech zaczepów standardowo"
+    },
+    {
+      "configuration_code": "sandero_stepway_iii_expression_ecog120_automatic",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "value": "3",
+      "source_text": "do trzech zaczepów standardowo"
+    },
+    {
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_manual",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "value": "3",
+      "source_text": "do trzech zaczepów standardowo"
+    },
+    {
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "value": "3",
+      "source_text": "do trzech zaczepów standardowo"
+    }
+  ]
+}

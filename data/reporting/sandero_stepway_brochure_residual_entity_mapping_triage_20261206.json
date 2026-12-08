@@ -465,5 +465,9 @@
     "Do not infer standard/optional/unavailable equipment from grade summary pages when the detailed matrix differs.",
     "No master CSV, import specification, source registry or project state was changed."
   ],
-  "next_action": "After PR #997 is merged with explicit owner authorization, continue the canonical Sandero Stepway brochure source-to-master reconciliation. First resolve or formally retain the colour-state alias/missing-state gaps and the accessory catalogue identity/compatibility limits; then reconcile the page-13/page-18 roof-rail and page-15/page-19 Media Nav Live conflicts against the exact archived 2026-11-02 cennik and existing evidence. Do not import unresolved facts."
+  "next_action": "After PR #997 is merged with explicit owner authorization, continue the canonical Sandero Stepway brochure source-to-master reconciliation. First resolve or formally retain the colour-state alias/missing-state gaps and the accessory catalogue identity/compatibility limits; then reconcile the page-13/page-18 roof-rail and page-15/page-19 Media Nav Live conflicts against the exact archived 2026-11-02 cennik and existing evidence. Do not import unresolved facts.",
+  "report_metadata": {
+    "status": "needs_review",
+    "deferral": "Legacy triage predates fingerprinted report provenance. The source-to-master values changed after this review, and no original input fingerprints or analysed commit were recorded. Preserve the original triage conclusions as historical navigation only; re-review before treating them as current."
+  }
 }

@@ -60,3 +60,7 @@ Keep the conflict unresolved. Do not infer a package price or rewrite the detail
 ## Next action
 
 After PR #997 is merged with explicit owner authorization, continue the canonical Sandero Stepway brochure source-to-master reconciliation. First resolve or formally retain the colour-state alias/missing-state gaps and the accessory identity/compatibility limits. Then reconcile the two cross-page conflicts against the exact archived 2026-11-02 cennik and existing evidence. Do not import unresolved facts.
+
+## Provenance and review deferral
+
+**Review status: needs review.** This legacy triage predates fingerprinted report provenance, so no original input fingerprints or analysed commit were recorded. The source-to-master values changed after this review. Retain the findings as historical navigation only; re-review the affected conclusions before treating this report as current.
