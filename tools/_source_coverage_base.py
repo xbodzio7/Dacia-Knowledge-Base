@@ -645,12 +645,19 @@ def collect_report(
         )
         add_section("commercial", "prices", 1, int(price_present))
 
-        technical_categories: dict[str, list[tuple[str, str]]] = defaultdict(list)
+        # Several dated definitions (or source editions) can describe the
+        # same semantic slot. Count that slot once for this configuration,
+        # after applying both the as-of and source-registration boundaries.
+        applicable_technical_slots: set[tuple[str, str]] = set()
         for attribute_code, fuel_type_code, slot_source, effective_from in technical_slots:
             if effective_from and iso_date(effective_from, "technical slot effective_from") > as_of:
                 continue
             if slot_source and slot_source != source_code:
                 continue
+            applicable_technical_slots.add((attribute_code, fuel_type_code))
+
+        technical_categories: dict[str, list[tuple[str, str]]] = defaultdict(list)
+        for attribute_code, fuel_type_code in sorted(applicable_technical_slots):
             technical_categories[attribute_rows[attribute_code]["category"]].append(
                 (attribute_code, fuel_type_code)
             )
@@ -857,7 +864,12 @@ def collect_report(
         "scope": {
             "configurations": len(configuration_sources),
             "expected_sources": len(scoped_source_codes),
-            "technical_slots_per_configuration": len(technical_slots),
+            "technical_slots_per_configuration": len({
+                (attribute_code, fuel_type_code)
+                for attribute_code, fuel_type_code, _, effective_from in technical_slots
+                if not effective_from
+                or iso_date(effective_from, "technical slot effective_from") <= as_of
+            }),
             "equipment_attributes_per_configuration": len(
                 equipment_attributes
             ),
