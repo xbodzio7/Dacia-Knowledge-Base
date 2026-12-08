@@ -383,3 +383,10 @@ A PR is ready only when all of the following are freshly verified immediately be
 When all conditions hold, the maintainer should squash-merge without asking again, using the exact verified head SHA as the expected-head guard. If any condition is pending, failed, stale, unknown, or cannot be verified, do not merge; continue safe work or report the exact blocker. Re-fetch the PR, main SHA and check results immediately before the merge operation.
 
 This authorization does not permit changing branch protection, required checks, bypass rules, or merging a PR with unresolved source-fidelity, data-quality, security, or package-lifecycle blockers. It does not authorize imports or domain-data inference. Remote branches must not be deleted automatically.
+
+
+## Quality workflow efficiency is a standing rule
+
+Before adding, moving or repairing analytical report generation in `.github/workflows/quality.yml`, inspect the existing generation steps and reuse their outputs. In particular, the configuration-gap plan and existing-configuration missing-data analysis must each run only once per matrix job; the later diagnostic artifact step copies the earlier outputs instead of recalculating them. Keep configuration-gap evidence generation separate when no earlier step produces that report.
+
+This is a persistent project rule, not a one-session suggestion. Every continuation/new session that touches data completion or Quality CI must read and apply `project/DATA_COMPLETION_ACCELERATION.md`. Preserve all required tests, report freshness/impact validation, six required status-check names and branch protection. Never trade evidence quality or mandatory validation for speed.
