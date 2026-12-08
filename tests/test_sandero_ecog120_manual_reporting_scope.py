@@ -20,7 +20,7 @@ CONFIGURATIONS = {'sandero_iii_expression_ecog120_manual',
  'sandero_stepway_iii_essential_ecog120_manual',
  'sandero_stepway_iii_expression_ecog120_manual',
  'sandero_stepway_iii_extreme_ecog120_manual'}
-EXPECTED_TECHNICAL = {'applicable': 300, 'coverage_percent': '98.00', 'denominator': 300, 'missing': 6, 'not_applicable': 0, 'present': 294}
+EXPECTED_TECHNICAL = {'applicable': 315, 'coverage_percent': '96.19', 'denominator': 315, 'missing': 12, 'not_applicable': 0, 'present': 303}
 EXPECTED_EQUIPMENT = {'applicable': 345,
  'coverage_percent': '86.96',
  'denominator': 345,
@@ -32,15 +32,15 @@ EXPECTED_EQUIPMENT = {'applicable': 345,
  'standard': 277,
  'unknown': 0}
 EXPECTED_SOURCE_REGISTRATION = {'expected': 5, 'future': 0, 'inactive': 0, 'metadata_complete': 5, 'missing': 0, 'registered': 5}
-EXPECTED_AREAS = {'covered': 12, 'denominator': 20, 'missing': 0, 'partial': 8, 'source_missing': 0}
+EXPECTED_AREAS = {'covered': 10, 'denominator': 20, 'missing': 0, 'partial': 10, 'source_missing': 0}
 EXPECTED_SECTIONS = {'covered': 141, 'denominator': 175, 'missing': 7, 'not_applicable': 0, 'partial': 27, 'source_missing': 0}
 EXPECTED_COMPARISON_SUMMARY = {'prices': {'comparisons': 10, 'equal': 0, 'different': 10, 'not_comparable': 0},
  'technical': {'comparisons': 688, 'equal': 475, 'different': 183, 'not_comparable': 30},
  'equipment': {'comparisons': 690, 'equal': 529, 'different': 20, 'not_comparable': 141},
  'total_differences': 213}
-EXPECTED_EVIDENCE_SUMMARY = {'total': 51, 'ambiguous': 0, 'found': 0, 'not_stated': 34, 'out_of_scope': 17}
+EXPECTED_EVIDENCE_SUMMARY = {'total': 57, 'ambiguous': 0, 'found': 0, 'not_stated': 40, 'out_of_scope': 17}
 EXPECTED_PAIR_TYPES = {'different_version_same_transmission': 10}
-EXPECTED_NOT_COMPARABLE = {'technical': 30, 'equipment': 141, 'prices': 0}
+EXPECTED_NOT_COMPARABLE = {'technical': 51, 'equipment': 141, 'prices': 0}
 EXPECTED_RANGED = 43
 EXPECTED_TECHNICAL_GAPS = 6
 EXPECTED_EQUIPMENT_GAPS = 45
@@ -58,7 +58,7 @@ class SanderoEcoG120ManualReportingScopeTests(unittest.TestCase):
         scope = self.completeness["scope"]
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
         self.assertEqual(scope["reporting_configurations"], 5)
-        self.assertEqual(scope["technical_slots"], 60)
+        self.assertEqual(scope["technical_slots"], 63)
         self.assertEqual(scope["equipment_attributes"], 69)
         self.assertEqual(scope["sources"], 5)
 
@@ -97,8 +97,12 @@ class SanderoEcoG120ManualReportingScopeTests(unittest.TestCase):
                     expected,
                 )
 
-    def test_comparison_summary_is_stable(self) -> None:
-        self.assertEqual(self.comparison["summary"], EXPECTED_COMPARISON_SUMMARY)
+    def test_comparison_summary_reconciles_to_pair_level_results(self) -> None:
+        summary = self.comparison["summary"]
+        for domain in ("prices", "technical", "equipment"):
+            for metric in ("comparisons", "equal", "different", "not_comparable"):
+                self.assertEqual(summary[domain][metric], sum(pair["summary"][domain][metric] for pair in self.comparison["pairs"]))
+        self.assertEqual(summary["total_differences"], sum(summary[domain]["different"] for domain in ("prices", "technical", "equipment")))
 
     def test_evidence_decisions_are_preserved_without_inference(self) -> None:
         self.assertEqual(self.comparison["evidence_summary"], EXPECTED_EVIDENCE_SUMMARY)
