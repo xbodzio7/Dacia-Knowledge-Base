@@ -75,6 +75,7 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                 "sandero-standing-km-petrol-20260626.json",
                 "sandero-stepway-brochure-elasticity-80-120-20260202.json",
                 "sandero-stepway-essential-wheel-design-20260626.json",
+                "sandero-stepway-page13-speaker-count-20260202.json",
                 "sandero-stepway-page13-usb-ports-count-20260202.json",
                 "sandero-stepway-page14-speaker-count-20260202.json",
                 "sandero-stepway-page14-usb-ports-count-20260202.json",
