@@ -1403,3 +1403,42 @@ The Project Owner requested an explicit project-wide prohibition on repeating co
 **Runner design correction required:** the current runner requires manual `pr_number` input and failed before artifact creation. Future runners should derive a unique eligible PR automatically and accept zero inputs whenever safe; otherwise require only one irreducible identifier. The assistant should dispatch/monitor directly when GitHub permissions expose that capability. The Project Owner has already run this attempt and should not be asked to dispatch an unchanged retry.
 
 **Active PR:** #1022 remains draft, branch `data/stepway-resume-after-owner-unblock-20261208`, based on main SHA above. This PR now needs the no-repeat policy and this exact failed-run checkpoint. Do not describe the 25 observations as ready to import until stale ID allocation and page-19 state are independently reconciled. Preserve rear USB-C exclusion and unresolved Media Nav Live/centre-console decisions. All six required checks remain mandatory; main protection is unchanged.
+
+
+## Latest verified checkpoint — 2026-12-08 22:08 CET (history-aware no-repeat audit)
+
+This checkpoint supersedes older operational next-action instructions in this file where they conflict. Historical checkpoints remain for audit history only; never treat an older PR list, SHA, dispatch instruction or merge rule as current.
+
+**Repository / canonical state**
+- Repository: `xbodzio7/Dacia-Knowledge-Base`; default branch: `main`.
+- Verified `main` reference used for this checkpoint: `238c545482d2d8133f539955302c853a13e7b41c`.
+- Canonical `project/state.json` blob SHA: `6ad191cc7775076f960d865467b6c58e35c08f0b`; phase `Dacia Official Brochure Assimilation`.
+- Current completed package: `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126`.
+- Next planned package: `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001`. Reuse the registered page-17–20 evidence and exclude the 15 already-imported page-20 observations; do not restart extraction or review.
+
+**Active governance PR**
+- PR #1022, branch `data/stepway-resume-after-owner-unblock-20261208`, base `main`, exact verified head before this checkpoint commit: `c82ea20af6236c4fa34b5fd1ca2c07b3f6b6bb93`.
+- PR is open and draft. Its current purpose is to record the owner override, no-repeat/history gate and exact Stepway failure checkpoint. Do not mark ready or merge while the stale import specifications and data package remain unresolved.
+- On exact head `c82ea20af6236c4fa34b5fd1ca2c07b3f6b6bb93`, all six required checks passed: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check. Runs: Quality #48155660095; Repository Baselines #48155659540. Re-run all affected checks after any new commit; these results do not validate a later head.
+- Main protection and required checks were not changed.
+
+**Stepway source/evidence reuse**
+- Source: `PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf`; SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`.
+- Existing PDF analysis artifact #15428921092 from run #46523052813 contains the 21-page text/layout extraction and rendered PNGs. Reuse it if still available; verify artifact expiry/availability before relying on its bytes. Do not rerun extraction/rendering solely to recreate existing outputs.
+- Per-page OCR implementation is already merged in PR #966. Its contract/tests passed, but real-PDF OCR operational acceptance is still unverified. The older 21-page artifact predates the OCR extension and is not evidence of OCR completion.
+- PR #1018 already imported Stepway observations IDs 9000–9014; do not duplicate them.
+
+**Exact failed attempt**
+- Stepway Import Runner run #48153554705 failed before artifact upload. Exact error: `ERROR: first missing ID must be 9015, found 8985`. The page-17 specs still contain proposed IDs 8985–8999. Page 19 was not reached. No artifact was uploaded and no PR/master data was changed.
+- Do not retry unchanged. First reconcile page-17 natural keys against current master and canonical allocator; regenerate only if values remain missing. Then validate page 19 independently. Preserve rear USB-C exclusions (IDs 10410–10414) and unresolved Media Nav Live/centre-console scope.
+- The runner is plan-only and read-only; it cannot write the PR branch. Its current workflow requires a PR number and a manual dispatch from main. The connected GitHub toolset in this session exposes no workflow-dispatch action; do not pretend to dispatch it. Do not ask the owner to repeat the unchanged failed dispatch.
+
+**Mandatory next actions**
+1. At every future `kontynuuj`, search recent relevant DKB conversation history, then reconcile with live GitHub before work; apply Section 18 of `SESSION_FAILURE_PREVENTION.md` and Section 9 of `DATA_COMPLETION_ACCELERATION.md`.
+2. Finish the documentation audit in PR #1022 and add an automated contract test for the mandatory startup/no-repeat rules without weakening generated test-count/state gates.
+3. Audit the Stepway importer and runner idempotency against current master; fix only proven defects and test no-op, duplicate, stale-ID, partial-apply and safe-retry behavior. Do not force numeric IDs.
+4. Verify OCR operational acceptance only by using an existing suitable OCR-enabled run/artifact if one exists; otherwise identify the smallest permitted real-PDF run. Do not claim acceptance from PR #966's contract tests alone.
+5. Re-fetch PR #1022, main, run/check evidence and artifacts before any state/merge decision. Do not merge while draft or while the Stepway package blocker remains.
+6. Continue the planned source-to-master reconciliation using the reuse map; never repeat already-reviewed/imported pages.
+
+**User workflow constraints:** GitHub-first. No local repository synchronization, Git Bash, terminal, Work/Codex or TinyFish. Do not change main protection. No user action is required unless a real permission/dispatch or source-evidence blocker is confirmed.
