@@ -85,6 +85,7 @@ class ProjectStateContractTests(unittest.TestCase):
                 "milestone_review_interval_packages": 5,
                 "one_logical_package_per_pull_request": True,
                 "delete_remote_branches_automatically": False,
+                "automatic_merge_authorized": True,
             },
         }
 
@@ -127,9 +128,17 @@ class ProjectStateContractTests(unittest.TestCase):
             "merge_green_pull_request",
             state["autonomy"]["allowed_operations"],
         )
+        self.assertTrue(state["review_policy"]["automatic_merge_authorized"])
         self.assertIn(
-            "Every Pull Request merge requires the Project Owner's explicit "
-            "approval for that specific PR",
+            "permits automatic squash-merging only when the PR targets the current main SHA",
+            expected,
+        )
+        self.assertIn(
+            "all six required checks pass on the exact head SHA",
+            expected,
+        )
+        self.assertNotIn(
+            "Every Pull Request merge requires the Project Owner's explicit approval",
             expected,
         )
         forbidden_merge = self.fixture()
