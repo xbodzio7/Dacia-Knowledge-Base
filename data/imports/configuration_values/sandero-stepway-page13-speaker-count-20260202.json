@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "kind": "configuration_attribute_values",
+  "id_start": 9014,
+  "attribute_code": "speaker_count",
+  "attribute_contract": {
+    "data_type": "integer",
+    "unit": "",
+    "status": "active"
+  },
+  "observation_date": "2026-02-02",
+  "fuel_type_code": "",
+  "source_page": 13,
+  "source_section": "MULTIMEDIA I AUDIO",
+  "notes_template": "Source PDF page {page}, section {section}: {source_text}.",
+  "rows": [
+    {
+      "configuration_code": "sandero_stepway_iii_essential_ecog120_manual",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "value": "2",
+      "source_text": "2 głośniki"
+    }
+  ]
+}
