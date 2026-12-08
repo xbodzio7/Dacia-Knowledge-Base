@@ -1442,3 +1442,19 @@ This checkpoint supersedes older operational next-action instructions in this fi
 6. Continue the planned source-to-master reconciliation using the reuse map; never repeat already-reviewed/imported pages.
 
 **User workflow constraints:** GitHub-first. No local repository synchronization, Git Bash, terminal, Work/Codex or TinyFish. Do not change main protection. No user action is required unless a real permission/dispatch or source-evidence blocker is confirmed.
+
+
+## Follow-up verification — importer idempotency and OCR evidence (2026-12-08)
+
+**Importer contract audit (read-only source review; no importer code modified):**
+- `tools/import_configuration_values.py` classifies expected rows into exact-existing and missing sets. A complete exact replay returns no missing rows and `apply_import` is a no-op. Partial/conflicting rows, stale occupied IDs or a missing range that is not the next contiguous suffix fail closed before atomic write. The existing Stepway test fixture explicitly checks apply-then-repeat no-op behavior for both page-17 specs.
+- `tools/import_sandero_stepway_brochure_page19_historical_availability.py` verifies exact source SHA, source/configuration/date scope, natural keys, fixed IDs and exclusions. Exact replay returns an empty plan; partial/conflicting natural keys, occupied IDs or ID drift fail closed. Its write uses a temporary file plus atomic replacement and a post-write `check_import`. Existing tests exercise exact replay, mapping integrity and rejection cases.
+- The generic page-17 importer correctly rejects the current stale IDs rather than silently reallocating them. Do not weaken this guard. Reconcile natural keys against the current master, then regenerate specs with the canonical allocator only if still missing. Page 19 remains unvalidated by failed run #48153554705 and must be checked separately.
+- Runner `.github/workflows/stepway-brochure-import-runner.yml` is read-only at repository level: its importer `--apply` operations occur only in disposable staging; its artifact is review-only and there is no branch write-back. No importer/runner idempotency defect was established by this source review; no speculative code change is justified.
+
+**OCR operational evidence:**
+- Existing artifact #15428921092 is confirmed not expired and expires at 2026-12-14 22:04:21 UTC. It is the 21-page extraction/layout/render artifact from run #46523052813, created before the OCR extension; it is not OCR acceptance evidence.
+- No `workflow_dispatch` run for the OCR-enabled workflow was found in the queried run history. PR #966's contract tests establish implementation/test coverage only. Real-PDF OCR operational acceptance remains pending.
+- The connected GitHub toolset in this session exposes read, artifact, log and rerun operations but no workflow-dispatch operation. Therefore no new dispatch was attempted and no claim of operational OCR acceptance is made.
+
+**Current branch/CI after this follow-up edit:** re-fetch the PR head and exact-head checks. Any earlier green checks are invalidated by a new commit. Preserve the PR as draft until the stale page-17/page-19 data scope is resolved and the final exact-head gate passes.
