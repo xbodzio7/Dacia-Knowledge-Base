@@ -1463,3 +1463,31 @@ This checkpoint supersedes older operational next-action instructions in this fi
 ## Governance/data scope separation — 2026-12-08
 
 PR #1022 currently changes operating documentation and an existing contract-test method only. It does not modify master data, apply page-17/page-19 specs, or claim those specs are ready. The stale page-17 IDs and unvalidated page-19 proposal are separate data-work blockers; they do not by themselves block merging the independent governance/startup safeguards in this PR. Once the documentation/test diff has been reviewed and all six required checks pass on the exact final head, the governance PR may be marked ready and squash-merged under the standing owner authorization. Keep the Stepway import work blocked until its own natural-key/ID reconciliation and source-fidelity review are complete.
+
+
+## Latest verified checkpoint — 2026-12-08 23:10 CET (post-PR #1022 state/documentation close-out)
+
+**Verified repository state**
+- Repository: `xbodzio7/Dacia-Knowledge-Base`; `main` was re-read after merge and points to `504cddcc5d4da81e4e670c6a76b4e5a7ebf24122`.
+- PR #1022 (`docs: resume Stepway source reconciliation after owner override`) is closed and merged. Merge commit: `504cddcc5d4da81e4e670c6a76b4e5a7ebf24122`; merged at 2026-12-08 21:55:47 UTC.
+- Final PR head: `5bcfd4128065c723209486e39bb693d01b75c414`; all six required checks passed on that exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check. Quality run #48166988123 and Repository Baselines run #48166989447 succeeded. Branch was 0 commits behind and GitHub reported `mergeable_state=clean` before merge.
+- PR #1022 was governance/documentation/test-only. It did not import Stepway data and did not alter `project/state.json`, master data, branch protection or required checks.
+
+**Canonical package state (read directly from merged main)**
+- `project/state.json` blob SHA: `6ad191cc7775076f960d865467b6c58e35c08f0b`; updated_on `2026-12-08`.
+- Phase: `Dacia Official Brochure Assimilation`.
+- Current package: `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` — `complete`.
+- Next package: `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` — `planned`.
+- Recorded baseline: 2,058 tests, 48 master CSV files, 23,520 rows, 8,983 configuration values, 245 configuration import specs, 472 value ranges, 28 range import specs, 10,399 availability records, 417 attributes and 30 categories. These are canonical recorded counters, not a fresh test execution in this session.
+- `STATE_SUMMARY.md` is generated from `state.json`; its current content matches these canonical fields. Do not edit it manually.
+
+**Important supersession / contradiction resolution**
+This checkpoint supersedes older operational instructions in this file that describe PR #1022 as open, draft, pending merge, or blocking on Stepway data completion. Those entries are retained as historical snapshots only. PR #1022 is merged. Stepway data reconciliation is a separate next package and is not a reason to reopen or hold the governance PR.
+
+**Next action and reuse boundary**
+Resume the canonical next package above: Sandero Stepway Remaining Brochure Source-to-Master Reconciliation. Reuse the registered 21-page brochure, 706-candidate inventory and existing page-17–20 reports/imports. Exclude the 15 already imported page-20 observations and do not repeat existing page-17–19 reviews. Reconcile only residual facts and preserve the page-13/page-18 roof-rail conflict and unresolved 1853 mm width/mirror-state question. Do not rely on the older failed-run note about page 17 IDs 8985–8999 as the current next task without rechecking the live package/spec/master: that was a historical failed attempt, not permission to force IDs or restart extraction. The canonical allocator and current master always decide IDs.
+
+**Mandatory close-out correction**
+The prior session failed to append this verified merge result and reconcile stale narrative checkpoints immediately after merge. Section 19 of `SESSION_FAILURE_PREVENTION.md` now defines a mandatory transaction-style close-out: no material task/PR/package may be reported as finished until canonical state, generated summary, session state, continuity checkpoint, exact merge/check evidence and consistency checks are reconciled. If a capability is unavailable, the close-out must be explicitly marked `ACTION_REQUIRED` and the task must not be represented as fully closed.
+
+**Execution constraints remain:** GitHub-first; no local sync, Git Bash, terminal, Work/Codex or TinyFish; do not change main protection; all six required checks and exact-head merge gates remain mandatory.

@@ -57,6 +57,19 @@ class DataProductsV110AcceleratedReleaseContractTest(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn("## 18. Mandatory no-repeat", failure_prevention)
         self.assertIn("Conversation history is mandatory supplemental context", failure_prevention)
+        closeout = failure_prevention.split("## 19. Mandatory state and documentation close-out", 1)[-1]
+        for required in (
+            "project/state.json",
+            "project/STATE_SUMMARY.md",
+            "project/SESSION_CONTINUITY.md",
+            "project/SESSION_STATE.md",
+            "exact-head",
+            "After merge",
+            "project-state --check",
+            "documentation-baseline --check",
+            "ACTION_REQUIRED",
+        ):
+            self.assertIn(required, closeout)
 
         acceleration = (
             ROOT / "project/DATA_COMPLETION_ACCELERATION.md"

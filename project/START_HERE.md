@@ -270,3 +270,10 @@ For every new DKB chat and every `kontynuuj`, before selecting or repeating work
 7. Update the durable checkpoint with exact evidence identifiers, hashes, completed/no-op/excluded/blocked items and one next action after each material transition.
 
 If conversation-history retrieval is unavailable, state that fact and continue only from verifiable repository evidence. Never claim that history was checked when it was not. These steps are repository operating policy and do not depend on a reminder in the chat.
+
+
+## Mandatory task close-out — applies to every DKB action
+
+Before reporting any material task as complete, the assistant must execute the close-out transaction in Section 19 of `SESSION_FAILURE_PREVENTION.md`. This includes data packages, source reviews, imports, report/workflow changes, PR merges and failed attempts that alter the next step. Update the canonical state only when the package lifecycle changes; regenerate generated documentation from the canonical source; append a verified continuity checkpoint; synchronize session-state notes; and run the canonical state/documentation checks. Do not defer this to the next session or wait for the Project Owner to ask.
+
+A task is not fully closed while its durable record is stale or contradictory. If GitHub permissions or available tools prevent one required operation, record `ACTION_REQUIRED` with the exact operation, evidence and resume point; continue independent safe work but do not claim full close-out. Preserve historical checkpoints, label superseded instructions clearly, and never hand-edit generated `STATE_SUMMARY.md`.
