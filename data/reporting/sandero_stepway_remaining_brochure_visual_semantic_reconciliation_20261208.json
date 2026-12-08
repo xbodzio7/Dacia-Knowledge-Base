@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "kind": "sandero_stepway_remaining_brochure_visual_semantic_reconciliation",
+  "reviewed_on": "2026-12-08",
+  "package_id": "sandero_stepway_remaining_brochure_source_to_master_reconciliation_20261208_001",
+  "status": "complete_with_verified_scalar_imports_and_explicit_deferrals",
+  "source": {
+    "source_code": "src_pl_sandero_stepway_brochure_20260202",
+    "title": "DACIA SANDERO STEPWAY broszura",
+    "publisher": "Dacia",
+    "market": "PL",
+    "document_date": "2026-02-02",
+    "path": "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
+    "sha256": "800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48",
+    "git_blob_sha": "88b623c214bd15bf33c75479a4fb25c094637628",
+    "pages": 21
+  },
+  "analysis_artifact": {
+    "workflow": "Dacia PDF analysis",
+    "workflow_run_id": 46523052813,
+    "artifact_id": "15428921092",
+    "artifact_name": "dkb-pdf-analysis-46523052813",
+    "size_bytes": 61842699,
+    "sha256": "9d8f90e2f185dcf693b1bbe5e4bc8a98fddb77e88460a7c64ca4085ef1989dc",
+    "manifest_source_commit_sha": "4db46b5f11f09e96c58ad91a2accc427c5dda210",
+    "manifest_generated_at": "2026-11-30T22:04:21.367078+00:00",
+    "extracted_pages": 21,
+    "rendered_pages": 21,
+    "visual_reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      21
+    ],
+    "reused_prior_review_pages": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "note": "Artifact source SHA-256 matches the currently registered PDF. The artifact is evidence preparation; this report records the subsequent visual/semantic review."
+  },
+  "method": "Review rendered PNG pages 1-16 and 21 alongside extracted page text; reuse existing source-specific reviews/import receipts for pages 17-20; compare every proposed scalar against current main master values, availability, configuration/source links and commercial-item mappings. Import only exact, unsuperseded values supported by the printed brochure and a registered source/configuration pair.",
+  "prior_candidate_disposition": {
+    "report_path": "data/reporting/sandero_stepway_residual_candidate_dispositions_20261206.json",
+    "legacy": true,
+    "candidate_count": 414,
+    "prior_counts": {
+      "descriptive_non_import": 180,
+      "explicit_non_import": 39,
+      "requires_entity_mapping": 54,
+      "requires_existing_evidence_reconciliation": 141
+    },
+    "treatment": "Navigation/history input only. This review supersedes selected page-level dispositions below; it does not upgrade the legacy report to current evidence."
+  },
+  "scope_review": {
+    "visually_reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      21
+    ],
+    "reused_pages": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "completed_page_17_20_work_not_repeated": [
+      "Page 17 technical/max-power review and existing import receipts",
+      "Page 18 equipment ambiguity review and unresolved evidence chunks",
+      "Page 19 equipment ambiguity review and unresolved evidence chunks",
+      "Page 20 cargo/dimension crosswalk and 15 existing dimension observations"
+    ],
+    "page_findings": [
+      {
+        "page": 1,
+        "disposition": "non_import",
+        "finding": "Cover and publication identity only."
+      },
+      {
+        "page": 2,
+        "disposition": "non_import",
+        "finding": "Marketing highlights; cargo/volume and multimedia references are already represented by dedicated technical/equipment evidence and are not mapped from narrative prose."
+      },
+      {
+        "page": 3,
+        "disposition": "non_import",
+        "finding": "Navigation/menu page."
+      },
+      {
+        "page": 4,
+        "disposition": "non_import",
+        "finding": "Styling and Starkle marketing description; no unambiguous new technical contract."
+      },
+      {
+        "page": 5,
+        "disposition": "non_import",
+        "finding": "Powertrain narrative; technical values remain sourced from page 17 and prior technical reviews."
+      },
+      {
+        "page": 6,
+        "disposition": "non_import",
+        "finding": "General comfort and display narrative; no grade-specific mapping beyond the explicit equipment pages."
+      },
+      {
+        "page": 7,
+        "disposition": "non_import",
+        "finding": "Cargo/seat-folding/roof-rail narrative; no new exact configuration observation."
+      },
+      {
+        "page": 8,
+        "disposition": "partial_import",
+        "finding": "Three YouClip mounting points are explicitly standard; two further points behind the headrests are accessories and excluded from the standard count. Imported three standard points for the five exact Eco-G 120 configurations linked to this brochure."
+      },
+      {
+        "page": 9,
+        "disposition": "non_import_with_boundary",
+        "finding": "Media Control, Media Display and Media Nav Live remain distinct systems; do not merge them into one generic navigation attribute."
+      },
+      {
+        "page": 10,
+        "disposition": "non_import",
+        "finding": "General driver-assistance narrative without configuration-level applicability."
+      },
+      {
+        "page": 11,
+        "disposition": "explicit_non_import",
+        "finding": "Section divider/navigation."
+      },
+      {
+        "page": 12,
+        "disposition": "deferred_entity_mapping",
+        "finding": "Seven named paint colours and finish/Essential footnotes visually confirmed. No mapping to later normalized colours, price surcharges or exact configuration availability is justified from this page."
+      },
+      {
+        "page": 13,
+        "disposition": "partial_import_with_conflict",
+        "finding": "Essential specifies one USB-C port and two speakers. The two-speaker value already exists for the exact Essential Eco-G 120 configuration, so no duplicate was added; one USB port count was imported. The printed black modular roof-rail statement conflicts with page 18's separate roof-rail rows and remains unresolved."
+      },
+      {
+        "page": 14,
+        "disposition": "partial_import",
+        "finding": "Expression's standard Media Display explicitly has four speakers and three USB-C ports. Both values were absent for the two exact Expression Eco-G 120 configurations and were imported."
+      },
+      {
+        "page": 15,
+        "disposition": "partial_import_with_option_boundary",
+        "finding": "Extreme is explicitly Expression+. The standard inherited Media Display therefore has four speakers and three USB-C ports; imported for both exact Extreme Eco-G 120 configurations. Media Nav Live's six speakers are an optional package, not the standard configuration, and are not imported as a base-configuration value."
+      },
+      {
+        "page": 16,
+        "disposition": "deferred_entity_mapping",
+        "finding": "Accessory descriptions, including Aero Cargo Box 310 l and roof crossbars rated up to 80 kg, were visually confirmed. Current MY26 compatibility and exact configuration fitment are not established; no accessory mapping or price import."
+      },
+      {
+        "page": 21,
+        "disposition": "explicit_non_import",
+        "finding": "Legal, market-variation and publication disclaimer; no vehicle observations."
+      }
+    ]
+  },
+  "source_configuration_scope": {
+    "included": [
+      "sandero_stepway_iii_essential_ecog120_manual",
+      "sandero_stepway_iii_expression_ecog120_manual",
+      "sandero_stepway_iii_expression_ecog120_automatic",
+      "sandero_stepway_iii_extreme_ecog120_manual",
+      "sandero_stepway_iii_extreme_ecog120_automatic"
+    ],
+    "rationale": "These are the five exact configurations explicitly linked to src_pl_sandero_stepway_brochure_20260202 in data/master/source_configurations.csv. No projection was made to TCe 110 or later Hybrid 155 configurations."
+  },
+  "imports": {
+    "new_scalar_rows": 14,
+    "ids": {
+      "start": 9000,
+      "end": 9013
+    },
+    "specs": [
+      {
+        "path": "data/imports/configuration_values/sandero-stepway-page8-youclip-mount-points-20260202.json",
+        "attribute_code": "youclip_mount_points",
+        "value": 3,
+        "configuration_count": 5,
+        "source_page": 8
+      },
+      {
+        "path": "data/imports/configuration_values/sandero-stepway-page13-usb-ports-count-20260202.json",
+        "attribute_code": "usb_ports_count",
+        "value": 1,
+        "configuration_count": 1,
+        "source_page": 13
+      },
+      {
+        "path": "data/imports/configuration_values/sandero-stepway-page14-speaker-count-20260202.json",
+        "attribute_code": "speaker_count",
+        "value": 4,
+        "configuration_count": 2,
+        "source_page": 14
+      },
+      {
+        "path": "data/imports/configuration_values/sandero-stepway-page14-usb-ports-count-20260202.json",
+        "attribute_code": "usb_ports_count",
+        "value": 3,
+        "configuration_count": 2,
+        "source_page": 14
+      },
+      {
+        "path": "data/imports/configuration_values/sandero-stepway-page15-speaker-count-20260202.json",
+        "attribute_code": "speaker_count",
+        "value": 4,
+        "configuration_count": 2,
+        "source_page": 15,
+        "applicability": "Extreme = Expression+; standard Media Display"
+      },
+      {
+        "path": "data/imports/configuration_values/sandero-stepway-page15-usb-ports-count-20260202.json",
+        "attribute_code": "usb_ports_count",
+        "value": 3,
+        "configuration_count": 2,
+        "source_page": 15,
+        "applicability": "Extreme = Expression+"
+      }
+    ],
+    "already_present": [
+      {
+        "configuration_code": "sandero_stepway_iii_essential_ecog120_manual",
+        "attribute_code": "speaker_count",
+        "value": 2,
+        "source": "2026-08-09 exact configurator PDF; page 13 brochure confirms the same value; no duplicate row added."
+      }
+    ],
+    "excluded_option_values": [
+      {
+        "commercial_item": "sandero_media_nav_live_package",
+        "attribute_code": "speaker_count",
+        "value": 6,
+        "reason": "The six-speaker Media Nav Live system is optional; the master configuration scalar describes standard configuration, so the option-specific count is not written as the base value."
+      }
+    ]
+  },
+  "deferred_findings": [
+    {
+      "id": "ROOF-RAIL-STEPWAY",
+      "pages": [
+        13,
+        18
+      ],
+      "status": "needs_review",
+      "reason": "Page 13 says black modular roof rails for Essential while page 18 separates roof_rails and modular_roof_rails. No import or overwrite."
+    },
+    {
+      "id": "MEDIA-NAV-LIVE-STEPWAY",
+      "pages": [
+        15,
+        19
+      ],
+      "status": "needs_review",
+      "reason": "Page 15 describes Media Nav Live as optional with six speakers; page 19's matrix presentation conflicts. Do not mark the six-speaker option as standard or overwrite the existing cennik/configuration mapping."
+    },
+    {
+      "id": "DIM-004",
+      "pages": [
+        20
+      ],
+      "status": "needs_review",
+      "reason": "1853 mm mirror-state semantics remain unresolved; no new dimension value."
+    },
+    {
+      "id": "COLOUR-MAPPING-STEPWAY",
+      "pages": [
+        12
+      ],
+      "status": "deferred",
+      "reason": "Do not map Glacier/Pearl/etc. to later normalized colour entities or infer surcharges/availability."
+    },
+    {
+      "id": "ACCESSORY-FITMENT-STEPWAY",
+      "pages": [
+        16
+      ],
+      "status": "deferred",
+      "reason": "Historical accessory catalogues do not prove current MY26 compatibility or exact configuration fitment."
+    }
+  ],
+  "master_data_changed": true,
+  "boundaries": [
+    "No imports from pages 12 or 16.",
+    "No TCe 110 or Hybrid 155 projection; the raw brochure source/configuration registry currently links only the five Eco-G 120 configurations.",
+    "No optional Media Nav Live six-speaker value is written to the standard configuration.",
+    "No roof-rail, Media Nav Live standard-fitment or 1853 mm width conflict was resolved by inference.",
+    "No branch-protection, required-check, release or workflow-dispatch settings changed."
+  ],
+  "report_metadata": {
+    "schema_version": 1,
+    "report_id": "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
+    "generated_at": "2026-12-08T09:59:14.308Z",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "base_commit_sha": "6849959c7bd4d55f4b4c11f69b90c31531772c6d",
+    "input_files": [
+      {
+        "path": "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
+        "git_blob_sha": "88b623c214bd15bf33c75479a4fb25c094637628",
+        "sha256": "800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48"
+      },
+      {
+        "path": "data/master/configuration_attribute_values.csv",
+        "git_blob_sha": "cc997dda36e08040f4dfe05be3c2e545ad5fa5bb",
+        "sha256": "f6df433c333357afc65016b6b86894131a9fabe3ec0fc55316184af1fac3eaa2"
+      },
+      {
+        "path": "data/master/configuration_attribute_availability.csv",
+        "git_blob_sha": "752b526c4788055011c8cfafa81631417dfe4eb1",
+        "sha256": "211fa666d20881cf896ac45bdc9bc48ce2c32cda1cd05671d1e06d87d1c5c032"
+      },
+      {
+        "path": "data/master/source_configurations.csv",
+        "git_blob_sha": "0da273fb28bf00429500a0b313a237ef4cf9e5c9",
+        "sha256": "79041d73d56590c7f75ab9b7a901d69fe744d046f93e31a136268834944289a1"
+      },
+      {
+        "path": "data/master/attributes.csv",
+        "git_blob_sha": "6e1efb5d7531f855aa8a086a9fd7b8bc779aadf5",
+        "sha256": "d24a2b19d5da75e26957dc240acb09d1955f856fbd42b9e6d6fe7d5b7e8d4db1"
+      },
+      {
+        "path": "data/master/configurations.csv",
+        "git_blob_sha": "7d3831694be0de775db21a9fe3f3a88826cf1d26",
+        "sha256": "7075724773cbbb284bc1a071a0e51c2fa92b094a9c60a2e39535fa5f9c08afb3"
+      },
+      {
+        "path": "data/master/commercial_item_configurations.csv",
+        "git_blob_sha": "f69efcb794364127f56f2db40a1459d1898f0aec",
+        "sha256": "d35b069fc676cbb4e70e6972b97d15fdb5be1a48690c8e867c8265ec6b0f856c"
+      },
+      {
+        "path": "data/master/commercial_items.csv",
+        "git_blob_sha": "4916678908f9371dcc7eb25ed7f70293e7ba4576",
+        "sha256": "657711728bb336f9df036c547ffe05db76e36f75eabe2d8134166bda873f34b3"
+      },
+      {
+        "path": "data/master/sources.csv",
+        "git_blob_sha": "c66773a9d650b8f28455ab2ec81e6c337fd10456",
+        "sha256": "7db867ba5471c3fabc2c9461971b26e2540e30119830e47cecc617c081f5afc6"
+      },
+      {
+        "path": "data/reporting/sandero_stepway_residual_candidate_dispositions_20261206.json",
+        "git_blob_sha": "f8e6f9fd95f01bcd4d3df65316af64c5c3c11f2e",
+        "sha256": "ae5d94872642ef62e3755810c609d49fd5aeb2ceac0ed5e56609e2b04233cc3b"
+      },
+      {
+        "path": "data/reporting/sandero_stepway_brochure_residual_entity_mapping_triage_20261206.json",
+        "git_blob_sha": "7c7597d55c86b74804b22cff228dad96ac9e67df",
+        "sha256": "834775b43d4becbde2c3d151dd0e1e8546e75cbda566a590f1d544bb81fd6b87"
+      },
+      {
+        "path": "data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json",
+        "git_blob_sha": "21163fe7bfefc4da415318c44ee342fc5d2c3b6c",
+        "sha256": "ef282ab6c7561053965d4bd543203629e55273497d5156c230b7bf8595e89dee"
+      },
+      {
+        "path": "data/reporting/sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126.json",
+        "git_blob_sha": "c7d58ce26f630b88012c798f40d6bfaba0fd873d",
+        "sha256": "be9e49374e14647f9c3323d9fabb65e3b53fac63040524795674fca4a01ac381"
+      }
+    ],
+    "scope": "Human visual/semantic review of remaining Sandero Stepway brochure pages 1-16 and 21, reuse of prior page 17-20 receipts, current-master reconciliation, and append-only import of 14 exact scalar observations for five source-linked Eco-G 120 configurations.",
+    "status": "current"
+  }
+}
