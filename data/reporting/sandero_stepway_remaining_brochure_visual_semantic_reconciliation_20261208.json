@@ -397,7 +397,7 @@
         "sha256": "be9e49374e14647f9c3323d9fabb65e3b53fac63040524795674fca4a01ac381"
       }
     ],
-    "scope": "Human visual/semantic review of remaining Sandero Stepway brochure pages 1-16 and 21, reuse of prior page 17-20 receipts, current-master reconciliation, and append-only import of 14 exact scalar observations for five source-linked Eco-G 120 configurations.",
+    "scope": "Human visual/semantic review of remaining Sandero Stepway brochure pages 1-16 and 21, reuse of prior page 17-20 receipts, current-master reconciliation, and append-only import of 15 exact scalar observations for five source-linked Eco-G 120 configurations.",
     "status": "needs_review"
   },
   "comparison_baseline": {
