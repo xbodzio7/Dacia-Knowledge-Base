@@ -238,7 +238,8 @@ def verify_current_coverage() -> None:
                 "src_pl_duster_mini_brochure_20251020": 100,
             }
         )
-        expected_total = 1118
+        # Preserve the separately counted Stepway brochure rows when the generic-dimensions receipt resets the baseline.
+        expected_total = 1118 + len(stepway_brochure_import)
     eco_mode = [
         row
         for row in scalar

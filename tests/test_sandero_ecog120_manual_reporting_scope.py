@@ -33,7 +33,7 @@ EXPECTED_EQUIPMENT = {'applicable': 345,
  'unknown': 0}
 EXPECTED_SOURCE_REGISTRATION = {'expected': 5, 'future': 0, 'inactive': 0, 'metadata_complete': 5, 'missing': 0, 'registered': 5}
 EXPECTED_AREAS = {'covered': 10, 'denominator': 20, 'missing': 0, 'partial': 10, 'source_missing': 0}
-EXPECTED_SECTIONS = {'covered': 141, 'denominator': 175, 'missing': 7, 'not_applicable': 0, 'partial': 27, 'source_missing': 0}
+EXPECTED_SECTIONS = {'covered': 144, 'denominator': 180, 'missing': 9, 'not_applicable': 0, 'partial': 27, 'source_missing': 0}
 EXPECTED_COMPARISON_SUMMARY = {'prices': {'comparisons': 10, 'equal': 0, 'different': 10, 'not_comparable': 0},
  'technical': {'comparisons': 688, 'equal': 475, 'different': 183, 'not_comparable': 30},
  'equipment': {'comparisons': 690, 'equal': 529, 'different': 20, 'not_comparable': 141},
@@ -42,9 +42,9 @@ EXPECTED_EVIDENCE_SUMMARY = {'total': 57, 'ambiguous': 0, 'found': 0, 'not_state
 EXPECTED_PAIR_TYPES = {'different_version_same_transmission': 10}
 EXPECTED_NOT_COMPARABLE = {'technical': 51, 'equipment': 141, 'prices': 0}
 EXPECTED_RANGED = 43
-EXPECTED_TECHNICAL_GAPS = 6
+EXPECTED_TECHNICAL_GAPS = 12
 EXPECTED_EQUIPMENT_GAPS = 45
-EXPECTED_COVERAGE_GAPS = 51
+EXPECTED_COVERAGE_GAPS = 57
 
 
 class SanderoEcoG120ManualReportingScopeTests(unittest.TestCase):
