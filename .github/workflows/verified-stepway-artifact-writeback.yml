@@ -51,6 +51,7 @@ jobs:
           ARTIFACT_ID: ${{ inputs.artifact_id }}
           EXPECTED_PR_HEAD_SHA: ${{ inputs.expected_pr_head_sha }}
           EXPECTED_MAIN_SHA: ${{ inputs.expected_main_sha }}
+          EXPECTED_ARTIFACT_BASE_SHA: ${{ inputs.expected_artifact_base_sha }}
         with:
           script: |
             const number = Number(process.env.PR_NUMBER);
@@ -61,7 +62,8 @@ jobs:
                 !Number.isSafeInteger(runId) || runId < 1 ||
                 !Number.isSafeInteger(artifactId) || artifactId < 1 ||
                 !sha(process.env.EXPECTED_PR_HEAD_SHA) ||
-                !sha(process.env.EXPECTED_MAIN_SHA)) {
+                !sha(process.env.EXPECTED_MAIN_SHA) ||
+                !sha(process.env.EXPECTED_ARTIFACT_BASE_SHA)) {
               throw new Error("Invalid numeric input or SHA.");
             }
             const { data: pr } = await github.rest.pulls.get({
@@ -112,6 +114,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_PR_HEAD_SHA" ]]
+          git fetch --no-tags origin main
+          [[ "$(git rev-parse origin/main)" == "$EXPECTED_MAIN_SHA" ]]
           download_dir="$RUNNER_TEMP/stepway-download"
           extracted="$RUNNER_TEMP/stepway-verified"
           mkdir -p "$download_dir" "$extracted"
@@ -151,8 +156,8 @@ jobs:
                   if name not in allowed or name in expected or len(digest) != 64:
                       raise SystemExit(f"Invalid manifest entry: {line}")
                   expected[name] = digest
-              if set(expected) != allowed - {"README.md", "CHANGELOG.md", "project/state.json", "project/SESSION_STATE.md", "project/STATE_SUMMARY.md"}:
-                  raise SystemExit("Manifest does not contain the exact expected nine artifact files.")
+              if set(expected) != allowed:
+                  raise SystemExit("Manifest does not contain the exact expected ten artifact files.")
               if set(members) != set(expected) | {"MANIFEST.sha256"}:
                   raise SystemExit("Tar contents and manifest differ.")
               for name, digest in expected.items():
@@ -171,7 +176,7 @@ jobs:
               record = next((x for x in meta.get("input_files", []) if x.get("path") == path), None)
               if not record or hashlib.sha256((out / path).read_bytes()).hexdigest() != record.get("sha256"):
                   raise SystemExit(f"Report metadata input hash mismatch: {path}")
-          print("All 9 manifest entries verified; artifact provenance and master CSV input hashes match.")
+          print("All 10 manifest entries verified; artifact provenance and master CSV input hashes match.")
           PY
 
       - name: Apply only master data and dependent missing-data report
@@ -217,7 +222,7 @@ jobs:
 
           ## Verified Stepway artifact write-back — PR #$PR_NUMBER
 
-          The protected write-back workflow transferred only the two master CSVs and three dependent missing-data report files from the exact validated artifact. All nine manifest entries and metadata input hashes were checked before the transfer. Canonical project-state and documentation generators were rerun on this branch. Downstream `needs_review` reports remain open until explicitly reconciled or deferred.
+          The protected write-back workflow transferred only the two master CSVs and three dependent missing-data report files from the exact validated artifact. All ten manifest entries and metadata input hashes were checked before the transfer. Canonical project-state and documentation generators were rerun on this branch. Downstream `needs_review` reports remain open until explicitly reconciled or deferred.
           EOF
           git add data/master/configuration_attribute_values.csv data/master/configuration_attribute_availability.csv data/reporting/existing_configuration_missing_data_analysis.json data/reporting/existing_configuration_missing_data_analysis.md data/reporting/existing_configuration_missing_data_analysis.metadata.json README.md project/state.json project/STATE_SUMMARY.md project/SESSION_STATE.md project/SESSION_CONTINUITY.md
           git diff --cached --check
