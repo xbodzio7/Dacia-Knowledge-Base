@@ -1457,7 +1457,7 @@ This checkpoint supersedes older operational next-action instructions in this fi
 - No `workflow_dispatch` run for the OCR-enabled workflow was found in the queried run history. PR #966's contract tests establish implementation/test coverage only. Real-PDF OCR operational acceptance remains pending.
 - The connected GitHub toolset in this session exposes read, artifact, log and rerun operations but no workflow-dispatch operation. Therefore no new dispatch was attempted and no claim of operational OCR acceptance is made.
 
-**Current branch/CI after this follow-up edit:** re-fetch the PR head and exact-head checks. Any earlier green checks are invalidated by a new commit. Preserve the PR as draft until the stale page-17/page-19 data scope is resolved and the final exact-head gate passes.
+**Current branch/CI after this follow-up edit:** re-fetch the PR head and exact-head checks. Any earlier green checks are invalidated by a new commit. PR #1022 is a governance/startup-safeguards PR, not the Stepway data-import PR. It was marked ready for review after the governance-only diff was reviewed; the separate stale page-17/page-19 data scope remains blocked and does not block this PR. Do not mark the governance PR draft solely because the data package remains blocked.
 
 
 ## Governance/data scope separation — 2026-12-08
