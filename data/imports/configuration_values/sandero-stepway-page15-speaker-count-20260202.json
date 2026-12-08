@@ -12,7 +12,7 @@
   "fuel_type_code": "",
   "source_page": 15,
   "source_section": "06. WERSJE WYPOSAŻENIA — EXTREME — MULTIMEDIA I AUDIO",
-  "notes_template": "Source PDF page {page}, section {section}: {source_text}; Extreme inherits Expression equipment from page 14, giving {value} speakers for standard Media Display. The optional Media Nav Live six-speaker system is not the standard configuration.",
+  "notes_template": "Source PDF page {page}, section {section}: {source_text}; Extreme inherits Expression's standard Media Display with {value} speakers from page 14. The optional Media Nav Live six-speaker system is not the standard configuration.",
   "rows": [
     {
       "configuration_code": "sandero_stepway_iii_extreme_ecog120_manual",
