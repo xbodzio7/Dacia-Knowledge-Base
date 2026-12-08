@@ -398,7 +398,7 @@
       }
     ],
     "scope": "Human visual/semantic review of remaining Sandero Stepway brochure pages 1-16 and 21, reuse of prior page 17-20 receipts, current-master reconciliation, and append-only import of 14 exact scalar observations for five source-linked Eco-G 120 configurations.",
-    "status": "current"
+    "status": "needs_review"
   },
   "comparison_baseline": {
     "commit_sha": "6849959c7bd4d55f4b4c11f69b90c31531772c6d",
