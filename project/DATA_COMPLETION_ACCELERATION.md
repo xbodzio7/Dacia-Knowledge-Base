@@ -98,3 +98,12 @@ The active PDF/data-analysis restriction remains controlling. Do not inspect arc
 - `project/ACCELERATED_MILESTONE_CLOSURE.md`
 - `project/GENERATED_ARTIFACT_FRESHNESS_GUARDRAILS.md`
 - `project/SESSION_CONTINUITY.md`
+
+
+## 8. Single-pass report generation in Quality CI
+
+The Quality workflow is also part of the data-completion acceleration path. On each Python matrix runner, generate the reviewed configuration-gap plan once before validation, writing its plan spec to the canonical reporting path and its JSON/Markdown diagnostic pair under that runner's `RUNNER_TEMP`. Generate the missing-data analysis once before tests. The later source-gap diagnostic step must copy those already-generated files into the upload directory; it must not rerun either generator. The configuration-gap evidence report remains a separate generator because it is not produced by the earlier steps.
+
+When editing this workflow, preserve the distinction between mandatory validation and best-effort diagnostics: keep package preflight, report-impact, report-freshness, all tests and all six required check names unchanged. Diagnostic copy failures must be recorded individually and must not silently be represented as successful generation. Do not introduce path-conditional skipping of required tests or freshness checks as part of this optimization.
+
+A contract test in `tests/test_package_workflow.py` guards the one-invocation rule and verifies that the diagnostic step reuses the generated files. Every new session must apply this rule before adding any further Quality workflow report generation.

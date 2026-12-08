@@ -129,8 +129,12 @@ jobs:
 
       - name: Regenerate reviewed configuration-gap plan before validation
         run: |
+          plan_output="${RUNNER_TEMP}/configuration-gap-resolution-plan"
+          mkdir -p "${plan_output}"
           python tools/configuration_gap_resolution_plan.py \
-            --write-plan-spec data/reporting/configuration_gap_resolution_plan.json
+            --write-plan-spec data/reporting/configuration_gap_resolution_plan.json \
+            --json "${plan_output}/configuration-gap-resolution-plan.json" \
+            --markdown "${plan_output}/configuration-gap-resolution-plan.md"
           python -c "import json; p=json.load(open('data/reporting/configuration_gap_resolution_plan.json', encoding='utf-8')); assert p.get('auto_import') is False; assert p.get('candidate_packages') == []; assert all(item.get('auto_import') is False for item in p.get('decisions', []))"
 
       - name: Regenerate missing-data analysis reports before tests
@@ -159,21 +163,22 @@ jobs:
           output="${RUNNER_TEMP}/dkb-diagnostic-reports"
           mkdir -p "${output}"
 
-          python tools/existing_configuration_missing_data_analysis.py --reports-only
-          echo "$?" > "${output}/missing-data-analysis.exit-code"
           cp data/reporting/existing_configuration_missing_data_analysis.json "${output}/" 2>/dev/null
+          echo "$?" > "${output}/missing-data-analysis-json-copy.exit-code"
           cp data/reporting/existing_configuration_missing_data_analysis.md "${output}/" 2>/dev/null
+          echo "$?" > "${output}/missing-data-analysis-markdown-copy.exit-code"
 
           python tools/configuration_gap_evidence.py \
             --json "${output}/configuration-gap-evidence.json" \
             --markdown "${output}/configuration-gap-evidence.md"
           echo "$?" > "${output}/configuration-gap-evidence.exit-code"
 
-          python tools/configuration_gap_resolution_plan.py \
-            --write-plan-spec "${output}/configuration-gap-resolution-plan.spec.json" \
-            --json "${output}/configuration-gap-resolution-plan.json" \
-            --markdown "${output}/configuration-gap-resolution-plan.md"
-          echo "$?" > "${output}/configuration-gap-resolution-plan.exit-code"
+          cp data/reporting/configuration_gap_resolution_plan.json "${output}/configuration-gap-resolution-plan.spec.json" 2>/dev/null
+          echo "$?" > "${output}/configuration-gap-resolution-plan-spec-copy.exit-code"
+          cp "${RUNNER_TEMP}/configuration-gap-resolution-plan/configuration-gap-resolution-plan.json" "${output}/" 2>/dev/null
+          echo "$?" > "${output}/configuration-gap-resolution-plan-json-copy.exit-code"
+          cp "${RUNNER_TEMP}/configuration-gap-resolution-plan/configuration-gap-resolution-plan.md" "${output}/" 2>/dev/null
+          echo "$?" > "${output}/configuration-gap-resolution-plan-markdown-copy.exit-code"
 
       - name: Upload source-gap diagnostic reports
         if: always() && matrix.python-version == '3.14'
