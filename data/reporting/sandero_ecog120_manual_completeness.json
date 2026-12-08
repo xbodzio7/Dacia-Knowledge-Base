@@ -211,6 +211,10 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "speaker_count",
+      "fuel_type_code": ""
+    },
+    {
       "attribute_code": "standard_tyre_specification",
       "fuel_type_code": ""
     },
@@ -247,6 +251,10 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "usb_ports_count",
+      "fuel_type_code": ""
+    },
+    {
       "attribute_code": "wheel_design",
       "fuel_type_code": ""
     },
@@ -264,6 +272,10 @@
     },
     {
       "attribute_code": "wheelbase",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "youclip_mount_points",
       "fuel_type_code": ""
     }
   ],
