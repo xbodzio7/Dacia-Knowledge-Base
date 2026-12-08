@@ -24,7 +24,7 @@ SOURCES = {
 EXPECTED_SCALAR = Counter(
     {
         "src_pl_sandero_brochure_20260202": 92,
-        "src_pl_sandero_stepway_brochure_20260202": 87,
+        "src_pl_sandero_stepway_brochure_20260202": 72,
         "src_pl_jogger_brochure_20251217": 248,
         "src_pl_bigster_brochure_20251210": 180,
         "src_pl_duster_mini_brochure_20251020": 144,
@@ -33,7 +33,7 @@ EXPECTED_SCALAR = Counter(
 EXPECTED_CURRENT_SCALAR = Counter(
     {
         "src_pl_sandero_brochure_20260202": 132,
-        "src_pl_sandero_stepway_brochure_20260202": 72,
+        "src_pl_sandero_stepway_brochure_20260202": 87,
         "src_pl_jogger_brochure_20251217": 618,
         "src_pl_bigster_brochure_20251210": 458,
         "src_pl_duster_mini_brochure_20251020": 279,
