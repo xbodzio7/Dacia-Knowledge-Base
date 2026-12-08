@@ -65,12 +65,13 @@ Use the existing package/PR lifecycle: stabilize the logical package, perform fo
 After any master-data or declared report-input change:
 
 1. regenerate affected analytical reports with their canonical generator, not manual edits;
-2. regenerate their provenance metadata and verify all declared input fingerprints;
-3. run report freshness and focused impact tests;
-4. recalculate which candidates are now `already_correct`, `missing_importable` or still unresolved;
-5. inspect the complete JSON/Markdown pair and registry dependency diff;
-6. independently compare proposed/imported records to the original source;
-7. run the full six required checks on the final PR head.
+2. freeze the complete dependency set before report generation: finish edits to source registries, triage/disposition inputs and their review-status metadata first; then generate the dependent report and provenance fingerprints;
+3. regenerate provenance metadata and verify all declared input fingerprints. If a declared input changes afterward, preserve the original fingerprints and mark the dependent report `needs_review` until it is genuinely re-evaluated; never rewrite hashes merely to make the gate pass;
+4. run report freshness and focused impact tests;
+5. recalculate which candidates are now `already_correct`, `missing_importable` or still unresolved;
+6. inspect the complete JSON/Markdown pair and registry dependency diff;
+7. independently compare proposed/imported records to the original source;
+8. run the full six required checks on the final PR head.
 
 A successful CI run proves technical contracts only. It does not replace visual review when PDF layout, symbols, footnotes or column alignment determine meaning.
 
