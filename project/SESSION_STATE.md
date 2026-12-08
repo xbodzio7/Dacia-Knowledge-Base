@@ -668,3 +668,10 @@ Draft PR #1025 is open on `data/stepway-page17-19-imports-20261208`, initially b
 ## Stepway runner artifact — verified, not yet committed
 
 Run #48180326369 succeeded on immutable PR head `af655d22778e730782508157aae02645243b55ee` and exact base `c61e68bc9d7affc4fb068f7367476c531c440179`. Artifact ID `16227830031`; all nine manifest entries match. Staging verified 15 page-17 observations (9015–9029), 10 page-19 availability observations (10400–10409), six focused tests, report-impact and report-freshness checks. Staged master totals are 23,545 rows, 8,998 values, 10,409 availability records. No branch or main data changed. Keep the next package `planned` until the allowlisted artifact files are committed to the PR branch. Two downstream reports were flagged `needs_review` and must be reconciled/deferred explicitly.
+
+
+## Verified artifact transfer solution — 2026-12-09
+
+A safe exact-byte write-back path has been prepared in infrastructure PR #1026: `https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1026`. The existing Stepway runner remains read-only. After PR #1026 is merged by the repository owner, rerun the runner from `main` against the latest exact PR #1025 head and exact current main base, then manually dispatch `.github/workflows/verified-stepway-artifact-writeback.yml` from `main` with the fresh run/artifact IDs and exact SHA inputs. The write-back workflow validates PR/run/artifact identity and all manifest hashes, copies only the two master CSVs and three dependent missing-data report files, regenerates state/docs, verifies imports and report freshness, and pushes only to the validated PR branch. It does not write to `main`.
+
+PR #1026 is infrastructure-only and must pass all six required checks; it has not been merged. PR #1025 remains draft and no canonical master import is claimed. The two downstream `needs_review` reports remain separate close-out gates.
