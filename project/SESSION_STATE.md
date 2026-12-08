@@ -633,3 +633,12 @@ No master-data rows or source binaries were changed in this reconciliation. The 
 ## Mandatory history-aware resume rule
 
 Every new session and every `kontynuuj` must read `project/state.json` and the newest continuity checkpoint, search recent relevant DKB conversations for owner decisions/completed work/failures/PR-run-artifact IDs, and reconcile those findings with live GitHub before selecting work. Use Section 18 of `SESSION_FAILURE_PREVENTION.md` to create the reuse map. Do not repeat valid completed work or ask the owner to restate details already available. If conversation retrieval is unavailable, say so and rely only on verified repository evidence. This rule is part of the repository bootstrap contract, not a per-chat reminder.
+
+
+## Mandatory state/documentation close-out — 2026-12-08
+
+After every material package completion, data import, documentation/workflow change, PR merge, or failed attempt that changes the next action, update the durable project record in the same work item or immediately afterward. This is part of task execution, not optional session housekeeping. Follow Section 19 of `SESSION_FAILURE_PREVENTION.md`.
+
+At minimum: verify live `main` and exact PR/commit/check evidence; update `project/state.json` only when canonical package state actually changes; regenerate `project/STATE_SUMMARY.md` through its canonical generator/workflow (never hand-edit); append a newest verified checkpoint to `project/SESSION_CONTINUITY.md`; update this `SESSION_STATE.md` with the current operating rule and material transition; reconcile stale statements in operational docs while preserving historical entries as explicitly superseded; then pass `project-state --check` and `documentation-baseline --check`. A green PR CI run is not proof that the narrative checkpoint was advanced after merge.
+
+If a required write or generator cannot be run with the connected GitHub capabilities, record the exact missing operation, keep the close-out open as `ACTION_REQUIRED`, and do not tell the owner that the documentation/state work is complete. Never ask the owner to remind or manually reconstruct the checkpoint when repository evidence is accessible.
