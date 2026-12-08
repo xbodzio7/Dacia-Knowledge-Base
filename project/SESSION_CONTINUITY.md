@@ -1458,3 +1458,8 @@ This checkpoint supersedes older operational next-action instructions in this fi
 - The connected GitHub toolset in this session exposes read, artifact, log and rerun operations but no workflow-dispatch operation. Therefore no new dispatch was attempted and no claim of operational OCR acceptance is made.
 
 **Current branch/CI after this follow-up edit:** re-fetch the PR head and exact-head checks. Any earlier green checks are invalidated by a new commit. Preserve the PR as draft until the stale page-17/page-19 data scope is resolved and the final exact-head gate passes.
+
+
+## Governance/data scope separation — 2026-12-08
+
+PR #1022 currently changes operating documentation and an existing contract-test method only. It does not modify master data, apply page-17/page-19 specs, or claim those specs are ready. The stale page-17 IDs and unvalidated page-19 proposal are separate data-work blockers; they do not by themselves block merging the independent governance/startup safeguards in this PR. Once the documentation/test diff has been reviewed and all six required checks pass on the exact final head, the governance PR may be marked ready and squash-merged under the standing owner authorization. Keep the Stepway import work blocked until its own natural-key/ID reconciliation and source-fidelity review are complete.
