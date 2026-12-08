@@ -276,6 +276,27 @@ class PackageWorkflowTests(unittest.TestCase):
         self.assertIn("git merge-base --is-ancestor", quality)
         self.assertIn("github.event.pull_request.number || github.ref", quality)
         self.assertIn("Validate canonical package-state transition", quality)
+        self.assertEqual(
+            quality.count("python tools/existing_configuration_missing_data_analysis.py --reports-only"),
+            1,
+        )
+        self.assertEqual(
+            quality.count("python tools/configuration_gap_resolution_plan.py"),
+            1,
+        )
+        diagnostics = quality.split(
+            "- name: Prepare source-gap diagnostic reports", 1
+        )[1].split(
+            "- name: Upload source-gap diagnostic reports", 1
+        )[0]
+        self.assertIn("missing-data-analysis-json-copy.exit-code", diagnostics)
+        self.assertIn("configuration-gap-resolution-plan-json-copy.exit-code", diagnostics)
+        self.assertIn(
+            '${RUNNER_TEMP}/configuration-gap-resolution-plan/configuration-gap-resolution-plan.json',
+            diagnostics,
+        )
+        self.assertNotIn("existing_configuration_missing_data_analysis.py", diagnostics)
+        self.assertNotIn("python tools/configuration_gap_resolution_plan.py", diagnostics)
         self.assertIn("Repository governance / main workflow integrity", baselines)
         self.assertIn("github.event_name == 'push'", baselines)
         self.assertIn("github.event_name == 'workflow_dispatch'", baselines)
