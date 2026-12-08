@@ -11,6 +11,7 @@ from pathlib import Path
 REPOSITORY = Path(__file__).resolve().parents[1]
 TOOLS = REPOSITORY / 'tools'
 sys.path.insert(0, str(TOOLS))
+import configuration_completeness as completeness  # noqa: E402
 import source_coverage as coverage  # noqa: E402
 
 
@@ -212,8 +213,10 @@ class SourceCoverageTests(unittest.TestCase):
             ],
             'technical_slots': [
                 # One semantic slot may have separate source-edition definitions.
+                {'attribute_code': 'engine_power', 'fuel_type_code': '', 'source_code': 'src_a', 'effective_from': '2026-05-01'},
                 {'attribute_code': 'engine_power', 'fuel_type_code': '', 'source_code': 'src_a', 'effective_from': '2026-06-01'},
                 {'attribute_code': 'engine_power', 'fuel_type_code': '', 'source_code': 'src_b', 'effective_from': '2026-06-01'},
+                {'attribute_code': 'engine_power', 'fuel_type_code': '', 'source_code': 'src_a', 'effective_from': '2027-01-01'},
                 {'attribute_code': 'vehicle_height', 'fuel_type_code': ''},
             ],
             'equipment_attributes': ['fog_lights', 'heated_seat'],
@@ -229,7 +232,10 @@ class SourceCoverageTests(unittest.TestCase):
     def test_reports_registered_sources_and_record_gaps(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             repository, spec = self.fixture(Path(directory))
-            report = coverage.collect_report(repository, spec)
+            report = coverage.collect_report(repository, spec, '2026-06-01')
+            completeness_report = completeness.collect_report(
+                repository, spec, '2026-06-01'
+            )
 
         self.assertEqual(report['source_registration']['registered'], 2)
         self.assertEqual(report['source_registration']['missing'], 0)
@@ -237,8 +243,17 @@ class SourceCoverageTests(unittest.TestCase):
         self.assertEqual(report['records']['prices']['present'], 2)
         self.assertEqual(report['records']['technical']['present'], 2)
         self.assertEqual(report['records']['technical']['missing'], 2)
+        self.assertEqual(report['records']['technical']['expected'], 4)
         self.assertEqual(report['records']['equipment']['present'], 2)
         self.assertEqual(report['records']['equipment']['missing'], 2)
+        self.assertEqual(report['scope']['technical_slots_per_configuration'], 2)
+        # Both generators must agree on the semantic technical denominator:
+        # source editions and overlapping effective dates are definitions,
+        # not additional slots; future definitions are excluded at this cutoff.
+        self.assertEqual(
+            report['records']['technical']['expected'],
+            completeness_report['technical']['applicable'],
+        )
         self.assertEqual(len(report['gaps']), 4)
 
     def test_distinguishes_missing_source_from_missing_record(self) -> None:
@@ -296,7 +311,12 @@ class SourceCoverageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             repository, spec = self.fixture(Path(directory))
             report = coverage.collect_report(repository, spec)
+            repeated_report = coverage.collect_report(repository, spec)
 
+        self.assertEqual(
+            coverage.render_json(report),
+            coverage.render_json(repeated_report),
+        )
         first = coverage.render_json(report)
         second = coverage.render_json(report)
         self.assertEqual(first, second)

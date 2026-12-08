@@ -200,3 +200,21 @@ A technical completeness slot may be supported by more than one source edition w
 6. Keep the report's source-level provenance and historical observations intact. The completeness denominator describes applicable semantic slots, not the number of source editions documenting them.
 
 This safeguard was added after the 2026-12-08 Stepway brochure reconciliation exposed a false duplicate in the current completeness generator when February brochure and later configurator evidence documented the same technical slot.
+
+
+## 17. Source-edition slot parity, historical boundaries and idempotency
+
+Technical-slot definitions are versioned evidence declarations, not independent semantic denominator entries. Every consumer of a completeness scope must apply the same contract:
+
+1. Identify a semantic technical slot by `(attribute_code, fuel_type_code)` for the exact configuration.
+2. Apply the `as_of` cutoff to `effective_from` before counting or reporting the slot.
+3. Apply a non-empty `source_code` only to configurations whose source registry links that exact source edition.
+4. Collapse multiple applicable definitions of the same semantic slot for one configuration to one denominator entry. Separate source editions or effective-date definitions must not inflate counts.
+5. Reject an exact duplicate definition, invalid date, inactive source or source that is not linked to any scoped configuration. Do not silently drop malformed definitions.
+6. Keep historical and current scopes separate. A future definition is excluded before its effective date; an undated definition in a historical scope follows the existing fail-closed completeness contract.
+
+The configuration-completeness and source-coverage generators must be tested against the same source/configuration fixture. Their technical applicable/expected denominators must agree after matching source links and `as_of`; differences in present/missing totals are valid only when their record-state definitions explicitly explain them. Test source-edition overlap, multiple effective dates for one semantic slot, future cutoffs, unlinked sources, and duplicate-definition rejection.
+
+Every deterministic report test should call the collector more than once and compare the complete serialized output. Where a generator writes files, separately verify no-op regeneration and that only its declared output allowlist changes. These tests complement—not replace—the report registry, fingerprint/freshness checks and six exact-head required checks.
+
+The source-coverage summary field `technical_slots_per_configuration` counts unique semantic slot pairs after the `as_of` cutoff, not raw source/effective-date definitions. Per-configuration calculations still apply each configuration's exact source link before counting.

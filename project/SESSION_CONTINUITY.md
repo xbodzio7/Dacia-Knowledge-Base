@@ -1340,3 +1340,18 @@ Do not report these three workflows as successful until their exact-run conclusi
 **Efficiency rule now on main:** PR #1015 established single-pass generation/reuse of the configuration-gap plan and missing-data analysis within Quality CI; subsequent data-completion work must reuse those outputs and must not add a parallel gap ledger. The path-conditional report-generation optimization remains deferred.
 
 **Merge and execution constraints:** GitHub-first only; no local sync, terminal, Git Bash, Work/Codex or TinyFish. Preserve all six required checks and main protection. Automatically squash-merge only after fresh exact-head checks, current base, zero commits behind, `mergeable=true`, `mergeable_state=clean`, and the expected-head SHA guard. No source-data import, workflow dispatch, release publication, tag creation or branch-protection change was performed in this checkpoint.
+
+
+## Latest durable checkpoint — 2026-12-08 (PR #1018 merged; efficiency safeguards PR pending)
+
+**Verified main SHA:** `b1d62310b5c6453bc5760779fd9102ec21d321e2`. PR #1018 (`data: reconcile Stepway brochure equipment counts`) was squash-merged after all six required checks passed on its exact final head `f0143e1803ad7a8e015cd9ba36c550f7a85c1583`. The branch was current with main (zero commits behind), non-draft, and `mergeable_state=clean`. No branch-protection or required-check settings were changed.
+
+**Canonical state:** re-read `project/state.json` after the merge. The Stepway source-to-master reconciliation package remains the active data-completion milestone; the newly merged PR adds 15 source-backed Stepway observations and the related reconciliation/report/test updates. Do not repeat those imports or their source-page review.
+
+**Efficiency and regression package:** branch `safeguards/data-completion-efficiency-20261208` is based on the merge above. It adds a shared-fixture contract between configuration completeness and source coverage, covering multiple source editions, overlapping effective dates, future effective dates and semantic-slot de-duplication; it also checks deterministic repeated collection. The source-coverage implementation now counts each semantic slot once per configuration after source and date filtering. Existing operating documents now make these controls and the candidate-to-master batching procedure mandatory during every fast resume.
+
+**Validation status:** the safeguards package has not yet been run by CI. Do not claim the new tests or generator change pass until the six required checks complete on the exact PR head. Review the CI diff for generated baseline changes; the test count should remain unchanged because existing test methods were extended rather than new methods added.
+
+**Next action:** open/review the safeguards PR, inspect exact-head CI and repair only observed in-scope failures. After merge, read the canonical state and continue the next data package using the updated matching/batching rules.
+
+**Execution constraints:** GitHub-first only; no local synchronization, Git Bash, terminal, Work/Codex or TinyFish. Do not alter branch protection or required checks. Automatic squash merge is permitted only under the documented standing authorization and the full exact-head readiness gate; never bypass a required check.
