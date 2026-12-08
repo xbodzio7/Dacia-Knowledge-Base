@@ -15,7 +15,7 @@ Scope: Human visual/semantic review of remaining Sandero Stepway brochure pages 
 
 The recovered GitHub Actions artifact `dkb-pdf-analysis-46523052813` (run #46523052813, artifact ID `15428921092`) contains the 21-page text extraction and all 21 rendered PNG pages. Its SHA-256 is `9d8f90e2f185dcf693b1bbe5e4bc8a98fddb77e88460a7c64ca4085ef1989dc`. The artifact manifest's source SHA-256 matches the currently registered brochure. Pages **1–16 and 21** were visually reviewed in this pass. Existing page-17–20 reviews and receipts were reused; those pages were not reprocessed.
 
-## Imported — 14 scalar observations
+## Imported — 15 scalar observations
 
 Only five Eco-G 120 configurations explicitly linked to the brochure in `data/master/source_configurations.csv` were included. No projection was made to TCe 110 or Hybrid 155.
 
