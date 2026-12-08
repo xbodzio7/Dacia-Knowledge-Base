@@ -397,7 +397,7 @@ All notable changes to this project will be documented in this file.
 <!-- dkb:documentation-baseline:changelog:start -->
 * The automated test suite now contains 2056 tests.
 * The verified master-data baseline now contains 48 CSV files and 23520 rows.
-* SQLite verification now covers 48 tables and 23519 rows.
+* SQLite verification now covers 48 tables and 23520 rows.
 * Configuration attribute values now contain 8983 dated records.
 * Declarative scalar configuration-value imports now contain 245 versioned JSON specifications.
 * Configuration value ranges now contain 472 dated records from 28 range specifications.
