@@ -211,7 +211,9 @@ class SourceCoverageTests(unittest.TestCase):
                 {'configuration_code': 'cfg_b', 'source_code': 'src_b'},
             ],
             'technical_slots': [
-                {'attribute_code': 'engine_power', 'fuel_type_code': ''},
+                # One semantic slot may have separate source-edition definitions.
+                {'attribute_code': 'engine_power', 'fuel_type_code': '', 'source_code': 'src_a', 'effective_from': '2026-06-01'},
+                {'attribute_code': 'engine_power', 'fuel_type_code': '', 'source_code': 'src_b', 'effective_from': '2026-06-01'},
                 {'attribute_code': 'vehicle_height', 'fuel_type_code': ''},
             ],
             'equipment_attributes': ['fog_lights', 'heated_seat'],
