@@ -261,7 +261,11 @@ def collect_report(
         )
 
     raw_na = spec['not_applicable']
-    technical_na = {
+    declared_technical_slots = {
+        (attribute, fuel)
+        for attribute, fuel, _source_code in slots
+    }
+    raw_technical_na = {
         (
             item.get('configuration_code', ''),
             item.get('attribute_code', ''),
@@ -269,6 +273,15 @@ def collect_report(
         )
         for item in raw_na.get('technical', [])
     }
+    invalid_technical_na = sorted(
+        item for item in raw_technical_na
+        if item[0] not in configuration_sources
+        or (item[1], item[2]) not in declared_technical_slots
+    )
+    if invalid_technical_na:
+        raise CompletenessError(
+            f'technical not_applicable references unknown configuration or slot: {invalid_technical_na}'
+        )
     equipment_na = {
         (item.get('configuration_code', ''), item.get('attribute_code', ''))
         for item in raw_na.get('equipment', [])
@@ -362,8 +375,11 @@ def collect_report(
         for configuration in active_configurations
         for attribute in equipment
     }
-    if not technical_na <= technical_scope:
-        raise CompletenessError('technical not_applicable outside denominator')
+    # A declared slot may be outside the as-of denominator because its
+    # effective date is in the future or its source edition is not linked to
+    # this configuration. Its historical not_applicable marker is valid
+    # metadata, but must not be counted outside the current denominator.
+    technical_na = raw_technical_na & technical_scope
     if not equipment_na <= equipment_scope:
         raise CompletenessError('equipment not_applicable outside denominator')
 

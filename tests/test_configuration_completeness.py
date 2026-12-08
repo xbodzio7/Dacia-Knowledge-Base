@@ -159,6 +159,7 @@ class ConfigurationCompletenessTests(unittest.TestCase):
         self.assertEqual(report['technical']['denominator'], 4)
         self.assertEqual(report['technical']['applicable'], 3)
         self.assertEqual(report['technical']['present'], 1)
+        self.assertEqual(report['technical']['not_applicable'], 0)
 
         with tempfile.TemporaryDirectory() as directory:
             repository, spec = self.fixture(Path(directory))
