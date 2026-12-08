@@ -12,13 +12,13 @@
   "fuel_type_code": "",
   "source_page": 13,
   "source_section": "MULTIMEDIA I AUDIO",
-  "notes_template": "Source PDF page {page}, section {section}: {source_text}.",
+  "notes_template": "Source PDF page {page}, section {section}: {source_text} USB-C.",
   "rows": [
     {
       "configuration_code": "sandero_stepway_iii_essential_ecog120_manual",
       "source_code": "src_pl_sandero_stepway_brochure_20260202",
       "value": "1",
-      "source_text": "1 gniazdo USB-C"
+      "source_text": "1 gniazdo"
     }
   ]
 }
