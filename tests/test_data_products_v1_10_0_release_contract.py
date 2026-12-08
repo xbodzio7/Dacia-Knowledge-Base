@@ -25,6 +25,43 @@ class DataProductsV110AcceleratedReleaseContractTest(unittest.TestCase):
         start_here = (ROOT / "project/START_HERE.md").read_text(encoding="utf-8")
         self.assertIn("ACCELERATED_MILESTONE_CLOSURE.md", start_here)
 
+        self.assertIn("Mandatory cross-session continuity and no-repeat gate", start_here)
+        self.assertIn("conversation-history retrieval capability", start_here)
+        self.assertIn("complete_reuse", start_here)
+        self.assertIn("Section 18", start_here)
+
+        workflow_profiles = (
+            ROOT / "project/WORKFLOW_PROFILES.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("Mandatory history-aware fast-resume preflight", workflow_profiles)
+        self.assertIn("recent relevant project conversations", workflow_profiles)
+        self.assertIn("Repository evidence is authoritative", workflow_profiles)
+
+        session_state = (
+            ROOT / "project/SESSION_STATE.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("Mandatory history-aware resume rule", session_state)
+        self.assertIn("every `kontynuuj`", session_state)
+
+        continuity = (
+            ROOT / "project/SESSION_CONTINUITY.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("Latest verified checkpoint", continuity)
+        self.assertIn("48153554705", continuity)
+        self.assertIn("c82ea20af6236c4fa34b5fd1ca2c07b3f6b6bb93", continuity)
+
+        failure_prevention = (
+            ROOT / "project/SESSION_FAILURE_PREVENTION.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("## 18. Mandatory no-repeat", failure_prevention)
+        self.assertIn("Conversation history is mandatory supplemental context", failure_prevention)
+
+        acceleration = (
+            ROOT / "project/DATA_COMPLETION_ACCELERATION.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("## 9. Mandatory no-repeat", acceleration)
+        self.assertIn("zero-input dispatch", acceleration)
+
         maintainer = (
             ROOT / "project/AUTONOMOUS_MAINTAINER.md"
         ).read_text(encoding="utf-8")
