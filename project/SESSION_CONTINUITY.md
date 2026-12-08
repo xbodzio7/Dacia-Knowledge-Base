@@ -1548,3 +1548,10 @@ Resume the canonical Stepway full-brochure source-to-master reconciliation. Reus
 - No repository branch or canonical master was modified by the runner. The artifact is review-only and contains exact allowlisted files.
 - CI on the current PR head failed because `project/state.json` prematurely marked the next package `active` while the master import is not yet committed; the canonical state summary and existing package contract still expect `planned`. State has been returned to `planned` until the validated artifact outputs are committed. This preserves the state/test invariant.
 - **ACTION_REQUIRED:** the artifact outputs must be committed to the PR branch (not main), then generated state/docs and report freshness must be checked again. Do not mark the package complete or merge until all six required PR checks pass on the final head.
+
+
+## Exact-byte artifact transfer solution — 2026-12-09
+
+Infrastructure PR #1026 adds a manually dispatched, guarded write-back workflow. It requires the exact PR head/base SHAs, a successful read-only runner run and its artifact ID; verifies the artifact identity and all ten manifest entries; checks report metadata against both master CSV hashes; and writes only the two master CSVs plus the three dependent missing-data report files to the validated PR branch. State and generated documentation are regenerated there. It never writes to `main` or changes branch protection.
+
+Next: wait for all six required checks on PR #1026, then the repository owner must merge that infrastructure PR. Afterward rerun the read-only runner from `main` against the latest PR #1025 head and current main SHA, and manually dispatch the write-back workflow using the fresh run/artifact IDs and exact SHA inputs. Keep PR #1025 draft; resolve or explicitly defer both downstream `needs_review` reports before package close-out. No master import has yet been committed.
