@@ -320,9 +320,9 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
-    "generated_at": "2026-12-08T09:59:14.308Z",
+    "generated_at": "2026-12-08T10:03:53.226Z",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
-    "base_commit_sha": "6849959c7bd4d55f4b4c11f69b90c31531772c6d",
+    "base_commit_sha": "91ade994835ca5e7da202f9d2e5bed558aed8a0d",
     "input_files": [
       {
         "path": "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
@@ -331,8 +331,8 @@
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
-        "git_blob_sha": "cc997dda36e08040f4dfe05be3c2e545ad5fa5bb",
-        "sha256": "f6df433c333357afc65016b6b86894131a9fabe3ec0fc55316184af1fac3eaa2"
+        "git_blob_sha": "aaa4070a2d071ac271d5c07ab1d5a20d4e0b6ede",
+        "sha256": "b793709145463ae6adb67f0abba504a1d5f47f25af502a1c94736f919b75b90d"
       },
       {
         "path": "data/master/configuration_attribute_availability.csv",
@@ -392,5 +392,14 @@
     ],
     "scope": "Human visual/semantic review of remaining Sandero Stepway brochure pages 1-16 and 21, reuse of prior page 17-20 receipts, current-master reconciliation, and append-only import of 14 exact scalar observations for five source-linked Eco-G 120 configurations.",
     "status": "current"
+  },
+  "comparison_baseline": {
+    "commit_sha": "6849959c7bd4d55f4b4c11f69b90c31531772c6d",
+    "configuration_attribute_values": {
+      "path": "data/master/configuration_attribute_values.csv",
+      "git_blob_sha": "cc997dda36e08040f4dfe05be3c2e545ad5fa5bb",
+      "sha256": "f6df433c333357afc65016b6b86894131a9fabe3ec0fc55316184af1fac3eaa2",
+      "purpose": "Pre-import master snapshot used to identify missing values before the 14-row append."
+    }
   }
 }
