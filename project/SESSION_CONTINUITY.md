@@ -1368,3 +1368,98 @@ Do not report these three workflows as successful until their exact-run conclusi
 **Next project work and blocker:** continue the planned Sandero Stepway remaining brochure reconciliation only when the explicit restriction in `project/ANALYSIS_EXECUTION_FALLBACK.md` is lifted and an approved PDF-analysis capability is available. Until then, safe GitHub text review/documentation only; do not inspect PDF/ZIP contents through Python, container, another executor or external service; do not dispatch the PDF analysis workflow or Stepway importer; do not use OCR/Colab or another route to bypass the restriction; do not claim new visual review, regeneration or imports. Reuse the existing 414-candidate queue and prior page-17–20 work, preserving the unresolved roof-rail, Media Nav Live and 1853 mm width/mirror-state issues.
 
 **Execution constraints:** GitHub-first only; no local sync, Git Bash, terminal, Work/Codex or TinyFish. Preserve all six required checks and main protection. Automatic squash merge only under the documented standing authorization and the full fresh exact-head readiness gate; never bypass a required check.
+
+
+## Latest durable checkpoint — 2026-12-08 (Project Owner lifted PDF-analysis restriction; Stepway imports ready for controlled staging)
+
+**Verified main:** `238c545482d2d8133f539955302c853a13e7b41c`. No open PRs existed before this continuation. Main protection remains enabled with the same six required checks; no protection or required-check setting was changed.
+
+**Owner authorization:** the Project Owner explicitly revoked the earlier project-wide PDF/ZIP analysis restriction on 2026-12-08 and instructed continuation of missing-data completion without repeating completed page work. The override is recorded in `project/ANALYSIS_EXECUTION_FALLBACK.md` and `project/DATA_COMPLETION_ACCELERATION.md` on draft PR #1022. It authorizes approved source inspection and the repository-controlled GitHub Actions workflows; it does not remove source-fidelity, provenance, report-freshness or CI gates, and it does not lift candidate-level exclusions.
+
+**Existing Stepway evidence to reuse:** the archived source is `PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf`, SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`. Existing workflow artifact #15428921092 from run #46523052813 contains the 21-page text/layout extraction and rendered page images. Do not repeat its extraction/rendering. PR #1018 is merged and already imported 15 Stepway observations (IDs 9000–9014); its reviewed pages and imports must not be repeated.
+
+**Prepared imports already on main, not yet applied:**
+- Page 17: `project/packages/sandero_stepway_page17_technical_values_20261202_001/proposed_import_specs/sandero-stepway-page17-injection-type-20260202.json` (10 fuel-specific injection observations, IDs 8985–8994) and `.../sandero-stepway-page17-minimum-kerb-weight-20260202.json` (5 mass observations, IDs 8995–8999).
+- Page 19: `data/imports/configuration_attribute_availability/sandero_stepway_brochure_page19_historical_20260202.json` (10 approved historical availability rows, IDs 10400–10409).
+- The five rear-USB-C proposal objects (IDs 10410–10414) remain excluded/audit-only because component scope is owner-unresolved. Page-19 Media Nav Live and alternate centre-console proposals remain deferred.
+
+**Controlled execution path:** `.github/workflows/stepway-brochure-import-runner.yml` is a manually dispatched, read-only workflow. It requires an open same-repository PR targeting the exact current `main` base and a PR number. It applies the two page-17 specs and page-19 availability spec only in disposable staging, refreshes the canonical missing-data analysis and generated state/docs, runs the source/report impact and freshness checks, and uploads a short-lived `stepway-brochure-import` artifact. It does not write to the PR branch. After reviewing the artifact and checksum manifest, copy only its allowlisted outputs into the PR branch through GitHub; then require all six checks on the exact final PR head.
+
+**Active PR:** #1022, branch `data/stepway-resume-after-owner-unblock-20261208`, draft, based on the verified main SHA above. It records the owner override in the two operating documents. Its head will change when this checkpoint update is committed; re-fetch the live PR head before dispatch. Keep it draft until the staged import artifact is reviewed and added. The workflow dispatch must occur while the PR base still equals current `main`; do not merge this PR first.
+
+**Next action:** the Project Owner must manually run GitHub Actions → `Stepway Brochure Import Runner`, choose branch `main`, and enter PR number `1022`. Once the run completes, inspect the artifact, verify its manifest and exact allowlist, update the PR branch with those files, inspect the diff, and run all six required checks. Do not re-extract pages or apply the excluded USB-C proposals.
+
+**Merge policy:** retain the standing exact-head automatic squash-merge authorization only after the PR is open/non-draft, based on current `main`, zero commits behind, `mergeable=true`, `mergeable_state=clean`, and all six required checks PASS on the exact head. Use the expected-head SHA. Never alter main protection or bypass checks.
+
+
+## Latest checkpoint — 2026-12-08 workflow failure and mandatory no-repeat rule
+
+The Project Owner requested an explicit project-wide prohibition on repeating completed work and asked that recent project conversations be checked alongside repository state. This is now a mandatory gate in `SESSION_FAILURE_PREVENTION.md` Section 18 and `DATA_COMPLETION_ACCELERATION.md` Section 9. The next session must search recent relevant conversation history, then reconcile its facts with live GitHub before work. Repository state is authoritative if sources disagree.
+
+**Run #48153554705:** GitHub Actions run `Stepway Brochure Import Runner` was manually dispatched by the Project Owner on `main` at base SHA `238c545482d2d8133f539955302c853a13e7b41c`, with PR #1022. It failed in job `Validate source and prepare exact import artifact (read-only PR credentials)`, step `Validate immutable source inputs and execute importers in disposable staging copy`. Exact log error: `ERROR: first missing ID must be 9015, found 8985`. The run concluded `failure`; artifact list is empty; the upload step was skipped. No PR branch or master data was modified by this run. Do not rerun this runner unchanged.
+
+**Interpretation:** the page-17 import specification still proposes IDs 8985–8999, but the canonical importer reports that the next valid ID is 9015. The specification/runner plan is stale against the current master ID sequence. This is a concrete stale-plan defect. Do not force the old IDs, do not repeat PDF page review, and do not assume the page-19 spec was tested—the page-17 importer stopped execution before page 19. Next action is a narrowly scoped, repository-only reconciliation of page-17 proposed natural keys and current master records/ID allocator, then regenerate a current spec with canonical ID allocation if and only if the values are still missing. After that, separately validate page-19 natural keys/IDs and the exact excluded candidates. Preserve the existing source extraction/render/OCR artifacts.
+
+**Runner design correction required:** the current runner requires manual `pr_number` input and failed before artifact creation. Future runners should derive a unique eligible PR automatically and accept zero inputs whenever safe; otherwise require only one irreducible identifier. The assistant should dispatch/monitor directly when GitHub permissions expose that capability. The Project Owner has already run this attempt and should not be asked to dispatch an unchanged retry.
+
+**Active PR:** #1022 remains draft, branch `data/stepway-resume-after-owner-unblock-20261208`, based on main SHA above. This PR now needs the no-repeat policy and this exact failed-run checkpoint. Do not describe the 25 observations as ready to import until stale ID allocation and page-19 state are independently reconciled. Preserve rear USB-C exclusion and unresolved Media Nav Live/centre-console decisions. All six required checks remain mandatory; main protection is unchanged.
+
+
+## Latest verified checkpoint — 2026-12-08 22:08 CET (history-aware no-repeat audit)
+
+This checkpoint supersedes older operational next-action instructions in this file where they conflict. Historical checkpoints remain for audit history only; never treat an older PR list, SHA, dispatch instruction or merge rule as current.
+
+**Repository / canonical state**
+- Repository: `xbodzio7/Dacia-Knowledge-Base`; default branch: `main`.
+- Verified `main` reference used for this checkpoint: `238c545482d2d8133f539955302c853a13e7b41c`.
+- Canonical `project/state.json` blob SHA: `6ad191cc7775076f960d865467b6c58e35c08f0b`; phase `Dacia Official Brochure Assimilation`.
+- Current completed package: `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126`.
+- Next planned package: `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001`. Reuse the registered page-17–20 evidence and exclude the 15 already-imported page-20 observations; do not restart extraction or review.
+
+**Active governance PR**
+- PR #1022, branch `data/stepway-resume-after-owner-unblock-20261208`, base `main`, exact verified head before this checkpoint commit: `c82ea20af6236c4fa34b5fd1ca2c07b3f6b6bb93`.
+- PR is open and draft. Its current purpose is to record the owner override, no-repeat/history gate and exact Stepway failure checkpoint. Do not mark ready or merge while the stale import specifications and data package remain unresolved.
+- On exact head `c82ea20af6236c4fa34b5fd1ca2c07b3f6b6bb93`, all six required checks passed: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check. Runs: Quality #48155660095; Repository Baselines #48155659540. Re-run all affected checks after any new commit; these results do not validate a later head.
+- Main protection and required checks were not changed.
+
+**Stepway source/evidence reuse**
+- Source: `PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf`; SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`.
+- Existing PDF analysis artifact #15428921092 from run #46523052813 contains the 21-page text/layout extraction and rendered PNGs. Reuse it if still available; verify artifact expiry/availability before relying on its bytes. Do not rerun extraction/rendering solely to recreate existing outputs.
+- Per-page OCR implementation is already merged in PR #966. Its contract/tests passed, but real-PDF OCR operational acceptance is still unverified. The older 21-page artifact predates the OCR extension and is not evidence of OCR completion.
+- PR #1018 already imported Stepway observations IDs 9000–9014; do not duplicate them.
+
+**Exact failed attempt**
+- Stepway Import Runner run #48153554705 failed before artifact upload. Exact error: `ERROR: first missing ID must be 9015, found 8985`. The page-17 specs still contain proposed IDs 8985–8999. Page 19 was not reached. No artifact was uploaded and no PR/master data was changed.
+- Do not retry unchanged. First reconcile page-17 natural keys against current master and canonical allocator; regenerate only if values remain missing. Then validate page 19 independently. Preserve rear USB-C exclusions (IDs 10410–10414) and unresolved Media Nav Live/centre-console scope.
+- The runner is plan-only and read-only; it cannot write the PR branch. Its current workflow requires a PR number and a manual dispatch from main. The connected GitHub toolset in this session exposes no workflow-dispatch action; do not pretend to dispatch it. Do not ask the owner to repeat the unchanged failed dispatch.
+
+**Mandatory next actions**
+1. At every future `kontynuuj`, search recent relevant DKB conversation history, then reconcile with live GitHub before work; apply Section 18 of `SESSION_FAILURE_PREVENTION.md` and Section 9 of `DATA_COMPLETION_ACCELERATION.md`.
+2. Finish the documentation audit in PR #1022 and add an automated contract test for the mandatory startup/no-repeat rules without weakening generated test-count/state gates.
+3. Audit the Stepway importer and runner idempotency against current master; fix only proven defects and test no-op, duplicate, stale-ID, partial-apply and safe-retry behavior. Do not force numeric IDs.
+4. Verify OCR operational acceptance only by using an existing suitable OCR-enabled run/artifact if one exists; otherwise identify the smallest permitted real-PDF run. Do not claim acceptance from PR #966's contract tests alone.
+5. Re-fetch PR #1022, main, run/check evidence and artifacts before any state/merge decision. Do not merge while draft or while the Stepway package blocker remains.
+6. Continue the planned source-to-master reconciliation using the reuse map; never repeat already-reviewed/imported pages.
+
+**User workflow constraints:** GitHub-first. No local repository synchronization, Git Bash, terminal, Work/Codex or TinyFish. Do not change main protection. No user action is required unless a real permission/dispatch or source-evidence blocker is confirmed.
+
+
+## Follow-up verification — importer idempotency and OCR evidence (2026-12-08)
+
+**Importer contract audit (read-only source review; no importer code modified):**
+- `tools/import_configuration_values.py` classifies expected rows into exact-existing and missing sets. A complete exact replay returns no missing rows and `apply_import` is a no-op. Partial/conflicting rows, stale occupied IDs or a missing range that is not the next contiguous suffix fail closed before atomic write. The existing Stepway test fixture explicitly checks apply-then-repeat no-op behavior for both page-17 specs.
+- `tools/import_sandero_stepway_brochure_page19_historical_availability.py` verifies exact source SHA, source/configuration/date scope, natural keys, fixed IDs and exclusions. Exact replay returns an empty plan; partial/conflicting natural keys, occupied IDs or ID drift fail closed. Its write uses a temporary file plus atomic replacement and a post-write `check_import`. Existing tests exercise exact replay, mapping integrity and rejection cases.
+- The generic page-17 importer correctly rejects the current stale IDs rather than silently reallocating them. Do not weaken this guard. Reconcile natural keys against the current master, then regenerate specs with the canonical allocator only if still missing. Page 19 remains unvalidated by failed run #48153554705 and must be checked separately.
+- Runner `.github/workflows/stepway-brochure-import-runner.yml` is read-only at repository level: its importer `--apply` operations occur only in disposable staging; its artifact is review-only and there is no branch write-back. No importer/runner idempotency defect was established by this source review; no speculative code change is justified.
+
+**OCR operational evidence:**
+- Existing artifact #15428921092 is confirmed not expired and expires at 2026-12-14 22:04:21 UTC. It is the 21-page extraction/layout/render artifact from run #46523052813, created before the OCR extension; it is not OCR acceptance evidence.
+- No `workflow_dispatch` run for the OCR-enabled workflow was found in the queried run history. PR #966's contract tests establish implementation/test coverage only. Real-PDF OCR operational acceptance remains pending.
+- The connected GitHub toolset in this session exposes read, artifact, log and rerun operations but no workflow-dispatch operation. Therefore no new dispatch was attempted and no claim of operational OCR acceptance is made.
+
+**Current branch/CI after this follow-up edit:** re-fetch the PR head and exact-head checks. Any earlier green checks are invalidated by a new commit. PR #1022 is a governance/startup-safeguards PR, not the Stepway data-import PR. It was marked ready for review after the governance-only diff was reviewed; the separate stale page-17/page-19 data scope remains blocked and does not block this PR. Do not mark the governance PR draft solely because the data package remains blocked.
+
+
+## Governance/data scope separation — 2026-12-08
+
+PR #1022 currently changes operating documentation and an existing contract-test method only. It does not modify master data, apply page-17/page-19 specs, or claim those specs are ready. The stale page-17 IDs and unvalidated page-19 proposal are separate data-work blockers; they do not by themselves block merging the independent governance/startup safeguards in this PR. Once the documentation/test diff has been reviewed and all six required checks pass on the exact final head, the governance PR may be marked ready and squash-merged under the standing owner authorization. Keep the Stepway import work blocked until its own natural-key/ID reconciliation and source-fidelity review are complete.

@@ -52,7 +52,7 @@ Before any data-completion or Quality CI work in a resumed/new session, read and
 
 The full Required Reading Order and full Workflow Bootstrap below remain mandatory when the checkpoint is missing/invalid or a documented escalation trigger applies. In a fast-resume session, read additional governing documents only when the next task touches their domain or the checkpoint/remote evidence reveals a mismatch. A new chat alone is not an escalation trigger.
 
-When repository execution or multi-file implementation is needed, select ChatGPT or Codex according to section 25 of `project/AI_WORKING_AGREEMENT.md`; use Codex only when its technical advantage is material and return its evidence-based completion report to ChatGPT. When local execution is unavailable or prohibited, follow `project/ANALYSIS_EXECUTION_FALLBACK.md`: use the existing trusted GitHub Actions paths where appropriate, record exact-run provenance and artifacts, and keep unsupported analysis explicitly blocked. Do not require terminal, Git Bash or local synchronization; do not claim validation that was not performed. Exact-head CI and all existing safety/merge gates remain mandatory.
+For this project, the Project Owner's standing execution choice is `GITHUB-FIRST`: work directly through the supported GitHub repository connection. Do not use Work/Codex, Git Bash, terminal commands or local repository synchronization unless the Project Owner explicitly changes this choice. This project-specific choice overrides generic executor-selection suggestions in `AI_WORKING_AGREEMENT.md`. When a required operation cannot be performed through the connected GitHub capabilities, follow `project/ANALYSIS_EXECUTION_FALLBACK.md`, continue independent safe GitHub-native work, and report only the exact blocked operation. Record exact-run provenance and artifacts; do not claim validation that was not performed. Exact-head CI and all existing safety/merge gates remain mandatory.
 
 ---
 
@@ -255,3 +255,18 @@ Never hand-edit generated summaries or copy counters from stale local output. If
 Follow section 25 of `project/AI_WORKING_AGREEMENT.md` and section 8 of `project/SESSION_CONTINUITY.md`. ChatGPT manages analysis, project continuity, task planning, lightweight GitHub work and review. Use Codex only when repository-workspace access, multi-file implementation or executable validation gives it a material advantage. ChatGPT must decide which environment is appropriate and provide a ready-to-paste Codex prompt when a handoff is needed; the Project Owner should not have to compose technical instructions.
 
 After Codex work, return its concise report and relevant GitHub links to ChatGPT. Verify the exact branch, commit and PR state before treating work as delivered. GitHub remains the canonical source of truth. A generic `kontynuuj` never authorizes a merge, data import/apply, separately gated workflow dispatch or branch-protection change.
+
+
+## Mandatory cross-session continuity and no-repeat gate (all sessions)
+
+For every new DKB chat and every `kontynuuj`, before selecting or repeating work:
+
+1. Read `project/state.json` and the newest `project/SESSION_CONTINUITY.md` checkpoint.
+2. Use the available conversation-history retrieval capability to search the most recent relevant DKB conversations. Recover exact user decisions, completed work, constraints, PR/run/artifact IDs, failures and the last agreed next step. This is mandatory supplemental context, not a substitute for repository evidence.
+3. Reconcile every relevant history item with live GitHub: current `main` SHA, open PRs and exact heads/diffs, recent merges, workflow runs/jobs/logs/artifacts, source hashes, report fingerprints and current master records. GitHub/repository evidence wins on conflict.
+4. Build the scoped reuse map required by Section 18 of `SESSION_FAILURE_PREVENTION.md`. Mark each unit `complete_reuse`, `needs_refresh`, `new_work` or `blocked`; never repeat `complete_reuse` work without a recorded freshness, integrity, regression or explicit user-request reason.
+5. Check exact natural keys, source/date/configuration scope and canonical ID allocation before using any import spec. Never force stale IDs.
+6. Reuse valid extraction/OCR/render/review artifacts and current report fingerprints. Retry only failed or invalidated stages.
+7. Update the durable checkpoint with exact evidence identifiers, hashes, completed/no-op/excluded/blocked items and one next action after each material transition.
+
+If conversation-history retrieval is unavailable, state that fact and continue only from verifiable repository evidence. Never claim that history was checked when it was not. These steps are repository operating policy and do not depend on a reminder in the chat.

@@ -79,7 +79,7 @@ A successful CI run proves technical contracts only. It does not replace visual 
 
 The 2026-12-06 residual disposition report covers 414 unique candidates: 180 descriptive non-import, 39 explicit non-import, 54 entity-mapping candidates and 141 candidates requiring reconciliation with existing evidence. The two Stepway residual reports are registered through a legacy compatibility path because they lack the required `report_metadata` block. Therefore their dispositions are useful for navigation and duplicate avoidance but must not be represented as freshly fingerprinted evidence until provenance-complete refresh.
 
-The active PDF/data-analysis restriction remains controlling. Do not inspect archived PDF/ZIP artifacts through another executor, dispatch the Stepway importer, apply proposed imports or claim new page verification while that restriction is active. Continue only independent repository text review and documentation work that does not cross the restricted analysis boundary.
+**Project Owner override — 2026-12-08:** the earlier project-wide PDF/data-analysis restriction is rescinded. Resume source review and missing-data completion using existing page extracts, rendered pages, OCR outputs and source fingerprints before considering any new extraction; never repeat a page review whose current evidence already exists. The documented Stepway import runner may be used through its GitHub Actions workflow, but it is read-only and produces a review artifact rather than writing to the PR branch. Apply only the exact, source-verified records covered by the prepared import specifications and the normal review/CI gates. Candidate-specific exclusions remain in force: rear USB-C is still excluded pending component-scope resolution, and the internal Media Nav Live conflict must not be guessed away.
 
 ## 7. Efficiency and safety invariants
 
@@ -122,3 +122,16 @@ Use the existing evidence layers as a staged matching pipeline; do not build a p
 7. **Freeze before expensive validation.** Finish source registry, disposition, import-spec and report-review-status edits before generating dependent reports. Run focused tests during development; run the full Quality matrix and all six required checks once the package is stable, then verify them on the final exact PR head.
 
 The matching result is a proposal/disposition, not an import authorization. Import only after exact source evidence, configuration applicability, master-schema compatibility, duplicate checks and the package change-impact matrix all pass.
+
+
+## 9. Mandatory no-repeat work selection and evidence reuse
+
+Apply `project/SESSION_FAILURE_PREVENTION.md` Section 18 before every continuation and every data package. The no-repeat gate is mandatory.
+
+- Check recent project conversation history for prior decisions, finished work, exact PR/run/artifact IDs and failed attempts; reconcile every relevant fact with live GitHub state.
+- Build a reuse map from source hash/page through extraction/OCR/render, candidate disposition, import spec, current master rows, report fingerprints and CI. Existing valid outputs are reused, not recreated.
+- A task already complete in the repository or a prior verified artifact is a no-op unless a defined freshness/integrity/regression reason requires narrowly scoped revalidation.
+- Before using any prepared import spec, compare all IDs and natural keys against current canonical masters and the importer's current next-ID rule. A stale ID sequence is a spec defect, not permission to force IDs or restart extraction.
+- Preserve exact failed-run logs and retry only the failing stage after repairing the cause. Never re-run source extraction, page review, unrelated generators or successful workflow jobs as collateral.
+- Keep one durable checkpoint with exact evidence paths/hashes, source and report fingerprints, completed/no-op/excluded/blocked items, run/PR IDs and one next action. Update it with each material transition.
+- Runner design preference: zero-input dispatch wherever a single eligible target can be derived safely from repository state. If explicit input is unavoidable, minimize it to one stable identifier and derive every other value. The assistant should dispatch and monitor workflows directly whenever the connected GitHub capability permits; ask the Project Owner to dispatch only when the capability/permissions are genuinely unavailable. Never ask the user to re-enter parameters already derivable from an open PR, canonical state or package selector.
