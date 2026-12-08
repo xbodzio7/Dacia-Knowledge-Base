@@ -320,7 +320,7 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
-    "generated_at": "2026-12-08T10:03:53.226Z",
+    "generated_at": "2026-12-08T10:12:37.596Z",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
     "base_commit_sha": "91ade994835ca5e7da202f9d2e5bed558aed8a0d",
     "input_files": [
@@ -401,5 +401,34 @@
       "sha256": "f6df433c333357afc65016b6b86894131a9fabe3ec0fc55316184af1fac3eaa2",
       "purpose": "Pre-import master snapshot used to identify missing values before the 14-row append."
     }
-  }
+  },
+  "downstream_scope_updates": [
+    {
+      "path": "data/reporting/sandero_ecog120_manual_completeness.json",
+      "added_technical_slots": [
+        "speaker_count",
+        "usb_ports_count",
+        "youclip_mount_points"
+      ],
+      "configuration_scope": [
+        "sandero_stepway_iii_essential_ecog120_manual",
+        "sandero_stepway_iii_expression_ecog120_manual",
+        "sandero_stepway_iii_extreme_ecog120_manual",
+        "sandero_iii_expression_ecog120_manual",
+        "sandero_iii_journey_ecog120_manual"
+      ]
+    },
+    {
+      "path": "data/reporting/sandero_stepway_ecog120_automatic_completeness.json",
+      "added_technical_slots": [
+        "speaker_count",
+        "usb_ports_count",
+        "youclip_mount_points"
+      ],
+      "configuration_scope": [
+        "sandero_stepway_iii_expression_ecog120_automatic",
+        "sandero_stepway_iii_extreme_ecog120_automatic"
+      ]
+    }
+  ]
 }
