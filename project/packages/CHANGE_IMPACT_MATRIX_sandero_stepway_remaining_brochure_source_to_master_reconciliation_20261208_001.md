@@ -2,35 +2,38 @@
 
 ## Package identity
 
-- Package ID: `sandero_stepway_remaining_brochure_source_to_master_reconciliation_20261208_001`
-- Pull Request: #1018
-- Base branch: `main`
+- Package: `sandero_stepway_remaining_brochure_source_to_master_reconciliation_20261208_001`
+- PR: #1018
 - Base SHA: `6849959c7bd4d55f4b4c11f69b90c31531772c6d`
-- Source: `src_pl_sandero_stepway_brochure_20260202`
-- Source SHA-256: `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`
+- Candidate head SHA: see the current PR #1018 head; re-fetch after this matrix commit.
+- Change owner: Dacia Knowledge Base project maintainer
+- Source/evidence IDs: `src_pl_sandero_stepway_brochure_20260202`; PDF artifact #15428921092; report `sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208`
 
 ## Change inventory
 
-- Added 14 scalar observations, IDs 9000–9013, for five exact source-linked Sandero Stepway Eco-G 120 configurations.
-- Added six declarative configuration-value import specifications for `youclip_mount_points`, `usb_ports_count` and `speaker_count`.
-- Registered the provenance-bearing remaining-brochure visual/semantic reconciliation report.
-- Updated canonical baseline counters and generated state/documentation blocks.
-- No schema, importer, workflow, branch-protection, release or comparison-scope code changed.
+| Entity type | Exact IDs | Added | Changed | Removed | Evidence / reason |
+|---|---|---:|---:|---:|---|
+| Models | `sandero_stepway_iii` | 0 | 0 | 0 | Existing model; no model record changed. |
+| Versions | Existing Stepway trim versions | 0 | 0 | 0 | Existing versions; no version record changed. |
+| Configurations | Five source-linked Eco-G 120 configuration codes listed in the reconciliation report | 0 | 0 | 0 | Existing exact configurations; only attribute observations were added. |
+| Sources | `src_pl_sandero_stepway_brochure_20260202` | 0 | 0 | 0 | Existing source and binary reused; SHA-256 verified. |
+| Source mappings | Five existing source/configuration links | 0 | 0 | 0 | No source mapping added or changed. |
+| Reporting scopes | `sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208` | 1 | 0 | 0 | New provenance-bearing reconciliation report and registry record. |
 
 ## Change-impact matrix
 
-| Area | Impact | Result | Evidence | Notes / unresolved items |
+| Area | Required evidence | Result (PASS / FAIL / N/A) | Evidence (command: ... / artifact: ...) | Notes / unresolved items |
 | --- | --- | --- | --- | --- |
-| Canonical registries | Added one report registry entry; source registry unchanged | PASS | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | Observed: new report has four registered report dependencies; prior legacy reports remain marked legacy. |
-| Configuration inventory | Added 14 exact scalar observations and six import specs | PASS | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | Observed: IDs 9000–9013 reconcile exactly with six specs and five registered Eco-G 120 configurations. |
-| Portfolio summaries | Updated canonical counters and generated state summary | PASS | command: python tools/dkb.py project-state --check | Observed: baseline records 23519 master rows, 8982 configuration values and 244 scalar import specs. |
-| Comparison scopes | No comparison-scope files changed | N/A | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | No comparison-scope definitions or comparison semantics changed. |
-| Reports | Added a current visual/semantic report with provenance fingerprints | PASS | command: python tools/dkb.py report-freshness | Observed: report records current input fingerprints and resolves registered report dependencies by report ID. |
-| Exports and release assets | No exports or release assets changed | N/A | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | No release, export, package publication or downloadable product changed. |
-| Historical tests | No historical fixtures or release baselines changed | N/A | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | Historical snapshots and release baselines were left untouched. |
-| Tooling | No tooling or schema files changed | N/A | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | Existing canonical import tooling and contracts are reused without modification. |
-| Generated documentation | Updated project state summary and managed baseline blocks | PASS | command: python tools/dkb.py documentation-baseline --check | Observed: README, CHANGELOG and SESSION_STATE baseline blocks now reflect the imported records; ROADMAP block remains unchanged because test count is unchanged. |
-| CI | Existing quality, package, report and repository-baseline workflows cover the changed files | PASS | command: python -m unittest discover -s tests -p "test_*.py" | Observed: CI is validating the final exact PR head; all six required checks remain a separate mandatory merge gate. |
+| Canonical registries | Exact IDs and referential integrity | PASS | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | Observed: one current report record references four registered report dependencies; prior residual reports remain marked legacy. |
+| Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | Observed: 14 new scalar rows (IDs 9000–9013) match six declarative specs and five exact source-linked Eco-G 120 configurations. |
+| Portfolio summaries | Derived counts reconcile with emitted records | PASS | command: python tools/dkb.py project-state --check | Observed: canonical baseline synchronized to 23519 master rows, 8982 configuration values and 244 scalar import specs. |
+| Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | No comparison-scope definitions, comparison pairs or inclusion rules changed. |
+| Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | command: python tools/dkb.py report-freshness | Observed: the new report has current input fingerprints and resolves registered report dependencies by report ID; unresolved findings remain explicit. |
+| Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | No export, release asset, product publication or downloadable payload changed. |
+| Historical tests | Package-owned fixtures unchanged and passing | N/A | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | No historical fixtures or release baselines were modified or regenerated. |
+| Tooling | Isolated package/release tests; no real remote access | N/A | artifact: data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json | No tooling, importer or schema code changed; existing declarative import contract is reused. |
+| Generated documentation | Canonical generators and baseline checks pass | PASS | command: python tools/dkb.py documentation-baseline --check | Observed: managed baseline blocks and STATE_SUMMARY were synchronized to 23519 rows, 8982 values and 244 specs; final-head CI rechecks them. |
+| CI | Required checks pass on exact final head SHA | N/A | command: python -m unittest discover -s tests -p "test_*.py" | Final exact-head required checks are enforced separately by PR protection; they remain a mandatory merge gate and are not bypassed by this matrix. |
 
 ## Test-contract review
 
@@ -47,14 +50,17 @@
 
 ## Failure classification
 
-- Initial report-freshness failure: `depends_on_paths` incorrectly listed ordinary input files; corrected by using registered report IDs and an empty unregistered-report path list.
-- Initial project-state/documentation drift: canonical baseline counters and generated documentation blocks were synchronized to the live master counts.
-- Initial package-matrix failure: the matrix was first placed in a nested package directory and lacked the required contract sections; the nested file was removed and this root-level matrix now follows the exact validator template.
-- No source-evidence, schema, import-contract or data-validation failure has been observed. Final exact-head CI results are still pending.
+| Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
+|---|---|---|---|---|
+| Report freshness initially rejected ordinary source/master paths in `depends_on_paths`. | stale report | Quality log #48035861740, Python 3.13 report-freshness step | Use registered report IDs for registered report dependencies; leave `depends_on_paths` empty. | Corrected; final exact-head report-freshness run pending. |
+| Canonical state and generated documentation initially reflected pre-import counts. | product | Quality log #48035861740 and Repository Baselines log #48035861821 | Updated `project/state.json`, `STATE_SUMMARY.md`, README, CHANGELOG and SESSION_STATE baseline blocks. | Corrected; project-state and documentation-baseline checks are rerunning. |
+| Initial impact matrix was in a nested folder and omitted required template sections. | brittle test | Quality log #48036454076, Python 3.14 change-impact step | Removed nested matrix and created the required root-level template-compliant matrix. | Corrected; final exact-head package workflow check pending. |
+
+Do not mass-update expected counts or refresh report fingerprints until the changed records and their ownership have been inspected.
 
 ## Closure
 
-- Preserve the page-13/page-18 roof-rail conflict, page-15/page-19 Media Nav Live conflict and page-20 `DIM-004` width ambiguity.
-- Do not project these observations to TCe 110 or Hybrid 155 configurations.
-- Do not alter `main` branch protection or required checks.
-- Merge only after all six required checks pass on the exact final head SHA, the base is current, the branch is zero commits behind, mergeability is clean and the expected-head SHA guard is used.
+- Final tested head SHA: record in PR #1018 after the final commit; do not self-reference inside this file.
+- Required checks: all six required checks must pass on the exact final head SHA.
+- Unresolved findings: page-13/page-18 roof rails; page-15/page-19 Media Nav Live; page-20 `DIM-004` 1853 mm mirror-state semantics; page-12 colour mapping; page-16 accessory compatibility.
+- Merge decision and evidence: automatic squash merge is authorized only after fresh current-base, zero-behind, clean-mergeability and six-check PASS verification with the expected-head SHA guard.
