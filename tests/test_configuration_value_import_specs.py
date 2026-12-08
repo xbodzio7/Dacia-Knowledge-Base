@@ -179,13 +179,13 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                 "source_section": "06. SILNIKI",
                 "attribute_code": "injection_type",
                 "row_count": 10,
-                "identifier_range": range(8985, 8995),
+                "identifier_range": range(9015, 9025),
             },
             "sandero-stepway-page17-minimum-kerb-weight-20260202.json": {
                 "source_section": "MASY I POJEMNOŚCI (KG)",
                 "attribute_code": "minimum_kerb_weight",
                 "row_count": 5,
-                "identifier_range": range(8995, 9000),
+                "identifier_range": range(9025, 9030),
             },
         }
         for proposal in proposal_specs:
@@ -238,90 +238,25 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                 if spec.attribute_code == "minimum_kerb_weight"
             )
 
-            injection_expected = importer.build_expected_rows(isolated, injection)
-            expected_injection_ids = {str(value) for value in range(8985, 8995)}
-            self.assertEqual(
-                {row["id"] for row in injection_expected},
-                expected_injection_ids,
-            )
-
-            # Build the mass expectations only after applying injection in a
-            # temporary reference copy, so known fuel types are available even
-            # when the test itself runs against a post-import staging master.
-            reference = isolated / "expected_after_injection"
-            shutil.copytree(MASTER, reference / "data" / "master")
-            # Recreate the historical pre-9000 state before replaying the
-            # page-17 proposals. The canonical master already contains the
-            # later page-8–15 observations (9000–9014).
-            reference_values_path = (
-                reference / "data" / "master" / "configuration_attribute_values.csv"
-            )
-            reference_fields, reference_values = importer.read_csv(
-                reference_values_path
-            )
-            reference_values = [
-                row for row in reference_values
-                if not 9000 <= int(row["id"]) <= 9014
-            ]
-            write_fixture_csv(
-                reference_values_path,
-                reference_fields,
-                reference_values,
-            )
-            reference_injection_expected = importer.build_expected_rows(
-                reference,
-                injection,
-            )
-            self.assertEqual(reference_injection_expected, injection_expected)
-            reference_injection_result = importer.apply_import(reference, injection)
-            self.assertEqual(reference_injection_result.missing_rows, ())
-            self.assertEqual(
-                reference_injection_result.existing_rows,
-                injection_expected,
-            )
-            mass_expected = importer.build_expected_rows(reference, minimum_mass)
-            expected_mass_ids = {str(value) for value in range(8995, 9000)}
-            self.assertEqual(
-                {row["id"] for row in mass_expected},
-                expected_mass_ids,
-            )
-
-            expected_rows_by_id = {
-                row["id"]: row
-                for row in (*injection_expected, *mass_expected)
-            }
-            self.assertEqual(
-                set(expected_rows_by_id),
-                expected_injection_ids | expected_mass_ids,
-            )
+            # Reconstruct the exact pre-page-17 allocator state. Keep the
+            # already imported page-8–15 suffix (9000–9014), and remove the
+            # page-17-and-later suffix so this historical package can be
+            # replayed even after subsequent imports have been added.
             values_fixture_path = (
                 isolated / "data" / "master" / "configuration_attribute_values.csv"
             )
             value_fields, current_values = importer.read_csv(values_fixture_path)
-            fixture_values = []
-            removed_ids: set[str] = set()
-            for current in current_values:
-                # These rows were imported after the historical proposals and
-                # must not remain in the replay fixture's ID sequence.
-                if 9000 <= int(current["id"]) <= 9014:
-                    continue
-                expected = expected_rows_by_id.get(current["id"])
-                if expected is None:
-                    fixture_values.append(current)
-                    continue
-                self.assertNotIn(
-                    current["id"],
-                    removed_ids,
-                    f"duplicate target ID {current['id']} in fixture",
-                )
-                self.assertEqual(
-                    current,
-                    expected,
-                    f"conflicting row for target ID {current['id']}",
-                )
-                removed_ids.add(current["id"])
-            write_fixture_csv(values_fixture_path, value_fields, fixture_values)
+            historical_values = [
+                row for row in current_values if int(row["id"]) < 9015
+            ]
+            write_fixture_csv(values_fixture_path, value_fields, historical_values)
 
+            injection_expected = importer.build_expected_rows(isolated, injection)
+            expected_injection_ids = {str(value) for value in range(9015, 9025)}
+            self.assertEqual(
+                {row["id"] for row in injection_expected},
+                expected_injection_ids,
+            )
             injection_plan = importer.plan_import(isolated, injection)
             self.assertEqual(injection_plan.existing_rows, ())
             self.assertEqual(len(injection_plan.missing_rows), 10)
@@ -336,16 +271,18 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
             self.assertEqual(injection_repeat.missing_rows, ())
             self.assertEqual(injection_repeat.existing_rows, injection_expected)
 
+            mass_expected = importer.build_expected_rows(isolated, minimum_mass)
+            expected_mass_ids = {str(value) for value in range(9025, 9030)}
+            self.assertEqual(
+                {row["id"] for row in mass_expected},
+                expected_mass_ids,
+            )
             mass_plan = importer.plan_import(isolated, minimum_mass)
             self.assertEqual(mass_plan.existing_rows, ())
             self.assertEqual(len(mass_plan.missing_rows), 5)
             self.assertEqual(
                 {row["id"] for row in mass_plan.missing_rows},
                 expected_mass_ids,
-            )
-            self.assertEqual(
-                importer.build_expected_rows(isolated, minimum_mass),
-                mass_expected,
             )
             mass_applied = importer.apply_import(isolated, minimum_mass)
             self.assertEqual(mass_applied.missing_rows, ())
@@ -401,16 +338,16 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                     sorted(active_records, key=lambda row: int(row["id"])),
                     "conflicting page-19 records in fixture",
                 )
-                current_availability = [
-                    row for row in current_availability
-                    if row not in existing_page19
-                ]
-                write_fixture_csv(
-                    availability_fixture_path,
-                    availability_importer.OUTPUT_FIELDS,
-                    current_availability,
-                )
-
+            # Recreate the historical pre-page-19 suffix (maximum ID 10399),
+            # even when later availability packages have already been merged.
+            historical_availability = [
+                row for row in current_availability if int(row["id"]) < 10400
+            ]
+            write_fixture_csv(
+                availability_fixture_path,
+                availability_importer.OUTPUT_FIELDS,
+                historical_availability,
+            )
             availability_plan = availability_importer.plan_import(isolated)
             self.assertEqual(len(availability_plan), 10)
             self.assertEqual(

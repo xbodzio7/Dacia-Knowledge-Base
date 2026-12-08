@@ -1512,3 +1512,17 @@ The prior session failed to append this verified merge result and reconcile stal
 Resume the canonical Stepway full-brochure source-to-master reconciliation. Reuse the registered 21-page brochure, 706-candidate inventory and existing page-17–20 reports/imports; exclude the 15 already imported page-20 observations and do not repeat page-17–19 reviews. Preserve the page-13/page-18 roof-rail conflict and unresolved 1853 mm width/mirror-state question. Recheck live specs/master and use the canonical ID allocator; never force stale IDs 8985–8999.
 
 **Standing execution constraints:** GitHub-first; no local sync, Git Bash, terminal, Work/Codex or TinyFish; do not change main protection; all six required checks on the exact current head remain mandatory before any merge.
+
+
+## Verified checkpoint — 2026-12-08 (PR #1024 merged; Stepway imports prepared)
+
+**Verified main:** `c61e68bc9d7affc4fb068f7367476c531c440179`; branch protection remains enabled.
+
+- PR #1024 (post-PR #1023 continuity close-out) merged successfully as `c61e68bc9d7affc4fb068f7367476c531c440179`. Exact PR head `72ee32520ba8cb5ced39c21af511b67cfc6408d5`; all six required checks passed: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check. Before merge GitHub reported `mergeable=true`, `mergeable_state=clean`, and 0 commits behind.
+- PR #1018 is merged as `b1d62310b5c6453bc5760779fd9102ec21d321e2`. Its 15 page-8–15 scalar observations IDs 9000–9014 are already canonical; do not duplicate them. Its visual review of pages 1–16 and 21 and explicit deferrals are retained.
+- Canonical state: current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` complete; next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` is active. The recorded baseline before the pending runner is 2,058 tests, 23,520 master rows, 8,983 configuration values, 10,399 availability records and 245 active scalar import specifications.
+- Page 17: two previously prepared proposals remain unapplied and have been reallocated to IDs 9015–9024 (`injection_type`) and 9025–9029 (`minimum_kerb_weight`). Natural-key verification found no existing observations for the exact five configurations/source/date/attributes. The earlier IDs 8985–8999 are superseded and must not be forced.
+- Page 19: ten prepared historical availability observations remain unapplied, IDs 10400–10409. Five rear-USB-C proposals (10410–10414) remain excluded under the owner-unresolved component-scope decision. The Media Nav Live and alternate centre-console proposals remain deferred.
+- The approved import runner is read-only at repository level: it applies these specs only in disposable staging, refreshes the dependent missing-data report and generated state/docs, validates report impact/freshness, and uploads a short-lived artifact. It does not write to the PR branch. The current connected GitHub actions do not expose workflow dispatch, so do not claim a run occurred or copy staged data before inspecting its artifact/checksum.
+
+**Next action:** open the prepared import PR, manually dispatch the Stepway Brochure Import Runner from `main` with that PR number, inspect the artifact and checksum manifest, then copy only the exact allowlisted outputs into the PR branch. Keep the PR draft until artifact verification and all six exact-head checks pass.

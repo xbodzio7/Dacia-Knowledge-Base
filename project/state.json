@@ -49,7 +49,7 @@
     "package_id": "sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001",
     "kind": "source_brochure_assimilation",
     "name": "Sandero Stepway Remaining Brochure Source-to-Master Reconciliation",
-    "status": "planned",
+    "status": "active",
     "goal": "Complete classification of non-page-20 residual facts from the 21-page brochure, reuse existing page-17-19 reviews, preserve the page-13/page-18 roof-rail conflict, and import only verified unsuperseded gaps.",
     "source_code": "src_pl_sandero_stepway_brochure_20260202",
     "source_path": "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",

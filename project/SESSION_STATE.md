@@ -649,3 +649,12 @@ If a required write or generator cannot be run with the connected GitHub capabil
 PR #1023 (`docs: enforce transactional project state close-out`) was squash-merged. Final tested head: `2509e58f7d9908932e85bc32a9112c5cd39f5ff2`; merge commit and verified live `main`: `680da9be13b86f3dd2125fecbc233f74dd8ebf36`. All six required checks passed on that exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. Before merge GitHub reported clean mergeability and 0 commits behind. The branch protection remains enabled and unchanged.
 
 Post-merge read-back confirmed `project/state.json` remains unchanged (blob `6ad191cc7775076f960d865467b6c58e35c08f0b`), correctly, because the PR changed governance/documentation/test contract only and did not change package lifecycle or master data. Canonical next package remains `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` (planned). The detailed immediate post-merge evidence and reuse boundaries are recorded in the newest entry of `SESSION_CONTINUITY.md`. This follow-up checkpoint does not claim that a separate post-merge test/generator run occurred.
+
+
+## Active Stepway brochure reconciliation — 2026-12-08
+
+PR #1024 is merged as `c61e68bc9d7affc4fb068f7367476c531c440179`; all six required checks passed on its exact head `72ee32520ba8cb5ced39c21af511b67cfc6408d5`. The branch protection remains enabled and unchanged.
+
+The canonical Stepway full-brochure reconciliation package is now active. The 15 page-17 observations remain absent from master and have been reallocated from the stale proposed range 8985–8999 to 9015–9029. The 10 page-19 historical availability observations remain prepared, with IDs 10400–10409; five proposals concerning rear USB-C remain excluded. The shared test now reconstructs historical ID suffixes safely and checks sequential replay without modifying canonical master data.
+
+The next validation step is the approved `.github/workflows/stepway-brochure-import-runner.yml` workflow. It must be dispatched manually from `main` with the open PR number, then its one-day artifact and checksum manifest must be inspected before any allowlisted output is copied into the PR branch. No master import is claimed at this preparation stage.
