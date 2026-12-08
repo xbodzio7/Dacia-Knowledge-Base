@@ -226,7 +226,7 @@ class ConfigurationCompletenessTests(unittest.TestCase):
             payload = json.loads(spec.read_text(encoding='utf-8'))
             payload['technical_slots'] = payload['technical_slots'][1:]
             spec.write_text(json.dumps(payload), encoding='utf-8')
-            with self.assertRaisesRegex(completeness.CompletenessError, 'absent from spec'):
+            with self.assertRaisesRegex(completeness.CompletenessError, 'absent from source-scoped spec'):
                 completeness.collect_report(repository, spec)
 
     def test_rejects_record_for_not_applicable(self) -> None:
