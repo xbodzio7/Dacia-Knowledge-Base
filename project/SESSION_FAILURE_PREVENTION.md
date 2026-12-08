@@ -218,3 +218,57 @@ The configuration-completeness and source-coverage generators must be tested aga
 Every deterministic report test should call the collector more than once and compare the complete serialized output. Where a generator writes files, separately verify no-op regeneration and that only its declared output allowlist changes. These tests complement—not replace—the report registry, fingerprint/freshness checks and six exact-head required checks.
 
 The source-coverage summary field `technical_slots_per_configuration` counts unique semantic slot pairs after the `as_of` cutoff, not raw source/effective-date definitions. Per-configuration calculations still apply each configuration's exact source link before counting.
+
+
+## 18. Mandatory no-repeat and cross-session work continuity gate
+
+The project must not spend time or compute repeating work whose valid results already exist. This is a hard operating rule, not a preference.
+
+### 18.1 Required preflight before every task or package
+
+Before source extraction, page review, OCR, report generation, data import, reconciliation, test implementation or CI dispatch:
+
+1. Read canonical `project/state.json` and the current package selector. Then read the relevant current operating docs, package plan/change-impact matrix, report registry and source registry.
+2. Review the most recent relevant ChatGPT project conversations/session summaries using the available conversation-history retrieval capability. Extract only concrete prior decisions, completed steps, artifact identifiers, failed attempts, unresolved issues and user constraints. Conversation history is a navigation/checkpoint source, not a substitute for repository evidence.
+3. Reconcile the conversation findings against the live GitHub repository: current `main` SHA, active PR heads/diffs, recent commits, workflow runs/jobs/logs, artifacts, report fingerprints, source hashes and current master rows. GitHub/repository state wins whenever history and repository disagree.
+4. Build a scoped reuse map: task/page/candidate → existing source artifact and SHA → extraction/OCR/render outputs → review/disposition → import spec → master rows → reports/tests/CI. Mark each unit `complete_reuse`, `needs_refresh`, `new_work` or `blocked`.
+5. Check natural keys, observation IDs, source/date scope and exact configuration applicability against current master data before planning any import. Existing IDs/specs are not assumed unused or valid merely because they are present in a package directory.
+6. Do not repeat an operation marked `complete_reuse`. Re-run only when an explicit freshness rule fails, inputs changed, an output is missing/corrupt, a test/regression requires it, or the user explicitly requests a new independent verification. Record the concrete reason and narrowest required scope before rerunning.
+7. Do not re-extract or re-render source pages when a matching source SHA, page artifact and extraction/OCR manifest already exist and pass their completeness/freshness checks. Reuse those outputs and visually inspect only pages/crops whose evidence is missing, stale, ambiguous or specifically requires human visual confirmation.
+8. Do not regenerate a report that is already current for the exact input fingerprints. Use its recorded status and dependency graph. Regenerate only affected live reports after a real upstream change.
+9. Do not create a new PR, branch, issue, ledger, report or workflow run if an existing one already covers the same package and exact input/output scope. Extend or repair the existing work item where safe.
+10. A failed workflow is an attempted operation, not a completed result. Inspect the exact failing step/log, preserve successful prior steps, repair the cause, and retry only the failed or invalidated scope.
+
+### 18.2 Durable work/evidence ledger
+
+For each material package, preserve a machine-readable or structured checkpoint containing:
+- stable package/task ID and scope;
+- source code/revision, file path, source SHA-256 and relevant page/line anchors;
+- existing extraction, OCR, render and review artifact IDs/paths plus hashes/manifests;
+- candidate IDs and dispositions;
+- import-spec paths, proposed IDs/natural keys, applied IDs and resulting master commit/blob fingerprints;
+- report IDs, input fingerprints, freshness state and regeneration reason;
+- workflow run IDs, exact head/base SHA, job conclusions and artifact IDs;
+- completed/no-op/excluded/blocked items, with reasons;
+- exact next action and what must not be repeated.
+
+Update the checkpoint in the same PR that changes package state, or in a focused continuity PR immediately afterward. A checkpoint must describe verified repository facts, not intentions as completed work. Preserve previous checkpoint history rather than silently rewriting past outcomes.
+
+### 18.3 Conversation history is mandatory supplemental context
+
+At each `kontynuuj`, inspect recent relevant project conversations in addition to the repository checkpoint. Search specifically for the last user-approved task, the last assistant-confirmed completed work, exact artifact/run/PR IDs, failures, and explicit constraints. Compare those findings with GitHub before proceeding. Never ask the user to repeat information already present in either source. If conversation retrieval is unavailable, state that limitation and continue only from repository evidence; do not pretend that conversation history was checked.
+
+### 18.4 Retry and runner idempotency
+
+Every runner/importer must preflight the exact current master state before doing work. It must:
+- detect already-applied natural keys and exact IDs and return a clear verified no-op when the intended state is already present;
+- fail closed on partial application, stale/occupied IDs, ID-sequence drift, conflicting values or unexpected master suffixes;
+- report the first conflicting key/ID and exact remediation rather than rerunning the whole package;
+- separate expensive extraction/review from cheap validation/import planning;
+- support safe retry of only failed or invalidated stages, never blindly restart all prior successful work.
+
+No runner may interpret an old prepared import specification as authority to append its old numeric IDs. Reconcile it against the current master allocator and regenerate/renumber only through the canonical importer/spec generator, preserving stable natural keys and provenance.
+
+### 18.5 Compliance
+
+A package may not be marked started until the preflight identifies the existing work and reuse map. A package may not be marked complete until new outputs are verified and the checkpoint is updated. Any repeated work must have a recorded freshness, integrity, regression or user-request reason.
