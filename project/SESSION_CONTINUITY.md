@@ -1526,3 +1526,13 @@ Resume the canonical Stepway full-brochure source-to-master reconciliation. Reus
 - The approved import runner is read-only at repository level: it applies these specs only in disposable staging, refreshes the dependent missing-data report and generated state/docs, validates report impact/freshness, and uploads a short-lived artifact. It does not write to the PR branch. The current connected GitHub actions do not expose workflow dispatch, so do not claim a run occurred or copy staged data before inspecting its artifact/checksum.
 
 **Next action:** open the prepared import PR, manually dispatch the Stepway Brochure Import Runner from `main` with that PR number, inspect the artifact and checksum manifest, then copy only the exact allowlisted outputs into the PR branch. Keep the PR draft until artifact verification and all six exact-head checks pass.
+
+
+## PR #1025 opened — 2026-12-08
+
+- Draft PR: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1025
+- Branch: `data/stepway-page17-19-imports-20261208`
+- Initial PR head: `c56f1e6e635714a727dad975a5bc959c0cf4f838`; base main: `c61e68bc9d7affc4fb068f7367476c531c440179`.
+- The PR reassigns the 15 pending page-17 observations to IDs 9015–9029, fixes the historical replay fixtures, marks the Stepway package active, and records the runner boundary. No master data has been imported in this PR yet.
+- A final test assertion now accepts only two valid page-17 master states: all 15 observations absent, or all 15 present and byte-for-byte equal to the declarative proposals. Partial/conflicting imports fail.
+- **ACTION_REQUIRED:** manually dispatch the Stepway Brochure Import Runner from `main` with PR number `1025`. It must be run against the exact live PR head and exact current main base. Re-read the live PR head immediately before dispatch; the initial SHA above is superseded by this checkpoint commit. After dispatch, inspect the run, artifact, and `MANIFEST.sha256`; do not copy any output until every artifact path and checksum is verified.

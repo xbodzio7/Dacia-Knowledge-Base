@@ -167,6 +167,27 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
             ],
         )
         proposal_specs = [importer.load_spec(path) for path in proposal_paths]
+
+        # The page-17 package may be wholly unapplied or wholly applied by the
+        # staging artifact; reject any partial or conflicting master state.
+        page17_current = [
+            row for row in csv_rows("configuration_attribute_values.csv")
+            if row["source_code"] == "src_pl_sandero_stepway_brochure_20260202"
+            and row["observation_date"] == "2026-02-02"
+            and row["attribute_code"] in {"injection_type", "minimum_kerb_weight"}
+        ]
+        page17_expected = [
+            row
+            for proposal in proposal_specs
+            for row in importer.build_expected_rows(ROOT, proposal)
+        ]
+        self.assertIn(len(page17_current), {0, len(page17_expected)})
+        if page17_current:
+            self.assertEqual(
+                sorted(page17_current, key=lambda row: int(row["id"])),
+                sorted(page17_expected, key=lambda row: int(row["id"])),
+                "conflicting or partial page-17 master observations",
+            )
         expected_configurations = {
             "sandero_stepway_iii_essential_ecog120_manual",
             "sandero_stepway_iii_expression_ecog120_manual",

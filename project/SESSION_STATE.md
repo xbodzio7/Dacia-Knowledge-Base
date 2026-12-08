@@ -658,3 +658,8 @@ PR #1024 is merged as `c61e68bc9d7affc4fb068f7367476c531c440179`; all six requir
 The canonical Stepway full-brochure reconciliation package is now active. The 15 page-17 observations remain absent from master and have been reallocated from the stale proposed range 8985–8999 to 9015–9029. The 10 page-19 historical availability observations remain prepared, with IDs 10400–10409; five proposals concerning rear USB-C remain excluded. The shared test now reconstructs historical ID suffixes safely and checks sequential replay without modifying canonical master data.
 
 The next validation step is the approved `.github/workflows/stepway-brochure-import-runner.yml` workflow. It must be dispatched manually from `main` with the open PR number, then its one-day artifact and checksum manifest must be inspected before any allowlisted output is copied into the PR branch. No master import is claimed at this preparation stage.
+
+
+## PR #1025 — active Stepway package preparation
+
+Draft PR #1025 is open on `data/stepway-page17-19-imports-20261208`, initially based on main `c61e68bc9d7affc4fb068f7367476c531c440179`. It prepares the page-17 ID reallocation (9015–9029), repairs the historical replay tests, and activates the canonical full-brochure package. No master rows have been imported yet. The PR remains draft until the manually dispatched staging runner produces a verified artifact and its allowlisted outputs are copied into the branch. Re-read the live PR head before dispatch; do not use the initial head SHA from the PR creation response.
