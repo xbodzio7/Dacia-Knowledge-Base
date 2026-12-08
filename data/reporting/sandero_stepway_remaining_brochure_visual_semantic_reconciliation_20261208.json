@@ -327,9 +327,9 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
-    "generated_at": "2026-12-08T10:16:54.598Z",
+    "generated_at": "2026-12-08T10:19:54.303Z",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
-    "base_commit_sha": "12b7f3672365d365bac6b69d4c2ed85cfb8fd012",
+    "base_commit_sha": "f83e06e1b1143658d7f2c213a544b552308af316",
     "input_files": [
       {
         "path": "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
@@ -338,8 +338,8 @@
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
-        "git_blob_sha": "0dafb64cadbdd2c980b37858d481a2b86c5910fa",
-        "sha256": "b90881dd56e8d1de0b0d5be64981faac7cb64e7ebec6782b974fbf0ba5ceb98c"
+        "git_blob_sha": "30a635baa24602b2e9ad67fe130f512728ff27a7",
+        "sha256": "bdeddecb6a58477b028fd7cc0a8ac1cb87fa7c24b510d6611096a994deef2b84"
       },
       {
         "path": "data/master/configuration_attribute_availability.csv",
