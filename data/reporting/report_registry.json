@@ -174,11 +174,7 @@
         "data/master/configuration_attribute_values.csv",
         "data/master/configuration_attribute_availability.csv",
         "data/master/commercial_items.csv",
-        "data/master/commercial_item_configurations.csv",
-        "data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json",
-        "data/reporting/sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126.json",
-        "data/reporting/sandero_stepway_residual_candidate_dispositions_20261206.json",
-        "data/reporting/sandero_stepway_brochure_residual_entity_mapping_triage_20261206.json"
+        "data/master/commercial_item_configurations.csv"
       ]
     },
     {
