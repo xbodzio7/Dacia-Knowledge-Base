@@ -272,3 +272,34 @@ No runner may interpret an old prepared import specification as authority to app
 ### 18.5 Compliance
 
 A package may not be marked started until the preflight identifies the existing work and reuse map. A package may not be marked complete until new outputs are verified and the checkpoint is updated. Any repeated work must have a recorded freshness, integrity, regression or user-request reason.
+
+
+## 19. Mandatory state and documentation close-out (transactional)
+
+This section is a hard completion gate for **every** material project action: a package start/completion, source review, import/apply, report regeneration, code/workflow/documentation change, PR ready/merge/close event, CI repair, failed runner or any event that changes the verified next action. The Project Owner must never need to remind the assistant to update project state or continuity documentation.
+
+### 19.1 Close-out sequence — execute before reporting completion
+
+1. **Capture verified facts:** re-read live `main`, exact branch/PR state, commit SHA, merge SHA/time, current-base relationship, exact-head required checks and relevant run/job/artifact IDs. Do not rely on conversation statements or stale checkpoints.
+2. **Update canonical state only when warranted:** update `project/state.json` through the canonical state-transition tooling when package lifecycle, baseline counters, current/next package or autonomy policy actually changes. Do not mutate it merely to record a documentation-only PR merge. Preserve its schema and transition gates.
+3. **Regenerate derived state:** regenerate `project/STATE_SUMMARY.md` using the canonical generator/workflow whenever `state.json` changes or a required baseline repair applies. Never hand-edit generated output. Verify the generated file against its source.
+4. **Append the continuity checkpoint:** add a newest dated entry to `project/SESSION_CONTINUITY.md` for every material transition, including exact facts, what changed, what did not change, checks, completed/no-op/excluded/blocked items, and one next action. Explicitly supersede stale operational instructions without deleting historical audit records.
+5. **Synchronize session notes:** update `project/SESSION_STATE.md` and any affected operational docs in the same PR or immediately after merge. Search the affected documents for stale PR status, branch/SHA, package pointer, blockers, permissions, workflow capability and autonomy statements. Keep historical facts but label them historical/superseded.
+6. **Run close-out validation:** execute `python tools/dkb.py project-state --check` and `python tools/dkb.py documentation-baseline --check` on the final candidate tree, plus the required tests/CI. After merge, re-read `main` and the canonical files to verify that the merged result is actually present. A pre-merge green check does not prove post-merge documentation synchronization.
+7. **Only then report closure:** state exact commit/PR, checks and current next action. Distinguish recorded counters from newly executed tests. Do not call a task fully complete if any close-out step remains outstanding.
+
+### 19.2 Atomicity and blocked capability handling
+
+- Prefer updating the package/continuity checkpoint in the same PR that changes package state. For a merge event or follow-up fact not knowable before merge, create a focused continuity update immediately afterward; keep it in the active work queue until merged and verified.
+- If canonical generation, repository write, or validation is unavailable, mark the close-out `ACTION_REQUIRED`, name the exact unavailable operation and resume point, and do not claim completion. Continue independent safe work only if it cannot make the state more ambiguous.
+- Never silently skip a documentation write because the primary code/data task is finished. Never hand-edit generated `STATE_SUMMARY.md` or claim a generated baseline is current without generator/check evidence.
+- A stale narrative checkpoint is a correctness defect even when all CI checks are green. The newest verified checkpoint supersedes older operational directions; historical entries remain for audit only.
+- If `state.json` is unchanged, explicitly record why (for example, governance-only PR with no package lifecycle or master-data change). Do not manufacture a package transition to make the counters appear current.
+
+### 19.3 Automated enforcement
+
+The existing startup/continuity contract test must assert the presence of this close-out section and its required terms: canonical `state.json`, generated `STATE_SUMMARY.md`, `SESSION_CONTINUITY.md`, `SESSION_STATE.md`, exact-head evidence, post-merge verification, both canonical check commands, and the `ACTION_REQUIRED` blocked-capability rule. Keep the existing test method and count baseline; do not add a test method solely for these string-contract assertions.
+
+### 19.4 Compliance
+
+No task is considered fully closed until the close-out sequence is complete or the remaining step is explicitly recorded as `ACTION_REQUIRED` with a durable resume point. The assistant—not the Project Owner—is responsible for maintaining the current checkpoint and surfacing genuine access/permission blockers proactively.
