@@ -42,6 +42,16 @@ The page-13 Essential two-speaker value was already present for the exact config
 
 The prior 414-candidate disposition and entity-mapping reports remain marked `legacy: true` and are retained as navigation/history aids. This report is the current provenance-bearing visual review; it supersedes only the page-level dispositions explicitly resolved here.
 
+
+## Downstream comparison-scope updates
+
+The two current Sandero/Stepway Eco-G 120 comparison scopes were extended to declare the newly observed scalar slots `speaker_count`, `usb_ports_count` and `youclip_mount_points`:
+
+- `data/reporting/sandero_ecog120_manual_completeness.json` — covers the three manual Stepway Eco-G 120 configurations plus the two Sandero manual configurations; values remain missing for Sandero where no Stepway evidence applies
+- `data/reporting/sandero_stepway_ecog120_automatic_completeness.json` — covers the two automatic Stepway Eco-G 120 configurations
+
+This prevents comparison/reporting workflows from rejecting observed master slots as undeclared. No value was projected to the Sandero configurations or to TCe 110 / Hybrid 155. The historical mixed `configuration_completeness.json` scope was left unchanged.
+
 ## No other data changes
 
 No colour, accessory, roof-rail, Media Nav Live option-fitment or 1853 mm dimension import was made. Branch protection and the six required checks were not changed.
