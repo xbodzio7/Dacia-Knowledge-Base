@@ -29,6 +29,8 @@ class DataProductsV110AcceleratedReleaseContractTest(unittest.TestCase):
         self.assertIn("conversation-history retrieval capability", start_here)
         self.assertIn("complete_reuse", start_here)
         self.assertIn("Section 18", start_here)
+        self.assertIn("standing execution choice is `GITHUB-FIRST`", start_here)
+        self.assertIn("Do not use Work/Codex, Git Bash, terminal commands", start_here)
 
         workflow_profiles = (
             ROOT / "project/WORKFLOW_PROFILES.md"
