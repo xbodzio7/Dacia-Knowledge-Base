@@ -4,7 +4,7 @@ Report ID: sandero_stepway_remaining_brochure_visual_semantic_reconciliation_202
 Generated: 2026-12-08T10:19:54.303Z
 Analysed commit: f83e06e1b1143658d7f2c213a544b552308af316
 Status: needs_review
-Scope: Human visual/semantic review of remaining Sandero Stepway brochure pages 1-16 and 21, reuse of prior page 17-20 receipts, current-master reconciliation, and append-only import of 14 exact scalar observations for five source-linked Eco-G 120 configurations.
+Scope: Human visual/semantic review of remaining Sandero Stepway brochure pages 1-16 and 21, reuse of prior page 17-20 receipts, current-master reconciliation, and append-only import of 15 exact scalar observations for five source-linked Eco-G 120 configurations.
 
 **Review date:** 2026-12-08  
 **Package:** `sandero_stepway_remaining_brochure_source_to_master_reconciliation_20261208_001`  
