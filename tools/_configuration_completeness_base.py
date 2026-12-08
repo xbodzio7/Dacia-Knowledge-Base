@@ -224,15 +224,18 @@ def collect_report(
         row['code']: row for row in attributes if row.get('status') == 'active'
     }
     slots: list[tuple[str, str, str]] = []
+    declared_technical_slots: set[tuple[str, str]] = set()
     seen_slot_definitions: set[tuple[str, str, str, str]] = set()
     for item in spec['technical_slots']:
+        attribute = str(item.get('attribute_code', '')).strip()
+        fuel = str(item.get('fuel_type_code', '')).strip()
+        if attribute:
+            declared_technical_slots.add((attribute, fuel))
         effective_from_value = str(item.get('effective_from', '')).strip()
         if effective_from_value:
             effective_from = iso_date(effective_from_value, 'technical slot effective_from')
             if effective_from > as_of:
                 continue
-        attribute = str(item.get('attribute_code', '')).strip()
-        fuel = str(item.get('fuel_type_code', '')).strip()
         source_code = str(item.get('source_code', '')).strip()
         definition = (attribute, fuel, source_code, effective_from_value)
         if not attribute or definition in seen_slot_definitions:
@@ -261,10 +264,6 @@ def collect_report(
         )
 
     raw_na = spec['not_applicable']
-    declared_technical_slots = {
-        (attribute, fuel)
-        for attribute, fuel, _source_code in slots
-    }
     raw_technical_na = {
         (
             item.get('configuration_code', ''),
