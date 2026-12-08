@@ -157,7 +157,9 @@ class ConfigurationCompletenessTests(unittest.TestCase):
             spec.write_text(json.dumps(payload), encoding='utf-8')
             report = completeness.collect_report(repository, spec, '2026-02-01')
         self.assertEqual(report['technical']['denominator'], 4)
-        self.assertEqual(report['technical']['applicable'], 3)
+        # The future engine_torque slot is excluded; the two engine_power
+        # and two undated vehicle_height slots remain applicable at this cutoff.
+        self.assertEqual(report['technical']['applicable'], 4)
         self.assertEqual(report['technical']['present'], 1)
         self.assertEqual(report['technical']['not_applicable'], 0)
 
