@@ -166,16 +166,7 @@
         "sandero_stepway_residual_candidate_dispositions_20261206",
         "sandero_stepway_brochure_residual_entity_mapping_triage_20261206"
       ],
-      "depends_on_paths": [
-        "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
-        "data/master/configurations.csv",
-        "data/master/source_configurations.csv",
-        "data/master/attributes.csv",
-        "data/master/configuration_attribute_values.csv",
-        "data/master/configuration_attribute_availability.csv",
-        "data/master/commercial_items.csv",
-        "data/master/commercial_item_configurations.csv"
-      ]
+      "depends_on_paths": []
     },
     {
       "report_id": "sandero_stepway_residual_candidate_dispositions_20261206",
