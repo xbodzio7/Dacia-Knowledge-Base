@@ -1,0 +1,226 @@
+name: Verified Stepway Artifact Write-back
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "Open same-repository Stepway import PR number"
+        required: true
+        type: number
+      artifact_run_id:
+        description: "Successful read-only Stepway runner workflow run ID"
+        required: true
+        type: number
+      artifact_id:
+        description: "Artifact ID produced by that exact runner"
+        required: true
+        type: number
+      expected_pr_head_sha:
+        description: "Exact PR head SHA validated by the runner"
+        required: true
+        type: string
+      expected_main_sha:
+        description: "Exact main SHA used as runner base"
+        required: true
+        type: string
+      expected_artifact_base_sha:
+        description: "Exact PR head SHA recorded in artifact metadata"
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: verified-stepway-writeback-${{ inputs.pr_number }}
+  cancel-in-progress: false
+
+jobs:
+  write-back:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Validate PR, main, workflow run and artifact identity
+        id: verify
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
+        env:
+          PR_NUMBER: ${{ inputs.pr_number }}
+          RUN_ID: ${{ inputs.artifact_run_id }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          EXPECTED_PR_HEAD_SHA: ${{ inputs.expected_pr_head_sha }}
+          EXPECTED_MAIN_SHA: ${{ inputs.expected_main_sha }}
+        with:
+          script: |
+            const number = Number(process.env.PR_NUMBER);
+            const runId = Number(process.env.RUN_ID);
+            const artifactId = Number(process.env.ARTIFACT_ID);
+            const sha = v => /^[0-9a-f]{40}$/.test(v || "");
+            if (!Number.isSafeInteger(number) || number < 1 ||
+                !Number.isSafeInteger(runId) || runId < 1 ||
+                !Number.isSafeInteger(artifactId) || artifactId < 1 ||
+                !sha(process.env.EXPECTED_PR_HEAD_SHA) ||
+                !sha(process.env.EXPECTED_MAIN_SHA)) {
+              throw new Error("Invalid numeric input or SHA.");
+            }
+            const { data: pr } = await github.rest.pulls.get({
+              owner: context.repo.owner, repo: context.repo.repo, pull_number: number
+            });
+            const { data: main } = await github.rest.git.getRef({
+              owner: context.repo.owner, repo: context.repo.repo, ref: "heads/main"
+            });
+            const { data: run } = await github.rest.actions.getWorkflowRun({
+              owner: context.repo.owner, repo: context.repo.repo, run_id: runId
+            });
+            const { data: artifact } = await github.rest.actions.getArtifact({
+              owner: context.repo.owner, repo: context.repo.repo, artifact_id: artifactId
+            });
+            const expectedRepo = `${context.repo.owner}/${context.repo.repo}`.toLowerCase();
+            if (pr.state !== "open" || pr.base.ref !== "main" ||
+                pr.base.sha !== process.env.EXPECTED_MAIN_SHA ||
+                main.object.sha !== process.env.EXPECTED_MAIN_SHA ||
+                pr.head.sha !== process.env.EXPECTED_PR_HEAD_SHA ||
+                !pr.head.repo || pr.head.repo.full_name.toLowerCase() !== expectedRepo ||
+                !/^[A-Za-z0-9._/-]{1,200}$/.test(pr.head.ref) ||
+                pr.head.ref.startsWith("-") || pr.head.ref.includes("..") ||
+                run.status !== "completed" || run.conclusion !== "success" ||
+                run.event !== "workflow_dispatch" || run.head_branch !== "main" ||
+                run.head_sha !== process.env.EXPECTED_MAIN_SHA ||
+                artifact.name !== "stepway-brochure-import" || artifact.expired ||
+                artifact.workflow_run.id !== runId) {
+              throw new Error("PR/main/run/artifact identity mismatch; refusing write-back.");
+            }
+            core.setOutput("branch", pr.head.ref);
+            core.notice(`Verified PR #${number}, head ${pr.head.sha}, base ${main.object.sha}, run ${runId}, artifact ${artifactId}.`);
+
+      - name: Check out the exact PR branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ steps.verify.outputs.branch }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Download and verify exact artifact bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.artifact_run_id }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          EXPECTED_ARTIFACT_BASE_SHA: ${{ inputs.expected_artifact_base_sha }}
+          EXPECTED_MAIN_SHA: ${{ inputs.expected_main_sha }}
+          EXPECTED_PR_HEAD_SHA: ${{ inputs.expected_pr_head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          download_dir="$RUNNER_TEMP/stepway-download"
+          extracted="$RUNNER_TEMP/stepway-verified"
+          mkdir -p "$download_dir" "$extracted"
+          gh run download "$RUN_ID" --name stepway-brochure-import --dir "$download_dir"
+          mapfile -t archives < <(find "$download_dir" -maxdepth 1 -type f -name '*.tar' -print)
+          [[ "${#archives[@]}" -eq 1 ]]
+          python - "${archives[0]}" "$extracted" "$EXPECTED_ARTIFACT_BASE_SHA" <<'PY'
+          import hashlib, json, pathlib, sys, tarfile
+          archive, out, expected_base = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3]
+          allowed = {
+              "README.md", "CHANGELOG.md", "project/state.json", "project/SESSION_STATE.md",
+              "project/STATE_SUMMARY.md", "data/master/configuration_attribute_values.csv",
+              "data/master/configuration_attribute_availability.csv",
+              "data/reporting/existing_configuration_missing_data_analysis.json",
+              "data/reporting/existing_configuration_missing_data_analysis.md",
+              "data/reporting/existing_configuration_missing_data_analysis.metadata.json",
+          }
+          out.mkdir(parents=True, exist_ok=True)
+          with tarfile.open(archive, "r:") as tf:
+              members = {}
+              for m in tf.getmembers():
+                  name = m.name.removeprefix("./").rstrip("/")
+                  if not name or name == ".":
+                      continue
+                  if m.isdir():
+                      continue
+                  if not m.isfile() or name not in allowed | {"MANIFEST.sha256"} or name in members:
+                      raise SystemExit(f"Unsafe or unexpected tar member: {m.name}")
+                  members[name] = m
+              if "MANIFEST.sha256" not in members:
+                  raise SystemExit("Missing MANIFEST.sha256")
+              manifest = tf.extractfile(members["MANIFEST.sha256"]).read().decode("utf-8")
+              expected = {}
+              for line in manifest.splitlines():
+                  digest, name = line.split(None, 1)
+                  name = name.lstrip("*").removeprefix("./")
+                  if name not in allowed or name in expected or len(digest) != 64:
+                      raise SystemExit(f"Invalid manifest entry: {line}")
+                  expected[name] = digest
+              if set(expected) != allowed - {"README.md", "CHANGELOG.md", "project/state.json", "project/SESSION_STATE.md", "project/STATE_SUMMARY.md"}:
+                  raise SystemExit("Manifest does not contain the exact expected nine artifact files.")
+              if set(members) != set(expected) | {"MANIFEST.sha256"}:
+                  raise SystemExit("Tar contents and manifest differ.")
+              for name, digest in expected.items():
+                  data = tf.extractfile(members[name]).read()
+                  if hashlib.sha256(data).hexdigest() != digest:
+                      raise SystemExit(f"SHA-256 mismatch: {name}")
+                  target = out / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+          meta = json.loads((out / "data/reporting/existing_configuration_missing_data_analysis.metadata.json").read_text())
+          if meta.get("repository", "").lower() != "xbodzio7/dacia-knowledge-base":
+              raise SystemExit("Artifact repository metadata mismatch.")
+          if meta.get("base_commit_sha") != expected_base:
+              raise SystemExit("Artifact metadata base SHA mismatch.")
+          for path in ("data/master/configuration_attribute_values.csv", "data/master/configuration_attribute_availability.csv"):
+              record = next((x for x in meta.get("input_files", []) if x.get("path") == path), None)
+              if not record or hashlib.sha256((out / path).read_bytes()).hexdigest() != record.get("sha256"):
+                  raise SystemExit(f"Report metadata input hash mismatch: {path}")
+          print("All 9 manifest entries verified; artifact provenance and master CSV input hashes match.")
+          PY
+
+      - name: Apply only master data and dependent missing-data report
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/stepway-verified"
+          for path in \
+            data/master/configuration_attribute_values.csv \
+            data/master/configuration_attribute_availability.csv \
+            data/reporting/existing_configuration_missing_data_analysis.json \
+            data/reporting/existing_configuration_missing_data_analysis.md \
+            data/reporting/existing_configuration_missing_data_analysis.metadata.json; do
+            install -D "$src/$path" "$path"
+          done
+          python tools/dkb.py import-configuration-values --spec project/packages/sandero_stepway_page17_technical_values_20261202_001/proposed_import_specs/sandero-stepway-page17-injection-type-20260202.json --verify
+          python tools/dkb.py import-configuration-values --spec project/packages/sandero_stepway_page17_technical_values_20261202_001/proposed_import_specs/sandero-stepway-page17-minimum-kerb-weight-20260202.json --verify
+          python tools/import_sandero_stepway_brochure_page19_historical_availability.py --check
+          python -m unittest -q tests.test_configuration_value_import_specs
+          python tools/dkb.py project-state --apply
+          python tools/dkb.py documentation-baseline --apply
+          python tools/dkb.py project-state --check
+          python tools/dkb.py documentation-baseline --check
+          python tools/dkb.py report-impact --base-ref origin/main --head-ref HEAD
+          python tools/dkb.py report-freshness
+          git diff --check
+
+      - name: Record continuity and commit exact-byte write-back
+        env:
+          PR_NUMBER: ${{ inputs.pr_number }}
+          RUN_ID: ${{ inputs.artifact_run_id }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >> project/SESSION_STATE.md <<EOF
+
+          ## Verified Stepway artifact write-back — run $RUN_ID
+
+          The allowlisted page-17/page-19 master CSV outputs and dependent missing-data report were copied from the independently checksum-verified Actions artifact $ARTIFACT_ID by the protected write-back workflow. Project state and generated documentation were regenerated on this PR branch. The Stepway residual visual/semantic report and Dacia MY26 residual coverage report remain separate review/defer gates; this write-back does not close them.
+          EOF
+          cat >> project/SESSION_CONTINUITY.md <<EOF
+
+          ## Verified Stepway artifact write-back — PR #$PR_NUMBER
+
+          The protected write-back workflow transferred only the two master CSVs and three dependent missing-data report files from the exact validated artifact. All nine manifest entries and metadata input hashes were checked before the transfer. Canonical project-state and documentation generators were rerun on this branch. Downstream `needs_review` reports remain open until explicitly reconciled or deferred.
+          EOF
+          git add data/master/configuration_attribute_values.csv data/master/configuration_attribute_availability.csv data/reporting/existing_configuration_missing_data_analysis.json data/reporting/existing_configuration_missing_data_analysis.md data/reporting/existing_configuration_missing_data_analysis.metadata.json README.md project/state.json project/STATE_SUMMARY.md project/SESSION_STATE.md project/SESSION_CONTINUITY.md
+          git diff --cached --check
+          git -c user.name="DKB Verified Artifact Write-back" -c user.email="dkb-writeback@users.noreply.github.com" commit -m "data: apply verified Stepway brochure import artifact"
+          git push origin HEAD
+          echo "Write-back commit: $(git rev-parse HEAD)"
