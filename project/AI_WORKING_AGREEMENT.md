@@ -786,3 +786,13 @@ The Project Owner does not need to decide which environment is technically prefe
 A generic `kontynuuj` authorizes progress only within the already approved project scope. It does not authorize a PR merge, a data-import/apply operation, a workflow dispatch that performs a separately gated action, a branch-protection change, or an irreversible operation. Existing six required `main` checks, exact-head validation and explicit owner merge approval remain mandatory.
 
 GitHub remains the canonical publication and review surface. Codex work is not considered delivered to the project until its branch/commit/PR state is verified on GitHub. Never claim that a local or ephemeral result has been published, merged or validated remotely without evidence.
+
+
+## GitHub-first execution and cost constraints
+
+- Work directly through the connected GitHub API and GitHub Actions when available; do not assume or create a local repository clone.
+- Never use TinyFish or paid browser automation for this project. Do not ask the user to add funds, subscribe, or purchase browser credits.
+- Prefer repository APIs and purpose-built GitHub Actions workflows. If a capability is unavailable, state the exact limitation and the smallest user action needed.
+- Reuse committed source files, page extractions, evidence reports, and validated artifacts. Do not reprocess PDF pages or repeat source review when a reusable output already exists; verify its provenance and freshness first.
+- Keep source preparation read-only and separate from write-back. Import only allowlisted, source-verified outputs after exact PR, base, artifact, checksum, and validation checks pass.
+- Update canonical state and session continuity documentation in the same change package as applicable.
