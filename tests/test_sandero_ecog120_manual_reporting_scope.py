@@ -20,7 +20,7 @@ CONFIGURATIONS = {'sandero_iii_expression_ecog120_manual',
  'sandero_stepway_iii_essential_ecog120_manual',
  'sandero_stepway_iii_expression_ecog120_manual',
  'sandero_stepway_iii_extreme_ecog120_manual'}
-EXPECTED_TECHNICAL = {'applicable': 315, 'coverage_percent': '96.19', 'denominator': 315, 'missing': 12, 'not_applicable': 0, 'present': 303}
+EXPECTED_TECHNICAL = {'applicable': 324, 'coverage_percent': '96.30', 'denominator': 324, 'missing': 12, 'not_applicable': 0, 'present': 312}
 EXPECTED_EQUIPMENT = {'applicable': 345,
  'coverage_percent': '86.96',
  'denominator': 345,
