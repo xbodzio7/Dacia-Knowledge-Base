@@ -1612,3 +1612,28 @@ The protected write-back workflow transferred only the two master CSVs and three
 - GitHub Actions runs are not automatically triggered by the GitHub integration's API commits. Do not claim validation success or merge. User must run Quality and Repository Baselines on branch `data/stepway-page17-19-imports-20261208` after this latest change; then inspect all six required checks on the latest head. Keep PR #1025 Draft until green.
 - PR #1029 (dispatch-after-writeback automation) is still Draft and its initial Quality/Repository Baselines checks failed; do not merge or rely on it yet.
 - Next: verify current-head checks, then return to the requested bulk missing-data inventory and source-first import. Do not repeat PDF pages 17/19.
+
+
+## Verified post-merge close-out — PR #1025 — 2026-12-09
+
+**PR #1025 merged successfully**
+- PR: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1025 — `data: reallocate Stepway page 17–19 import package`.
+- Final tested PR head: `d42aa0bb40684ca6c8ea59775e7726837a90acf6`; squash merge commit and verified live `main`: `013c3d2b889501795f65c8a4d767844221b170f1`.
+- All six required checks passed on that exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check. Quality run #48405200655 and Repository Baselines run #48405200281. Both baseline jobs passed individually.
+- GitHub confirmed PR closed/merged, mergeable before merge, and exact expected head accepted. Main branch protection was not changed.
+
+**Verified data result**
+- The protected artifact write-back committed exactly 25 records to the PR branch before merge: 15 page-17 technical observations (IDs 9015–9029) and 10 page-19 historical availability records (IDs 10400–10409).
+- Post-merge read-back confirms `project/state.json` on main retains the generated totals: 23,545 master rows, 8,998 configuration values and 10,409 availability records. No extra records were inferred or duplicated.
+- Five rear-USB-C proposals 10410–10414 remain excluded; stale IDs 8985–8999 remain superseded. Do not repeat PDF extraction or review of pages 17–19.
+- The PR description now explicitly defers, rather than resolves, two wider reviews: (1) Stepway residual visual/semantic/entity mapping to the already-planned full-brochure reconciliation package; (2) Dacia MY26 cennik residual semantic revalidation to the next cross-model cennik cycle. No unsupported values were imported.
+
+**Canonical next work and reuse boundary**
+- Canonical `project/state.json` remains authoritative: current package is the completed page-20 exterior-dimension crosswalk; next package is `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` (planned).
+- Reuse the registered 21-page Stepway brochure, 706-candidate inventory, 414-candidate residual disposition, and existing page-17–20 reports/imports. Exclude all 15 newly imported page-17 observations and 10 page-19 availability records from duplicate work. Do not repeat page-17–19 reviews or the completed page-20 import.
+- Remaining Stepway evidence boundaries include colour-to-configuration identity (non-canonical aliases and missing Extreme automatic capture), accessory product/fitment identity, the page-13/page-18 roof-rail conflict, the page-15/page-19 Media Nav Live conflict, and the 1853 mm mirror-state question. Import only exact source-supported gaps.
+- The generated missing-data analysis currently reports 87 technical slots and 12 equipment slots, but zero eligible candidates after nine source-exhaustion exclusions. This is not permission to fill values by inference; new official source evidence or a valid exact crosswalk is required.
+- The separate residual prioritization report identifies Bigster brochure page 20 as the highest-priority ambiguous review package (23 candidates), followed by Jogger page 19. These remain backlog candidates; do not override the canonical next-package order without updating `state.json`.
+
+**Execution constraints**
+- GitHub-first; no local clone, terminal, Work/Codex or TinyFish. Reuse existing extraction artifacts and candidate ledgers. Keep main protection unchanged. Continue automatic merge only after all six required checks pass on the exact final head.
