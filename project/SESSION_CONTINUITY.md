@@ -1591,3 +1591,13 @@ Next: wait for all six required checks on PR #1026, then the repository owner mu
 ## Verified Stepway artifact write-back — PR #1025
 
 The protected write-back workflow transferred only the two master CSVs and three dependent missing-data report files from the exact validated artifact. All ten manifest entries and metadata input hashes were checked before the transfer. Canonical project-state and documentation generators were rerun on this branch. Downstream  reports remain open until explicitly reconciled or deferred.
+
+## 2026-12-09 — Reporting-test baselines refreshed after verified Stepway write-back
+
+- Live main is 6c77e71a6f65c056a7a564c31f5b5684b958a598. PR #1025 remains Draft on data/stepway-page17-19-imports-20261208; current head is 34b105848a6480a84d9d6fc08c71e2aaa6fd6d7e, 0 commits behind main.
+- The six required checks on the previous PR head ran, but Quality failed because four reporting tests still asserted pre-import denominators/counts. Windows and Repository Baselines passed. The failures were stale expectations, not failed import validation.
+- Refreshed test expectations using actual generated report artifacts from the same PR head: manual Sandero report run #48359850120 / artifact #16309679655; Stepway automatic report run #48359850052 / artifact #16311988654. Also aligned the cross-model technical-slot expectation and Duster comparison total to actual generated results.
+- Test files changed: tests/test_cross_model_comparison_view.py, tests/test_duster_ecog120_reporting_scope.py, tests/test_sandero_ecog120_manual_reporting_scope.py, tests/test_sandero_stepway_ecog120_automatic_reporting_scope.py. Do not repeat imports or regenerate PDFs.
+- Current branch data remains 23,545 master rows, 8,998 configuration values and 10,409 availability records. No main-branch data or branch-protection settings were changed.
+- No new CI runs appeared after the latest GitHub API content commits. Both required workflows support workflow_dispatch; dispatch Quality and Repository Baselines on exact branch data/stepway-page17-19-imports-20261208 to validate head 34b105848a6480a84d9d6fc08c71e2aaa6fd6d7e. No run IDs, artifact IDs or SHAs need to be typed into workflow forms.
+- Keep PR #1025 Draft until all six required checks pass on the exact current head and the four downstream needs_review report consumers are explicitly reconciled or deferred. Do not merge yet.
