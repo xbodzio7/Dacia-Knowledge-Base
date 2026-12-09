@@ -240,6 +240,29 @@ def verify_current_coverage() -> None:
         )
         # Preserve the separately counted Stepway brochure rows when the generic-dimensions receipt resets the baseline.
         expected_total = 1118 + len(stepway_brochure_import)
+    stepway_page17_import = [
+        row for row in scalar
+        if row.get("source_code") == "src_pl_sandero_stepway_brochure_20260202"
+        and 9015 <= int(row.get("id", "0")) <= 9029
+    ]
+    if stepway_page17_import:
+        ensure(len(stepway_page17_import) == 15, "Stepway page-17 scalar import receipt differs")
+        ensure(
+            [int(row["id"]) for row in sorted(stepway_page17_import, key=lambda row: int(row["id"]))]
+            == list(range(9015, 9030)),
+            "Stepway page-17 scalar import IDs differ",
+        )
+        ensure(
+            Counter(row.get("attribute_code", "") for row in stepway_page17_import)
+            == Counter({"injection_type": 10, "minimum_kerb_weight": 5}),
+            "Stepway page-17 scalar import attribute distribution differs",
+        )
+        ensure(
+            {row.get("observation_date", "") for row in stepway_page17_import} == {"2026-02-02"},
+            "Stepway page-17 scalar import observation date differs",
+        )
+        expected_scalar.update({"src_pl_sandero_stepway_brochure_20260202": 15})
+        expected_total += 15
     eco_mode = [
         row
         for row in scalar
