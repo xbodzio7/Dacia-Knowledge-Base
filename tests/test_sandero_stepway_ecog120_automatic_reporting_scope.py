@@ -68,7 +68,7 @@ class SanderoStepwayEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.coverage["source_registration"], EXPECTED_SOURCE_REGISTRATION)
         self.assertEqual(self.coverage["areas"], EXPECTED_AREAS)
         self.assertEqual(self.coverage["sections"], EXPECTED_SECTIONS)
-        self.assertEqual(self.coverage["records"]["technical"]["present"], EXPECTED_TECHNICAL["present"])
+        self.assertEqual(self.coverage["records"]["technical"]["present"], 122)  # Source-coverage scope excludes six model/configuration-only slots.
         self.assertEqual(self.coverage["records"]["equipment"]["present"], EXPECTED_EQUIPMENT["recorded"])
         self.assertEqual(self.coverage["records"]["prices"]["present"], 2)
         self.assertEqual(len(self.coverage["gaps"]), EXPECTED_COVERAGE_GAPS)
