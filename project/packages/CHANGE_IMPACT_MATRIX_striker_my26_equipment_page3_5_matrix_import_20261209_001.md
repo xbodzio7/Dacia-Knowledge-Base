@@ -33,7 +33,7 @@
 | Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: tests/test_striker_equipment_availability.py | Observed: seven package tests assert exact 682-cell scope, status distribution, 4x4 HDC qualification, 48 V passenger-seat exception, package-only statuses and optional fog-light marker |
 | Tooling | Isolated package/release tests; no real remote access | PASS | artifact: tools/import_striker_equipment_availability.py | Observed: importer verifies archived PDF SHA-256, exact source/configuration/version links, active boolean attributes, active statuses, contiguous IDs and refusal of partial/conflicting source/date rows; baseline now includes the existing package status |
 | Generated documentation | Canonical generators and baseline checks pass | PASS | command: python tools/dkb.py project-state --check | Observed: Repository Baselines run #48414214839 passed both project-state and documentation-baseline checks on candidate head `bd88ec9d4348acc7fcffffdc7632f4f17c6574e4` |
-| CI | Required checks pass on exact final head SHA | FAIL | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | Initial Quality run #48414214879 / Python 3.14 job #148697726403 stopped because this matrix omitted mandatory template sections; no unit tests ran on that job. Corrected matrix is being revalidated on the new exact head. |
+| CI | Required checks pass on exact final head SHA | N/A | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | Exact-head CI is still running after the matrix correction; required-check outcome is pending and remains a merge gate. |
 
 ## Test-contract review
 
