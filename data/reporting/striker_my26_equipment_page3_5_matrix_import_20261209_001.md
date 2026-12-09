@@ -41,3 +41,11 @@ No wheel-design/tyre-fitment, decorative-trim, colour, technical scalar or page-
 - `data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json`
 
 Status: package prepared for exact-head quality validation.
+
+## Report freshness metadata
+
+Report ID: striker_my26_equipment_page3_5_matrix_import_20261209_001
+Generated: 2026-12-10T00:00:00Z
+Analysed commit: 709f87a73fe6014c05479ae525cfbd7aab11353d
+Status: historical
+Scope: Completed Striker MY26 Polish cennik equipment availability import: 682 dated observations across 62 canonical boolean attributes and 11 exact configurations, limited to printed pages 3–5; unresolved P marker remains excluded.
