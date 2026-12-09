@@ -42,9 +42,9 @@ Import source-backed equipment availability for 11 exact Striker MY26 configurat
 
 ## Next package
 
-**Spring MY26 Dimension Diagram and DC 40 kW Package Marker Review** — `planned`
+**Official Polish Dacia MY26 Cennik Residual Coverage Refresh** — `planned`
 
-Review the archived official Spring MY26 cennik and dimension diagram for source-backed dimensions and the unresolved DC 40 kW package marker; import only exact, unambiguous values and preserve unresolved marker semantics.
+Refresh the source-first residual coverage assessment across all six model families now represented in the master data, including Striker MY26 pages 3–5; identify only genuinely missing technical, equipment and commercial facts and import source-backed gaps without repeating completed Spring or Duster dimension work.
 
 ## Autonomy
 
