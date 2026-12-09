@@ -66,6 +66,7 @@ class DocumentationBaselineTests(unittest.TestCase):
                 ["3", "optional"],
                 ["4", "not_available"],
                 ["5", "unknown"],
+                ["6", "package"],
             ],
         )
         self.write_csv(
@@ -148,23 +149,24 @@ class DocumentationBaselineTests(unittest.TestCase):
 
         self.assertEqual(value.tests, 2)
         self.assertEqual(value.csv_files, 5)
-        self.assertEqual(value.master_rows, 12)
+        self.assertEqual(value.master_rows, 13)
         self.assertEqual(value.configuration_values, 3)
         self.assertEqual(value.configuration_import_specs, 2)
         self.assertEqual(value.configuration_value_ranges, 0)
         self.assertEqual(value.configuration_range_import_specs, 0)
-        self.assertEqual(value.configuration_availability, 5)
+        self.assertEqual(value.configuration_availability, 6)
         self.assertEqual(value.availability_standard, 2)
         self.assertEqual(value.availability_optional, 1)
         self.assertEqual(value.availability_not_available, 1)
         self.assertEqual(value.availability_unknown, 1)
+        self.assertEqual(value.availability_package, 1)
         self.assertEqual(value.attributes, 2)
         self.assertEqual(value.attribute_categories, 1)
         self.assertEqual(value.validator_version, "9.9")
         self.assertFalse(value.sqlite_verified)
         self.assertEqual(first, second)
         self.assertNotIn("generated_at", first)
-        self.assertEqual(json.loads(first)["master"]["rows"], 12)
+        self.assertEqual(json.loads(first)["master"]["rows"], 13)
 
     def test_verifies_matching_sqlite(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -176,7 +178,7 @@ class DocumentationBaselineTests(unittest.TestCase):
 
         self.assertTrue(value.sqlite_verified)
         self.assertEqual(value.sqlite_tables, 5)
-        self.assertEqual(value.sqlite_rows, 12)
+        self.assertEqual(value.sqlite_rows, 13)
 
     def test_rejects_sqlite_mismatch(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -256,7 +258,8 @@ class DocumentationBaselineTests(unittest.TestCase):
         )
 
         self.assertIn("| Tests | 2 |", report)
-        self.assertIn("| Master rows | 12 |", report)
+        self.assertIn("| Master rows | 13 |", report)
+        self.assertIn("| Availability: package | 1 |", report)
         self.assertTrue(arguments.check)
         self.assertEqual(arguments.database, Path("database.sqlite"))
         self.assertEqual(arguments.json_path, Path("baseline.json"))

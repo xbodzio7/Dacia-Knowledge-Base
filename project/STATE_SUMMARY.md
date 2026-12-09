@@ -23,14 +23,14 @@
 
 ## Verified baseline
 
-- Tests: 2058
+- Tests: 2065
 - Master CSV files: 48
-- Master rows: 23545
+- Master rows: 24227
 - Configuration values: 8998
 - Configuration import specifications: 245
 - Configuration value ranges: 472
 - Configuration range import specifications: 28
-- Availability records: 10409
+- Availability records: 11091
 - Canonical attributes: 417
 - Attribute categories: 30
 
@@ -42,9 +42,9 @@ Import only page-20 exterior dimensions absent from current master data for the 
 
 ## Next package
 
-**Sandero Stepway Remaining Brochure Source-to-Master Reconciliation** — `planned`
+**Striker MY26 Equipment Availability Matrix — Pages 3–5** — `active`
 
-Complete classification of non-page-20 residual facts from the 21-page brochure, reuse existing page-17-19 reviews, preserve the page-13/page-18 roof-rail conflict, and import only verified unsuperseded gaps.
+Import source-backed equipment availability for 11 exact Striker MY26 configurations from the official 2026-11-02 Polish cennik, using the grade summaries, detailed matrix and explicit named package compositions; preserve the undefined P marker and all unsupported applicability boundaries.
 
 ## Autonomy
 

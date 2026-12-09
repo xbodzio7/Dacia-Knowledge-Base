@@ -108,6 +108,7 @@ class ProjectStateContractTests(unittest.TestCase):
             availability_optional=0,
             availability_not_available=1,
             availability_unknown=0,
+            availability_package=0,
             attributes=6,
             attribute_categories=3,
             sqlite_tables=3,
