@@ -67,7 +67,15 @@
         "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json"
       ],
       "residual_scope": "The existing cross-model MY26 residual assessment covers five model families and predates the 682-row Striker equipment import. Refresh it for all six families, reuse completed Spring (two ground-clearance rows; DC40/V2L P markers resolved as POWER package) and Duster page-9 dimension work, and isolate remaining eligible gaps from unresolved/non-importable facts."
-    }
+    },
+    "source_paths": [
+      "PDF/Cenniki/DACIA SANDERO cennik MY26 20261102.pdf",
+      "PDF/Cenniki/DACIA DUSTER cennik MY26 20261102.pdf",
+      "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
+      "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
+      "PDF/Cenniki/DACIA SPRING cennik MY26 20260206.pdf",
+      "PDF/Cenniki/striker-price.pdf"
+    ]
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
