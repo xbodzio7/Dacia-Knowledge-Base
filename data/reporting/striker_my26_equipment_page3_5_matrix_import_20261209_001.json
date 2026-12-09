@@ -112,6 +112,9 @@
   ],
   "report_metadata": {
     "generated_at": "2026-12-09",
-    "status": "package_ready_for_quality"
+    "status": "completed",
+    "completed_on": "2026-12-10",
+    "pull_request": 1032,
+    "merge_commit_sha": "709f87a73fe6014c05479ae525cfbd7aab11353d"
   }
 }
