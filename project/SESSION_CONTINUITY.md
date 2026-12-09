@@ -1601,3 +1601,14 @@ The protected write-back workflow transferred only the two master CSVs and three
 - Current branch data remains 23,545 master rows, 8,998 configuration values and 10,409 availability records. No main-branch data or branch-protection settings were changed.
 - No new CI runs appeared after the latest GitHub API content commits. Both required workflows support workflow_dispatch; dispatch Quality and Repository Baselines on exact branch data/stepway-page17-19-imports-20261208 to validate head 34b105848a6480a84d9d6fc08c71e2aaa6fd6d7e. No run IDs, artifact IDs or SHAs need to be typed into workflow forms.
 - Keep PR #1025 Draft until all six required checks pass on the exact current head and the four downstream needs_review report consumers are explicitly reconciled or deferred. Do not merge yet.
+
+
+## 2026-12-09 — source-scope correction after latest Quality run
+
+- PR #1025 remains Draft/open; latest head before this note: `39b2f31efbe4f8036dd0d76a73d642341b8b8eb4`; no checks have yet run on this head.
+- Quality run on prior head `9652bf701444c903ee3fa32a4a52e73954b8372f` had all jobs pass except Python 3.14 full quality gate. The actual blocker was two existing `minimum_kerb_weight` observations for Sandero Expression/Journey Eco-G 120 manual sourced from official configurator PDFs dated 2026-08-09, which were absent from the source-scoped completeness specification.
+- Corrected `data/reporting/sandero_ecog120_manual_completeness.json` by adding the two source-specific `minimum_kerb_weight` slots with `effective_from=2026-08-09`. Historical as-of scope 2026-06-26 remains unchanged because both slots are effective later. This does not re-import or alter any values.
+- Existing Stepway page 17/19 PDF imports remain untouched. Two source-coverage count assertions were corrected in the previous commits (manual 303, Stepway 122).
+- GitHub Actions runs are not automatically triggered by the GitHub integration's API commits. Do not claim validation success or merge. User must run Quality and Repository Baselines on branch `data/stepway-page17-19-imports-20261208` after this latest change; then inspect all six required checks on the latest head. Keep PR #1025 Draft until green.
+- PR #1029 (dispatch-after-writeback automation) is still Draft and its initial Quality/Repository Baselines checks failed; do not merge or rely on it yet.
+- Next: verify current-head checks, then return to the requested bulk missing-data inventory and source-first import. Do not repeat PDF pages 17/19.
