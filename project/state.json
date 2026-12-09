@@ -47,12 +47,27 @@
     }
   },
   "next_package": {
-    "package_id": "spring_my26_dimension_diagram_dc40kw_marker_review_20261210_001",
+    "package_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
     "kind": "source_price_list_assimilation",
-    "name": "Spring MY26 Dimension Diagram and DC 40 kW Package Marker Review",
+    "name": "Official Polish Dacia MY26 Cennik Residual Coverage Refresh",
     "status": "planned",
-    "goal": "Review the archived official Spring MY26 cennik and dimension diagram for source-backed dimensions and the unresolved DC 40 kW package marker; import only exact, unambiguous values and preserve unresolved marker semantics.",
-    "source_scope": "Official Spring MY26 Polish cennik effective 2026-02-06 and its already archived source evidence; reuse existing extraction artifacts and prior reports."
+    "goal": "Refresh the source-first residual coverage assessment across all six model families now represented in the master data, including Striker MY26 pages 3–5; identify only genuinely missing technical, equipment and commercial facts and import source-backed gaps without repeating completed Spring or Duster dimension work.",
+    "report_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
+    "report_path": "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json",
+    "source_scope": "Current archived official Polish MY26 cenniks and already extracted source evidence for Sandero/Sandero Stepway, Duster, Jogger, Bigster, Spring and Striker; do not re-read pages where reusable extraction/review artifacts exist.",
+    "selection_evidence": {
+      "reviewed_report_ids": [
+        "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
+        "spring_my26_price_list_source_assimilation_review_20261114_001",
+        "striker_my26_equipment_page3_5_matrix_import_20261209_001"
+      ],
+      "reviewed_evidence_paths": [
+        "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json",
+        "project/packages/spring-my26-dimension-and-dc40-review-20261120.md",
+        "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json"
+      ],
+      "residual_scope": "The existing cross-model MY26 residual assessment covers five model families and predates the 682-row Striker equipment import. Refresh it for all six families, reuse completed Spring (two ground-clearance rows; DC40/V2L P markers resolved as POWER package) and Duster page-9 dimension work, and isolate remaining eligible gaps from unresolved/non-importable facts."
+    }
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -129,11 +144,11 @@
     "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
-  "next_package_selection": "Spring MY26 dimension diagram and DC 40 kW package marker review",
-  "rationale": "Striker MY26 pages 3–5 equipment availability was completed and merged in PR #1032, adding 682 dated observations across 11 exact configurations. Continue the official-cennik-first backlog with the previously identified Spring MY26 dimension diagram and DC 40 kW package-marker review; do not infer the unresolved P marker.",
+  "next_package_selection": "Official Polish Dacia MY26 Cennik Residual Coverage Refresh",
+  "rationale": "Striker MY26 pages 3–5 are complete in PR #1032 (682 availability observations). The previously proposed Spring dimension/DC40 review is already complete and represented by existing master rows 8545–8546 plus the package review dated 2026-11-20; do not repeat it. Refresh the cross-model MY26 cennik residual coverage assessment, which currently covers only five model families and predates Striker, before choosing the next bulk import.",
   "package_replanning": {
     "from_package_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
-    "to_package_id": "spring_my26_dimension_diagram_dc40kw_marker_review_20261210_001",
-    "reason": "The Striker equipment matrix package is complete and merged in PR #1032. Resume the next source-backed residual identified in the recovery checkpoint: Spring MY26 dimension diagram and DC 40 kW package-marker review."
+    "to_package_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
+    "reason": "Spring MY26 dimension/DC40 work was already completed on 2026-11-20 and Duster page-9 dimension crosswalk is already present; the cross-model MY26 residual report is now stale and omits Striker. Refresh the six-family coverage inventory instead of repeating completed work."
   }
 }
