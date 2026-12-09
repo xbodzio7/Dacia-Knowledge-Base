@@ -260,9 +260,22 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "injection_type",
+      "fuel_type_code": "lpg",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "effective_from": "2026-02-02"
+    },
+    {
+      "attribute_code": "injection_type",
+      "fuel_type_code": "petrol",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "effective_from": "2026-02-02"
+    },
+    {
       "attribute_code": "minimum_kerb_weight",
       "fuel_type_code": "",
-      "effective_from": "2026-08-09"
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "effective_from": "2026-02-02"
     },
     {
       "attribute_code": "noise_level_at_50_kmh",
