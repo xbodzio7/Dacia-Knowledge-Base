@@ -212,8 +212,8 @@ class BigsterBrochureFullAssimilationTests(unittest.TestCase):
             ),
         )
         self.assertEqual(state["baseline"]["configuration_value_ranges"], 472)
-        # The Spring closeout is complete; the portfolio review is the next planned package.
-        self.assertEqual(state["next_package"]["status"], "planned")
+        # The next package may be planned or active as work progresses; unrelated historical Bigster reconciliation must not freeze project scheduling.
+        self.assertIn(state["next_package"]["status"], {"planned", "active"})
 
 
 if __name__ == "__main__":
