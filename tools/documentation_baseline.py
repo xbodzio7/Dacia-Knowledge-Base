@@ -63,6 +63,7 @@ class Baseline:
     availability_optional: int
     availability_not_available: int
     availability_unknown: int
+    availability_package: int
     attributes: int
     attribute_categories: int
     sqlite_tables: int
@@ -235,6 +236,7 @@ def collect_baseline(
         "optional": 0,
         "not_available": 0,
         "unknown": 0,
+        "package": 0,
     }
     for row in availability:
         status = row.get("availability_status", "")
@@ -280,6 +282,7 @@ def collect_baseline(
         availability_optional=statuses["optional"],
         availability_not_available=statuses["not_available"],
         availability_unknown=statuses["unknown"],
+        availability_package=statuses["package"],
         attributes=len(attributes),
         attribute_categories=len(categories),
         sqlite_tables=sqlite_tables,
@@ -314,6 +317,7 @@ def payload(value: Baseline) -> dict[str, Any]:
                     "optional": value.availability_optional,
                     "not_available": value.availability_not_available,
                     "unknown": value.availability_unknown,
+                    "package": value.availability_package,
                 },
             },
         },
@@ -357,6 +361,7 @@ def render_markdown(value: Baseline) -> str:
         ("Availability: optional", value.availability_optional),
         ("Availability: not_available", value.availability_not_available),
         ("Availability: unknown", value.availability_unknown),
+        ("Availability: package", value.availability_package),
         ("Canonical attributes", value.attributes),
         ("Attribute categories", value.attribute_categories),
         ("SQLite tables", value.sqlite_tables),
@@ -428,7 +433,8 @@ def blocks(value: Baseline) -> dict[str, str]:
                     f"{value.configuration_availability} records: "
                     f"{value.availability_standard} `standard`, "
                     f"{value.availability_optional} `optional`, "
-                    f"{value.availability_not_available} `not_available` and "
+                    f"{value.availability_not_available} `not_available`, "
+                    f"{value.availability_package} `package` and "
                     f"{value.availability_unknown} `unknown`."
                 ),
             ]
@@ -473,7 +479,8 @@ def blocks(value: Baseline) -> dict[str, str]:
                 (
                     f"- {value.availability_standard} rekordów `standard`, "
                     f"{value.availability_optional} `optional`, "
-                    f"{value.availability_not_available} `not_available` i "
+                    f"{value.availability_not_available} `not_available`, "
+                    f"{value.availability_package} `package` i "
                     f"{value.availability_unknown} `unknown`,"
                 ),
                 (
