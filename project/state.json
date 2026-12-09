@@ -42,7 +42,8 @@
       "pull_request": 1033,
       "package_commit_sha": "709f87a73fe6014c05479ae525cfbd7aab11353d",
       "completed_on": "2026-12-10",
-      "availability_records_added": 682
+      "availability_records_added": 682,
+      "report_path": "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json"
     }
   },
   "next_package": {
