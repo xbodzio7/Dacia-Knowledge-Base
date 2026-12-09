@@ -8,7 +8,7 @@
 - Default branch: `main`
 - Source of truth: repository
 - Main SHA tracking: dynamic
-- State updated: 2026-12-09
+- State updated: 2026-12-10
 
 ## Phase
 
@@ -36,15 +36,15 @@
 
 ## Current package
 
-**Sandero Stepway Page 20 Exterior Dimension Semantic Crosswalk and Import** — `complete`
+**Striker MY26 Equipment Availability Matrix — Pages 3–5** — `complete`
 
-Import only page-20 exterior dimensions absent from current master data for the five exact source-linked Eco-G 120 configurations, reuse existing observations, and preserve unresolved width semantics.
+Import source-backed equipment availability for 11 exact Striker MY26 configurations from the official 2026-11-02 Polish cennik, using grade summaries, the detailed matrix and explicit named package compositions; preserve the undefined P marker and unsupported applicability boundaries.
 
 ## Next package
 
-**Striker MY26 Equipment Availability Matrix — Pages 3–5** — `active`
+**Spring MY26 Dimension Diagram and DC 40 kW Package Marker Review** — `planned`
 
-Import source-backed equipment availability for 11 exact Striker MY26 configurations from the official 2026-11-02 Polish cennik, using the grade summaries, detailed matrix and explicit named package compositions; preserve the undefined P marker and all unsupported applicability boundaries.
+Review the archived official Spring MY26 cennik and dimension diagram for source-backed dimensions and the unresolved DC 40 kW package marker; import only exact, unambiguous values and preserve unresolved marker semantics.
 
 ## Autonomy
 
