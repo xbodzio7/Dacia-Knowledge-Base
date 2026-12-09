@@ -1,5 +1,4 @@
 {
-  "schema_version": 1,
   "package_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
   "report_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
   "model": "Striker",
@@ -30,13 +29,6 @@
     "optional": "Printed optional marker (o), consistent with the cennik option matrix.",
     "package": "Feature is explicitly listed as a component of a named priced package; this does not assert standalone availability."
   },
-  "findings": [
-    "Pages 3 and 4 provide grade-specific equipment summaries and a detailed equipment matrix; grade-level entries are expanded only to the 11 exact source-linked configurations.",
-    "Page 4 HDC applicability is restricted to the exact 4x4 configurations where the source says 'w wersji 4x4'; the unqualified Extreme standard marker is preserved.",
-    "Passenger-seat height adjustment is limited to Extreme/Journey Hybrid 155 because the source explicitly excludes 48 V models.",
-    "Page 5 package descriptions support package-only mappings for Winter/Winter Plus, Techno/Techno 2 and City/City 2 components. No package component is promoted to standard.",
-    "The literal P marker for heated washer nozzles/windscreen remains unresolved and is not imported."
-  ],
   "master_data_changed": true,
   "tests_run": true,
   "exclusions": [
@@ -111,10 +103,26 @@
     "cross_traffic_alert"
   ],
   "report_metadata": {
-    "generated_at": "2026-12-09",
-    "status": "completed",
-    "completed_on": "2026-12-10",
-    "pull_request": 1032,
-    "merge_commit_sha": "709f87a73fe6014c05479ae525cfbd7aab11353d"
-  }
+    "schema_version": 1,
+    "report_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
+    "generated_at": "2026-12-10T00:00:00Z",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "base_commit_sha": "709f87a73fe6014c05479ae525cfbd7aab11353d",
+    "input_files": [
+      {
+        "path": "PDF/Cenniki/striker-price.pdf",
+        "git_blob_sha": "6bd425b2a53c50f6ba11fd5cecd5324b289c1c05",
+        "sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35"
+      }
+    ],
+    "scope": "Completed Striker MY26 Polish cennik equipment availability import: 682 dated observations across 62 canonical boolean attributes and 11 exact configurations, limited to printed pages 3–5; unresolved P marker remains excluded.",
+    "status": "historical"
+  },
+  "findings_summary": [
+    "Pages 3 and 4 provide grade-specific equipment summaries and a detailed equipment matrix; grade-level entries are expanded only to the 11 exact source-linked configurations.",
+    "Page 4 HDC applicability is restricted to the exact 4x4 configurations where the source says 'w wersji 4x4'; the unqualified Extreme standard marker is preserved.",
+    "Passenger-seat height adjustment is limited to Extreme/Journey Hybrid 155 because the source explicitly excludes 48 V models.",
+    "Page 5 package descriptions support package-only mappings for Winter/Winter Plus, Techno/Techno 2 and City/City 2 components. No package component is promoted to standard.",
+    "The literal P marker for heated washer nozzles/windscreen remains unresolved and is not imported."
+  ]
 }
