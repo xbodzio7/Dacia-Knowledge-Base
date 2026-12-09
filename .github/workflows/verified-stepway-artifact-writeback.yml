@@ -179,6 +179,11 @@ jobs:
           print("All 10 manifest entries verified; artifact provenance and master CSV input hashes match.")
           PY
 
+      - name: Install PDF text extraction dependency required by source verification
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends poppler-utils
+
       - name: Apply only master data and dependent missing-data report
         shell: bash
         run: |
