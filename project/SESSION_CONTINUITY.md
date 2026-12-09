@@ -1512,3 +1512,11 @@ The prior session failed to append this verified merge result and reconcile stal
 Resume the canonical Stepway full-brochure source-to-master reconciliation. Reuse the registered 21-page brochure, 706-candidate inventory and existing page-17–20 reports/imports; exclude the 15 already imported page-20 observations and do not repeat page-17–19 reviews. Preserve the page-13/page-18 roof-rail conflict and unresolved 1853 mm width/mirror-state question. Recheck live specs/master and use the canonical ID allocator; never force stale IDs 8985–8999.
 
 **Standing execution constraints:** GitHub-first; no local sync, Git Bash, terminal, Work/Codex or TinyFish; do not change main protection; all six required checks on the exact current head remain mandatory before any merge.
+
+
+## 2026-12-09 — GitHub-first execution constraints
+
+- TinyFish and all paid browser automation are prohibited for this project; never request payment or credits.
+- Continue through direct GitHub API and GitHub Actions tools. Do not require a local clone, terminal, or Work mode.
+- Reuse existing PDF extractions and reviewed evidence; only repeat processing when provenance or freshness checks show it is necessary.
+- When a workflow needs user input, minimize it to the smallest possible identifier and avoid long SHA/artifact-ID copy-paste wherever the workflow can retrieve and validate those values itself.
