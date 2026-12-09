@@ -684,3 +684,7 @@ PR #1025 is synchronized with live main by merge commit `5c72230450d153324a8f0eb
 ## Verified Stepway artifact write-back — run 48308391131
 
 The allowlisted page-17/page-19 master CSV outputs and dependent missing-data report were copied from the independently checksum-verified Actions artifact 16287266801 by the protected write-back workflow. Project state and generated documentation were regenerated on this PR branch. The Stepway residual visual/semantic report and Dacia MY26 residual coverage report remain separate review/defer gates; this write-back does not close them.
+
+## 2026-12-09 — PR #1025 reporting-test baseline correction
+
+PR #1025 contains the verified page-17/page-19 write-back (15 technical values and 10 historical availability records; master totals 23,545 / 8,998 / 10,409). The first exact-head Quality run after write-back exposed stale hard-coded reporting expectations in four tests. Those expected values have been refreshed from generated Sandero manual and Stepway automatic reporting artifacts, plus current cross-model and Duster report outputs. Latest PR head: 34b105848a6480a84d9d6fc08c71e2aaa6fd6d7e; base: 6c77e71a6f65c056a7a564c31f5b5684b958a598. PR remains Draft. GitHub API content commits did not trigger fresh pull-request checks; manually dispatch the Quality and Repository Baselines workflows on the PR branch, then confirm all six required checks pass on this exact head. Do not repeat PDF extraction or data import. The four downstream needs_review report consumers remain close-out gates.
