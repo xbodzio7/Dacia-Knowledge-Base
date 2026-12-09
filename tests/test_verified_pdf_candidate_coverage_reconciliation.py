@@ -364,9 +364,9 @@ class CoverageReconciliationRepositoryTests(unittest.TestCase):
             self.payload["summary"]["coverage_status_counts"],
             {
                 "already_covered": 129,
-                "ambiguous": 116,
+                "ambiguous": 117,
                 "explicit_non_import": 195,
-                "unresolved": 1143,
+                "unresolved": 1142,
             },
         )
         candidate_ids = [item["candidate_id"] for item in self.payload["candidates"]]
@@ -395,9 +395,20 @@ class CoverageReconciliationRepositoryTests(unittest.TestCase):
             ("candidates", "1468", "evidence_signatures", "0", "records", "length"): (5, 13),
             ("candidates", "1478", "evidence_signatures", "0", "record_count"): (6, 12),
             ("candidates", "1478", "evidence_signatures", "0", "records", "length"): (6, 12),
-            ("summary", "active_evidence_record_counts", "configuration_attribute_availability"): (5906, 7018),
+            ("candidates", "1552", "classification_basis"): ("no_conservative_exact_evidence_match", "multiple_existing_evidence_signatures"),
+            ("candidates", "1552", "coverage_status"): ("unresolved", "ambiguous"),
+            ("candidates", "1552", "evidence_signatures", "length"): (0, 2),
+            ("domain_status_counts", "equipment_matrix", "ambiguous"): (54, 55),
+            ("domain_status_counts", "equipment_matrix", "unresolved"): (835, 834),
+            ("groups", "7", "coverage_status_counts", "ambiguous"): (1, 2),
+            ("groups", "7", "coverage_status_counts", "unresolved"): (167, 166),
+            ("source_status_counts", "src_pl_sandero_stepway_brochure_20260202", "ambiguous"): (5, 6),
+            ("source_status_counts", "src_pl_sandero_stepway_brochure_20260202", "unresolved"): (216, 215),
+            ("summary", "coverage_status_counts", "ambiguous"): (116, 117),
+            ("summary", "coverage_status_counts", "unresolved"): (1143, 1142),
+            ("summary", "active_evidence_record_counts", "configuration_attribute_availability"): (5906, 7028),
             ("summary", "active_evidence_record_counts", "configuration_attribute_value_ranges"): (316, 396),
-            ("summary", "active_evidence_record_counts", "configuration_attribute_values"): (3490, 4686),
+            ("summary", "active_evidence_record_counts", "configuration_attribute_values"): (3490, 4701),
         }
         actual_growth = {
             path: (committed, current) for path, committed, current in differences
