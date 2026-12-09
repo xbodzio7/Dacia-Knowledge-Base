@@ -699,3 +699,12 @@ PR #1025 contains the verified page-17/page-19 write-back (15 technical values a
 - GitHub Actions runs are not automatically triggered by the GitHub integration's API commits. Do not claim validation success or merge. User must run Quality and Repository Baselines on branch `data/stepway-page17-19-imports-20261208` after this latest change; then inspect all six required checks on the latest head. Keep PR #1025 Draft until green.
 - PR #1029 (dispatch-after-writeback automation) is still Draft and its initial Quality/Repository Baselines checks failed; do not merge or rely on it yet.
 - Next: verify current-head checks, then return to the requested bulk missing-data inventory and source-first import. Do not repeat PDF pages 17/19.
+
+
+## PR #1025 post-merge state — 2026-12-09
+
+PR #1025 is merged as `013c3d2b889501795f65c8a4d767844221b170f1` after all six required checks passed on exact head `d42aa0bb40684ca6c8ea59775e7726837a90acf6`. The package imported 15 page-17 technical observations (IDs 9015–9029) and 10 page-19 historical availability records (IDs 10400–10409). Verified canonical totals remain 23,545 master rows, 8,998 configuration values and 10,409 availability records. No duplicates, unsupported inferences, or branch-protection changes.
+
+The two wider `needs_review` consumers were explicitly deferred, not declared resolved: Stepway residual visual/semantic/entity mapping belongs to the planned full-brochure reconciliation package; Dacia MY26 cennik semantic revalidation belongs to a later cross-model cennik cycle. Reuse existing source extraction and evidence. Do not repeat pages 17–19 or the completed page-20 import. See the latest PR #1025 post-merge checkpoint in `SESSION_CONTINUITY.md`.
+
+Canonical `project/state.json` still names `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` as the planned next package. Its unresolved boundaries include colour mapping, accessory identity/fitment, roof-rail and Media Nav Live cross-page conflicts, and the 1853 mm mirror-state question. The current missing-data report has 87 technical and 12 equipment missing slots but zero eligible candidates after source-exhaustion review; do not infer missing values. A separate residual prioritization report ranks Bigster brochure page 20 (23 ambiguous candidates) as the highest-priority later review package.
