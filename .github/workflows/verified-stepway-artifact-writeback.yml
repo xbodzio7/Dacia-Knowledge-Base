@@ -29,7 +29,7 @@ on:
         type: string
 
 permissions:
-  actions: read
+  actions: write
   contents: write
   pull-requests: read
 
@@ -233,3 +233,35 @@ jobs:
           git -c user.name="DKB Verified Artifact Write-back" -c user.email="dkb-writeback@users.noreply.github.com" commit -m "data: apply verified Stepway brochure import artifact"
           git push origin HEAD
           echo "Write-back commit: $(git rev-parse HEAD)"
+
+      - name: Trigger required checks for the exact written-back PR head
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
+        env:
+          PR_NUMBER: ${{ inputs.pr_number }}
+          EXPECTED_BRANCH: ${{ steps.verify.outputs.branch }}
+        with:
+          script: |
+            const number = Number(process.env.PR_NUMBER);
+            const branch = process.env.EXPECTED_BRANCH;
+            const { data: pr } = await github.rest.pulls.get({
+              owner: context.repo.owner, repo: context.repo.repo, pull_number: number
+            });
+            const { data: ref } = await github.rest.git.getRef({
+              owner: context.repo.owner, repo: context.repo.repo, ref: `heads/${branch}`
+            });
+            const expectedRepo = `${context.repo.owner}/${context.repo.repo}`.toLowerCase();
+            if (!Number.isSafeInteger(number) || number < 1 ||
+                pr.state !== "open" || pr.base.ref !== "main" ||
+                !pr.head.repo || pr.head.repo.full_name.toLowerCase() !== expectedRepo ||
+                pr.head.ref !== branch || pr.head.sha !== ref.object.sha) {
+              throw new Error("Refusing to dispatch checks: PR branch/head identity changed after write-back.");
+            }
+            for (const workflow_id of ["quality.yml", "repository-baselines.yml"]) {
+              await github.rest.actions.createWorkflowDispatch({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                workflow_id,
+                ref: branch
+              });
+              core.notice(`Dispatched ${workflow_id} for PR #${number}, exact head ${pr.head.sha}.`);
+            }
