@@ -15,14 +15,14 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2058,
+    "tests": 2065,
     "csv_files": 48,
-    "rows": 23545,
+    "rows": 24227,
     "configuration_values": 8998,
     "configuration_import_specs": 245,
     "configuration_value_ranges": 472,
     "configuration_range_import_specs": 28,
-    "availability_records": 10409,
+    "availability_records": 11091,
     "attributes": 417,
     "attribute_categories": 30
   },
@@ -46,52 +46,53 @@
     }
   },
   "next_package": {
-    "package_id": "sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001",
-    "kind": "source_brochure_assimilation",
-    "name": "Sandero Stepway Remaining Brochure Source-to-Master Reconciliation",
-    "status": "planned",
-    "goal": "Complete classification of non-page-20 residual facts from the 21-page brochure, reuse existing page-17-19 reviews, preserve the page-13/page-18 roof-rail conflict, and import only verified unsuperseded gaps.",
-    "source_code": "src_pl_sandero_stepway_brochure_20260202",
-    "source_path": "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
-    "page_count": 21,
-    "report_id": "sandero_stepway_full_brochure_source_to_master_reconciliation_20261126",
+    "package_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
+    "kind": "source_price_list_assimilation",
+    "name": "Striker MY26 Equipment Availability Matrix — Pages 3–5",
+    "status": "active",
+    "goal": "Import source-backed equipment availability for 11 exact Striker MY26 configurations from the official 2026-11-02 Polish cennik, using the grade summaries, detailed matrix and explicit named package compositions; preserve the undefined P marker and all unsupported applicability boundaries.",
+    "report_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
+    "report_path": "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json",
+    "source_code": "src_pl_striker_price_my26_20261102",
+    "source_paths": [
+      "PDF/Cenniki/striker-price.pdf"
+    ],
+    "page_count": 8,
     "selection_evidence": {
       "reviewed_report_ids": [
-        "sandero_stepway_full_brochure_inventory_review_20261126",
-        "sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126"
+        "striker_my26_technical_data_review_20261124_001",
+        "striker_my26_priced_options_packages_matrix_20261124_001",
+        "striker_my26_matrix_marker_semantics_correction_20261124_001"
       ],
       "reviewed_evidence_paths": [
-        "data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json",
-        "data/reporting/sandero_stepway_page17_max_power_rpm_import_closure_20261104.json",
-        "data/reporting/sandero_stepway_technical_page17_ambiguity_review.json",
-        "data/reporting/sandero_stepway_equipment_page18_ambiguity_review.json",
-        "data/reporting/sandero_stepway_equipment_page18_unresolved_review_chunk1.json",
-        "data/reporting/sandero_stepway_equipment_page18_unresolved_review_chunk2.json",
-        "data/reporting/sandero_stepway_equipment_page18_unresolved_review_chunk3.json",
-        "data/reporting/sandero_stepway_equipment_page19_unresolved_review_chunk1.json",
-        "data/reporting/sandero_stepway_equipment_page19_unresolved_review_chunk2.json",
-        "data/reporting/sandero_stepway_brochure_cargo_import.json",
-        "data/reporting/sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126.json"
+        "data/reporting/striker_my26_technical_data_review_20261124_001.json",
+        "data/reporting/striker_my26_priced_options_packages_matrix_20261124_001.json",
+        "data/reporting/striker_my26_matrix_marker_semantics_correction_20261124_001.json",
+        "data/imports/striker_commercial_items_20261102.csv",
+        "data/imports/striker_commercial_item_configurations_20261102.csv"
       ],
-      "residual_scope": "Reconcile remaining non-page-20 facts on pages 1-16 and 21, reuse page-17 to page-19 evidence, resolve or explicitly preserve the page-13/page-18 roof-rail discrepancy, and inspect the 1853 mm page-20 width semantics. The 15 imported page-20 observations and all reused facts are excluded from duplicate work.",
+      "residual_scope": "The prior Striker packages already imported 11 catalogue prices, 423 technical scalar observations, 21 bounded ranges and 121 priced option/package mappings. This package is limited to 62 canonical boolean equipment attributes from printed pages 3–5 across the same 11 exact configurations, producing 682 dated availability observations. The undefined P marker remains excluded.",
       "scope_resolutions": [
         {
-          "report_id": "sandero_stepway_full_brochure_inventory_review_20261126",
-          "overlap_basis": "Sandero Stepway source-page inventory overlaps the Sandero Stepway model family.",
-          "excluded_scope": "Page-20 dimensions and cargo are already reconciled separately; pages 17-19 are reused from prior reports and not repeated.",
-          "residual_scope": "Remaining source pages and unresolved facts only; no repeated page-20 import."
+          "report_id": "striker_my26_technical_data_review_20261124_001",
+          "overlap_basis": "Striker technical review covers the same model and the same archived cennik, but only printed pages 6–7 and technical scalar/range observations.",
+          "excluded_scope": "All 423 existing scalar observations, 21 bounded ranges, page-6 CO2/mass/boot/tyre semantic deferrals and page-7 dimension review remain unchanged.",
+          "residual_scope": "Printed pages 3–5 only: grade equipment summaries, the page-4 equipment matrix and explicit named package components; no technical values are repeated."
         },
         {
-          "report_id": "sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126",
-          "overlap_basis": "Sandero Stepway page-20 dimension import concerns the same Sandero Stepway model family.",
-          "excluded_scope": "Page-20 imported dimensions, reused measurements and the explicit width conflict review are excluded from new imports.",
-          "residual_scope": "Remaining pages 1-16 and 21 plus cross-page equipment/paint residuals; preserve page-13/page-18 conflict."
+          "report_id": "striker_my26_priced_options_packages_matrix_20261124_001",
+          "overlap_basis": "Striker priced options report covers the same model and page 5 commercial matrix, with 11 commercial items and 121 configuration mappings.",
+          "excluded_scope": "All existing item prices, option/package commercial mappings and 11 commercial item records are reused without duplication.",
+          "residual_scope": "Only equipment-attribute availability for explicitly named components of the existing packages is added, alongside direct page-3/4 grade equipment cells; commercial items and prices are not recreated."
+        },
+        {
+          "report_id": "striker_my26_matrix_marker_semantics_correction_20261124_001",
+          "overlap_basis": "Striker marker correction covers the same model and page-5 P marker and named package descriptions.",
+          "excluded_scope": "The Project Owner's D-035 P interpretation and the unresolved source meaning of P remain untouched; named package composition evidence is reused.",
+          "residual_scope": "Map only the explicit named package components and the direct page-3/4 equipment matrix to existing canonical boolean attributes; do not infer any meaning for P."
         }
       ]
-    },
-    "source_paths": [
-      "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf"
-    ]
+    }
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -168,12 +169,12 @@
     "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
-  "next_package_selection": "Sandero Stepway Remaining Brochure Source-to-Master Reconciliation",
-  "rationale": "The page-20 dimension package is complete. The remaining source-wide Stepway brochure reconciliation is the next distinct scope, with existing page-17-19 reports reused and all page-20 work excluded from repetition.",
+  "next_package_selection": "Striker MY26 cennik pages 3–5 equipment availability matrix import",
+  "rationale": "The previously planned Stepway full-brochure reconciliation was completed in PR #1018 and subsequent page-17/19 records were merged in PR #1025. Striker was explicitly approved by the Project Owner and its official cennik, 11 exact configurations, price history, technical observations and commercial package mappings are already registered. Its equipment availability table is the remaining high-value source-backed data gap: 62 existing canonical boolean attributes can be mapped to the 11 exact configurations without creating new attributes or repeating prior imports.",
   "package_replanning": {
-    "from_package_id": "sandero_stepway_full_brochure_inventory_and_source_to_master_reconciliation_20261126_001",
-    "to_package_id": "sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126",
-    "reason": "The complete page inventory and exact current-master crosswalk narrowed the next actionable page-20 scope to three missing exterior attributes. Other dimensions were already represented, and the width label remains semantically unresolved; the rest of the brochure is retained as the next source-wide reconciliation package.",
-    "decision_ref": "data/reporting/sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126.json"
+    "from_package_id": "sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001",
+    "to_package_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
+    "reason": "The Stepway remaining brochure package has already been completed and merged in PR #1018; PR #1025 separately closed the verified page-17/19 records. Replan to the explicitly approved Striker source, where prior price/technical/commercial imports are complete but the page-3/4 equipment matrix has no availability rows.",
+    "decision_ref": "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json"
   }
 }
