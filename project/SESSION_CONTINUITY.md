@@ -1587,3 +1587,7 @@ Next: wait for all six required checks on PR #1026, then the repository owner mu
 - Obtain a fresh successful read-only Stepway runner artifact for current PR #1025 head and live main, then use the guarded exact-byte write-back workflow, independently verify all allowlisted outputs, regenerate canonical state/docs, and reconcile the two downstream `needs_review` reports before marking the PR ready.
 - The connected GitHub toolset in this session exposes no workflow-dispatch action. Do not claim that a fresh runner or write-back was dispatched. If a manual trigger is unavoidable, the runner requires only PR number `1025`; the current write-back workflow still requires six inputs and should not be run with stale identifiers.
 - Keep PR #1025 Draft until verified write-back and report dispositions are complete. Do not merge solely because the synchronization checks passed.
+
+## Verified Stepway artifact write-back — PR #1025
+
+The protected write-back workflow transferred only the two master CSVs and three dependent missing-data report files from the exact validated artifact. All ten manifest entries and metadata input hashes were checked before the transfer. Canonical project-state and documentation generators were rerun on this branch. Downstream  reports remain open until explicitly reconciled or deferred.

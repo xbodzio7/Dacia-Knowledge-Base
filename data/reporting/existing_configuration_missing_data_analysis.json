@@ -6,11 +6,11 @@
     "active_configuration_count": 84,
     "completeness_scope_count": 24,
     "scoped_configuration_count": 91,
-    "missing_technical_count": 97,
+    "missing_technical_count": 87,
     "missing_equipment_count": 12,
     "classified_not_applicable_count": 0,
-    "candidate_count": 7,
-    "exhausted_source_candidate_count": 7,
+    "candidate_count": 9,
+    "exhausted_source_candidate_count": 9,
     "eligible_candidate_count": 0
   },
   "configurations": [
@@ -228,13 +228,8 @@
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "scope_file": "configuration_completeness.json",
       "expected_technical": 60,
-      "missing_technical": 4,
+      "missing_technical": 2,
       "missing_technical_slots": [
-        {
-          "attribute_code": "front_track",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "lpg",
@@ -243,11 +238,6 @@
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "rear_track",
-          "fuel_type_code": "",
           "gear_number": ""
         }
       ],
@@ -262,13 +252,8 @@
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "scope_file": "configuration_completeness.json",
       "expected_technical": 60,
-      "missing_technical": 4,
+      "missing_technical": 2,
       "missing_technical_slots": [
-        {
-          "attribute_code": "front_track",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "lpg",
@@ -277,11 +262,6 @@
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "rear_track",
-          "fuel_type_code": "",
           "gear_number": ""
         }
       ],
@@ -298,13 +278,8 @@
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "scope_file": "configuration_completeness.json",
       "expected_technical": 60,
-      "missing_technical": 4,
+      "missing_technical": 2,
       "missing_technical_slots": [
-        {
-          "attribute_code": "front_track",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "lpg",
@@ -313,11 +288,6 @@
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "rear_track",
-          "fuel_type_code": "",
           "gear_number": ""
         }
       ],
@@ -332,13 +302,8 @@
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "scope_file": "configuration_completeness.json",
       "expected_technical": 60,
-      "missing_technical": 4,
+      "missing_technical": 2,
       "missing_technical_slots": [
-        {
-          "attribute_code": "front_track",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "lpg",
@@ -347,11 +312,6 @@
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "rear_track",
-          "fuel_type_code": "",
           "gear_number": ""
         }
       ],
@@ -368,13 +328,8 @@
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "scope_file": "configuration_completeness.json",
       "expected_technical": 60,
-      "missing_technical": 4,
+      "missing_technical": 2,
       "missing_technical_slots": [
-        {
-          "attribute_code": "front_track",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "lpg",
@@ -383,11 +338,6 @@
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "rear_track",
-          "fuel_type_code": "",
           "gear_number": ""
         }
       ],
@@ -1355,9 +1305,25 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_expression_ecog120_mt_20260626",
       "scope_file": "sandero_ecog120_manual_completeness.json",
-      "expected_technical": 60,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
+      "expected_technical": 63,
+      "missing_technical": 3,
+      "missing_technical_slots": [
+        {
+          "attribute_code": "speaker_count",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "usb_ports_count",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "youclip_mount_points",
+          "fuel_type_code": "",
+          "gear_number": ""
+        }
+      ],
       "expected_equipment": 69,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1368,9 +1334,25 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_journey_ecog120_mt_20260626",
       "scope_file": "sandero_ecog120_manual_completeness.json",
-      "expected_technical": 60,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
+      "expected_technical": 63,
+      "missing_technical": 3,
+      "missing_technical_slots": [
+        {
+          "attribute_code": "speaker_count",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "usb_ports_count",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "youclip_mount_points",
+          "fuel_type_code": "",
+          "gear_number": ""
+        }
+      ],
       "expected_equipment": 69,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1381,14 +1363,9 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "scope_file": "sandero_ecog120_manual_completeness.json",
-      "expected_technical": 60,
-      "missing_technical": 4,
+      "expected_technical": 63,
+      "missing_technical": 2,
       "missing_technical_slots": [
-        {
-          "attribute_code": "front_track",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "lpg",
@@ -1397,11 +1374,6 @@
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "rear_track",
-          "fuel_type_code": "",
           "gear_number": ""
         }
       ],
@@ -1415,14 +1387,9 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "scope_file": "sandero_ecog120_manual_completeness.json",
-      "expected_technical": 60,
-      "missing_technical": 4,
+      "expected_technical": 63,
+      "missing_technical": 2,
       "missing_technical_slots": [
-        {
-          "attribute_code": "front_track",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "lpg",
@@ -1431,11 +1398,6 @@
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "rear_track",
-          "fuel_type_code": "",
           "gear_number": ""
         }
       ],
@@ -1449,14 +1411,9 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "scope_file": "sandero_ecog120_manual_completeness.json",
-      "expected_technical": 60,
-      "missing_technical": 4,
+      "expected_technical": 63,
+      "missing_technical": 2,
       "missing_technical_slots": [
-        {
-          "attribute_code": "front_track",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "lpg",
@@ -1465,11 +1422,6 @@
         {
           "attribute_code": "max_power_rpm",
           "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "rear_track",
-          "fuel_type_code": "",
           "gear_number": ""
         }
       ],
@@ -1483,7 +1435,7 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "scope_file": "sandero_stepway_ecog120_automatic_completeness.json",
-      "expected_technical": 58,
+      "expected_technical": 63,
       "missing_technical": 4,
       "missing_technical_slots": [
         {
@@ -1519,7 +1471,7 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "scope_file": "sandero_stepway_ecog120_automatic_completeness.json",
-      "expected_technical": 58,
+      "expected_technical": 63,
       "missing_technical": 4,
       "missing_technical_slots": [
         {
@@ -1744,9 +1696,9 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "configuration_count": 2,
-      "missing_technical": 8,
+      "missing_technical": 6,
       "missing_equipment": 2,
-      "weighted_impact": 26,
+      "weighted_impact": 20,
       "selection_status": "source_exhausted_not_stated",
       "source_review_path": "sandero_stepway_expression_auto_source_gap_review.json"
     },
@@ -1754,9 +1706,9 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "configuration_count": 2,
-      "missing_technical": 8,
+      "missing_technical": 6,
       "missing_equipment": 2,
-      "weighted_impact": 26,
+      "weighted_impact": 20,
       "selection_status": "source_exhausted_not_stated",
       "source_review_path": "sandero_stepway_extreme_auto_source_gap_review.json"
     },
@@ -1764,9 +1716,9 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "configuration_count": 2,
-      "missing_technical": 8,
+      "missing_technical": 4,
       "missing_equipment": 0,
-      "weighted_impact": 24,
+      "weighted_impact": 12,
       "selection_status": "source_exhausted_not_stated",
       "source_review_path": "sandero_stepway_essential_source_gap_review.json"
     },
@@ -1774,9 +1726,9 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "configuration_count": 2,
-      "missing_technical": 8,
+      "missing_technical": 4,
       "missing_equipment": 0,
-      "weighted_impact": 24,
+      "weighted_impact": 12,
       "selection_status": "source_exhausted_not_stated",
       "source_review_path": "sandero_stepway_expression_source_gap_review.json"
     },
@@ -1784,11 +1736,31 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "configuration_count": 2,
-      "missing_technical": 8,
+      "missing_technical": 4,
       "missing_equipment": 0,
-      "weighted_impact": 24,
+      "weighted_impact": 12,
       "selection_status": "source_exhausted_not_stated",
       "source_review_path": "sandero_stepway_extreme_source_gap_review.json"
+    },
+    {
+      "model_code": "sandero",
+      "source_code": "src_pl_sandero_expression_ecog120_mt_20260626",
+      "configuration_count": 2,
+      "missing_technical": 3,
+      "missing_equipment": 0,
+      "weighted_impact": 9,
+      "selection_status": "source_exhausted_not_stated",
+      "source_review_path": "sandero_expression_source_gap_review.json"
+    },
+    {
+      "model_code": "sandero",
+      "source_code": "src_pl_sandero_journey_ecog120_mt_20260626",
+      "configuration_count": 2,
+      "missing_technical": 3,
+      "missing_equipment": 0,
+      "weighted_impact": 9,
+      "selection_status": "source_exhausted_not_stated",
+      "source_review_path": "sandero_journey_source_gap_review.json"
     }
   ],
   "selected_next_package": null

@@ -154,18 +154,18 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 <!-- dkb:documentation-baseline:session:start -->
 - 2058 testów automatycznych zakończonych powodzeniem,
 - 48 pliki CSV w `data/master`,
-- 23520 rekordów danych,
+- 23545 rekordów danych,
 - 51 relacje między tabelami,
 - 27 reguł statusów,
 - walidator repozytorium w wersji 0.10,
-- 8983 obserwacji w `configuration_attribute_values.csv`,
+- 8998 obserwacji w `configuration_attribute_values.csv`,
 - 245 wersjonowanych specyfikacji w `data/imports/configuration_values`,
 - 472 obserwacji w `configuration_attribute_value_ranges.csv`,
 - 28 wersjonowanych specyfikacji w `data/imports/configuration_value_ranges`,
-- 10399 rekordów w `configuration_attribute_availability.csv`,
-- 8382 rekordów `standard`, 704 `optional`, 1313 `not_available` i 0 `unknown`,
+- 10409 rekordów w `configuration_attribute_availability.csv`,
+- 8387 rekordów `standard`, 709 `optional`, 1313 `not_available` i 0 `unknown`,
 - 417 kanonicznych atrybutów w 30 kategoriach,
-- baza SQLite obejmująca 48 tabele i 23520 rekordów,
+- baza SQLite obejmująca 48 tabele i 23545 rekordów,
 - zgodność schematu i zawartości SQLite z plikami CSV,
 - wszystkie źródłowe pliki CSV zapisane jako UTF-8.
 <!-- dkb:documentation-baseline:session:end -->
@@ -680,3 +680,7 @@ PR #1026 is infrastructure-only and must pass all six required checks; it has no
 ## Current execution checkpoint — 2026-12-09 (PR #1025)
 
 PR #1025 is synchronized with live main by merge commit `5c72230450d153324a8f0eb03c43343b630365c6` (parents: prior PR head `a79b7618751ce9cbe47e5313d2b0f2fc911add97` and main `d03512b77ff212911f9a9fd63388441d79bc647e`). GitHub reports 10 ahead / 0 behind and mergeable. All six required checks passed on that exact head (Quality #48299176717; Repository Baselines #48299176439). PR remains Draft; no master data or canonical state changed. Reuse inventory run #48296004925/artifact #16280960458; its 706 entries are unreviewed heuristic candidates, not importable records. The older write-back artifact #16268916358 is not valid for the current PR head. Next: fresh read-only runner artifact for current head/main, guarded write-back, canonical regeneration and downstream report disposition. Workflow dispatch is not exposed by the current connected GitHub tools; never claim it was triggered. See the latest durable checkpoint in `SESSION_CONTINUITY.md`.
+
+## Verified Stepway artifact write-back — run 48308391131
+
+The allowlisted page-17/page-19 master CSV outputs and dependent missing-data report were copied from the independently checksum-verified Actions artifact 16287266801 by the protected write-back workflow. Project state and generated documentation were regenerated on this PR branch. The Stepway residual visual/semantic report and Dacia MY26 residual coverage report remain separate review/defer gates; this write-back does not close them.
