@@ -649,3 +649,29 @@ If a required write or generator cannot be run with the connected GitHub capabil
 PR #1023 (`docs: enforce transactional project state close-out`) was squash-merged. Final tested head: `2509e58f7d9908932e85bc32a9112c5cd39f5ff2`; merge commit and verified live `main`: `680da9be13b86f3dd2125fecbc233f74dd8ebf36`. All six required checks passed on that exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. Before merge GitHub reported clean mergeability and 0 commits behind. The branch protection remains enabled and unchanged.
 
 Post-merge read-back confirmed `project/state.json` remains unchanged (blob `6ad191cc7775076f960d865467b6c58e35c08f0b`), correctly, because the PR changed governance/documentation/test contract only and did not change package lifecycle or master data. Canonical next package remains `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` (planned). The detailed immediate post-merge evidence and reuse boundaries are recorded in the newest entry of `SESSION_CONTINUITY.md`. This follow-up checkpoint does not claim that a separate post-merge test/generator run occurred.
+
+
+## Active Stepway brochure reconciliation — 2026-12-08
+
+PR #1024 is merged as `c61e68bc9d7affc4fb068f7367476c531c440179`; all six required checks passed on its exact head `72ee32520ba8cb5ced39c21af511b67cfc6408d5`. The branch protection remains enabled and unchanged.
+
+The canonical Stepway full-brochure reconciliation package is now active. The 15 page-17 observations remain absent from master and have been reallocated from the stale proposed range 8985–8999 to 9015–9029. The 10 page-19 historical availability observations remain prepared, with IDs 10400–10409; five proposals concerning rear USB-C remain excluded. The shared test now reconstructs historical ID suffixes safely and checks sequential replay without modifying canonical master data.
+
+The next validation step is the approved `.github/workflows/stepway-brochure-import-runner.yml` workflow. It must be dispatched manually from `main` with the open PR number, then its one-day artifact and checksum manifest must be inspected before any allowlisted output is copied into the PR branch. No master import is claimed at this preparation stage.
+
+
+## PR #1025 — active Stepway package preparation
+
+Draft PR #1025 is open on `data/stepway-page17-19-imports-20261208`, initially based on main `c61e68bc9d7affc4fb068f7367476c531c440179`. It prepares the page-17 ID reallocation (9015–9029), repairs the historical replay tests, and activates the canonical full-brochure package. No master rows have been imported yet. The PR remains draft until the manually dispatched staging runner produces a verified artifact and its allowlisted outputs are copied into the branch. Re-read the live PR head before dispatch; do not use the initial head SHA from the PR creation response.
+
+
+## Stepway runner artifact — verified, not yet committed
+
+Run #48180326369 succeeded on immutable PR head `af655d22778e730782508157aae02645243b55ee` and exact base `c61e68bc9d7affc4fb068f7367476c531c440179`. Artifact ID `16227830031`; all nine manifest entries match. Staging verified 15 page-17 observations (9015–9029), 10 page-19 availability observations (10400–10409), six focused tests, report-impact and report-freshness checks. Staged master totals are 23,545 rows, 8,998 values, 10,409 availability records. No branch or main data changed. Keep the next package `planned` until the allowlisted artifact files are committed to the PR branch. Two downstream reports were flagged `needs_review` and must be reconciled/deferred explicitly.
+
+
+## Verified artifact transfer solution — 2026-12-09
+
+A safe exact-byte write-back path has been prepared in infrastructure PR #1026: `https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1026`. The existing Stepway runner remains read-only. After PR #1026 is merged by the repository owner, rerun the runner from `main` against the latest exact PR #1025 head and exact current main base, then manually dispatch `.github/workflows/verified-stepway-artifact-writeback.yml` from `main` with the fresh run/artifact IDs and exact SHA inputs. The write-back workflow validates PR/run/artifact identity and all manifest hashes, copies only the two master CSVs and three dependent missing-data report files, regenerates state/docs, verifies imports and report freshness, and pushes only to the validated PR branch. It does not write to `main`.
+
+PR #1026 is infrastructure-only and must pass all six required checks; it has not been merged. PR #1025 remains draft and no canonical master import is claimed. The two downstream `needs_review` reports remain separate close-out gates.

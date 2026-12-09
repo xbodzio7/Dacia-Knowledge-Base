@@ -1512,3 +1512,46 @@ The prior session failed to append this verified merge result and reconcile stal
 Resume the canonical Stepway full-brochure source-to-master reconciliation. Reuse the registered 21-page brochure, 706-candidate inventory and existing page-17–20 reports/imports; exclude the 15 already imported page-20 observations and do not repeat page-17–19 reviews. Preserve the page-13/page-18 roof-rail conflict and unresolved 1853 mm width/mirror-state question. Recheck live specs/master and use the canonical ID allocator; never force stale IDs 8985–8999.
 
 **Standing execution constraints:** GitHub-first; no local sync, Git Bash, terminal, Work/Codex or TinyFish; do not change main protection; all six required checks on the exact current head remain mandatory before any merge.
+
+
+## Verified checkpoint — 2026-12-08 (PR #1024 merged; Stepway imports prepared)
+
+**Verified main:** `c61e68bc9d7affc4fb068f7367476c531c440179`; branch protection remains enabled.
+
+- PR #1024 (post-PR #1023 continuity close-out) merged successfully as `c61e68bc9d7affc4fb068f7367476c531c440179`. Exact PR head `72ee32520ba8cb5ced39c21af511b67cfc6408d5`; all six required checks passed: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check. Before merge GitHub reported `mergeable=true`, `mergeable_state=clean`, and 0 commits behind.
+- PR #1018 is merged as `b1d62310b5c6453bc5760779fd9102ec21d321e2`. Its 15 page-8–15 scalar observations IDs 9000–9014 are already canonical; do not duplicate them. Its visual review of pages 1–16 and 21 and explicit deferrals are retained.
+- Canonical state: current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` complete; next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` is active. The recorded baseline before the pending runner is 2,058 tests, 23,520 master rows, 8,983 configuration values, 10,399 availability records and 245 active scalar import specifications.
+- Page 17: two previously prepared proposals remain unapplied and have been reallocated to IDs 9015–9024 (`injection_type`) and 9025–9029 (`minimum_kerb_weight`). Natural-key verification found no existing observations for the exact five configurations/source/date/attributes. The earlier IDs 8985–8999 are superseded and must not be forced.
+- Page 19: ten prepared historical availability observations remain unapplied, IDs 10400–10409. Five rear-USB-C proposals (10410–10414) remain excluded under the owner-unresolved component-scope decision. The Media Nav Live and alternate centre-console proposals remain deferred.
+- The approved import runner is read-only at repository level: it applies these specs only in disposable staging, refreshes the dependent missing-data report and generated state/docs, validates report impact/freshness, and uploads a short-lived artifact. It does not write to the PR branch. The current connected GitHub actions do not expose workflow dispatch, so do not claim a run occurred or copy staged data before inspecting its artifact/checksum.
+
+**Next action:** open the prepared import PR, manually dispatch the Stepway Brochure Import Runner from `main` with that PR number, inspect the artifact and checksum manifest, then copy only the exact allowlisted outputs into the PR branch. Keep the PR draft until artifact verification and all six exact-head checks pass.
+
+
+## PR #1025 opened — 2026-12-08
+
+- Draft PR: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1025
+- Branch: `data/stepway-page17-19-imports-20261208`
+- Initial PR head: `c56f1e6e635714a727dad975a5bc959c0cf4f838`; base main: `c61e68bc9d7affc4fb068f7367476c531c440179`.
+- The PR reassigns the 15 pending page-17 observations to IDs 9015–9029, fixes the historical replay fixtures, marks the Stepway package active, and records the runner boundary. No master data has been imported in this PR yet.
+- A final test assertion now accepts only two valid page-17 master states: all 15 observations absent, or all 15 present and byte-for-byte equal to the declarative proposals. Partial/conflicting imports fail.
+- **ACTION_REQUIRED:** manually dispatch the Stepway Brochure Import Runner from `main` with PR number `1025`. It must be run against the exact live PR head and exact current main base. Re-read the live PR head immediately before dispatch; the initial SHA above is superseded by this checkpoint commit. After dispatch, inspect the run, artifact, and `MANIFEST.sha256`; do not copy any output until every artifact path and checksum is verified.
+
+
+## Stepway staging artifact verified — 2026-12-08 (run #48180326369)
+
+- Workflow: https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/48180326369 — completed SUCCESS.
+- Exact validated PR head at run time: `af655d22778e730782508157aae02645243b55ee`; exact base/main: `c61e68bc9d7affc4fb068f7367476c531c440179`.
+- Artifact: `stepway-brochure-import`, artifact ID `16227830031`; uploaded archive digest recorded by Actions: `33a10eebb3c5fbd2822cc43e6b100f16668f8aa44bcb77ad66ba02f54b22ae8e`. All 9 entries in `MANIFEST.sha256` were independently verified against extracted file bytes.
+- Disposable staging result: 15 page-17 scalar observations (IDs 9015–9029) and 10 page-19 availability observations (IDs 10400–10409); 6 focused import-spec tests passed; project-state and documentation-baseline checks passed; report-impact and report-freshness checks passed. Staged totals: 23,545 master rows, 8,998 configuration values, 10,409 availability records.
+- Report impact flagged the Stepway residual visual/semantic reconciliation and the Dacia MY26 residual coverage report as `needs_review`; the existing missing-data report was refreshed. This is not a clean bill for all downstream reports; those two reports must be reviewed or explicitly deferred before package close-out.
+- No repository branch or canonical master was modified by the runner. The artifact is review-only and contains exact allowlisted files.
+- CI on the current PR head failed because `project/state.json` prematurely marked the next package `active` while the master import is not yet committed; the canonical state summary and existing package contract still expect `planned`. State has been returned to `planned` until the validated artifact outputs are committed. This preserves the state/test invariant.
+- **ACTION_REQUIRED:** the artifact outputs must be committed to the PR branch (not main), then generated state/docs and report freshness must be checked again. Do not mark the package complete or merge until all six required PR checks pass on the final head.
+
+
+## Exact-byte artifact transfer solution — 2026-12-09
+
+Infrastructure PR #1026 adds a manually dispatched, guarded write-back workflow. It requires the exact PR head/base SHAs, a successful read-only runner run and its artifact ID; verifies the artifact identity and all ten manifest entries; checks report metadata against both master CSV hashes; and writes only the two master CSVs plus the three dependent missing-data report files to the validated PR branch. State and generated documentation are regenerated there. It never writes to `main` or changes branch protection.
+
+Next: wait for all six required checks on PR #1026, then the repository owner must merge that infrastructure PR. Afterward rerun the read-only runner from `main` against the latest PR #1025 head and current main SHA, and manually dispatch the write-back workflow using the fresh run/artifact IDs and exact SHA inputs. Keep PR #1025 draft; resolve or explicitly defer both downstream `needs_review` reports before package close-out. No master import has yet been committed.
