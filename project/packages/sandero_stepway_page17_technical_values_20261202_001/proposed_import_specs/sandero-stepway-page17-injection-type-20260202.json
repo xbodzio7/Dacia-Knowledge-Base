@@ -1,7 +1,7 @@
 {
   "version": 1,
   "kind": "configuration_attribute_values",
-  "id_start": 8985,
+  "id_start": 9015,
   "attribute_code": "injection_type",
   "attribute_contract": {
     "data_type": "enum",

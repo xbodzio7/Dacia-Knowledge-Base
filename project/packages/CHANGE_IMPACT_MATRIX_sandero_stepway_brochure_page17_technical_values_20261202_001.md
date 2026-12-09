@@ -87,3 +87,15 @@ The first run also showed the initial standalone pytest-style package test was n
 - Initial failing PR Repository Baselines run: #46984852195.
 - Corrective branch head after this matrix update: pending final push/check.
 - Re-run results: pending. Do not merge until all six required checks pass on the exact final head.
+
+
+## Historical ID reallocation — 2026-12-08
+
+The original proposed IDs 8985–8999 are superseded. Subsequent merged Stepway page-20 and page-8–15 imports occupy those earlier slots; the current master ends at ID 9014. A fresh natural-key check on the five exact source-linked Eco-G 120 configurations found all 15 page-17 observations still absent. The canonical contiguous allocation is therefore:
+
+- `injection_type`: IDs 9015–9024 (10 observations; petrol/direct injection and LPG/port injection across the five source-linked configurations)
+- `minimum_kerb_weight`: IDs 9025–9029 (5 observations; 1194 kg manual, 1222 kg automatic)
+
+No source value, configuration scope, observation date or enum mapping changed. The shared unittest contract now reconstructs the historical pre-page-17 state by retaining the already imported 9000–9014 records and removing only the 9015+ suffix before replay. It also reconstructs the pre-page-19 availability state by removing the 10400+ suffix, preventing later imports from making historical replay brittle.
+
+The approved Stepway import runner applies both page-17 specifications and the prepared page-19 availability specification in disposable staging. Its artifact remains review-only; no master rows are represented as applied until the allowlisted artifact outputs are copied into this PR branch and verified.

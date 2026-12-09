@@ -1,7 +1,7 @@
 {
   "version": 1,
   "kind": "configuration_attribute_values",
-  "id_start": 8995,
+  "id_start": 9025,
   "attribute_code": "minimum_kerb_weight",
   "attribute_contract": {
     "data_type": "integer",

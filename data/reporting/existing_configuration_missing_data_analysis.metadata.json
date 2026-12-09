@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "report_id": "existing_configuration_missing_data_analysis",
-  "generated_at": "2026-11-28T19:10:00+00:00",
+  "generated_at": "2026-12-09T13:06:18+00:00",
   "repository": "xbodzio7/Dacia-Knowledge-Base",
-  "base_commit_sha": "2fa829d105b92fbd9b47de3c403f313507ee03ac",
+  "base_commit_sha": "4620fdad43e16f82bcf869c8982d84fc093e3a1e",
   "input_files": [
     {
       "path": "data/master/configuration_attribute_availability.csv",
-      "git_blob_sha": "752b526c4788055011c8cfafa81631417dfe4eb1",
-      "sha256": "211fa666d20881cf896ac45bdc9bc48ce2c32cda1cd05671d1e06d87d1c5c032"
+      "git_blob_sha": "433d2706b09e303c3dd028a4cbf5e11415a7b058",
+      "sha256": "b30aa231163ab57015d86e7703437d91573a40419b9c8c3ab727b0756f8f818f"
     },
     {
       "path": "data/master/configuration_attribute_value_ranges.csv",
@@ -17,8 +17,8 @@
     },
     {
       "path": "data/master/configuration_attribute_values.csv",
-      "git_blob_sha": "836e22ddbacd21aab32e056bed3e931c1181b646",
-      "sha256": "c9616540ee11287ec7489e1a9e2653d56cd8ed44df26235abe7b97716c86a3ed"
+      "git_blob_sha": "054ac663bb02c12fe2af1237264862a6b606c337",
+      "sha256": "fab3413c1bc23070277759e354e3a0e734c0e4060efb5df41ab1bb565ac0e014"
     },
     {
       "path": "data/master/configurations.csv",
@@ -62,8 +62,8 @@
     },
     {
       "path": "data/reporting/configuration_completeness.json",
-      "git_blob_sha": "efd126e82ace9534e9a79c74ed686ad7b66343e6",
-      "sha256": "8302d2cd94b9144c6aef765cccdf78bfd67d9ab7c0ff0dc274fcd37fa54dec4b"
+      "git_blob_sha": "aa4e750a12a07fdde1754584af2fa2a40e2fbe5e",
+      "sha256": "4de76e1ffbe79045428e6fb3bd343440cdf39d6927cf5dd16e0e8930bc1db2ce"
     },
     {
       "path": "data/reporting/duster_ecog100_completeness.json",
@@ -137,8 +137,8 @@
     },
     {
       "path": "data/reporting/sandero_ecog120_manual_completeness.json",
-      "git_blob_sha": "fb87d3e0fe283604c5ff632cbdf50b0ecda7d642",
-      "sha256": "fb0e7fc0a9895297e9cfb90141a60cd19d38cc8e59aede06e75d2b50ad121cb7"
+      "git_blob_sha": "5c0dc82d5036432e84623725df0f512d5272067f",
+      "sha256": "fb85e3040445634b0d15a48f819473b9a06a665f667282f5ddd6620473416edc"
     },
     {
       "path": "data/reporting/sandero_expression_source_gap_review.json",
@@ -162,8 +162,8 @@
     },
     {
       "path": "data/reporting/sandero_stepway_ecog120_automatic_completeness.json",
-      "git_blob_sha": "cac215df5be229ae2399ffa9b9b5a16e914bcb7f",
-      "sha256": "2942c027abd7d68f0cc3d11cd56be6e848ffa94e855689b59d726a5dd50881a5"
+      "git_blob_sha": "8416c569e819329fa2eb12f153ea4922566f83a2",
+      "sha256": "0db31112418ad50e0682e8ba55d18614ffd97f8b5d2c34b33586f1f0a5ddbd6a"
     },
     {
       "path": "data/reporting/sandero_stepway_essential_source_gap_review.json",
@@ -222,5 +222,5 @@
     }
   ],
   "scope": "Historical completeness scopes through 2026-07-31; active configurations referenced by those scopes; source-gap review receipts",
-  "status": "needs_review"
+  "status": "current"
 }

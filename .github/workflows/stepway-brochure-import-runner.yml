@@ -97,7 +97,7 @@ jobs:
           injection_spec="project/packages/sandero_stepway_page17_technical_values_20261202_001/proposed_import_specs/sandero-stepway-page17-injection-type-20260202.json"
           mass_spec="project/packages/sandero_stepway_page17_technical_values_20261202_001/proposed_import_specs/sandero-stepway-page17-minimum-kerb-weight-20260202.json"
 
-          # IDs 8995-8999 intentionally depend on the first import's 8985-8994 rows.
+          # IDs 9025-9029 intentionally depend on the first import's 9015-9024 rows.
           python tools/dkb.py import-configuration-values --spec "$injection_spec" --apply
           python tools/dkb.py import-configuration-values --spec "$mass_spec" --apply
           python tools/import_sandero_stepway_brochure_page19_historical_availability.py --apply
