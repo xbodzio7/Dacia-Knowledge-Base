@@ -638,40 +638,6 @@
       "triage_key": "equipment|src_pl_sandero_stepway_essential_ecog120_mt_20260626|sandero_stepway_iii_essential_ecog120_manual|Infotainment|instrument_cluster_colour_7|none"
     },
     {
-      "attribute_code": "media_display_system",
-      "auto_import": false,
-      "basis": {
-        "attribute_code": "media_control_system",
-        "availability_status": "standard",
-        "observation_date": "2026-06-26",
-        "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
-        "source_page": 3,
-        "source_section": "",
-        "source_text": "system multimedialny Media Control (radio DAB, 2 głośniki, Bluetooth, 1xUSB, aplikacja DMC)",
-        "type": "availability_record"
-      },
-      "candidate_value": "",
-      "category": "Infotainment",
-      "classification": "out_of_scope",
-      "configuration_code": "sandero_stepway_iii_essential_ecog120_manual",
-      "document_date": "2026-06-26",
-      "domain": "equipment",
-      "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY essential stepway Eco-G 120 f.pdf",
-      "fuel_type_code": "",
-      "manual_source_review_required": false,
-      "reason_code": "explicit_alternative_state",
-      "review_note": "The registered source explicitly records the alternative state media_control_system.",
-      "reviewed_pages": [
-        3
-      ],
-      "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
-      "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
-      "source_page": 3,
-      "source_section": "",
-      "source_text": "system multimedialny Media Control (radio DAB, 2 głośniki, Bluetooth, 1xUSB, aplikacja DMC)",
-      "triage_key": "equipment|src_pl_sandero_stepway_essential_ecog120_mt_20260626|sandero_stepway_iii_essential_ecog120_manual|Infotainment|media_display_system|none"
-    },
-    {
       "attribute_code": "touchscreen",
       "auto_import": false,
       "basis": {
