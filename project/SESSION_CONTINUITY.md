@@ -1563,3 +1563,27 @@ Next: wait for all six required checks on PR #1026, then the repository owner mu
 - Continue through direct GitHub API and GitHub Actions tools. Do not require a local clone, terminal, or Work mode.
 - Reuse existing PDF extractions and reviewed evidence; only repeat processing when provenance or freshness checks show it is necessary.
 - When a workflow needs user input, minimize it to the smallest possible identifier and avoid long SHA/artifact-ID copy-paste wherever the workflow can retrieve and validate those values itself.
+
+
+## Latest durable checkpoint — 2026-12-09 (PR #1025 branch synchronization)
+
+**Verified repository state**
+- Current `main`: `d03512b77ff212911f9a9fd63388441d79bc647e`.
+- PR #1025 branch: `data/stepway-page17-19-imports-20261208`; current head after synchronization: `5c72230450d153324a8f0eb03c43343b630365c6`.
+- The synchronization commit is a two-parent merge of previous PR head `a79b7618751ce9cbe47e5313d2b0f2fc911add97` and current main. It carries forward PR-specific package history and applies the #1028 live-main SHA validation fixes to the Stepway runner/write-back workflows and contract test.
+- GitHub compare: 10 commits ahead / 0 behind; `mergeable=true`; PR remains Draft. No force push, no main write and no branch-protection change.
+- All six required checks passed on exact head `5c72230450d153324a8f0eb03c43343b630365c6`: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check. Quality run #48299176717 and Repository Baselines run #48299176439. Any later branch commit requires fresh exact-head checks.
+
+**Canonical package/master state**
+- `project/state.json` remains unchanged and authoritative: phase `Dacia Official Brochure Assimilation`; current package `sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126` complete; next package `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` planned.
+- Recorded baseline remains 23,520 master rows, 8,983 configuration values and 10,399 availability records. The branch synchronization and source inventory did not modify master data; do not increment counters for staged or proposed rows.
+- PR #1025 contains the corrected page-17 proposed ID ranges 9015–9029 and page-19 availability IDs 10400–10409. Rear USB-C candidates 10410–10414 remain excluded. Never restore stale IDs 8985–8999.
+
+**Reused inventory and artifact boundaries**
+- The 21-page Stepway brochure source and extraction were reused; do not rerun PDF extraction/rendering. Inventory run #48296004925 produced artifact #16280960458. The candidate ledger has 706 heuristic candidates, 440 in new scope and 266 covered by earlier reviews. All 706 remain `unreviewed_candidate`; the ledger has 6 scalar-text, 1 range-text, 10 availability-text, 240 table-row, 117 heading and 332 unclassified candidates. It creates zero approved import specs and applies zero imports. It is not a count of missing or importable master records.
+- The earlier import artifact #16268916358 from runner #48274269968 is tied to an earlier PR source head/main run. Do not write it back to current PR head #5c722 or reuse it as a fresh validation artifact.
+
+**Next action / execution boundary**
+- Obtain a fresh successful read-only Stepway runner artifact for current PR #1025 head and live main, then use the guarded exact-byte write-back workflow, independently verify all allowlisted outputs, regenerate canonical state/docs, and reconcile the two downstream `needs_review` reports before marking the PR ready.
+- The connected GitHub toolset in this session exposes no workflow-dispatch action. Do not claim that a fresh runner or write-back was dispatched. If a manual trigger is unavoidable, the runner requires only PR number `1025`; the current write-back workflow still requires six inputs and should not be run with stale identifiers.
+- Keep PR #1025 Draft until verified write-back and report dispositions are complete. Do not merge solely because the synchronization checks passed.
