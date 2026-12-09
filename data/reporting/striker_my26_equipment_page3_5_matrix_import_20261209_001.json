@@ -124,5 +124,6 @@
     "Passenger-seat height adjustment is limited to Extreme/Journey Hybrid 155 because the source explicitly excludes 48 V models.",
     "Page 5 package descriptions support package-only mappings for Winter/Winter Plus, Techno/Techno 2 and City/City 2 components. No package component is promoted to standard.",
     "The literal P marker for heated washer nozzles/windscreen remains unresolved and is not imported."
-  ]
+  ],
+  "status": "complete"
 }
