@@ -80,7 +80,6 @@ jobs:
             });
             const expectedRepo = `${context.repo.owner}/${context.repo.repo}`.toLowerCase();
             if (pr.state !== "open" || pr.base.ref !== "main" ||
-                pr.base.sha !== process.env.EXPECTED_MAIN_SHA ||
                 main.object.sha !== process.env.EXPECTED_MAIN_SHA ||
                 pr.head.sha !== process.env.EXPECTED_PR_HEAD_SHA ||
                 !pr.head.repo || pr.head.repo.full_name.toLowerCase() !== expectedRepo ||

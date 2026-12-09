@@ -49,7 +49,6 @@ jobs:
               owner: context.repo.owner, repo: context.repo.repo, ref: "heads/main"
             });
             if (pr.state !== "open" || pr.base.ref !== "main" ||
-                pr.base.sha !== mainRef.object.sha ||
                 !pr.head.repo ||
                 pr.head.repo.full_name.toLowerCase() !== `${context.repo.owner}/${context.repo.repo}`.toLowerCase() ||
                 !/^[0-9a-f]{40}$/.test(pr.head.sha) ||

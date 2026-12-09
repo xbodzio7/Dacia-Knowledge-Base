@@ -1555,3 +1555,11 @@ Resume the canonical Stepway full-brochure source-to-master reconciliation. Reus
 Infrastructure PR #1026 adds a manually dispatched, guarded write-back workflow. It requires the exact PR head/base SHAs, a successful read-only runner run and its artifact ID; verifies the artifact identity and all ten manifest entries; checks report metadata against both master CSV hashes; and writes only the two master CSVs plus the three dependent missing-data report files to the validated PR branch. State and generated documentation are regenerated there. It never writes to `main` or changes branch protection.
 
 Next: wait for all six required checks on PR #1026, then the repository owner must merge that infrastructure PR. Afterward rerun the read-only runner from `main` against the latest PR #1025 head and current main SHA, and manually dispatch the write-back workflow using the fresh run/artifact IDs and exact SHA inputs. Keep PR #1025 draft; resolve or explicitly defer both downstream `needs_review` reports before package close-out. No master import has yet been committed.
+
+
+## 2026-12-09 — GitHub-first execution constraints
+
+- TinyFish and all paid browser automation are prohibited for this project; never request payment or credits.
+- Continue through direct GitHub API and GitHub Actions tools. Do not require a local clone, terminal, or Work mode.
+- Reuse existing PDF extractions and reviewed evidence; only repeat processing when provenance or freshness checks show it is necessary.
+- When a workflow needs user input, minimize it to the smallest possible identifier and avoid long SHA/artifact-ID copy-paste wherever the workflow can retrieve and validate those values itself.
