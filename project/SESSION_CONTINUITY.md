@@ -1773,3 +1773,12 @@ PR #1040: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1040. Initial PR
 - Corrected the assertion to `first["summary"]["deferred_total"] == 0` in commit `f45207af8168b6ce06b81808f509e924230f5460`. No source data, importer behavior, or unrelated tests changed.
 - The prior exact-head Windows package job passed. Repository Baselines passed on the prior head; these are not evidence for the new head.
 - **Next action:** inspect GitHub Actions for the new exact head `f45207af8168b6ce06b81808f509e924230f5460`. Require all six branch-protection checks on that exact head and zero commits behind current `main`; only then squash-merge under the standing authorization. Do not reread PDFs or repeat extraction/imports.
+
+
+## 2026-12-10 — PR #1040 second exact-head CI diagnosis
+
+- The first repaired head `d1f5ff33d84f35f8c75de75733433488624941bf` was validated by manually dispatched Quality run `48649567180` and Repository Baselines run `48649604963`. Repository Baselines passed. Quality failed in Python 3.10, 3.13 and 3.14 on one remaining idempotency assertion: on a no-op second importer pass, the summary omits the `values_added` counter entirely rather than emitting zero. The first pass and the four target row/source assertions were reached; this is a test expectation issue.
+- Quality log also shows the unrelated package-publish negative-case tests emitting their expected simulated errors; they completed as test cases and are not the cause. Windows package workflow passed on the same head.
+- Updated the idempotency assertion to `second["summary"].get("values_added", 0) == 0` in commit `c7653ff48628cf89c0e2c0813ec322dc73362451`. This preserves the intended idempotency contract without assuming the importer emits an explicit zero counter.
+- Repository Baselines passed on the previous head, not the new one. All six required checks must be verified again on the latest exact PR head before merge.
+- **Next action:** inspect automatic PR workflow runs for the new head; if absent, dispatch Quality and Repository Baselines manually. Diagnose only new exact-head failures; no PDF rereading or re-import.
