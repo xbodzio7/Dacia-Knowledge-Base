@@ -117,32 +117,56 @@
     "input_files": [
       {
         "path": "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
+        "git_blob_sha": "88b623c214bd15bf33c75479a4fb25c094637628",
         "sha256": "800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83f79852aa6ab",
         "purpose": "Primary numeric evidence for 1853 mm on page 20."
       },
       {
         "path": "project/sources/dacia-pl-sandero-stepway-technical-comparison-mirror-width-20261210.json",
-        "sha256": "7725d4819b5a0a660009abd18632b648afc838e07412c1580bc3703ff66cd86d",
+        "git_blob_sha": "13c315815ae095c21c6c397aa426d5fdebed8f7a",
+        "sha256": "a71b009cb92866b525648d18631f691fe2de16821628632d086668d0dc83fdab",
         "purpose": "Official Dacia technical comparison; semantic clarification only."
       },
       {
         "path": "data/master/attributes.csv",
+        "git_blob_sha": "c93c9bf3571f01474069902c1f88c54eddadc28e",
+        "sha256": "7e8cdf26240b8c90f8b506dd9f14f547f0948d3f7cfae34a6cccb8776ca5ff9f",
         "purpose": "New folded-mirror attribute and clarified unfolded-mirror definition."
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
+        "git_blob_sha": "e3c88a3ff5736718f53ee3f060c5b83843f7701f",
+        "sha256": "1ebff8c6eeb2645d84351abd5d28271707a5f948d9ef7d4f89fb3005049b31b7",
         "purpose": "Five new observations and existing 1784/2012 mm values."
       },
       {
         "path": "data/master/sources.csv",
+        "git_blob_sha": "67adc7ad554aa70ce486d1da19bc18e966bb52b8",
+        "sha256": "17f503725e202440562fe7338e5ac936ff17a90f647da096e92cbd027659083c",
         "purpose": "Primary brochure and semantic source registrations."
       },
       {
         "path": "data/master/source_configurations.csv",
+        "git_blob_sha": "0da273fb28bf00429500a0b313a237ef4cf9e5c9",
+        "sha256": "eba7a59fd28167d99e3dd6bc0a70ba3ee7e2516ef4183666823508ed6a1090ad",
         "purpose": "Existing exact source-to-five-configuration links."
       }
     ],
     "scope": "Resolve Stepway brochure page-20 DIM-004 mirror-state semantics and append five exact folded-mirror width observations.",
     "status": "current"
-  }
+  },
+  "findings": [
+    {
+      "finding_id": "DIM-004",
+      "status": "resolved",
+      "severity": "info",
+      "page": 20,
+      "description": "1853 mm is the folded-mirror width; 2012 mm is the unfolded-mirror width. Five exact Stepway Eco-G 120 observations were imported.",
+      "evidence_refs": [
+        "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf#page=20",
+        "https://www.dacia.pl/samochody/sandero-stepway-crossover/porownaj.html"
+      ],
+      "last_verified_at": "2026-12-10T18:42:00+01:00"
+    }
+  ]
 }
