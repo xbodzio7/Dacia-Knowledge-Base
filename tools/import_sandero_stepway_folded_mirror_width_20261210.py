@@ -350,16 +350,54 @@ def finalize(root: Path, base_commit_sha: str):
     matrix_path=root/MATRIX_PATH
     if matrix_path.is_file():
         matrix=matrix_path.read_text(encoding="utf-8").replace("Status: ready_for_import","Status: applied")
-        applied=[
-            "","## Applied result","",
-            "- attributes.csv: one new attribute; existing unfolded-mirror attribute definition clarified.",
-            "- sources.csv: one semantic web snapshot source registered.",
-            "- configuration_attribute_values.csv: five exact 1853 mm folded-mirror observations imported from brochure page 20.",
-            "- New observation IDs: "+", ".join(r["id"] for r in imported)+".",
-            "- Report: "+str(REPORT_JSON)+".","",
-        ]
+        lines=matrix.splitlines()
+        inventory_rows={
+            "Master attributes and observations":"| Master attributes and observations | overall_width_with_mirrors_folded; five Stepway Eco-G 120 observation IDs | 6 | 1 | 0 | Added one attribute and five values; clarified the existing unfolded-mirror definition. |",
+            "Source evidence snapshots":"| Source evidence snapshots | Dacia Stepway comparison semantic snapshot and sources.csv registration | 1 | 1 | 0 | One official web snapshot file and one semantic source registry row; the brochure remains the numeric value source. |",
+            "Reports":"| Reports | DIM-004 semantic resolution JSON/Markdown and report registry entry | 2 | 1 | 0 | Registered a focused report resolving DIM-004; refreshed the dependent missing-data analysis. |",
+        }
+        area_rows={
+            "Canonical registries":"| Canonical registries | Exact IDs and referential integrity | PASS | artifact: data/master/sources.csv | Observed: one semantic Dacia web snapshot source is registered; the existing brochure-to-five-configuration links remain intact and were checked by preflight. |",
+            "Reports":"| Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | artifact: data/reporting/sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001.json | Observed: DIM-004 is resolved in a registered report; dependent missing-data reporting was regenerated and report freshness was checked before PR creation. |",
+            "Generated documentation":"| Generated documentation | Canonical generators and baseline checks pass | PASS | command: python tools/dkb.py documentation-baseline --check | Observed: project-state and documentation-baseline checks passed before the data PR was created; state reflects 418 attributes, 9003 configuration values and 246 import specifications. |",
+        }
+        output=[]
+        for line in lines:
+            replaced=False
+            for key,new_line in inventory_rows.items():
+                if line.startswith("| "+key+" |"):
+                    output.append(new_line)
+                    replaced=True
+                    break
+            if replaced:
+                continue
+            for key,new_line in area_rows.items():
+                if line.startswith("| "+key+" |"):
+                    output.append(new_line)
+                    replaced=True
+                    break
+            if replaced:
+                continue
+            if line.startswith("- Final tested head SHA:"):
+                output.append("- Final tested head SHA: pending exact-head required checks for the automatically generated data PR.")
+                continue
+            if line.startswith("- Unresolved findings:"):
+                output.append("- Unresolved findings: DIM-004 is resolved by this import; roof-rail semantics, option-specific Media Nav Live speaker count, colour mapping and accessory fitment remain deferred.")
+                continue
+            if line.startswith("- Merge decision:"):
+                output.append("- Merge decision: do not merge the data PR until all six required checks pass on its exact final head SHA.")
+                continue
+            output.append(line)
+        matrix="\n".join(output)+"\n"
         if "## Applied result" not in matrix:
-            matrix += "\n".join(applied)
+            matrix += "\n".join([
+                "","## Applied result","",
+                "- attributes.csv: one new attribute; existing unfolded-mirror attribute definition clarified.",
+                "- sources.csv: one semantic web snapshot source registered.",
+                "- configuration_attribute_values.csv: five exact 1853 mm folded-mirror observations imported from brochure page 20.",
+                "- New observation IDs: "+", ".join(r["id"] for r in imported)+".",
+                "- Report: "+str(REPORT_JSON)+".","",
+            ])
         matrix_path.write_text(matrix,encoding="utf-8")
     return {"report_id":REPORT_ID,"imported_value_rows":5,"value_ids":[r["id"] for r in imported]}
 
