@@ -1637,3 +1637,31 @@ The protected write-back workflow transferred only the two master CSVs and three
 
 **Execution constraints**
 - GitHub-first; no local clone, terminal, Work/Codex or TinyFish. Reuse existing extraction artifacts and candidate ledgers. Keep main protection unchanged. Continue automatic merge only after all six required checks pass on the exact final head.
+
+
+## 2026-12-10 — PR #1033 post-merge verification and MY26 cennik reuse audit
+
+**Verified merge and canonical state**
+- PR #1033 is closed and merged. Final tested head: `7738e81c6ace3e3d0d3fdbb7f310837ba8cf0ad2`; merge commit and live `main`: `5aab5ddb4e9ac1b117e526620961e5109ccd9d08`.
+- All six required checks passed on that exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check.
+- Canonical `project/state.json` is unchanged by this continuation. It records Striker pages 3–5 as complete and `dacia_my26_cennik_residual_coverage_refresh_20261210_001` as the planned next package. Recorded baseline: 24,227 master rows, 8,998 configuration values, 472 ranges, 11,091 availability records, 417 attributes and 30 categories. These are repository counters, not a fresh test run.
+- No master data, state selector, branch protection or required-check configuration was changed in this continuation.
+
+**Source/master reuse map — current official Polish MY26 cenniks**
+- Sandero/Sandero Stepway: 19 linked configurations, 15 catalogue-price rows, 209 commercial mappings, 111 scalar observations and 27 availability observations.
+- Duster: 16 linked configurations, all 16 catalogue prices reused from existing history, 64 commercial mappings and 18 scalar observations; the page-9 dimension crosswalk is already complete.
+- Jogger: 12 configurations per edition; the 2026-10-01 edition has 11 price rows and 54 commercial mappings; the 2026-11-02 edition reuses the 11 prices and has 12 commercial mappings. Existing Eco-G fuel/injection/LPG-capacity observations are already present from earlier dated cennik editions; do not duplicate them. The 2026-10-01 special non-metallic paint correction to 2,700 PLN is already merged. The metallic-paint colour/configuration crosswalk remains unresolved.
+- Bigster: October and November editions each have 13 catalogue-price rows and 86 commercial mappings; October technical/equipment data already contains 150 scalar and 564 availability observations. November's technical table is dated 2026-10-01; no duplicate technical import is required. The November PDF is archived and hash-verified.
+- Spring: three exact MY26 catalogue-price rows, ten commercial mappings and two ground-clearance observations are already present. The 155 mm observations and DC40/V2L POWER-package interpretation are complete; the page-2/page-5 technical conflict remains deferred.
+- Striker: 11 catalogue-price rows, 121 commercial mappings, 423 scalar observations, 21 ranges and 682 availability observations are present across the 11 linked configurations. Do not repeat pages 3–7. Remaining page-6/7 issues are source-semantic/applicability boundaries, not permission to infer values.
+
+**Disposition and no-repeat corrections**
+- The older five-family cennik report is stale. Its Jogger historical paint-price conflict and Bigster November archive gap have since been resolved; the report must not be used as a live missing-data list.
+- The proposed Jogger page-19 brochure review is already complete in `data/reporting/jogger_technical_page19_reviewed_fact_reconciliation.json` and later page-19 closure reports. Do not repeat it or restart its 59-candidate review.
+- The six-family static master/source reconciliation performed in this continuation found no confirmed additional cennik row that is both absent and safely importable. Ambiguous Sandero injection/LPG semantics, Jogger metallic-paint applicability, Bigster HDC applicability, Spring technical/dimension conflicts and Striker unresolved source semantics remain deferred.
+- No cennik residual report was regenerated and no package transition was made. Keep the canonical cennik refresh planned until its JSON/Markdown report pair, registry fingerprints and state close-out are generated and validated through the repository's canonical workflow.
+
+**ACTION_REQUIRED / resume point**
+- The connected GitHub toolset exposes repository reads, branch/PR operations and run inspection, but no GitHub Actions workflow-dispatch action. Therefore no report-generation workflow was dispatched in this session and no generated report or import is claimed.
+- Resume at the canonical six-family cennik residual report generation/validation step. Reuse the master/source counts and existing model reports above; do not re-read PDF pages, repeat Jogger page 19, duplicate historical price/technical rows, or hand-edit generated `STATE_SUMMARY.md`.
+- No manual action is requested from the Project Owner in this checkpoint; the limitation is the currently connected dispatch capability.
