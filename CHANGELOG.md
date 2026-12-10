@@ -399,7 +399,7 @@ All notable changes to this project will be documented in this file.
 * The verified master-data baseline now contains 48 CSV files and 24227 rows.
 * SQLite verification now covers 48 tables and 24227 rows.
 * Configuration attribute values now contain 8998 dated records.
-* Declarative scalar configuration-value imports now contain 245 versioned JSON specifications.
+* Declarative scalar configuration-value imports now contain 246 versioned JSON specifications.
 * Configuration value ranges now contain 472 dated records from 28 range specifications.
 * The canonical catalogue now contains 417 attributes in 30 categories.
 * Equipment availability now contains 11091 records: 8901 `standard`, 713 `optional`, 1395 `not_available`, 82 `package` and 0 `unknown`.
