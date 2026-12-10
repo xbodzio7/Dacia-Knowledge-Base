@@ -21,10 +21,10 @@ OUT_METADATA = REPORTING / "existing_configuration_missing_data_analysis.metadat
 PACKAGE = ROOT / "project" / "packages" / "post-jogger-context-completeness-reanalysis-20260801.md"
 STATE = ROOT / "project" / "state.json"
 EXHAUSTED_CLASSIFICATION = "source_exhausted_not_stated"
-DEFAULT_ANALYSIS_AS_OF = "2026-07-31"
+DEFAULT_ANALYSIS_AS_OF = datetime.now(timezone.utc).date().isoformat()
 REPORT_ID = "existing_configuration_missing_data_analysis"
 REPORT_SCOPE = (
-    "Historical completeness scopes through 2026-07-31; active configurations "
+    f"Completeness scopes through {DEFAULT_ANALYSIS_AS_OF}; active configurations "
     "referenced by those scopes; source-gap review receipts"
 )
 
@@ -197,10 +197,18 @@ def collect(
         "bigster_extreme_tribrid150_4x4_automatic",
         "bigster_journey_tribrid150_4x4_automatic",
     }
-    configurations = {
+    all_active_configurations = {
         row["code"]: row
         for row in rows(master / "configurations.csv")
-        if row.get("status") == "active" and row["code"] not in excluded_configurations
+        if row.get("status") == "active"
+    }
+    excluded_active_configuration_codes = sorted(
+        set(all_active_configurations) & excluded_configurations
+    )
+    configurations = {
+        code: row
+        for code, row in all_active_configurations.items()
+        if code not in excluded_configurations
     }
     scalar = {
         (
@@ -276,6 +284,9 @@ def collect(
             code = ref if isinstance(ref, str) else str(ref.get("configuration_code", ""))
             if code in configurations:
                 scoped_configuration_codes.add(code)
+    unscoped_active_configuration_codes = sorted(
+        set(configurations) - scoped_configuration_codes
+    )
     configurations = {
         code: row for code, row in configurations.items()
         if code in scoped_configuration_codes
@@ -402,7 +413,30 @@ def collect(
     exhausted_count = sum(
         item["selection_status"] == EXHAUSTED_CLASSIFICATION for item in ranked
     )
+    unique_missing_technical_slots = {
+        (
+            str(item["configuration_code"]),
+            str(slot["attribute_code"]),
+            str(slot["fuel_type_code"]),
+            str(slot["gear_number"]),
+        )
+        for item in config_results
+        for slot in item["missing_technical_slots"]
+    }
+    unique_missing_equipment_slots = {
+        (str(item["configuration_code"]), str(attribute))
+        for item in config_results
+        for attribute in item["missing_equipment_attributes"]
+    }
     summary = {
+        "portfolio_active_configuration_count": len(all_active_configurations),
+        "excluded_active_configuration_count": len(excluded_active_configuration_codes),
+        "excluded_active_configuration_codes": excluded_active_configuration_codes,
+        "unscoped_active_configuration_count": len(unscoped_active_configuration_codes),
+        "unscoped_active_configuration_codes": unscoped_active_configuration_codes,
+        "unique_scoped_configuration_count": len(scoped_configuration_codes),
+        "unique_missing_technical_slot_count": len(unique_missing_technical_slots),
+        "unique_missing_equipment_slot_count": len(unique_missing_equipment_slots),
         "active_configuration_count": len(configurations),
         "completeness_scope_count": len(scope_files),
         "scoped_configuration_count": len(config_results),
@@ -421,7 +455,7 @@ def collect(
     }
     return {
         "version": 2,
-        "as_of": "2026-08-01",
+        "as_of": scope_as_of_value,
         "kind": "existing_configuration_missing_data_analysis",
         "summary": summary,
         "configurations": config_results,
@@ -435,8 +469,16 @@ def render_markdown(payload: dict[str, object]) -> str:
     lines = [
         "# Existing Configuration Missing-Data Analysis",
         "",
+        f"- Scope cutoff: {payload['as_of']}",
+        "",
         "## Summary",
         "",
+        f"- Active portfolio configurations: {summary['portfolio_active_configuration_count']}",
+        f"- Explicitly excluded configurations: {summary['excluded_active_configuration_count']}",
+        f"- Active configurations without a completeness scope: {summary['unscoped_active_configuration_count']}",
+        f"- Unique scoped configurations: {summary['unique_scoped_configuration_count']}",
+        f"- Unique missing technical slots: {summary['unique_missing_technical_slot_count']}",
+        f"- Unique missing equipment slots: {summary['unique_missing_equipment_slot_count']}",
         f"- Active configurations: {summary['active_configuration_count']}",
         f"- Completeness scopes: {summary['completeness_scope_count']}",
         f"- Scoped configurations: {summary['scoped_configuration_count']}",
