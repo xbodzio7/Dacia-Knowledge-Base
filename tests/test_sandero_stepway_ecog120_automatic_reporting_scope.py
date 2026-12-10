@@ -16,7 +16,7 @@ AS_OF = "2026-06-26"
 SPEC = REPOSITORY / "data/reporting/sandero_stepway_ecog120_automatic_completeness.json"
 EVIDENCE = REPOSITORY / "data/reporting/sandero_stepway_ecog120_automatic_gap_evidence.json"
 CONFIGURATIONS = {"sandero_stepway_iii_expression_ecog120_automatic", "sandero_stepway_iii_extreme_ecog120_automatic"}
-EXPECTED_TECHNICAL = {'applicable': 132, 'coverage_percent': '96.97', 'denominator': 132, 'missing': 4, 'not_applicable': 0, 'present': 128}
+EXPECTED_TECHNICAL = {'applicable': 134, 'coverage_percent': '97.01', 'denominator': 134, 'missing': 4, 'not_applicable': 0, 'present': 130}
 EXPECTED_EQUIPMENT = {'applicable': 138,
  'coverage_percent': '89.13',
  'denominator': 138,
