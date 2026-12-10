@@ -124,31 +124,31 @@
       {
         "path": "project/sources/dacia-pl-sandero-stepway-technical-comparison-mirror-width-20261210.json",
         "git_blob_sha": "13c315815ae095c21c6c397aa426d5fdebed8f7a",
-        "sha256": "a71b009cb92866b525648d18631f691fe2de16821628632d086668d0dc83fdab",
+        "sha256": "7f9a53f763d2b926252c929b3760934923421e71ae6d77f94bd3362ef46413ee",
         "purpose": "Official Dacia technical comparison; semantic clarification only."
       },
       {
         "path": "data/master/attributes.csv",
         "git_blob_sha": "c93c9bf3571f01474069902c1f88c54eddadc28e",
-        "sha256": "7e8cdf26240b8c90f8b506dd9f14f547f0948d3f7cfae34a6cccb8776ca5ff9f",
+        "sha256": "6c84af0967fbe158a87570ffb9d1a58a0409a87b07377534b50171de6b0da412",
         "purpose": "New folded-mirror attribute and clarified unfolded-mirror definition."
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
         "git_blob_sha": "e3c88a3ff5736718f53ee3f060c5b83843f7701f",
-        "sha256": "1ebff8c6eeb2645d84351abd5d28271707a5f948d9ef7d4f89fb3005049b31b7",
+        "sha256": "8838aaf3c131aa993084303fb09d765798cba87c78aef2cb54a504b0e02d48b8",
         "purpose": "Five new observations and existing 1784/2012 mm values."
       },
       {
         "path": "data/master/sources.csv",
         "git_blob_sha": "67adc7ad554aa70ce486d1da19bc18e966bb52b8",
-        "sha256": "17f503725e202440562fe7338e5ac936ff17a90f647da096e92cbd027659083c",
+        "sha256": "75f286509f7b8e384f5e1ae7184a1871f95729b13f080447bd5793b3ffabf61b",
         "purpose": "Primary brochure and semantic source registrations."
       },
       {
         "path": "data/master/source_configurations.csv",
         "git_blob_sha": "0da273fb28bf00429500a0b313a237ef4cf9e5c9",
-        "sha256": "eba7a59fd28167d99e3dd6bc0a70ba3ee7e2516ef4183666823508ed6a1090ad",
+        "sha256": "79041d73d56590c7f75ab9b7a901d69fe744d046f93e31a136268834944289a1",
         "purpose": "Existing exact source-to-five-configuration links."
       }
     ],
