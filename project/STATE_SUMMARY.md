@@ -25,13 +25,13 @@
 
 - Tests: 2072
 - Master CSV files: 48
-- Master rows: 24227
-- Configuration values: 8998
+- Master rows: 24234
+- Configuration values: 9003
 - Configuration import specifications: 246
 - Configuration value ranges: 472
 - Configuration range import specifications: 28
 - Availability records: 11091
-- Canonical attributes: 417
+- Canonical attributes: 418
 - Attribute categories: 30
 
 ## Current package
