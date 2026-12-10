@@ -36,15 +36,15 @@
 
 ## Current package
 
-**Striker MY26 Equipment Availability Matrix — Pages 3–5** — `complete`
+**Official Polish Dacia MY26 Cennik Residual Coverage Refresh** — `complete`
 
-Import source-backed equipment availability for 11 exact Striker MY26 configurations from the official 2026-11-02 Polish cennik, using grade summaries, the detailed matrix and explicit named package compositions; preserve the undefined P marker and unsupported applicability boundaries.
+Refresh official Polish MY26 cennik residual coverage across Sandero/Sandero Stepway, Duster, Jogger, Bigster, Spring and Striker; reuse completed evidence, resolve stale dispositions, and import only genuinely missing source-backed facts.
 
 ## Next package
 
-**Official Polish Dacia MY26 Cennik Residual Coverage Refresh** — `planned`
+**Sandero Stepway Full Brochure Source-to-Master Reconciliation** — `planned`
 
-Refresh the source-first residual coverage assessment across all six model families now represented in the master data, including Striker MY26 pages 3–5; identify only genuinely missing technical, equipment and commercial facts and import source-backed gaps without repeating completed Spring or Duster dimension work.
+Complete the remaining source-to-master reconciliation of the 21-page official Sandero Stepway brochure using the existing archived PDF, extraction, page inventory, candidate dispositions and visual/semantic reviews. Reuse completed page-17–20 imports and decisions; import only exact, unsuperseded gaps. Do not repeat PDF extraction or completed page reviews.
 
 ## Autonomy
 
