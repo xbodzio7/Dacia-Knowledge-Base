@@ -339,6 +339,16 @@ def collect(
                 if slot not in technical_na
                 and (code, *slot) not in scalar
                 and (code, *slot) not in ranges
+                # Boolean/grade equipment may be represented in the
+                # availability table even when a completeness scope lists
+                # the same attribute among technical slots. Do not report
+                # such an already-covered configuration/attribute pair as
+                # a missing scalar or range observation.
+                and not (
+                    not slot[1]
+                    and not slot[2]
+                    and (code, slot[0]) in availability
+                )
             ]
             missing_equipment = [
                 attribute
