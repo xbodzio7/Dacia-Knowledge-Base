@@ -13,26 +13,26 @@
 
 | Entity type | Exact IDs | Added | Changed | Removed | Evidence / reason |
 |---|---|---:|---:|---:|---|
-| Master attributes and observations | None in this preparatory PR | 0 | 0 | 0 | Actual master-data import is deliberately separated into an automatically generated follow-up PR |
+| Master attributes and observations | overall_width_with_mirrors_folded; observation IDs 9030–9034 | 6 | 1 | 0 | Added one attribute and five exact values; clarified the existing unfolded-mirror definition |
 | Import specifications | sandero-stepway-page20-folded-mirror-width-20260202.json | 1 | 0 | 0 | Five 1853 mm observations, exact five-configuration scope |
 | Source evidence snapshots | dacia-pl-sandero-stepway-technical-comparison-mirror-width-20261210.json | 1 | 0 | 0 | Official Dacia folded/unfolded semantic cross-check |
-| Import tooling and workflow | importer script; stepway-folded-mirror-width-import.yml | 2 | 0 | 0 | Guarded, idempotent automatic import and separate data PR |
-| Tests | two new test modules | 6 | 0 | 0 | Four importer contract tests and two writeback-dispatch regression tests |
-| Project documentation | state baseline, managed summaries, session continuity, package matrix | 0 | 6 | 0 | Test baseline 2066 to 2072; import-spec baseline 245 to 246; continuity checkpoint added |
+| Registered semantic source | Dacia Stepway official technical comparison snapshot and source registry row | 1 | 1 | 0 | Semantic corroboration only; brochure remains numeric value source |
+| Tests | import-spec registry and writeback-dispatch tests | 3 | 0 | 0 | Added the new specification to the canonical import-spec allowlist; retained two dispatch regression tests |
+| Project documentation | state baseline, managed summaries, session continuity, package matrix | 0 | 6 | 0 | Test baseline remains 2072; import-spec baseline 245 to 246; master rows 24227 to 24234, values 8998 to 9003, attributes 417 to 418 |
 
 ## Change-impact matrix
 
 | Area | Required evidence | Result (PASS / FAIL / N/A) | Evidence (command: ... / artifact: ...) | Notes / unresolved items |
 |---|---|---|---|---|
-| Canonical registries | Exact IDs and referential integrity | N/A | artifact: data/master/source_configurations.csv | No canonical master registry rows change in this preparatory PR; the follow-up importer checks the existing brochure links to all five target configurations and registers its semantic web snapshot separately. |
+| Canonical registries | Exact IDs and referential integrity | PASS | artifact: data/master/sources.csv | Registered one semantic Dacia snapshot; the existing brochure-to-five-configuration links remain intact. |
 | Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/imports/configuration_values/sandero-stepway-page20-folded-mirror-width-20260202.json | Observed: the import specification names exactly five existing Stepway Eco-G 120 configurations and creates no new configuration identity; importer preflight checks each against the active configuration registry. |
 | Portfolio summaries | Derived counts reconcile with emitted records | N/A | artifact: project/state.json | No portfolio summary or cross-model aggregate changes in this preparatory PR; the only canonical baseline change is the additional import specification. |
 | Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: project/state.json | No comparison pair, inclusion rule, or comparison output is changed. |
-| Reports | Direct/transitive consumers reviewed; findings re-evaluated | N/A | artifact: data/reporting/sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126.json | No report payload is changed here; the follow-up data PR generates a registered DIM-004 resolution report and refreshes the dependent missing-data analysis. |
+| Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | artifact: data/reporting/sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001.json | DIM-004 is resolved in a registered report; five exact values are imported. |
 | Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: project/state.json | No export schema, release asset, or published data product is changed. |
-| Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: tests/test_sandero_stepway_folded_mirror_width_20261210.py | Observed: four new tests are scoped to this exact Stepway source/configuration package; two additional tests cover the existing verified-writeback dispatch contract; no historical snapshot or release fixture is modified. |
-| Tooling | Isolated package/release tests; no real remote access | PASS | artifact: tools/import_sandero_stepway_folded_mirror_width_20261210.py | Observed: importer preflight constrains the five exact configurations, verifies existing 1784/2012 mm values and source fingerprints, rejects partial imports, and is idempotent; value rows use the existing declarative importer. |
-| Generated documentation | Canonical generators and baseline checks pass | N/A | command: python tools/dkb.py documentation-baseline --check | The PR updates only managed test/spec baseline counters; exact-head project-state and documentation-baseline checks are mandatory merge gates and will be rerun after this matrix/state correction. |
+| Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: tests/test_sandero_stepway_folded_mirror_width_20261210.py | Observed: the generic import-spec tests validate the exact five expected observations; two additional tests cover the existing verified-writeback dispatch contract; no historical snapshot or release fixture is modified. |
+| Tooling | Isolated package/release tests; no real remote access | PASS | artifact: data/imports/configuration_values/sandero-stepway-page20-folded-mirror-width-20260202.json | The existing declarative importer contract is reused; each of the five imported rows matches its versioned spec exactly. |
+| Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: project/state.json | Canonical baseline updated for 2072 tests, 24234 CSV rows, 9003 configuration values and 418 attributes; exact-head CI remains required. |
 | CI | Required checks pass on exact final head SHA | N/A | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | workflow-contract passed on the initial head; exact-head required checks are being rerun after the matrix and state corrections. No required check is waived and merge remains blocked until all six are green. |
 
 ## Test-contract review
@@ -57,7 +57,7 @@
 
 ## Closure
 
-- Final tested head SHA: pending exact-head rerun after this correction.
+- Final tested head SHA: pending exact-head rerun after this data correction.
 - Required checks: Python 3.10; Python 3.13; Python 3.14; Package workflow / Windows; Generated documentation / documentation-baseline --check; Repository state / project-state --check.
-- Unresolved findings: the five 1853 mm observations are not yet in master; the push-triggered workflow will create a separate data PR after this preparatory PR merges. The roof-rail, option-specific Media Nav Live speaker count, colour mapping and accessory-fitment findings remain deferred.
-- Merge decision: do not merge until the complete six-check matrix passes on the exact final head SHA and the workflow-contract check passes.
+- Unresolved findings: DIM-004 is resolved and five 1853 mm observations are in this PR. Roof-rail semantics, option-specific Media Nav Live speaker count, colour mapping and accessory fitment remain deferred.
+- Merge decision: do not merge until all six required checks pass on the exact final head SHA.
