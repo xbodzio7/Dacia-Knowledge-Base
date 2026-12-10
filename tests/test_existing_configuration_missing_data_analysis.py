@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import json
 import shutil
 import tempfile
@@ -74,6 +75,27 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
         selected = self.payload["selected_next_package"]
         self.assertIsNone(selected)
         self.assertEqual(self.payload["summary"]["eligible_candidate_count"], 0)
+
+    def test_technical_slots_already_present_in_availability_are_not_missing(self) -> None:
+        with (ROOT / "data/master/configuration_attribute_availability.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as handle:
+            availability = {
+                (row["configuration_code"], row["attribute_code"])
+                for row in csv.DictReader(handle)
+            }
+        for item in self.payload["configurations"]:
+            for slot in item["missing_technical_slots"]:
+                if not slot["fuel_type_code"] and not slot["gear_number"]:
+                    self.assertNotIn(
+                        (item["configuration_code"], slot["attribute_code"]),
+                        availability,
+                        msg=(
+                            "An attribute already present in availability must not "
+                            "also be reported as a missing technical value: "
+                            f"{item['configuration_code']} / {slot['attribute_code']}"
+                        ),
+                    )
 
     def test_not_applicable_slots_are_not_reported_missing(self) -> None:
         for item in self.payload["configurations"]:
