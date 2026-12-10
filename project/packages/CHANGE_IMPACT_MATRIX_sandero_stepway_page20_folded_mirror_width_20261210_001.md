@@ -15,10 +15,12 @@
 |---|---|---:|---:|---:|---|
 | Master attributes and observations | overall_width_with_mirrors_folded; observation IDs 9030–9034 | 6 | 1 | 0 | Added one attribute and five exact values; clarified the existing unfolded-mirror definition |
 | Import specifications | sandero-stepway-page20-folded-mirror-width-20260202.json | 1 | 0 | 0 | Five 1853 mm observations, exact five-configuration scope |
-| Source evidence snapshots | dacia-pl-sandero-stepway-technical-comparison-mirror-width-20261210.json | 1 | 0 | 0 | Official Dacia folded/unfolded semantic cross-check |\n| Runner cleanup | stepway-folded-mirror-width-import.yml | 0 | 0 | 1 | Removed the redundant push runner after the direct import landed in this PR; avoids a second declarative apply after merge. |
+| Source evidence snapshots | dacia-pl-sandero-stepway-technical-comparison-mirror-width-20261210.json | 1 | 0 | 0 | Official Dacia folded/unfolded semantic cross-check |
+| Runner cleanup | stepway-folded-mirror-width-import.yml | 0 | 0 | 1 | Removed the redundant push runner after the direct import landed in this PR; avoids a second declarative apply after merge. |
 | Registered semantic source | Dacia Stepway official technical comparison snapshot and source registry row | 1 | 1 | 0 | Semantic corroboration only; brochure remains numeric value source |
 | Tests | import-spec registry, importer idempotency, manual/automatic reporting scopes, writeback dispatch | 6 | 2 | 0 | Generic spec validation includes the new spec; importer remains idempotent after direct import; manual/automatic coverage assertions include the new slot. |
-| Reporting scopes | configuration_completeness.json; sandero_ecog120_manual_completeness.json; sandero_stepway_ecog120_automatic_completeness.json | 0 | 3 | 0 | Added one brochure-source-scoped folded-mirror slot, effective 2026-02-02, for only the five linked Stepway Eco-G 120 configurations. |\n| Project documentation | state baseline, managed summaries, session continuity, package matrix | 0 | 6 | 0 | Test baseline remains 2072; import-spec baseline 245 to 246; master rows 24227 to 24234, values 8998 to 9003, attributes 417 to 418 |
+| Reporting scopes | configuration_completeness.json; sandero_ecog120_manual_completeness.json; sandero_stepway_ecog120_automatic_completeness.json | 0 | 3 | 0 | Added one brochure-source-scoped folded-mirror slot, effective 2026-02-02, for only the five linked Stepway Eco-G 120 configurations. |
+| Project documentation | state baseline, managed summaries, session continuity, package matrix | 0 | 6 | 0 | Test baseline remains 2072; import-spec baseline 245 to 246; master rows 24227 to 24234, values 8998 to 9003, attributes 417 to 418 |
 
 ## Change-impact matrix
 
