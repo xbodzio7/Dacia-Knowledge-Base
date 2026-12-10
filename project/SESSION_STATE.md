@@ -152,7 +152,7 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 ## Verified Quality Baseline
 
 <!-- dkb:documentation-baseline:session:start -->
-- 2066 testów automatycznych zakończonych powodzeniem,
+- 2072 testów automatycznych zakończonych powodzeniem,
 - 48 pliki CSV w `data/master`,
 - 24227 rekordów danych,
 - 51 relacje między tabelami,

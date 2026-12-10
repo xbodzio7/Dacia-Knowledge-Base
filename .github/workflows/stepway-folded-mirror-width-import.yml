@@ -1,0 +1,139 @@
+name: Stepway folded-mirror width import
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/stepway-folded-mirror-width-import.yml"
+      - "tools/import_sandero_stepway_folded_mirror_width_20261210.py"
+      - "data/imports/configuration_values/sandero-stepway-page20-folded-mirror-width-20260202.json"
+      - "project/sources/dacia-pl-sandero-stepway-technical-comparison-mirror-width-20261210.json"
+      - "project/packages/CHANGE_IMPACT_MATRIX_sandero_stepway_page20_folded_mirror_width_20261210_001.md"
+      - "tests/test_sandero_stepway_folded_mirror_width_20261210.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: stepway-folded-mirror-width-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout exact main commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: "3.14"
+
+      - name: Validate base and create isolated import branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          branch="data/sandero-stepway-folded-mirror-width-20261210"
+          if [[ "$(git rev-parse HEAD)" != "$BASE_SHA" ]]; then
+            echo "Checkout is not the triggering main commit." >&2
+            exit 1
+          fi
+          open_prs="$(gh pr list --head "$branch" --state open --json number --jq 'length')"
+          if [[ "$open_prs" != "0" ]]; then
+            echo "An import PR already exists for $branch; skipping duplicate run."
+            exit 0
+          fi
+          if python tools/import_sandero_stepway_folded_mirror_width_20261210.py --verify; then
+            echo "The folded-mirror width package is already applied; no duplicate import."
+            exit 0
+          fi
+          python tools/import_sandero_stepway_folded_mirror_width_20261210.py --check
+          git fetch origin main
+          if [[ "$(git rev-parse origin/main)" != "$BASE_SHA" ]]; then
+            echo "main moved during import preparation; refusing a stale branch." >&2
+            exit 1
+          fi
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null 2>&1; then
+            echo "Import branch already exists without an open PR; manual reconciliation required." >&2
+            exit 1
+          fi
+          git checkout -b "$branch" "$BASE_SHA"
+
+      - name: Apply source, attribute and exact value import
+        env:
+          BASE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          python tools/import_sandero_stepway_folded_mirror_width_20261210.py --apply
+          python tools/dkb.py import-configuration-values --spec data/imports/configuration_values/sandero-stepway-page20-folded-mirror-width-20260202.json --apply --skip-source-text
+          python tools/dkb.py import-configuration-values --spec data/imports/configuration_values/sandero-stepway-page20-folded-mirror-width-20260202.json --verify --skip-source-text
+          python tools/import_sandero_stepway_folded_mirror_width_20261210.py --verify
+          python tools/import_sandero_stepway_folded_mirror_width_20261210.py --finalize --base-commit-sha "$BASE_SHA"
+          python -m unittest -q tests.test_sandero_stepway_folded_mirror_width_20261210
+
+      - name: Regenerate dependent reports and repository baselines
+        run: |
+          set -euo pipefail
+          python tools/existing_configuration_missing_data_analysis.py --reports-only
+          python tools/dkb.py project-state --apply
+          python tools/dkb.py documentation-baseline --apply
+          python tools/dkb.py project-state --check
+          python tools/dkb.py documentation-baseline --check
+          python tools/dkb.py report-impact --base-ref origin/main --head-ref HEAD
+          python tools/dkb.py report-freshness
+          python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD
+          python tools/check_shared_master_test_contracts.py --base-ref origin/main --head-ref HEAD
+
+      - name: Commit and open a verified data PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          branch="data/sandero-stepway-folded-mirror-width-20261210"
+          git add \
+            data/master/attributes.csv \
+            data/master/sources.csv \
+            data/master/configuration_attribute_values.csv \
+            data/reporting/report_registry.json \
+            data/reporting/sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001.json \
+            data/reporting/sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001.md \
+            data/reporting/existing_configuration_missing_data_analysis.json \
+            data/reporting/existing_configuration_missing_data_analysis.md \
+            data/reporting/existing_configuration_missing_data_analysis.metadata.json \
+            project/packages/CHANGE_IMPACT_MATRIX_sandero_stepway_page20_folded_mirror_width_20261210_001.md \
+            project/state.json README.md CHANGELOG.md project/ROADMAP.md \
+            project/SESSION_STATE.md project/STATE_SUMMARY.md
+          git diff --cached --check
+          git -c user.name="DKB Stepway Import Runner" -c user.email="dkb-import-runner@users.noreply.github.com" commit -m "data: import Stepway folded-mirror width observations"
+          git fetch origin main
+          if [[ "$(git rev-parse origin/main)" != "$BASE_SHA" ]]; then
+            echo "main moved before PR creation; refusing to publish a stale import branch." >&2
+            exit 1
+          fi
+          changed="$(git diff --name-only "$BASE_SHA"...HEAD | sort)"
+          while IFS= read -r path; do
+            case "$path" in
+              CHANGELOG.md|README.md|project/ROADMAP.md|project/SESSION_STATE.md|project/STATE_SUMMARY.md|project/state.json|data/master/attributes.csv|data/master/sources.csv|data/master/configuration_attribute_values.csv|data/reporting/report_registry.json|data/reporting/sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001.json|data/reporting/sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001.md|data/reporting/existing_configuration_missing_data_analysis.json|data/reporting/existing_configuration_missing_data_analysis.md|data/reporting/existing_configuration_missing_data_analysis.metadata.json|project/packages/CHANGE_IMPACT_MATRIX_sandero_stepway_page20_folded_mirror_width_20261210_001.md) ;;
+              *) echo "Unexpected import write-back path: $path" >&2; exit 1 ;;
+            esac
+          done <<< "$changed"
+          for required in data/master/attributes.csv data/master/sources.csv data/master/configuration_attribute_values.csv data/reporting/report_registry.json data/reporting/sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001.json data/reporting/sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001.md; do
+            grep -Fxq "$required" <<< "$changed"
+          done
+          git push --set-upstream origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "data: resolve Stepway folded-mirror width and import five observations" \
+            --body "Automated, source-verified import generated from the merged Stepway page-20 package. Adds the explicit folded-mirror width attribute and five 1853 mm observations for the five exact brochure-linked Eco-G 120 configurations. Existing 2012 mm unfolded values are preserved. The numeric value is sourced from the 2026-02-02 brochure page 20; the official Dacia web snapshot is semantic corroboration only. Project-state and generated documentation were refreshed; report-impact, report-freshness, change-impact and shared-master test-contract checks ran before PR creation."
+          gh workflow run quality.yml --ref "$branch"
+          gh workflow run repository-baselines.yml --ref "$branch"
