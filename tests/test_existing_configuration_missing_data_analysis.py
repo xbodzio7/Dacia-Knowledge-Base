@@ -275,6 +275,9 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
         self.assertEqual(metadata["report_id"], analysis.REPORT_ID)
         self.assertEqual(len(metadata["input_files"]), 43)
+        self.assertEqual(metadata["status"], "needs_review")
+        self.assertIn("historical 2026-08-01 snapshot", metadata["review_note"])
+        self.assertIn("separately reviewed current-state gap report", metadata["deferral"])
         self.assertEqual(document, self.payload)
         self.assertEqual(
             markdown.read_text(encoding="utf-8"),
