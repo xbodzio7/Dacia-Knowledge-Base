@@ -173,10 +173,7 @@
       "depends_on": [
         "sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126"
       ],
-      "depends_on_paths": [
-        "data/master/attributes.csv",
-        "data/master/configuration_attribute_values.csv"
-      ]
+      "depends_on_paths": []
     },
     {
       "report_id": "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
