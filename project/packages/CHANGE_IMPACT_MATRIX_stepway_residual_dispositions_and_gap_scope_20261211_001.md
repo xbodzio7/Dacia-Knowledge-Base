@@ -3,7 +3,7 @@
 ## Package identity
 
 - Package: `stepway_residual_dispositions_and_gap_scope_20261211_001`
-- PR: pending
+- PR: #1041
 - Base SHA: `71a34e0972fa55fcb36bccc58bd9e17db2026766`
 - Candidate head SHA: pending
 - Change owner: Dacia Knowledge Base project maintainer
