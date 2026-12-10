@@ -1687,3 +1687,33 @@ The protected write-back workflow transferred only the two master CSVs and three
 - On initial PR head `2e8f2ae2abf0c589769387f8be9c3a739e63c491`, report freshness passed on Python 3.13 and the reporting workflow succeeded. The package-state transition gate correctly rejected the report/registry addition while the package remained queued as next; this PR now includes the canonical state promotion and generated summary.
 - Final-head validation is pending after the state/documentation repair. Recheck all six required checks on the exact final PR head, then auto-merge only if the PR is current with main, mergeable and clean, and all six required checks pass. Main protection remains unchanged.
 - No user action is requested.
+
+
+## 2026-12-10 14:11 CET — verified post-merge checkpoint (PR #1035)
+
+**Live repository state**
+- Repository: `xbodzio7/Dacia-Knowledge-Base`; default branch: `main`.
+- Verified live `main` SHA: `855963b8e0c79d0ca0889c6b39003766fde97c76` (PR #1035 squash merge).
+- PR #1035 final tested head: `34e8291e2070f43d4a0103f00651d4da193ff3e4`; merged at 2026-12-10 12:32:32 UTC. The six required checks all completed successfully on that exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. No main branch-protection settings changed.
+- An additional non-required `residual-review-bundle` check failed on the same head because its Ubuntu-latest runner could not locate the `poppler-utils` package. This did not affect the six required checks or the merge. Track separately; do not treat it as a data-import failure.
+
+**Canonical package state**
+- Phase: `Dacia Official Brochure Assimilation`.
+- Completed current package: `dacia_my26_cennik_residual_coverage_refresh_20261210_001`, PR #1035. It found no additional safe cennik imports and changed no master rows.
+- Next package: `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001` (planned), using the registered 21-page Polish Stepway brochure dated 2026-02-02.
+- Verified Stepway imports already merged: PR #1018 added 15 scalar observations (IDs 9000–9014); PR #1025 added 15 technical observations (IDs 9015–9029) and 10 availability observations (IDs 10400–10409). Total: 40 imported records. Do not repeat their extraction, reviews or imports.
+- Existing Stepway visual/semantic reconciliation reviewed pages 1–16 and 21 and reused existing page 17–20 work. It records five unresolved groups only: page-13/page-18 roof-rail conflict; page-15/page-19 Media Nav Live standard/optional conflict; page-20 1853 mm width/mirror-state semantics; paint-colour entity/configuration mapping; and accessory compatibility/fitment. No value may be inferred from these conflicts.
+- The 2026-12-08 reconciliation report has `report_metadata.status=needs_review` because its pre-import master fingerprints are stale after subsequent Stepway imports. Reuse its reviewed page findings and exact evidence, but refresh its source-to-master comparison and provenance before package close-out. Do not reread completed pages.
+
+**Stale analysis guard**
+- `existing_configuration_missing_data_analysis.json` is dated `as_of=2026-08-01`; its 87 technical / 12 equipment missing slots and nine exhausted candidates are historical-scope outputs, not a live portfolio gap count.
+- `verified_pdf_candidate_residual_gap_prioritization.json` was prioritized on 2026-07-28 (1,266 candidates / 52 packages). It is a historical queue, not a current work selector; reconcile package completion and current source/master state before using any candidate.
+- Do not claim hundreds of currently importable values from either stale report. Build the next batch from current source registry, report registry, candidate ledger and exact current-master comparisons, using the existing canonical generators.
+
+**Next action and capability boundary**
+- Continue the canonical Stepway source-to-master reconciliation: refresh the report's current-master/provenance inputs; re-evaluate only the five explicitly deferred groups if new independent exact evidence exists; otherwise retain explicit deferrals and close the package with no speculative imports. Then select the next high-yield source batch from a fresh current-state gap analysis.
+- The connected GitHub tools in this session support repository reads, branch/file writes, PR operations and workflow-run inspection, but do not expose a workflow-dispatch action or local repository execution. Therefore report regeneration, import-runner execution and new test runs cannot be claimed from this session. Continue independent GitHub-native work; stop only the generation/execution-dependent step if no compliant trigger becomes available.
+- Open PR #1029 remains a draft CI automation change. PR #1030 already merged the workflow-dispatch implementation; inspect #1029's unique regression test and current-head status before deciding whether it is still needed. Do not merge a stale/draft PR or repeat the already-merged workflow repair.
+
+**Execution invariants**
+- GitHub-first; no local clone, terminal, Work/Codex or TinyFish. Reuse existing extracted pages, rendered images, candidate IDs, prior dispositions and merged import receipts. Keep all six required checks, exact-head freshness and main protection unchanged. Automatic squash-merge only after all documented readiness gates pass on the exact final PR head.
