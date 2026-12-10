@@ -138,6 +138,7 @@ class CrossModelComparisonViewTests(unittest.TestCase):
         )
         self.assertEqual(scope["configuration_count"], 5)
         self.assertEqual(scope["pair_count"], 10)
+        # Includes the new Stepway folded-mirror width slot, without projecting it to Sandero.
         self.assertEqual(scope["technical_slot_count"], 69)
         self.assertEqual(self.models["sandero_iii"]["shared_scope_count"], 3)
         self.assertEqual(
