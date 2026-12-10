@@ -66,7 +66,27 @@
         "project/packages/spring-my26-dimension-and-dc40-review-20261120.md",
         "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json"
       ],
-      "residual_scope": "The existing cross-model MY26 residual assessment covers five model families and predates the 682-row Striker equipment import. Refresh it for all six families, reuse completed Spring (two ground-clearance rows; DC40/V2L P markers resolved as POWER package) and Duster page-9 dimension work, and isolate remaining eligible gaps from unresolved/non-importable facts."
+      "residual_scope": "The existing cross-model MY26 residual assessment covers five model families and predates the 682-row Striker equipment import. Refresh it for all six families, reuse completed Spring (two ground-clearance rows; DC40/V2L P markers resolved as POWER package) and Duster page-9 dimension work, and isolate remaining eligible gaps from unresolved/non-importable facts.",
+      "scope_resolutions": [
+        {
+          "report_id": "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
+          "overlap_basis": "Bigster, Duster, Jogger, Sandero and Spring are intentionally included because this package refreshes the prior five-family residual assessment.",
+          "excluded_scope": "Do not repeat already reviewed or imported facts from the prior assessment; exclude its completed findings and retain only unresolved, source-verifiable residual gaps.",
+          "residual_scope": "Reconcile current master-data gaps against current archived MY26 cenniks across all six families, adding only facts absent from the master data and extending the prior five-family scope with Striker."
+        },
+        {
+          "report_id": "spring_my26_price_list_source_assimilation_review_20261114_001",
+          "overlap_basis": "Spring is included as one of the six model families in the cross-model refresh, not as a request to repeat the Spring-specific review.",
+          "excluded_scope": "Exclude the completed Spring ground-clearance records and the already reviewed DC40/V2L POWER package marker interpretation; do not re-read those source pages.",
+          "residual_scope": "Check only other still-missing Spring cennik facts not covered by the completed review, using reusable extraction artifacts and importing only verified residual values."
+        },
+        {
+          "report_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
+          "overlap_basis": "Striker is included because the new six-family refresh extends the older five-family residual assessment to the recently imported Striker model.",
+          "excluded_scope": "Exclude all 682 equipment availability observations from pages 3–5 and their 62 canonical attributes already imported by the completed Striker package.",
+          "residual_scope": "Assess only Striker technical, equipment and commercial cennik facts outside the completed pages 3–5 matrix import; reuse existing extracted evidence and import only genuinely absent verified facts."
+        }
+      ]
     },
     "source_paths": [
       "PDF/Cenniki/DACIA SANDERO cennik MY26 20261102.pdf",
