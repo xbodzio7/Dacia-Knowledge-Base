@@ -17,13 +17,13 @@
   "baseline": {
     "tests": 2072,
     "csv_files": 48,
-    "rows": 24227,
-    "configuration_values": 8998,
+    "rows": 24234,
+    "configuration_values": 9003,
     "configuration_import_specs": 246,
     "configuration_value_ranges": 472,
     "configuration_range_import_specs": 28,
     "availability_records": 11091,
-    "attributes": 417,
+    "attributes": 418,
     "attribute_categories": 30
   },
   "current_package": {
