@@ -156,7 +156,7 @@ jobs:
 
 
       - name: Prepare source-gap diagnostic reports
-        if: matrix.python-version == '3.14'
+        if: always() && matrix.python-version == '3.14'
         continue-on-error: true
         run: |
           set +e
