@@ -19,7 +19,7 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
 
     def test_report_has_stable_contract(self) -> None:
         self.assertEqual(self.payload["version"], 2)
-        self.assertEqual(self.payload["as_of"], "2026-08-01")
+        self.assertEqual(self.payload["as_of"], analysis.DEFAULT_ANALYSIS_AS_OF)
         self.assertEqual(
             self.payload["kind"],
             "existing_configuration_missing_data_analysis",
@@ -102,6 +102,45 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
                 item["configuration_code"].startswith("striker_")
                 for item in historical["configurations"]
             )
+        )
+
+        current = analysis.collect(ROOT)
+        self.assertEqual(current["as_of"], analysis.DEFAULT_ANALYSIS_AS_OF)
+        self.assertTrue(
+            any(
+                item["configuration_code"].startswith("striker_")
+                for item in current["configurations"]
+            )
+        )
+        current_summary = current["summary"]
+        self.assertGreater(
+            current_summary["completeness_scope_count"],
+            historical["summary"]["completeness_scope_count"],
+        )
+        self.assertEqual(
+            current_summary["unique_missing_technical_slot_count"],
+            len({
+                (
+                    item["configuration_code"],
+                    slot["attribute_code"],
+                    slot["fuel_type_code"],
+                    slot["gear_number"],
+                )
+                for item in current["configurations"]
+                for slot in item["missing_technical_slots"]
+            }),
+        )
+        self.assertEqual(
+            current_summary["unique_missing_equipment_slot_count"],
+            len({
+                (item["configuration_code"], attribute)
+                for item in current["configurations"]
+                for attribute in item["missing_equipment_attributes"]
+            }),
+        )
+        self.assertGreaterEqual(
+            current_summary["portfolio_active_configuration_count"],
+            current_summary["unique_scoped_configuration_count"],
         )
 
         # Missing temporal metadata must not silently pull a future source
