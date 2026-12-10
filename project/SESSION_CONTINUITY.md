@@ -1729,3 +1729,6 @@ The protected write-back workflow transferred only the two master CSVs and three
 - Official Dacia technical comparison is registered only as semantic corroboration; the numeric 1853 mm remains sourced from the archived 2026-02-02 brochure.
 - No values were projected to non-Stepway Sandero, Hybrid 155, TCe 110 or other configurations. No configurator evidence was used for colours or surcharges.
 - Do not reread page 20 or repeat the earlier extraction/crosswalk. Continue from the existing 706-candidate ledger and residual dispositions; roof rails, Media Nav Live speaker count, colours and accessory fitment remain deferred.
+
+- After importing the five 1853 mm observations, Quality run `48610628536` identified the expected source-scope contract update: the new technical slot had to be declared in the default, manual and automatic Stepway Eco-G 120 completeness specifications. It is now scoped by `src_pl_sandero_stepway_brochure_20260202`, effective from 2026-02-02, so no non-Stepway Sandero configuration receives the slot.
+- Reporting totals updated in scope tests: manual Eco-G 120 327 applicable / 315 present / 12 missing; automatic Stepway Eco-G 120 134 / 130 / 4. These are scope denominators, not new imports.
