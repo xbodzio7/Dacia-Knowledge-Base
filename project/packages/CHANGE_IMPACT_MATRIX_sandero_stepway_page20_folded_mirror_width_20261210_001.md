@@ -17,8 +17,8 @@
 | Import specifications | sandero-stepway-page20-folded-mirror-width-20260202.json | 1 | 0 | 0 | Five 1853 mm observations, exact five-configuration scope |
 | Source evidence snapshots | dacia-pl-sandero-stepway-technical-comparison-mirror-width-20261210.json | 1 | 0 | 0 | Official Dacia folded/unfolded semantic cross-check |
 | Registered semantic source | Dacia Stepway official technical comparison snapshot and source registry row | 1 | 1 | 0 | Semantic corroboration only; brochure remains numeric value source |
-| Tests | import-spec registry and writeback-dispatch tests | 3 | 0 | 0 | Added the new specification to the canonical import-spec allowlist; retained two dispatch regression tests |
-| Project documentation | state baseline, managed summaries, session continuity, package matrix | 0 | 6 | 0 | Test baseline remains 2072; import-spec baseline 245 to 246; master rows 24227 to 24234, values 8998 to 9003, attributes 417 to 418 |
+| Tests | import-spec registry, importer idempotency, manual/automatic reporting scopes, writeback dispatch | 6 | 2 | 0 | Generic spec validation includes the new spec; importer remains idempotent after direct import; manual/automatic coverage assertions include the new slot. |
+| Reporting scopes | configuration_completeness.json; sandero_ecog120_manual_completeness.json; sandero_stepway_ecog120_automatic_completeness.json | 0 | 3 | 0 | Added one brochure-source-scoped folded-mirror slot, effective 2026-02-02, for only the five linked Stepway Eco-G 120 configurations. |\n| Project documentation | state baseline, managed summaries, session continuity, package matrix | 0 | 6 | 0 | Test baseline remains 2072; import-spec baseline 245 to 246; master rows 24227 to 24234, values 8998 to 9003, attributes 417 to 418 |
 
 ## Change-impact matrix
 
@@ -26,13 +26,13 @@
 |---|---|---|---|---|
 | Canonical registries | Exact IDs and referential integrity | PASS | artifact: data/master/sources.csv | Registered one semantic Dacia snapshot; the existing brochure-to-five-configuration links remain intact. |
 | Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/imports/configuration_values/sandero-stepway-page20-folded-mirror-width-20260202.json | Observed: the import specification names exactly five existing Stepway Eco-G 120 configurations and creates no new configuration identity; importer preflight checks each against the active configuration registry. |
-| Portfolio summaries | Derived counts reconcile with emitted records | N/A | artifact: project/state.json | No portfolio summary or cross-model aggregate changes in this preparatory PR; the only canonical baseline change is the additional import specification. |
-| Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: project/state.json | No comparison pair, inclusion rule, or comparison output is changed. |
+| Portfolio summaries | Derived counts reconcile with emitted records | PASS | artifact: project/state.json | No model/version/configuration identities changed; master-row and attribute/value baselines were incremented by the exact seven inserted rows. |
+| Comparison scopes | Supported inclusion and reconciled pair/scope totals | PASS | artifact: data/reporting/configuration_completeness.json; data/reporting/sandero_ecog120_manual_completeness.json; data/reporting/sandero_stepway_ecog120_automatic_completeness.json | Added the new slot source-scoped to the archived Stepway brochure. Manual scope: 327 applicable / 315 present / 12 missing; automatic scope: 134 / 130 / 4. No non-Stepway configuration is included. |
 | Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | artifact: data/reporting/sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001.json | DIM-004 is resolved in a registered report; five exact values are imported. |
 | Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: project/state.json | No export schema, release asset, or published data product is changed. |
-| Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: tests/test_sandero_stepway_folded_mirror_width_20261210.py | Observed: the generic import-spec tests validate the exact five expected observations; two additional tests cover the existing verified-writeback dispatch contract; no historical snapshot or release fixture is modified. |
+| Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: tests/test_sandero_ecog120_manual_reporting_scope.py; tests/test_sandero_stepway_ecog120_automatic_reporting_scope.py | Updated expected counts for the newly declared source-scoped slot; existing history/release fixtures remain unchanged. |
 | Tooling | Isolated package/release tests; no real remote access | PASS | artifact: data/imports/configuration_values/sandero-stepway-page20-folded-mirror-width-20260202.json | The existing declarative importer contract is reused; each of the five imported rows matches its versioned spec exactly. |
-| Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: project/state.json | Canonical baseline updated for 2072 tests, 24234 CSV rows, 9003 configuration values and 418 attributes; exact-head CI remains required. |
+| Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: project/state.json | Canonical baseline updated for 2072 tests, 24234 CSV rows, 9003 configuration values, 418 attributes and 246 import specifications; exact-head CI remains required. |
 | CI | Required checks pass on exact final head SHA | N/A | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | workflow-contract passed on the initial head; exact-head required checks are being rerun after the matrix and state corrections. No required check is waived and merge remains blocked until all six are green. |
 
 ## Test-contract review
@@ -53,7 +53,7 @@
 | Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
 | Initial matrix omitted required sections, ten area rows and checked test-contract items | environment / CI contract | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | Replaced the short planning note with the enforced template and all required sections/rows | Pending exact-head rerun |
-| Repository baseline drift: configuration_import_specs was 245 while the live spec count was 246; managed docs were stale | stale report / repository state | command: python tools/dkb.py project-state --check | Updated canonical state and managed documentation blocks to 246 import specifications | Pending exact-head rerun |
+| Completeness scopes rejected the new observed slot as undeclared | product / reporting contract | artifact: configuration_gap_evidence.py traceback in Quality run 48610628536 | Added the exact brochure-source-scoped slot to the default, manual and automatic Stepway scopes; updated their expected coverage totals | Pending exact-head rerun |
 
 ## Closure
 
