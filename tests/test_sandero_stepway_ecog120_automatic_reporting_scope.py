@@ -54,7 +54,7 @@ class SanderoStepwayEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         scope = self.completeness["scope"]
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
         self.assertEqual(scope["reporting_configurations"], 2)
-        self.assertEqual(scope["technical_slots"], 66)
+        self.assertEqual(scope["technical_slots"], 67)
         self.assertEqual(scope["equipment_attributes"], 69)
         self.assertEqual(scope["sources"], 2)
 
