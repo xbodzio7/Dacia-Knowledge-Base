@@ -1736,3 +1736,49 @@ The protected write-back workflow transferred only the two master CSVs and three
 - Removed the redundant `.github/workflows/stepway-folded-mirror-width-import.yml` push runner: the five observations are already in PR #1039, so leaving a runner that attempted a second apply after an early-exit step would risk a duplicate-import failure. The importer and its idempotency tests remain as a reproducible contract.
 
 - The committed `existing_configuration_missing_data_analysis.json` is explicitly a historical 2026-08-01 snapshot (87 missing technical, 12 missing equipment, 9 exhausted candidates); do not quote those totals as current. The generator now preserves `report_metadata.status=needs_review` with a documented deferral rather than silently relabelling that old payload current. A current-state gap report must be published as a separate reviewed JSON/Markdown package.
+
+## 2026-12-10 19:39 CET — Stepway steering-wheel material batch
+
+- Live `main` after PR #1039: `d586d21f729e5f44576cbeed1ed3141f797d7b50`. PR #1039 is merged; its five folded-mirror observations (IDs 9030–9034) are already present. Do not repeat page-20 extraction or import.
+- Reused the current CI diagnostic artifact from Quality run `48617427877` (exact PR #1039 head). It reports 95 scoped configurations, 45 missing technical slots and 12 missing equipment slots; this is scope-limited, not a complete 105-configuration portfolio inventory. Four Stepway Eco-G 120 Expression/Extreme configurations specifically lack `steering_wheel_material`.
+- Reused `project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json` and the four already-registered exact Stepway PDFs. Each page 3 explicitly states `kierownica pokryta skórą ekologiczną`. The 2026-07-03 cennik already marks the eco-leather wheel standard for Expression/Extreme and optional for Essential; Essential's existing foam observations are preserved. No source page was reread and no extraction was repeated.
+- This branch adds exactly four `steering_wheel_material=eco_leather` observations (IDs 9035–9038) for Stepway Expression/Extreme Eco-G 120 manual/automatic configurations. No Sandero, Stepway TCe 110, Jogger, Duster, Bigster or Spring configurations are changed.
+- Added a focused importer mapping and an idempotency test. Final CI on the exact PR head is required; no merge is claimed until all six required checks pass and the PR is current with `main`.
+- The 2026-12-08 Stepway reconciliation report remains `needs_review` because its master fingerprints changed. The package is not closed. Remaining explicit deferrals after DIM-004 resolution: roof-rail conflict, Media Nav Live standard/optional conflict, paint-colour mapping, and accessory compatibility/fitment.
+- The historical committed `existing_configuration_missing_data_analysis.json` remains an 2026-08-01 snapshot. Do not quote its 87/12 totals as current. The current CI artifact is diagnostic only; four configurations remain outside the declared completeness scope and six are excluded from that analysis.
+- - PR #1029 was inspected and closed as superseded: current `main` already contains the post-write-back dispatch and the updated regression test; its draft branch was behind and its assertion stale.
+- First PR #1040 CI attempt exposed two documentation-state issues: the changed next-package source scope needed a new `next_package_selection` and `rationale`, and the generated baseline blocks in `CHANGELOG.md`, `README.md`, `project/ROADMAP.md` and `project/SESSION_STATE.md` needed synchronization. Both canonical state fields and all generated baseline blocks have now been updated; rerun the six required checks on the final head.
+PR #1040: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1040. Initial PR head `85b4d5bcc0795576ab7a53d52a85aec16d21234d`; refresh this checkpoint if the head changes. Check all six required checks on the final head and verify zero commits behind `main` before automatic squash merge.
+
+
+
+## 2026-12-10 20:50 CET — PR #1040 test repair and exact-head validation checkpoint
+
+- Live `main`: `d586d21f729e5f44576cbeed1ed3141f797d7b50` (PR #1039 merged; five folded-mirror width observations IDs 9030–9034 are already canonical).
+- PR #1040 branch: `data/stepway-steering-wheel-material-import-20261210`; latest commit after the focused test repair: `581381184687805bb1951fa23823076a3c478be4`.
+- Branch comparison against `main`: 22 commits ahead, 0 behind; merge base is the current main SHA above.
+- The four intended master additions remain IDs 9035–9038, `steering_wheel_material=eco_leather`, limited to Stepway Expression/Extreme Eco-G 120 manual/automatic. Existing Essential `foam` values and all other models remain unchanged.
+- Exact-head Quality run `48631171655` on prior head `5de287597511ac66e3ab04f5f7baf95b2f296f32` failed in all three Python jobs because the new test expected the shared completion importer to add exactly four values, while its isolated full-ledger replay correctly added 20 across the wider ledger. The four target material rows were not shown to be wrong; the test's global-count assumption was wrong.
+- Corrected only `tests/test_stepway_steering_wheel_material_20261210.py`: it now asserts at least four importer additions and independently verifies exactly four expected Stepway material rows, source IDs, page-3 notes and second-run idempotency. Repair commit: `581381184687805bb1951fa23823076a3c478be4`.
+- On the prior head, Package workflow / Windows passed; Repository state / project-state --check and Generated documentation / documentation-baseline --check passed (Repository Baselines run `48631171855`). Python 3.10/3.13 unit tests failed on the single incorrect assertion; Python 3.14 full Quality also failed after the same unit-test result. These results do not validate the repaired head.
+- No workflow runs or combined statuses exist yet for repaired head `581381184687805bb1951fa23823076a3c478be4`. The connected GitHub tools expose no workflow-dispatch action. Do not rerun or cite the prior-head checks as validation of the repaired commit; do not merge.
+- **Next action:** Project Owner must manually dispatch the repository's Quality and Repository Baselines workflows for PR #1040's current branch/head `581381184687805bb1951fa23823076a3c478be4` (or otherwise trigger the six required checks on that exact head). Then inspect all six required checks on that exact SHA. If all pass, the PR remains 0 commits behind and mergeable, so squash-merge automatically under the standing authorization; otherwise repair only the actual in-scope failure.
+- No PDF extraction, page review or master-data import was repeated. The broader Stepway brochure reconciliation remains open with roof-rail, Media Nav Live, paint-colour and accessory-fitment deferrals.
+
+
+## 2026-12-10 22:15 CET — PR #1040 CI diagnosis and test contract repair
+
+- Exact PR head before this repair: `835533dc618923dc3ba1953beae018a1d5e60bda`. GitHub automatically started Quality and Repository Baselines on that head; Repository Baselines passed. Quality failed on Python 3.10, 3.13 and 3.14.
+- The three Python jobs reported the same single test error in `tests/test_stepway_steering_wheel_material_20261210.py`: the test accessed `first["deferred_total"]`, but the importer contract nests that field under `first["summary"]["deferred_total"]`. The importer source explicitly builds `out={"summary": {..., "deferred_total": ...}, ...}`; this was a test-path error, not a source-data or importer failure.
+- Corrected the assertion to `first["summary"]["deferred_total"] == 0` in commit `f45207af8168b6ce06b81808f509e924230f5460`. No source data, importer behavior, or unrelated tests changed.
+- The prior exact-head Windows package job passed. Repository Baselines passed on the prior head; these are not evidence for the new head.
+- **Next action:** inspect GitHub Actions for the new exact head `f45207af8168b6ce06b81808f509e924230f5460`. Require all six branch-protection checks on that exact head and zero commits behind current `main`; only then squash-merge under the standing authorization. Do not reread PDFs or repeat extraction/imports.
+
+
+## 2026-12-10 — PR #1040 second exact-head CI diagnosis
+
+- The first repaired head `d1f5ff33d84f35f8c75de75733433488624941bf` was validated by manually dispatched Quality run `48649567180` and Repository Baselines run `48649604963`. Repository Baselines passed. Quality failed in Python 3.10, 3.13 and 3.14 on one remaining idempotency assertion: on a no-op second importer pass, the summary omits the `values_added` counter entirely rather than emitting zero. The first pass and the four target row/source assertions were reached; this is a test expectation issue.
+- Quality log also shows the unrelated package-publish negative-case tests emitting their expected simulated errors; they completed as test cases and are not the cause. Windows package workflow passed on the same head.
+- Updated the idempotency assertion to `second["summary"].get("values_added", 0) == 0` in commit `c7653ff48628cf89c0e2c0813ec322dc73362451`. This preserves the intended idempotency contract without assuming the importer emits an explicit zero counter.
+- Repository Baselines passed on the previous head, not the new one. All six required checks must be verified again on the latest exact PR head before merge.
+- **Next action:** inspect automatic PR workflow runs for the new head; if absent, dispatch Quality and Repository Baselines manually. Diagnose only new exact-head failures; no PDF rereading or re-import.

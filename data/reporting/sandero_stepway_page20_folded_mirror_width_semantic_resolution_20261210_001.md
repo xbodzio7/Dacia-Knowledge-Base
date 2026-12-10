@@ -1,9 +1,9 @@
 # Stepway page 20 — folded-mirror width semantic resolution
 
 Report ID: sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001
-Generated: 2026-12-10T18:42:00+01:00
-Analysed commit: e1a7ee84d4e89b680404399e46579d1585dcbc54
-Status: current
+Generated: 2026-12-10T19:45:00+01:00
+Analysed commit: d586d21f729e5f44576cbeed1ed3141f797d7b50
+Status: current — DIM-004 revalidated; its five source observations and interpretation are unchanged.
 Scope: Resolve Stepway brochure page-20 DIM-004 mirror-state semantics and append five exact folded-mirror width observations.
 
 ## Evidence

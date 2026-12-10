@@ -111,9 +111,9 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001",
-    "generated_at": "2026-12-10T18:42:00+01:00",
+    "generated_at": "2026-12-10T19:45:00+01:00",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
-    "base_commit_sha": "e1a7ee84d4e89b680404399e46579d1585dcbc54",
+    "base_commit_sha": "d586d21f729e5f44576cbeed1ed3141f797d7b50",
     "input_files": [
       {
         "path": "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
@@ -135,8 +135,8 @@
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
-        "git_blob_sha": "e3c88a3ff5736718f53ee3f060c5b83843f7701f",
-        "sha256": "8838aaf3c131aa993084303fb09d765798cba87c78aef2cb54a504b0e02d48b8",
+        "git_blob_sha": "ef6692d6bf8833d7f1eb6bd600399d45f70aee36",
+        "sha256": "22c038e5aac6ecc2e257acba8f269659c9c569ad8e449fcd5128858185a0e5ae",
         "purpose": "Five new observations and existing 1784/2012 mm values."
       },
       {
@@ -153,7 +153,8 @@
       }
     ],
     "scope": "Resolve Stepway brochure page-20 DIM-004 mirror-state semantics and append five exact folded-mirror width observations.",
-    "status": "current"
+    "status": "current",
+    "revalidation_note": "Revalidated on the PR #1040 candidate after four unrelated steering_wheel_material observations were appended. The five folded-mirror observations (IDs 9030–9034), existing 2012 mm unfolded values, configuration scope and DIM-004 conclusion are unchanged."
   },
   "findings": [
     {

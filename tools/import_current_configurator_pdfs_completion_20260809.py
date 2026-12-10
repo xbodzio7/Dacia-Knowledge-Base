@@ -14,6 +14,13 @@ LEDGER = ROOT / "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20
 REPORT = ROOT / "data/reporting/dacia_configurator_pdf_completion_import_20260809.json"
 DATE = "2026-08-09"
 
+STEPWAY_ECOG120_MATERIAL_CONFIGS = frozenset({
+    "sandero_stepway_iii_expression_ecog120_manual",
+    "sandero_stepway_iii_expression_ecog120_automatic",
+    "sandero_stepway_iii_extreme_ecog120_manual",
+    "sandero_stepway_iii_extreme_ecog120_automatic",
+})
+
 
 def read_csv(name):
     with (MASTER / name).open(encoding="utf-8-sig", newline="") as f:
@@ -323,6 +330,8 @@ def build(apply=False):
         }
         for pat,(attr,val) in bool_patterns.items():
             if pat in st: add_value(config,attr,val,source,3,pat)
+        if config in STEPWAY_ECOG120_MATERIAL_CONFIGS and "kierownica pokryta skórą ekologiczną" in st:
+            add_value(config,"steering_wheel_material","eco_leather",source,3,"kierownica pokryta skórą ekologiczną")
         if "2 kluczyki z 3 przyciskami" in st: add_value(config,"key_count","2",source,3,"2 kluczyki z 3 przyciskami")
         elif "kluczyk z 3 przyciskami" in st: add_value(config,"key_count","1",source,3,"kluczyk z 3 przyciskami")
         for pat,val in [
