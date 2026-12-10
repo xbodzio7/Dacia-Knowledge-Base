@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-10",
+  "updated_on": "2026-12-11",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -54,85 +54,39 @@
     }
   },
   "next_package": {
-    "package_id": "sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001",
-    "kind": "source_brochure_assimilation",
-    "name": "Sandero Stepway Full Brochure Source-to-Master Reconciliation",
+    "package_id": "dacia_portfolio_missing_data_scope_expansion_20261211_001",
+    "kind": "portfolio_completeness_diagnostic",
+    "name": "Portfolio Missing-Data Scope Expansion and Canonical Backlog",
     "status": "planned",
-    "goal": "Complete the remaining source-to-master reconciliation of the 21-page official Sandero Stepway brochure using the existing archived PDF, extraction, page inventory, candidate dispositions and visual/semantic reviews. Reuse completed page-17–20 imports and decisions; import only exact, unsuperseded gaps. Do not repeat PDF extraction or completed page reviews.",
-    "source_paths": [
-      "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
-      "PDF/Konfiguratory/2026-08-09/sandero_stepway/sandero_stepway_iii_expression_ecog120_manual.pdf",
-      "PDF/Konfiguratory/2026-08-09/sandero_stepway/sandero_stepway_iii_expression_ecog120_automatic.pdf",
-      "PDF/Konfiguratory/2026-08-09/sandero_stepway/sandero_stepway_iii_extreme_ecog120_manual.pdf",
-      "PDF/Konfiguratory/2026-08-09/sandero_stepway/sandero_stepway_iii_extreme_ecog120_automatic.pdf"
-    ],
-    "report_id": "sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001",
-    "report_path": "data/reporting/sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001.json",
+    "goal": "Turn the current source-scoped missing-data diagnostic into an actionable, explicitly scoped portfolio backlog. Preserve the 95 configurations with completeness scopes, separately assess the 4 unscoped active configurations and 6 explicitly excluded Bigster configurations, validate the 39 technical and 10 equipment missing-slot groups, and identify safe batchable source work without repeating exhausted evidence searches.",
     "selection_evidence": {
-      "reviewed_report_ids": [
-        "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
-        "official_dacia_brochure_portfolio_readiness_review_20261126",
-        "sandero_stepway_full_brochure_inventory_review_20261126",
-        "sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126",
-        "sandero_stepway_residual_candidate_dispositions_20261206",
-        "sandero_stepway_brochure_residual_entity_mapping_triage_20261206",
-        "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208"
-      ],
-      "reviewed_evidence_paths": [
-        "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json",
-        "data/reporting/official_dacia_brochure_portfolio_readiness_review_20261126.json",
-        "data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json",
-        "data/reporting/sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126.json",
-        "data/reporting/sandero_stepway_residual_candidate_dispositions_20261206.json",
-        "data/reporting/sandero_stepway_brochure_residual_entity_mapping_triage_20261206.json",
-        "data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json",
-        "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json",
-        "project/packages/CHANGE_IMPACT_MATRIX_stepway_steering_wheel_material_20261210.md"
-      ],
-      "residual_scope": "Reconcile only still-unresolved exact source-to-master candidates and semantic/applicability boundaries in the existing 21-page Stepway brochure evidence. Reuse the archived source SHA, existing extraction and rendered inventory, 706-candidate ledger, existing residual dispositions, and all completed page-17–20 work. Do not rerun PDF extraction, re-review completed pages, repeat Jogger page 19, or duplicate any existing master row. Exact saved 2026-08-09 Stepway configuration PDFs are used only as fallback for the four missing Eco-G 120 Expression/Extreme steering_wheel_material values; their existing page-3 text ledger is reused without PDF rereading or extraction. No Sandero, TCe 110, Jogger, Duster, Bigster or Spring values are projected.",
-      "scope_resolutions": [
-        {
-          "report_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
-          "overlap_basis": "Sandero Stepway is included in the six-family cennik coverage assessment as a price-list and current-master-data scope.",
-          "excluded_scope": "The cennik report assesses price, commercial, technical and equipment records from official price lists only; it does not inventory or reconcile the Stepway brochure pages.",
-          "residual_scope": "This package covers the distinct Stepway brochure source and remaining page-level source-to-master mappings, using cennik observations only for source precedence and duplicate checks."
-        },
-        {
-          "report_id": "official_dacia_brochure_portfolio_readiness_review_20261126",
-          "overlap_basis": "Sandero Stepway is explicitly selected by the portfolio readiness review as a brochure source requiring full reconciliation.",
-          "excluded_scope": "The portfolio review is a source-readiness and package-selection assessment; its completed source registrations and targeted page closures are reused, not repeated.",
-          "residual_scope": "Complete the source-to-master reconciliation of unresolved Stepway brochure facts using the existing page inventory and exact evidence, without repeating completed page reviews."
-        },
-        {
-          "report_id": "sandero_stepway_full_brochure_inventory_review_20261126",
-          "overlap_basis": "Sandero Stepway is the sole brochure family in the existing 21-page inventory review.",
-          "excluded_scope": "Reuse the archived PDF identity, extraction receipts, rendered-page inventory and all candidate classifications already recorded; do not regenerate or reread completed pages.",
-          "residual_scope": "Resolve only the remaining candidate-to-master mappings and source-backed gaps that the inventory itself did not close."
-        },
-        {
-          "report_id": "sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126",
-          "overlap_basis": "Sandero Stepway is the exact model family covered by the completed page-20 exterior-dimension package.",
-          "excluded_scope": "All page-20 imported observations and their unresolved measurement semantics are closed or explicitly deferred; no page-20 re-import is allowed.",
-          "residual_scope": "Reconcile other still-open brochure facts and reuse page-20 outcomes as immutable completed evidence."
-        },
-        {
-          "report_id": "sandero_stepway_residual_candidate_dispositions_20261206",
-          "overlap_basis": "Sandero Stepway is the source family for the existing residual candidate disposition ledger.",
-          "excluded_scope": "Reuse all existing candidate dispositions and do not repeat already classified candidates or promote heuristic candidates automatically.",
-          "residual_scope": "Investigate only candidates whose status remains unresolved and for which exact independent source evidence can support a canonical mapping."
-        },
-        {
-          "report_id": "sandero_stepway_brochure_residual_entity_mapping_triage_20261206",
-          "overlap_basis": "Sandero Stepway is the source family covered by the residual entity-mapping triage.",
-          "excluded_scope": "Reuse the existing entity aliases, mapping triage and rejected/ambiguous classifications; do not repeat the same triage.",
-          "residual_scope": "Close only remaining entity-to-canonical-attribute/configuration mappings when the archived brochure provides exact evidence."
-        },
-        {
-          "report_id": "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
-          "overlap_basis": "Sandero Stepway is the exact brochure family in the latest remaining visual and semantic reconciliation.",
-          "excluded_scope": "Preserve all prior visual inspections, page crops, semantic deferrals and no-import decisions; do not reread completed pages.",
-          "residual_scope": "Continue from the latest unresolved dispositions and reconcile only newly supported exact facts or mappings not already represented in master data."
-        }
+      "prior_stepway_closure": "Stepway page-20 DIM-004 interpretation is resolved (1853 mm folded mirrors; 2012 mm unfolded; observations 9030–9034); four steering-wheel material observations 9035–9038 are merged; roof-rail and Media Nav Live conflicts have current-master/cennik resolutions while original brochure conflicts are preserved; paint mapping and accessory fitment remain explicit deferrals.",
+      "diagnostic_run_id": 48656574655,
+      "diagnostic_artifact_id": "16459992102",
+      "diagnostic_generated_at": "2026-12-10T21:55:26+00:00",
+      "diagnostic_base_commit_sha": "71a34e0972fa55fcb36bccc58bd9e17db2026766",
+      "diagnostic_status": "needs_review",
+      "scope_summary": {
+        "active_portfolio_configurations": 105,
+        "explicitly_excluded_configurations": 6,
+        "unscoped_configurations": 4,
+        "unique_scoped_configurations": 95,
+        "completeness_scope_count": 25,
+        "scoped_configuration_entries": 102,
+        "unique_missing_technical_slots": 39,
+        "missing_technical_slots_across_scope_entries": 41,
+        "unique_missing_equipment_slots": 10,
+        "missing_equipment_slots_across_scope_entries": 12,
+        "classified_not_applicable": 0,
+        "candidate_groups": 8,
+        "exhausted_source_candidate_groups": 8,
+        "eligible_candidates": 0
+      },
+      "limitations": [
+        "The 95 count is the number of unique configurations with existing completeness scopes, not the full active portfolio.",
+        "The diagnostic is source-scoped and marked needs_review; it is not yet a canonical full-portfolio completeness report.",
+        "All eight current candidate groups are marked source_exhausted_not_stated; no safe import is currently authorized.",
+        "The separate configuration-gap-evidence and resolution-plan artifacts in the same workflow bundle are dated 2026-06-26 and must not be treated as current."
       ]
     }
   },
@@ -211,8 +165,8 @@
     "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
-  "next_package_selection": "Continue the selected Stepway source-to-master package using exact 2026-08-09 configurator PDF fallback for the four missing Eco-G 120 steering_wheel_material slots; keep all other model families outside this package.",
-  "rationale": "The current 2026-12-10 CI gap diagnostic and already registered page-3 evidence identify four missing scalar values in the exact Stepway Eco-G 120 scope. The four archived PDFs provide direct source wording; importing only these four values closes the identified gaps without re-extraction or projection to other models.",
+  "next_package_selection": "Build a complete, accurately scoped missing-data backlog across the active portfolio, beginning with the four unscoped and six excluded configurations and then validating the 95 already-scoped configurations; no import until exact source evidence is identified.",
+  "rationale": "The latest diagnostic is useful but explicitly source-scoped and needs review. Its eight candidate groups are exhausted, so immediate repeated searching would add no value. The next high-leverage step is to repair portfolio coverage accounting, classify the 4 unscoped and 6 excluded configurations, and create a reliable batchable backlog before further source assimilation.",
   "package_replanning": {
     "from_package_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
     "to_package_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
