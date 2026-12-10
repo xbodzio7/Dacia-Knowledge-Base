@@ -8,7 +8,7 @@
 - Default branch: `main`
 - Source of truth: repository
 - Main SHA tracking: dynamic
-- State updated: 2026-12-10
+- State updated: 2026-12-11
 
 ## Phase
 
@@ -42,9 +42,9 @@ Refresh official Polish MY26 cennik residual coverage across Sandero/Sandero Ste
 
 ## Next package
 
-**Sandero Stepway Full Brochure Source-to-Master Reconciliation** — `planned`
+**Portfolio Missing-Data Scope Expansion and Canonical Backlog** — `planned`
 
-Complete the remaining source-to-master reconciliation of the 21-page official Sandero Stepway brochure using the existing archived PDF, extraction, page inventory, candidate dispositions and visual/semantic reviews. Reuse completed page-17–20 imports and decisions; import only exact, unsuperseded gaps. Do not repeat PDF extraction or completed page reviews.
+Turn the current source-scoped missing-data diagnostic into an actionable, explicitly scoped portfolio backlog. Preserve the 95 configurations with completeness scopes, separately assess the 4 unscoped active configurations and 6 explicitly excluded Bigster configurations, validate the 39 technical and 10 equipment missing-slot groups, and identify safe batchable source work without repeating exhausted evidence searches.
 
 ## Autonomy
 
