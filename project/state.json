@@ -211,8 +211,8 @@
     "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
-  "next_package_selection": "Sandero Stepway Full Brochure Source-to-Master Reconciliation",
-  "rationale": "The six-family official MY26 cennik refresh is complete with no additional safely importable rows. The current missing-data analysis has nine source-exhausted candidates and zero eligible imports; the existing brochure portfolio and Stepway residual reports identify the next bounded source-backed reconciliation. Reuse all existing extraction, inventory, candidate dispositions and page-17–20 imports.",
+  "next_package_selection": "Continue the selected Stepway source-to-master package using exact 2026-08-09 configurator PDF fallback for the four missing Eco-G 120 steering_wheel_material slots; keep all other model families outside this package.",
+  "rationale": "The current 2026-12-10 CI gap diagnostic and already registered page-3 evidence identify four missing scalar values in the exact Stepway Eco-G 120 scope. The four archived PDFs provide direct source wording; importing only these four values closes the identified gaps without re-extraction or projection to other models.",
   "package_replanning": {
     "from_package_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
     "to_package_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
