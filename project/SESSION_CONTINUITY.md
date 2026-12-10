@@ -1665,3 +1665,25 @@ The protected write-back workflow transferred only the two master CSVs and three
 - The connected GitHub toolset exposes repository reads, branch/PR operations and run inspection, but no GitHub Actions workflow-dispatch action. Therefore no report-generation workflow was dispatched in this session and no generated report or import is claimed.
 - Resume at the canonical six-family cennik residual report generation/validation step. Reuse the master/source counts and existing model reports above; do not re-read PDF pages, repeat Jogger page 19, duplicate historical price/technical rows, or hand-edit generated `STATE_SUMMARY.md`.
 - No manual action is requested from the Project Owner in this checkpoint; the limitation is the currently connected dispatch capability.
+
+
+## 2026-12-10 — six-family MY26 cennik residual refresh (PR #1035)
+
+**Package result and report**
+- PR #1035: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1035 — branch `data/dacia-my26-cennik-residual-refresh-20261210`, base `ee674f13a99b228bc3626db7ed43c7ecb700c3dd`.
+- New report pair: `data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json/.md`; registered in `data/reporting/report_registry.json`.
+- The refreshed assessment covers six model families and eight source/date entries: 86 source-configuration links, 93 catalogue-price cells, 66 source-specific price rows, 642 commercial mappings, 704 scalar technical observations, 21 ranges and 1,273 availability observations.
+- No additional cennik fact was confirmed as both absent and safely importable. No master rows, IDs, import specs or source archives changed.
+- Reuse boundaries: Duster page 9 (18 dimensions), Spring 155 mm/DC40 POWER, Jogger special non-metallic paint correction (2,700 PLN), Bigster November technical-table date/archive and Striker pages 3–5 (682 availability rows) are complete. Do not repeat those imports or reread their pages.
+- Still deferred: Sandero Eco-G 120 injection/LPG and interior/trim semantics; Jogger metallic-paint applicability; Bigster HDC applicability and extra dimensions; Spring power/battery and dimension conflicts; Striker page-6/7 technical semantics. Preserve exact evidence boundaries; no inference.
+
+**Canonical state transition**
+- The cennik package is promoted from planned `next_package` to completed `current_package` with exact PR #1035 completion receipt tied to report-changing commit `e89289d9f5580a8e53a48cf6d52677383e49923a`.
+- The next planned package is `sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001`.
+- Reuse the archived 21-page Stepway PDF, existing extraction/render inventory, 706-candidate ledger, existing residual dispositions and visual/semantic triage. Reuse completed page-17–20 imports; do not repeat PDF extraction, completed page reviews or Jogger page 19.
+- Existing missing-data analysis has 87 technical and 12 equipment missing slots, nine source-exhausted candidates and zero eligible candidates. These are not permission to infer or fabricate values.
+
+**Validation and merge boundary**
+- On initial PR head `2e8f2ae2abf0c589769387f8be9c3a739e63c491`, report freshness passed on Python 3.13 and the reporting workflow succeeded. The package-state transition gate correctly rejected the report/registry addition while the package remained queued as next; this PR now includes the canonical state promotion and generated summary.
+- Final-head validation is pending after the state/documentation repair. Recheck all six required checks on the exact final PR head, then auto-merge only if the PR is current with main, mergeable and clean, and all six required checks pass. Main protection remains unchanged.
+- No user action is requested.
