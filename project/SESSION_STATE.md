@@ -159,7 +159,7 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 - 27 reguł statusów,
 - walidator repozytorium w wersji 0.10,
 - 8998 obserwacji w `configuration_attribute_values.csv`,
-- 245 wersjonowanych specyfikacji w `data/imports/configuration_values`,
+- 246 wersjonowanych specyfikacji w `data/imports/configuration_values`,
 - 472 obserwacji w `configuration_attribute_value_ranges.csv`,
 - 28 wersjonowanych specyfikacji w `data/imports/configuration_value_ranges`,
 - 11091 rekordów w `configuration_attribute_availability.csv`,
