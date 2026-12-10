@@ -8,7 +8,7 @@
 - Default branch: `main`
 - Source of truth: repository
 - Main SHA tracking: dynamic
-- State updated: 2026-12-09
+- State updated: 2026-12-10
 
 ## Phase
 
@@ -36,15 +36,15 @@
 
 ## Current package
 
-**Sandero Stepway Page 20 Exterior Dimension Semantic Crosswalk and Import** — `complete`
+**Striker MY26 Equipment Availability Matrix — Pages 3–5** — `complete`
 
-Import only page-20 exterior dimensions absent from current master data for the five exact source-linked Eco-G 120 configurations, reuse existing observations, and preserve unresolved width semantics.
+Import source-backed equipment availability for 11 exact Striker MY26 configurations from the official 2026-11-02 Polish cennik, using grade summaries, the detailed matrix and explicit named package compositions; preserve the undefined P marker and unsupported applicability boundaries.
 
 ## Next package
 
-**Striker MY26 Equipment Availability Matrix — Pages 3–5** — `active`
+**Official Polish Dacia MY26 Cennik Residual Coverage Refresh** — `planned`
 
-Import source-backed equipment availability for 11 exact Striker MY26 configurations from the official 2026-11-02 Polish cennik, using the grade summaries, detailed matrix and explicit named package compositions; preserve the undefined P marker and all unsupported applicability boundaries.
+Refresh the source-first residual coverage assessment across all six model families now represented in the master data, including Striker MY26 pages 3–5; identify only genuinely missing technical, equipment and commercial facts and import source-backed gaps without repeating completed Spring or Duster dimension work.
 
 ## Autonomy
 
