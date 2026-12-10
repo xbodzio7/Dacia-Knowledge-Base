@@ -344,5 +344,6 @@
     "Striker pages 3–5 are complete; pages 6–7 and other unresolved semantic items remain deferred until exact source evidence supports a canonical mapping.",
     "This is a no-op data refresh: no master rows, IDs, import specs or source archives were changed."
   ],
-  "next_action": "Close this cennik residual refresh as a verified no-op after report/registry validation. Then return to the canonical brochure backlog and select the next high-yield source-backed batch from the existing portfolio readiness and missing-data reports; reuse all completed page reviews and do not repeat cennik or Jogger page-19 work."
+  "next_action": "Close this cennik residual refresh as a verified no-op after report/registry validation. Then return to the canonical brochure backlog and select the next high-yield source-backed batch from the existing portfolio readiness and missing-data reports; reuse all completed page reviews and do not repeat cennik or Jogger page-19 work.",
+  "status": "complete"
 }
