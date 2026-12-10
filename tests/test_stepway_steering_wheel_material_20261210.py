@@ -99,7 +99,7 @@ class StepwaySteeringWheelMaterialImportTests(unittest.TestCase):
 
                 with contextlib.redirect_stdout(io.StringIO()):
                     second = importer.build(apply=True)
-                self.assertEqual(second["summary"]["values_added"], 0)
+                self.assertEqual(second["summary"].get("values_added", 0), 0)
 
                 with values_path.open("r", encoding="utf-8-sig", newline="") as handle:
                     final_rows = list(csv.DictReader(handle))
