@@ -27,7 +27,7 @@
 - Master CSV files: 48
 - Master rows: 24227
 - Configuration values: 8998
-- Configuration import specifications: 245
+- Configuration import specifications: 246
 - Configuration value ranges: 472
 - Configuration range import specifications: 28
 - Availability records: 11091
