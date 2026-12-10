@@ -1764,3 +1764,12 @@ PR #1040: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1040. Initial PR
 - No workflow runs or combined statuses exist yet for repaired head `581381184687805bb1951fa23823076a3c478be4`. The connected GitHub tools expose no workflow-dispatch action. Do not rerun or cite the prior-head checks as validation of the repaired commit; do not merge.
 - **Next action:** Project Owner must manually dispatch the repository's Quality and Repository Baselines workflows for PR #1040's current branch/head `581381184687805bb1951fa23823076a3c478be4` (or otherwise trigger the six required checks on that exact head). Then inspect all six required checks on that exact SHA. If all pass, the PR remains 0 commits behind and mergeable, so squash-merge automatically under the standing authorization; otherwise repair only the actual in-scope failure.
 - No PDF extraction, page review or master-data import was repeated. The broader Stepway brochure reconciliation remains open with roof-rail, Media Nav Live, paint-colour and accessory-fitment deferrals.
+
+
+## 2026-12-10 22:15 CET — PR #1040 CI diagnosis and test contract repair
+
+- Exact PR head before this repair: `835533dc618923dc3ba1953beae018a1d5e60bda`. GitHub automatically started Quality and Repository Baselines on that head; Repository Baselines passed. Quality failed on Python 3.10, 3.13 and 3.14.
+- The three Python jobs reported the same single test error in `tests/test_stepway_steering_wheel_material_20261210.py`: the test accessed `first["deferred_total"]`, but the importer contract nests that field under `first["summary"]["deferred_total"]`. The importer source explicitly builds `out={"summary": {..., "deferred_total": ...}, ...}`; this was a test-path error, not a source-data or importer failure.
+- Corrected the assertion to `first["summary"]["deferred_total"] == 0` in commit `f45207af8168b6ce06b81808f509e924230f5460`. No source data, importer behavior, or unrelated tests changed.
+- The prior exact-head Windows package job passed. Repository Baselines passed on the prior head; these are not evidence for the new head.
+- **Next action:** inspect GitHub Actions for the new exact head `f45207af8168b6ce06b81808f509e924230f5460`. Require all six branch-protection checks on that exact head and zero commits behind current `main`; only then squash-merge under the standing authorization. Do not reread PDFs or repeat extraction/imports.
