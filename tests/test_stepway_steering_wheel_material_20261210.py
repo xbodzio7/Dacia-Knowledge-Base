@@ -70,7 +70,7 @@ class StepwaySteeringWheelMaterialImportTests(unittest.TestCase):
                     first = importer.build(apply=True)
 
                 self.assertEqual(first["summary"]["values_added"], 4)
-                self.assertEqual(first["summary"]["deferred_total"], 0)
+                self.assertEqual(first["deferred_total"], 0)
 
                 with values_path.open("r", encoding="utf-8-sig", newline="") as handle:
                     imported = list(csv.DictReader(handle))
