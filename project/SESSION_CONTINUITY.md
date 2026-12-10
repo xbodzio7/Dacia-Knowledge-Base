@@ -1734,3 +1734,5 @@ The protected write-back workflow transferred only the two master CSVs and three
 - Reporting totals updated in scope tests: manual Eco-G 120 327 applicable / 315 present / 12 missing; automatic Stepway Eco-G 120 134 / 130 / 4. These are scope denominators, not new imports.
 
 - Removed the redundant `.github/workflows/stepway-folded-mirror-width-import.yml` push runner: the five observations are already in PR #1039, so leaving a runner that attempted a second apply after an early-exit step would risk a duplicate-import failure. The importer and its idempotency tests remain as a reproducible contract.
+
+- The committed `existing_configuration_missing_data_analysis.json` is explicitly a historical 2026-08-01 snapshot (87 missing technical, 12 missing equipment, 9 exhausted candidates); do not quote those totals as current. The generator now preserves `report_metadata.status=needs_review` with a documented deferral rather than silently relabelling that old payload current. A current-state gap report must be published as a separate reviewed JSON/Markdown package.
