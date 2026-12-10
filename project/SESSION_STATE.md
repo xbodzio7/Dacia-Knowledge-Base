@@ -152,20 +152,20 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 ## Verified Quality Baseline
 
 <!-- dkb:documentation-baseline:session:start -->
-- 2066 testów automatycznych zakończonych powodzeniem,
+- 2072 testów automatycznych zakończonych powodzeniem,
 - 48 pliki CSV w `data/master`,
-- 24227 rekordów danych,
+- 24234 rekordów danych,
 - 51 relacje między tabelami,
 - 27 reguł statusów,
 - walidator repozytorium w wersji 0.10,
-- 8998 obserwacji w `configuration_attribute_values.csv`,
-- 245 wersjonowanych specyfikacji w `data/imports/configuration_values`,
+- 9003 obserwacji w `configuration_attribute_values.csv`,
+- 246 wersjonowanych specyfikacji w `data/imports/configuration_values`,
 - 472 obserwacji w `configuration_attribute_value_ranges.csv`,
 - 28 wersjonowanych specyfikacji w `data/imports/configuration_value_ranges`,
 - 11091 rekordów w `configuration_attribute_availability.csv`,
 - 8901 rekordów `standard`, 713 `optional`, 1395 `not_available`, 82 `package` i 0 `unknown`,
-- 417 kanonicznych atrybutów w 30 kategoriach,
-- baza SQLite obejmująca 48 tabele i 24227 rekordów,
+- 418 kanonicznych atrybutów w 30 kategoriach,
+- baza SQLite obejmująca 48 tabele i 24234 rekordów,
 - zgodność schematu i zawartości SQLite z plikami CSV,
 - wszystkie źródłowe pliki CSV zapisane jako UTF-8.
 <!-- dkb:documentation-baseline:session:end -->
@@ -328,7 +328,7 @@ PR #775 corrected the generated state summary and merged as `d457774820839acf58c
 
 Captured the exact numeric row from the official Bigster brochure: 4 YouClip mounting points for Essential and 5 for Expression, Journey and Extreme. Added the canonical integer attribute `youclip_mount_points` in the existing Infotainment category and 14 source-linked scalar observations for the 14 active Bigster configurations linked to the brochure (2 Essential, 4 per other grade).
 
-Source page 21, SHA-256 `76795d4ea524172a324fd44b6a630ffbb14be9d151df8c95de79a8dd4e6aed74`. Observation IDs 8217–8230. Three focused tests verify the source receipt, exact manifest, active source-linked configuration set and grade mapping. No existing observations were overwritten.
+Source page 21, SHA-256 `76795d4ea524182a324fd44b6a630ffbb14be9d151df8c95de79a8dd4e6aed74`. Observation IDs 8217–8230. Three focused tests verify the source receipt, exact manifest, active source-linked configuration set and grade mapping. No existing observations were overwritten.
 
 The broader **Official Bigster Brochure Full Assimilation** package remains active.
 
@@ -451,7 +451,7 @@ PR #832 was merged into `main` with squash commit `d48a22262d5127108bd139474a890
 
 The importer verifies the archived PDF SHA-256, exact configuration/grade scope, uniqueness and master/specification consistency. The six mandatory exact-head CI checks passed on PR head `01788e61bd104232e77001af901f938712ac00bc`; source-fidelity review also passed. No independent approval was available or required under D-026. PR #832 is closed and merged.
 
-Post-merge master baseline: 48 CSV files, 22,791 master rows, 8,492 configuration values, 189 configuration import specifications, 451 value ranges, 25 range import specifications, 10,399 availability records, 417 attributes and 30 attribute categories; test baseline 1,988. The canonical state and generated summary are synchronized in the follow-up state-closure package.
+Post-merge master baseline: 48 CSV files, 22,791 master rows, 8,492 configuration values, 189 configuration import specifications, 451 value ranges, 25 range import specifications, 10,399 availability records, 418 attributes and 30 attribute categories; test baseline 1,988. The canonical state and generated summary are synchronized in the follow-up state-closure package.
 
 Next: audit current registered Polish MY26 price lists against master price and commercial mappings, keeping the owner's cennik-first priority. Brochures remain deferred; do not use configurator inference to fill price-list gaps.
 
@@ -461,7 +461,7 @@ PR #845 was merged into `main` with squash commit `4cd0d14be0665dce393889d673ad6
 
 The PR updated the live baseline to 1,994 tests, 48 master CSV files, 22,809 rows, 8,510 configuration values and 190 import specifications, but did not transition `current_package` / `next_package`. The follow-up state-closure PR synchronizes `project/state.json` and the generated `project/STATE_SUMMARY.md`: Sandero Eco-G 120 is recorded as complete with PR #845 and its exact merge commit. The next cennik-only package is a bounded residual coverage assessment of technical/equipment values in the latest official Polish MY26 price lists. The five-model catalogue-price/commercial-matrix audit found no confirmed missing current price or commercial mapping records. Brochures and configurator inference remain deferred.
 
-The post-merge Quality workflow for PR #846 is run #44417134605 on exact main commit `89f205ed4c214d56ca8d79fab218c6391679ba79`; at this checkpoint, Python 3.10, Python 3.13 and Windows have passed, while Python 3.14 is still running the full quality gate. Repository Baselines run #44417134619 completed successfully, including project-state and generated-documentation checks.
+The post-merge Quality workflow for PR #846 is run #44418134605 on exact main commit `89f205ed4c214d56ca8d79fab218c6391679ba79`; at this checkpoint, Python 3.10, Python 3.13 and Windows have passed, while Python 3.14 is still running the full quality gate. Repository Baselines run #44418134619 completed successfully, including project-state and generated-documentation checks.
 
 ## Bigster MY26 2026-10-01 Cennik Equipment Evidence Note Synchronization — 2026-11-19
 
@@ -494,7 +494,7 @@ PR #870 was merged into `main` as `285cf33151a489dafdce53b45434b22ad76717e1` fro
 
 The Spring MY26 2026-02-06 cennik review resolved the Extreme DC 40 kW P marker as part of the POWER package, not a standalone option. It added exactly two source-specific 155 mm ground-clearance observations for Expression Electric 70 and Extreme Electric 100. Essential remains explicitly `not_stated` because its 14-inch wheels do not meet the source's 15-inch qualifier. Other dimension callouts remain excluded where applicability or measurement semantics are not explicit. The source-scoped technical comparison logic ensures that a slot bound to one source is not treated as a missing observation for unrelated source editions.
 
-Final baseline: 2,018 tests, 48 master CSV files, 22,857 master rows, 8,530 configuration values, 193 configuration import specifications, 451 value ranges, 25 range import specifications, 10,399 availability records, 417 attributes and 30 attribute categories.
+Final baseline: 2,018 tests, 48 master CSV files, 22,857 master rows, 8,530 configuration values, 193 configuration import specifications, 451 value ranges, 25 range import specifications, 10,399 availability records, 418 attributes and 30 attribute categories.
 
 ## PR portfolio cleanup — 2026-11-21
 

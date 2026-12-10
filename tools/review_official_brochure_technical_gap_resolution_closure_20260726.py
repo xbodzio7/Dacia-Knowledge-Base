@@ -263,6 +263,27 @@ def verify_current_coverage() -> None:
         )
         expected_scalar.update({"src_pl_sandero_stepway_brochure_20260202": 15})
         expected_total += 15
+    stepway_page20_import = [
+        row for row in scalar
+        if row.get("source_code") == "src_pl_sandero_stepway_brochure_20260202"
+        and 9030 <= int(row.get("id", "0")) <= 9034
+    ]
+    if stepway_page20_import:
+        ensure(len(stepway_page20_import) == 5, "Stepway page-20 folded-mirror width receipt differs")
+        ensure(
+            [int(row["id"]) for row in sorted(stepway_page20_import, key=lambda row: int(row["id"]))]
+            == list(range(9030, 9035)),
+            "Stepway page-20 folded-mirror width IDs differ",
+        )
+        ensure(
+            {row.get("attribute_code", "") for row in stepway_page20_import}
+            == {"overall_width_with_mirrors_folded"},
+            "Stepway page-20 folded-mirror width attribute differs",
+        )
+        ensure({row.get("value", "") for row in stepway_page20_import} == {"1853"}, "Stepway page-20 folded-mirror width values differ")
+        ensure({row.get("observation_date", "") for row in stepway_page20_import} == {"2026-02-02"}, "Stepway page-20 observation date differs")
+        expected_scalar.update({"src_pl_sandero_stepway_brochure_20260202": 5})
+        expected_total += 5
     eco_mode = [
         row
         for row in scalar

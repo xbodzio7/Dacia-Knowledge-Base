@@ -3,7 +3,7 @@
 Report ID: dacia_my26_cennik_residual_coverage_refresh_20261210_001
 Generated: 2026-12-10T12:00:00+01:00
 Analysed commit: ee674f13a99b228bc3626db7ed43c7ecb700c3dd
-Status: current
+Status: needs_review
 Scope: Refresh of official Polish MY26 cennik coverage across Sandero/Sandero Stepway, Duster, Jogger, Bigster, Spring and Striker. Reuses existing master rows and reviewed evidence; excludes brochures, configurator inference, accessories, promotions, financing and all duplicate imports.
 
 ## Result

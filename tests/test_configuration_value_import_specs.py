@@ -81,6 +81,7 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                 "sandero-stepway-page14-usb-ports-count-20260202.json",
                 "sandero-stepway-page15-speaker-count-20260202.json",
                 "sandero-stepway-page15-usb-ports-count-20260202.json",
+                "sandero-stepway-page20-folded-mirror-width-20260202.json",
                 "sandero-stepway-page20-front_track-20260202.json",
                 "sandero-stepway-page20-ground_clearance-20260202.json",
                 "sandero-stepway-page20-rear_track-20260202.json",

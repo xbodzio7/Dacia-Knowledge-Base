@@ -395,13 +395,13 @@ All notable changes to this project will be documented in this file.
 * Cross-file validation now covers 34 declared relationships.
 * Lifecycle and catalogue status validation now covers 19 declared rules.
 <!-- dkb:documentation-baseline:changelog:start -->
-* The automated test suite now contains 2066 tests.
-* The verified master-data baseline now contains 48 CSV files and 24227 rows.
-* SQLite verification now covers 48 tables and 24227 rows.
-* Configuration attribute values now contain 8998 dated records.
-* Declarative scalar configuration-value imports now contain 245 versioned JSON specifications.
+* The automated test suite now contains 2072 tests.
+* The verified master-data baseline now contains 48 CSV files and 24234 rows.
+* SQLite verification now covers 48 tables and 24234 rows.
+* Configuration attribute values now contain 9003 dated records.
+* Declarative scalar configuration-value imports now contain 246 versioned JSON specifications.
 * Configuration value ranges now contain 472 dated records from 28 range specifications.
-* The canonical catalogue now contains 417 attributes in 30 categories.
+* The canonical catalogue now contains 418 attributes in 30 categories.
 * Equipment availability now contains 11091 records: 8901 `standard`, 713 `optional`, 1395 `not_available`, 82 `package` and 0 `unknown`.
 <!-- dkb:documentation-baseline:changelog:end -->
 

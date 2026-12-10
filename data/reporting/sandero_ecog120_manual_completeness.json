@@ -225,6 +225,12 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "overall_width_with_mirrors_folded",
+      "fuel_type_code": "",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "effective_from": "2026-02-02"
+    },
+    {
       "attribute_code": "rear_overhang",
       "fuel_type_code": ""
     },

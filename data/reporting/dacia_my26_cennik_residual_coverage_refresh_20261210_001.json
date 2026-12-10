@@ -64,7 +64,7 @@
       }
     ],
     "scope": "Refresh of official Polish MY26 cennik coverage across Sandero/Sandero Stepway, Duster, Jogger, Bigster, Spring and Striker. Reuses existing master rows and reviewed evidence; excludes brochures, configurator inference, accessories, promotions, financing and all duplicate imports.",
-    "status": "current"
+    "status": "needs_review"
   },
   "coverage": {
     "model_families": 6,

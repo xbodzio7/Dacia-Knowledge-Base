@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "kind": "official_web_semantic_snapshot",
+  "title": "Dane techniczne — Sandero Stepway — Dacia Polska",
+  "source_url": "https://www.dacia.pl/samochody/sandero-stepway-crossover/porownaj.html",
+  "captured_on": "2026-12-10",
+  "scope": "Semantic clarification only. This page is not used as the source of the numeric 1853 mm value or as evidence for another model year.",
+  "evidence": [
+    {
+      "section": "Wymiary",
+      "label": "Szerokość całkowita z lusterkami zewnętrznymi",
+      "value": "1853/2012 (złożone/rozłożone)",
+      "source_lines": [
+        115,
+        116
+      ],
+      "interpretation": {
+        "1853": "mirrors folded",
+        "2012": "mirrors unfolded"
+      }
+    }
+  ],
+  "use_boundary": [
+    "The 1853 mm numeric observation is sourced from the official 2026-02-02 Sandero Stepway brochure, page 20.",
+    "This web snapshot is used only to resolve the folded/unfolded mirror-state semantics.",
+    "No configurator data is used for colours or surcharges.",
+    "No values are projected to Sandero, other models, or configurations outside the five source-linked Stepway Eco-G 120 configurations."
+  ]
+}

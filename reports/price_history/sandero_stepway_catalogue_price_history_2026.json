@@ -10,7 +10,7 @@
     "base_commit_sha": "53ef9c776fa366fe2353c268bc13783fc31b2d49",
     "scope": "Official Polish MY26 catalogue gross prices for 19 exact Sandero and Sandero Stepway configurations, comparing the complete 2026-08-11 baseline with the 2026-11-02 cennik; promotions, financing, leasing, accessories and dealer offers are excluded.",
     "status": "current",
-    "review_note": "The only changed source-registry rows since the prior report concern the Bigster brochure and Jogger 2026-10-01 cennik. Neither concerns Sandero. The Sandero 2026-08-11 and 2026-11-02 source registrations were checked field by field; their dates, market, active status, PDF SHA-256 values and references are unchanged. configuration_prices.csv, the 2026-11-02 import specification, the 2026-08-11 extract and the 2026-10-01 reconciliation report are byte-identical to the previously analysed commit. The broad sources.csv fingerprint is retained, and this explicit review record captures the unrelated file-level change without treating it as a Sandero price-data change.",
+    "review_note": "The newly added Stepway folded-mirror semantic snapshot is not a catalogue-price source and does not change any Sandero or Sandero Stepway price event. The Sandero 2026-08-11 and 2026-11-02 source registrations remain unchanged; their dates, market, active status, PDF SHA-256 values and references were checked field by field. The configuration price rows and dated price evidence are unaffected by this semantic-only source registration.",
     "input_files": [
       {
         "path": "data/master/configuration_prices.csv",
@@ -19,8 +19,8 @@
       },
       {
         "path": "data/master/sources.csv",
-        "git_blob_sha": "c66773a9d650b8f28455ab2ec81e6c337fd10456",
-        "sha256": "7db867ba5471c3fabc2c9461971b26e2540e30119830e47cecc617c081f5afc6"
+        "git_blob_sha": "67adc7ad554aa70ce486d1da19bc18e966bb52b8",
+        "sha256": "75f286509f7b8e384f5e1ae7184a1871f95729b13f080447bd5793b3ffabf61b"
       },
       {
         "path": "project/sources/sandero_stepway_price_my26_20261102_import_spec.json",
@@ -39,8 +39,8 @@
       },
       {
         "path": "project/sources/sandero_stepway_catalogue_price_history_review.json",
-        "git_blob_sha": "701dfb4f6ae2cdf786ee86bb0ddeb2c40f200f95",
-        "sha256": "4bf4ec25381324a5cc903a8c1dfe67fb14f3cd6c75dac2faa7f009fd2cbd73d8"
+        "git_blob_sha": "eb0540336397fea818668bc9652f582ca5a71471",
+        "sha256": "15dedfd44e1e0bdd6816d77dde0a4ba69ed7fc33764c9c439636545f639cdb04"
       }
     ]
   },

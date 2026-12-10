@@ -20,7 +20,7 @@ CONFIGURATIONS = {'sandero_iii_expression_ecog120_manual',
  'sandero_stepway_iii_essential_ecog120_manual',
  'sandero_stepway_iii_expression_ecog120_manual',
  'sandero_stepway_iii_extreme_ecog120_manual'}
-EXPECTED_TECHNICAL = {'applicable': 324, 'coverage_percent': '96.30', 'denominator': 324, 'missing': 12, 'not_applicable': 0, 'present': 312}
+EXPECTED_TECHNICAL = {'applicable': 327, 'coverage_percent': '96.33', 'denominator': 327, 'missing': 12, 'not_applicable': 0, 'present': 315}
 EXPECTED_EQUIPMENT = {'applicable': 345,
  'coverage_percent': '87.25',
  'denominator': 345,
@@ -35,12 +35,12 @@ EXPECTED_SOURCE_REGISTRATION = {'expected': 5, 'future': 0, 'inactive': 0, 'meta
 EXPECTED_AREAS = {'covered': 10, 'denominator': 20, 'missing': 0, 'partial': 10, 'source_missing': 0}
 EXPECTED_SECTIONS = {'covered': 144, 'denominator': 180, 'missing': 9, 'not_applicable': 0, 'partial': 27, 'source_missing': 0}
 EXPECTED_COMPARISON_SUMMARY = {'prices': {'comparisons': 10, 'equal': 0, 'different': 10, 'not_comparable': 0},
- 'technical': {'comparisons': 748, 'equal': 489, 'different': 187, 'not_comparable': 72},
+ 'technical': {'comparisons': 758, 'equal': 492, 'different': 187, 'not_comparable': 79},
  'equipment': {'comparisons': 690, 'equal': 529, 'different': 24, 'not_comparable': 137},
  'total_differences': 221}
 EXPECTED_EVIDENCE_SUMMARY = {'total': 56, 'ambiguous': 0, 'found': 0, 'not_stated': 40, 'out_of_scope': 16}
 EXPECTED_PAIR_TYPES = {'different_version_same_transmission': 10}
-EXPECTED_NOT_COMPARABLE = {'technical': 72, 'equipment': 137, 'prices': 0}
+EXPECTED_NOT_COMPARABLE = {'technical': 79, 'equipment': 137, 'prices': 0}
 EXPECTED_RANGED = 43
 EXPECTED_TECHNICAL_GAPS = 12
 EXPECTED_EQUIPMENT_GAPS = 44
@@ -58,7 +58,7 @@ class SanderoEcoG120ManualReportingScopeTests(unittest.TestCase):
         scope = self.completeness["scope"]
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
         self.assertEqual(scope["reporting_configurations"], 5)
-        self.assertEqual(scope["technical_slots"], 66)
+        self.assertEqual(scope["technical_slots"], 67)
         self.assertEqual(scope["equipment_attributes"], 69)
         self.assertEqual(scope["sources"], 5)
 

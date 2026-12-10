@@ -1717,3 +1717,22 @@ The protected write-back workflow transferred only the two master CSVs and three
 
 **Execution invariants**
 - GitHub-first; no local clone, terminal, Work/Codex or TinyFish. Reuse existing extracted pages, rendered images, candidate IDs, prior dispositions and merged import receipts. Keep all six required checks, exact-head freshness and main protection unchanged. Automatic squash-merge only after all documented readiness gates pass on the exact final PR head.
+
+
+
+## 2026-12-10 — Stepway page-20 folded-mirror width data import
+
+- PR #1038 is merged; current main base: `e1a7ee84d4e89b680404399e46579d1585dcbc54`.
+- PR #1039 contains the actual master-data import. Its first exact-head Quality run exposed two integration omissions: the new spec lacked a matching master attribute and was absent from the generic spec allowlist. Both are corrected in this revision.
+- Existing Stepway Eco-G 120 values retained: `overall_width=1784 mm` and `overall_width_with_mirrors=2012 mm` for the five exact configurations.
+- Added `overall_width_with_mirrors_folded` (integer mm), clarified the existing mirror-width attribute as unfolded, and imported five 1853 mm observations (IDs 9030–9034) from official brochure page 20.
+- Official Dacia technical comparison is registered only as semantic corroboration; the numeric 1853 mm remains sourced from the archived 2026-02-02 brochure.
+- No values were projected to non-Stepway Sandero, Hybrid 155, TCe 110 or other configurations. No configurator evidence was used for colours or surcharges.
+- Do not reread page 20 or repeat the earlier extraction/crosswalk. Continue from the existing 706-candidate ledger and residual dispositions; roof rails, Media Nav Live speaker count, colours and accessory fitment remain deferred.
+
+- After importing the five 1853 mm observations, Quality run `48610628536` identified the expected source-scope contract update: the new technical slot had to be declared in the default, manual and automatic Stepway Eco-G 120 completeness specifications. It is now scoped by `src_pl_sandero_stepway_brochure_20260202`, effective from 2026-02-02, so no non-Stepway Sandero configuration receives the slot.
+- Reporting totals updated in scope tests: manual Eco-G 120 327 applicable / 315 present / 12 missing; automatic Stepway Eco-G 120 134 / 130 / 4. These are scope denominators, not new imports.
+
+- Removed the redundant `.github/workflows/stepway-folded-mirror-width-import.yml` push runner: the five observations are already in PR #1039, so leaving a runner that attempted a second apply after an early-exit step would risk a duplicate-import failure. The importer and its idempotency tests remain as a reproducible contract.
+
+- The committed `existing_configuration_missing_data_analysis.json` is explicitly a historical 2026-08-01 snapshot (87 missing technical, 12 missing equipment, 9 exhausted candidates); do not quote those totals as current. The generator now preserves `report_metadata.status=needs_review` with a documented deferral rather than silently relabelling that old payload current. A current-state gap report must be published as a separate reviewed JSON/Markdown package.

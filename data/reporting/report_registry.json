@@ -9,6 +9,16 @@
       "depends_on_paths": []
     },
     {
+      "report_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
+      "json_path": "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json",
+      "markdown_path": "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.md",
+      "depends_on": [
+        "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
+        "striker_my26_equipment_page3_5_matrix_import_20261209_001"
+      ],
+      "depends_on_paths": []
+    },
+    {
       "report_id": "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
       "json_path": "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json",
       "markdown_path": "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.md",
@@ -157,6 +167,15 @@
       "depends_on_paths": []
     },
     {
+      "report_id": "sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001",
+      "json_path": "data/reporting/sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001.json",
+      "markdown_path": "data/reporting/sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001.md",
+      "depends_on": [
+        "sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126"
+      ],
+      "depends_on_paths": []
+    },
+    {
       "report_id": "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
       "json_path": "data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json",
       "markdown_path": "data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.md",
@@ -199,6 +218,17 @@
       "depends_on_paths": []
     },
     {
+      "report_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
+      "json_path": "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json",
+      "markdown_path": "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.md",
+      "depends_on": [
+        "striker_my26_technical_data_review_20261124_001",
+        "striker_my26_priced_options_packages_matrix_20261124_001",
+        "striker_my26_matrix_marker_semantics_correction_20261124_001"
+      ],
+      "depends_on_paths": []
+    },
+    {
       "report_id": "striker_my26_matrix_marker_semantics_correction_20261124_001",
       "json_path": "data/reporting/striker_my26_matrix_marker_semantics_correction_20261124_001.json",
       "markdown_path": "data/reporting/striker_my26_matrix_marker_semantics_correction_20261124_001.md",
@@ -221,27 +251,6 @@
       "depends_on": [
         "striker_my26_priced_options_packages_matrix_20261124_001",
         "striker_my26_matrix_marker_semantics_correction_20261124_001"
-      ],
-      "depends_on_paths": []
-    },
-    {
-      "report_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
-      "json_path": "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json",
-      "markdown_path": "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.md",
-      "depends_on": [
-        "striker_my26_technical_data_review_20261124_001",
-        "striker_my26_priced_options_packages_matrix_20261124_001",
-        "striker_my26_matrix_marker_semantics_correction_20261124_001"
-      ],
-      "depends_on_paths": []
-    },
-    {
-      "report_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
-      "json_path": "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json",
-      "markdown_path": "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.md",
-      "depends_on": [
-        "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
-        "striker_my26_equipment_page3_5_matrix_import_20261209_001"
       ],
       "depends_on_paths": []
     }

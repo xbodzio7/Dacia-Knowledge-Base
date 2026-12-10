@@ -37,7 +37,7 @@ class SanderoCataloguePriceHistoryTests(unittest.TestCase):
             self.assertEqual(data["report_metadata"]["reviewed_on"], "2026-11-29")
             self.assertEqual(data["report_metadata"]["generated_at"], "2026-11-29T15:00:00Z")
             self.assertEqual(data["report_metadata"]["status"], "current")
-            self.assertIn("Neither concerns Sandero", data["report_metadata"]["review_note"])
+            self.assertIn("not a catalogue-price source", data["report_metadata"]["review_note"])
             self.assertIn(
                 "project/sources/sandero_stepway_catalogue_price_history_review.json",
                 {item["path"] for item in data["report_metadata"]["input_files"]},
