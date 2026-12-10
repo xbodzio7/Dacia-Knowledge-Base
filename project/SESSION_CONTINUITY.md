@@ -1719,13 +1719,13 @@ The protected write-back workflow transferred only the two master CSVs and three
 - GitHub-first; no local clone, terminal, Work/Codex or TinyFish. Reuse existing extracted pages, rendered images, candidate IDs, prior dispositions and merged import receipts. Keep all six required checks, exact-head freshness and main protection unchanged. Automatic squash-merge only after all documented readiness gates pass on the exact final PR head.
 
 
-## 2026-12-10 — Stepway page-20 folded-mirror width import package
 
-- PR #1038 is merged; current main base for this package: e1a7ee84d4e89b680404399e46579d1585dcbc54.
-- The next canonical package remains sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001. Do not re-read brochure page 20: its visual review and dimension crosswalk already exist.
-- Existing Stepway Eco-G 120 master values are overall_width=1784 mm and overall_width_with_mirrors=2012 mm for the five source-linked configurations. The missing value is 1853 mm.
-- Official Dacia Stepway technical comparison explicitly labels 1853/2012 as mirrors folded/unfolded. The archived 2026-02-02 brochure page 20 remains the numeric source for 1853; the web snapshot is semantic corroboration only.
-- Proposed data change: add overall_width_with_mirrors_folded (integer mm), clarify the existing overall_width_with_mirrors definition as unfolded, and import five 1853 mm observations for the five exact Stepway Eco-G 120 configurations.
-- A push-triggered, guarded import workflow is included so merging the infrastructure/spec PR creates a separate data PR and dispatches the existing required checks. Do not claim the five values are imported until that data PR is merged.
-- The September configurator colour/surcharge batch was explicitly excluded: project policy forbids using the configurator as a source for colours or surcharges.
-- PR #1029's unique two-test dispatch contract was reviewed; its implementation is already in main via PR #1030, but its regression test was not. The test is included in this package; PR #1029 is therefore redundant and should be closed after this test lands.
+## 2026-12-10 — Stepway page-20 folded-mirror width data import
+
+- PR #1038 is merged; current main base: `e1a7ee84d4e89b680404399e46579d1585dcbc54`.
+- PR #1039 contains the actual master-data import. Its first exact-head Quality run exposed two integration omissions: the new spec lacked a matching master attribute and was absent from the generic spec allowlist. Both are corrected in this revision.
+- Existing Stepway Eco-G 120 values retained: `overall_width=1784 mm` and `overall_width_with_mirrors=2012 mm` for the five exact configurations.
+- Added `overall_width_with_mirrors_folded` (integer mm), clarified the existing mirror-width attribute as unfolded, and imported five 1853 mm observations (IDs 9030–9034) from official brochure page 20.
+- Official Dacia technical comparison is registered only as semantic corroboration; the numeric 1853 mm remains sourced from the archived 2026-02-02 brochure.
+- No values were projected to non-Stepway Sandero, Hybrid 155, TCe 110 or other configurations. No configurator evidence was used for colours or surcharges.
+- Do not reread page 20 or repeat the earlier extraction/crosswalk. Continue from the existing 706-candidate ledger and residual dispositions; roof rails, Media Nav Live speaker count, colours and accessory fitment remain deferred.
