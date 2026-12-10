@@ -1,0 +1,349 @@
+{
+  "report_metadata": {
+    "schema_version": 1,
+    "report_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
+    "generated_at": "2026-12-10T12:00:00+01:00",
+    "reviewed_on": "2026-12-10",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "base_commit_sha": "ee674f13a99b228bc3626db7ed43c7ecb700c3dd",
+    "input_files": [
+      {
+        "path": "data/master/sources.csv",
+        "git_blob_sha": "c66773a9d650b8f28455ab2ec81e6c337fd10456",
+        "sha256": "7db867ba5471c3fabc2c9461971b26e2540e30119830e47cecc617c081f5afc6"
+      },
+      {
+        "path": "data/master/source_configurations.csv",
+        "git_blob_sha": "0da273fb28bf00429500a0b313a237ef4cf9e5c9",
+        "sha256": "79041d73d56590c7f75ab9b7a901d69fe744d046f93e31a136268834944289a1"
+      },
+      {
+        "path": "data/master/configurations.csv",
+        "git_blob_sha": "7d3831694be0de775db21a9fe3f3a88826cf1d26",
+        "sha256": "7075724773cbbb284bc1a071a0e51c2fa92b094a9c60a2e39535fa5f9c08afb3"
+      },
+      {
+        "path": "data/master/configuration_prices.csv",
+        "git_blob_sha": "cf756fe3bec49d650012a52f4b42ccb9702b839a",
+        "sha256": "ac59ab8e78c292202167ad64145299490b5785bf08cd53bf8cc7fe77b24df790"
+      },
+      {
+        "path": "data/master/commercial_item_configurations.csv",
+        "git_blob_sha": "f69efcb794364127f56f2db40a1459d1898f0aec",
+        "sha256": "d35b069fc676cbb4e70e6972b97d15fdb5be1a48690c8e867c8265ec6b0f856c"
+      },
+      {
+        "path": "data/master/configuration_attribute_values.csv",
+        "git_blob_sha": "054ac663bb02c12fe2af1237264862a6b606c337",
+        "sha256": "fab3413c1bc23070277759e354e3a0e734c0e4060efb5df41ab1bb565ac0e014"
+      },
+      {
+        "path": "data/master/configuration_attribute_availability.csv",
+        "git_blob_sha": "c75331f636634273cc3c4528f4566a5d32c9db87",
+        "sha256": "aed4e43214ac7e4bf7c93e68572f44bb472e816f8d9349d3fabddab20b2d6160"
+      },
+      {
+        "path": "data/master/configuration_attribute_value_ranges.csv",
+        "git_blob_sha": "bee657130ca86a5b2acd440590756b37d17fffcf",
+        "sha256": "692da8fc7f06129bcd81c5969055d14b75021ee937e4eb24ccde5c13547e6ca9"
+      },
+      {
+        "path": "data/master/attributes.csv",
+        "git_blob_sha": "6e1efb5d7531f855aa8a086a9fd7b8bc779aadf5",
+        "sha256": "d24a2b19d5da75e26957dc240acb09d1955f856fbd42b9e6d6fe7d5b7e8d4db1"
+      },
+      {
+        "path": "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json",
+        "git_blob_sha": "01b4bb68a1b3c1d7627a094190f3a30d9678b725",
+        "sha256": "aa55bc6f0ce09723fdf67439c03e0e6ce70bf96667941051af68ffc9e7eb5794"
+      },
+      {
+        "path": "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json",
+        "git_blob_sha": "d611ef6440d3dd0c349b1078172fa36baa4e8750",
+        "sha256": "1b88c0031aef9ad08f1a284350d9f76111c389e037936ca9e212afac232ad99e"
+      }
+    ],
+    "scope": "Refresh of official Polish MY26 cennik coverage across Sandero/Sandero Stepway, Duster, Jogger, Bigster, Spring and Striker. Reuses existing master rows and reviewed evidence; excludes brochures, configurator inference, accessories, promotions, financing and all duplicate imports.",
+    "status": "current"
+  },
+  "coverage": {
+    "model_families": 6,
+    "source_date_entries": 8,
+    "source_configuration_links": 86,
+    "catalogue_price_cells": 93,
+    "source_specific_price_rows": 66,
+    "commercial_item_configuration_mappings": 642,
+    "technical_scalar_observations": 704,
+    "technical_value_ranges": 21,
+    "equipment_availability_observations": 1273,
+    "by_source": [
+      {
+        "model": "Sandero / Sandero Stepway",
+        "date": "2026-11-02",
+        "source_configurations": 19,
+        "catalogue_price_cells": 15,
+        "source_specific_price_rows": 15,
+        "commercial_mappings": 209,
+        "technical_scalar_observations": 111,
+        "technical_value_ranges": 0,
+        "equipment_availability_observations": 27
+      },
+      {
+        "model": "Duster",
+        "date": "2026-11-02",
+        "source_configurations": 16,
+        "catalogue_price_cells": 16,
+        "source_specific_price_rows": 0,
+        "price_rows_reused": 16,
+        "commercial_mappings": 64,
+        "technical_scalar_observations": 18,
+        "technical_value_ranges": 0,
+        "equipment_availability_observations": 0
+      },
+      {
+        "model": "Jogger",
+        "date": "2026-10-01",
+        "source_configurations": 12,
+        "catalogue_price_cells": 11,
+        "source_specific_price_rows": 11,
+        "commercial_mappings": 54,
+        "technical_scalar_observations": 0,
+        "technical_value_ranges": 0,
+        "equipment_availability_observations": 0
+      },
+      {
+        "model": "Jogger",
+        "date": "2026-11-02",
+        "source_configurations": 12,
+        "catalogue_price_cells": 11,
+        "source_specific_price_rows": 0,
+        "price_rows_reused": 11,
+        "commercial_mappings": 12,
+        "technical_scalar_observations": 0,
+        "technical_value_ranges": 0,
+        "equipment_availability_observations": 0
+      },
+      {
+        "model": "Bigster",
+        "date": "2026-10-01",
+        "source_configurations": 13,
+        "catalogue_price_cells": 13,
+        "source_specific_price_rows": 13,
+        "commercial_mappings": 86,
+        "technical_scalar_observations": 150,
+        "technical_value_ranges": 0,
+        "equipment_availability_observations": 564
+      },
+      {
+        "model": "Bigster",
+        "date": "2026-11-02",
+        "source_configurations": 0,
+        "source_configuration_link_policy": "intentional price/commercial-only revision; technical table explicitly dated 2026-10-01",
+        "catalogue_price_cells": 13,
+        "source_specific_price_rows": 13,
+        "commercial_mappings": 86,
+        "technical_scalar_observations": 0,
+        "technical_value_ranges": 0,
+        "equipment_availability_observations": 0
+      },
+      {
+        "model": "Spring",
+        "date": "2026-02-06",
+        "source_configurations": 3,
+        "catalogue_price_cells": 3,
+        "source_specific_price_rows": 3,
+        "commercial_mappings": 10,
+        "technical_scalar_observations": 2,
+        "technical_value_ranges": 0,
+        "equipment_availability_observations": 0
+      },
+      {
+        "model": "Striker",
+        "date": "2026-11-02",
+        "source_configurations": 11,
+        "catalogue_price_cells": 11,
+        "source_specific_price_rows": 11,
+        "commercial_mappings": 121,
+        "technical_scalar_observations": 423,
+        "technical_value_ranges": 21,
+        "equipment_availability_observations": 682
+      }
+    ],
+    "notes": [
+      "Duster's 16 catalogue-price rows are reused from existing history; no duplicate source-specific price rows were added.",
+      "Jogger's November edition reuses all 11 catalogue-price rows; its 12 commercial mappings are additional dated special non-metallic paint mappings.",
+      "Bigster November has intentionally zero source-configuration links because its price/commercial revision is represented directly; its technical table is dated 2026-10-01 and reuses October technical/equipment observations.",
+      "Striker scalar observations (423) and ranges (21) predate the page 3–5 import; the 682 availability observations were added by the completed Striker package. Counts describe represented current records, not new additions in this refresh."
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "no-additional-safe-cennik-imports-across-six-families",
+      "status": "resolved",
+      "detail": "The current master data and reviewed official MY26 cennik evidence were reconciled across all six model families. No additional cennik fact was confirmed as both absent and safely importable without duplicate rows, unsupported applicability or semantic inference. No master data changed in this refresh.",
+      "evidence_refs": [
+        "data/master/configuration_attribute_values.csv",
+        "data/master/configuration_attribute_availability.csv",
+        "data/master/configuration_attribute_value_ranges.csv",
+        "data/master/configuration_prices.csv",
+        "data/master/commercial_item_configurations.csv",
+        "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "duster-page9-exterior-dimension-crosswalk",
+      "status": "resolved",
+      "detail": "The 18 source-dated Duster page-9 dimension observations across six exact 4x2/4x4 configurations are already present. Do not repeat the crosswalk or re-import its values.",
+      "evidence_refs": [
+        "data/reporting/duster_my26_20261102_dimension_diagram_crosswalk_review_20261119.json",
+        "data/master/configuration_attribute_values.csv"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "sandero-ecog120-injection-and-lpg-capacity-semantics",
+      "status": "needs_review",
+      "detail": "The Sandero cennik's unqualified Eco-G 120 injection value and 40 l LPG capacity do not establish fuel-specific injection or total-versus-fillable capacity semantics. Existing 18 fuel-specific capacity observations are retained; do not transfer Jogger wording without a normalized shared-engine identity.",
+      "evidence_refs": [
+        "data/reporting/sandero_my26_20261102_ecog120_injection_lpg_semantics_review_20261119_001.json",
+        "data/master/configuration_attribute_values.csv"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "sandero-interior-dimensions-and-trim-semantics",
+      "status": "needs_review",
+      "detail": "Interior callouts and decorative trim descriptors still lack an exact canonical attribute/configuration crosswalk. Do not collapse them into generic dimensions, upholstery or appearance fields.",
+      "evidence_refs": [
+        "data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.json",
+        "data/master/attributes.csv"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "jogger-20261001-historical-paint-price-delta",
+      "status": "resolved",
+      "detail": "The former 2026-10-01 special non-metallic paint price discrepancy was corrected to the source-verified 2,700 PLN mapping in the merged master. The prior 2,800 PLN unresolved disposition is superseded; do not reopen without contradictory source evidence.",
+      "evidence_refs": [
+        "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
+        "data/master/commercial_item_configurations.csv"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "jogger-metallic-paint-variant-applicability",
+      "status": "needs_review",
+      "detail": "The metallic-paint price pair is present in the cennik, but no named-colour or exact configuration crosswalk establishes applicability. Do not create additional metallic-paint mappings by inference.",
+      "evidence_refs": [
+        "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
+        "data/master/commercial_item_configurations.csv"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "bigster-hdc-grade-drivetrain-applicability",
+      "status": "needs_review",
+      "detail": "The HDC qualifier 'Extreme oraz 4x4' does not establish whether grade and drivetrain conditions are conjunctive or independent. Preserve the existing six configuration statuses; do not infer a Boolean truth table.",
+      "evidence_refs": [
+        "data/reporting/bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.json",
+        "data/master/configuration_attribute_availability.csv"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "bigster-additional-dimension-callouts",
+      "status": "needs_review",
+      "detail": "Additional transverse, seatback-angle and seat-height/clearance callouts lack exact canonical attribute mappings or a defensible configuration crosswalk. No rows are proposed.",
+      "evidence_refs": [
+        "data/master/attributes.csv",
+        "data/master/configuration_attribute_values.csv",
+        "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261001.pdf"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "spring-my26-power-and-battery-source-conflict",
+      "status": "needs_review",
+      "detail": "Spring MY26 page 2 narrative and page 5 technical table disagree on Electric 70 power and battery capacity. Preserve both source contexts; do not select one value for master data.",
+      "evidence_refs": [
+        "project/packages/spring-my26-dimension-and-dc40-review-20261120.md",
+        "PDF/Cenniki/DACIA SPRING cennik MY26 20260206.pdf"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "spring-my26-dimension-callout-semantics",
+      "status": "needs_review",
+      "detail": "The 1519 mm overall-height callout conflicts with existing 1489 mm observations; 1900 mm side-view and interior callouts remain semantically ambiguous. Do not replace existing values or add speculative rows.",
+      "evidence_refs": [
+        "project/packages/spring-my26-dimension-and-dc40-review-20261120.md",
+        "data/master/configuration_attribute_values.csv"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "spring-dc40-power-package-marker",
+      "status": "resolved",
+      "detail": "The Extreme DC 40 kW P marker is a POWER-package component. Existing package mapping is retained; no standalone Extreme DC40 option is added.",
+      "evidence_refs": [
+        "project/packages/spring-my26-dimension-and-dc40-review-20261120.md"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "spring-15-inch-ground-clearance",
+      "status": "resolved",
+      "detail": "Two 155 mm ground-clearance observations for Expression Electric 70 and Extreme Electric 100 are already present. Essential's 14-inch wheel state remains not_stated for this source.",
+      "evidence_refs": [
+        "project/packages/spring-my26-dimension-and-dc40-review-20261120.md",
+        "data/master/configuration_attribute_values.csv"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "bigster-november-technical-table-date-scope",
+      "status": "resolved",
+      "detail": "The 2026-11-02 Bigster cennik's technical table is explicitly dated 2026-10-01 and is represented by October's 150 scalar and 564 availability observations. November price/commercial coverage is represented; no technical/equipment duplicates are required.",
+      "evidence_refs": [
+        "data/master/sources.csv",
+        "data/master/configuration_attribute_values.csv",
+        "data/master/configuration_attribute_availability.csv"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "striker-my26-pages-3-5-equipment-matrix",
+      "status": "resolved",
+      "detail": "The completed Striker MY26 pages 3–5 package imported 682 availability observations across 11 exact configurations and 62 attributes (514 standard, 82 not_available, 4 optional, 82 package). Do not repeat extraction or import; the undefined P marker remains excluded.",
+      "evidence_refs": [
+        "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json",
+        "data/master/configuration_attribute_availability.csv"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    },
+    {
+      "finding_id": "striker-my26-technical-and-pages-6-7-semantic-residuals",
+      "status": "needs_review",
+      "detail": "The existing pages 6–7 review and 423 scalar plus 21 range observations are reused. CO₂ Hybrid 155 (95/96), masses, maximum luggage capacity with rear seat folded, tyre applicability and unnamed dimensions remain unresolved or semantically unsupported; do not re-extract pages or infer values.",
+      "evidence_refs": [
+        "data/reporting/striker_my26_technical_data_review_20261124_001.json",
+        "data/reporting/striker_my26_technical_completeness_20261124.json",
+        "data/master/configuration_attribute_values.csv",
+        "data/master/configuration_attribute_value_ranges.csv"
+      ],
+      "last_verified_at": "2026-12-10T12:00:00+01:00"
+    }
+  ],
+  "decisions": [
+    "Official Polish cenniks remain the only active source class for this package; brochure assimilation is the next source class, not part of this report.",
+    "Do not duplicate unchanged catalogue prices, technical observations, ranges or equipment states for later source editions.",
+    "Do not infer applicability from omitted cells, P markers, ambiguous qualifiers or unlabelled dimension callouts.",
+    "The former Jogger 2026-10-01 special non-metallic paint price discrepancy is resolved in current master data; metallic-paint applicability remains open.",
+    "The Bigster November technical table date and archive coverage are resolved; reuse October technical/equipment records.",
+    "Striker pages 3–5 are complete; pages 6–7 and other unresolved semantic items remain deferred until exact source evidence supports a canonical mapping.",
+    "This is a no-op data refresh: no master rows, IDs, import specs or source archives were changed."
+  ],
+  "next_action": "Close this cennik residual refresh as a verified no-op after report/registry validation. Then return to the canonical brochure backlog and select the next high-yield source-backed batch from the existing portfolio readiness and missing-data reports; reuse all completed page reviews and do not repeat cennik or Jogger page-19 work.",
+  "status": "complete"
+}
