@@ -27,75 +27,108 @@
     "attribute_categories": 30
   },
   "current_package": {
-    "package_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
-    "kind": "source_price_list_assimilation",
-    "name": "Striker MY26 Equipment Availability Matrix — Pages 3–5",
-    "status": "complete",
-    "goal": "Import source-backed equipment availability for 11 exact Striker MY26 configurations from the official 2026-11-02 Polish cennik, using grade summaries, the detailed matrix and explicit named package compositions; preserve the undefined P marker and unsupported applicability boundaries.",
-    "report_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
-    "report_path": "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json",
-    "master_data_changed": true,
-    "source_paths": [
-      "PDF/Cenniki/striker-price.pdf"
-    ],
-    "completion": {
-      "pull_request": 1033,
-      "package_commit_sha": "709f87a73fe6014c05479ae525cfbd7aab11353d",
-      "completed_on": "2026-12-10",
-      "availability_records_added": 682,
-      "report_path": "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json"
-    }
-  },
-  "next_package": {
     "package_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
     "kind": "source_price_list_assimilation",
     "name": "Official Polish Dacia MY26 Cennik Residual Coverage Refresh",
-    "status": "planned",
-    "goal": "Refresh the source-first residual coverage assessment across all six model families now represented in the master data, including Striker MY26 pages 3–5; identify only genuinely missing technical, equipment and commercial facts and import source-backed gaps without repeating completed Spring or Duster dimension work.",
+    "status": "complete",
+    "goal": "Refresh official Polish MY26 cennik residual coverage across Sandero/Sandero Stepway, Duster, Jogger, Bigster, Spring and Striker; reuse completed evidence, resolve stale dispositions, and import only genuinely missing source-backed facts.",
     "report_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
     "report_path": "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json",
-    "source_scope": "Current archived official Polish MY26 cenniks and already extracted source evidence for Sandero/Sandero Stepway, Duster, Jogger, Bigster, Spring and Striker; do not re-read pages where reusable extraction/review artifacts exist.",
-    "selection_evidence": {
-      "reviewed_report_ids": [
-        "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
-        "spring_my26_price_list_source_assimilation_review_20261114_001",
-        "striker_my26_equipment_page3_5_matrix_import_20261209_001"
-      ],
-      "reviewed_evidence_paths": [
-        "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json",
-        "project/packages/spring-my26-dimension-and-dc40-review-20261120.md",
-        "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json"
-      ],
-      "residual_scope": "The existing cross-model MY26 residual assessment covers five model families and predates the 682-row Striker equipment import. Refresh it for all six families, reuse completed Spring (two ground-clearance rows; DC40/V2L P markers resolved as POWER package) and Duster page-9 dimension work, and isolate remaining eligible gaps from unresolved/non-importable facts.",
-      "scope_resolutions": [
-        {
-          "report_id": "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
-          "overlap_basis": "Bigster, Duster, Jogger, Sandero and Spring are intentionally included because this package refreshes the prior five-family residual assessment.",
-          "excluded_scope": "Do not repeat already reviewed or imported facts from the prior assessment; exclude its completed findings and retain only unresolved, source-verifiable residual gaps.",
-          "residual_scope": "Reconcile current master-data gaps against current archived MY26 cenniks across all six families, adding only facts absent from the master data and extending the prior five-family scope with Striker."
-        },
-        {
-          "report_id": "spring_my26_price_list_source_assimilation_review_20261114_001",
-          "overlap_basis": "Spring is included as one of the six model families in the cross-model refresh, not as a request to repeat the Spring-specific review.",
-          "excluded_scope": "Exclude the completed Spring ground-clearance records and the already reviewed DC40/V2L POWER package marker interpretation; do not re-read those source pages.",
-          "residual_scope": "Check only other still-missing Spring cennik facts not covered by the completed review, using reusable extraction artifacts and importing only verified residual values."
-        },
-        {
-          "report_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
-          "overlap_basis": "Striker is included because the new six-family refresh extends the older five-family residual assessment to the recently imported Striker model.",
-          "excluded_scope": "Exclude all 682 equipment availability observations from pages 3–5 and their 62 canonical attributes already imported by the completed Striker package.",
-          "residual_scope": "Assess only Striker technical, equipment and commercial cennik facts outside the completed pages 3–5 matrix import; reuse existing extracted evidence and import only genuinely absent verified facts."
-        }
-      ]
-    },
+    "master_data_changed": false,
     "source_paths": [
       "PDF/Cenniki/DACIA SANDERO cennik MY26 20261102.pdf",
       "PDF/Cenniki/DACIA DUSTER cennik MY26 20261102.pdf",
       "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
+      "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261001.pdf",
       "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
       "PDF/Cenniki/DACIA SPRING cennik MY26 20260206.pdf",
       "PDF/Cenniki/striker-price.pdf"
-    ]
+    ],
+    "completion": {
+      "pull_request": 1035,
+      "package_commit_sha": "e89289d9f5580a8e53a48cf6d52677383e49923a",
+      "completed_on": "2026-12-10",
+      "report_path": "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json",
+      "master_data_changed": false,
+      "result": "verified_no_op_no_additional_safe_cennik_import"
+    }
+  },
+  "next_package": {
+    "package_id": "sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001",
+    "kind": "source_brochure_assimilation",
+    "name": "Sandero Stepway Full Brochure Source-to-Master Reconciliation",
+    "status": "planned",
+    "goal": "Complete the remaining source-to-master reconciliation of the 21-page official Sandero Stepway brochure using the existing archived PDF, extraction, page inventory, candidate dispositions and visual/semantic reviews. Reuse completed page-17–20 imports and decisions; import only exact, unsuperseded gaps. Do not repeat PDF extraction or completed page reviews.",
+    "source_paths": [
+      "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf"
+    ],
+    "report_id": "sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001",
+    "report_path": "data/reporting/sandero_stepway_full_brochure_source_to_master_reconciliation_20261126_001.json",
+    "selection_evidence": {
+      "reviewed_report_ids": [
+        "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
+        "official_dacia_brochure_portfolio_readiness_review_20261126",
+        "sandero_stepway_full_brochure_inventory_review_20261126",
+        "sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126",
+        "sandero_stepway_residual_candidate_dispositions_20261206",
+        "sandero_stepway_brochure_residual_entity_mapping_triage_20261206",
+        "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208"
+      ],
+      "reviewed_evidence_paths": [
+        "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json",
+        "data/reporting/official_dacia_brochure_portfolio_readiness_review_20261126.json",
+        "data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json",
+        "data/reporting/sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126.json",
+        "data/reporting/sandero_stepway_residual_candidate_dispositions_20261206.json",
+        "data/reporting/sandero_stepway_brochure_residual_entity_mapping_triage_20261206.json",
+        "data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json"
+      ],
+      "residual_scope": "Reconcile only still-unresolved exact source-to-master candidates and semantic/applicability boundaries in the existing 21-page Stepway brochure evidence. Reuse the archived source SHA, existing extraction and rendered inventory, 706-candidate ledger, existing residual dispositions, and all completed page-17–20 work. Do not rerun PDF extraction, re-review completed pages, repeat Jogger page 19, or duplicate any existing master row.",
+      "scope_resolutions": [
+        {
+          "report_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
+          "overlap_basis": "Sandero Stepway is included in the six-family cennik coverage assessment as a price-list and current-master-data scope.",
+          "excluded_scope": "The cennik report assesses price, commercial, technical and equipment records from official price lists only; it does not inventory or reconcile the Stepway brochure pages.",
+          "residual_scope": "This package covers the distinct Stepway brochure source and remaining page-level source-to-master mappings, using cennik observations only for source precedence and duplicate checks."
+        },
+        {
+          "report_id": "official_dacia_brochure_portfolio_readiness_review_20261126",
+          "overlap_basis": "Sandero Stepway is explicitly selected by the portfolio readiness review as a brochure source requiring full reconciliation.",
+          "excluded_scope": "The portfolio review is a source-readiness and package-selection assessment; its completed source registrations and targeted page closures are reused, not repeated.",
+          "residual_scope": "Complete the source-to-master reconciliation of unresolved Stepway brochure facts using the existing page inventory and exact evidence, without repeating completed page reviews."
+        },
+        {
+          "report_id": "sandero_stepway_full_brochure_inventory_review_20261126",
+          "overlap_basis": "Sandero Stepway is the sole brochure family in the existing 21-page inventory review.",
+          "excluded_scope": "Reuse the archived PDF identity, extraction receipts, rendered-page inventory and all candidate classifications already recorded; do not regenerate or reread completed pages.",
+          "residual_scope": "Resolve only the remaining candidate-to-master mappings and source-backed gaps that the inventory itself did not close."
+        },
+        {
+          "report_id": "sandero_stepway_page20_exterior_dimension_semantic_crosswalk_import_20261126",
+          "overlap_basis": "Sandero Stepway is the exact model family covered by the completed page-20 exterior-dimension package.",
+          "excluded_scope": "All page-20 imported observations and their unresolved measurement semantics are closed or explicitly deferred; no page-20 re-import is allowed.",
+          "residual_scope": "Reconcile other still-open brochure facts and reuse page-20 outcomes as immutable completed evidence."
+        },
+        {
+          "report_id": "sandero_stepway_residual_candidate_dispositions_20261206",
+          "overlap_basis": "Sandero Stepway is the source family for the existing residual candidate disposition ledger.",
+          "excluded_scope": "Reuse all existing candidate dispositions and do not repeat already classified candidates or promote heuristic candidates automatically.",
+          "residual_scope": "Investigate only candidates whose status remains unresolved and for which exact independent source evidence can support a canonical mapping."
+        },
+        {
+          "report_id": "sandero_stepway_brochure_residual_entity_mapping_triage_20261206",
+          "overlap_basis": "Sandero Stepway is the source family covered by the residual entity-mapping triage.",
+          "excluded_scope": "Reuse the existing entity aliases, mapping triage and rejected/ambiguous classifications; do not repeat the same triage.",
+          "residual_scope": "Close only remaining entity-to-canonical-attribute/configuration mappings when the archived brochure provides exact evidence."
+        },
+        {
+          "report_id": "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
+          "overlap_basis": "Sandero Stepway is the exact brochure family in the latest remaining visual and semantic reconciliation.",
+          "excluded_scope": "Preserve all prior visual inspections, page crops, semantic deferrals and no-import decisions; do not reread completed pages.",
+          "residual_scope": "Continue from the latest unresolved dispositions and reconcile only newly supported exact facts or mappings not already represented in master data."
+        }
+      ]
+    }
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -172,8 +205,8 @@
     "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
-  "next_package_selection": "Official Polish Dacia MY26 Cennik Residual Coverage Refresh",
-  "rationale": "Striker MY26 pages 3–5 are complete in PR #1032 (682 availability observations). The previously proposed Spring dimension/DC40 review is already complete and represented by existing master rows 8545–8546 plus the package review dated 2026-11-20; do not repeat it. Refresh the cross-model MY26 cennik residual coverage assessment, which currently covers only five model families and predates Striker, before choosing the next bulk import.",
+  "next_package_selection": "Sandero Stepway Full Brochure Source-to-Master Reconciliation",
+  "rationale": "The six-family official MY26 cennik refresh is complete with no additional safely importable rows. The current missing-data analysis has nine source-exhausted candidates and zero eligible imports; the existing brochure portfolio and Stepway residual reports identify the next bounded source-backed reconciliation. Reuse all existing extraction, inventory, candidate dispositions and page-17–20 imports.",
   "package_replanning": {
     "from_package_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
     "to_package_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
