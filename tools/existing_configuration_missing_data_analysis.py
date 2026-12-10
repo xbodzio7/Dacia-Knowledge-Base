@@ -27,6 +27,20 @@ REPORT_SCOPE = (
     f"Completeness scopes through {DEFAULT_ANALYSIS_AS_OF}; active configurations "
     "referenced by those scopes; source-gap review receipts"
 )
+REPORT_REVIEW_NOTE = (
+    "The committed JSON/Markdown pair remains the historical 2026-08-01 snapshot. "
+    "This package adds five Stepway folded-mirror width observations and extends "
+    "source-scoped completeness definitions; it does not regenerate the historical "
+    "gap snapshot as a current 2026-12-10 report. Do not use its missing-count totals "
+    "as current portfolio totals."
+)
+REPORT_DEFERRAL = (
+    "This report remains a historical baseline for completeness scopes through "
+    "2026-07-31. The 2026-12-10 Stepway import and scope additions alter live master "
+    "data but do not change this historical as-of scope. The provenance sidecar must "
+    "remain needs_review until a separately reviewed current-state gap report is "
+    "generated and committed as a paired JSON/Markdown package."
+)
 
 
 def report_input_paths(repository: Path) -> list[str]:
@@ -110,7 +124,9 @@ def build_report_metadata(
         "base_commit_sha": base_commit_sha,
         "input_files": input_files,
         "scope": REPORT_SCOPE,
-        "status": "current",
+        "status": "needs_review",
+        "review_note": REPORT_REVIEW_NOTE,
+        "deferral": REPORT_DEFERRAL,
     }
 
 
