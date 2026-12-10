@@ -1782,3 +1782,18 @@ PR #1040: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1040. Initial PR
 - Updated the idempotency assertion to `second["summary"].get("values_added", 0) == 0` in commit `c7653ff48628cf89c0e2c0813ec322dc73362451`. This preserves the intended idempotency contract without assuming the importer emits an explicit zero counter.
 - Repository Baselines passed on the previous head, not the new one. All six required checks must be verified again on the latest exact PR head before merge.
 - **Next action:** inspect automatic PR workflow runs for the new head; if absent, dispatch Quality and Repository Baselines manually. Diagnose only new exact-head failures; no PDF rereading or re-import.
+
+
+## Latest durable checkpoint — 2026-12-11
+
+**Repository:** `xbodzio7/Dacia-Knowledge-Base`  
+**Last verified main SHA:** `71a34e0972fa55fcb36bccc58bd9e17db2026766`.  
+**Merged work reused:** PR #1040; Stepway steering-wheel material observations 9035–9038. Stepway folded-mirror observations 9030–9034 are also already present. Do not repeat either import or re-review completed PDF pages.
+
+**Stepway residual disposition:** page-20 DIM-004 is resolved: 1853 mm folded mirrors, 2012 mm unfolded. Page-18 roof-rail trim rows agree with existing master data (Essential plain roof rails; Expression/Extreme modular roof rails); page-13 narrative discrepancy remains preserved as a source conflict. Current 2026-11-02 cennik page 3 and existing commercial-item rows 710–714 / 805–809 establish Media Nav Live as optional by trim, not standard; page-19 brochure matrix discrepancy remains preserved. Paint-colour normalization/surcharges and accessory compatibility/fitment remain deferred; do not import from configurator for colours or infer accessory fitment.
+
+**Current missing-data diagnostic:** Quality run #48656574655, artifact #16459992102, generated 2026-12-10T21:55:26Z against the main SHA above; status `needs_review`. It covers 95 unique scoped configurations (25 scopes, 102 scope entries), not the full 105 active portfolio. Four active configurations are unscoped and six are explicitly excluded. It reports 39 unique technical and 10 unique equipment missing slots; eight candidate groups are source-exhausted and zero eligible. The June 26 evidence/plan artifacts bundled beside it are historical and must not be treated as current.
+
+**Next package:** `dacia_portfolio_missing_data_scope_expansion_20261211_001`. Assess the four unscoped and six excluded configurations explicitly, validate the current 95-config scoped backlog, and produce a reliable full-portfolio missing-data view. Do not repeat exhausted source searches or import without exact evidence.
+
+**Execution:** GitHub-first; no local repository, terminal/Git Bash, Work or Codex. Automatic merge is authorized only after all six required checks pass on the exact final PR head and the branch is current with main. Never alter branch protection or bypass checks.
