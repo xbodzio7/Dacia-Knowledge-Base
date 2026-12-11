@@ -239,7 +239,8 @@ def verify_current_coverage() -> None:
             }
         )
         # Preserve the separately counted Stepway brochure rows when the generic-dimensions receipt resets the baseline.
-        expected_total = 1118 + len(stepway_brochure_import)
+        # The baseline also includes the 12 Duster Mini multimedia observations added in this package.
+        expected_total = 1130 + len(stepway_brochure_import)
     stepway_page17_import = [
         row for row in scalar
         if row.get("source_code") == "src_pl_sandero_stepway_brochure_20260202"
