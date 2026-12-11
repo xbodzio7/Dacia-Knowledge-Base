@@ -2,7 +2,7 @@
   "schema_version": 1,
   "report_id": "duster_mini_speaker_count_import_20261211_001",
   "package_id": "duster_mini_speaker_count_import_20261211_001",
-  "status": "needs_review",
+  "status": "complete",
   "generated_on": "2026-12-11",
   "title": "Duster Mini brochure speaker-count import — Expression and Extreme 4×4",
   "source": {
@@ -129,5 +129,7 @@
     "report_id": "existing_configuration_missing_data_analysis",
     "status": "needs_review",
     "action": "Regenerate the portfolio missing-data backlog after this source-scoped import; do not treat the older committed snapshot as current."
-  }
+  },
+  "completed_on": "2026-12-11",
+  "pull_request": 1043
 }
