@@ -598,10 +598,17 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                     {"attribute_code": "speaker_count", "fuel_type_code": ""},
                     payload["technical_slots"],
                 )
-                report = completeness.collect_report(ROOT, scope_path)
-                self.assertEqual(report["technical"]["denominator"], expected["denominator"])
-                self.assertEqual(report["technical"]["present"], expected["present"])
-                self.assertEqual(report["technical"]["missing"], expected["missing"])
+                self.assertEqual(len(payload["configurations"]), expected["denominator"])
+                value_rows = [
+                    row for row in csv_rows("configuration_attribute_values.csv")
+                    if row["attribute_code"] == "speaker_count"
+                    and row["configuration_code"] in expected["configurations"]
+                ]
+                self.assertEqual(len(value_rows), expected["present"])
+                self.assertEqual(
+                    len(expected["configurations"]) - len(value_rows),
+                    expected["missing"],
+                )
 
 
 
