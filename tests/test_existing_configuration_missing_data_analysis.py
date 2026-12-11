@@ -39,46 +39,42 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
         self.assertEqual(summary["separately_assessed_configuration_count"], 10)
         self.assertEqual(summary["portfolio_scope_assessment_count"], 2)
 
-    def test_four_empty_scope_sandero_hybrid155_configurations_are_explicit(self) -> None:
-        assessment = next(
-            item for item in self.payload["portfolio_scope_assessments"]
-            if item["assessment_id"] == "sandero_hybrid155_empty_scope"
-        )
+        assessments = {
+            item["assessment_id"]: item
+            for item in self.payload["portfolio_scope_assessments"]
+        }
+        sandero = assessments["sandero_hybrid155_empty_scope"]
         self.assertEqual(
-            assessment["status"],
+            sandero["status"],
             "scope_placeholder_without_expected_slots",
         )
-        self.assertEqual(assessment["expected_technical_slots"], 0)
-        self.assertEqual(assessment["expected_equipment_attributes"], 0)
-        self.assertEqual(len(assessment["configurations"]), 4)
+        self.assertEqual(sandero["expected_technical_slots"], 0)
+        self.assertEqual(sandero["expected_equipment_attributes"], 0)
+        self.assertEqual(len(sandero["configurations"]), 4)
         self.assertEqual(
-            {item["scalar_value_rows"] for item in assessment["configurations"]},
+            {item["scalar_value_rows"] for item in sandero["configurations"]},
             {26, 36},
         )
         self.assertTrue(
             all(
                 item["distinct_scalar_attributes"] == item["scalar_value_rows"]
-                for item in assessment["configurations"]
+                for item in sandero["configurations"]
             )
         )
         self.assertTrue(
             all(item["equipment_availability_rows"] >= 70
-                for item in assessment["configurations"])
+                for item in sandero["configurations"])
         )
         self.assertTrue(
             all(item["value_range_rows"] == 0
-                for item in assessment["configurations"])
+                for item in sandero["configurations"])
         )
 
-    def test_six_excluded_bigster_automatic_configurations_are_assessed_separately(self) -> None:
-        assessment = next(
-            item for item in self.payload["portfolio_scope_assessments"]
-            if item["assessment_id"] == "bigster_20261001_automatic_exclusions"
-        )
-        self.assertEqual(assessment["status"], "separate_review_only")
-        self.assertIn("Do sprawdzenia", assessment["hdc_disposition"])
-        self.assertEqual(len(assessment["configurations"]), 6)
-        for item in assessment["configurations"]:
+        bigster = assessments["bigster_20261001_automatic_exclusions"]
+        self.assertEqual(bigster["status"], "separate_review_only")
+        self.assertIn("Do sprawdzenia", bigster["hdc_disposition"])
+        self.assertEqual(len(bigster["configurations"]), 6)
+        for item in bigster["configurations"]:
             self.assertEqual(item["technical_value_rows"], 25)
             self.assertEqual(item["distinct_technical_attributes"], 22)
             self.assertEqual(item["expected_equipment_attributes"], 94)
