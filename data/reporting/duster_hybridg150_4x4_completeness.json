@@ -140,6 +140,10 @@
     {
       "attribute_code": "speaker_count",
       "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "infotainment_screen_size",
+      "fuel_type_code": ""
     }
   ],
   "equipment_attributes": [],
