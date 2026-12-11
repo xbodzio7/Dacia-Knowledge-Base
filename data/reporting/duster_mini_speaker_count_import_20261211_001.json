@@ -4,7 +4,7 @@
   "package_id": "duster_mini_speaker_count_import_20261211_001",
   "status": "complete",
   "generated_on": "2026-12-11",
-  "title": "Duster Mini brochure speaker-count import — Expression and Extreme 4×4",
+  "title": "Duster Mini 4×4 multimedia import — Expression, Journey and Extreme",
   "source": {
     "source_code": "src_pl_duster_mini_brochure_20251020",
     "document_date": "2025-10-20",
@@ -13,6 +13,7 @@
     "source_url": "https://cdn.group.renault.com/dac/pl/pdf/mini-broszury/new-duster-mini-brochure_2024.pdf.asset.pdf/b2659c32d0.pdf",
     "reviewed_pdf_pages": [
       15,
+      16,
       17
     ]
   },
@@ -44,6 +45,18 @@
         "trim": "Extreme",
         "powertrain": "Hybrid-G 150 4×4 automatic",
         "page": 17
+      },
+      {
+        "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+        "trim": "Journey",
+        "powertrain": "Mild Hybrid 130 4×4 manual",
+        "page": 16
+      },
+      {
+        "configuration_code": "duster_iii_journey_hybridg150_4x4_automatic",
+        "trim": "Journey",
+        "powertrain": "Hybrid-G 150 4×4 automatic",
+        "page": 16
       }
     ],
     "source_configuration_relationship": "brochure_equipment_availability_for",
@@ -52,8 +65,18 @@
       "data/reporting/duster_hybridg150_4x4_completeness.json"
     ],
     "expected_slots": 6,
-    "present_slots": 5,
-    "missing_slots": 1
+    "present_slots": 6,
+    "missing_slots": 0,
+    "attributes": [
+      "speaker_count",
+      "infotainment_screen_size",
+      "touchscreen",
+      "wireless_smartphone_replication",
+      "driver_seat_lumbar_adjustment",
+      "side_mirrors_folding",
+      "youclip_phone_holder",
+      "adaptive_cruise_control"
+    ]
   },
   "imported_records": [
     {
@@ -83,38 +106,57 @@
       "attribute_code": "speaker_count",
       "value": 4,
       "page": 17
+    },
+    {
+      "id": 9043,
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "speaker_count",
+      "value": 6,
+      "page": 16
+    },
+    {
+      "id": 9044,
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "infotainment_screen_size",
+      "value": 10,
+      "unit": "in",
+      "page": 16
     }
   ],
   "preserved_boundaries": [
-    "The four-speaker value describes the standard Media Display in the Expression and Extreme base configurations.",
-    "Media Nav Live with six speakers is an optional Techno package; its optional six-speaker configuration is not imported as a base-configuration value.",
-    "Existing Journey speaker-count observations remain unchanged. No value is projected between powertrains or trim levels; the separate Journey Mild Hybrid 130 4×4 configuration is outside this four-configuration import."
+    "Expression and Extreme base configurations use Media Display with four speakers, as already established by the previously reviewed pages 15 and 17.",
+    "Journey Mild Hybrid 130 4×4 uses the standard Media Nav Live system with six speakers and a 10-inch touchscreen, directly documented on the newly reviewed page 16; this is not projected from Journey Hybrid-G 150.",
+    "The existing Journey Hybrid-G 150 4×4 six-speaker and 10-inch observations from its later saved configurator PDF are retained; no duplicate scalar observations are added.",
+    "The optional six-speaker Media Nav Live state for Expression and Extreme is not imported as base equipment.",
+    "The page-16 adaptive-cruise-control footnote restricts the feature to 155 hybrid and 150 hybrid-G 4×4 versions; Journey Mild Hybrid 130 4×4 is explicitly recorded as not_available.",
+    "Previously reviewed pages 15 and 17 are reused without re-extraction or repeat review. Only page 16 was newly reviewed for this extension."
   ],
   "validation": {
     "source_registered": true,
     "source_sha256_verified": true,
-    "source_configuration_pairs_verified": 4,
-    "attribute_contract": {
-      "data_type": "integer",
-      "unit": "",
-      "status": "active"
-    },
+    "source_configuration_pairs_verified": 6,
+    "scalar_import_records": 6,
+    "availability_import_records": 7,
     "duplicate_records": 0,
-    "master_values_before": 9007,
-    "master_values_after": 9011,
-    "master_rows_before": 24238,
-    "master_rows_after": 24242,
-    "import_specs_before": 246,
-    "import_specs_after": 248,
-    "tests_before": 2073,
-    "tests_after": 2074,
+    "attribute_contracts": {
+      "speaker_count": {
+        "data_type": "integer",
+        "unit": "",
+        "status": "active"
+      },
+      "infotainment_screen_size": {
+        "data_type": "decimal",
+        "unit": "in",
+        "status": "active"
+      }
+    },
     "scope_checks": [
       {
         "file": "data/reporting/duster_mildhybrid130_4x4_completeness.json",
         "configurations": 3,
         "denominator": 3,
-        "present": 2,
-        "missing": 1
+        "present": 3,
+        "missing": 0
       },
       {
         "file": "data/reporting/duster_hybridg150_4x4_completeness.json",
@@ -124,7 +166,17 @@
         "missing": 0
       }
     ],
-    "scope_contract": "The existing model/powertrain completeness scopes remain one-to-one with active configurations. speaker_count is added to those scopes without duplicating configurations; the Duster Mild Hybrid 130 4x4 Journey slot remains unfilled and is retained as a genuine portfolio gap."
+    "scope_contract": "speaker_count is complete for all three configurations in both Duster 4x4 powertrain scopes (6/6). The new infotainment_screen_size scalar is recorded for Journey Mild Hybrid 130 4x4 but is not yet asserted as a complete scope slot. Page-16 Journey availability observations are source-backed individual cells; no unsupported grade projection is made.",
+    "baseline_repair_required": true,
+    "required_status_checks": [
+      "Python 3.10",
+      "Python 3.13",
+      "Python 3.14",
+      "Package workflow / Windows",
+      "Generated documentation / documentation-baseline --check",
+      "Repository state / project-state --check"
+    ],
+    "note": "Repository-wide generated counters are intentionally left to the approved Baseline Repair workflow; generated baseline files were not hand-edited."
   },
   "follow_up": {
     "report_id": "existing_configuration_missing_data_analysis",
@@ -132,5 +184,56 @@
     "action": "Regenerate the portfolio missing-data backlog after this source-scoped import; do not treat the older committed snapshot as current."
   },
   "completed_on": "2026-12-11",
-  "pull_request": 1043
-}\n
+  "pull_request": 1043,
+  "availability_records": [
+    {
+      "id": 11092,
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "touchscreen",
+      "availability_status": "standard",
+      "page": 16
+    },
+    {
+      "id": 11093,
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "wireless_smartphone_replication",
+      "availability_status": "standard",
+      "page": 16
+    },
+    {
+      "id": 11094,
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "driver_seat_lumbar_adjustment",
+      "availability_status": "standard",
+      "page": 16
+    },
+    {
+      "id": 11095,
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "side_mirrors_folding",
+      "availability_status": "standard",
+      "page": 16
+    },
+    {
+      "id": 11096,
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "youclip_phone_holder",
+      "availability_status": "standard",
+      "page": 16
+    },
+    {
+      "id": 11097,
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "adaptive_cruise_control",
+      "availability_status": "not_available",
+      "page": 16
+    },
+    {
+      "id": 11098,
+      "configuration_code": "duster_iii_journey_hybridg150_4x4_automatic",
+      "attribute_code": "wireless_smartphone_replication",
+      "availability_status": "standard",
+      "page": 16
+    }
+  ]
+}
