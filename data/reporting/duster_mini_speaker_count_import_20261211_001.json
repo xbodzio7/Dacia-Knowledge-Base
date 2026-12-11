@@ -260,7 +260,7 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "duster_mini_speaker_count_import_20261211_001",
-    "generated_at": "2026-12-11T17:50:00+01:00",
+    "generated_at": "2026-12-11T17:55:00+01:00",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
     "base_commit_sha": "e648316e6e06551dcbbea8095988df3515388b0e",
     "input_files": [
@@ -268,91 +268,91 @@
         "path": "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf",
         "git_blob_sha": "d0f9de18b42be8ee950914ee64b9e972accc1589",
         "sha256": "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e4632dd6ce85e8",
-        "purpose": "Archived official Duster Mini brochure; exact source for printed pages 15–17."
+        "purpose": "Archived official brochure; exact source for printed pages 15–17."
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
         "git_blob_sha": "1b29afa1d98c790c98ad8d75af1a2945a53c154a",
-        "sha256": "5cd045711b5ff92ea8f73cca6dd3ca21a32431e306d5c09ac8a380d37a89489f",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "93925f0fd4374305522b9c7d7ba3d838cbcbe72ecb81c326b1b1dbb977b6273f",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       },
       {
         "path": "data/master/configuration_attribute_availability.csv",
         "git_blob_sha": "2b676ec485f5b2fa1c57015e2aca043a8f035c22",
-        "sha256": "c93e6beeb8a91ba69a2fc3e6975f90999c0cf2b50b05baa6a26ca1c241dfd50b",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "7afc64fe21f9d6df6ca7a7032856e9d587c7909f4c4c1396774d49272cf306f5",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       },
       {
         "path": "data/master/attributes.csv",
         "git_blob_sha": "c93c9bf3571f01474069902c1f88c54eddadc28e",
-        "sha256": "6c84af0967fbe158a87570ffb9d1a58a0409a87b07377534b50171de6b0da412",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "9fddfbd456238e6de7f765461d358b96d46d5e9434b8273bf397ad4160176777",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       },
       {
         "path": "data/master/configurations.csv",
         "git_blob_sha": "7d3831694be0de775db21a9fe3f3a88826cf1d26",
-        "sha256": "7075724773cbbb284bc1a071a0e51c2fa92b094a9c60a2e39535fa5f9c08afb3",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "9e4ef0e584367a9a326666286506adaf006c530fdba70ef7bc1ae789511dd5d0",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       },
       {
         "path": "data/master/sources.csv",
         "git_blob_sha": "67adc7ad554aa70ce486d1da19bc18e966bb52b8",
-        "sha256": "75f286509f7b8e384f5e1ae7184a1871f95729b13f080447bd5793b3ffabf61b",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "67ac7d5ef168703f8fd937729ce2d5ab919b095f2572bb8b074869c2fb009da3",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       },
       {
         "path": "data/master/source_configurations.csv",
         "git_blob_sha": "0da273fb28bf00429500a0b313a237ef4cf9e5c9",
-        "sha256": "79041d73d56590c7f75ab9b7a901d69fe744d046f93e31a136268834944289a1",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "6cabb32264f7c554ebfe1a898970b052d8664587c2846ae429a749f19917feb9",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       },
       {
         "path": "data/imports/configuration_values/duster-mini-page15-expression-speaker-count-20251020.json",
         "git_blob_sha": "5d1361f57c409f2f4146435386b0c8c3e062e7db",
-        "sha256": "11a971e4fd9472d262dd7daba813cf80a200e93726a60e8602e7b139a94f8b8e",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "32dfdce34f4c39d77941e41a535b097598098d3eab2fc761eed61fb7dee238b7",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       },
       {
         "path": "data/imports/configuration_values/duster-mini-page17-extreme-speaker-count-20251020.json",
         "git_blob_sha": "20fc2b38d5bce9d57cb43af088e9045ea4ce210b",
-        "sha256": "33689e7c67d32b60e9f6c1617bd233adbcd1b3183b78063ac3187456b5045863",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "b25fb0d4e57176f864f7a41a4058494a2ea293e3060f863caae28f046e0a865c",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       },
       {
         "path": "data/imports/configuration_values/duster-mini-page16-journey-speaker-count-20251020.json",
         "git_blob_sha": "a7ee779a9048403cc93c95050fee8e0066cf0fde",
-        "sha256": "96936a6a680c174e05aba20cdc378693d99718fa4b2ddd32f3115c52ac57ea68",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "9996e7ae5dbc50ea761a788ee15a4f3b567ed22c89d3b969b5d2ea3dd62d639f",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       },
       {
         "path": "data/imports/configuration_values/duster-mini-page16-journey-screen-size-20251020.json",
         "git_blob_sha": "cd843ffa2cb06f2df00bafd2999cd6bb7634781b",
-        "sha256": "0bb2518c5464542a74035b38da263db0cdfd58ec3d0a653d334615889d9f25d1",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "aa50f6eb828b591c1f3dd67c1902340c4a4071595f8c238c2e814cf316fe30fa",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       },
       {
         "path": "data/imports/configuration_values/duster-mini-page16-journey-hybridg150-speaker-count-20251020.json",
         "git_blob_sha": "f3b17a83688967e6b18f44ac164434644e6aece3",
-        "sha256": "56136f1f9a148902e764c6c15b748312aa253f472d21de51a2b2d02c54b70c24",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "fe14705178381e0bba2bf36b0a70674607d9dde73e1b3b7033202544ce7faf6c",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       },
       {
         "path": "data/imports/configuration_attribute_availability/duster_mini_journey_page16_multimedia_20261211.json",
         "git_blob_sha": "ca5b9028a7d2852916d028e6c375bf7b1cd847ea",
-        "sha256": "fa92ac09f175ef1317bdaacff505859fdf5738631aca63ee3d16e4d6d9fea9c8",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "5fa0a09f17dd10d2f834eb9fd8b2cfbbe05338ae00672602eab91512aaf18e1b",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       },
       {
         "path": "data/reporting/duster_mildhybrid130_4x4_completeness.json",
         "git_blob_sha": "7182ec3c2f2e3e5c542a5e5f279a5958b2cddcf5",
-        "sha256": "7dc6bb927e3c5efedeb7a88ff5fef5492c3fe0f09e55e05facc28fd99c490740",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "3e7791bdbb4913ae69c58f90ac94706aa07afe9cea947fe61757437d4800b04e",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       },
       {
         "path": "data/reporting/duster_hybridg150_4x4_completeness.json",
         "git_blob_sha": "6fe8e9e999adfdbcb04fdaf0e23ec15df82295a3",
-        "sha256": "7231049f2dad96432a9808dc87da1fd53a1d82b2857ce8d85efbfee81b8a646d",
-        "purpose": "Source registry, source/configuration links, master observations, import specs or price-list scope inputs used to validate this import."
+        "sha256": "540caa3e3e367f2bf65413361217eabc8c53b0fe29262e20616008b30b049bdf",
+        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
       }
     ],
     "scope": "Duster Mini 4×4 multimedia observations and availability from printed brochure pages 15–17 across six configurations.",
