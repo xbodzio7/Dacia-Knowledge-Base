@@ -18,6 +18,7 @@ MASTER = ROOT / "data" / "master"
 
 sys.path.insert(0, str(TOOLS))
 import import_configuration_values as importer  # noqa: E402
+import configuration_completeness as completeness  # noqa: E402
 import import_sandero_stepway_brochure_page19_historical_availability as availability_importer  # noqa: E402
 from source_registry_contract import (  # noqa: E402
     source_registry_identity_differences,
@@ -516,6 +517,84 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                 / "test_configuration_value_import_specs.py"
             ).is_file(),
         )
+
+
+    def test_duster_mini_speaker_count_import_is_exact_and_source_scoped(self) -> None:
+        expected_specs = {
+            "duster-mini-page15-expression-speaker-count-20251020.json": {
+                "page": 15,
+                "id_start": 9039,
+                "configurations": {
+                    "duster_iii_expression_mildhybrid130_4x4_manual",
+                    "duster_iii_expression_hybridg150_4x4_automatic",
+                },
+            },
+            "duster-mini-page17-extreme-speaker-count-20251020.json": {
+                "page": 17,
+                "id_start": 9041,
+                "configurations": {
+                    "duster_iii_extreme_mildhybrid130_4x4_manual",
+                    "duster_iii_extreme_hybridg150_4x4_automatic",
+                },
+            },
+        }
+        selected = {
+            spec.path.name: spec
+            for spec in self.specs
+            if spec.path.name.startswith("duster-mini-page")
+        }
+        self.assertEqual(set(selected), set(expected_specs))
+        for name, expected in expected_specs.items():
+            spec = selected[name]
+            with self.subTest(spec=name):
+                self.assertEqual(spec.attribute_code, "speaker_count")
+                self.assertEqual(spec.observation_date, "2025-10-20")
+                self.assertEqual(spec.source_page, expected["page"])
+                self.assertEqual(spec.id_start, expected["id_start"])
+                self.assertEqual(
+                    {row.configuration_code for row in spec.rows},
+                    expected["configurations"],
+                )
+                self.assertEqual({row.value for row in spec.rows}, {"4"})
+                self.assertEqual(
+                    {row.source_code for row in spec.rows},
+                    {"src_pl_duster_mini_brochure_20251020"},
+                )
+                plan = importer.verify_import(ROOT, spec)
+                self.assertEqual(plan.missing_rows, ())
+                self.assertEqual(len(plan.existing_rows), 2)
+
+        expected_scopes = {
+            "duster_mildhybrid130_4x4_speaker_count_completeness.json": {
+                "duster_iii_expression_mildhybrid130_4x4_manual",
+                "duster_iii_extreme_mildhybrid130_4x4_manual",
+            },
+            "duster_hybridg150_4x4_speaker_count_completeness.json": {
+                "duster_iii_expression_hybridg150_4x4_automatic",
+                "duster_iii_extreme_hybridg150_4x4_automatic",
+            },
+        }
+        for name, configurations in expected_scopes.items():
+            scope_path = ROOT / "data" / "reporting" / name
+            payload = json.loads(scope_path.read_text(encoding="utf-8"))
+            with self.subTest(scope=name):
+                self.assertEqual(
+                    {row["configuration_code"] for row in payload["configurations"]},
+                    configurations,
+                )
+                self.assertEqual(
+                    payload["technical_slots"],
+                    [{
+                        "attribute_code": "speaker_count",
+                        "fuel_type_code": "",
+                        "source_code": "src_pl_duster_mini_brochure_20251020",
+                        "effective_from": "2025-10-20",
+                    }],
+                )
+                report = completeness.collect_report(ROOT, scope_path)
+                self.assertEqual(report["technical"]["denominator"], 2)
+                self.assertEqual(report["technical"]["present"], 2)
+                self.assertEqual(report["technical"]["missing"], 0)
 
 
 if __name__ == "__main__":
