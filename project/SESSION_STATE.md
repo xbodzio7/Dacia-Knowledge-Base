@@ -738,3 +738,10 @@ The committed portfolio missing-data report remains `needs_review` and predates 
 
 
 PR #1043 is open at `https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1043`. The package report is now `complete`, and `project/state.json` contains the PR-bound completion receipt using evidence commit `706851536c86f1a1ba9e4e799d882a0db78c0468`. The branch still requires the canonical Baseline Repair workflow to update generated counters and dispatch the six required checks. Do not merge until the repaired exact head is green and zero commits behind main.
+
+
+## Current Session Extension — Duster Mini Journey Page 16 (2026-12-11)
+
+The Duster Mini 4×4 multimedia package in PR #1043 was extended using the previously unreviewed printed page 16 (Journey). Two scalar observations were added for Journey Mild Hybrid 130 4×4: `speaker_count=6` and `infotainment_screen_size=10 in`. Seven exact availability cells were added: touchscreen, wireless smartphone replication, driver lumbar adjustment, folding side mirrors, YouClip phone holder, adaptive cruise control not available for Mild Hybrid 130 4×4, and wireless smartphone replication for Journey Hybrid-G 150 4×4. Existing Journey Hybrid-G 150 speaker/screen values were retained. No page-15/17 re-extraction or repeat review was performed.
+
+The Duster Mild Hybrid 130 4×4 speaker-count scope is now 3/3, and Hybrid-G 150 4×4 remains 3/3. The next package is the canonical portfolio missing-data backlog refresh. PR #1043 still requires the approved Baseline Repair workflow and all six exact-head checks before merge.
