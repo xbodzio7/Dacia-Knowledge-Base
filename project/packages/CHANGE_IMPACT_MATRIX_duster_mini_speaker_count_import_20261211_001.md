@@ -3,9 +3,9 @@
 ## Package identity
 
 - Package: `duster_mini_speaker_count_import_20261211_001`
-- PR: pending
+- PR: #1043
 - Base SHA: `e648316e6e06551dcbbea8095988df3515388b0e`
-- Candidate head SHA: pending final exact-head validation
+- Candidate head SHA: pending canonical Baseline Repair write-back; re-fetch before CI sign-off
 - Change owner: DKB autonomous maintainer
 - Source/evidence: `src_pl_duster_mini_brochure_20251020`; SHA-256 `84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e4632dd6ce85e8`; PDF pages 15 and 17
 
