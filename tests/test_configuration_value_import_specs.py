@@ -522,52 +522,44 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
     def test_duster_mini_speaker_count_import_is_exact_and_source_scoped(self) -> None:
         expected_specs = {
             "duster-mini-page15-expression-speaker-count-20251020.json": {
-                "page": 15,
-                "id_start": 9039,
-                "attribute": "speaker_count",
-                "value": "4",
-                "row_count": 2,
+                "page": 15, "id_start": 9039, "attribute": "speaker_count", "value": "4", "row_count": 2,
+                "configurations": {
+                    "duster_iii_expression_mildhybrid130_4x4_manual",
+                    "duster_iii_expression_hybridg150_4x4_automatic",
+                },
+            },
+            "duster-mini-page15-expression-screen-size-20251020.json": {
+                "page": 15, "id_start": 9046, "attribute": "infotainment_screen_size", "value": "10", "row_count": 2,
                 "configurations": {
                     "duster_iii_expression_mildhybrid130_4x4_manual",
                     "duster_iii_expression_hybridg150_4x4_automatic",
                 },
             },
             "duster-mini-page16-journey-speaker-count-20251020.json": {
-                "page": 16,
-                "id_start": 9043,
-                "attribute": "speaker_count",
-                "value": "6",
-                "row_count": 1,
-                "configurations": {
-                    "duster_iii_journey_mildhybrid130_4x4_manual",
-                },
+                "page": 16, "id_start": 9043, "attribute": "speaker_count", "value": "6", "row_count": 1,
+                "configurations": {"duster_iii_journey_mildhybrid130_4x4_manual"},
             },
             "duster-mini-page16-journey-screen-size-20251020.json": {
-                "page": 16,
-                "id_start": 9044,
-                "attribute": "infotainment_screen_size",
-                "value": "10",
-                "row_count": 1,
-                "configurations": {
-                    "duster_iii_journey_mildhybrid130_4x4_manual",
-                },
+                "page": 16, "id_start": 9044, "attribute": "infotainment_screen_size", "value": "10", "row_count": 1,
+                "configurations": {"duster_iii_journey_mildhybrid130_4x4_manual"},
             },
             "duster-mini-page16-journey-hybridg150-speaker-count-20251020.json": {
-                "page": 16,
-                "id_start": 9045,
-                "attribute": "speaker_count",
-                "value": "6",
-                "row_count": 1,
-                "configurations": {
-                    "duster_iii_journey_hybridg150_4x4_automatic",
-                },
+                "page": 16, "id_start": 9045, "attribute": "speaker_count", "value": "6", "row_count": 1,
+                "configurations": {"duster_iii_journey_hybridg150_4x4_automatic"},
+            },
+            "duster-mini-page16-journey-hybridg150-screen-size-20251020.json": {
+                "page": 16, "id_start": 9048, "attribute": "infotainment_screen_size", "value": "10", "row_count": 1,
+                "configurations": {"duster_iii_journey_hybridg150_4x4_automatic"},
             },
             "duster-mini-page17-extreme-speaker-count-20251020.json": {
-                "page": 17,
-                "id_start": 9041,
-                "attribute": "speaker_count",
-                "value": "4",
-                "row_count": 2,
+                "page": 17, "id_start": 9041, "attribute": "speaker_count", "value": "4", "row_count": 2,
+                "configurations": {
+                    "duster_iii_extreme_mildhybrid130_4x4_manual",
+                    "duster_iii_extreme_hybridg150_4x4_automatic",
+                },
+            },
+            "duster-mini-page17-extreme-screen-size-20251020.json": {
+                "page": 17, "id_start": 9049, "attribute": "infotainment_screen_size", "value": "10", "row_count": 2,
                 "configurations": {
                     "duster_iii_extreme_mildhybrid130_4x4_manual",
                     "duster_iii_extreme_hybridg150_4x4_automatic",
@@ -625,6 +617,10 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                     "speaker_count",
                     {row["attribute_code"] for row in payload["technical_slots"]},
                 )
+                self.assertIn(
+                    "infotainment_screen_size",
+                    {row["attribute_code"] for row in payload["technical_slots"]},
+                )
 
         expected_speaker_counts = {
             "duster_iii_expression_mildhybrid130_4x4_manual": "4",
@@ -646,6 +642,20 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                     stored_speaker_counts.get(configuration_code),
                     {value},
                 )
+
+        expected_screen_sizes = {
+            configuration_code: "10"
+            for configuration_code in expected_speaker_counts
+        }
+        stored_screen_sizes: dict[str, set[str]] = {}
+        for row in csv_rows("configuration_attribute_values.csv"):
+            if row["attribute_code"] == "infotainment_screen_size":
+                stored_screen_sizes.setdefault(row["configuration_code"], set()).add(
+                    row["value"]
+                )
+        for configuration_code, value in expected_screen_sizes.items():
+            with self.subTest(screen_size_configuration=configuration_code):
+                self.assertEqual(stored_screen_sizes.get(configuration_code), {value})
 
 
 
