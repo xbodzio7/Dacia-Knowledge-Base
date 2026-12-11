@@ -57,7 +57,7 @@
     "package_id": "dacia_portfolio_missing_data_scope_expansion_20261211_001",
     "kind": "portfolio_completeness_diagnostic",
     "name": "Portfolio Missing-Data Scope Expansion and Canonical Backlog",
-    "status": "planned",
+    "status": "active",
     "goal": "Turn the current source-scoped missing-data diagnostic into an actionable, explicitly scoped portfolio backlog. Preserve the 95 configurations with completeness scopes, separately assess the 4 unscoped active configurations and 6 explicitly excluded Bigster configurations, validate the 39 technical and 10 equipment missing-slot groups, and identify safe batchable source work without repeating exhausted evidence searches.",
     "selection_evidence": {
       "prior_stepway_closure": "Stepway page-20 DIM-004 interpretation is resolved (1853 mm folded mirrors; 2012 mm unfolded; observations 9030–9034); four steering-wheel material observations 9035–9038 are merged; roof-rail and Media Nav Live conflicts have current-master/cennik resolutions while original brochure conflicts are preserved; paint mapping and accessory fitment remain explicit deferrals.",
@@ -87,8 +87,92 @@
         "The diagnostic is source-scoped and marked needs_review; it is not yet a canonical full-portfolio completeness report.",
         "All eight current candidate groups are marked source_exhausted_not_stated; no safe import is currently authorized.",
         "The separate configuration-gap-evidence and resolution-plan artifacts in the same workflow bundle are dated 2026-06-26 and must not be treated as current."
-      ]
-    }
+      ],
+      "initial_scope_assessment": {
+        "verified_on": "2026-12-11",
+        "verified_main_sha": "adaf6e0af04b0cacdd93de0ba88f8c15fca69e7a",
+        "sandero_hybrid155": {
+          "configuration_count": 4,
+          "scope_file": "sandero_hybrid155_automatic_completeness.json",
+          "scope_effective_from": "2026-08-11",
+          "scope_has_expected_technical_slots": 0,
+          "scope_has_expected_equipment_attributes": 0,
+          "configurations": [
+            {
+              "code": "sandero_iii_expression_hybrid155_automatic",
+              "technical_value_rows": 36,
+              "distinct_technical_attributes": 16,
+              "equipment_availability_rows": 72,
+              "availability_rows_20260811": 66,
+              "availability_rows_20261102": 6,
+              "value_ranges": 0
+            },
+            {
+              "code": "sandero_iii_journey_hybrid155_automatic",
+              "technical_value_rows": 36,
+              "distinct_technical_attributes": 16,
+              "equipment_availability_rows": 70,
+              "availability_rows_20260811": 63,
+              "availability_rows_20261102": 7,
+              "value_ranges": 0
+            },
+            {
+              "code": "sandero_stepway_iii_expression_hybrid155_automatic",
+              "technical_value_rows": 26,
+              "distinct_technical_attributes": 16,
+              "equipment_availability_rows": 73,
+              "availability_rows_20260811": 67,
+              "availability_rows_20261102": 6,
+              "value_ranges": 0
+            },
+            {
+              "code": "sandero_stepway_iii_extreme_hybrid155_automatic",
+              "technical_value_rows": 26,
+              "distinct_technical_attributes": 16,
+              "equipment_availability_rows": 70,
+              "availability_rows_20260811": 62,
+              "availability_rows_20261102": 8,
+              "value_ranges": 0
+            }
+          ],
+          "disposition": "scope_placeholder_without_expected_slots; observed rows are real but completeness cannot be calculated until an exact expected-slot contract is established"
+        },
+        "bigster_excluded_automatic": {
+          "configuration_count": 6,
+          "scope_files": [
+            "bigster_mildhybridg140_4x2_automatic_completeness.json",
+            "bigster_tribrid150_4x4_automatic_completeness.json"
+          ],
+          "source_code": "src_pl_bigster_price_my26_20261001",
+          "per_configuration": {
+            "technical_value_rows": 25,
+            "distinct_technical_attributes": 22,
+            "equipment_scope_attributes": 94,
+            "source_matched_equipment_availability": 94
+          },
+          "hdc_disposition": "Do sprawdzenia; preserve all six existing configuration-level statuses",
+          "disposition": "separate_review_only; equipment scope has no missing slots, technical page-6 observations are present, but HDC applicability ambiguity remains"
+        },
+        "non_excluded_bigster_g140_manual_configurations": 4,
+        "no_master_data_changes": true
+      }
+    },
+    "manifest_paths": [
+      "project/packages/dacia-portfolio-missing-data-scope-expansion-20261211-001.md",
+      "project/state.json",
+      "project/SESSION_CONTINUITY.md",
+      "project/STATE_SUMMARY.md",
+      "data/master/configurations.csv",
+      "data/master/configuration_attribute_values.csv",
+      "data/master/configuration_attribute_availability.csv",
+      "data/master/configuration_attribute_value_ranges.csv",
+      "data/reporting/sandero_hybrid155_automatic_completeness.json",
+      "data/reporting/bigster_mildhybridg140_4x2_automatic_completeness.json",
+      "data/reporting/bigster_tribrid150_4x4_automatic_completeness.json",
+      "project/reviews/bigster-price-list-20261001-technical-scalar-reconciliation.md",
+      "data/reporting/bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.json"
+    ],
+    "next_action": "Refresh the full-portfolio missing-data analysis against this exact main baseline, add explicit coverage records for the four empty-scope Sandero Hybrid 155 configurations and the six separately reviewed Bigster automatic configurations, then validate the historical 39 technical / 10 equipment slot groups only after fresh generation. Do not repeat the eight exhausted source-gap reviews."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",

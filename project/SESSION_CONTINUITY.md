@@ -1797,3 +1797,18 @@ PR #1040: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1040. Initial PR
 **Next package:** `dacia_portfolio_missing_data_scope_expansion_20261211_001`. Assess the four unscoped and six excluded configurations explicitly, validate the current 95-config scoped backlog, and produce a reliable full-portfolio missing-data view. Do not repeat exhausted source searches or import without exact evidence.
 
 **Execution:** GitHub-first; no local repository, terminal/Git Bash, Work or Codex. Automatic merge is authorized only after all six required checks pass on the exact final PR head and the branch is current with main. Never alter branch protection or bypass checks.
+
+
+## Latest durable checkpoint — 2026-12-11 (portfolio scope expansion)
+
+**Verified main SHA:** `adaf6e0af04b0cacdd93de0ba88f8c15fca69e7a`. No open PRs were present when the package resumed. The protected `main` branch and all six required checks remain unchanged.
+
+**Canonical package:** `dacia_portfolio_missing_data_scope_expansion_20261211_001`, now active on branch `dev/dacia-portfolio-missing-data-scope-expansion-20261211-001`. The previous Stepway closure and PR #1041 are already merged; do not repeat that work.
+
+**Completed scope assessment:** the four Sandero/Sandero Stepway Hybrid 155 configurations have a registered but empty completeness placeholder (zero expected technical slots and zero expected equipment attributes), despite 26–36 technical value rows and 70–73 availability rows per configuration. Completeness cannot be calculated without an exact expected-slot contract. The six separately excluded Bigster automatic configurations each have 25 source-linked technical value rows (22 distinct attributes) and 94/94 equipment availability matches from the exact 2026-10-01 source. Preserve the unresolved HDC applicability decision across all six configurations.
+
+**Evidence note:** `project/packages/dacia-portfolio-missing-data-scope-expansion-20261211-001.md`. No master data was changed. The previous diagnostic run #48656574655 is stale for the current main SHA and its 39 technical / 10 equipment gap counts must not be presented as current.
+
+**Next action:** refresh the portfolio missing-data analysis against the current baseline; represent the four empty-scope configurations and six separately assessed Bigster configurations explicitly; then reconcile the existing scoped gap groups without repeating the eight exhausted source reviews.
+
+**Branch:** `dev/dacia-portfolio-missing-data-scope-expansion-20261211-001`. No PR has been opened yet. Tests and required checks have not been run on this branch. Continue GitHub-first; do not modify branch protection or required check names.
