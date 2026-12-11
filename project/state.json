@@ -30,14 +30,22 @@
     "package_id": "duster_mini_speaker_count_import_20261211_001",
     "kind": "source_brochure_data_import",
     "name": "Duster Mini Brochure Speaker Count Import — Expression and Extreme 4×4",
-    "status": "active",
+    "status": "complete",
     "goal": "Import the four exact source-backed speaker_count=4 observations for Duster Mini Expression and Extreme Mild Hybrid 130 4×4 manual and Hybrid-G 150 4×4 automatic configurations; preserve optional Media Nav Live boundaries and add exact source-scoped completeness slots.",
     "report_id": "duster_mini_speaker_count_import_20261211_001",
     "report_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
     "master_data_changed": true,
     "source_paths": [
       "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf"
-    ]
+    ],
+    "completion": {
+      "pull_request": 1043,
+      "package_commit_sha": "706851536c86f1a1ba9e4e799d882a0db78c0468",
+      "completed_on": "2026-12-11",
+      "report_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
+      "master_data_changed": true,
+      "result": "Imported four exact source-backed speaker_count=4 observations (IDs 9039–9042) from Duster Mini brochure pages 15 and 17; added two page-specific import specs and two source-specific completeness scopes (4/4 slots present). Optional six-speaker Media Nav Live was excluded from base-configuration values; no Journey or cross-powertrain inference was made."
+    }
   },
   "next_package": {
     "package_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
