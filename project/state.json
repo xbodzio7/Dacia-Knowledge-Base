@@ -170,7 +170,12 @@
       "data/reporting/bigster_mildhybridg140_4x2_automatic_completeness.json",
       "data/reporting/bigster_tribrid150_4x4_automatic_completeness.json",
       "project/reviews/bigster-price-list-20261001-technical-scalar-reconciliation.md",
-      "data/reporting/bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.json"
+      "data/reporting/bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.json",
+      "tools/existing_configuration_missing_data_analysis.py",
+      "tests/test_existing_configuration_missing_data_analysis.py",
+      "data/reporting/existing_configuration_missing_data_analysis.json",
+      "data/reporting/existing_configuration_missing_data_analysis.md",
+      "data/reporting/existing_configuration_missing_data_analysis.metadata.json"
     ],
     "next_action": "Refresh the full-portfolio missing-data analysis against this exact main baseline, add explicit coverage records for the four empty-scope Sandero Hybrid 155 configurations and the six separately reviewed Bigster automatic configurations, then validate the historical 39 technical / 10 equipment slot groups only after fresh generation. Do not repeat the eight exhausted source-gap reviews."
   },
