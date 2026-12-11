@@ -566,20 +566,24 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
 
         expected_scopes = {
             "duster_mildhybrid130_4x4_completeness.json": {
-                "duster_iii_expression_mildhybrid130_4x4_manual",
-                "duster_iii_extreme_mildhybrid130_4x4_manual",
-                "duster_iii_journey_mildhybrid130_4x4_manual",
-                3,
-                2,
-                1,
+                "configurations": {
+                    "duster_iii_expression_mildhybrid130_4x4_manual",
+                    "duster_iii_extreme_mildhybrid130_4x4_manual",
+                    "duster_iii_journey_mildhybrid130_4x4_manual",
+                },
+                "denominator": 3,
+                "present": 2,
+                "missing": 1,
             },
             "duster_hybridg150_4x4_completeness.json": {
-                "duster_iii_expression_hybridg150_4x4_automatic",
-                "duster_iii_extreme_hybridg150_4x4_automatic",
-                "duster_iii_journey_hybridg150_4x4_automatic",
-                3,
-                3,
-                0,
+                "configurations": {
+                    "duster_iii_expression_hybridg150_4x4_automatic",
+                    "duster_iii_extreme_hybridg150_4x4_automatic",
+                    "duster_iii_journey_hybridg150_4x4_automatic",
+                },
+                "denominator": 3,
+                "present": 3,
+                "missing": 0,
             },
         }
         for name, expected in expected_scopes.items():
@@ -588,16 +592,16 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
             with self.subTest(scope=name):
                 self.assertEqual(
                     {row["configuration_code"] for row in payload["configurations"]},
-                    set(list(expected)[:3]),
+                    expected["configurations"],
                 )
                 self.assertIn(
                     {"attribute_code": "speaker_count", "fuel_type_code": ""},
                     payload["technical_slots"],
                 )
                 report = completeness.collect_report(ROOT, scope_path)
-                self.assertEqual(report["technical"]["denominator"], list(expected)[3])
-                self.assertEqual(report["technical"]["present"], list(expected)[4])
-                self.assertEqual(report["technical"]["missing"], list(expected)[5])
+                self.assertEqual(report["technical"]["denominator"], expected["denominator"])
+                self.assertEqual(report["technical"]["present"], expected["present"])
+                self.assertEqual(report["technical"]["missing"], expected["missing"])
 
 
 
