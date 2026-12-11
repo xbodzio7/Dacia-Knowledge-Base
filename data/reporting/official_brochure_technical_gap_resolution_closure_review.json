@@ -62,8 +62,22 @@
     {
       "priority": 4,
       "package": "Brochure Chassis Measurement Context Modeling and Imports",
-      "pull_requests": [263, 264, 265, 266, 267, 268],
-      "merge_shas": ["49738fc", "c6c03e9", "911668b", "e4bf3cc", "e4844ec", "2cc4573"],
+      "pull_requests": [
+        263,
+        264,
+        265,
+        266,
+        267,
+        268
+      ],
+      "merge_shas": [
+        "49738fc",
+        "c6c03e9",
+        "911668b",
+        "e4bf3cc",
+        "e4844ec",
+        "2cc4573"
+      ],
       "classification_codes": [
         "bigster_chassis_measurement_modeling",
         "jogger_chassis_candidate_and_modeling",
@@ -85,21 +99,27 @@
     "new_attributes": 4
   },
   "current_brochure_coverage": {
-    "scalar_values": 736,
+    "scalar_values": 760,
     "range_values": 68,
     "scalar_values_by_source": {
       "src_pl_sandero_brochure_20260202": 92,
       "src_pl_sandero_stepway_brochure_20260202": 72,
       "src_pl_jogger_brochure_20251217": 248,
       "src_pl_bigster_brochure_20251210": 180,
-      "src_pl_duster_mini_brochure_20251020": 144
+      "src_pl_duster_mini_brochure_20251020": 156
     },
     "range_values_by_source": {
       "src_pl_jogger_brochure_20251217": 58,
       "src_pl_duster_mini_brochure_20251020": 10
     },
-    "priority_scalar_id_range": [2189, 2567],
-    "priority_range_id_range": [177, 244]
+    "priority_scalar_id_range": [
+      2189,
+      2567
+    ],
+    "priority_range_id_range": [
+      177,
+      244
+    ]
   },
   "residual_evidence": {
     "classifications": 16,

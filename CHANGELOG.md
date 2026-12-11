@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 
 
 ### Added
+* Completed the Duster Mini 4×4 multimedia import in PR #1043: retained four Expression/Extreme `speaker_count=4` observations from previously reviewed pages 15/17; newly reviewed page 16 adds Journey Mild Hybrid 130 4×4 `speaker_count=6`, a 10-inch Media Nav Live screen, and seven exact availability cells. Existing Journey Hybrid-G 150 scalar observations were preserved; the source-specific brochure speaker-count coverage is 6/6 across six 4×4 configurations, and both price-list scopes have 3/3 speaker-count and 3/3 screen-size coverage, with no cross-powertrain inference or repeated page extraction.
 * Closed a package-lifecycle gap: the state transition gate now rejects a completed report-registry receipt while its package remains queued as `next_package`, including when the completed report predates the candidate PR. Added an isolated regression case for the unchanged-report path and documented the single-PR closeout sequence. Existing generated-documentation equality and baseline checks remain mandatory; generated summaries are produced only by canonical generators.
 * Added semantic same-model overlap detection with mandatory per-report scope resolutions; added a cross-check between completed package receipts, report registry IDs/paths and report completion status. Registered the previously omitted Bigster completion report and added isolated overlap/history regression tests.
 * Added source-package selection evidence to the canonical state transition gate: new source-backed next packages must cite registered reports, existing evidence files and a precise residual scope; the isolated self-test rejects missing evidence and duplicate registered report IDs. Corrected the post-PR #907 package pointer after verifying that Striker technical data was already completed in PR #898; selected the partially reconciled Spring brochure as the next planned package.
@@ -395,14 +396,14 @@ All notable changes to this project will be documented in this file.
 * Cross-file validation now covers 34 declared relationships.
 * Lifecycle and catalogue status validation now covers 19 declared rules.
 <!-- dkb:documentation-baseline:changelog:start -->
-* The automated test suite now contains 2073 tests.
-* The verified master-data baseline now contains 48 CSV files and 24238 rows.
-* SQLite verification now covers 48 tables and 24238 rows.
-* Configuration attribute values now contain 9007 dated records.
-* Declarative scalar configuration-value imports now contain 246 versioned JSON specifications.
+* The automated test suite now contains 2074 tests.
+* The verified master-data baseline now contains 48 CSV files and 24257 rows.
+* SQLite verification now covers 48 tables and 24257 rows.
+* Configuration attribute values now contain 9019 dated records.
+* Declarative scalar configuration-value imports now contain 254 versioned JSON specifications.
 * Configuration value ranges now contain 472 dated records from 28 range specifications.
 * The canonical catalogue now contains 418 attributes in 30 categories.
-* Equipment availability now contains 11091 records: 8901 `standard`, 713 `optional`, 1395 `not_available`, 82 `package` and 0 `unknown`.
+* Equipment availability now contains 11098 records: 8907 `standard`, 713 `optional`, 1396 `not_available`, 82 `package` and 0 `unknown`.
 <!-- dkb:documentation-baseline:changelog:end -->
 
 ### Fixed

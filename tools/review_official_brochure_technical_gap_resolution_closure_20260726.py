@@ -31,7 +31,7 @@ EXPECTED_SCALAR_BY_SOURCE = Counter(
         "src_pl_sandero_stepway_brochure_20260202": 72,
         "src_pl_jogger_brochure_20251217": 248,
         "src_pl_bigster_brochure_20251210": 180,
-        "src_pl_duster_mini_brochure_20251020": 144,
+        "src_pl_duster_mini_brochure_20251020": 156,
     }
 )
 EXPECTED_RANGE_BY_SOURCE = Counter(
@@ -158,7 +158,7 @@ def verify_report(payload: Mapping[str, Any]) -> None:
 
     coverage = payload.get("current_brochure_coverage")
     ensure(isinstance(coverage, dict), "current brochure coverage is missing")
-    ensure(coverage.get("scalar_values") == 736, "coverage scalar total differs")
+    ensure(coverage.get("scalar_values") == 760, "coverage scalar total differs")
     ensure(coverage.get("range_values") == 68, "coverage range total differs")
     ensure(Counter(coverage.get("scalar_values_by_source", {})) == EXPECTED_SCALAR_BY_SOURCE, "reported source scalar totals differ")
     ensure(Counter(coverage.get("range_values_by_source", {})) == EXPECTED_RANGE_BY_SOURCE, "reported source range totals differ")
@@ -221,7 +221,7 @@ def verify_current_coverage() -> None:
     if follow_up.is_file():
         imported = load_json(follow_up).get("import_receipt", {}).get("status") == "imported"
     expected_scalar = Counter(EXPECTED_SCALAR_BY_SOURCE)
-    expected_total = 736
+    expected_total = 760
     stepway_brochure_import = [row for row in scalar if row.get("source_code") == "src_pl_sandero_stepway_brochure_20260202" and 9000 <= int(row.get("id", "0")) <= 9014]
     if stepway_brochure_import:
         ensure(len(stepway_brochure_import) == 15, "Stepway brochure scalar import receipt differs")
@@ -239,7 +239,8 @@ def verify_current_coverage() -> None:
             }
         )
         # Preserve the separately counted Stepway brochure rows when the generic-dimensions receipt resets the baseline.
-        expected_total = 1118 + len(stepway_brochure_import)
+        # The baseline also includes the 12 Duster Mini multimedia observations added in this package.
+        expected_total = 1130 + len(stepway_brochure_import)
     stepway_page17_import = [
         row for row in scalar
         if row.get("source_code") == "src_pl_sandero_stepway_brochure_20260202"

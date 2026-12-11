@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "kind": "configuration_attribute_values",
+  "id_start": 9039,
+  "attribute_code": "speaker_count",
+  "attribute_contract": {
+    "data_type": "integer",
+    "unit": "",
+    "status": "active"
+  },
+  "observation_date": "2025-10-20",
+  "fuel_type_code": "",
+  "source_page": 15,
+  "source_section": "WERSJE WYPOSAŻENIA — EXPRESSION (strona 15)",
+  "notes_template": "Official Duster mini brochure, PDF page {page}, section {section}: {source_text}.",
+  "rows": [
+    {
+      "configuration_code": "duster_iii_expression_mildhybrid130_4x4_manual",
+      "source_code": "src_pl_duster_mini_brochure_20251020",
+      "value": "4",
+      "source_text": "System Media Display: cztery głośniki"
+    },
+    {
+      "configuration_code": "duster_iii_expression_hybridg150_4x4_automatic",
+      "source_code": "src_pl_duster_mini_brochure_20251020",
+      "value": "4",
+      "source_text": "System Media Display: cztery głośniki"
+    }
+  ]
+}

@@ -152,20 +152,20 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 ## Verified Quality Baseline
 
 <!-- dkb:documentation-baseline:session:start -->
-- 2073 testów automatycznych zakończonych powodzeniem,
+- 2074 testów automatycznych zakończonych powodzeniem,
 - 48 pliki CSV w `data/master`,
-- 24238 rekordów danych,
+- 24257 rekordów danych,
 - 51 relacje między tabelami,
 - 27 reguł statusów,
 - walidator repozytorium w wersji 0.10,
-- 9007 obserwacji w `configuration_attribute_values.csv`,
-- 246 wersjonowanych specyfikacji w `data/imports/configuration_values`,
+- 9019 obserwacji w `configuration_attribute_values.csv`,
+- 254 wersjonowanych specyfikacji w `data/imports/configuration_values`,
 - 472 obserwacji w `configuration_attribute_value_ranges.csv`,
 - 28 wersjonowanych specyfikacji w `data/imports/configuration_value_ranges`,
-- 11091 rekordów w `configuration_attribute_availability.csv`,
-- 8901 rekordów `standard`, 713 `optional`, 1395 `not_available`, 82 `package` i 0 `unknown`,
+- 11098 rekordów w `configuration_attribute_availability.csv`,
+- 8907 rekordów `standard`, 713 `optional`, 1396 `not_available`, 82 `package` i 0 `unknown`,
 - 418 kanonicznych atrybutów w 30 kategoriach,
-- baza SQLite obejmująca 48 tabele i 24238 rekordów,
+- baza SQLite obejmująca 48 tabele i 24257 rekordów,
 - zgodność schematu i zawartości SQLite z plikami CSV,
 - wszystkie źródłowe pliki CSV zapisane jako UTF-8.
 <!-- dkb:documentation-baseline:session:end -->
@@ -726,3 +726,15 @@ The six-family official Polish MY26 cennik residual refresh is recorded as the c
 The next planned package is the 21-page Sandero Stepway brochure source-to-master reconciliation. Reuse the existing archived PDF and its SHA, extraction/render inventory, 706-candidate ledger, residual dispositions, visual/semantic reviews, and all page-17–20 imports. No PDF re-extraction, repeated completed page review, or duplicate Jogger page-19 work. The current missing-data report records 87 technical and 12 equipment gaps, nine source-exhausted candidates, and zero eligible candidates; therefore new imports must come from exact brochure evidence, not inference.
 
 PR #1035 remains open pending final-head CI. The initial report freshness check passed, but the first package-state transition check correctly rejected registering a completed next-package report before promoting it in canonical state. The same PR now contains the completion receipt, next-package selection and regenerated state summary. Do not merge until all six required checks pass on the exact final head and the branch is current with main. Main branch protection is unchanged.
+
+
+## 2026-12-11 — Duster Mini speaker-count import package
+
+The next source-backed package is `duster_mini_speaker_count_import_20261211_001`, on branch `data/duster-mini-speaker-count-import-20261211`, based on main `e648316e6e06551dcbbea8095988df3515388b0e`. Reuse the already reviewed Duster Mini brochure (2025-10-20; SHA-256 `84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e4632dd6ce85e8`); do not repeat PDF extraction or pages 15/17 review.
+
+Four exact `speaker_count=4` scalar observations are staged as IDs 9039–9042 for Expression and Extreme Mild Hybrid 130 4×4 manual and Hybrid-G 150 4×4 automatic. Two page-specific import specs and two source-specific completeness scopes cover only these four configurations. The six-speaker Media Nav Live Techno package is optional and is not imported as base equipment. Existing Journey observations are preserved; no value is projected between powertrains. The separate Journey Mild Hybrid 130 4×4 configuration remains outside this batch pending exact evidence.
+
+The committed portfolio missing-data report remains `needs_review` and predates these new scopes/values. The next package is a fresh portfolio backlog run after this import. Generated baseline counters and `STATE_SUMMARY.md` must be refreshed only through `.github/workflows/baseline-repair.yml` after the PR is opened; do not hand-edit generated files. All six required checks remain mandatory on the exact final PR head; automatic squash merge is authorized only when they pass and the branch is current with main.
+
+
+PR #1043 is open at `https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1043`. The package report is now `complete`, and `project/state.json` contains the PR-bound completion receipt using evidence commit `706851536c86f1a1ba9e4e799d882a0db78c0468`. The branch still requires the canonical Baseline Repair workflow to update generated counters and dispatch the six required checks. Do not merge until the repaired exact head is green and zero commits behind main.

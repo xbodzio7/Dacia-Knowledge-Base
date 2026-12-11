@@ -15,202 +15,47 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2073,
+    "tests": 2074,
     "csv_files": 48,
-    "rows": 24238,
-    "configuration_values": 9007,
-    "configuration_import_specs": 246,
+    "rows": 24257,
+    "configuration_values": 9019,
+    "configuration_import_specs": 254,
     "configuration_value_ranges": 472,
     "configuration_range_import_specs": 28,
-    "availability_records": 11091,
+    "availability_records": 11098,
     "attributes": 418,
     "attribute_categories": 30
   },
   "current_package": {
-    "package_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
-    "kind": "source_price_list_assimilation",
-    "name": "Official Polish Dacia MY26 Cennik Residual Coverage Refresh",
+    "package_id": "duster_mini_speaker_count_import_20261211_001",
+    "kind": "source_brochure_data_import",
+    "name": "Duster Mini 4×4 Multimedia Import — Expression, Journey and Extreme",
     "status": "complete",
-    "goal": "Refresh official Polish MY26 cennik residual coverage across Sandero/Sandero Stepway, Duster, Jogger, Bigster, Spring and Striker; reuse completed evidence, resolve stale dispositions, and import only genuinely missing source-backed facts.",
-    "report_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
-    "report_path": "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json",
-    "master_data_changed": false,
+    "goal": "Complete the Duster Mini 4×4 multimedia evidence from the registered 2025-10-20 brochure: retain the four previously imported Expression/Extreme speaker counts, add Journey Mild Hybrid 130 4×4 six-speaker and 10-inch Media Nav Live facts from the newly reviewed page 16, and import seven exact Journey multimedia availability cells. Preserve the existing Journey Hybrid-G 150 scalar observations and all optional-package boundaries.",
+    "report_id": "duster_mini_speaker_count_import_20261211_001",
+    "report_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
+    "master_data_changed": true,
     "source_paths": [
-      "PDF/Cenniki/DACIA SANDERO cennik MY26 20261102.pdf",
-      "PDF/Cenniki/DACIA DUSTER cennik MY26 20261102.pdf",
-      "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
-      "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261001.pdf",
-      "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
-      "PDF/Cenniki/DACIA SPRING cennik MY26 20260206.pdf",
-      "PDF/Cenniki/striker-price.pdf"
+      "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf"
     ],
     "completion": {
-      "pull_request": 1035,
-      "package_commit_sha": "e89289d9f5580a8e53a48cf6d52677383e49923a",
-      "completed_on": "2026-12-10",
-      "report_path": "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json",
-      "master_data_changed": false,
-      "result": "verified_no_op_no_additional_safe_cennik_import"
+      "pull_request": 1043,
+      "package_commit_sha": "ca95bf1a60d8f4a8b44eb4df2fafac6ec3e5bcf7",
+      "completed_on": "2026-12-11",
+      "report_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
+      "master_data_changed": true,
+      "result": "Imported twelve scalar observations (IDs 9039–9050) and seven availability records (IDs 11092–11098) from Duster Mini brochure pages 15–17. The four Expression/Extreme speaker-count observations reuse previously reviewed pages 15/17; page 16 adds Journey speaker-count and screen-size evidence plus seven exact Journey availability cells. Six configurations now have 6/6 brochure coverage for both speaker_count and infotainment_screen_size. Both existing price-list completeness scopes have 3/3 coverage for both attributes because all six brochure observations for each attribute are dated 2025-10-20, before the respective price-list source dates. Later Journey Hybrid-G configurator observations remain preserved alongside earlier brochure evidence; no existing observation was overwritten or inferred across trims/powertrains."
     }
   },
   "next_package": {
-    "package_id": "dacia_portfolio_missing_data_scope_expansion_20261211_001",
+    "package_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
     "kind": "portfolio_completeness_diagnostic",
-    "name": "Portfolio Missing-Data Scope Expansion and Canonical Backlog",
-    "status": "active",
-    "goal": "Turn the current source-scoped missing-data diagnostic into an actionable, explicitly scoped portfolio backlog. Preserve the 95 configurations with completeness scopes, separately assess the 4 unscoped active configurations and 6 explicitly excluded Bigster configurations, validate the 39 technical and 10 equipment missing-slot groups, and identify safe batchable source work without repeating exhausted evidence searches.",
-    "selection_evidence": {
-      "prior_stepway_closure": "Stepway page-20 DIM-004 interpretation is resolved (1853 mm folded mirrors; 2012 mm unfolded; observations 9030–9034); four steering-wheel material observations 9035–9038 are merged; roof-rail and Media Nav Live conflicts have current-master/cennik resolutions while original brochure conflicts are preserved; paint mapping and accessory fitment remain explicit deferrals.",
-      "diagnostic_run_id": 48735884531,
-      "diagnostic_artifact_id": "16495644439",
-      "diagnostic_generated_at": "2026-12-11T07:23:55+00:00",
-      "diagnostic_base_commit_sha": "35c6215122c75099d06375cb5f9b305f70219c73",
-      "diagnostic_status": "needs_review",
-      "scope_summary": {
-        "active_portfolio_configurations": 105,
-        "explicitly_excluded_configurations": 6,
-        "unscoped_configurations": 4,
-        "unique_scoped_configurations": 95,
-        "completeness_scope_count": 25,
-        "scoped_configuration_entries": 102,
-        "unique_missing_technical_slots": 39,
-        "missing_technical_slots_across_scope_entries": 41,
-        "unique_missing_equipment_slots": 10,
-        "missing_equipment_slots_across_scope_entries": 12,
-        "classified_not_applicable": 0,
-        "candidate_groups": 8,
-        "exhausted_source_candidate_groups": 8,
-        "eligible_candidates": 0,
-        "separately_assessed_configurations": 10,
-        "portfolio_scope_assessments": 2
-      },
-      "limitations": [
-        "The 95 count is the number of unique configurations with existing completeness scopes, not the full active portfolio.",
-        "The fresh 2026-12-11 report explicitly assesses the four empty-scope Sandero Hybrid 155 configurations and the six separately excluded Bigster automatic configurations; it does not fabricate expected-slot counts for either group.",
-        "All eight current source-gap candidate groups are marked source_exhausted_not_stated; no safe import is currently authorized.",
-        "The separate configuration-gap-evidence and resolution-plan artifacts in the same workflow bundle are dated 2026-06-26 and must not be treated as current.",
-        "The 1,266-candidate / 52-package historical PDF residual queue is closed; reuse its closure and later-reconciliation receipts instead of reopening ordinal package IDs."
-      ],
-      "initial_scope_assessment": {
-        "verified_on": "2026-12-11",
-        "verified_main_sha": "adaf6e0af04b0cacdd93de0ba88f8c15fca69e7a",
-        "sandero_hybrid155": {
-          "configuration_count": 4,
-          "scope_file": "sandero_hybrid155_automatic_completeness.json",
-          "scope_effective_from": "2026-08-11",
-          "scope_has_expected_technical_slots": 0,
-          "scope_has_expected_equipment_attributes": 0,
-          "configurations": [
-            {
-              "code": "sandero_iii_expression_hybrid155_automatic",
-              "equipment_availability_rows": 72,
-              "availability_rows_20260811": 66,
-              "availability_rows_20261102": 6,
-              "value_ranges": 0,
-              "scalar_value_rows": 36,
-              "distinct_scalar_attributes": 36
-            },
-            {
-              "code": "sandero_iii_journey_hybrid155_automatic",
-              "equipment_availability_rows": 70,
-              "availability_rows_20260811": 63,
-              "availability_rows_20261102": 7,
-              "value_ranges": 0,
-              "scalar_value_rows": 36,
-              "distinct_scalar_attributes": 36
-            },
-            {
-              "code": "sandero_stepway_iii_expression_hybrid155_automatic",
-              "equipment_availability_rows": 73,
-              "availability_rows_20260811": 67,
-              "availability_rows_20261102": 6,
-              "value_ranges": 0,
-              "scalar_value_rows": 26,
-              "distinct_scalar_attributes": 26
-            },
-            {
-              "code": "sandero_stepway_iii_extreme_hybrid155_automatic",
-              "equipment_availability_rows": 70,
-              "availability_rows_20260811": 62,
-              "availability_rows_20261102": 8,
-              "value_ranges": 0,
-              "scalar_value_rows": 26,
-              "distinct_scalar_attributes": 26
-            }
-          ],
-          "disposition": "scope_placeholder_without_expected_slots; exact official 2026-08-11 and 2026-11-02 source rows are present (36/36 or 26/26 scalar rows and 70–73 availability rows), but the scope contract remains empty and no missing-slot count is asserted"
-        },
-        "bigster_excluded_automatic": {
-          "configuration_count": 6,
-          "scope_files": [
-            "bigster_mildhybridg140_4x2_automatic_completeness.json",
-            "bigster_tribrid150_4x4_automatic_completeness.json"
-          ],
-          "source_code": "src_pl_bigster_price_my26_20261001",
-          "per_configuration": {
-            "technical_value_rows": 25,
-            "distinct_technical_attributes": 22,
-            "equipment_scope_attributes": 94,
-            "source_matched_equipment_availability": 94
-          },
-          "hdc_disposition": "Do sprawdzenia; preserve all six existing configuration-level statuses",
-          "disposition": "separate_review_only; equipment scope has no missing slots, technical page-6 observations are present, but HDC applicability ambiguity remains"
-        },
-        "non_excluded_bigster_g140_manual_configurations": 4,
-        "no_master_data_changes": true
-      },
-      "previous_diagnostic_run_id": 48656574655,
-      "current_diagnostic": {
-        "report_id": "existing_configuration_missing_data_analysis",
-        "report_status": "needs_review",
-        "workflow_run_id": 48735884531,
-        "artifact_id": "16495644439",
-        "artifact_name": "dkb-source-gap-diagnostics",
-        "generated_at": "2026-12-11T07:23:55+00:00",
-        "analyzed_commit_sha": "35c6215122c75099d06375cb5f9b305f70219c73",
-        "quality_conclusion": "success",
-        "artifact_summary": {
-          "active_portfolio_configurations": 105,
-          "unique_scoped_configurations": 95,
-          "unscoped_configurations": 4,
-          "explicitly_excluded_configurations": 6,
-          "unique_missing_technical_slots": 39,
-          "unique_missing_equipment_slots": 10,
-          "source_gap_candidate_groups": 8,
-          "exhausted_source_candidate_groups": 8,
-          "eligible_candidates": 0
-        }
-      },
-      "pull_request_number": 1042,
-      "pull_request_url": "https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1042",
-      "branch_name": "dev/dacia-portfolio-missing-data-scope-expansion-20261211-001"
-    },
-    "manifest_paths": [
-      "project/packages/dacia-portfolio-missing-data-scope-expansion-20261211-001.md",
-      "project/state.json",
-      "project/SESSION_CONTINUITY.md",
-      "project/STATE_SUMMARY.md",
-      "data/master/configurations.csv",
-      "data/master/configuration_attribute_values.csv",
-      "data/master/configuration_attribute_availability.csv",
-      "data/master/configuration_attribute_value_ranges.csv",
-      "data/reporting/sandero_hybrid155_automatic_completeness.json",
-      "data/reporting/bigster_mildhybridg140_4x2_automatic_completeness.json",
-      "data/reporting/bigster_tribrid150_4x4_automatic_completeness.json",
-      "project/reviews/bigster-price-list-20261001-technical-scalar-reconciliation.md",
-      "data/reporting/bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.json",
-      "tools/existing_configuration_missing_data_analysis.py",
-      "tests/test_existing_configuration_missing_data_analysis.py",
-      "data/reporting/existing_configuration_missing_data_analysis.json",
-      "data/reporting/existing_configuration_missing_data_analysis.md",
-      "data/reporting/existing_configuration_missing_data_analysis.metadata.json",
-      "data/reporting/verified_pdf_candidate_residual_review_closure.json",
-      "data/reporting/verified_pdf_residual_queue_reentry_review_20261105.json",
-      "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json",
-      "data/reporting/sandero_hybrid155_automatic_gap_evidence_20260920.json",
-      "data/reporting/sandero_stepway_price_my26_20261102_reconciliation.json"
-    ],
-    "next_action": "The fresh 2026-12-11 diagnostic confirms 39 unique technical and 10 unique equipment gaps across the 95 scoped configurations, but all eight associated source-gap groups are exhausted and zero candidates are import-eligible. Do not repeat those searches or reopen the closed 1,266-candidate PDF queue. The four Hybrid 155 configurations have substantial source-backed data but no expected-slot contract; the six Bigster automatic configurations have 94/94 equipment coverage with HDC still unresolved. Select the next batch only from a genuinely new official source or a separately justified scope-contract task."
+    "name": "Portfolio Missing-Data Backlog Refresh After Duster Mini Import",
+    "status": "planned",
+    "goal": "Regenerate the canonical portfolio missing-data backlog after the Duster Mini 4×4 multimedia import (six scalar observations and seven availability cells). Reconcile all 95 scoped configurations, preserve the four unscoped Sandero Hybrid155 configurations and six separately assessed Bigster automatic configurations, and do not repeat exhausted source searches.",
+    "report_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
+    "report_path": "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.json",
+    "master_data_changed": false
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -287,11 +132,12 @@
     "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
-  "next_package_selection": "Build a complete, accurately scoped missing-data backlog across the active portfolio, beginning with the four unscoped and six excluded configurations and then validating the 95 already-scoped configurations; no import until exact source evidence is identified.",
-  "rationale": "The latest diagnostic is useful but explicitly source-scoped and needs review. Its eight candidate groups are exhausted, so immediate repeated searching would add no value. The next high-leverage step is to repair portfolio coverage accounting, classify the 4 unscoped and 6 excluded configurations, and create a reliable batchable backlog before further source assimilation.",
+  "next_package_selection": "Refresh the canonical portfolio missing-data backlog after the Duster Mini 4×4 multimedia import, including the newly completed Journey Mild Hybrid 130 4×4 speaker-count slot and seven page-16 availability cells.",
+  "rationale": "PR #1042 delivered the portfolio scope assessment and current diagnostic artifact, but its committed missing-data snapshot predates the Duster Mini import. The Duster Mini brochure pages 15 and 17 were already reviewed and supplied Expression/Extreme speaker and screen-size facts; the previously unreviewed Journey page 16 supplies Journey speaker/screen facts and seven exact availability cells. Earlier Journey Hybrid-G 150 speaker and screen observations were added because the later configurator records postdate the 2026-07-03 price-list scope. Both attributes now have 3/3 coverage in each existing Duster 4×4 price-list scope. Refresh the portfolio backlog rather than repeating the eight exhausted source-gap groups.",
   "package_replanning": {
-    "from_package_id": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
-    "to_package_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
-    "reason": "Spring MY26 dimension/DC40 work was already completed on 2026-11-20 and Duster page-9 dimension crosswalk is already present; the cross-model MY26 residual report is now stale and omits Striker. Refresh the six-family coverage inventory instead of repeating completed work."
+    "from_package_id": "dacia_portfolio_missing_data_scope_expansion_20261211_001",
+    "to_package_id": "duster_mini_speaker_count_import_20261211_001",
+    "reason": "The previous next package was delivered by PR #1042 as a fresh diagnostic artifact and explicit assessment of the four unscoped Sandero Hybrid155 and six excluded Bigster configurations. Its committed portfolio snapshot remains needs_review and all eight candidate groups are exhausted. Advance to the separately identified, exact-source Duster Mini speaker-count import instead of repeating the completed diagnostic or reopening exhausted sources.",
+    "decision_ref": "PR #1042; Quality run #48735884531; artifact #16495644439"
   }
 }

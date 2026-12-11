@@ -23,28 +23,28 @@
 
 ## Verified baseline
 
-- Tests: 2073
+- Tests: 2074
 - Master CSV files: 48
-- Master rows: 24238
-- Configuration values: 9007
-- Configuration import specifications: 246
+- Master rows: 24257
+- Configuration values: 9019
+- Configuration import specifications: 254
 - Configuration value ranges: 472
 - Configuration range import specifications: 28
-- Availability records: 11091
+- Availability records: 11098
 - Canonical attributes: 418
 - Attribute categories: 30
 
 ## Current package
 
-**Official Polish Dacia MY26 Cennik Residual Coverage Refresh** — `complete`
+**Duster Mini 4×4 Multimedia Import — Expression, Journey and Extreme** — `complete`
 
-Refresh official Polish MY26 cennik residual coverage across Sandero/Sandero Stepway, Duster, Jogger, Bigster, Spring and Striker; reuse completed evidence, resolve stale dispositions, and import only genuinely missing source-backed facts.
+Complete the Duster Mini 4×4 multimedia evidence from the registered 2025-10-20 brochure: retain the four previously imported Expression/Extreme speaker counts, add Journey Mild Hybrid 130 4×4 six-speaker and 10-inch Media Nav Live facts from the newly reviewed page 16, and import seven exact Journey multimedia availability cells. Preserve the existing Journey Hybrid-G 150 scalar observations and all optional-package boundaries.
 
 ## Next package
 
-**Portfolio Missing-Data Scope Expansion and Canonical Backlog** — `active`
+**Portfolio Missing-Data Backlog Refresh After Duster Mini Import** — `planned`
 
-Turn the current source-scoped missing-data diagnostic into an actionable, explicitly scoped portfolio backlog. Preserve the 95 configurations with completeness scopes, separately assess the 4 unscoped active configurations and 6 explicitly excluded Bigster configurations, validate the 39 technical and 10 equipment missing-slot groups, and identify safe batchable source work without repeating exhausted evidence searches.
+Regenerate the canonical portfolio missing-data backlog after the Duster Mini 4×4 multimedia import (six scalar observations and seven availability cells). Reconcile all 95 scoped configurations, preserve the four unscoped Sandero Hybrid155 configurations and six separately assessed Bigster automatic configurations, and do not repeat exhausted source searches.
 
 ## Autonomy
 

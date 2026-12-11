@@ -18,6 +18,7 @@ MASTER = ROOT / "data" / "master"
 
 sys.path.insert(0, str(TOOLS))
 import import_configuration_values as importer  # noqa: E402
+import configuration_completeness as completeness  # noqa: E402
 import import_sandero_stepway_brochure_page19_historical_availability as availability_importer  # noqa: E402
 from source_registry_contract import (  # noqa: E402
     source_registry_identity_differences,
@@ -516,6 +517,148 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                 / "test_configuration_value_import_specs.py"
             ).is_file(),
         )
+
+
+    def test_duster_mini_speaker_count_import_is_exact_and_source_scoped(self) -> None:
+        expected_specs = {
+            "duster-mini-page15-expression-speaker-count-20251020.json": {
+                "page": 15, "id_start": 9039, "attribute": "speaker_count", "value": "4", "row_count": 2,
+                "configurations": {
+                    "duster_iii_expression_mildhybrid130_4x4_manual",
+                    "duster_iii_expression_hybridg150_4x4_automatic",
+                },
+            },
+            "duster-mini-page15-expression-screen-size-20251020.json": {
+                "page": 15, "id_start": 9046, "attribute": "infotainment_screen_size", "value": "10", "row_count": 2,
+                "configurations": {
+                    "duster_iii_expression_mildhybrid130_4x4_manual",
+                    "duster_iii_expression_hybridg150_4x4_automatic",
+                },
+            },
+            "duster-mini-page16-journey-speaker-count-20251020.json": {
+                "page": 16, "id_start": 9043, "attribute": "speaker_count", "value": "6", "row_count": 1,
+                "configurations": {"duster_iii_journey_mildhybrid130_4x4_manual"},
+            },
+            "duster-mini-page16-journey-screen-size-20251020.json": {
+                "page": 16, "id_start": 9044, "attribute": "infotainment_screen_size", "value": "10", "row_count": 1,
+                "configurations": {"duster_iii_journey_mildhybrid130_4x4_manual"},
+            },
+            "duster-mini-page16-journey-hybridg150-speaker-count-20251020.json": {
+                "page": 16, "id_start": 9045, "attribute": "speaker_count", "value": "6", "row_count": 1,
+                "configurations": {"duster_iii_journey_hybridg150_4x4_automatic"},
+            },
+            "duster-mini-page16-journey-hybridg150-screen-size-20251020.json": {
+                "page": 16, "id_start": 9048, "attribute": "infotainment_screen_size", "value": "10", "row_count": 1,
+                "configurations": {"duster_iii_journey_hybridg150_4x4_automatic"},
+            },
+            "duster-mini-page17-extreme-speaker-count-20251020.json": {
+                "page": 17, "id_start": 9041, "attribute": "speaker_count", "value": "4", "row_count": 2,
+                "configurations": {
+                    "duster_iii_extreme_mildhybrid130_4x4_manual",
+                    "duster_iii_extreme_hybridg150_4x4_automatic",
+                },
+            },
+            "duster-mini-page17-extreme-screen-size-20251020.json": {
+                "page": 17, "id_start": 9049, "attribute": "infotainment_screen_size", "value": "10", "row_count": 2,
+                "configurations": {
+                    "duster_iii_extreme_mildhybrid130_4x4_manual",
+                    "duster_iii_extreme_hybridg150_4x4_automatic",
+                },
+            },
+        }
+        selected = {
+            spec.path.name: spec
+            for spec in self.specs
+            if spec.path.name.startswith("duster-mini-page") and any(
+                f"duster-mini-page{page}-" in spec.path.name for page in (15, 16, 17)
+            )
+        }
+        self.assertEqual(set(selected), set(expected_specs))
+        for name, expected in expected_specs.items():
+            spec = selected[name]
+            with self.subTest(spec=name):
+                self.assertEqual(spec.attribute_code, expected["attribute"])
+                self.assertEqual(spec.observation_date, "2025-10-20")
+                self.assertEqual(spec.source_page, expected["page"])
+                self.assertEqual(spec.id_start, expected["id_start"])
+                self.assertEqual(
+                    {row.configuration_code for row in spec.rows},
+                    expected["configurations"],
+                )
+                self.assertEqual({row.value for row in spec.rows}, {expected["value"]})
+                self.assertEqual(len(spec.rows), expected["row_count"])
+                self.assertEqual(
+                    {row.source_code for row in spec.rows},
+                    {"src_pl_duster_mini_brochure_20251020"},
+                )
+                plan = importer.verify_import(ROOT, spec)
+                self.assertEqual(plan.missing_rows, ())
+                self.assertEqual(len(plan.existing_rows), expected["row_count"])
+
+        expected_scopes = {
+            "duster_mildhybrid130_4x4_completeness.json": {
+                "duster_iii_expression_mildhybrid130_4x4_manual",
+                "duster_iii_extreme_mildhybrid130_4x4_manual",
+                "duster_iii_journey_mildhybrid130_4x4_manual",
+            },
+            "duster_hybridg150_4x4_completeness.json": {
+                "duster_iii_expression_hybridg150_4x4_automatic",
+                "duster_iii_extreme_hybridg150_4x4_automatic",
+                "duster_iii_journey_hybridg150_4x4_automatic",
+            },
+        }
+        for name, configurations in expected_scopes.items():
+            scope_path = ROOT / "data" / "reporting" / name
+            payload = json.loads(scope_path.read_text(encoding="utf-8"))
+            with self.subTest(scope=name):
+                self.assertEqual(
+                    {row["configuration_code"] for row in payload["configurations"]},
+                    configurations,
+                )
+                self.assertIn(
+                    "speaker_count",
+                    {row["attribute_code"] for row in payload["technical_slots"]},
+                )
+                self.assertIn(
+                    "infotainment_screen_size",
+                    {row["attribute_code"] for row in payload["technical_slots"]},
+                )
+
+        expected_speaker_counts = {
+            "duster_iii_expression_mildhybrid130_4x4_manual": "4",
+            "duster_iii_expression_hybridg150_4x4_automatic": "4",
+            "duster_iii_extreme_mildhybrid130_4x4_manual": "4",
+            "duster_iii_extreme_hybridg150_4x4_automatic": "4",
+            "duster_iii_journey_mildhybrid130_4x4_manual": "6",
+            "duster_iii_journey_hybridg150_4x4_automatic": "6",
+        }
+        stored_speaker_counts: dict[str, set[str]] = {}
+        for row in csv_rows("configuration_attribute_values.csv"):
+            if row["attribute_code"] == "speaker_count":
+                stored_speaker_counts.setdefault(row["configuration_code"], set()).add(
+                    row["value"]
+                )
+        for configuration_code, value in expected_speaker_counts.items():
+            with self.subTest(configuration=configuration_code):
+                self.assertEqual(
+                    stored_speaker_counts.get(configuration_code),
+                    {value},
+                )
+
+        expected_screen_sizes = {
+            configuration_code: "10"
+            for configuration_code in expected_speaker_counts
+        }
+        stored_screen_sizes: dict[str, set[str]] = {}
+        for row in csv_rows("configuration_attribute_values.csv"):
+            if row["attribute_code"] == "infotainment_screen_size":
+                stored_screen_sizes.setdefault(row["configuration_code"], set()).add(
+                    row["value"]
+                )
+        for configuration_code, value in expected_screen_sizes.items():
+            with self.subTest(screen_size_configuration=configuration_code):
+                self.assertEqual(stored_screen_sizes.get(configuration_code), {value})
+
 
 
 if __name__ == "__main__":

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "package_id": "duster_mini_speaker_count_import_20261211_001",
+  "source": {
+    "source_code": "src_pl_duster_mini_brochure_20251020",
+    "title": "DACIA DUSTER mini broszura",
+    "publisher": "Dacia",
+    "market": "PL",
+    "document_date": "2025-10-20",
+    "url": "https://cdn.group.renault.com/dac/pl/pdf/mini-broszury/new-duster-mini-brochure_2024.pdf.asset.pdf/b2659c32d0.pdf",
+    "sha256": "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e4632dd6ce85e8"
+  },
+  "scope": {
+    "printed_pages": [
+      16
+    ],
+    "availability_records": 7,
+    "configuration_count": 2,
+    "attributes": [
+      "touchscreen",
+      "wireless_smartphone_replication",
+      "driver_seat_lumbar_adjustment",
+      "side_mirrors_folding",
+      "youclip_phone_holder",
+      "adaptive_cruise_control"
+    ]
+  },
+  "records": [
+    {
+      "id": 11092,
+      "code": "duster_journey_mildhybrid130_4x4_manual_touchscreen_standard_20251020",
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "touchscreen",
+      "availability_status": "standard",
+      "observation_date": "2025-10-20",
+      "source_code": "src_pl_duster_mini_brochure_20251020",
+      "notes": "Official Duster mini brochure, printed page 16, section JOURNEY: standard Media Nav Live has a 10-inch touchscreen."
+    },
+    {
+      "id": 11093,
+      "code": "duster_journey_mildhybrid130_4x4_manual_wireless_smartphone_replication_standard_20251020",
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "wireless_smartphone_replication",
+      "availability_status": "standard",
+      "observation_date": "2025-10-20",
+      "source_code": "src_pl_duster_mini_brochure_20251020",
+      "notes": "Official Duster mini brochure, printed page 16, section JOURNEY: standard Media Nav Live supports wireless smartphone screen replication."
+    },
+    {
+      "id": 11094,
+      "code": "duster_journey_mildhybrid130_4x4_manual_driver_seat_lumbar_adjustment_standard_20251020",
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "driver_seat_lumbar_adjustment",
+      "availability_status": "standard",
+      "observation_date": "2025-10-20",
+      "source_code": "src_pl_duster_mini_brochure_20251020",
+      "notes": "Official Duster mini brochure, printed page 16, section JOURNEY: driver seat has lumbar-support adjustment as standard equipment."
+    },
+    {
+      "id": 11095,
+      "code": "duster_journey_mildhybrid130_4x4_manual_side_mirrors_folding_standard_20251020",
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "side_mirrors_folding",
+      "availability_status": "standard",
+      "observation_date": "2025-10-20",
+      "source_code": "src_pl_duster_mini_brochure_20251020",
+      "notes": "Official Duster mini brochure, printed page 16, section JOURNEY: electrically folding side mirrors with driver-door control panel are standard."
+    },
+    {
+      "id": 11096,
+      "code": "duster_journey_mildhybrid130_4x4_manual_youclip_phone_holder_standard_20251020",
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "youclip_phone_holder",
+      "availability_status": "standard",
+      "observation_date": "2025-10-20",
+      "source_code": "src_pl_duster_mini_brochure_20251020",
+      "notes": "Official Duster mini brochure, printed page 16, section JOURNEY: YouClip smartphone holder is standard equipment."
+    },
+    {
+      "id": 11097,
+      "code": "duster_journey_mildhybrid130_4x4_manual_adaptive_cruise_control_not_available_20251020",
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "attribute_code": "adaptive_cruise_control",
+      "availability_status": "not_available",
+      "observation_date": "2025-10-20",
+      "source_code": "src_pl_duster_mini_brochure_20251020",
+      "notes": "Official Duster mini brochure, printed page 16, section JOURNEY: adaptive cruise control is restricted by footnote to 155 hybrid and 150 hybrid-G 4x4 versions; Mild Hybrid 130 4x4 is excluded."
+    },
+    {
+      "id": 11098,
+      "code": "duster_journey_hybridg150_4x4_automatic_wireless_smartphone_replication_standard_20251020",
+      "configuration_code": "duster_iii_journey_hybridg150_4x4_automatic",
+      "attribute_code": "wireless_smartphone_replication",
+      "availability_status": "standard",
+      "observation_date": "2025-10-20",
+      "source_code": "src_pl_duster_mini_brochure_20251020",
+      "notes": "Official Duster mini brochure, printed page 16, section JOURNEY: standard Media Nav Live supports wireless smartphone screen replication."
+    }
+  ],
+  "method": "Imported only exact source-backed Journey cells absent from the master. The existing Journey Hybrid-G 150 speaker count and screen size were retained from their later saved configurator PDF; no duplicate observations were added. The page-16 adaptive-cruise-control footnote is applied only to the exact Mild Hybrid 130 4x4 configuration. No page 15 or 17 re-review or re-extraction is part of this extension."
+}
