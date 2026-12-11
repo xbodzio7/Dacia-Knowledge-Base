@@ -111,7 +111,7 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001",
-    "generated_at": "2026-12-11T17:57:00+01:00",
+    "generated_at": "2026-12-11T18:05:00+01:00",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
     "base_commit_sha": "d586d21f729e5f44576cbeed1ed3141f797d7b50",
     "input_files": [
@@ -135,8 +135,8 @@
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
-        "git_blob_sha": "1b29afa1d98c790c98ad8d75af1a2945a53c154a",
-        "sha256": "5cd045711b5ff92ea8f73cca6dd3ca21a32431e306d5c09ac8a380d37a89489f",
+        "git_blob_sha": "1e2ddbcb0efaf328acaf724a1cbee869e11e2ecf",
+        "sha256": "11ba0fe08431b04fed4e5dc43e0dd4ff6ef8c36522ef986336b0133a03540b41",
         "purpose": "Five new observations and existing 1784/2012 mm values."
       },
       {
@@ -154,7 +154,7 @@
     ],
     "scope": "Resolve Stepway brochure page-20 DIM-004 mirror-state semantics and append five exact folded-mirror width observations.",
     "status": "current",
-    "revalidation_note": "Revalidated on PR #1043 after the Duster Mini scalar observations were appended; the Stepway folded-mirror evidence and conclusions are unchanged. The configuration_attribute_values.csv input Git blob SHA and SHA-256 are refreshed to the current branch."
+    "revalidation_note": "Revalidated on PR #1043 after the Duster Mini scalar and screen-size observations were appended; the Stepway folded-mirror evidence and conclusions are unchanged. The configuration_attribute_values.csv input Git blob SHA and SHA-256 are refreshed to the current branch."
   },
   "findings": [
     {
