@@ -1815,4 +1815,4 @@ PR #1040: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1040. Initial PR
 
 **Next action:** select genuinely new official source evidence or a separately justified scope-contract task. Keep the four Sandero Hybrid 155 empty-scope configurations and six Bigster HDC cases separate; do not infer missing-slot counts or applicability.
 
-**Branch:** `dev/dacia-portfolio-missing-data-scope-expansion-20261211-001`. No PR has been opened yet. Tests and required checks have not been run on this branch. Continue GitHub-first; do not modify branch protection or required check names.
+**Pull request:** [#1042](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1042) is open from `dev/dacia-portfolio-missing-data-scope-expansion-20261211-001`. Focused Quality run #48735884531 passed all four jobs and Repository Baselines run #48736913442 passed. The PR's six required checks were still running when this checkpoint was written; merge only after all six pass on the final PR head and the branch remains up to date. Continue GitHub-first; do not modify branch protection or required check names.

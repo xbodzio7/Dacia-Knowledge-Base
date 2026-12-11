@@ -180,7 +180,10 @@
           "exhausted_source_candidate_groups": 8,
           "eligible_candidates": 0
         }
-      }
+      },
+      "pull_request_number": 1042,
+      "pull_request_url": "https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1042",
+      "branch_name": "dev/dacia-portfolio-missing-data-scope-expansion-20261211-001"
     },
     "manifest_paths": [
       "project/packages/dacia-portfolio-missing-data-scope-expansion-20261211-001.md",
