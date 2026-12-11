@@ -621,7 +621,7 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                     {row["configuration_code"] for row in payload["configurations"]},
                     configurations,
                 )
-                self.assertNotIn(
+                self.assertIn(
                     "speaker_count",
                     {row["attribute_code"] for row in payload["technical_slots"]},
                 )
