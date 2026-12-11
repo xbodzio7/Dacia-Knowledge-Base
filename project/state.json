@@ -40,11 +40,11 @@
     ],
     "completion": {
       "pull_request": 1043,
-      "package_commit_sha": "cb0a4096a3efdaae829320e07da7ffcd9b98d593",
+      "package_commit_sha": "ca95bf1a60d8f4a8b44eb4df2fafac6ec3e5bcf7",
       "completed_on": "2026-12-11",
       "report_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
       "master_data_changed": true,
-      "result": "Imported seven scalar observations (IDs 9039–9045) and seven availability records (IDs 11092–11098) from Duster Mini brochure pages 15–17. The four Expression/Extreme speaker_count=4 observations reuse previously reviewed pages 15/17; page 16 adds Journey Mild Hybrid 130 4×4 speaker_count=6 and a 10-inch Media Nav Live screen, plus seven exact Journey availability cells, and an earlier Journey Hybrid-G 150 4×4 speaker_count=6 observation. The source-specific brochure speaker-count coverage is 6/6 across the six 4×4 configurations. Both existing price-list completeness scopes now have 3/3 speaker_count coverage because all brochure observations predate their source dates. The later Journey Hybrid-G configurator observations remain preserved; no duplicate observations or cross-powertrain inference."
+      "result": "Imported twelve scalar observations (IDs 9039–9050) and seven availability records (IDs 11092–11098) from Duster Mini brochure pages 15–17. The four Expression/Extreme speaker-count observations reuse previously reviewed pages 15/17; page 16 adds Journey speaker-count and screen-size evidence plus seven exact Journey availability cells. Six configurations now have 6/6 brochure coverage for both speaker_count and infotainment_screen_size. Both existing price-list completeness scopes have 3/3 coverage for both attributes because all six brochure observations for each attribute are dated 2025-10-20, before the respective price-list source dates. Later Journey Hybrid-G configurator observations remain preserved alongside earlier brochure evidence; no existing observation was overwritten or inferred across trims/powertrains."
     }
   },
   "next_package": {
@@ -133,7 +133,7 @@
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
   "next_package_selection": "Refresh the canonical portfolio missing-data backlog after the Duster Mini 4×4 multimedia import, including the newly completed Journey Mild Hybrid 130 4×4 speaker-count slot and seven page-16 availability cells.",
-  "rationale": "PR #1042 delivered the portfolio scope assessment and current diagnostic artifact, but its committed missing-data snapshot predates the Duster Mini import. The Duster Mini brochure pages 15 and 17 were already reviewed and supplied four exact speaker-count observations; the previously unreviewed Journey page 16 supplies six-speaker/10-inch facts and seven exact availability cells. An earlier Journey Hybrid-G 150 speaker-count observation was added because the later configurator record postdates the 2026-07-03 price-list scope. All six brochure speaker-count observations predate the respective price-list source dates; both powertrain scopes now have 3/3 coverage. Refresh the portfolio backlog rather than repeating the eight exhausted source-gap groups.",
+  "rationale": "PR #1042 delivered the portfolio scope assessment and current diagnostic artifact, but its committed missing-data snapshot predates the Duster Mini import. The Duster Mini brochure pages 15 and 17 were already reviewed and supplied Expression/Extreme speaker and screen-size facts; the previously unreviewed Journey page 16 supplies Journey speaker/screen facts and seven exact availability cells. Earlier Journey Hybrid-G 150 speaker and screen observations were added because the later configurator records postdate the 2026-07-03 price-list scope. Both attributes now have 3/3 coverage in each existing Duster 4×4 price-list scope. Refresh the portfolio backlog rather than repeating the eight exhausted source-gap groups.",
   "package_replanning": {
     "from_package_id": "dacia_portfolio_missing_data_scope_expansion_20261211_001",
     "to_package_id": "duster_mini_speaker_count_import_20261211_001",
