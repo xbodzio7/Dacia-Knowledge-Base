@@ -343,9 +343,9 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "duster_mini_speaker_count_import_20261211_001",
-    "generated_at": "2026-12-11T18:05:00+01:00",
+    "generated_at": "2026-12-12T00:41:00+01:00",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
-    "base_commit_sha": "e648316e6e06551dcbbea8095988df3515388b0e",
+    "base_commit_sha": "b9d2780a1925279467aad08d6b804d62ce99d7c2",
     "input_files": [
       {
         "path": "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf",
@@ -355,8 +355,8 @@
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
-        "git_blob_sha": "4c878caf5a7c1f7aca272945ceecb72f63deeacb",
-        "sha256": "fdd1bc1bb1fb66c0b50ad2cba14993a396e39b49cb59a6aeeaf1eca68ff01237",
+        "git_blob_sha": "b6c5e4a8dfcee755e83300ef4d0153dedc07932c",
+        "sha256": "e3e60de3c971c3e29bf257ebbb641fb545dfe309c3a4acbdb1fe2a4620c1dd20",
         "purpose": "Scalar observations used for Duster Mini multimedia completeness."
       },
       {
@@ -379,14 +379,14 @@
       },
       {
         "path": "data/master/sources.csv",
-        "git_blob_sha": "67adc7ad554aa70ce486d1da19bc18e966bb52b8",
-        "sha256": "75f286509f7b8e384f5e1ae7184a1871f95729b13f080447bd5793b3ffabf61b",
+        "git_blob_sha": "96411799e1a90511355ebb20be1f60a879616b49",
+        "sha256": "27b607672cb51d45df99c18da6f2cd977b0748cbed09c58abf3fe71d7b636721",
         "purpose": "Registered source identity and archive hash."
       },
       {
         "path": "data/master/source_configurations.csv",
-        "git_blob_sha": "0da273fb28bf00429500a0b313a237ef4cf9e5c9",
-        "sha256": "79041d73d56590c7f75ab9b7a901d69fe744d046f93e31a136268834944289a1",
+        "git_blob_sha": "fea092ac568c4adf2a4c1c0f2488d9651265195f",
+        "sha256": "98ca7a5dd1547672868de615d20044fd38e7f9030e62869ca68913bbb17f3081",
         "purpose": "Existing source-to-configuration links."
       },
       {
@@ -458,6 +458,6 @@
     ],
     "scope": "Duster Mini 4×4 multimedia observations and availability from printed brochure pages 15–17 across six configurations.",
     "status": "current",
-    "revalidation_note": "Pages 15 and 17 reuse the prior review without re-extraction; page 16 was newly reviewed. The archived PDF SHA-256 matches the registered source. Input Git blob SHA and SHA-256 values are pinned to this exact PR head."
+    "revalidation_note": "Revalidated on PR #1044 after three Bigster Hybrid 155 voltage observations and three exact source links were appended. Duster Mini values, availability, source evidence and conclusions are unchanged; changed shared master-input fingerprints are refreshed to the current PR head."
   }
 }
