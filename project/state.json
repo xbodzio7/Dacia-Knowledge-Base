@@ -29,9 +29,9 @@
   "current_package": {
     "package_id": "duster_mini_speaker_count_import_20261211_001",
     "kind": "source_brochure_data_import",
-    "name": "Duster Mini Brochure Speaker Count Import — Expression and Extreme 4×4",
+    "name": "Duster Mini 4×4 Multimedia Import — Expression, Journey and Extreme",
     "status": "complete",
-    "goal": "Import the four exact source-backed speaker_count=4 observations for Duster Mini Expression and Extreme Mild Hybrid 130 4×4 manual and Hybrid-G 150 4×4 automatic configurations; preserve optional Media Nav Live boundaries and add exact source-scoped completeness slots.",
+    "goal": "Complete the Duster Mini 4×4 multimedia evidence from the registered 2025-10-20 brochure: retain the four previously imported Expression/Extreme speaker counts, add Journey Mild Hybrid 130 4×4 six-speaker and 10-inch Media Nav Live facts from the newly reviewed page 16, and import seven exact Journey multimedia availability cells. Preserve the existing Journey Hybrid-G 150 scalar observations and all optional-package boundaries.",
     "report_id": "duster_mini_speaker_count_import_20261211_001",
     "report_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
     "master_data_changed": true,
@@ -40,11 +40,11 @@
     ],
     "completion": {
       "pull_request": 1043,
-      "package_commit_sha": "706851536c86f1a1ba9e4e799d882a0db78c0468",
+      "package_commit_sha": "3c9ef7fcd5f6c7ad0578def0ad2b3a87fa407e79",
       "completed_on": "2026-12-11",
       "report_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
       "master_data_changed": true,
-      "result": "Imported four exact source-backed speaker_count=4 observations (IDs 9039–9042) from Duster Mini brochure pages 15 and 17; added two page-specific import specs and two source-specific completeness scopes (4/4 slots present). Optional six-speaker Media Nav Live was excluded from base-configuration values; no Journey or cross-powertrain inference was made."
+      "result": "Imported six scalar observations (IDs 9039–9044) and seven availability records (IDs 11092–11098) from Duster Mini brochure pages 15–17. The four Expression/Extreme speaker_count=4 observations reuse the previously reviewed page 15/17 evidence; page 16 adds Journey Mild Hybrid 130 4×4 speaker_count=6 and a 10-inch Media Nav Live screen, plus seven exact Journey availability cells. Speaker-count completeness is now 6/6 across the six 4×4 configurations. Existing Journey Hybrid-G 150 speaker/screen observations were preserved; no duplicate observations or cross-powertrain inference."
     }
   },
   "next_package": {
@@ -52,7 +52,7 @@
     "kind": "portfolio_completeness_diagnostic",
     "name": "Portfolio Missing-Data Backlog Refresh After Duster Mini Import",
     "status": "planned",
-    "goal": "Regenerate the current portfolio missing-data report after the four Duster Mini speaker-count observations and two new source-specific completeness scopes. Reconcile the 95 scoped configurations and preserve the four unscoped Sandero Hybrid155 configurations and six separately assessed Bigster automatic configurations without repeating exhausted source searches.",
+    "goal": "Regenerate the canonical portfolio missing-data backlog after the Duster Mini 4×4 multimedia import (six scalar observations and seven availability cells). Reconcile all 95 scoped configurations, preserve the four unscoped Sandero Hybrid155 configurations and six separately assessed Bigster automatic configurations, and do not repeat exhausted source searches.",
     "report_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
     "report_path": "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.json",
     "master_data_changed": false
@@ -132,8 +132,8 @@
     "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
-  "next_package_selection": "Refresh the canonical portfolio missing-data backlog after the Duster Mini speaker-count import; include the two new source-specific completeness scopes and updated master values, while preserving the four unscoped Sandero Hybrid155 configurations and six separately assessed Bigster HDC cases.",
-  "rationale": "PR #1042 delivered the portfolio scope assessment and current diagnostic artifact, but its committed missing-data snapshot remains needs_review and predates the new Duster Mini import. The Duster Mini brochure pages 15 and 17 were already visually reviewed and provide four exact missing scalar observations; importing them is a source-backed continuation, after which the portfolio backlog must be regenerated rather than repeating exhausted evidence searches.",
+  "next_package_selection": "Refresh the canonical portfolio missing-data backlog after the Duster Mini 4×4 multimedia import, including the newly completed Journey Mild Hybrid 130 4×4 speaker-count slot and seven page-16 availability cells.",
+  "rationale": "PR #1042 delivered the portfolio scope assessment and current diagnostic artifact, but its committed missing-data snapshot predates the Duster Mini import. The Duster Mini brochure pages 15 and 17 were already reviewed and supplied four exact speaker-count observations; the previously unreviewed Journey page 16 now supplies a direct six-speaker/10-inch fact and seven exact availability cells. The speaker-count slot is now complete for all six 4×4 configurations. Refresh the portfolio backlog rather than repeating the eight exhausted source-gap groups.",
   "package_replanning": {
     "from_package_id": "dacia_portfolio_missing_data_scope_expansion_20261211_001",
     "to_package_id": "duster_mini_speaker_count_import_20261211_001",
