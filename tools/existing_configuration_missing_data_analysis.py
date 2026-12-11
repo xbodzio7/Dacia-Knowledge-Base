@@ -261,8 +261,8 @@ def portfolio_scope_assessments(
                             "" if isinstance(ref, str)
                             else str(ref.get("source_code", ""))
                         ),
-                        "technical_value_rows": len(value_rows),
-                        "distinct_technical_attributes": len(
+                        "scalar_value_rows": len(value_rows),
+                        "distinct_scalar_attributes": len(
                             {row.get("attribute_code", "") for row in value_rows}
                         ),
                         "equipment_availability_rows": len(availability),
@@ -760,15 +760,15 @@ def render_markdown(payload: dict[str, object]) -> str:
         lines.append("")
         if assessment["assessment_id"] == "sandero_hybrid155_empty_scope":
             lines.append(
-                "| Configuration | Technical rows | Distinct technical attributes | "
+                "| Configuration | Scalar value rows | Distinct scalar attributes | "
                 "Equipment availability rows | Value-range rows |"
             )
             lines.append("|---|---:|---:|---:|---:|")
             for item in assessment["configurations"]:
                 lines.append(
                     f"| `{item['configuration_code']}` | "
-                    f"{item['technical_value_rows']} | "
-                    f"{item['distinct_technical_attributes']} | "
+                    f"{item['scalar_value_rows']} | "
+                    f"{item['distinct_scalar_attributes']} | "
                     f"{item['equipment_availability_rows']} | "
                     f"{item['value_range_rows']} |"
                 )

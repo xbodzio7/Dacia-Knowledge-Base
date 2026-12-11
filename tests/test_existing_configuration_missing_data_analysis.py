@@ -52,12 +52,14 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
         self.assertEqual(assessment["expected_equipment_attributes"], 0)
         self.assertEqual(len(assessment["configurations"]), 4)
         self.assertEqual(
-            {item["technical_value_rows"] for item in assessment["configurations"]},
+            {item["scalar_value_rows"] for item in assessment["configurations"]},
             {26, 36},
         )
         self.assertTrue(
-            all(item["distinct_technical_attributes"] == 16
-                for item in assessment["configurations"])
+            all(
+                item["distinct_scalar_attributes"] == item["scalar_value_rows"]
+                for item in assessment["configurations"]
+            )
         )
         self.assertTrue(
             all(item["equipment_availability_rows"] >= 70

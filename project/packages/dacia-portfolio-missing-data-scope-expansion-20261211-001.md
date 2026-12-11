@@ -17,14 +17,14 @@ The canonical configuration inventory contains **105 active configurations**. Th
 
 All four configurations are active and represented by `data/reporting/sandero_hybrid155_automatic_completeness.json`, effective 2026-08-11. That scope deliberately contains **zero expected technical slots and zero expected equipment attributes**. It is therefore a placeholder, not a completeness contract.
 
-| Configuration | Technical rows | Distinct technical attributes | Equipment availability rows | Aug-11 rows | Nov-02 rows |
+| Configuration | Scalar value rows | Distinct scalar attributes | Equipment availability rows | Aug-11 rows | Nov-02 rows |
 |---|---:|---:|---:|---:|---:|
-| `sandero_iii_expression_hybrid155_automatic` | 36 | 16 | 72 | 66 | 6 |
-| `sandero_iii_journey_hybrid155_automatic` | 36 | 16 | 70 | 63 | 7 |
-| `sandero_stepway_iii_expression_hybrid155_automatic` | 26 | 16 | 73 | 67 | 6 |
-| `sandero_stepway_iii_extreme_hybrid155_automatic` | 26 | 16 | 70 | 62 | 8 |
+| `sandero_iii_expression_hybrid155_automatic` | 36 | 36 | 72 | 66 | 6 |
+| `sandero_iii_journey_hybrid155_automatic` | 36 | 36 | 70 | 63 | 7 |
+| `sandero_stepway_iii_expression_hybrid155_automatic` | 26 | 26 | 73 | 67 | 6 |
+| `sandero_stepway_iii_extreme_hybrid155_automatic` | 26 | 26 | 70 | 62 | 8 |
 
-All four have zero value-range rows. Existing observations are linked to the 2026-08-11 and 2026-11-02 Polish price-list sources. The observed rows are not evidence that every expected attribute is present. **No missing-slot count can be calculated** until the exact source-backed technical and equipment expectation sets are defined for these four configurations.
+All four have zero value-range rows. Existing scalar observations are linked to the 2026-08-11 and 2026-11-02 Polish price-list sources. The November source adds technical, dimension and grade-level scalar attributes, so the current distinct-attribute counts are 26–36 rather than the older 16-slot audit snapshot. The observed rows are not evidence that every expected attribute is present. **No missing-slot count can be calculated** until the exact source-backed technical and equipment expectation sets are defined for these four configurations.
 
 **Disposition:** `scope_placeholder_without_expected_slots`. Next work is to derive an explicit expected-slot contract from exact applicable official sources and current source relationships. Do not clone the full attribute lists of Eco-G or sibling configurations.
 

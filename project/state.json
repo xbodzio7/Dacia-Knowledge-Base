@@ -100,39 +100,39 @@
           "configurations": [
             {
               "code": "sandero_iii_expression_hybrid155_automatic",
-              "technical_value_rows": 36,
-              "distinct_technical_attributes": 16,
               "equipment_availability_rows": 72,
               "availability_rows_20260811": 66,
               "availability_rows_20261102": 6,
-              "value_ranges": 0
+              "value_ranges": 0,
+              "scalar_value_rows": 36,
+              "distinct_scalar_attributes": 16
             },
             {
               "code": "sandero_iii_journey_hybrid155_automatic",
-              "technical_value_rows": 36,
-              "distinct_technical_attributes": 16,
               "equipment_availability_rows": 70,
               "availability_rows_20260811": 63,
               "availability_rows_20261102": 7,
-              "value_ranges": 0
+              "value_ranges": 0,
+              "scalar_value_rows": 36,
+              "distinct_scalar_attributes": 16
             },
             {
               "code": "sandero_stepway_iii_expression_hybrid155_automatic",
-              "technical_value_rows": 26,
-              "distinct_technical_attributes": 16,
               "equipment_availability_rows": 73,
               "availability_rows_20260811": 67,
               "availability_rows_20261102": 6,
-              "value_ranges": 0
+              "value_ranges": 0,
+              "scalar_value_rows": 26,
+              "distinct_scalar_attributes": 16
             },
             {
               "code": "sandero_stepway_iii_extreme_hybrid155_automatic",
-              "technical_value_rows": 26,
-              "distinct_technical_attributes": 16,
               "equipment_availability_rows": 70,
               "availability_rows_20260811": 62,
               "availability_rows_20261102": 8,
-              "value_ranges": 0
+              "value_ranges": 0,
+              "scalar_value_rows": 26,
+              "distinct_scalar_attributes": 16
             }
           ],
           "disposition": "scope_placeholder_without_expected_slots; observed rows are real but completeness cannot be calculated until an exact expected-slot contract is established"
