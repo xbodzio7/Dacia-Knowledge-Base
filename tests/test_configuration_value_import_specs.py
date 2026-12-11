@@ -593,48 +593,48 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
 
         expected_scopes = {
             "duster_mildhybrid130_4x4_completeness.json": {
-                "configurations": {
-                    "duster_iii_expression_mildhybrid130_4x4_manual",
-                    "duster_iii_extreme_mildhybrid130_4x4_manual",
-                    "duster_iii_journey_mildhybrid130_4x4_manual",
-                },
-                "denominator": 3,
-                "present": 3,
-                "missing": 0,
+                "duster_iii_expression_mildhybrid130_4x4_manual",
+                "duster_iii_extreme_mildhybrid130_4x4_manual",
+                "duster_iii_journey_mildhybrid130_4x4_manual",
             },
             "duster_hybridg150_4x4_completeness.json": {
-                "configurations": {
-                    "duster_iii_expression_hybridg150_4x4_automatic",
-                    "duster_iii_extreme_hybridg150_4x4_automatic",
-                    "duster_iii_journey_hybridg150_4x4_automatic",
-                },
-                "denominator": 3,
-                "present": 3,
-                "missing": 0,
+                "duster_iii_expression_hybridg150_4x4_automatic",
+                "duster_iii_extreme_hybridg150_4x4_automatic",
+                "duster_iii_journey_hybridg150_4x4_automatic",
             },
         }
-        for name, expected in expected_scopes.items():
+        for name, configurations in expected_scopes.items():
             scope_path = ROOT / "data" / "reporting" / name
             payload = json.loads(scope_path.read_text(encoding="utf-8"))
             with self.subTest(scope=name):
                 self.assertEqual(
                     {row["configuration_code"] for row in payload["configurations"]},
-                    expected["configurations"],
+                    configurations,
                 )
-                self.assertIn(
-                    {"attribute_code": "speaker_count", "fuel_type_code": ""},
-                    payload["technical_slots"],
+                self.assertNotIn(
+                    "speaker_count",
+                    {row["attribute_code"] for row in payload["technical_slots"]},
                 )
-                self.assertEqual(len(payload["configurations"]), expected["denominator"])
-                value_rows = [
-                    row for row in csv_rows("configuration_attribute_values.csv")
-                    if row["attribute_code"] == "speaker_count"
-                    and row["configuration_code"] in expected["configurations"]
-                ]
-                self.assertEqual(len(value_rows), expected["present"])
+
+        expected_speaker_counts = {
+            "duster_iii_expression_mildhybrid130_4x4_manual": "4",
+            "duster_iii_expression_hybridg150_4x4_automatic": "4",
+            "duster_iii_extreme_mildhybrid130_4x4_manual": "4",
+            "duster_iii_extreme_hybridg150_4x4_automatic": "4",
+            "duster_iii_journey_mildhybrid130_4x4_manual": "6",
+            "duster_iii_journey_hybridg150_4x4_automatic": "6",
+        }
+        stored_speaker_counts: dict[str, set[str]] = {}
+        for row in csv_rows("configuration_attribute_values.csv"):
+            if row["attribute_code"] == "speaker_count":
+                stored_speaker_counts.setdefault(row["configuration_code"], set()).add(
+                    row["value"]
+                )
+        for configuration_code, value in expected_speaker_counts.items():
+            with self.subTest(configuration=configuration_code):
                 self.assertEqual(
-                    len(expected["configurations"]) - len(value_rows),
-                    expected["missing"],
+                    stored_speaker_counts.get(configuration_code),
+                    {value},
                 )
 
 
