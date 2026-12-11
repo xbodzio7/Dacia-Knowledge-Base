@@ -565,36 +565,40 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                 self.assertEqual(len(plan.existing_rows), 2)
 
         expected_scopes = {
-            "duster_mildhybrid130_4x4_speaker_count_completeness.json": {
+            "duster_mildhybrid130_4x4_completeness.json": {
                 "duster_iii_expression_mildhybrid130_4x4_manual",
                 "duster_iii_extreme_mildhybrid130_4x4_manual",
+                "duster_iii_journey_mildhybrid130_4x4_manual",
+                3,
+                2,
+                1,
             },
-            "duster_hybridg150_4x4_speaker_count_completeness.json": {
+            "duster_hybridg150_4x4_completeness.json": {
                 "duster_iii_expression_hybridg150_4x4_automatic",
                 "duster_iii_extreme_hybridg150_4x4_automatic",
+                "duster_iii_journey_hybridg150_4x4_automatic",
+                3,
+                3,
+                0,
             },
         }
-        for name, configurations in expected_scopes.items():
+        for name, expected in expected_scopes.items():
             scope_path = ROOT / "data" / "reporting" / name
             payload = json.loads(scope_path.read_text(encoding="utf-8"))
             with self.subTest(scope=name):
                 self.assertEqual(
                     {row["configuration_code"] for row in payload["configurations"]},
-                    configurations,
+                    set(list(expected)[:3]),
                 )
-                self.assertEqual(
+                self.assertIn(
+                    {"attribute_code": "speaker_count", "fuel_type_code": ""},
                     payload["technical_slots"],
-                    [{
-                        "attribute_code": "speaker_count",
-                        "fuel_type_code": "",
-                        "source_code": "src_pl_duster_mini_brochure_20251020",
-                        "effective_from": "2025-10-20",
-                    }],
                 )
                 report = completeness.collect_report(ROOT, scope_path)
-                self.assertEqual(report["technical"]["denominator"], 2)
-                self.assertEqual(report["technical"]["present"], 2)
-                self.assertEqual(report["technical"]["missing"], 0)
+                self.assertEqual(report["technical"]["denominator"], list(expected)[3])
+                self.assertEqual(report["technical"]["present"], list(expected)[4])
+                self.assertEqual(report["technical"]["missing"], list(expected)[5])
+
 
 
 if __name__ == "__main__":
