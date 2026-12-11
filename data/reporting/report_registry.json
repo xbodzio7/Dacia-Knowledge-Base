@@ -39,7 +39,9 @@
       "json_path": "data/reporting/existing_configuration_missing_data_analysis.json",
       "markdown_path": "data/reporting/existing_configuration_missing_data_analysis.md",
       "depends_on": [],
-      "depends_on_paths": [],
+      "depends_on_paths": [
+        "data/reporting/bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.json"
+      ],
       "depends_on_globs": [
         "data/reporting/*_completeness.json",
         "data/reporting/*_source_gap_review.json"
