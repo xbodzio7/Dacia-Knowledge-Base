@@ -1,5 +1,11 @@
 # Duster Mini 4×4 multimedia import — 2026-12-11
 
+Report ID: duster_mini_speaker_count_import_20261211_001
+Generated: 2026-12-11T18:05:00+01:00
+Analysed commit: e648316e6e06551dcbbea8095988df3515388b0e
+Status: current — awaiting generated baseline repair and final required checks.
+Scope: Duster Mini 4×4 multimedia observations and availability from printed brochure pages 15–17 across six configurations.
+
 ## Package identity
 
 - Package ID: `duster_mini_speaker_count_import_20261211_001`
@@ -12,7 +18,7 @@
 
 ## Imported scalar observations
 
-Seven new observations are present in `data/master/configuration_attribute_values.csv`:
+Twelve observations are registered:
 
 | ID | Configuration | Page | Attribute | Value |
 |---:|---|---:|---|---:|
@@ -23,8 +29,13 @@ Seven new observations are present in `data/master/configuration_attribute_value
 | 9043 | Journey Mild Hybrid 130 4×4 manual | 16 | `speaker_count` | 6 |
 | 9044 | Journey Mild Hybrid 130 4×4 manual | 16 | `infotainment_screen_size` | 10 in |
 | 9045 | Journey Hybrid-G 150 4×4 automatic | 16 | `speaker_count` | 6 |
+| 9046 | Expression Mild Hybrid 130 4×4 manual | 15 | `infotainment_screen_size` | 10 in |
+| 9047 | Expression Hybrid-G 150 4×4 automatic | 15 | `infotainment_screen_size` | 10 in |
+| 9048 | Journey Hybrid-G 150 4×4 automatic | 16 | `infotainment_screen_size` | 10 in |
+| 9049 | Extreme Mild Hybrid 130 4×4 manual | 17 | `infotainment_screen_size` | 10 in |
+| 9050 | Extreme Hybrid-G 150 4×4 automatic | 17 | `infotainment_screen_size` | 10 in |
 
-The later Journey Hybrid-G 150 4×4 six-speaker and 10-inch observations from its saved configurator PDF are retained. The earlier brochure observation (2025-10-20) is separately recorded because it falls before the 2026-07-03 price-list scope date; the two records have distinct source/date provenance and are not duplicates.
+The later Journey Hybrid-G 150 4×4 six-speaker and 10-inch observations from its saved configurator PDF are retained. Earlier brochure observations (2025-10-20) are separately recorded because they predate the 2026-07-03 price-list scope date; the two source/date records are not duplicates.
 
 ## Imported availability observations
 
@@ -44,15 +55,16 @@ The adaptive-cruise-control exclusion follows the printed footnote: the feature 
 
 ## Source-date completeness
 
-The two existing Duster 4×4 price-list scopes include `speaker_count` as a technical slot. All six brochure observations are dated 2025-10-20 and precede the respective price-list source dates:
-- Mild Hybrid 130 4×4: 3/3 configurations present.
-- Hybrid-G 150 4×4: 3/3 configurations present.
+Both existing Duster 4×4 price-list scopes include `speaker_count` and `infotainment_screen_size`. All six brochure observations for each attribute are dated 2025-10-20 and precede the respective price-list source dates:
+- Mild Hybrid 130 4×4: 3/3 for speaker count and 3/3 for screen size.
+- Hybrid-G 150 4×4: 3/3 for speaker count and 3/3 for screen size.
 
 ## Validation and close-out
 
 - Source identity, archived SHA-256 and all six source/configuration links are verified.
 - No existing master observation was overwritten.
-- Four page-15/17 speaker-count records reuse the previous review; only page 16 was newly reviewed.
-- Focused tests cover the three Journey scalar import specs and seven availability records.
-- Report metadata pins the exact input Git blob SHA and SHA-256 values.
+- Four page-15/17 speaker-count records and four page-15/17 screen-size records reuse the previous review; only page 16 was newly reviewed.
+- Eight page-specific scalar import specs and one availability import spec are registered.
+- Focused tests cover all twelve scalar observations and seven availability records.
+- Report metadata pins exact input Git blob SHA and SHA-256 values.
 - Generated baseline counters are intentionally not hand-edited. Run Baseline Repair from `main` with `pr_number=1043`; merge only after all six required checks pass on the final exact head and the branch is zero commits behind `main`.
