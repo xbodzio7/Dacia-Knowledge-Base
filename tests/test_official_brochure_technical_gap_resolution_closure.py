@@ -27,7 +27,7 @@ EXPECTED_SCALAR = Counter(
         "src_pl_sandero_stepway_brochure_20260202": 72,
         "src_pl_jogger_brochure_20251217": 248,
         "src_pl_bigster_brochure_20251210": 180,
-        "src_pl_duster_mini_brochure_20251020": 144,
+        "src_pl_duster_mini_brochure_20251020": 156,
     }
 )
 EXPECTED_CURRENT_SCALAR = Counter(
