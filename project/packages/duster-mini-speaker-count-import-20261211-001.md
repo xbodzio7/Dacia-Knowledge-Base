@@ -4,7 +4,9 @@
 
 - Package ID: `duster_mini_speaker_count_import_20261211_001`
 - Type: source-backed configuration-value import
-- Status: prepared on branch; pending PR-bound validation and close-out
+- Status: complete in PR #1043; merge gated by all six required checks
+- Pull Request: #1043
+- Package evidence commit: `706851536c86f1a1ba9e4e799d882a0db78c0468`
 - Source: `src_pl_duster_mini_brochure_20251020`
 - Source file: `PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf`
 - Source SHA-256: `84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e4632dd6ce85e8`
