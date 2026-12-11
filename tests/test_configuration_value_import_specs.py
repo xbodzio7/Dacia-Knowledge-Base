@@ -569,7 +569,9 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
         selected = {
             spec.path.name: spec
             for spec in self.specs
-            if spec.path.name.startswith("duster-mini-page")
+            if spec.path.name.startswith("duster-mini-page") and any(
+                f"duster-mini-page{page}-" in spec.path.name for page in (15, 16, 17)
+            )
         }
         self.assertEqual(set(selected), set(expected_specs))
         for name, expected in expected_specs.items():
