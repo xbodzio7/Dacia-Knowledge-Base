@@ -48,12 +48,12 @@
     ],
     "source_configuration_relationship": "brochure_equipment_availability_for",
     "completeness_scope_files": [
-      "data/reporting/duster_mildhybrid130_4x4_speaker_count_completeness.json",
-      "data/reporting/duster_hybridg150_4x4_speaker_count_completeness.json"
+      "data/reporting/duster_mildhybrid130_4x4_completeness.json",
+      "data/reporting/duster_hybridg150_4x4_completeness.json"
     ],
-    "expected_slots": 4,
-    "present_slots": 4,
-    "missing_slots": 0
+    "expected_slots": 6,
+    "present_slots": 5,
+    "missing_slots": 1
   },
   "imported_records": [
     {
@@ -110,20 +110,21 @@
     "tests_after": 2074,
     "scope_checks": [
       {
-        "file": "data/reporting/duster_mildhybrid130_4x4_speaker_count_completeness.json",
-        "configurations": 2,
-        "denominator": 2,
+        "file": "data/reporting/duster_mildhybrid130_4x4_completeness.json",
+        "configurations": 3,
+        "denominator": 3,
         "present": 2,
-        "missing": 0
+        "missing": 1
       },
       {
-        "file": "data/reporting/duster_hybridg150_4x4_speaker_count_completeness.json",
-        "configurations": 2,
-        "denominator": 2,
-        "present": 2,
+        "file": "data/reporting/duster_hybridg150_4x4_completeness.json",
+        "configurations": 3,
+        "denominator": 3,
+        "present": 3,
         "missing": 0
       }
-    ]
+    ],
+    "scope_contract": "The existing model/powertrain completeness scopes remain one-to-one with active configurations. speaker_count is added to those scopes without duplicating configurations; the Duster Mild Hybrid 130 4x4 Journey slot remains unfilled and is retained as a genuine portfolio gap."
   },
   "follow_up": {
     "report_id": "existing_configuration_missing_data_analysis",
@@ -132,4 +133,4 @@
   },
   "completed_on": "2026-12-11",
   "pull_request": 1043
-}
+}\n
