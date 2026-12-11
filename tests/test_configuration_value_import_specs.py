@@ -552,6 +552,16 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                     "duster_iii_journey_mildhybrid130_4x4_manual",
                 },
             },
+            "duster-mini-page16-journey-hybridg150-speaker-count-20251020.json": {
+                "page": 16,
+                "id_start": 9045,
+                "attribute": "speaker_count",
+                "value": "6",
+                "row_count": 1,
+                "configurations": {
+                    "duster_iii_journey_hybridg150_4x4_automatic",
+                },
+            },
             "duster-mini-page17-extreme-speaker-count-20251020.json": {
                 "page": 17,
                 "id_start": 9041,
