@@ -111,7 +111,7 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001",
-    "generated_at": "2026-12-10T19:45:00+01:00",
+    "generated_at": "2026-12-11T17:57:00+01:00",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
     "base_commit_sha": "d586d21f729e5f44576cbeed1ed3141f797d7b50",
     "input_files": [
@@ -154,7 +154,7 @@
     ],
     "scope": "Resolve Stepway brochure page-20 DIM-004 mirror-state semantics and append five exact folded-mirror width observations.",
     "status": "current",
-    "revalidation_note": "Revalidated on the PR #1040 candidate after four unrelated steering_wheel_material observations were appended. The five folded-mirror observations (IDs 9030–9034), existing 2012 mm unfolded values, configuration scope and DIM-004 conclusion are unchanged. Revalidated on the Duster Mini Journey import branch after the new Duster scalar observations were appended; the Stepway folded-mirror evidence and conclusions are unchanged."
+    "revalidation_note": "Revalidated on PR #1043 after the Duster Mini scalar observations were appended; the Stepway folded-mirror evidence and conclusions are unchanged. The configuration_attribute_values.csv input Git blob SHA and SHA-256 are refreshed to the current branch."
   },
   "findings": [
     {
