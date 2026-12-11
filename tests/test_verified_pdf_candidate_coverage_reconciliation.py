@@ -408,7 +408,7 @@ class CoverageReconciliationRepositoryTests(unittest.TestCase):
             ("summary", "coverage_status_counts", "unresolved"): (1143, 1142),
             ("summary", "active_evidence_record_counts", "configuration_attribute_availability"): (5906, 7035),
             ("summary", "active_evidence_record_counts", "configuration_attribute_value_ranges"): (316, 396),
-            ("summary", "active_evidence_record_counts", "configuration_attribute_values"): (3490, 4706),
+            ("summary", "active_evidence_record_counts", "configuration_attribute_values"): (3490, 4718),
         }
         actual_growth = {
             path: (committed, current) for path, committed, current in differences
