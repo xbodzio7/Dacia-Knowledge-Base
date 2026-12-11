@@ -1847,3 +1847,11 @@ PR #1040: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1040. Initial PR
 **Required next action:** run the approved Baseline Repair workflow from `main` with input `pr_number=1043`. It must regenerate canonical state/documentation baselines and dispatch Quality and Repository Baselines. Do not hand-edit generated counters. Merge only after all six required checks pass on the exact final head and the branch is zero commits behind `main`; automatic merge is authorized. Do not change branch protection.
 
 **Next package:** regenerate the canonical portfolio missing-data backlog after this expanded import. Preserve the four unscoped Sandero Hybrid155 configurations and six separately assessed Bigster automatic configurations. Do not reopen the eight exhausted source-gap groups or repeat Duster Mini pages 15/17.
+
+## 2026-12-12 — Bigster MY26 2026-11-02 Hybrid 155 voltage follow-up
+
+- Source reviewed: archived official Polish Bigster MY26 cennik effective 2026-11-02, PDF page 6 (technical table), source SHA-256 `592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b`.
+- The rendered page-6 table explicitly states `280V full hybrid` in the Hybrid 155 column. The three exact 4x2 Hybrid 155 configurations are already present in the 2026-11-02 catalogue matrix.
+- A narrow source-bound package adds `hybrid_system_voltage=280 V` observations for Expression, Extreme and Journey, dated 2026-11-02, and adds only those three source-to-configuration links. Earlier 200 V observations from the 2026-07-03 cennik and 280 V observations from the 2025-12-10 brochure remain unchanged; this package preserves rather than silently resolves the dated source conflict.
+- Other page-6 values were not re-imported where already represented; ambiguous dual values and the separate 2026-10-01 page-6/page-2 voltage conflict remain outside this package.
+- **Next action after merge:** run the approved Baseline Repair workflow for the PR, verify all six required checks on its final exact head, then refresh the canonical portfolio missing-data backlog. No PDF pages already reviewed in earlier packages are to be reprocessed.

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "kind": "configuration_attribute_import",
+  "package_id": "bigster_my26_20261102_hybrid155_voltage_import_20261212_001",
+  "source": {
+    "source_code": "src_pl_bigster_price_my26_20261102",
+    "title": "DACIA BIGSTER cennik MY26",
+    "market": "PL",
+    "document_date": "2026-11-02",
+    "effective_from": "2026-11-02",
+    "pdf_sha256": "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b",
+    "repository_path": "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
+    "pages": 8
+  },
+  "scope": {
+    "source_page": 6,
+    "section": "ELEKTRYFIKACJA",
+    "attribute_code": "hybrid_system_voltage",
+    "unit": "V",
+    "configurations": [
+      "bigster_expression_hybrid155_4x2_automatic",
+      "bigster_extreme_hybrid155_4x2_automatic",
+      "bigster_journey_hybrid155_4x2_automatic"
+    ]
+  },
+  "source_observation": {
+    "value": 280,
+    "printed_text": "280V full hybrid"
+  },
+  "comparison": {
+    "prior_observations": [
+      {
+        "source_code": "src_pl_bigster_price_my26_20260703",
+        "observation_date": "2026-07-03",
+        "value": 200
+      },
+      {
+        "source_code": "src_pl_bigster_brochure_20251210",
+        "observation_date": "2025-12-10",
+        "value": 280
+      }
+    ],
+    "decision": "Add a new dated 280 V observation for the 2026-11-02 cennik. Preserve both prior source observations without overwrite; this records the later source evidence but does not erase the historical source conflict."
+  },
+  "result": {
+    "master_observations_added": 3,
+    "source_configuration_links_added": 3,
+    "duplicate_rows": 0,
+    "historical_rows_overwritten": 0
+  },
+  "deferred": [
+    "The separate 2026-10-01 cennik voltage conflict between its page-6 technical table and page-2 narrative is not reconciled by this package.",
+    "Other page-6 technical cells are not re-imported where equivalent observations already exist; ambiguous paired values are not mapped to unsupported attributes."
+  ]
+}
