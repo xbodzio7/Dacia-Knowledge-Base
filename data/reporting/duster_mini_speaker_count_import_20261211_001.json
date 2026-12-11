@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "report_id": "duster_mini_speaker_count_import_20261211_001",
+  "package_id": "duster_mini_speaker_count_import_20261211_001",
+  "status": "needs_review",
+  "generated_on": "2026-12-11",
+  "title": "Duster Mini brochure speaker-count import — Expression and Extreme 4×4",
+  "source": {
+    "source_code": "src_pl_duster_mini_brochure_20251020",
+    "document_date": "2025-10-20",
+    "file_path": "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf",
+    "sha256": "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e4632dd6ce85e8",
+    "source_url": "https://cdn.group.renault.com/dac/pl/pdf/mini-broszury/new-duster-mini-brochure_2024.pdf.asset.pdf/b2659c32d0.pdf",
+    "reviewed_pdf_pages": [
+      15,
+      17
+    ]
+  },
+  "scope": {
+    "attribute_code": "speaker_count",
+    "observation_date": "2025-10-20",
+    "value": 4,
+    "configurations": [
+      {
+        "configuration_code": "duster_iii_expression_mildhybrid130_4x4_manual",
+        "trim": "Expression",
+        "powertrain": "Mild Hybrid 130 4×4 manual",
+        "page": 15
+      },
+      {
+        "configuration_code": "duster_iii_expression_hybridg150_4x4_automatic",
+        "trim": "Expression",
+        "powertrain": "Hybrid-G 150 4×4 automatic",
+        "page": 15
+      },
+      {
+        "configuration_code": "duster_iii_extreme_mildhybrid130_4x4_manual",
+        "trim": "Extreme",
+        "powertrain": "Mild Hybrid 130 4×4 manual",
+        "page": 17
+      },
+      {
+        "configuration_code": "duster_iii_extreme_hybridg150_4x4_automatic",
+        "trim": "Extreme",
+        "powertrain": "Hybrid-G 150 4×4 automatic",
+        "page": 17
+      }
+    ],
+    "source_configuration_relationship": "brochure_equipment_availability_for",
+    "completeness_scope_files": [
+      "data/reporting/duster_mildhybrid130_4x4_speaker_count_completeness.json",
+      "data/reporting/duster_hybridg150_4x4_speaker_count_completeness.json"
+    ],
+    "expected_slots": 4,
+    "present_slots": 4,
+    "missing_slots": 0
+  },
+  "imported_records": [
+    {
+      "id": 9039,
+      "configuration_code": "duster_iii_expression_mildhybrid130_4x4_manual",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "page": 15
+    },
+    {
+      "id": 9040,
+      "configuration_code": "duster_iii_expression_hybridg150_4x4_automatic",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "page": 15
+    },
+    {
+      "id": 9041,
+      "configuration_code": "duster_iii_extreme_mildhybrid130_4x4_manual",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "page": 17
+    },
+    {
+      "id": 9042,
+      "configuration_code": "duster_iii_extreme_hybridg150_4x4_automatic",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "page": 17
+    }
+  ],
+  "preserved_boundaries": [
+    "The four-speaker value describes the standard Media Display in the Expression and Extreme base configurations.",
+    "Media Nav Live with six speakers is an optional Techno package; its optional six-speaker configuration is not imported as a base-configuration value.",
+    "Existing Journey speaker-count observations remain unchanged. No value is projected between powertrains or trim levels; the separate Journey Mild Hybrid 130 4×4 configuration is outside this four-configuration import."
+  ],
+  "validation": {
+    "source_registered": true,
+    "source_sha256_verified": true,
+    "source_configuration_pairs_verified": 4,
+    "attribute_contract": {
+      "data_type": "integer",
+      "unit": "",
+      "status": "active"
+    },
+    "duplicate_records": 0,
+    "master_values_before": 9007,
+    "master_values_after": 9011,
+    "master_rows_before": 24238,
+    "master_rows_after": 24242,
+    "import_specs_before": 246,
+    "import_specs_after": 248,
+    "tests_before": 2073,
+    "tests_after": 2074,
+    "scope_checks": [
+      {
+        "file": "data/reporting/duster_mildhybrid130_4x4_speaker_count_completeness.json",
+        "configurations": 2,
+        "denominator": 2,
+        "present": 2,
+        "missing": 0
+      },
+      {
+        "file": "data/reporting/duster_hybridg150_4x4_speaker_count_completeness.json",
+        "configurations": 2,
+        "denominator": 2,
+        "present": 2,
+        "missing": 0
+      }
+    ]
+  },
+  "follow_up": {
+    "report_id": "existing_configuration_missing_data_analysis",
+    "status": "needs_review",
+    "action": "Regenerate the portfolio missing-data backlog after this source-scoped import; do not treat the older committed snapshot as current."
+  }
+}
