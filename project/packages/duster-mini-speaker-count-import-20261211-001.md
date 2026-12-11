@@ -27,7 +27,7 @@ The source/configuration links already existed. No configuration identity or att
 
 ## Completeness
 
-The source-specific Duster Mini brochure speaker-count coverage is now 6/6 across the six 4×4 configurations. The existing Mild Hybrid 130 and Hybrid-G 150 completeness files remain price-list scopes and are intentionally unchanged; brochure-origin speaker-count values are tracked in this package report rather than mixed into price-list technical slots.
+The source-specific Duster Mini brochure speaker-count coverage is now 6/6 across the six 4×4 configurations. Both existing price-list scopes include the speaker_count slot and now have 3/3 coverage because all six brochure observations predate their respective price-list source dates.
 
 The Journey 10-inch screen-size observation and seven availability cells are source-backed, but no broader screen-size or equipment completeness claim is made beyond the exact slots already represented by the scope contracts.
 
@@ -35,7 +35,7 @@ The Journey 10-inch screen-size observation and seven availability cells are sou
 
 - Four original page-15/17 speaker-count records are reused without re-extraction or repeat review.
 - Page 16 was reviewed independently and supplies the Journey-specific evidence.
-- Two Journey scalar import specs and one availability import spec are registered.
+- Three Journey scalar import specs and one availability import spec are registered.
 - Focused regression tests cover the scalar specs, exact source/configuration links and seven availability records.
 - Generated baseline counters are not hand-edited. Run Baseline Repair from `main` with `pr_number=1043`; merge only after all six required checks pass on the final exact head and the branch is zero commits behind `main`.
 
