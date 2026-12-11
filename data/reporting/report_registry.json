@@ -39,8 +39,8 @@
         "data/master/configuration_attribute_values.csv",
         "data/imports/configuration_values/duster-mini-page15-expression-speaker-count-20251020.json",
         "data/imports/configuration_values/duster-mini-page17-extreme-speaker-count-20251020.json",
-        "data/reporting/duster_mildhybrid130_4x4_speaker_count_completeness.json",
-        "data/reporting/duster_hybridg150_4x4_speaker_count_completeness.json"
+        "data/reporting/duster_mildhybrid130_4x4_completeness.json",
+        "data/reporting/duster_hybridg150_4x4_completeness.json"
       ]
     },
     {
@@ -275,4 +275,4 @@
       "depends_on_paths": []
     }
   ]
-}
+}\n
