@@ -21,14 +21,14 @@ The two page-specific declarative import specifications preserve the separate pr
 
 ## Evidence boundary
 
-The brochure identifies the standard Media Display as a four-speaker system for Expression and Extreme. Media Nav Live with six speakers belongs to an optional Techno package and is not substituted for the base configuration's speaker count. Existing Journey observations are preserved; no value is copied between powertrains or trims. The separate Journey Mild Hybrid 130 4×4 configuration is outside this four-configuration import.
+The brochure identifies the standard Media Display as a four-speaker system for Expression and Extreme. Media Nav Live with six speakers belongs to an optional Techno package and is not substituted for the base configuration's speaker count. Existing Journey observations are preserved; no value is copied between powertrains or trims. The separate Journey Mild Hybrid 130 4×4 configuration is outside this four-record import and remains an explicit missing speaker-count slot.
 
 ## Completeness scope
 
-Two source-specific scopes cover only the four imported configurations:
+Speaker-count completeness is integrated into the two existing Duster model/powertrain scopes, preserving the repository's one-scope-per-active-configuration contract:
 
-- `duster_mildhybrid130_4x4_speaker_count_completeness.json`: 2 expected, 2 present, 0 missing.
-- `duster_hybridg150_4x4_speaker_count_completeness.json`: 2 expected, 2 present, 0 missing.
+- `duster_mildhybrid130_4x4_completeness.json`: 3 expected, 2 present, 1 missing. The Journey Mild Hybrid 130 4×4 slot remains unfilled; no value is inferred.
+- `duster_hybridg150_4x4_completeness.json`: 3 expected, 3 present, 0 missing. The existing Journey observation (6 speakers, from its own dated configurator source) is preserved.
 
 ## Pull request
 
