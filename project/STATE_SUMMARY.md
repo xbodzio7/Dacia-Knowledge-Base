@@ -42,7 +42,7 @@ Refresh official Polish MY26 cennik residual coverage across Sandero/Sandero Ste
 
 ## Next package
 
-**Portfolio Missing-Data Scope Expansion and Canonical Backlog** — `planned`
+**Portfolio Missing-Data Scope Expansion and Canonical Backlog** — `active`
 
 Turn the current source-scoped missing-data diagnostic into an actionable, explicitly scoped portfolio backlog. Preserve the 95 configurations with completeness scopes, separately assess the 4 unscoped active configurations and 6 explicitly excluded Bigster configurations, validate the 39 technical and 10 equipment missing-slot groups, and identify safe batchable source work without repeating exhausted evidence searches.
 

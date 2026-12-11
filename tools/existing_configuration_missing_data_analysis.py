@@ -24,22 +24,24 @@ EXHAUSTED_CLASSIFICATION = "source_exhausted_not_stated"
 DEFAULT_ANALYSIS_AS_OF = datetime.now(timezone.utc).date().isoformat()
 REPORT_ID = "existing_configuration_missing_data_analysis"
 REPORT_SCOPE = (
-    f"Completeness scopes through {DEFAULT_ANALYSIS_AS_OF}; active configurations "
-    "referenced by those scopes; source-gap review receipts"
+    f"Source-scoped completeness through {DEFAULT_ANALYSIS_AS_OF}, with explicit "
+    "review-only assessments for active configurations outside the historical "
+    "source-scoped selection and source-gap review receipts."
 )
 REPORT_REVIEW_NOTE = (
-    "The committed JSON/Markdown pair remains the historical 2026-08-01 snapshot. "
-    "This package adds five Stepway folded-mirror width observations and extends "
-    "source-scoped completeness definitions; it does not regenerate the historical "
-    "gap snapshot as a current 2026-12-10 report. Do not use its missing-count totals "
-    "as current portfolio totals."
+    "This report separates source-scoped missing slots from active configurations "
+    "whose completeness contracts are empty or explicitly excluded. Observed rows "
+    "are not treated as proof of full completeness; unresolved source semantics "
+    "remain visible and no automatic import is authorized."
 )
 REPORT_DEFERRAL = (
-    "This report remains a historical baseline for completeness scopes through "
-    "2026-07-31. The 2026-12-10 Stepway import and scope additions alter live master "
-    "data but do not change this historical as-of scope. The provenance sidecar must "
-    "remain needs_review until a separately reviewed current-state gap report is "
-    "generated and committed as a paired JSON/Markdown package."
+    "The four Sandero Hybrid 155 configurations have a registered placeholder "
+    "scope with no expected technical or equipment slots, so their missing counts "
+    "cannot be calculated. Six Bigster automatic configurations are assessed "
+    "separately; their declared 94-item equipment scope is source-covered, while "
+    "the HDC applicability interpretation remains Do sprawdzenia. The report "
+    "remains needs_review until the complete portfolio scope and all residual "
+    "groups receive current evidence review."
 )
 
 
@@ -57,6 +59,10 @@ def report_input_paths(repository: Path) -> list[str]:
     }
     paths.update(reporting.glob("*_completeness.json"))
     paths.update(reporting.glob("*_source_gap_review.json"))
+    paths.add(
+        reporting
+        / "bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.json"
+    )
     return sorted(path.relative_to(repository).as_posix() for path in paths)
 
 
@@ -197,6 +203,198 @@ def exhausted_source_reviews(reporting: Path) -> dict[tuple[str, str], str]:
     return exhausted
 
 
+
+
+def portfolio_scope_assessments(
+    repository: Path,
+    scope_as_of_value: str,
+    all_active_configurations: dict[str, dict[str, str]],
+    unscoped_configuration_codes: list[str],
+    excluded_configuration_codes: list[str],
+    scalar_rows: list[dict[str, str]],
+    availability_rows: list[dict[str, str]],
+    range_rows: list[dict[str, str]],
+) -> list[dict[str, object]]:
+    """Describe active configurations omitted from the historical scoped queue."""
+    reporting = repository / "data" / "reporting"
+    assessments: list[dict[str, object]] = []
+
+    sandero_scope_path = reporting / "sandero_hybrid155_automatic_completeness.json"
+    if sandero_scope_path.is_file():
+        sandero_scope = json.loads(sandero_scope_path.read_text(encoding="utf-8"))
+        effective_from = str(sandero_scope.get("effective_from", ""))
+        if not effective_from or effective_from <= scope_as_of_value:
+            sandero_items: list[dict[str, object]] = []
+            for ref in sandero_scope.get("configurations", []):
+                code = (
+                    ref if isinstance(ref, str)
+                    else str(ref.get("configuration_code", ""))
+                )
+                if code not in unscoped_configuration_codes:
+                    continue
+                value_rows = [
+                    row for row in scalar_rows
+                    if row.get("configuration_code") == code
+                ]
+                availability = [
+                    row for row in availability_rows
+                    if row.get("configuration_code") == code
+                    and (
+                        not row.get("observation_date")
+                        or row.get("observation_date", "") <= scope_as_of_value
+                    )
+                ]
+                ranges = [
+                    row for row in range_rows
+                    if row.get("configuration_code") == code
+                ]
+                by_source = Counter(
+                    str(row.get("source_code", "")) for row in availability
+                )
+                sandero_items.append(
+                    {
+                        "configuration_code": code,
+                        "model_code": all_active_configurations[code].get(
+                            "model_code", code.split("_")[0]
+                        ),
+                        "source_code": (
+                            "" if isinstance(ref, str)
+                            else str(ref.get("source_code", ""))
+                        ),
+                        "scalar_value_rows": len(value_rows),
+                        "distinct_scalar_attributes": len(
+                            {row.get("attribute_code", "") for row in value_rows}
+                        ),
+                        "equipment_availability_rows": len(availability),
+                        "availability_rows_by_source": dict(sorted(by_source.items())),
+                        "value_range_rows": len(ranges),
+                    }
+                )
+            if sandero_items:
+                assessments.append(
+                    {
+                        "assessment_id": "sandero_hybrid155_empty_scope",
+                        "status": "scope_placeholder_without_expected_slots",
+                        "scope_file": sandero_scope_path.name,
+                        "effective_from": effective_from,
+                        "expected_technical_slots": len(
+                            sandero_scope.get("technical_slots", [])
+                        ),
+                        "expected_equipment_attributes": len(
+                            sandero_scope.get("equipment_attributes", [])
+                        ),
+                        "configurations": sandero_items,
+                        "disposition": (
+                            "Observed rows are retained as evidence, but missing "
+                            "counts are undefined until exact expected-slot lists "
+                            "are authored from applicable official sources."
+                        ),
+                    }
+                )
+
+    bigster_scope_names = (
+        "bigster_mildhybridg140_4x2_automatic_completeness.json",
+        "bigster_tribrid150_4x4_automatic_completeness.json",
+    )
+    bigster_items: list[dict[str, object]] = []
+    bigster_scope_files: list[str] = []
+    for name in bigster_scope_names:
+        path = reporting / name
+        if not path.is_file():
+            raise FileNotFoundError(f"required excluded Bigster scope is missing: {path}")
+        scope = json.loads(path.read_text(encoding="utf-8"))
+        effective_from = str(scope.get("effective_from", ""))
+        if effective_from and effective_from > scope_as_of_value:
+            continue
+        bigster_scope_files.append(name)
+        expected_equipment = [str(item) for item in scope.get("equipment_attributes", [])]
+        for ref in scope.get("configurations", []):
+            code = (
+                ref if isinstance(ref, str)
+                else str(ref.get("configuration_code", ""))
+            )
+            if code not in excluded_configuration_codes:
+                continue
+            source = (
+                "" if isinstance(ref, str)
+                else str(ref.get("source_code", scope.get("source_code", "")))
+            )
+            technical = [
+                row for row in scalar_rows
+                if row.get("configuration_code") == code
+                and row.get("source_code", "") == source
+            ]
+            exact_availability = [
+                row for row in availability_rows
+                if row.get("configuration_code") == code
+                and row.get("source_code", "") == source
+                and (
+                    not row.get("observation_date")
+                    or row.get("observation_date", "") <= scope_as_of_value
+                )
+            ]
+            matched = {
+                row.get("attribute_code", "") for row in exact_availability
+            }
+            bigster_items.append(
+                {
+                    "configuration_code": code,
+                    "model_code": all_active_configurations[code].get(
+                        "model_code", code.split("_")[0]
+                    ),
+                    "source_code": source,
+                    "scope_file": name,
+                    "technical_value_rows": len(technical),
+                    "distinct_technical_attributes": len(
+                        {row.get("attribute_code", "") for row in technical}
+                    ),
+                    "expected_equipment_attributes": len(expected_equipment),
+                    "source_matched_equipment_attributes": len(
+                        matched.intersection(expected_equipment)
+                    ),
+                    "missing_equipment_attributes": sorted(
+                        set(expected_equipment) - matched
+                    ),
+                }
+            )
+    if bigster_items:
+        hdc_path = reporting / (
+            "bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.json"
+        )
+        hdc_review = json.loads(hdc_path.read_text(encoding="utf-8"))
+        hdc_disposition = str(
+            hdc_review.get("finding", {}).get("disposition", "Do sprawdzenia")
+        )
+        reviewed_configurations = set(
+            hdc_review.get("scope", {}).get("configurations", [])
+        )
+        assessed_configurations = {
+            str(item["configuration_code"]) for item in bigster_items
+        }
+        if not assessed_configurations.issubset(reviewed_configurations):
+            raise ValueError(
+                "Bigster HDC review does not cover every separately assessed configuration"
+            )
+        assessments.append(
+            {
+                "assessment_id": "bigster_20261001_automatic_exclusions",
+                "status": "separate_review_only",
+                "scope_files": bigster_scope_files,
+                "source_code": "src_pl_bigster_price_my26_20261001",
+                "hdc_disposition": hdc_disposition,
+                "configurations": sorted(
+                    bigster_items,
+                    key=lambda item: str(item["configuration_code"]),
+                ),
+                "disposition": (
+                    "The declared equipment scope is checked against exact-source "
+                    "availability. Keep these configurations separate from the "
+                    "historical scoped queue; preserve the unresolved HDC decision."
+                ),
+            }
+        )
+    return assessments
+
 def collect(
     repository: Path = ROOT,
     scope_as_of_value: str | None = None,
@@ -226,6 +424,17 @@ def collect(
         for code, row in all_active_configurations.items()
         if code not in excluded_configurations
     }
+    scalar_rows = [
+        row for row in rows(master / "configuration_attribute_values.csv")
+        if not scope_as_of_value
+        or str(row.get("observation_date", "")) <= scope_as_of_value
+    ]
+    range_rows = [
+        row for row in rows(master / "configuration_attribute_value_ranges.csv")
+        if not scope_as_of_value
+        or str(row.get("observation_date", "")) <= scope_as_of_value
+    ]
+    availability_rows = rows(master / "configuration_attribute_availability.csv")
     scalar = {
         (
             row["configuration_code"],
@@ -233,9 +442,7 @@ def collect(
             row.get("fuel_type_code", ""),
             row.get("gear_number", ""),
         )
-        for row in rows(master / "configuration_attribute_values.csv")
-        if not scope_as_of_value
-        or str(row.get("observation_date", "")) <= scope_as_of_value
+        for row in scalar_rows
     }
     ranges = {
         (
@@ -244,13 +451,11 @@ def collect(
             row.get("fuel_type_code", ""),
             row.get("gear_number", ""),
         )
-        for row in rows(master / "configuration_attribute_value_ranges.csv")
-        if not scope_as_of_value
-        or str(row.get("observation_date", "")) <= scope_as_of_value
+        for row in range_rows
     }
     availability = {
         (row["configuration_code"], row["attribute_code"])
-        for row in rows(master / "configuration_attribute_availability.csv")
+        for row in availability_rows
     }
     exhausted = exhausted_source_reviews(reporting)
 
@@ -454,6 +659,19 @@ def collect(
         for item in config_results
         for attribute in item["missing_equipment_attributes"]
     }
+    portfolio_assessments = portfolio_scope_assessments(
+        repository,
+        scope_as_of_value,
+        all_active_configurations,
+        unscoped_active_configuration_codes,
+        excluded_active_configuration_codes,
+        scalar_rows,
+        availability_rows,
+        range_rows,
+    )
+    assessment_configuration_count = sum(
+        len(item.get("configurations", [])) for item in portfolio_assessments
+    )
     summary = {
         "portfolio_active_configuration_count": len(all_active_configurations),
         "excluded_active_configuration_count": len(excluded_active_configuration_codes),
@@ -478,14 +696,17 @@ def collect(
         "candidate_count": len(ranked),
         "exhausted_source_candidate_count": exhausted_count,
         "eligible_candidate_count": len(ranked) - exhausted_count,
+        "separately_assessed_configuration_count": assessment_configuration_count,
+        "portfolio_scope_assessment_count": len(portfolio_assessments),
     }
     return {
-        "version": 2,
+        "version": 3,
         "as_of": scope_as_of_value,
         "kind": "existing_configuration_missing_data_analysis",
         "summary": summary,
         "configurations": config_results,
         "ranked_candidates": ranked,
+        "portfolio_scope_assessments": portfolio_assessments,
         "selected_next_package": selected,
     }
 
@@ -514,7 +735,60 @@ def render_markdown(payload: dict[str, object]) -> str:
         "- Candidates excluded from selection after an exhausted-source review: "
         f"{summary['exhausted_source_candidate_count']}",
         f"- Eligible candidates: {summary['eligible_candidate_count']}",
+        f"- Separately assessed configurations: {summary['separately_assessed_configuration_count']}",
+        f"- Portfolio scope assessments: {summary['portfolio_scope_assessment_count']}",
         "",
+        "## Portfolio configurations outside the historical scoped queue",
+        "",
+    ]
+    for assessment in payload.get("portfolio_scope_assessments", []):
+        lines += [
+            f"### `{assessment['assessment_id']}`",
+            "",
+            f"- Status: `{assessment['status']}`",
+            f"- Disposition: {assessment['disposition']}",
+        ]
+        if assessment.get("scope_file"):
+            lines.append(f"- Scope file: `{assessment['scope_file']}`")
+        if assessment.get("scope_files"):
+            lines.append(
+                "- Scope files: "
+                + ", ".join(f"`{name}`" for name in assessment["scope_files"])
+            )
+        if assessment.get("hdc_disposition"):
+            lines.append(f"- HDC: {assessment['hdc_disposition']}")
+        lines.append("")
+        if assessment["assessment_id"] == "sandero_hybrid155_empty_scope":
+            lines.append(
+                "| Configuration | Scalar value rows | Distinct scalar attributes | "
+                "Equipment availability rows | Value-range rows |"
+            )
+            lines.append("|---|---:|---:|---:|---:|")
+            for item in assessment["configurations"]:
+                lines.append(
+                    f"| `{item['configuration_code']}` | "
+                    f"{item['scalar_value_rows']} | "
+                    f"{item['distinct_scalar_attributes']} | "
+                    f"{item['equipment_availability_rows']} | "
+                    f"{item['value_range_rows']} |"
+                )
+        else:
+            lines.append(
+                "| Configuration | Technical rows | Distinct technical attributes | "
+                "Equipment scope | Exact-source matches | Missing equipment |"
+            )
+            lines.append("|---|---:|---:|---:|---:|---:|")
+            for item in assessment["configurations"]:
+                lines.append(
+                    f"| `{item['configuration_code']}` | "
+                    f"{item['technical_value_rows']} | "
+                    f"{item['distinct_technical_attributes']} | "
+                    f"{item['expected_equipment_attributes']} | "
+                    f"{item['source_matched_equipment_attributes']} | "
+                    f"{len(item['missing_equipment_attributes'])} |"
+                )
+        lines.append("")
+    lines += [
         "## Ranked source-backed candidates",
         "",
     ]

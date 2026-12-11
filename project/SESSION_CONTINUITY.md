@@ -1797,3 +1797,22 @@ PR #1040: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1040. Initial PR
 **Next package:** `dacia_portfolio_missing_data_scope_expansion_20261211_001`. Assess the four unscoped and six excluded configurations explicitly, validate the current 95-config scoped backlog, and produce a reliable full-portfolio missing-data view. Do not repeat exhausted source searches or import without exact evidence.
 
 **Execution:** GitHub-first; no local repository, terminal/Git Bash, Work or Codex. Automatic merge is authorized only after all six required checks pass on the exact final PR head and the branch is current with main. Never alter branch protection or bypass checks.
+
+
+## Latest durable checkpoint — 2026-12-11 (portfolio scope expansion)
+
+**Verified main SHA:** `adaf6e0af04b0cacdd93de0ba88f8c15fca69e7a`. No open PRs were present when the package resumed. The protected `main` branch and all six required checks remain unchanged.
+
+**Canonical package:** `dacia_portfolio_missing_data_scope_expansion_20261211_001`, now active on branch `dev/dacia-portfolio-missing-data-scope-expansion-20261211-001`. The previous Stepway closure and PR #1041 are already merged; do not repeat that work.
+
+**Completed scope assessment:** the four Sandero/Sandero Stepway Hybrid 155 configurations have a registered but empty completeness placeholder (zero expected technical slots and zero expected equipment attributes), despite 26–36 scalar value rows covering 26–36 distinct attributes and 70–73 availability rows per configuration. Completeness cannot be calculated without an exact expected-slot contract. The six separately excluded Bigster automatic configurations each have 25 source-linked technical value rows (22 distinct attributes) and 94/94 equipment availability matches from the exact 2026-10-01 source. Preserve the unresolved HDC applicability decision across all six configurations.
+
+**Evidence note:** `project/packages/dacia-portfolio-missing-data-scope-expansion-20261211-001.md`. No master data was changed. The earlier diagnostic run #48656574655 is stale. Fresh Quality run #48735884531 on branch commit 35c6215122c75099d06375cb5f9b305f70219c73 regenerated the report and reconfirmed 39 unique technical and 10 unique equipment gaps across 95 scoped configurations; all eight source-gap groups remain exhausted and zero candidates are import-eligible.
+
+**Fresh diagnostic:** Quality run #48735884531 passed all four jobs (Python 3.10, 3.13, 3.14 and Windows package workflow). Artifact #16495644439 records 105 active configurations, 95 scoped, 4 unscoped, 6 separately assessed Bigster, 39 unique missing technical slots, 10 unique missing equipment slots, 8 exhausted candidate groups and 0 eligible candidates. The report remains needs_review; no import is authorized.
+
+**No-repeat boundary:** the historical 1,266-candidate / 52-package PDF residual queue is closed and later re-entry reviews have already closed or imported the leading boundaries. The MY26 cennik residual refresh PR #1035 is also complete with no additional safe import. Do not reopen either stream.
+
+**Next action:** select genuinely new official source evidence or a separately justified scope-contract task. Keep the four Sandero Hybrid 155 empty-scope configurations and six Bigster HDC cases separate; do not infer missing-slot counts or applicability.
+
+**Pull request:** [#1042](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1042) is open from `dev/dacia-portfolio-missing-data-scope-expansion-20261211-001`. Focused Quality run #48735884531 passed all four jobs and Repository Baselines run #48736913442 passed. The PR's six required checks were still running when this checkpoint was written; merge only after all six pass on the final PR head and the branch remains up to date. Continue GitHub-first; do not modify branch protection or required check names.
