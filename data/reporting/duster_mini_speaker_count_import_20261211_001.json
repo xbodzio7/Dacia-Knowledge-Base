@@ -72,7 +72,19 @@
       "side_mirrors_folding",
       "youclip_phone_holder",
       "adaptive_cruise_control"
-    ]
+    ],
+    "slot_coverage": {
+      "speaker_count": {
+        "expected": 6,
+        "present": 6,
+        "missing": 0
+      },
+      "infotainment_screen_size": {
+        "expected": 6,
+        "present": 6,
+        "missing": 0
+      }
+    }
   },
   "imported_records": [
     {
@@ -124,12 +136,52 @@
       "attribute_code": "speaker_count",
       "value": 6,
       "page": 16
+    },
+    {
+      "id": 9046,
+      "configuration_code": "duster_iii_expression_mildhybrid130_4x4_manual",
+      "attribute_code": "infotainment_screen_size",
+      "value": 10,
+      "unit": "in",
+      "page": 15
+    },
+    {
+      "id": 9047,
+      "configuration_code": "duster_iii_expression_hybridg150_4x4_automatic",
+      "attribute_code": "infotainment_screen_size",
+      "value": 10,
+      "unit": "in",
+      "page": 15
+    },
+    {
+      "id": 9048,
+      "configuration_code": "duster_iii_journey_hybridg150_4x4_automatic",
+      "attribute_code": "infotainment_screen_size",
+      "value": 10,
+      "unit": "in",
+      "page": 16
+    },
+    {
+      "id": 9049,
+      "configuration_code": "duster_iii_extreme_mildhybrid130_4x4_manual",
+      "attribute_code": "infotainment_screen_size",
+      "value": 10,
+      "unit": "in",
+      "page": 17
+    },
+    {
+      "id": 9050,
+      "configuration_code": "duster_iii_extreme_hybridg150_4x4_automatic",
+      "attribute_code": "infotainment_screen_size",
+      "value": 10,
+      "unit": "in",
+      "page": 17
     }
   ],
   "preserved_boundaries": [
     "Expression and Extreme base configurations use Media Display with four speakers, as already established by the previously reviewed pages 15 and 17.",
     "Journey Mild Hybrid 130 4×4 uses the standard Media Nav Live system with six speakers and a 10-inch touchscreen, directly documented on the newly reviewed page 16; this is not projected from Journey Hybrid-G 150.",
-    "The later Journey Hybrid-G 150 4×4 six-speaker and 10-inch observations from its saved configurator PDF are retained. An earlier six-speaker brochure observation dated 2025-10-20 is also recorded to satisfy the 2026-07-03 price-list scope; the two records have distinct source/date provenance.",
+    "The later Journey Hybrid-G 150 4×4 six-speaker and 10-inch observations from its saved configurator PDF are retained. Earlier brochure observations dated 2025-10-20 are also recorded for both attributes to satisfy the 2026-07-03 price-list as-of scope; the records have distinct source/date provenance.",
     "The optional six-speaker Media Nav Live state for Expression and Extreme is not imported as base equipment.",
     "The page-16 adaptive-cruise-control footnote restricts the feature to 155 hybrid and 150 hybrid-G 4×4 versions; Journey Mild Hybrid 130 4×4 is explicitly recorded as not_available.",
     "Previously reviewed pages 15 and 17 are reused without re-extraction or repeat review. Only page 16 was newly reviewed for this extension."
@@ -138,7 +190,7 @@
     "source_registered": true,
     "source_sha256_verified": true,
     "source_configuration_pairs_verified": 6,
-    "scalar_import_records": 7,
+    "scalar_import_records": 12,
     "availability_import_records": 7,
     "duplicate_records": 0,
     "attribute_contracts": {
@@ -166,7 +218,7 @@
         "journey_hybridg150_4x4_automatic": 6
       }
     },
-    "source_scope_boundary": "The existing Duster Mild Hybrid 130 and Hybrid-G 150 price-list completeness files include speaker_count as a technical slot. All six brochure observations are dated 2025-10-20, before the respective price-list source dates (2026-02-06 and 2026-07-03), so they satisfy the as-of scope. The later Journey Hybrid-G 150 configurator observation (2026-08-09) is retained; the earlier brochure observation is separately recorded for historical scope completeness.",
+    "source_scope_boundary": "Both existing Duster price-list completeness scopes include speaker_count and infotainment_screen_size. All six brochure observations for each attribute are dated 2025-10-20, before the respective price-list source dates (2026-02-06 and 2026-07-03), so both attributes have 3/3 coverage in each powertrain scope. The later Journey Hybrid-G 150 configurator observations are retained; earlier brochure observations are separately recorded for historical as-of completeness.",
     "baseline_repair_required": true,
     "required_status_checks": [
       "Python 3.10",
@@ -188,6 +240,15 @@
         "as_of_source": "src_pl_duster_price_my26_py25_20260206"
       },
       {
+        "file": "data/reporting/duster_mildhybrid130_4x4_completeness.json",
+        "attribute_code": "infotainment_screen_size",
+        "configurations": 3,
+        "denominator": 3,
+        "present": 3,
+        "missing": 0,
+        "as_of_source": "src_pl_duster_price_my26_py25_20260206"
+      },
+      {
         "file": "data/reporting/duster_hybridg150_4x4_completeness.json",
         "attribute_code": "speaker_count",
         "configurations": 3,
@@ -195,9 +256,31 @@
         "present": 3,
         "missing": 0,
         "as_of_source": "src_pl_duster_price_my26_20260703"
+      },
+      {
+        "file": "data/reporting/duster_hybridg150_4x4_completeness.json",
+        "attribute_code": "infotainment_screen_size",
+        "configurations": 3,
+        "denominator": 3,
+        "present": 3,
+        "missing": 0,
+        "as_of_source": "src_pl_duster_price_my26_20260703"
       }
     ],
-    "scope_contract": "speaker_count is included in both existing Duster price-list completeness scopes. All six Duster Mini brochure observations are dated 2025-10-20 and predate the respective scope source dates, yielding 3/3 coverage for Mild Hybrid 130 4x4 and 3/3 for Hybrid-G 150 4x4. Journey Hybrid-G 150 receives an earlier brochure observation in addition to its later configurator observation; this is historical source evidence, not a duplicate."
+    "scope_contract": "speaker_count and infotainment_screen_size are included in both existing Duster price-list completeness scopes. Each attribute has six brochure observations dated 2025-10-20, yielding 3/3 coverage for Mild Hybrid 130 4x4 and 3/3 for Hybrid-G 150 4x4. Journey Hybrid-G 150 receives earlier brochure observations in addition to its later configurator observations; the distinct source/date provenance is intentional and supports the 2026-07-03 as-of scope.",
+    "brochure_screen_size_coverage": {
+      "configurations": 6,
+      "present": 6,
+      "missing": 0,
+      "values": {
+        "expression_mildhybrid130_4x4_manual": 10,
+        "expression_hybridg150_4x4_automatic": 10,
+        "journey_mildhybrid130_4x4_manual": 10,
+        "journey_hybridg150_4x4_automatic": 10,
+        "extreme_mildhybrid130_4x4_manual": 10,
+        "extreme_hybridg150_4x4_automatic": 10
+      }
+    }
   },
   "follow_up": {
     "report_id": "existing_configuration_missing_data_analysis",
@@ -260,7 +343,7 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "duster_mini_speaker_count_import_20261211_001",
-    "generated_at": "2026-12-11T17:55:00+01:00",
+    "generated_at": "2026-12-11T18:05:00+01:00",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
     "base_commit_sha": "e648316e6e06551dcbbea8095988df3515388b0e",
     "input_files": [
@@ -272,91 +355,109 @@
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
-        "git_blob_sha": "1b29afa1d98c790c98ad8d75af1a2945a53c154a",
-        "sha256": "93925f0fd4374305522b9c7d7ba3d838cbcbe72ecb81c326b1b1dbb977b6273f",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "git_blob_sha": "1e2ddbcb0efaf328acaf724a1cbee869e11e2ecf",
+        "sha256": "11ba0fe08431b04fed4e5dc43e0dd4ff6ef8c36522ef986336b0133a03540b41",
+        "purpose": "Scalar observations used for Duster Mini multimedia completeness."
       },
       {
         "path": "data/master/configuration_attribute_availability.csv",
         "git_blob_sha": "2b676ec485f5b2fa1c57015e2aca043a8f035c22",
-        "sha256": "7afc64fe21f9d6df6ca7a7032856e9d587c7909f4c4c1396774d49272cf306f5",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "sha256": "c93e6beeb8a91ba69a2fc3e6975f90999c0cf2b50b05baa6a26ca1c241dfd50b",
+        "purpose": "Journey multimedia availability cells."
       },
       {
         "path": "data/master/attributes.csv",
         "git_blob_sha": "c93c9bf3571f01474069902c1f88c54eddadc28e",
-        "sha256": "9fddfbd456238e6de7f765461d358b96d46d5e9434b8273bf397ad4160176777",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "sha256": "6c84af0967fbe158a87570ffb9d1a58a0409a87b07377534b50171de6b0da412",
+        "purpose": "Attribute contracts."
       },
       {
         "path": "data/master/configurations.csv",
         "git_blob_sha": "7d3831694be0de775db21a9fe3f3a88826cf1d26",
-        "sha256": "9e4ef0e584367a9a326666286506adaf006c530fdba70ef7bc1ae789511dd5d0",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "sha256": "7075724773cbbb284bc1a071a0e51c2fa92b094a9c60a2e39535fa5f9c08afb3",
+        "purpose": "Exact configuration identities."
       },
       {
         "path": "data/master/sources.csv",
         "git_blob_sha": "67adc7ad554aa70ce486d1da19bc18e966bb52b8",
-        "sha256": "67ac7d5ef168703f8fd937729ce2d5ab919b095f2572bb8b074869c2fb009da3",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "sha256": "75f286509f7b8e384f5e1ae7184a1871f95729b13f080447bd5793b3ffabf61b",
+        "purpose": "Registered source identity and archive hash."
       },
       {
         "path": "data/master/source_configurations.csv",
         "git_blob_sha": "0da273fb28bf00429500a0b313a237ef4cf9e5c9",
-        "sha256": "6cabb32264f7c554ebfe1a898970b052d8664587c2846ae429a749f19917feb9",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "sha256": "79041d73d56590c7f75ab9b7a901d69fe744d046f93e31a136268834944289a1",
+        "purpose": "Existing source-to-configuration links."
       },
       {
         "path": "data/imports/configuration_values/duster-mini-page15-expression-speaker-count-20251020.json",
         "git_blob_sha": "5d1361f57c409f2f4146435386b0c8c3e062e7db",
-        "sha256": "32dfdce34f4c39d77941e41a535b097598098d3eab2fc761eed61fb7dee238b7",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "sha256": "11a971e4fd9472d262dd7daba813cf80a200e93726a60e8602e7b139a94f8b8e",
+        "purpose": "Page 15 speaker-count import spec."
       },
       {
-        "path": "data/imports/configuration_values/duster-mini-page17-extreme-speaker-count-20251020.json",
-        "git_blob_sha": "20fc2b38d5bce9d57cb43af088e9045ea4ce210b",
-        "sha256": "b25fb0d4e57176f864f7a41a4058494a2ea293e3060f863caae28f046e0a865c",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "path": "data/imports/configuration_values/duster-mini-page15-expression-screen-size-20251020.json",
+        "git_blob_sha": "5a803510efea17b991c2dff82f94410931aa2bcc",
+        "sha256": "43d52c84d7879b597dd5aa443cc45d31412fda35f21f7b170451efc00b6b79a6",
+        "purpose": "Page 15 screen-size import spec."
       },
       {
         "path": "data/imports/configuration_values/duster-mini-page16-journey-speaker-count-20251020.json",
         "git_blob_sha": "a7ee779a9048403cc93c95050fee8e0066cf0fde",
-        "sha256": "9996e7ae5dbc50ea761a788ee15a4f3b567ed22c89d3b969b5d2ea3dd62d639f",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "sha256": "96936a6a680c174e05aba20cdc378693d99718fa4b2ddd32f3115c52ac57ea68",
+        "purpose": "Page 16 Journey speaker-count import spec."
       },
       {
         "path": "data/imports/configuration_values/duster-mini-page16-journey-screen-size-20251020.json",
         "git_blob_sha": "cd843ffa2cb06f2df00bafd2999cd6bb7634781b",
-        "sha256": "aa50f6eb828b591c1f3dd67c1902340c4a4071595f8c238c2e814cf316fe30fa",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "sha256": "0bb2518c5464542a74035b38da263db0cdfd58ec3d0a653d334615889d9f25d1",
+        "purpose": "Page 16 Journey Mild Hybrid 130 screen-size import spec."
       },
       {
         "path": "data/imports/configuration_values/duster-mini-page16-journey-hybridg150-speaker-count-20251020.json",
         "git_blob_sha": "f3b17a83688967e6b18f44ac164434644e6aece3",
-        "sha256": "fe14705178381e0bba2bf36b0a70674607d9dde73e1b3b7033202544ce7faf6c",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "sha256": "56136f1f9a148902e764c6c15b748312aa253f472d21de51a2b2d02c54b70c24",
+        "purpose": "Page 16 Journey Hybrid-G speaker-count import spec."
+      },
+      {
+        "path": "data/imports/configuration_values/duster-mini-page16-journey-hybridg150-screen-size-20251020.json",
+        "git_blob_sha": "b3128d9a173394b850ce7eaf174001cfe59572c9",
+        "sha256": "0abb997a7733f404fab356a300ed894f7ddcc01723f948f34b999f9b60251223",
+        "purpose": "Page 16 Journey Hybrid-G screen-size import spec."
+      },
+      {
+        "path": "data/imports/configuration_values/duster-mini-page17-extreme-speaker-count-20251020.json",
+        "git_blob_sha": "20fc2b38d5bce9d57cb43af088e9045ea4ce210b",
+        "sha256": "33689e7c67d32b60e9f6c1617bd233adbcd1b3183b78063ac3187456b5045863",
+        "purpose": "Page 17 speaker-count import spec."
+      },
+      {
+        "path": "data/imports/configuration_values/duster-mini-page17-extreme-screen-size-20251020.json",
+        "git_blob_sha": "12b6c36aa504d94b571db3a16a4afe888703cfb2",
+        "sha256": "81155508746c691f4afee1f8be965bab9a718bad87a07a339838ddfe45d9cf02",
+        "purpose": "Page 17 screen-size import spec."
       },
       {
         "path": "data/imports/configuration_attribute_availability/duster_mini_journey_page16_multimedia_20261211.json",
         "git_blob_sha": "ca5b9028a7d2852916d028e6c375bf7b1cd847ea",
-        "sha256": "5fa0a09f17dd10d2f834eb9fd8b2cfbbe05338ae00672602eab91512aaf18e1b",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "sha256": "fa92ac09f175ef1317bdaacff505859fdf5738631aca63ee3d16e4d6d9fea9c8",
+        "purpose": "Page 16 Journey availability import spec."
       },
       {
         "path": "data/reporting/duster_mildhybrid130_4x4_completeness.json",
-        "git_blob_sha": "7182ec3c2f2e3e5c542a5e5f279a5958b2cddcf5",
-        "sha256": "3e7791bdbb4913ae69c58f90ac94706aa07afe9cea947fe61757437d4800b04e",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "git_blob_sha": "a30bc7c75fd6802e85b719491cf00ef6d125b164",
+        "sha256": "261acb5b49d4607ac876360c4cc48e8c1660aed35c346aef06da8881ceb2a0dd",
+        "purpose": "Mild Hybrid 130 4x4 source-date completeness scope."
       },
       {
         "path": "data/reporting/duster_hybridg150_4x4_completeness.json",
-        "git_blob_sha": "6fe8e9e999adfdbcb04fdaf0e23ec15df82295a3",
-        "sha256": "540caa3e3e367f2bf65413361217eabc8c53b0fe29262e20616008b30b049bdf",
-        "purpose": "Master, registry, source-link, import-spec or source-scope input used by this package."
+        "git_blob_sha": "db141c2405628f5a482530de1b62a5ba34c16eed",
+        "sha256": "7ef9ff91ea69945e711537419e36ec8f2d7e3d909d30214f4597fa074b2eabd8",
+        "purpose": "Hybrid-G 150 4x4 source-date completeness scope."
       }
     ],
     "scope": "Duster Mini 4×4 multimedia observations and availability from printed brochure pages 15–17 across six configurations.",
     "status": "current",
-    "revalidation_note": "Page 15 and 17 evidence was reused from the prior review without re-extraction. Page 16 was newly reviewed. The archived PDF SHA-256 matches the registered source. Input Git blob SHA and SHA-256 values are pinned to this exact PR head."
+    "revalidation_note": "Pages 15 and 17 reuse the prior review without re-extraction; page 16 was newly reviewed. The archived PDF SHA-256 matches the registered source. Input Git blob SHA and SHA-256 values are pinned to this exact PR head."
   }
 }
