@@ -355,8 +355,8 @@
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
-        "git_blob_sha": "1e2ddbcb0efaf328acaf724a1cbee869e11e2ecf",
-        "sha256": "11ba0fe08431b04fed4e5dc43e0dd4ff6ef8c36522ef986336b0133a03540b41",
+        "git_blob_sha": "4c878caf5a7c1f7aca272945ceecb72f63deeacb",
+        "sha256": "fdd1bc1bb1fb66c0b50ad2cba14993a396e39b49cb59a6aeeaf1eca68ff01237",
         "purpose": "Scalar observations used for Duster Mini multimedia completeness."
       },
       {
