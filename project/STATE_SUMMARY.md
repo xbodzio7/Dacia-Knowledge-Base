@@ -25,26 +25,26 @@
 
 - Tests: 2074
 - Master CSV files: 48
-- Master rows: 24242
-- Configuration values: 9011
-- Configuration import specifications: 248
+- Master rows: 24257
+- Configuration values: 9019
+- Configuration import specifications: 254
 - Configuration value ranges: 472
 - Configuration range import specifications: 28
-- Availability records: 11091
+- Availability records: 11098
 - Canonical attributes: 418
 - Attribute categories: 30
 
 ## Current package
 
-**Duster Mini Brochure Speaker Count Import — Expression and Extreme 4×4** — `complete`
+**Duster Mini 4×4 Multimedia Import — Expression, Journey and Extreme** — `complete`
 
-Import the four exact source-backed speaker_count=4 observations for Duster Mini Expression and Extreme Mild Hybrid 130 4×4 manual and Hybrid-G 150 4×4 automatic configurations; preserve optional Media Nav Live boundaries and add exact source-scoped completeness slots.
+Complete the Duster Mini 4×4 multimedia evidence from the registered 2025-10-20 brochure: retain the four previously imported Expression/Extreme speaker counts, add Journey Mild Hybrid 130 4×4 six-speaker and 10-inch Media Nav Live facts from the newly reviewed page 16, and import seven exact Journey multimedia availability cells. Preserve the existing Journey Hybrid-G 150 scalar observations and all optional-package boundaries.
 
 ## Next package
 
 **Portfolio Missing-Data Backlog Refresh After Duster Mini Import** — `planned`
 
-Regenerate the current portfolio missing-data report after the four Duster Mini speaker-count observations and two new source-specific completeness scopes. Reconcile the 95 scoped configurations and preserve the four unscoped Sandero Hybrid155 configurations and six separately assessed Bigster automatic configurations without repeating exhausted source searches.
+Regenerate the canonical portfolio missing-data backlog after the Duster Mini 4×4 multimedia import (six scalar observations and seven availability cells). Reconcile all 95 scoped configurations, preserve the four unscoped Sandero Hybrid155 configurations and six separately assessed Bigster automatic configurations, and do not repeat exhausted source searches.
 
 ## Autonomy
 

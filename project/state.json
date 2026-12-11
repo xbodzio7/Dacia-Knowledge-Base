@@ -17,12 +17,12 @@
   "baseline": {
     "tests": 2074,
     "csv_files": 48,
-    "rows": 24242,
-    "configuration_values": 9011,
-    "configuration_import_specs": 248,
+    "rows": 24257,
+    "configuration_values": 9019,
+    "configuration_import_specs": 254,
     "configuration_value_ranges": 472,
     "configuration_range_import_specs": 28,
-    "availability_records": 11091,
+    "availability_records": 11098,
     "attributes": 418,
     "attribute_categories": 30
   },
