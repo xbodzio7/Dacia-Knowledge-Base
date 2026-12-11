@@ -23,11 +23,11 @@
 
 ## Verified baseline
 
-- Tests: 2073
+- Tests: 2074
 - Master CSV files: 48
-- Master rows: 24238
-- Configuration values: 9007
-- Configuration import specifications: 246
+- Master rows: 24242
+- Configuration values: 9011
+- Configuration import specifications: 248
 - Configuration value ranges: 472
 - Configuration range import specifications: 28
 - Availability records: 11091
@@ -36,15 +36,15 @@
 
 ## Current package
 
-**Official Polish Dacia MY26 Cennik Residual Coverage Refresh** — `complete`
+**Duster Mini Brochure Speaker Count Import — Expression and Extreme 4×4** — `complete`
 
-Refresh official Polish MY26 cennik residual coverage across Sandero/Sandero Stepway, Duster, Jogger, Bigster, Spring and Striker; reuse completed evidence, resolve stale dispositions, and import only genuinely missing source-backed facts.
+Import the four exact source-backed speaker_count=4 observations for Duster Mini Expression and Extreme Mild Hybrid 130 4×4 manual and Hybrid-G 150 4×4 automatic configurations; preserve optional Media Nav Live boundaries and add exact source-scoped completeness slots.
 
 ## Next package
 
-**Portfolio Missing-Data Scope Expansion and Canonical Backlog** — `active`
+**Portfolio Missing-Data Backlog Refresh After Duster Mini Import** — `planned`
 
-Turn the current source-scoped missing-data diagnostic into an actionable, explicitly scoped portfolio backlog. Preserve the 95 configurations with completeness scopes, separately assess the 4 unscoped active configurations and 6 explicitly excluded Bigster configurations, validate the 39 technical and 10 equipment missing-slot groups, and identify safe batchable source work without repeating exhausted evidence searches.
+Regenerate the current portfolio missing-data report after the four Duster Mini speaker-count observations and two new source-specific completeness scopes. Reconcile the 95 scoped configurations and preserve the four unscoped Sandero Hybrid155 configurations and six separately assessed Bigster automatic configurations without repeating exhausted source searches.
 
 ## Autonomy
 
