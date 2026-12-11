@@ -135,8 +135,8 @@
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
-        "git_blob_sha": "ef6692d6bf8833d7f1eb6bd600399d45f70aee36",
-        "sha256": "22c038e5aac6ecc2e257acba8f269659c9c569ad8e449fcd5128858185a0e5ae",
+        "git_blob_sha": "1b29afa1d98c790c98ad8d75af1a2945a53c154a",
+        "sha256": "5cd045711b5ff92ea8f73cca6dd3ca21a32431e306d5c09ac8a380d37a89489f",
         "purpose": "Five new observations and existing 1784/2012 mm values."
       },
       {
@@ -154,7 +154,7 @@
     ],
     "scope": "Resolve Stepway brochure page-20 DIM-004 mirror-state semantics and append five exact folded-mirror width observations.",
     "status": "current",
-    "revalidation_note": "Revalidated on the PR #1040 candidate after four unrelated steering_wheel_material observations were appended. The five folded-mirror observations (IDs 9030–9034), existing 2012 mm unfolded values, configuration scope and DIM-004 conclusion are unchanged."
+    "revalidation_note": "Revalidated on the PR #1040 candidate after four unrelated steering_wheel_material observations were appended. The five folded-mirror observations (IDs 9030–9034), existing 2012 mm unfolded values, configuration scope and DIM-004 conclusion are unchanged. Revalidated on the Duster Mini Journey import branch after the new Duster scalar observations were appended; the Stepway folded-mirror evidence and conclusions are unchanged."
   },
   "findings": [
     {
