@@ -61,10 +61,10 @@
     "goal": "Turn the current source-scoped missing-data diagnostic into an actionable, explicitly scoped portfolio backlog. Preserve the 95 configurations with completeness scopes, separately assess the 4 unscoped active configurations and 6 explicitly excluded Bigster configurations, validate the 39 technical and 10 equipment missing-slot groups, and identify safe batchable source work without repeating exhausted evidence searches.",
     "selection_evidence": {
       "prior_stepway_closure": "Stepway page-20 DIM-004 interpretation is resolved (1853 mm folded mirrors; 2012 mm unfolded; observations 9030–9034); four steering-wheel material observations 9035–9038 are merged; roof-rail and Media Nav Live conflicts have current-master/cennik resolutions while original brochure conflicts are preserved; paint mapping and accessory fitment remain explicit deferrals.",
-      "diagnostic_run_id": 48656574655,
-      "diagnostic_artifact_id": "16459992102",
-      "diagnostic_generated_at": "2026-12-10T21:55:26+00:00",
-      "diagnostic_base_commit_sha": "71a34e0972fa55fcb36bccc58bd9e17db2026766",
+      "diagnostic_run_id": 48735884531,
+      "diagnostic_artifact_id": "16495644439",
+      "diagnostic_generated_at": "2026-12-11T07:23:55+00:00",
+      "diagnostic_base_commit_sha": "35c6215122c75099d06375cb5f9b305f70219c73",
       "diagnostic_status": "needs_review",
       "scope_summary": {
         "active_portfolio_configurations": 105,
@@ -80,13 +80,16 @@
         "classified_not_applicable": 0,
         "candidate_groups": 8,
         "exhausted_source_candidate_groups": 8,
-        "eligible_candidates": 0
+        "eligible_candidates": 0,
+        "separately_assessed_configurations": 10,
+        "portfolio_scope_assessments": 2
       },
       "limitations": [
         "The 95 count is the number of unique configurations with existing completeness scopes, not the full active portfolio.",
-        "The diagnostic is source-scoped and marked needs_review; it is not yet a canonical full-portfolio completeness report.",
-        "All eight current candidate groups are marked source_exhausted_not_stated; no safe import is currently authorized.",
-        "The separate configuration-gap-evidence and resolution-plan artifacts in the same workflow bundle are dated 2026-06-26 and must not be treated as current."
+        "The fresh 2026-12-11 report explicitly assesses the four empty-scope Sandero Hybrid 155 configurations and the six separately excluded Bigster automatic configurations; it does not fabricate expected-slot counts for either group.",
+        "All eight current source-gap candidate groups are marked source_exhausted_not_stated; no safe import is currently authorized.",
+        "The separate configuration-gap-evidence and resolution-plan artifacts in the same workflow bundle are dated 2026-06-26 and must not be treated as current.",
+        "The 1,266-candidate / 52-package historical PDF residual queue is closed; reuse its closure and later-reconciliation receipts instead of reopening ordinal package IDs."
       ],
       "initial_scope_assessment": {
         "verified_on": "2026-12-11",
@@ -105,7 +108,7 @@
               "availability_rows_20261102": 6,
               "value_ranges": 0,
               "scalar_value_rows": 36,
-              "distinct_scalar_attributes": 16
+              "distinct_scalar_attributes": 36
             },
             {
               "code": "sandero_iii_journey_hybrid155_automatic",
@@ -114,7 +117,7 @@
               "availability_rows_20261102": 7,
               "value_ranges": 0,
               "scalar_value_rows": 36,
-              "distinct_scalar_attributes": 16
+              "distinct_scalar_attributes": 36
             },
             {
               "code": "sandero_stepway_iii_expression_hybrid155_automatic",
@@ -123,7 +126,7 @@
               "availability_rows_20261102": 6,
               "value_ranges": 0,
               "scalar_value_rows": 26,
-              "distinct_scalar_attributes": 16
+              "distinct_scalar_attributes": 26
             },
             {
               "code": "sandero_stepway_iii_extreme_hybrid155_automatic",
@@ -132,10 +135,10 @@
               "availability_rows_20261102": 8,
               "value_ranges": 0,
               "scalar_value_rows": 26,
-              "distinct_scalar_attributes": 16
+              "distinct_scalar_attributes": 26
             }
           ],
-          "disposition": "scope_placeholder_without_expected_slots; observed rows are real but completeness cannot be calculated until an exact expected-slot contract is established"
+          "disposition": "scope_placeholder_without_expected_slots; exact official 2026-08-11 and 2026-11-02 source rows are present (36/36 or 26/26 scalar rows and 70–73 availability rows), but the scope contract remains empty and no missing-slot count is asserted"
         },
         "bigster_excluded_automatic": {
           "configuration_count": 6,
@@ -155,6 +158,28 @@
         },
         "non_excluded_bigster_g140_manual_configurations": 4,
         "no_master_data_changes": true
+      },
+      "previous_diagnostic_run_id": 48656574655,
+      "current_diagnostic": {
+        "report_id": "existing_configuration_missing_data_analysis",
+        "report_status": "needs_review",
+        "workflow_run_id": 48735884531,
+        "artifact_id": "16495644439",
+        "artifact_name": "dkb-source-gap-diagnostics",
+        "generated_at": "2026-12-11T07:23:55+00:00",
+        "analyzed_commit_sha": "35c6215122c75099d06375cb5f9b305f70219c73",
+        "quality_conclusion": "success",
+        "artifact_summary": {
+          "active_portfolio_configurations": 105,
+          "unique_scoped_configurations": 95,
+          "unscoped_configurations": 4,
+          "explicitly_excluded_configurations": 6,
+          "unique_missing_technical_slots": 39,
+          "unique_missing_equipment_slots": 10,
+          "source_gap_candidate_groups": 8,
+          "exhausted_source_candidate_groups": 8,
+          "eligible_candidates": 0
+        }
       }
     },
     "manifest_paths": [
@@ -175,9 +200,14 @@
       "tests/test_existing_configuration_missing_data_analysis.py",
       "data/reporting/existing_configuration_missing_data_analysis.json",
       "data/reporting/existing_configuration_missing_data_analysis.md",
-      "data/reporting/existing_configuration_missing_data_analysis.metadata.json"
+      "data/reporting/existing_configuration_missing_data_analysis.metadata.json",
+      "data/reporting/verified_pdf_candidate_residual_review_closure.json",
+      "data/reporting/verified_pdf_residual_queue_reentry_review_20261105.json",
+      "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json",
+      "data/reporting/sandero_hybrid155_automatic_gap_evidence_20260920.json",
+      "data/reporting/sandero_stepway_price_my26_20261102_reconciliation.json"
     ],
-    "next_action": "Refresh the full-portfolio missing-data analysis against this exact main baseline, add explicit coverage records for the four empty-scope Sandero Hybrid 155 configurations and the six separately reviewed Bigster automatic configurations, then validate the historical 39 technical / 10 equipment slot groups only after fresh generation. Do not repeat the eight exhausted source-gap reviews."
+    "next_action": "The fresh 2026-12-11 diagnostic confirms 39 unique technical and 10 unique equipment gaps across the 95 scoped configurations, but all eight associated source-gap groups are exhausted and zero candidates are import-eligible. Do not repeat those searches or reopen the closed 1,266-candidate PDF queue. The four Hybrid 155 configurations have substantial source-backed data but no expected-slot contract; the six Bigster automatic configurations have 94/94 equipment coverage with HDC still unresolved. Select the next batch only from a genuinely new official source or a separately justified scope-contract task."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",

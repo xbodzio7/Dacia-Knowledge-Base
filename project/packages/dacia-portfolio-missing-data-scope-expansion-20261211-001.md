@@ -11,7 +11,30 @@ Convert the existing source-scoped missing-data view into an actionable portfoli
 
 ## Portfolio boundary
 
-The canonical configuration inventory contains **105 active configurations**. The previous diagnostic run `48656574655` was generated against base `71a34e0972fa55fcb36bccc58bd9e17db2026766` and is marked `needs_review` in canonical state. Its counts of 95 scoped configurations, 4 unscoped configurations, 6 excluded Bigster configurations, 39 technical slots and 10 equipment slots are historical diagnostic evidence, not a current regenerated portfolio result.
+The canonical configuration inventory contains **105 active configurations**. The earlier diagnostic run `48656574655` was generated against base `71a34e0972fa55fcb36bccc58bd9e17db2026766` and is stale. A fresh report was regenerated on 2026-12-11 by Quality run `48735884531` against branch commit `35c6215122c75099d06375cb5f9b305f70219c73`; its artifact is `16495644439`. The current result confirms 105 active configurations, 95 uniquely scoped, 4 unscoped, 6 separately excluded Bigster configurations, 39 unique missing technical slots and 10 unique missing equipment slots. It remains `needs_review` and authorizes no import by itself.
+
+## Current diagnostic — 2026-12-11
+
+Quality run [`48735884531`](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/48735884531) completed successfully on the package branch. Its `dkb-source-gap-diagnostics` artifact (`16495644439`) contains the regenerated JSON/Markdown report and metadata.
+
+| Measure | Current result |
+|---|---:|
+| Active portfolio configurations | 105 |
+| Unique configurations with completeness scopes | 95 |
+| Unscoped active configurations | 4 |
+| Separately excluded Bigster configurations | 6 |
+| Completeness scope files | 25 |
+| Scoped configuration entries | 102 |
+| Unique missing technical slots | 39 |
+| Missing technical slots across scope entries | 41 |
+| Unique missing equipment slots | 10 |
+| Missing equipment slots across scope entries | 12 |
+| Explicitly classified not applicable | 0 |
+| Source-gap candidate groups | 8 |
+| Exhausted source-gap groups | 8 |
+| Import-eligible candidates | 0 |
+
+The 39/10 counts are now current as of this regenerated report, not inherited from the stale 2026-12-10 artifact. All eight ranked source groups remain `source_exhausted_not_stated`; the diagnostic therefore identifies **no safe batch import from the currently reviewed sources**.
 
 ## Assessment A — four Sandero / Sandero Stepway Hybrid 155 configurations
 
@@ -53,14 +76,15 @@ The four manual mild-hybrid-G 140 configurations are not part of this six-config
 
 - Reuse the current master rows, the two Bigster completeness scopes, the Sandero Hybrid 155 placeholder scope, the Bigster page-6 technical reconciliation and the HDC ambiguity review.
 - Do not repeat the eight source-gap reviews already classified `source_exhausted_not_stated`.
-- Do not treat the old 2026-12-10 diagnostic artifact as current after the Stepway closure commit.
-- The 39 technical and 10 equipment missing-slot groups remain a prior baseline only until the canonical generator is rerun against the current exact main inputs.
+- Do not reopen the historical 1,266-candidate / 52-package PDF residual queue: `verified_pdf_candidate_residual_review_closure.json` records complete assignment of all candidates, and the 2026-11-05 re-entry review records later closures and exact-source checks.
+- Reuse the completed official MY26 cennik residual refresh (PR #1035); it concluded `verified_no_op_no_additional_safe_cennik_import`.
+- The 39 technical and 10 equipment missing-slot groups are current as of the fresh 2026-12-11 diagnostic, but no associated candidate is import-eligible.
 - No new source extraction, master-data import, availability change or not-applicable classification is authorized by this assessment.
 
 ## Next execution step
 
-1. Refresh the missing-data analysis against the current main baseline.
-2. Extend the portfolio report so the four empty-scope configurations and six excluded Bigster configurations are explicit records with distinct dispositions, not silently omitted or counted as zero gaps.
-3. Reconcile all existing scoped missing-slot groups from the fresh output and de-duplicate by exact configuration/attribute/fuel/gear key.
-4. Identify only source-backed batch work not already exhausted; otherwise record the precise missing source or scope contract.
-5. Update canonical state, generated summary, tests and continuity checkpoint with the final package outcome.
+1. Preserve the fresh current report and its 39/10 gap counts as the validated portfolio baseline.
+2. Keep the four empty-scope Sandero Hybrid 155 configurations and six excluded Bigster automatic configurations explicit; do not convert their observed row counts into expected-slot counts.
+3. Record that all eight existing source-gap groups are exhausted and zero candidates are import-eligible.
+4. Reuse the closed PDF residual-queue receipts and the completed cennik refresh; do not repeat those searches.
+5. Select the next batch only from a genuinely new official source or a separately justified scope-contract task.
