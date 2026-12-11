@@ -19,7 +19,7 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
         cls.payload = analysis.collect(ROOT)
 
     def test_report_has_stable_contract(self) -> None:
-        self.assertEqual(self.payload["version"], 2)
+        self.assertEqual(self.payload["version"], 3)
         self.assertEqual(self.payload["as_of"], analysis.DEFAULT_ANALYSIS_AS_OF)
         self.assertEqual(
             self.payload["kind"],
@@ -36,6 +36,52 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
         )
         self.assertGreaterEqual(summary["exhausted_source_candidate_count"], 1)
         self.assertEqual(summary["eligible_candidate_count"], 0)
+        self.assertEqual(summary["separately_assessed_configuration_count"], 10)
+        self.assertEqual(summary["portfolio_scope_assessment_count"], 2)
+
+    def test_four_empty_scope_sandero_hybrid155_configurations_are_explicit(self) -> None:
+        assessment = next(
+            item for item in self.payload["portfolio_scope_assessments"]
+            if item["assessment_id"] == "sandero_hybrid155_empty_scope"
+        )
+        self.assertEqual(
+            assessment["status"],
+            "scope_placeholder_without_expected_slots",
+        )
+        self.assertEqual(assessment["expected_technical_slots"], 0)
+        self.assertEqual(assessment["expected_equipment_attributes"], 0)
+        self.assertEqual(len(assessment["configurations"]), 4)
+        self.assertEqual(
+            {item["technical_value_rows"] for item in assessment["configurations"]},
+            {26, 36},
+        )
+        self.assertTrue(
+            all(item["distinct_technical_attributes"] == 16
+                for item in assessment["configurations"])
+        )
+        self.assertTrue(
+            all(item["equipment_availability_rows"] >= 70
+                for item in assessment["configurations"])
+        )
+        self.assertTrue(
+            all(item["value_range_rows"] == 0
+                for item in assessment["configurations"])
+        )
+
+    def test_six_excluded_bigster_automatic_configurations_are_assessed_separately(self) -> None:
+        assessment = next(
+            item for item in self.payload["portfolio_scope_assessments"]
+            if item["assessment_id"] == "bigster_20261001_automatic_exclusions"
+        )
+        self.assertEqual(assessment["status"], "separate_review_only")
+        self.assertIn("Do sprawdzenia", assessment["hdc_disposition"])
+        self.assertEqual(len(assessment["configurations"]), 6)
+        for item in assessment["configurations"]:
+            self.assertEqual(item["technical_value_rows"], 25)
+            self.assertEqual(item["distinct_technical_attributes"], 22)
+            self.assertEqual(item["expected_equipment_attributes"], 94)
+            self.assertEqual(item["source_matched_equipment_attributes"], 94)
+            self.assertEqual(item["missing_equipment_attributes"], [])
 
     def test_missing_slots_are_not_negative_and_candidates_are_ranked(self) -> None:
         for item in self.payload["configurations"]:
@@ -274,10 +320,10 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
         )
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
         self.assertEqual(metadata["report_id"], analysis.REPORT_ID)
-        self.assertEqual(len(metadata["input_files"]), 43)
+        self.assertEqual(len(metadata["input_files"]), 44)
         self.assertEqual(metadata["status"], "needs_review")
-        self.assertIn("historical 2026-08-01 snapshot", metadata["review_note"])
-        self.assertIn("separately reviewed current-state gap report", metadata["deferral"])
+        self.assertIn("active configurations", metadata["review_note"])
+        self.assertIn("HDC applicability interpretation remains Do sprawdzenia", metadata["deferral"])
         self.assertEqual(document, self.payload)
         self.assertEqual(
             markdown.read_text(encoding="utf-8"),
