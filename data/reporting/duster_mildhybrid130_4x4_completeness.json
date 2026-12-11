@@ -75,10 +75,6 @@
     {
       "attribute_code": "total_valve_count",
       "fuel_type_code": ""
-    },
-    {
-      "attribute_code": "speaker_count",
-      "fuel_type_code": ""
     }
   ],
   "equipment_attributes": [
