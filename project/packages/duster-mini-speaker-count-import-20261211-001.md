@@ -27,9 +27,7 @@ The source/configuration links already existed. No configuration identity or att
 
 ## Completeness
 
-The two existing Duster 4×4 completeness scopes now have complete speaker-count coverage:
-- Mild Hybrid 130 4×4: 3/3.
-- Hybrid-G 150 4×4: 3/3.
+The source-specific Duster Mini brochure speaker-count coverage is now 6/6 across the six 4×4 configurations. The existing Mild Hybrid 130 and Hybrid-G 150 completeness files remain price-list scopes and are intentionally unchanged; brochure-origin speaker-count values are tracked in this package report rather than mixed into price-list technical slots.
 
 The Journey 10-inch screen-size observation and seven availability cells are source-backed, but no broader screen-size or equipment completeness claim is made beyond the exact slots already represented by the scope contracts.
 
