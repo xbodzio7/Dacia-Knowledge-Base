@@ -524,14 +524,40 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
             "duster-mini-page15-expression-speaker-count-20251020.json": {
                 "page": 15,
                 "id_start": 9039,
+                "attribute": "speaker_count",
+                "value": "4",
+                "row_count": 2,
                 "configurations": {
                     "duster_iii_expression_mildhybrid130_4x4_manual",
                     "duster_iii_expression_hybridg150_4x4_automatic",
                 },
             },
+            "duster-mini-page16-journey-speaker-count-20251020.json": {
+                "page": 16,
+                "id_start": 9043,
+                "attribute": "speaker_count",
+                "value": "6",
+                "row_count": 1,
+                "configurations": {
+                    "duster_iii_journey_mildhybrid130_4x4_manual",
+                },
+            },
+            "duster-mini-page16-journey-screen-size-20251020.json": {
+                "page": 16,
+                "id_start": 9044,
+                "attribute": "infotainment_screen_size",
+                "value": "10",
+                "row_count": 1,
+                "configurations": {
+                    "duster_iii_journey_mildhybrid130_4x4_manual",
+                },
+            },
             "duster-mini-page17-extreme-speaker-count-20251020.json": {
                 "page": 17,
                 "id_start": 9041,
+                "attribute": "speaker_count",
+                "value": "4",
+                "row_count": 2,
                 "configurations": {
                     "duster_iii_extreme_mildhybrid130_4x4_manual",
                     "duster_iii_extreme_hybridg150_4x4_automatic",
@@ -547,7 +573,7 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
         for name, expected in expected_specs.items():
             spec = selected[name]
             with self.subTest(spec=name):
-                self.assertEqual(spec.attribute_code, "speaker_count")
+                self.assertEqual(spec.attribute_code, expected["attribute"])
                 self.assertEqual(spec.observation_date, "2025-10-20")
                 self.assertEqual(spec.source_page, expected["page"])
                 self.assertEqual(spec.id_start, expected["id_start"])
@@ -555,14 +581,15 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                     {row.configuration_code for row in spec.rows},
                     expected["configurations"],
                 )
-                self.assertEqual({row.value for row in spec.rows}, {"4"})
+                self.assertEqual({row.value for row in spec.rows}, {expected["value"]})
+                self.assertEqual(len(spec.rows), expected["row_count"])
                 self.assertEqual(
                     {row.source_code for row in spec.rows},
                     {"src_pl_duster_mini_brochure_20251020"},
                 )
                 plan = importer.verify_import(ROOT, spec)
                 self.assertEqual(plan.missing_rows, ())
-                self.assertEqual(len(plan.existing_rows), 2)
+                self.assertEqual(len(plan.existing_rows), expected["row_count"])
 
         expected_scopes = {
             "duster_mildhybrid130_4x4_completeness.json": {
@@ -572,8 +599,8 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                     "duster_iii_journey_mildhybrid130_4x4_manual",
                 },
                 "denominator": 3,
-                "present": 2,
-                "missing": 1,
+                "present": 3,
+                "missing": 0,
             },
             "duster_hybridg150_4x4_completeness.json": {
                 "configurations": {
