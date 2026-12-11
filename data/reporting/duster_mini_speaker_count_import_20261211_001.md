@@ -1,7 +1,7 @@
 # Duster Mini brochure speaker-count import
 
 - Package: `duster_mini_speaker_count_import_20261211_001`
-- Status: `needs_review` pending final PR-bound closeout
+- Status: `complete` in PR #1043; merge remains gated by all six required checks
 - Source: `src_pl_duster_mini_brochure_20251020`
 - Document date: 2025-10-20
 - Source PDF: `PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf`
@@ -29,6 +29,11 @@ Two source-specific scopes cover only the four imported configurations:
 
 - `duster_mildhybrid130_4x4_speaker_count_completeness.json`: 2 expected, 2 present, 0 missing.
 - `duster_hybridg150_4x4_speaker_count_completeness.json`: 2 expected, 2 present, 0 missing.
+
+## Pull request
+
+- PR: #1043 — `data: import Duster Mini speaker counts for four 4×4 configurations`
+- Package evidence commit: `706851536c86f1a1ba9e4e799d882a0db78c0468`
 
 ## Validation target
 
