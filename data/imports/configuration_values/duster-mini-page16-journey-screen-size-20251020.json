@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "kind": "configuration_attribute_values",
+  "id_start": 9044,
+  "attribute_code": "infotainment_screen_size",
+  "attribute_contract": {
+    "data_type": "decimal",
+    "unit": "in",
+    "status": "active"
+  },
+  "observation_date": "2025-10-20",
+  "fuel_type_code": "",
+  "source_page": 16,
+  "source_section": "WERSJE WYPOSAŻENIA — JOURNEY (strona 16)",
+  "notes_template": "Official Duster mini brochure, printed page {page}, section {section}: {source_text}.",
+  "rows": [
+    {
+      "configuration_code": "duster_iii_journey_mildhybrid130_4x4_manual",
+      "source_code": "src_pl_duster_mini_brochure_20251020",
+      "value": "10",
+      "source_text": "Nowy system Media Nav Live z ekranem dotykowym 10 cali"
+    }
+  ]
+}
