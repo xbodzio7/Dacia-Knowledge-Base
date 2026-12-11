@@ -26,6 +26,24 @@
       "depends_on_paths": []
     },
     {
+      "report_id": "duster_mini_speaker_count_import_20261211_001",
+      "json_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
+      "markdown_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.md",
+      "depends_on": [],
+      "depends_on_paths": [
+        "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf",
+        "data/master/sources.csv",
+        "data/master/source_configurations.csv",
+        "data/master/configurations.csv",
+        "data/master/attributes.csv",
+        "data/master/configuration_attribute_values.csv",
+        "data/imports/configuration_values/duster-mini-page15-expression-speaker-count-20251020.json",
+        "data/imports/configuration_values/duster-mini-page17-extreme-speaker-count-20251020.json",
+        "data/reporting/duster_mildhybrid130_4x4_speaker_count_completeness.json",
+        "data/reporting/duster_hybridg150_4x4_speaker_count_completeness.json"
+      ]
+    },
+    {
       "report_id": "duster_my26_20261102_dimension_diagram_crosswalk_review_20261119_001",
       "json_path": "data/reporting/duster_my26_20261102_dimension_diagram_crosswalk_review_20261119.json",
       "markdown_path": "data/reporting/duster_my26_20261102_dimension_diagram_crosswalk_review_20261119.md",
