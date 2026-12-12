@@ -76,21 +76,22 @@ Update **Latest durable checkpoint** below:
 
 Write concise facts and exact identifiers. Keep historical detail in commits, PRs and reports; the checkpoint should contain only enough information to resume safely. Never copy a guessed SHA or stale package pointer into it.
 
-## Current checkpoint override — 2026-12-12 (verified after PR #1047)
+## Current checkpoint override — 2026-12-12 (verified after PR #1048)
 
-This is the active resume pointer. The older checkpoint and subsequent historical log below are retained for audit only.
+This is the active resume pointer. Older checkpoints and subsequent historical logs are retained for audit only.
 
-- **Verified default branch:** `main`, SHA `9cde850f24ea7e4c2904dd30c2dac40b1e2f1bf2`, verified from GitHub after PR #1047 merged.
-- **Latest merge:** PR #1047, head `87088712c2c673c8693699cd254f7056af4075d9`, base `155753ce02f4e0fd9ed411cadb97b22a03b4eeb2`, squash merge `9cde850f24ea7e4c2904dd30c2dac40b1e2f1bf2`, merged 2026-12-12 19:57:24 UTC. Its six required checks passed on the exact PR head before merge.
-- **Open PRs:** none, verified from the GitHub API.
+- **Verified default branch:** `main`, SHA `fcd61a73cd0290d8b1ce8eebb5c7f4762b302f12`, verified from GitHub after PR #1048 merged.
+- **Latest merge:** PR #1048, `reliability: add DKB reliability and throughput guardrails`; head `25f08d4f8f142719aab8146d73240a03ec61a6b9`; squash merge `fcd61a73cd0290d8b1ce8eebb5c7f4762b302f12`, merged 2026-12-12 22:11 UTC. All six required checks passed on the exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check. The branch was zero commits behind main immediately before merge.
+- **Reliability guardrails:** PR #1048 is complete and merged. The register `project/RELIABILITY_AND_THROUGHPUT_GUARDS.md` distinguishes enforced safeguards, operational policy and remaining implementation gaps. No master data changed.
 - **Canonical phase:** `Dacia Official Brochure Assimilation`.
-- **Current package:** `dacia_portfolio_missing_data_backlog_refresh_20261211_001`, status `complete`, PR #1047. The report refresh did not change master data.
-- **Next package:** `sandero_brochure_gap_closure_20261212_001`, status `planned`. Follow its existing source/evidence scope and do not repeat the 77/65 candidate inventories or completed PDF reviews.
-- **Current repository baseline from state.json:** 2,084 tests; 48 master CSV files; 24,263 rows; 9,022 configuration values; 255 configuration import specs; 472 ranges; 28 range import specs; 11,098 availability records; 418 attributes; 30 categories. Do not infer a new baseline from the PR summary; refresh it through the canonical baseline process after any test-count-changing edit.
-- **Post-merge verification:** Repository Baselines run #49019261524 completed successfully on the exact merged main SHA. Other required push checks may still be running; do not treat this baseline job as the complete PR quality matrix.
+- **Current package:** `sandero_brochure_gap_closure_20261212_001`, status `planned/in progress`; no master-data rows have been added by this continuation.
+- **Next package scope:** use the already registered and hash-verified `src_pl_sandero_brochure_20260202` source. The canonical `project/state.json` residual scope limits eligible facts to standard YouClip mount count and Media Display speaker/USB counts for source-linked Eco-G 120 Expression/Journey configurations. Reuse existing candidate inventories and prior reviews; do not repeat the 77/65 candidate inventories or exhausted cennik/configurator searches.
+- **Evidence caution discovered:** existing page references are not yet internally reconciled. The source audit assigns page 19 to dimensions/boot capacities, while `sandero_equipment_page19_unresolved_review_chunk2.md` labels its candidate set as page 19 and contains Media Display fragments (4 speakers; 3 front USB-C plus 1 rear USB-C). Do not treat those fragments as import-ready or create import specs until physical PDF page index, printed page, section and visual/table context are independently reconciled against the archived PDF and its existing ledger. Do not rely on the older tentative 4-speaker/3-USB interpretation.
+- **Active working branch:** `data/sandero-brochure-gap-closure-20261212`, created from the verified merged main SHA above. No import or source file has been changed on this branch yet.
+- **Baseline from canonical state.json:** 2,084 tests; 48 master CSV files; 24,263 rows; 9,022 configuration values; 255 configuration import specs; 472 ranges; 28 range import specs; 11,098 availability records; 418 attributes; 30 categories. Refresh via the canonical baseline process if any relevant baseline changes.
 - **Execution constraints:** GitHub-first; no local checkout, terminal, Git Bash, Work/Codex or TinyFish. Current GitHub connector supports repository/PR/file operations but no Actions workflow dispatch. Never claim a runner was dispatched or an artifact was inspected unless that operation is actually available and completed.
-- **Merge policy:** the Project Owner's 2026-12-07 standing authorization in `AUTONOMOUS_MAINTAINER.md` governs: automatic squash merge only after exact-head six-check success, current base, zero commits behind, clean mergeability and all other gates. Older “never merge automatically” text below is historical and superseded.
-- **Next action:** implement and validate the reliability/throughput guard package in a branch/PR, then resume the planned Sandero brochure residual closure. Recover exact source text from existing durable evidence before creating import specs; do not infer or transfer Stepway facts.
+- **Merge policy:** automatic squash merge only after exact-head six-check success, current base, zero commits behind, clean mergeability and all other gates. Do not change branch protection.
+- **Next action:** reconcile the Sandero brochure candidate ledger's physical-page indices and exact evidence for the narrowly approved residual facts; then add only rows with exact source text, correct printed-page references, exact configuration applicability and one-to-one accepted-evidence/import-row mapping. If the evidence cannot be reconciled, record the candidates as unresolved and move to the next eligible data source rather than infer values.
 
 ## 7. Latest durable checkpoint
 
