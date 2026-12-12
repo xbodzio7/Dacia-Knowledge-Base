@@ -70,12 +70,21 @@
       "json_path": "data/reporting/existing_configuration_missing_data_analysis.json",
       "markdown_path": "data/reporting/existing_configuration_missing_data_analysis.md",
       "depends_on": [
-        "bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001"
+        "bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001",
+        "sandero_expression_source_gap_review",
+        "sandero_journey_source_gap_review"
       ],
-      "depends_on_paths": [],
+      "depends_on_paths": [
+        "data/reporting/sandero_official_web_source_gap_review.json",
+        "data/reporting/sandero_stepway_essential_source_gap_review.json",
+        "data/reporting/sandero_stepway_expression_auto_source_gap_review.json",
+        "data/reporting/sandero_stepway_expression_source_gap_review.json",
+        "data/reporting/sandero_stepway_extreme_auto_source_gap_review.json",
+        "data/reporting/sandero_stepway_extreme_source_gap_review.json",
+        "data/reporting/sandero_tce_catalog_source_gap_review.json"
+      ],
       "depends_on_globs": [
-        "data/reporting/*_completeness.json",
-        "data/reporting/*_source_gap_review.json"
+        "data/reporting/*_completeness.json"
       ],
       "metadata_path": "data/reporting/existing_configuration_missing_data_analysis.metadata.json"
     },
