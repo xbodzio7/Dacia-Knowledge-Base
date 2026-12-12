@@ -542,7 +542,7 @@ def collect(
                 continue
             # A technical slot may be source-specific. Count it only against
             # the exact source named by this configuration reference.
-            applicable_technical = [
+            applicable_technical = sorted({
                 slot_key(item)
                 for item in technical_slots
                 if (
@@ -556,7 +556,7 @@ def collect(
                     or not item.get("source_code")
                     or str(item.get("source_code")) == source
                 )
-            ]
+            })
             missing_technical = [
                 slot
                 for slot in applicable_technical
