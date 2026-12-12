@@ -186,6 +186,24 @@
       ]
     },
     {
+      "report_id": "sandero_brochure_gap_closure_20261212_001",
+      "json_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
+      "markdown_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.md",
+      "depends_on": [
+        "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
+        "sandero_expression_source_gap_review",
+        "sandero_journey_source_gap_review",
+        "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208"
+      ],
+      "depends_on_paths": [
+        "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+        "data/reporting/official_dacia_pdf_candidate_ledger.json",
+        "project/source-audit/sandero-brochure-20260202-audit.md",
+        "data/reporting/sandero_equipment_page18_unresolved_review_chunk1.md",
+        "data/reporting/sandero_equipment_page19_unresolved_review_chunk2.md"
+      ]
+    },
+    {
       "report_id": "sandero_expression_source_gap_review",
       "json_path": "data/reporting/sandero_expression_source_gap_review.json",
       "markdown_path": "data/reporting/sandero_expression_source_gap_review.md",
