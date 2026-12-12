@@ -3,7 +3,10 @@
 - Report ID: `dacia_portfolio_missing_data_backlog_refresh_20261211_001`
 - Status: complete
 - Generated: 2026-12-12
+- Provenance generated at: `2026-12-12T12:51:05+00:00`
+- Report freshness status: `needs_review` (dated diagnostic; not a live post-import completeness result)
 - Analysed main commit: `155753ce02f4e0fd9ed411cadb97b22a03b4eeb2`
+- Fingerprinted direct inputs: 44 (see the registered metadata sidecar)
 - Workflow run: [#48975876954](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/48975876954)
 - Diagnostic artifact: `dkb-source-gap-diagnostics` (#16617601075)
 - Build artifact: `dacia-knowledge-base-build` (#16618070436)
