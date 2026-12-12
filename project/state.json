@@ -52,7 +52,66 @@
     "goal": "Use the already registered and hash-verified 21-page Sandero brochure to add exact missing observations for source-linked Eco-G 120 Expression/Journey configurations. Target pages 7, 13, 14 and 18; preserve optional-package boundaries and avoid repeating previously reviewed cennik/configurator pages.",
     "source_code": "src_pl_sandero_brochure_20260202",
     "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
-    "master_data_changed": true
+    "master_data_changed": true,
+    "source_paths": [
+      "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf"
+    ],
+    "selection_evidence": {
+      "reviewed_report_ids": [
+        "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
+        "existing_configuration_missing_data_analysis",
+        "sandero_expression_source_gap_review",
+        "sandero_journey_source_gap_review",
+        "sandero_my26_20261102_ecog120_injection_lpg_semantics_review_20261119_001",
+        "sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001",
+        "sandero_stepway_full_brochure_inventory_review_20261126",
+        "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208"
+      ],
+      "reviewed_evidence_paths": [
+        "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+        "data/master/sources.csv",
+        "data/master/source_configurations.csv",
+        "data/master/configurations.csv",
+        "data/master/attributes.csv",
+        "data/master/configuration_attribute_values.csv",
+        "data/master/configuration_attribute_availability.csv",
+        "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.json",
+        "data/reporting/existing_configuration_missing_data_analysis.json",
+        "data/reporting/sandero_expression_source_gap_review.json",
+        "data/reporting/sandero_journey_source_gap_review.json",
+        "data/reporting/sandero_my26_20261102_ecog120_injection_lpg_semantics_review_20261119_001.json",
+        "data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.json",
+        "data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json",
+        "data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json"
+      ],
+      "residual_scope": "Only source-explicit residual facts from the registered 2026-02-02 Sandero hatchback brochure are eligible: YouClip standard mount count and the exact Media Display speaker/USB configuration cells for the four linked Eco-G 120 Expression/Journey configurations. Reuse existing price-list and configurator observations; do not re-import tyre-repair-kit or rear USB-C states already represented, do not transfer Stepway-only evidence, and retain any brochure-versus-later-cennik conflicts as dated source evidence.",
+      "scope_resolutions": [
+        {
+          "report_id": "sandero_expression_source_gap_review",
+          "overlap_basis": "Sandero model overlap is limited to the Expression Eco-G 120 manual configuration; the reviewed report concerns the separate 2026-06-26 configuration cennik, while this package uses the 2026-02-02 model brochure.",
+          "excluded_scope": "The 2026-06-26 Expression cennik review resolved its wheel-finish slot and contains no remaining qualifying gaps; that source and its resolved observations are not reopened.",
+          "residual_scope": "This package covers only brochure-specific YouClip and multimedia facts not present in the existing scalar master rows, with exact source/date provenance."
+        },
+        {
+          "report_id": "sandero_journey_source_gap_review",
+          "overlap_basis": "Sandero model overlap is limited to the Journey Eco-G 120 manual configuration; the reviewed report concerns the separate 2026-06-26 Journey cennik, while this package uses the 2026-02-02 model brochure.",
+          "excluded_scope": "The 2026-06-26 Journey cennik review resolved wheel-finish and parking-assistance slots; those rows and that source are not re-imported.",
+          "residual_scope": "This package covers only brochure-specific YouClip and multimedia facts absent from current scalar master data; existing tyre-repair and rear-USB availability are preserved."
+        },
+        {
+          "report_id": "sandero_my26_20261102_ecog120_injection_lpg_semantics_review_20261119_001",
+          "overlap_basis": "Sandero model overlap is limited to the same four configurations, but the reviewed report concerns 2026-11-02 cennik injection and LPG-capacity semantics, not the brochure equipment matrix.",
+          "excluded_scope": "Fuel-injection and LPG tank-capacity interpretation remains under its existing review boundary and is not changed by this package.",
+          "residual_scope": "The residual scope is the earlier 2026-02-02 brochure's YouClip mounting and Media Display speaker/USB facts only."
+        },
+        {
+          "report_id": "sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001",
+          "overlap_basis": "Sandero model overlap is limited to the same model family, while the reviewed report addresses 2026-11-02 cennik interior-dimension callouts and decorative trim semantics.",
+          "excluded_scope": "Unmapped dimension callouts and decorative trim descriptors remain deferred; no generic dimension, upholstery or appearance attributes are overloaded.",
+          "residual_scope": "This package addresses distinct brochure equipment facts on YouClip and the Media Display matrix, not the unresolved dimension or trim findings."
+        }
+      ]
+    }
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
