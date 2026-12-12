@@ -145,7 +145,7 @@ class ConfigurationComparisonPairSummaryContractTests(unittest.TestCase):
             technical_scope,
         )
         self.assertNotIn(
-            ("sandero_stepway_iii_essential_ecog120_manual", "usb_ports_count", ""),
+            ("sandero_iii_expression_ecog120_manual", "injection_type", "lpg"),
             technical_scope,
         )
 
