@@ -1,0 +1,138 @@
+# DKB Reliability and Throughput Guardrails
+
+**Status:** mandatory operational design and implementation register  
+**Introduced:** 2026-12-12  
+**Applies to:** source review, imports, generated artifacts, GitHub Actions, CI, package selection and session handoffs.
+
+This document turns recurring failure modes into a single map of enforceable controls. It supplements, and does not replace, `SESSION_FAILURE_PREVENTION.md`, `QUALITY_AND_SOURCE_VALIDATION_PROTOCOL.md`, `GENERATED_ARTIFACT_FRESHNESS_GUARDRAILS.md` and `SESSION_CONTINUITY.md`.
+
+## 1. Control principles
+
+1. A safeguard is considered **implemented** only when a repository mechanism enforces it and a regression test or required CI gate covers it.
+2. A documented rule without enforcement is **policy only**. A proposed mechanism is **not implemented** and must not be reported as completed.
+3. A package, source review or extraction is complete only when its durable repository output exists. Conversation notes and ephemeral artifacts are navigation hints, not project records.
+4. Every metric about data growth must count records actually added to canonical master data, separately from candidate facts, evidence notes, report rows, source links and documentation edits.
+5. Preserve the six required PR checks, current-base requirement, branch protection and read-only PR validation. Never trade correctness for throughput.
+
+## 2. Existing enforced controls — reuse, do not duplicate
+
+| Failure mode | Existing repository control | Enforcement / evidence |
+|---|---|---|
+| Artifact manifest accidentally includes itself | `tools/quality_artifact_manifest.py` rejects the output path as an input | `tests/quality_artifact_manifest_contract.py`; this package adds an explicit regression assertion |
+| Artifact tampering, missing/extra files, duplicate names | Deterministic SHA-256 manifest generation and verification | `tests/quality_artifact_manifest_contract.py`; write-back workflow validates the exact allowlisted archive and hashes |
+| Missing artifact allowlist entries | Explicit allowlist and equality/contract checks | Existing Quality artifact/write-back workflow and its contract tests; do not recreate PR #992 |
+| Duplicate import identifiers / semantic observations | Importer verification and import-spec contract tests compare IDs, codes and semantic keys against master data | Existing configuration import-spec tests and importer checks |
+| Cross-model/body-style contamination | State-transition overlap validation distinguishes Sandero hatchback from Stepway and requires explicit scope resolutions | `tools/project_state_transition.py`; PR #1047 regression/self-tests |
+| Repeating completed source work | Canonical state stores reviewed reports/evidence paths and residual scope; source-selection transition rejects unregistered or overlapping work without resolution | `project/QUALITY_AND_SOURCE_VALIDATION_PROTOCOL.md`; `tools/project_state_transition.py` |
+| Stale generated reports | Report registry, input fingerprints, report-impact and report-freshness checks | `tools/dkb.py report-impact`, `report-freshness`, Quality workflow and freshness guardrails |
+| Stale PR head / stale base | Quality checks out the exact PR head and verifies the current base is an ancestor; merge procedure re-fetches head/base | `.github/workflows/quality.yml`; six required checks and merge contract |
+| Stale project state / incomplete package receipt | Canonical state-transition gate validates package/report registry/history and source-selection evidence | `tools/project_state_transition.py`; repository-state and Quality checks |
+| Workflow artifact write-back identity mismatch | Separate read-only runner and trusted-main write-back validate PR, main, run, artifact and SHA identity | `.github/workflows/verified-stepway-artifact-writeback.yml` and its dispatch contract test |
+| Session resumes from an obsolete checkpoint | Fast-resume contract requires current GitHub SHA/PR/check reconciliation | `project/SESSION_CONTINUITY.md` and `project/SESSION_FAILURE_PREVENTION.md`; this package repairs the stale active checkpoint |
+
+These mechanisms already cover substantial parts of the earlier recommendations. Do not create parallel ledgers, duplicate overlap detectors, or a second report registry.
+
+## 3. Source Evidence Ledger — mandatory record shape
+
+Every source fact that may become a master observation must be recoverable without relying on chat history. Reuse the repository's existing candidate-ledger and source-review artifacts where present. For each candidate retain, at minimum:
+
+- stable candidate ID and disposition (`candidate`, `accepted`, `already_present`, `rejected`, `unresolved`);
+- source ID, exact repository path and verified source SHA-256;
+- market, model/model year, body style, grade, engine/fuel, transmission and other applicable configuration dimensions;
+- printed page number and PDF physical page index as separate fields when they differ;
+- exact section/table/cell and a short verbatim source excerpt sufficient to locate the value;
+- normalized attribute/value/unit and a concise interpretation note;
+- exact configuration IDs to which the evidence applies;
+- prior master observation match or explicit reason no match exists;
+- reviewer/date and any conflict, optional-equipment or cross-model boundary.
+
+A source page being extracted is not equivalent to being semantically reviewed. A candidate with missing source text, uncertain applicability, or unresolved page numbering cannot pass the import gate. Keep accessory-only, optional-package and standard-equipment evidence distinct. Never transfer Stepway evidence to Sandero hatchback.
+
+## 4. Import Integrity Gate
+
+Before any import or master-data write:
+
+1. Verify source registry identity, source SHA-256 and active source status.
+2. Verify each source/configuration association and exact model/body/fuel/transmission/grade applicability.
+3. Compare the candidate semantic key against all current master observations and all rows in the proposed package.
+4. Reject duplicate IDs, duplicate codes and duplicate semantic keys; do not silently overwrite dated observations.
+5. Require source excerpt, page/section, value, unit, date and interpretation for each accepted candidate.
+6. Verify that every accepted candidate maps to exactly one intended import row and every import row maps back to one accepted candidate.
+7. Reconcile imported row counts and IDs against the canonical master CSV after the importer runs.
+8. Keep unresolved candidates outside master data and report them as unresolved, not as zero/false/unavailable.
+
+Existing importers and tests enforce important portions of this gate. The source-excerpt-to-import-row bijection and a single cross-importer preflight remain an implementation gap; until a shared validator is added, package-specific importer checks and independent source review remain mandatory.
+
+## 5. Artifact Integrity Gate
+
+Before consuming or writing back an artifact:
+
+- reject a manifest that includes itself, has duplicate names, missing entries, unexpected entries or invalid hashes;
+- require exact archive-member/manifest equality and a strict path allowlist;
+- reject symlinks, hard links, device entries, traversal paths and duplicate archive members;
+- bind repository, workflow run, PR number, source branch, base SHA, head SHA and artifact ID in the metadata;
+- verify the artifact bytes and all declared input fingerprints before any write;
+- never execute PR-controlled code with write credentials.
+
+The reusable manifest helper already rejects self-inclusion; the trusted write-back workflow already performs strict archive/identity checks. Any new artifact workflow must reuse those contracts rather than introducing a weaker custom path.
+
+## 6. Workflow and file-mode contracts
+
+- Keep PR validation on `pull_request`, read-only permissions and `persist-credentials: false`.
+- A `workflow_dispatch` using `ref=main` executes the workflow definition on main; it does not execute a workflow definition that exists only on a PR branch. Validate this before designing a staged workflow.
+- Keep read-only artifact production and trusted write-back as separate trust boundaries.
+- No write-back is complete until canonical master files, source associations, state, report registry and generated documentation are all committed and validated.
+- Git executable-bit changes are semantic repository changes. Review `100644`/`100755` transitions in every package diff; do not normalize modes as a side effect of content-only updates.
+- The current project has targeted artifact and workflow contracts, but no repository-wide executable-mode allowlist gate has been verified. Treat unexpected mode drift as a release blocker; a dedicated mode-policy checker is still required before claiming automatic prevention.
+
+## 7. No-Repeat Extraction Guard
+
+Before extracting a page, table or candidate group:
+
+1. Search canonical state, source audit, candidate ledgers, report registry, import specs, master rows and merged PR history for the same source SHA + printed page + configuration/attribute scope.
+2. Reuse existing extracted text, page renders, candidate dispositions and source excerpts where available.
+3. Reopen a completed candidate only when a new source revision, new configuration, changed master state, or documented evidence conflict makes it necessary.
+4. Record the exact residual subset; never re-run a broad 77/65-candidate inventory to resolve a small number of remaining rows.
+5. Preserve PDF physical page index separately from printed page number.
+
+The current state-transition/source-selection checks prevent many duplicate packages, but page/candidate-level extraction reuse is not yet a universal machine-enforced gate. This remains a named implementation gap; follow the policy above until a reusable ledger validator is added.
+
+## 8. Data Throughput Monitor
+
+Measure only durable changes between the verified base and final package head. Report at least:
+
+- new canonical configuration-value observations;
+- new canonical availability observations;
+- new source/configuration links;
+- new configurations, sources and attributes;
+- updated/deleted master rows separately;
+- new accepted evidence candidates and unresolved candidates separately;
+- reports/docs/tests/code changes separately from master-data growth;
+- time from first durable accepted evidence to canonical import.
+
+The primary throughput KPI is **new verified master observations**, not the number of files, candidate rows, report entries, test cases or lines changed. Always report a 24-hour rolling count only from merged commits and compare the exact before/after master semantic keys. A report-only PR must explicitly show zero master-data additions.
+
+A fully automated base/head throughput reporter is not present on the verified main branch at this checkpoint. Until implemented and covered by CI, compute the KPI from exact GitHub diffs and canonical CSV keys; do not estimate from chat or workflow log summaries.
+
+## 9. State, CI and merge gates
+
+- `project/state.json` remains canonical; checkpoint and generated summary must be reconciled against it.
+- A package is not complete until its report registry, completion receipt, state and generated documentation agree.
+- All six required checks must pass on the exact current PR head. The PR must be based on current main, zero commits behind, cleanly mergeable and non-draft before the standing auto-merge authorization applies.
+- Any edit after checks invalidates exact-head evidence.
+- Never alter branch protection or required check names to make a package pass.
+
+## 10. Rollout status and next implementation order
+
+**Implemented/enforced now:** manifest self-exclusion and SHA verification; artifact allowlists; exact PR-head/base checks; state/report consistency; duplicate import checks; cross-model scope resolution; report freshness; workflow identity checks; durable source-scope and session-continuity policy.
+
+**Added by this package:** explicit manifest self-reference regression coverage; corrected active session checkpoint; a single reliability register documenting existing controls and precise remaining gaps.
+
+**Still requiring dedicated implementation packages:**
+1. shared Source Evidence Ledger schema/validator and accepted-evidence-to-import-row bijection;
+2. universal No-Repeat Extraction Guard at source/page/candidate level;
+3. repository-wide executable file-mode allowlist/check;
+4. automated base/head Data Throughput Monitor and rolling 24-hour merged-data KPI;
+5. reusable workflow-dispatch/write-back orchestration only if the connected GitHub capability or approved Actions mechanism can safely trigger it.
+
+Do not claim these remaining items are already automated. Prioritize items 1–4 before increasing batch size. The next data package must continue only after the current reliability PR is merged and the exact source excerpts for the Sandero residual observations are recovered.
