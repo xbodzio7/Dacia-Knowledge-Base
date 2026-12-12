@@ -66,6 +66,8 @@ Never interpret omission as unavailability. A printed dash or explicit exclusion
 
 For PDFs, parsed text is not sufficient where layout, columns, symbols, footnotes, colours or visual grouping determine meaning. Inspect rendered pages and record page-level evidence. Check headings, legends, notes and footnotes that qualify table cells.
 
+A candidate that may be imported must also have a durable repository evidence record, not only a conversation note or temporary extraction. Reuse an existing source/page candidate ledger or review artifact; do not create a parallel ledger when one already exists. The record must preserve the exact source ID and SHA-256, configuration applicability, printed page number and PDF physical page index separately when they differ, section/table/cell, exact source excerpt, normalized value and unit, interpretation, prior-master match, disposition and unresolved boundary. The import specification must map one-to-one to accepted evidence records. Missing excerpts, uncertain applicability or unresolved page identity block import. See `project/RELIABILITY_AND_THROUGHPUT_GUARDS.md` for the shared minimum record and gate definitions.
+
 ## 4. Mandatory pre-import reconciliation report
 
 Before editing master data, prepare a deterministic or reviewable comparison with one disposition per candidate fact:

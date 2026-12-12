@@ -43,11 +43,11 @@ def _normalized_sources(paths: Sequence[Path], output: Path) -> list[Path]:
     names: dict[str, Path] = {}
     normalized: list[Path] = []
     for path in paths:
-        if not path.is_file():
-            raise ManifestError(f"artifact file does not exist: {path}")
-        resolved = path.resolve()
+        resolved = path.resolve(strict=False)
         if resolved == output_resolved:
             raise ManifestError("manifest output cannot be included as an input file")
+        if not path.is_file():
+            raise ManifestError(f"artifact file does not exist: {path}")
         name = path.name
         if name in names:
             raise ManifestError(
