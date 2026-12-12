@@ -84,14 +84,7 @@ class BigsterCommercialMatrixTests(unittest.TestCase):
         self.assertEqual(len(a),13);self.assertEqual(a,b)
         links=read(MASTER/"source_configurations.csv")
         self.assertEqual({r["configuration_code"] for r in links if r["source_code"]==OCT},a)
-        self.assertEqual(
-            {r["configuration_code"] for r in links if r["source_code"]==NOV},
-            {
-                "bigster_expression_hybrid155_4x2_automatic",
-                "bigster_extreme_hybrid155_4x2_automatic",
-                "bigster_journey_hybrid155_4x2_automatic",
-            },
-        )
+        self.assertFalse([r for r in links if r["source_code"]==NOV])
     def test_paint_options_registered(self):
         items={r["code"]:r for r in read(MASTER/"commercial_items.csv")}
         for code,name in (("bigster_metallic_paint_option","Lakier metalizowany"),("bigster_two_tone_body_option","Nadwozie dwukolorowe")):
