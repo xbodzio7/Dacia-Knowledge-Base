@@ -111,9 +111,9 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001",
-    "generated_at": "2026-12-11T18:05:00+01:00",
+    "generated_at": "2026-12-12T00:41:00+01:00",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
-    "base_commit_sha": "d586d21f729e5f44576cbeed1ed3141f797d7b50",
+    "base_commit_sha": "29ab6f46d1286fb732b66c5cefdfa4c431b1e09a",
     "input_files": [
       {
         "path": "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
@@ -135,26 +135,26 @@
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
-        "git_blob_sha": "4c878caf5a7c1f7aca272945ceecb72f63deeacb",
-        "sha256": "fdd1bc1bb1fb66c0b50ad2cba14993a396e39b49cb59a6aeeaf1eca68ff01237",
+        "git_blob_sha": "b6c5e4a8dfcee755e83300ef4d0153dedc07932c",
+        "sha256": "e3e60de3c971c3e29bf257ebbb641fb545dfe309c3a4acbdb1fe2a4620c1dd20",
         "purpose": "Five new observations and existing 1784/2012 mm values."
       },
       {
         "path": "data/master/sources.csv",
-        "git_blob_sha": "67adc7ad554aa70ce486d1da19bc18e966bb52b8",
-        "sha256": "75f286509f7b8e384f5e1ae7184a1871f95729b13f080447bd5793b3ffabf61b",
+        "git_blob_sha": "96411799e1a90511355ebb20be1f60a879616b49",
+        "sha256": "27b607672cb51d45df99c18da6f2cd977b0748cbed09c58abf3fe71d7b636721",
         "purpose": "Primary brochure and semantic source registrations."
       },
       {
         "path": "data/master/source_configurations.csv",
-        "git_blob_sha": "0da273fb28bf00429500a0b313a237ef4cf9e5c9",
-        "sha256": "79041d73d56590c7f75ab9b7a901d69fe744d046f93e31a136268834944289a1",
+        "git_blob_sha": "fea092ac568c4adf2a4c1c0f2488d9651265195f",
+        "sha256": "98ca7a5dd1547672868de615d20044fd38e7f9030e62869ca68913bbb17f3081",
         "purpose": "Existing exact source-to-five-configuration links."
       }
     ],
     "scope": "Resolve Stepway brochure page-20 DIM-004 mirror-state semantics and append five exact folded-mirror width observations.",
     "status": "current",
-    "revalidation_note": "Revalidated on PR #1043 after the Duster Mini scalar and screen-size observations were appended; the Stepway folded-mirror evidence and conclusions are unchanged. The configuration_attribute_values.csv input Git blob SHA and SHA-256 are refreshed to the current branch."
+    "revalidation_note": "Revalidated on PR #1044 after three Bigster Hybrid 155 voltage observations and three exact source links were appended. Stepway folded-mirror evidence and conclusions are unchanged; shared master-input fingerprints are refreshed to the current PR head."
   },
   "findings": [
     {

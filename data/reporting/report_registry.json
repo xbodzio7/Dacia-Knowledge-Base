@@ -9,6 +9,15 @@
       "depends_on_paths": []
     },
     {
+      "report_id": "bigster_my26_20261102_hybrid155_voltage_import_20261212_001",
+      "json_path": "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.json",
+      "markdown_path": "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.md",
+      "depends_on": [],
+      "depends_on_paths": [
+        "data/reporting/bigster_hybrid155_4x2_automatic_completeness.json"
+      ]
+    },
+    {
       "report_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
       "json_path": "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json",
       "markdown_path": "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.md",

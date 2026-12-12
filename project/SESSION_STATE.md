@@ -152,20 +152,20 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 ## Verified Quality Baseline
 
 <!-- dkb:documentation-baseline:session:start -->
-- 2074 testów automatycznych zakończonych powodzeniem,
+- 2080 testów automatycznych zakończonych powodzeniem,
 - 48 pliki CSV w `data/master`,
-- 24257 rekordów danych,
+- 24263 rekordów danych,
 - 51 relacje między tabelami,
 - 27 reguł statusów,
 - walidator repozytorium w wersji 0.10,
-- 9019 obserwacji w `configuration_attribute_values.csv`,
-- 254 wersjonowanych specyfikacji w `data/imports/configuration_values`,
+- 9022 obserwacji w `configuration_attribute_values.csv`,
+- 255 wersjonowanych specyfikacji w `data/imports/configuration_values`,
 - 472 obserwacji w `configuration_attribute_value_ranges.csv`,
 - 28 wersjonowanych specyfikacji w `data/imports/configuration_value_ranges`,
 - 11098 rekordów w `configuration_attribute_availability.csv`,
 - 8907 rekordów `standard`, 713 `optional`, 1396 `not_available`, 82 `package` i 0 `unknown`,
 - 418 kanonicznych atrybutów w 30 kategoriach,
-- baza SQLite obejmująca 48 tabele i 24257 rekordów,
+- baza SQLite obejmująca 48 tabele i 24263 rekordów,
 - zgodność schematu i zawartości SQLite z plikami CSV,
 - wszystkie źródłowe pliki CSV zapisane jako UTF-8.
 <!-- dkb:documentation-baseline:session:end -->

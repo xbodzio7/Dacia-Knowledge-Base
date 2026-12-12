@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "kind": "configuration_attribute_import",
+  "package_id": "bigster_my26_20261102_hybrid155_voltage_import_20261212_001",
+  "source": {
+    "source_code": "src_pl_bigster_price_my26_20261102",
+    "title": "DACIA BIGSTER cennik MY26",
+    "market": "PL",
+    "document_date": "2026-11-02",
+    "effective_from": "2026-11-02",
+    "pdf_sha256": "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b",
+    "repository_path": "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
+    "pages": 8
+  },
+  "scope": {
+    "source_page": 6,
+    "section": "ELEKTRYFIKACJA",
+    "attribute_code": "hybrid_system_voltage",
+    "unit": "V",
+    "configurations": [
+      "bigster_expression_hybrid155_4x2_automatic",
+      "bigster_extreme_hybrid155_4x2_automatic",
+      "bigster_journey_hybrid155_4x2_automatic"
+    ]
+  },
+  "source_observation": {
+    "value": 280,
+    "printed_text": "280V full hybrid"
+  },
+  "comparison": {
+    "prior_observations": [
+      {
+        "source_code": "src_pl_bigster_price_my26_20260703",
+        "observation_date": "2026-07-03",
+        "value": 200
+      },
+      {
+        "source_code": "src_pl_bigster_brochure_20251210",
+        "observation_date": "2025-12-10",
+        "value": 280
+      }
+    ],
+    "decision": "Add a new dated 280 V observation for the 2026-11-02 cennik. Preserve both prior source observations without overwrite; this records the later source evidence but does not erase the historical source conflict."
+  },
+  "result": {
+    "master_observations_added": 3,
+    "source_configuration_links_added": 3,
+    "duplicate_rows": 0,
+    "historical_rows_overwritten": 0
+  },
+  "deferred": [
+    "The separate 2026-10-01 cennik voltage conflict between its page-6 technical table and page-2 narrative is not reconciled by this package.",
+    "Other page-6 technical cells are not re-imported where equivalent observations already exist; ambiguous paired values are not mapped to unsupported attributes."
+  ],
+  "report_metadata": {
+    "schema_version": 1,
+    "report_id": "bigster_my26_20261102_hybrid155_voltage_import_20261212_001",
+    "generated_at": "2026-12-12T00:41:00+01:00",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "base_commit_sha": "29ab6f46d1286fb732b66c5cefdfa4c431b1e09a",
+    "input_files": [
+      {
+        "git_blob_sha": "b1085c3509fe39299cf1a518a48c512d3b8e8d04",
+        "sha256": "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b",
+        "path": "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
+        "purpose": "Archived official cennik; rendered printed page 6 confirms the Hybrid 155 voltage cell."
+      },
+      {
+        "git_blob_sha": "ebd7629be19c17935dda725cefcab367888a980c",
+        "sha256": "6e63544e2cd278da894270752597f99c197874b0bae0e01e11ca86ec2be15545",
+        "path": "data/imports/configuration_values/bigster-page6-hybrid155-system-voltage-20261102.json",
+        "purpose": "Exact three-configuration import contract for the Hybrid 155 voltage cell."
+      },
+      {
+        "git_blob_sha": "b6c5e4a8dfcee755e83300ef4d0153dedc07932c",
+        "sha256": "e3e60de3c971c3e29bf257ebbb641fb545dfe309c3a4acbdb1fe2a4620c1dd20",
+        "path": "data/master/configuration_attribute_values.csv",
+        "purpose": "Three newly added source-dated Hybrid 155 voltage observations."
+      },
+      {
+        "git_blob_sha": "fea092ac568c4adf2a4c1c0f2488d9651265195f",
+        "sha256": "98ca7a5dd1547672868de615d20044fd38e7f9030e62869ca68913bbb17f3081",
+        "path": "data/master/source_configurations.csv",
+        "purpose": "Exact source-to-configuration provenance links."
+      },
+      {
+        "git_blob_sha": "96411799e1a90511355ebb20be1f60a879616b49",
+        "sha256": "27b607672cb51d45df99c18da6f2cd977b0748cbed09c58abf3fe71d7b636721",
+        "path": "data/master/sources.csv",
+        "purpose": "Registered source identity, archived path and SHA-256."
+      },
+      {
+        "git_blob_sha": "09b8bb29f36ed2c51a3a8e9abd0b2ef1c41a02b7",
+        "sha256": "f7f6f6d43302e712312a3403571a4300becb261467b437dab8c0b4b7c10aa152",
+        "path": "data/reporting/bigster_hybrid155_4x2_automatic_completeness.json",
+        "purpose": "Existing completeness scope declaring the hybrid_system_voltage slot for the exact three configurations."
+      }
+    ],
+    "scope": "Import the official Polish Bigster MY26 2026-11-02 cennik page-6 Hybrid 155 system-voltage cell (280 V) for the exact Expression, Extreme and Journey 4x2 configurations; preserve earlier dated observations.",
+    "status": "current"
+  }
+}
