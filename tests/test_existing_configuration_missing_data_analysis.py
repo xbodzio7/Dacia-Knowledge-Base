@@ -99,6 +99,30 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
         ]
         self.assertEqual(impacts, sorted(impacts, reverse=True))
 
+        # Gear is an observation dimension, not part of semantic slot identity.
+        missing = {
+            (item["configuration_code"], slot["attribute_code"], slot["fuel_type_code"])
+            for item in self.payload["configurations"]
+            for slot in item["missing_technical_slots"]
+        }
+        expected_covered = {
+            ("sandero_iii_expression_ecog120_automatic", "elasticity_80_120", "lpg"),
+            ("sandero_iii_expression_ecog120_automatic", "elasticity_80_120", "petrol"),
+            ("sandero_iii_journey_ecog120_automatic", "elasticity_80_120", "lpg"),
+            ("sandero_iii_journey_ecog120_automatic", "elasticity_80_120", "petrol"),
+            ("sandero_stepway_iii_expression_ecog120_automatic", "elasticity_80_120", "lpg"),
+            ("sandero_stepway_iii_expression_ecog120_automatic", "elasticity_80_120", "petrol"),
+            ("sandero_stepway_iii_extreme_ecog120_automatic", "elasticity_80_120", "lpg"),
+            ("sandero_stepway_iii_extreme_ecog120_automatic", "elasticity_80_120", "petrol"),
+            ("sandero_iii_essential_tce100_manual", "elasticity_80_120", "petrol"),
+            ("sandero_iii_expression_tce100_manual", "elasticity_80_120", "petrol"),
+            ("sandero_iii_journey_tce100_manual", "elasticity_80_120", "petrol"),
+            ("sandero_stepway_iii_essential_tce110_manual", "elasticity_80_120", "petrol"),
+            ("sandero_stepway_iii_expression_tce110_manual", "elasticity_80_120", "petrol"),
+            ("sandero_stepway_iii_extreme_tce110_manual", "elasticity_80_120", "petrol"),
+        }
+        self.assertTrue(expected_covered.isdisjoint(missing))
+
     def test_exhausted_sources_remain_visible_but_cannot_be_selected(self) -> None:
         exhausted = [
             item
@@ -140,30 +164,6 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
                             f"{item['configuration_code']} / {slot['attribute_code']}"
                         ),
                     )
-
-    def test_gear_specific_observations_satisfy_one_semantic_slot(self) -> None:
-        missing = {
-            (item["configuration_code"], slot["attribute_code"], slot["fuel_type_code"])
-            for item in self.payload["configurations"]
-            for slot in item["missing_technical_slots"]
-        }
-        expected_covered = {
-            ("sandero_iii_expression_ecog120_automatic", "elasticity_80_120", "lpg"),
-            ("sandero_iii_expression_ecog120_automatic", "elasticity_80_120", "petrol"),
-            ("sandero_iii_journey_ecog120_automatic", "elasticity_80_120", "lpg"),
-            ("sandero_iii_journey_ecog120_automatic", "elasticity_80_120", "petrol"),
-            ("sandero_stepway_iii_expression_ecog120_automatic", "elasticity_80_120", "lpg"),
-            ("sandero_stepway_iii_expression_ecog120_automatic", "elasticity_80_120", "petrol"),
-            ("sandero_stepway_iii_extreme_ecog120_automatic", "elasticity_80_120", "lpg"),
-            ("sandero_stepway_iii_extreme_ecog120_automatic", "elasticity_80_120", "petrol"),
-            ("sandero_iii_essential_tce100_manual", "elasticity_80_120", "petrol"),
-            ("sandero_iii_expression_tce100_manual", "elasticity_80_120", "petrol"),
-            ("sandero_iii_journey_tce100_manual", "elasticity_80_120", "petrol"),
-            ("sandero_stepway_iii_essential_tce110_manual", "elasticity_80_120", "petrol"),
-            ("sandero_stepway_iii_expression_tce110_manual", "elasticity_80_120", "petrol"),
-            ("sandero_stepway_iii_extreme_tce110_manual", "elasticity_80_120", "petrol"),
-        }
-        self.assertTrue(expected_covered.isdisjoint(missing))
 
     def test_not_applicable_slots_are_not_reported_missing(self) -> None:
         for item in self.payload["configurations"]:
