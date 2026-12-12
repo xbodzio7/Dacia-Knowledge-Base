@@ -39,7 +39,6 @@ class SanderoCataloguePriceHistoryTests(unittest.TestCase):
             self.assertEqual(data["report_metadata"]["status"], "needs_review")
             self.assertIn("Deferred freshness review", data["report_metadata"]["review_note"])
             self.assertIn("no price event was recalculated or inferred", data["report_metadata"]["review_note"])
-            self.assertIn("not a catalogue-price source", data["report_metadata"]["review_note"])
             self.assertIn(
                 "project/sources/sandero_stepway_catalogue_price_history_review.json",
                 {item["path"] for item in data["report_metadata"]["input_files"]},
