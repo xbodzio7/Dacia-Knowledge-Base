@@ -109,6 +109,70 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                     len(spec.rows),
                 )
 
+        expected_sandero = {
+            "sandero-page7-youclip-mount-points-20260202.json": (
+                "youclip_mount_points", 8, 3,
+                {
+                    "sandero_iii_expression_ecog120_manual",
+                    "sandero_iii_journey_ecog120_manual",
+                    "sandero_iii_expression_ecog120_automatic",
+                    "sandero_iii_journey_ecog120_automatic",
+                },
+            ),
+            "sandero-page13-speaker-count-20260202.json": (
+                "speaker_count", 14, 4,
+                {
+                    "sandero_iii_expression_ecog120_manual",
+                    "sandero_iii_expression_ecog120_automatic",
+                },
+            ),
+            "sandero-page13-usb-ports-count-20260202.json": (
+                "usb_ports_count", 14, 3,
+                {
+                    "sandero_iii_expression_ecog120_manual",
+                    "sandero_iii_expression_ecog120_automatic",
+                },
+            ),
+            "sandero-page14-speaker-count-20260202.json": (
+                "speaker_count", 15, 4,
+                {
+                    "sandero_iii_journey_ecog120_manual",
+                    "sandero_iii_journey_ecog120_automatic",
+                },
+            ),
+            "sandero-page14-usb-ports-count-20260202.json": (
+                "usb_ports_count", 15, 3,
+                {
+                    "sandero_iii_journey_ecog120_manual",
+                    "sandero_iii_journey_ecog120_automatic",
+                },
+            ),
+        }
+        sandero_specs = {
+            spec.path.name: spec
+            for spec in self.specs
+            if spec.path.name.startswith("sandero-page")
+        }
+        self.assertEqual(set(sandero_specs), set(expected_sandero))
+        for filename, (attribute, physical_page, value, configurations) in expected_sandero.items():
+            spec = sandero_specs[filename]
+            with self.subTest(spec=filename):
+                self.assertEqual(spec.attribute_code, attribute)
+                self.assertEqual(spec.source_page, physical_page)
+                self.assertEqual(spec.observation_date, "2026-02-02")
+                self.assertEqual(
+                    {row.source_code for row in spec.rows},
+                    {"src_pl_sandero_brochure_20260202"},
+                )
+                self.assertEqual(
+                    {row.configuration_code for row in spec.rows},
+                    configurations,
+                )
+                self.assertEqual(
+                    {row.value for row in spec.rows},
+                    {str(value)},
+                )
+
     def test_specs_generate_globally_disjoint_identifiers(self) -> None:
         identifiers: list[str] = []
         codes: list[str] = []
