@@ -115,6 +115,12 @@
           "overlap_basis": "Sandero model overlap is expected because the reviewed completeness analysis spans multiple Dacia model families and includes the four Sandero Eco-G 120 Expression/Journey configurations; it is a portfolio-wide gap inventory, not a review of this brochure's individual equipment cells.",
           "excluded_scope": "The existing analysis remains the authoritative inventory of previously reviewed cennik/configurator gaps and its resolved or source-exhausted findings are not reopened; no existing master observations are replaced.",
           "residual_scope": "This package is limited to direct evidence from the separate 2026-02-02 Sandero hatchback brochure for standard YouClip mount count and the Media Display speaker/USB matrix, with source-date provenance and strict separation from optional Media Nav and accessories."
+        },
+        {
+          "report_id": "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
+          "overlap_basis": "The Sandero model-family token overlaps, but the reviewed report is explicitly scoped to the Stepway body style and its five source-linked configurations; this package is scoped to the separate Sandero hatchback brochure and four Eco-G 120 Expression/Journey configurations.",
+          "excluded_scope": "No Stepway observations, imports, configuration applicability, or unresolved Stepway page-18/19 findings are transferred to the hatchback; the Stepway report remains authoritative only for its own source-linked configurations.",
+          "residual_scope": "Only the hatchback brochure's own pages 7, 13, 14 and 18 may support new observations, and only where the hatchback source registration and exact Expression/Journey configuration links independently establish applicability."
         }
       ]
     }
