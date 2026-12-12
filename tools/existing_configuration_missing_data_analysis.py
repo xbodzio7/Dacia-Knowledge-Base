@@ -156,19 +156,24 @@ def write_json(path: Path, payload: object) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def slot_key(slot: object) -> tuple[str, str, str]:
+def slot_key(slot: object) -> tuple[str, str]:
+    """Return the semantic slot identity; gear is an observation dimension.
+
+    Completeness is defined by (configuration, attribute, fuel). Multiple
+    gear-specific observations may document the same semantic slot and must
+    not create extra denominator entries or false missing gaps.
+    """
     if isinstance(slot, str):
-        return slot, "", ""
+        return slot, ""
     if not isinstance(slot, dict):
         raise ValueError(f"unsupported slot: {slot!r}")
     return (
         str(slot.get("attribute_code", "")),
         str(slot.get("fuel_type_code", "")),
-        str(slot.get("gear_number", "")),
     )
 
 
-def na_keys(value: object) -> set[tuple[str, str, str]]:
+def na_keys(value: object) -> set[tuple[str, str]]:
     if not isinstance(value, list):
         return set()
     return {slot_key(item) for item in value}
@@ -440,7 +445,6 @@ def collect(
             row["configuration_code"],
             row["attribute_code"],
             row.get("fuel_type_code", ""),
-            row.get("gear_number", ""),
         )
         for row in scalar_rows
     }
@@ -449,7 +453,6 @@ def collect(
             row["configuration_code"],
             row["attribute_code"],
             row.get("fuel_type_code", ""),
-            row.get("gear_number", ""),
         )
         for row in range_rows
     }
@@ -567,7 +570,7 @@ def collect(
                 # a missing scalar or range observation.
                 and not (
                     not slot[1]
-                    and not slot[2]
+
                     and (code, slot[0]) in availability
                 )
             ]
@@ -597,9 +600,9 @@ def collect(
                         {
                             "attribute_code": attribute,
                             "fuel_type_code": fuel,
-                            "gear_number": gear,
+                            "gear_number": "",
                         }
-                        for attribute, fuel, gear in missing_technical
+                        for attribute, fuel in missing_technical
                     ],
                     "expected_equipment": len(equipment) - len(equipment_na),
                     "missing_equipment": len(missing_equipment),
@@ -649,7 +652,6 @@ def collect(
             str(item["configuration_code"]),
             str(slot["attribute_code"]),
             str(slot["fuel_type_code"]),
-            str(slot["gear_number"]),
         )
         for item in config_results
         for slot in item["missing_technical_slots"]
