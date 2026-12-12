@@ -43,6 +43,17 @@ class QualityArtifactManifestContractTests(unittest.TestCase):
                     output,
                 )
 
+            # Self-reference is rejected even when the output file has not
+            # been created yet; callers must not depend on file ordering.
+            with self.assertRaisesRegex(
+                manifest.ManifestError,
+                "manifest output cannot be included",
+            ):
+                manifest.build_manifest(
+                    [output],
+                    output,
+                )
+
             self.assertEqual(payload["version"], 1)
             self.assertEqual(payload["hash_algorithm"], "sha256")
             self.assertEqual(payload["file_count"], 2)
