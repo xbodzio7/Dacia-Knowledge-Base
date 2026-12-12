@@ -72,7 +72,11 @@ class SanderoResidualSourceClosureTests(unittest.TestCase):
         self.assertEqual(report["summary"]["eligible_candidate_count"], 0)
         self.assertIsNone(report["selected_next_package"] )
         ranked = {item["source_code"]: item for item in report["ranked_candidates"]}
-        self.assertEqual(ranked["src_pl_sandero_stepway_catalog_tce_slice_20260703"]["selection_status"], "source_exhausted_not_stated")
+        # The semantic slot-key correction removes the final false-positive
+        # elasticity gaps attributed to this exhausted Stepway catalogue slice.
+        # Its exhaustion receipt remains preserved above; it must no longer be
+        # ranked as a candidate when it contributes no genuine missing slot.
+        self.assertNotIn("src_pl_sandero_stepway_catalog_tce_slice_20260703", ranked)
 
     def test_completed_closure_remains_preserved_after_follow_up_packages(self):
         state = payload(ROOT / "project/state.json")
