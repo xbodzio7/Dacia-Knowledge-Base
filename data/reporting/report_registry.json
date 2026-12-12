@@ -196,6 +196,7 @@
         "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208"
       ],
       "depends_on_paths": [
+        "data/reporting/configuration_completeness.json",
         "data/reporting/official_dacia_pdf_candidate_ledger.json",
         "data/reporting/sandero_ecog120_automatic_completeness.json",
         "data/reporting/sandero_ecog120_automatic_gap_evidence.json",
