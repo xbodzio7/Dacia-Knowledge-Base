@@ -1,4 +1,9 @@
 # Bigster MY26 2026-11-02 — Hybrid 155 system-voltage import
+Report ID: bigster_my26_20261102_hybrid155_voltage_import_20261212_001
+Generated: 2026-12-12T00:41:00+01:00
+Analysed commit: 29ab6f46d1286fb732b66c5cefdfa4c431b1e09a
+Status: current
+Scope: Import the official Polish Bigster MY26 2026-11-02 cennik page-6 Hybrid 155 system-voltage cell (280 V) for the exact Expression, Extreme and Journey 4x2 configurations; preserve earlier dated observations.
 
 - Package: `bigster_my26_20261102_hybrid155_voltage_import_20261212_001`
 - Source: `src_pl_bigster_price_my26_20261102`
