@@ -868,7 +868,7 @@
       {
         "path": "data/reporting/configuration_completeness.json",
         "git_blob_sha": "c9a96dd47e16c31db9c991cf1f37a34b62b832dd",
-        "sha256": "e5a9730f108466945dc700edf9254470beb160651144249cda28a32769be28e1",
+        "sha256": "081ae75653eb1e91aa9b5a7ca10fb856bf046f37becfb6d11389d34910da8c3a",
         "purpose": "Global source-scoped completeness specification now explicitly allows the three brochure-backed technical slots for registered Sandero manual configurations."
       },
       {
