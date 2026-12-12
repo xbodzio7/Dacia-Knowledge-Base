@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-11",
+  "updated_on": "2026-12-12",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -15,11 +15,11 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2074,
+    "tests": 2080,
     "csv_files": 48,
-    "rows": 24257,
-    "configuration_values": 9019,
-    "configuration_import_specs": 254,
+    "rows": 24263,
+    "configuration_values": 9022,
+    "configuration_import_specs": 255,
     "configuration_value_ranges": 472,
     "configuration_range_import_specs": 28,
     "availability_records": 11098,
