@@ -76,6 +76,17 @@ Update **Latest durable checkpoint** below:
 
 Write concise facts and exact identifiers. Keep historical detail in commits, PRs and reports; the checkpoint should contain only enough information to resume safely. Never copy a guessed SHA or stale package pointer into it.
 
+## Current checkpoint override — 2026-12-12
+
+This checkpoint supersedes the historical snapshot in section 7 below. Keep the historical record for audit; do not use it to select current work.
+
+- **Verified main SHA:** `475a826b4d4c64f9275ac88de323def25641673b`; PR #1044 squash-merged.
+- **Completed package:** `bigster_my26_20261102_hybrid155_voltage_import_20261212_001`, PR #1044. Three 280 V Hybrid 155 observations and three exact source links imported from the official 2026-11-02 Bigster cennik, printed page 6, for Expression, Extreme and Journey 4x2. All six required checks passed on exact head `d32c1810f09bac930b52431a1c03eda428a90ee3`.
+- **Post-merge baseline:** 2,080 tests; 48 master CSV files; 24,263 rows; 9,022 configuration values; 255 configuration import specs; 472 ranges; 28 range import specs; 11,098 availability records; 418 attributes; 30 categories.
+- **Next package:** `dacia_portfolio_missing_data_backlog_refresh_20261211_001`. Regenerate the portfolio missing-data diagnostic from current main. Preserve 95 scoped configurations, four unscoped Sandero Hybrid155 configurations and six separately assessed Bigster automatic configurations. Do not repeat eight exhausted source-candidate reviews or completed PDF extractions.
+- **Current validation:** Quality push run [#48962580857](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/48962580857) is running on the merged main SHA. Its Python 3.14 job regenerates missing-data analysis and uploads source-gap diagnostic artifacts. Repository Baselines run [#48962580839](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/48962580839) passed on the same SHA.
+- **Next action:** retrieve the completed Quality run artifact, verify its generated report metadata/base SHA and scope counters, then create the canonical backlog refresh package and run the full package gates. Do not substitute stale reports or invent counts.
+
 ## 7. Latest durable checkpoint
 
 **Snapshot date:** 2026-11-30  
