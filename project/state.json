@@ -136,9 +136,7 @@
           "residual_scope": "This package uses only the separate src_pl_sandero_brochure_20260202 hatchback source and its exact Expression/Journey configuration links to resolve the hatchback YouClip count and Media Display speaker/USB values. No Stepway observation or configuration mapping is transferred."
         }
       ]
-    },
-    "report_id": "sandero_brochure_gap_closure_20261212_001",
-    "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json"
+    }
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
