@@ -344,7 +344,7 @@ def _model_tokens(value: Any) -> set[str]:
 def _package_model_tokens(package: Mapping[str, Any]) -> set[str]:
     tokens: set[str] = set()
     for path in package.get("source_paths", []) if isinstance(package.get("source_paths"), list) else []:
-        stem = Path(path).stem.lower().replace("-", "_")
+        stem = Path(path).stem.lower().replace("-", "_").replace(" ", "_")
         if "sandero_stepway" in stem:
             tokens.add("sandero-stepway")
             stem = stem.replace("sandero_stepway", "")
