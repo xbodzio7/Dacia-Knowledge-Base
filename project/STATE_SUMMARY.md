@@ -23,7 +23,7 @@
 
 ## Verified baseline
 
-- Tests: 2080
+- Tests: 2084
 - Master CSV files: 48
 - Master rows: 24263
 - Configuration values: 9022
@@ -36,15 +36,15 @@
 
 ## Current package
 
-**Duster Mini 4×4 Multimedia Import — Expression, Journey and Extreme** — `complete`
+**Portfolio Missing-Data Backlog Refresh After Duster Mini Import** — `complete`
 
-Complete the Duster Mini 4×4 multimedia evidence from the registered 2025-10-20 brochure: retain the four previously imported Expression/Extreme speaker counts, add Journey Mild Hybrid 130 4×4 six-speaker and 10-inch Media Nav Live facts from the newly reviewed page 16, and import seven exact Journey multimedia availability cells. Preserve the existing Journey Hybrid-G 150 scalar observations and all optional-package boundaries.
+Regenerate the portfolio missing-data backlog after Duster Mini import and semantic slot identity correction; reconcile scoped, unscoped and separately assessed configurations without reopening exhausted source groups.
 
 ## Next package
 
-**Portfolio Missing-Data Backlog Refresh After Duster Mini Import** — `planned`
+**Sandero Official Brochure Residual Gap Closure** — `planned`
 
-Regenerate the canonical portfolio missing-data backlog after the Duster Mini 4×4 multimedia import (six scalar observations and seven availability cells). Reconcile all 95 scoped configurations, preserve the four unscoped Sandero Hybrid155 configurations and six separately assessed Bigster automatic configurations, and do not repeat exhausted source searches.
+Use the already registered and hash-verified 21-page Sandero brochure to add exact missing observations for source-linked Eco-G 120 Expression/Journey configurations. Target pages 7, 13, 14 and 18; preserve optional-package boundaries and avoid repeating previously reviewed cennik/configurator pages.
 
 ## Autonomy
 
