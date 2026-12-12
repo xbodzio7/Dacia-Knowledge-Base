@@ -139,6 +139,26 @@
       ]
     },
     {
+      "report_id": "sandero_expression_source_gap_review",
+      "json_path": "data/reporting/sandero_expression_source_gap_review.json",
+      "markdown_path": "data/reporting/sandero_expression_source_gap_review.md",
+      "depends_on": [],
+      "depends_on_paths": [
+        "PDF/Cenniki/NOWE SANDERO expression Eco-G 120 f.pdf"
+      ],
+      "legacy": true
+    },
+    {
+      "report_id": "sandero_journey_source_gap_review",
+      "json_path": "data/reporting/sandero_journey_source_gap_review.json",
+      "markdown_path": "data/reporting/sandero_journey_source_gap_review.md",
+      "depends_on": [],
+      "depends_on_paths": [
+        "PDF/Cenniki/NOWE SANDERO journey Eco-G 120 f.pdf"
+      ],
+      "legacy": true
+    },
+    {
       "report_id": "sandero_my26_20261102_ecog120_injection_lpg_semantics_review_20261119_001",
       "json_path": "data/reporting/sandero_my26_20261102_ecog120_injection_lpg_semantics_review_20261119_001.json",
       "markdown_path": "data/reporting/sandero_my26_20261102_ecog120_injection_lpg_semantics_review_20261119_001.md",
