@@ -62,7 +62,16 @@ def verify_sources():
         rows=[r for r in prices if r["source_code"]==source and r["price_date"]==date]
         sets[source]={r["configuration_code"] for r in rows}
         if len(rows)!=13 or len(sets[source])!=13: raise ContractError(f"{source} price matrix must cover 13 configurations")
-    if sets[OCT]!=sets[NOV] or sets[OCT]!=oct_links or len(oct_links)!=13 or nov_links:
+    expected_nov_links={
+        "bigster_expression_hybrid155_4x2_automatic",
+        "bigster_extreme_hybrid155_4x2_automatic",
+        "bigster_journey_hybrid155_4x2_automatic",
+    }
+    actual_nov_links={r["configuration_code"] for r in nov_links if r["relationship"]=="documents"}
+    if (
+        sets[OCT]!=sets[NOV] or sets[OCT]!=oct_links or len(oct_links)!=13
+        or actual_nov_links!=expected_nov_links or len(nov_links)!=3
+    ):
         raise ContractError("source/configuration boundary mismatch")
     return sets
 
