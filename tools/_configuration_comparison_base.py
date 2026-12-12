@@ -217,7 +217,9 @@ def parse_scope(
         )
 
     technical_slots: list[tuple[str, str]] = []
-    technical_slot_sources: dict[tuple[str, str], str] = {}
+    technical_slot_sources: dict[tuple[str, str], set[str]] = {}
+    technical_slot_unrestricted: set[tuple[str, str]] = set()
+    seen_technical_slot_sources: set[tuple[str, str, str]] = set()
     for item in spec["technical_slots"]:
         if not isinstance(item, dict):
             raise ComparisonError("invalid technical slot in spec")
@@ -231,17 +233,22 @@ def parse_scope(
             str(item.get("fuel_type_code", "")),
         )
         source_code = str(item.get("source_code", ""))
-        if not slot[0] or slot in technical_slots:
+        scoped_key = (*slot, source_code)
+        if not slot[0] or scoped_key in seen_technical_slot_sources:
             raise ComparisonError(
-                "invalid or duplicate technical slot in spec"
+                "invalid or duplicate technical slot/source scope in spec"
             )
         if source_code and source_code not in source_rows:
             raise ComparisonError(
                 f"inactive or missing technical slot source: {source_code}"
             )
-        technical_slots.append(slot)
+        seen_technical_slot_sources.add(scoped_key)
+        if slot not in technical_slots:
+            technical_slots.append(slot)
         if source_code:
-            technical_slot_sources[slot] = source_code
+            technical_slot_sources.setdefault(slot, set()).add(source_code)
+        else:
+            technical_slot_unrestricted.add(slot)
     technical_slots.sort()
 
     equipment_attributes = sorted(
@@ -303,9 +310,9 @@ def parse_scope(
         for configuration in active_rows
         for attribute, fuel in technical_slots
         if (
-            (attribute, fuel) not in technical_slot_sources
-            or technical_slot_sources[(attribute, fuel)]
-            in configuration_source_map[configuration]
+            (attribute, fuel) in technical_slot_unrestricted
+            or configuration_source_map[configuration]
+            & technical_slot_sources.get((attribute, fuel), set())
         )
     }
     equipment_scope = {
