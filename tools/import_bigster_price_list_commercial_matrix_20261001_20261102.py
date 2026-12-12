@@ -56,14 +56,17 @@ def verify_sources():
     links=read(MASTER/"source_configurations.csv")
     oct_links={r["configuration_code"] for r in links if r["source_code"]==OCT and r["relationship"]=="documents"}
     nov_links=[r for r in links if r["source_code"]==NOV]
+    expected_nov={"bigster_expression_hybrid155_4x2_automatic","bigster_extreme_hybrid155_4x2_automatic","bigster_journey_hybrid155_4x2_automatic"}
     prices=read(MASTER/"configuration_prices.csv")
     sets={}
     for source,date in DATES.items():
         rows=[r for r in prices if r["source_code"]==source and r["price_date"]==date]
         sets[source]={r["configuration_code"] for r in rows}
         if len(rows)!=13 or len(sets[source])!=13: raise ContractError(f"{source} price matrix must cover 13 configurations")
-    if sets[OCT]!=sets[NOV] or sets[OCT]!=oct_links or len(oct_links)!=13 or nov_links:
+    if sets[OCT]!=sets[NOV] or sets[OCT]!=oct_links or len(oct_links)!=13:
         raise ContractError("source/configuration boundary mismatch")
+    if len(nov_links)!=3 or {r["configuration_code"] for r in nov_links}!=expected_nov or any(r["relationship"]!="documents" for r in nov_links):
+        raise ContractError("November source must document exactly the three Hybrid 155 4x2 automatic configurations")
     return sets
 
 def load_specs(configs):
