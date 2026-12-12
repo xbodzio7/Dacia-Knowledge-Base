@@ -27,35 +27,32 @@
     "attribute_categories": 30
   },
   "current_package": {
-    "package_id": "duster_mini_speaker_count_import_20261211_001",
-    "kind": "source_brochure_data_import",
-    "name": "Duster Mini 4×4 Multimedia Import — Expression, Journey and Extreme",
-    "status": "complete",
-    "goal": "Complete the Duster Mini 4×4 multimedia evidence from the registered 2025-10-20 brochure: retain the four previously imported Expression/Extreme speaker counts, add Journey Mild Hybrid 130 4×4 six-speaker and 10-inch Media Nav Live facts from the newly reviewed page 16, and import seven exact Journey multimedia availability cells. Preserve the existing Journey Hybrid-G 150 scalar observations and all optional-package boundaries.",
-    "report_id": "duster_mini_speaker_count_import_20261211_001",
-    "report_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
-    "master_data_changed": true,
-    "source_paths": [
-      "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf"
-    ],
-    "completion": {
-      "pull_request": 1043,
-      "package_commit_sha": "ca95bf1a60d8f4a8b44eb4df2fafac6ec3e5bcf7",
-      "completed_on": "2026-12-11",
-      "report_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
-      "master_data_changed": true,
-      "result": "Imported twelve scalar observations (IDs 9039–9050) and seven availability records (IDs 11092–11098) from Duster Mini brochure pages 15–17. The four Expression/Extreme speaker-count observations reuse previously reviewed pages 15/17; page 16 adds Journey speaker-count and screen-size evidence plus seven exact Journey availability cells. Six configurations now have 6/6 brochure coverage for both speaker_count and infotainment_screen_size. Both existing price-list completeness scopes have 3/3 coverage for both attributes because all six brochure observations for each attribute are dated 2025-10-20, before the respective price-list source dates. Later Journey Hybrid-G configurator observations remain preserved alongside earlier brochure evidence; no existing observation was overwritten or inferred across trims/powertrains."
-    }
-  },
-  "next_package": {
     "package_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
     "kind": "portfolio_completeness_diagnostic",
     "name": "Portfolio Missing-Data Backlog Refresh After Duster Mini Import",
-    "status": "planned",
-    "goal": "Regenerate the canonical portfolio missing-data backlog after the Duster Mini 4×4 multimedia import (six scalar observations and seven availability cells). Reconcile all 95 scoped configurations, preserve the four unscoped Sandero Hybrid155 configurations and six separately assessed Bigster automatic configurations, and do not repeat exhausted source searches.",
+    "status": "complete",
+    "goal": "Regenerate the portfolio missing-data backlog after Duster Mini import and semantic slot identity correction; reconcile scoped, unscoped and separately assessed configurations without reopening exhausted source groups.",
     "report_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
     "report_path": "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.json",
-    "master_data_changed": false
+    "master_data_changed": false,
+    "completion": {
+      "pull_request": 1047,
+      "package_commit_sha": "00466b26604e8227ceaa3b1266f6c28b9fadeef1",
+      "completed_on": "2026-12-12",
+      "report_path": "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.json",
+      "master_data_changed": false,
+      "result": "Refreshed the diagnostic on main commit 155753ce02f4e0fd9ed411cadb97b22a03b4eeb2. The report reconciles 105 active portfolio configurations: 95 uniquely scoped, four unscoped Sandero Hybrid 155 and six separately assessed Bigster automatic configurations. It records 25 unique missing technical slots, 10 unique missing equipment slots, seven exhausted source groups and zero eligible candidates. No master data changed."
+    }
+  },
+  "next_package": {
+    "package_id": "sandero_brochure_gap_closure_20261212_001",
+    "kind": "source_brochure_data_import",
+    "name": "Sandero Official Brochure Residual Gap Closure",
+    "status": "planned",
+    "goal": "Use the already registered and hash-verified 21-page Sandero brochure to add exact missing observations for source-linked Eco-G 120 Expression/Journey configurations. Target pages 7, 13, 14 and 18; preserve optional-package boundaries and avoid repeating previously reviewed cennik/configurator pages.",
+    "source_code": "src_pl_sandero_brochure_20260202",
+    "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+    "master_data_changed": true
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -132,12 +129,12 @@
     "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
-  "next_package_selection": "Refresh the canonical portfolio missing-data backlog after the Duster Mini 4×4 multimedia import, including the newly completed Journey Mild Hybrid 130 4×4 speaker-count slot and seven page-16 availability cells.",
-  "rationale": "PR #1042 delivered the portfolio scope assessment and current diagnostic artifact, but its committed missing-data snapshot predates the Duster Mini import. The Duster Mini brochure pages 15 and 17 were already reviewed and supplied Expression/Extreme speaker and screen-size facts; the previously unreviewed Journey page 16 supplies Journey speaker/screen facts and seven exact availability cells. Earlier Journey Hybrid-G 150 speaker and screen observations were added because the later configurator records postdate the 2026-07-03 price-list scope. Both attributes now have 3/3 coverage in each existing Duster 4×4 price-list scope. Refresh the portfolio backlog rather than repeating the eight exhausted source-gap groups.",
+  "next_package_selection": "Sandero Official Brochure Residual Gap Closure: import only source-explicit YouClip standard mounts, Media Display speaker/USB counts, centre-console variants, LPG tyre-repair kit and Journey wheel finish for exact linked Eco-G 120 Expression/Journey configurations.",
+  "rationale": "The refreshed diagnostic confirms that all seven previously ranked cennik/configurator source groups are exhausted. Do not repeat them. The registered Sandero brochure is a separate, hash-verified official source and the current gap list contains exact source-linked slots it can address on pages 7, 13, 14 and 18. Import only direct values; retain ambiguous steering-wheel material, roof-rail height, drive type, key count and any unsupported projection as unresolved.",
   "package_replanning": {
-    "from_package_id": "dacia_portfolio_missing_data_scope_expansion_20261211_001",
-    "to_package_id": "duster_mini_speaker_count_import_20261211_001",
-    "reason": "The previous next package was delivered by PR #1042 as a fresh diagnostic artifact and explicit assessment of the four unscoped Sandero Hybrid155 and six excluded Bigster configurations. Its committed portfolio snapshot remains needs_review and all eight candidate groups are exhausted. Advance to the separately identified, exact-source Duster Mini speaker-count import instead of repeating the completed diagnostic or reopening exhausted sources.",
-    "decision_ref": "PR #1042; Quality run #48735884531; artifact #16495644439"
+    "from_package_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
+    "to_package_id": "sandero_brochure_gap_closure_20261212_001",
+    "reason": "The refreshed portfolio diagnostic is complete in PR #1047; all seven ranked source groups are exhausted. Advance to the distinct registered Sandero brochure source for exact remaining gaps rather than repeating cennik/configurator searches.",
+    "decision_ref": "PR #1047; workflow run #48975876954; artifact #16617601075"
   }
 }

@@ -1866,3 +1866,15 @@ PR #1040: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1040. Initial PR
 - A narrow source-bound package adds `hybrid_system_voltage=280 V` observations for Expression, Extreme and Journey, dated 2026-11-02, and adds only those three source-to-configuration links. Earlier 200 V observations from the 2026-07-03 cennik and 280 V observations from the 2025-12-10 brochure remain unchanged; this package preserves rather than silently resolves the dated source conflict.
 - Other page-6 values were not re-imported where already represented; ambiguous dual values and the separate 2026-10-01 page-6/page-2 voltage conflict remain outside this package.
 - **Next action after merge:** run the approved Baseline Repair workflow for the PR, verify all six required checks on its final exact head, then refresh the canonical portfolio missing-data backlog. No PDF pages already reviewed in earlier packages are to be reprocessed.
+
+
+## 2026-12-12 — Current continuity checkpoint after PR #1047
+
+**Verified main before package:** `155753ce02f4e0fd9ed411cadb97b22a03b4eeb2` (PR #1046 merged).  
+**Current package:** `dacia_portfolio_missing_data_backlog_refresh_20261211_001`, PR #1047, branch `data/dacia-portfolio-missing-data-backlog-refresh-20261212`.  
+**Diagnostic:** Actions run #48975876954; artifact #16617601075; source analysis SHA-256 `5c9964db5d517776ffb4be8c0602ea09390ce3e18861334ed7611a1604c13821`.  
+**Result:** 105 active portfolio configurations; 95 uniquely scoped; four unscoped Sandero Hybrid 155; six separately assessed Bigster automatic; 25 unique technical gaps; 10 unique equipment gaps; seven exhausted source groups; zero eligible candidates. No master data changed.
+
+**Next package:** `sandero_brochure_gap_closure_20261212_001`. Reuse the existing hash-verified Sandero brochure source `src_pl_sandero_brochure_20260202`; review only the exact residual evidence on pages 7, 13, 14 and 18. Target source-linked Sandero Eco-G 120 Expression/Journey manual/automatic configurations only. Candidate direct values are YouClip standard mount count, Media Display speaker and USB port counts, centre-console variant, LPG tyre-repair kit, and Journey wheel finish. Preserve optional Media Nav and optional YouClip accessory boundaries. Do not infer steering-wheel material, roof height with rails, drive type or key count. Do not reprocess the exhausted cennik/configurator pages or repeat the seven exhausted source-group searches.
+
+**Required action for PR #1047:** run the approved Baseline Repair workflow with `pr_number=1047`; it must refresh generated documentation and dispatch the six required checks. Re-fetch the exact PR head and main immediately before merge; merge automatically only if all six checks pass, the PR is mergeable/clean, and it is zero commits behind main. Do not change branch protection.

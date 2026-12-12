@@ -478,3 +478,6 @@ All notable changes to this project will be documented in this file.
 * Documented the flat comparison-difference CSV contract and its compatibility with pair-type filtering.
 * Reviewed the 305-row difference export and selected domain filtering over configuration filtering as the next reporting package.
 * Reviewed the three domain exports and selected exact item-code filtering over configuration filtering.
+
+
+* Refreshed the Dacia portfolio missing-data backlog after the Duster Mini multimedia import: 95 uniquely scoped configurations, four unscoped Sandero Hybrid 155 configurations, six separately assessed Bigster automatic configurations, 25 unique technical gaps, 10 unique equipment gaps, seven exhausted source groups and zero eligible repeat imports. Selected the existing Sandero brochure for a separate, narrowly scoped residual-gap import.
