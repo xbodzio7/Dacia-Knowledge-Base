@@ -50,10 +50,11 @@
     "source_configuration_relationship": "all four exact source/configuration links were already registered; no links were duplicated",
     "usb_count_semantics": "usb_ports_count retains the established count of three front Media Display USB-C ports. The rear USB-C port is represented by the separate existing rear_usb_c_ports availability attribute and was not re-imported.",
     "comparison_scope_files": [
-      "data/reporting/sandero_ecog120_manual_completeness.json",
-      "data/reporting/sandero_ecog120_manual_gap_evidence.json",
+      "data/reporting/configuration_completeness.json",
       "data/reporting/sandero_ecog120_automatic_completeness.json",
-      "data/reporting/sandero_ecog120_automatic_gap_evidence.json"
+      "data/reporting/sandero_ecog120_automatic_gap_evidence.json",
+      "data/reporting/sandero_ecog120_manual_completeness.json",
+      "data/reporting/sandero_ecog120_manual_gap_evidence.json"
     ]
   },
   "imported_records": [
@@ -787,12 +788,14 @@
     "manual_scope_slots_already_declared": true,
     "automatic_scope_slots_added": 3,
     "resolved_manual_gap_decisions_retired": 6,
-    "automatic_gap_decisions_added": 0
+    "automatic_gap_decisions_added": 0,
+    "global_source_scoped_slots_added": 3,
+    "global_manual_scope_source_code": "src_pl_sandero_brochure_20260202"
   },
   "report_metadata": {
     "schema_version": 1,
     "report_id": "sandero_brochure_gap_closure_20261212_001",
-    "generated_at": "2026-12-12T22:47:17.460Z",
+    "generated_at": "2026-12-12T22:50:01.713Z",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
     "base_commit_sha": "fcd61a73cd0290d8b1ce8eebb5c7f4762b302f12",
     "input_files": [
@@ -861,6 +864,12 @@
         "git_blob_sha": "96411799e1a90511355ebb20be1f60a879616b49",
         "sha256": "27b607672cb51d45df99c18da6f2cd977b0748cbed09c58abf3fe71d7b636721",
         "purpose": "Registered source identity and active archive metadata."
+      },
+      {
+        "path": "data/reporting/configuration_completeness.json",
+        "git_blob_sha": "c9a96dd47e16c31db9c991cf1f37a34b62b832dd",
+        "sha256": "e5a9730f108466945dc700edf9254470beb160651144249cda28a32769be28e1",
+        "purpose": "Global source-scoped completeness specification now explicitly allows the three brochure-backed technical slots for registered Sandero manual configurations."
       },
       {
         "path": "data/reporting/official_dacia_pdf_candidate_ledger.json",
