@@ -738,3 +738,12 @@ The committed portfolio missing-data report remains `needs_review` and predates 
 
 
 PR #1043 is open at `https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1043`. The package report is now `complete`, and `project/state.json` contains the PR-bound completion receipt using evidence commit `706851536c86f1a1ba9e4e799d882a0db78c0468`. The branch still requires the canonical Baseline Repair workflow to update generated counters and dispatch the six required checks. Do not merge until the repaired exact head is green and zero commits behind main.
+
+
+## 2026-12-12 — Portfolio missing-data backlog refresh
+
+PR #1047 records the refreshed portfolio diagnostic after Duster Mini import PR #1043 and semantic slot identity correction PR #1046. The analysis is pinned to main commit `155753ce02f4e0fd9ed411cadb97b22a03b4eeb2` and Actions run #48975876954 (diagnostic artifact #16617601075). It reconciles 105 active configurations: 95 uniquely scoped, four unscoped Sandero Hybrid 155, and six separately assessed Bigster automatic configurations. There are 25 unique missing technical slots and 10 unique missing equipment slots. All seven ranked cennik/configurator source groups are exhausted; zero are eligible for repeat import. No master data changed.
+
+The next source-backed package is `sandero_brochure_gap_closure_20261212_001`. Reuse the hash-verified 21-page Sandero brochure `src_pl_sandero_brochure_20260202`; target only pages 7, 13, 14 and 18 for the four source-linked Eco-G 120 Expression/Journey configurations. Expected direct gaps include standard YouClip mounts, Media Display speaker/USB counts, centre-console variants, LPG tyre-repair kit and Journey wheel finish. Do not import optional Media Nav speaker counts or optional accessory YouClip points. Keep steering-wheel material, roof-rail height, drive type and key-count ambiguity deferred. Do not repeat the exhausted cennik/configurator searches.
+
+PR #1047 requires the approved Baseline Repair workflow with `pr_number=1047` to refresh generated documentation and dispatch the six required checks. Merge only after all six checks pass on the exact final head and the branch is zero commits behind main. Automatic merge is authorized; do not change branch protection.
