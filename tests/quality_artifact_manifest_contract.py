@@ -34,6 +34,15 @@ class QualityArtifactManifestContractTests(unittest.TestCase):
                 sort_keys=True,
             ) + "\n"
 
+            with self.assertRaisesRegex(
+                manifest.ManifestError,
+                "manifest output cannot be included",
+            ):
+                manifest.build_manifest(
+                    [text_file, output],
+                    output,
+                )
+
             self.assertEqual(payload["version"], 1)
             self.assertEqual(payload["hash_algorithm"], "sha256")
             self.assertEqual(payload["file_count"], 2)
