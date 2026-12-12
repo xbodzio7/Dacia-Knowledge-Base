@@ -35,6 +35,18 @@
       "depends_on_paths": []
     },
     {
+      "report_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
+      "json_path": "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.json",
+      "markdown_path": "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.md",
+      "depends_on": [
+        "duster_mini_speaker_count_import_20261211_001"
+      ],
+      "depends_on_paths": [
+        "data/reporting/duster_mildhybrid130_4x4_completeness.json",
+        "data/reporting/duster_hybridg150_4x4_completeness.json"
+      ]
+    },
+    {
       "report_id": "duster_mini_speaker_count_import_20261211_001",
       "json_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
       "markdown_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.md",
