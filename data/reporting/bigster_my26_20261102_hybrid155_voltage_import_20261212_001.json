@@ -57,7 +57,7 @@
     "report_id": "bigster_my26_20261102_hybrid155_voltage_import_20261212_001",
     "generated_at": "2026-12-12T00:41:00+01:00",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
-    "base_commit_sha": "b9d2780a1925279467aad08d6b804d62ce99d7c2",
+    "base_commit_sha": "29ab6f46d1286fb732b66c5cefdfa4c431b1e09a",
     "input_files": [
       {
         "git_blob_sha": "b1085c3509fe39299cf1a518a48c512d3b8e8d04",
@@ -95,6 +95,8 @@
         "path": "data/reporting/bigster_hybrid155_4x2_automatic_completeness.json",
         "purpose": "Existing completeness scope declaring the hybrid_system_voltage slot for the exact three configurations."
       }
-    ]
+    ],
+    "scope": "Import the official Polish Bigster MY26 2026-11-02 cennik page-6 Hybrid 155 system-voltage cell (280 V) for the exact Expression, Extreme and Journey 4x2 configurations; preserve earlier dated observations.",
+    "status": "current"
   }
 }

@@ -1,8 +1,8 @@
 # Sandero / Sandero Stepway — historia cen katalogowych MY26
 
 Report ID: sandero_stepway_catalogue_price_history_2026
-Generated: 2026-11-29T15:00:00Z
-Analysed commit: 53ef9c776fa366fe2353c268bc13783fc31b2d49
+Generated: 2026-12-12T00:41:00+01:00
+Analysed commit: 29ab6f46d1286fb732b66c5cefdfa4c431b1e09a
 Status: current
 Scope: Official Polish MY26 catalogue gross prices for 19 exact Sandero and Sandero Stepway configurations, comparing the complete 2026-08-11 baseline with the 2026-11-02 cennik; promotions, financing, leasing, accessories and dealer offers are excluded.
 Review note: The newly added Stepway folded-mirror semantic snapshot is not a catalogue-price source and does not change any Sandero or Sandero Stepway price event. The Sandero 2026-08-11 and 2026-11-02 source registrations remain unchanged; their dates, market, active status, PDF SHA-256 values and references were checked field by field. The configuration price rows and dated price evidence are unaffected by this semantic-only source registration.

@@ -14,11 +14,7 @@
       "markdown_path": "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.md",
       "depends_on": [],
       "depends_on_paths": [
-        "data/imports/configuration_values/bigster-page6-hybrid155-system-voltage-20261102.json",
-        "data/master/configuration_attribute_values.csv",
-        "data/master/source_configurations.csv",
-        "data/master/sources.csv",
-        "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf"
+        "data/reporting/bigster_hybrid155_4x2_automatic_completeness.json"
       ]
     },
     {

@@ -1,9 +1,9 @@
 # Duster Mini 4×4 multimedia import — 2026-12-11
 
 Report ID: duster_mini_speaker_count_import_20261211_001
-Generated: 2026-12-11T18:05:00+01:00
-Analysed commit: e648316e6e06551dcbbea8095988df3515388b0e
-Status: current — awaiting generated baseline repair and final required checks.
+Generated: 2026-12-12T00:41:00+01:00
+Analysed commit: 29ab6f46d1286fb732b66c5cefdfa4c431b1e09a
+Status: current
 Scope: Duster Mini 4×4 multimedia observations and availability from printed brochure pages 15–17 across six configurations.
 
 ## Package identity
