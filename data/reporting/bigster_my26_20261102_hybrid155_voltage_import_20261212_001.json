@@ -72,8 +72,8 @@
         "purpose": "Exact three-configuration import contract for the Hybrid 155 voltage cell."
       },
       {
-        "git_blob_sha": "b6c5e4a8dfcee755e83300ef4d0153dedc07932c",
-        "sha256": "e3e60de3c971c3e29bf257ebbb641fb545dfe309c3a4acbdb1fe2a4620c1dd20",
+        "git_blob_sha": "e2c675e2792cba27f9c62eb94ef0bb7b9ebc284e",
+        "sha256": "4e01bb6e614b6752a878b7d9c9d36425066b72cadef306ee418ac6288f6fd906",
         "path": "data/master/configuration_attribute_values.csv",
         "purpose": "Three newly added source-dated Hybrid 155 voltage observations."
       },
@@ -97,6 +97,7 @@
       }
     ],
     "scope": "Import the official Polish Bigster MY26 2026-11-02 cennik page-6 Hybrid 155 system-voltage cell (280 V) for the exact Expression, Extreme and Journey 4x2 configurations; preserve earlier dated observations.",
-    "status": "current"
+    "status": "current",
+    "revalidation_note": "Revalidated on the Sandero hatchback brochure PR #1049 after twelve Sandero hatchback scalar observations were appended. This report's Bigster/Duster/Stepway configurations, source evidence and conclusions are unchanged; only the shared configuration_attribute_values.csv input fingerprint was refreshed. The appended rows are exclusively Sandero hatchback and do not overlap this report's model/configuration scope."
   }
 }
