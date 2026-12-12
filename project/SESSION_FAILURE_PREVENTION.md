@@ -4,7 +4,7 @@
 **Introduced:** 2026-11-30  
 **Scope:** every AI continuation, GitHub operation, generated report, release review and user-interface audit.
 
-This document converts recurring session-level failure modes into checks that must be performed before making claims or publishing changes. It supplements (and does not replace) `START_HERE.md`, `SESSION_CONTINUITY.md`, `AUTONOMOUS_MAINTAINER.md`, `QUALITY_AND_SOURCE_VALIDATION_PROTOCOL.md` and `GENERATED_ARTIFACT_FRESHNESS_GUARDRAILS.md`.
+This document converts recurring session-level failure modes into checks that must be performed before making claims or publishing changes. It supplements (and does not replace) `START_HERE.md`, `SESSION_CONTINUITY.md`, `AUTONOMOUS_MAINTAINER.md`, `QUALITY_AND_SOURCE_VALIDATION_PROTOCOL.md` and `GENERATED_ARTIFACT_FRESHNESS_GUARDRAILS.md`. Apply `project/RELIABILITY_AND_THROUGHPUT_GUARDS.md` as the implementation register for evidence-ledger, import, artifact, no-repeat, file-mode and throughput controls.
 
 ## 1. Evidence before status claims
 
