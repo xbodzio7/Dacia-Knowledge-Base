@@ -196,11 +196,7 @@
         "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208"
       ],
       "depends_on_paths": [
-        "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
-        "data/reporting/official_dacia_pdf_candidate_ledger.json",
-        "project/source-audit/sandero-brochure-20260202-audit.md",
-        "data/reporting/sandero_equipment_page18_unresolved_review_chunk1.md",
-        "data/reporting/sandero_equipment_page19_unresolved_review_chunk2.md"
+        "data/reporting/official_dacia_pdf_candidate_ledger.json"
       ]
     },
     {
