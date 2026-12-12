@@ -36,15 +36,15 @@
 
 ## Current package
 
-**Sandero Official Brochure Residual Gap Closure** — `active`
+**Portfolio Missing-Data Backlog Refresh After Duster Mini Import** — `complete`
 
-Use the already registered and hash-verified 21-page Sandero brochure to add exact missing observations for source-linked Eco-G 120 Expression/Journey configurations. Target pages 7, 13, 14 and 18; preserve optional-package boundaries and avoid repeating previously reviewed cennik/configurator pages.
+Regenerate the portfolio missing-data backlog after Duster Mini import and semantic slot identity correction; reconcile scoped, unscoped and separately assessed configurations without reopening exhausted source groups.
 
 ## Next package
 
-**Shared Source Evidence Ledger Schema and Validator** — `planned`
+**Sandero Official Brochure Residual Gap Closure** — `planned`
 
-Implement a shared schema and validator for accepted source evidence, including a one-to-one accepted-evidence-to-import-row bijection across DKB import packages. Reuse existing candidate ledgers and package evidence records rather than creating parallel extraction inventories.
+Use the already registered and hash-verified 21-page Sandero brochure to add exact missing observations for source-linked Eco-G 120 Expression/Journey configurations. Target pages 7, 13, 14 and 18; preserve optional-package boundaries and avoid repeating previously reviewed cennik/configurator pages.
 
 ## Autonomy
 
