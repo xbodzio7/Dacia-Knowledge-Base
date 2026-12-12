@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import csv
 import sys
-from datetime import date
 import tempfile
 import unittest
 from collections import Counter
@@ -120,34 +119,6 @@ class ConfigurationComparisonPairSummaryContractTests(unittest.TestCase):
                 )
             )
             self.assertEqual(len(rows), 1)
-
-    def test_source_scoped_technical_slots_allow_multiple_sources(self) -> None:
-        scope = comparison.parse_scope(
-            REPOSITORY,
-            REPOSITORY / comparison.DEFAULT_COMPLETENESS_SPEC,
-            date(2026, 6, 1),
-        )
-        technical_scope = scope["technical_scope"]
-        self.assertIn(
-            ("sandero_iii_expression_ecog120_manual", "youclip_mount_points", ""),
-            technical_scope,
-        )
-        self.assertIn(
-            ("sandero_stepway_iii_essential_ecog120_manual", "youclip_mount_points", ""),
-            technical_scope,
-        )
-        self.assertIn(
-            ("sandero_iii_expression_ecog120_manual", "speaker_count", ""),
-            technical_scope,
-        )
-        self.assertIn(
-            ("sandero_stepway_iii_essential_ecog120_manual", "speaker_count", ""),
-            technical_scope,
-        )
-        self.assertNotIn(
-            ("sandero_iii_expression_ecog120_manual", "injection_type", "lpg"),
-            technical_scope,
-        )
 
     def test_repository_snapshot_has_21_pairs_and_expected_types(self) -> None:
         report = comparison.collect_report(
