@@ -304,20 +304,35 @@ def _validate_next_sources(package: Mapping[str, Any], repository: Path) -> None
 
 
 def _model_tokens(value: Any) -> set[str]:
-    """Extract conservative Dacia model-family tokens from report metadata."""
+    """Extract conservative model/body-style tokens from report metadata.
+
+    Sandero hatchback and Sandero Stepway are separate source/configuration
+    families. Prefer the longer Stepway token so a Stepway report cannot create
+    a false generic-Sandero overlap.
+    """
     tokens: set[str] = set()
-    model_names = {"bigster", "duster", "jogger", "sandero", "spring", "striker"}
+    model_names = {"bigster", "duster", "jogger", "sandero", "sandero-stepway", "spring", "striker"}
+
+    def add_text(text: str) -> None:
+        normalized = text.lower().replace("_", "-")
+        if "sandero-stepway" in normalized:
+            tokens.add("sandero-stepway")
+            normalized = normalized.replace("sandero-stepway", "")
+        tokens.update(
+            name for name in model_names - {"sandero-stepway", "sandero"}
+            if name in normalized
+        )
+        if "sandero" in normalized:
+            tokens.add("sandero")
+
     if isinstance(value, dict):
         for key, item in value.items():
             if key in {"model_code", "model", "model_family"} and isinstance(item, str):
-                normalized = item.lower().replace("_", "-")
-                tokens.update(name for name in model_names if name in normalized)
+                add_text(item)
             elif key == "configurations" and isinstance(item, list):
                 for config in item:
                     if isinstance(config, str):
-                        prefix = config.lower().split("_", 1)[0]
-                        if prefix in model_names:
-                            tokens.add(prefix)
+                        add_text(config)
             else:
                 tokens.update(_model_tokens(item))
     elif isinstance(value, list):
@@ -329,8 +344,14 @@ def _model_tokens(value: Any) -> set[str]:
 def _package_model_tokens(package: Mapping[str, Any]) -> set[str]:
     tokens: set[str] = set()
     for path in package.get("source_paths", []) if isinstance(package.get("source_paths"), list) else []:
-        stem = Path(path).stem.lower().replace("-", "_")
-        tokens.update(name for name in {"bigster", "duster", "jogger", "sandero", "spring", "striker"} if name in stem)
+        stem = Path(path).stem.lower().replace("-", "_").replace(" ", "_")
+        if "sandero_stepway" in stem:
+            tokens.add("sandero-stepway")
+            stem = stem.replace("sandero_stepway", "")
+        tokens.update(
+            name for name in {"bigster", "duster", "jogger", "sandero", "spring", "striker"}
+            if name in stem
+        )
     return tokens
 
 
@@ -727,7 +748,15 @@ def validate_transition(
 
 
 def self_test() -> int:
-    """Exercise completed-report detection and exact PR-bound closeout evidence."""
+    """Exercise lifecycle evidence and distinct Dacia model/body-style tokens."""
+    if _model_tokens({"model_code": "sandero_iii"}) != {"sandero"}:
+        raise TransitionError("Sandero hatchback model token self-test failed")
+    if _model_tokens({"model_code": "sandero_stepway_iii"}) != {"sandero-stepway"}:
+        raise TransitionError("Sandero Stepway model token self-test failed")
+    if _package_model_tokens({"source_paths": ["PDF/Broszury/DACIA SANDERO broszura 20260202.pdf"]}) != {"sandero"}:
+        raise TransitionError("Sandero hatchback source-path token self-test failed")
+    if _package_model_tokens({"source_paths": ["PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf"]}) != {"sandero-stepway"}:
+        raise TransitionError("Sandero Stepway source-path token self-test failed")
     with tempfile.TemporaryDirectory(prefix="dkb-state-transition-") as temporary:
         repository = Path(temporary)
         _git(repository, "init", "-b", "main")

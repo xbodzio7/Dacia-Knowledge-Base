@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "report_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
+  "package_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
+  "status": "complete",
+  "generated_on": "2026-12-12",
+  "title": "Portfolio missing-data backlog refresh after Duster Mini multimedia import",
+  "analysis_run": {
+    "workflow_run_id": 48975876954,
+    "base_commit_sha": "155753ce02f4e0fd9ed411cadb97b22a03b4eeb2",
+    "diagnostic_artifact_id": 16617601075,
+    "diagnostic_artifact_name": "dkb-source-gap-diagnostics",
+    "build_artifact_id": 16618070436,
+    "analysis_json_sha256": "5c9964db5d517776ffb4be8c0602ea09390ce3e18861334ed7611a1604c13821",
+    "analysis_markdown_sha256": "71c1be4262ea53c09a5276ebb8e3bb8b9cd3941849dad9bd45f49a86f72354e5",
+    "analysis_metadata_sha256": "b365bd640a0cb5b840bc61326961e5e1689d4184977923b20f38edf508497698",
+    "metadata_base_commit_sha": "155753ce02f4e0fd9ed411cadb97b22a03b4eeb2"
+  },
+  "summary": {
+    "portfolio_active_configuration_count": 105,
+    "excluded_active_configuration_count": 6,
+    "unscoped_active_configuration_count": 4,
+    "unique_scoped_configuration_count": 95,
+    "unique_missing_technical_slot_count": 25,
+    "unique_missing_equipment_slot_count": 10,
+    "active_configuration_count": 95,
+    "completeness_scope_count": 25,
+    "scoped_configuration_count": 102,
+    "missing_technical_count": 27,
+    "missing_equipment_count": 12,
+    "classified_not_applicable_count": 0,
+    "candidate_count": 7,
+    "exhausted_source_candidate_count": 7,
+    "eligible_candidate_count": 0,
+    "separately_assessed_configuration_count": 10,
+    "portfolio_scope_assessment_count": 2
+  },
+  "unscoped_configurations": [
+    "sandero_iii_expression_hybrid155_automatic",
+    "sandero_iii_journey_hybrid155_automatic",
+    "sandero_stepway_iii_expression_hybrid155_automatic",
+    "sandero_stepway_iii_extreme_hybrid155_automatic"
+  ],
+  "separately_excluded_bigster_configurations": [
+    "bigster_expression_mildhybridg140_4x2_automatic",
+    "bigster_expression_tribrid150_4x4_automatic",
+    "bigster_extreme_mildhybridg140_4x2_automatic",
+    "bigster_extreme_tribrid150_4x4_automatic",
+    "bigster_journey_mildhybridg140_4x2_automatic",
+    "bigster_journey_tribrid150_4x4_automatic"
+  ],
+  "exhausted_source_candidates": [
+    {
+      "source_code": "src_pl_sandero_official_web_configurations_20260723",
+      "configurations": 2,
+      "missing_technical": 6,
+      "missing_equipment": 8,
+      "weighted_impact": 26,
+      "review_path": "data/reporting/sandero_official_web_source_gap_review.json"
+    },
+    {
+      "source_code": "src_pl_sandero_journey_ecog120_mt_20260626",
+      "configurations": 2,
+      "missing_technical": 8,
+      "missing_equipment": 0,
+      "weighted_impact": 24,
+      "review_path": "data/reporting/sandero_journey_source_gap_review.json"
+    },
+    {
+      "source_code": "src_pl_sandero_expression_ecog120_mt_20260626",
+      "configurations": 2,
+      "missing_technical": 7,
+      "missing_equipment": 0,
+      "weighted_impact": 21,
+      "review_path": "data/reporting/sandero_expression_source_gap_review.json"
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
+      "configurations": 2,
+      "missing_technical": 2,
+      "missing_equipment": 2,
+      "weighted_impact": 8,
+      "review_path": "data/reporting/sandero_stepway_extreme_auto_source_gap_review.json"
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
+      "configurations": 2,
+      "missing_technical": 2,
+      "missing_equipment": 0,
+      "weighted_impact": 6,
+      "review_path": "data/reporting/sandero_stepway_extreme_source_gap_review.json"
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
+      "configurations": 2,
+      "missing_technical": 1,
+      "missing_equipment": 2,
+      "weighted_impact": 5,
+      "review_path": "data/reporting/sandero_stepway_expression_auto_source_gap_review.json"
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
+      "configurations": 2,
+      "missing_technical": 1,
+      "missing_equipment": 0,
+      "weighted_impact": 3,
+      "review_path": "data/reporting/sandero_stepway_expression_source_gap_review.json"
+    }
+  ],
+  "portfolio_assessments": [
+    {
+      "assessment_id": "sandero_hybrid155_empty_scope",
+      "status": "scope_placeholder_without_expected_slots",
+      "scope_file": "data/reporting/sandero_hybrid155_automatic_completeness.json",
+      "configuration_count": 4,
+      "expected_technical_slots": 0,
+      "expected_equipment_attributes": 0,
+      "disposition": "Observed values and availability rows are retained; missing counts remain undefined until exact expected-slot lists are authored from applicable official sources."
+    },
+    {
+      "assessment_id": "bigster_20261001_automatic_exclusions",
+      "status": "separate_review_only",
+      "scope_files": [
+        "data/reporting/bigster_mildhybridg140_4x2_automatic_completeness.json",
+        "data/reporting/bigster_tribrid150_4x4_automatic_completeness.json"
+      ],
+      "configuration_count": 6,
+      "expected_equipment_attributes_per_configuration": 94,
+      "source_matched_equipment_attributes_per_configuration": 94,
+      "unresolved_issue": "HDC remains Do sprawdzenia; preserve all six existing configuration-level values without Boolean or powertrain inference."
+    }
+  ],
+  "decision": {
+    "source_gap_queue": "exhausted",
+    "automatic_imports_from_exhausted_groups": 0,
+    "repeat_searches_authorized": false,
+    "next_package": {
+      "package_id": "sandero_brochure_gap_closure_20261212_001",
+      "kind": "source_brochure_data_import",
+      "name": "Sandero Official Brochure Residual Gap Closure",
+      "status": "planned",
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "goal": "Use the already registered and archived 21-page Sandero brochure to add only exact missing observations for the four source-linked Eco-G 120 Expression/Journey configurations; target pages 7, 13, 14 and 18, preserve optional-package boundaries, and do not reprocess previously reviewed cennik/configurator pages."
+    }
+  }
+}

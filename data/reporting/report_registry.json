@@ -35,6 +35,56 @@
       "depends_on_paths": []
     },
     {
+      "report_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
+      "json_path": "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.json",
+      "markdown_path": "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.md",
+      "depends_on": [
+        "bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001",
+        "duster_mini_speaker_count_import_20261211_001",
+        "existing_configuration_missing_data_analysis",
+        "sandero_expression_source_gap_review",
+        "sandero_journey_source_gap_review"
+      ],
+      "depends_on_paths": [
+        "data/reporting/bigster_hybrid155_4x2_automatic_completeness.json",
+        "data/reporting/bigster_hybridg150_4x4_automatic_completeness.json",
+        "data/reporting/bigster_mildhybrid140_4x2_manual_completeness.json",
+        "data/reporting/bigster_mildhybridg140_4x2_automatic_completeness.json",
+        "data/reporting/bigster_mildhybridg140_4x2_manual_completeness.json",
+        "data/reporting/bigster_tribrid150_4x4_automatic_completeness.json",
+        "data/reporting/configuration_completeness.json",
+        "data/reporting/duster_ecog100_completeness.json",
+        "data/reporting/duster_ecog120_automatic_completeness.json",
+        "data/reporting/duster_ecog120_completeness.json",
+        "data/reporting/duster_hybrid140_completeness.json",
+        "data/reporting/duster_hybrid155_completeness.json",
+        "data/reporting/duster_hybridg150_4x4_completeness.json",
+        "data/reporting/duster_mildhybrid130_4x2_completeness.json",
+        "data/reporting/duster_mildhybrid130_4x4_completeness.json",
+        "data/reporting/duster_mildhybrid140_4x2_completeness.json",
+        "data/reporting/jogger_ecog120_automatic_completeness.json",
+        "data/reporting/jogger_ecog120_manual_completeness.json",
+        "data/reporting/jogger_hybrid155_automatic_completeness.json",
+        "data/reporting/jogger_tce110_manual_completeness.json",
+        "data/reporting/sandero_ecog120_automatic_completeness.json",
+        "data/reporting/sandero_ecog120_manual_completeness.json",
+        "data/reporting/sandero_hybrid155_automatic_completeness.json",
+        "data/reporting/sandero_official_web_source_gap_review.json",
+        "data/reporting/sandero_stepway_ecog120_automatic_completeness.json",
+        "data/reporting/sandero_stepway_essential_source_gap_review.json",
+        "data/reporting/sandero_stepway_expression_auto_source_gap_review.json",
+        "data/reporting/sandero_stepway_expression_source_gap_review.json",
+        "data/reporting/sandero_stepway_extreme_auto_source_gap_review.json",
+        "data/reporting/sandero_stepway_extreme_source_gap_review.json",
+        "data/reporting/sandero_tce100_stepway_tce110_manual_completeness.json",
+        "data/reporting/sandero_tce_catalog_source_gap_review.json",
+        "data/reporting/spring_electric100_automatic_completeness.json",
+        "data/reporting/spring_electric70_automatic_completeness.json",
+        "data/reporting/striker_my26_catalogue_completeness.json"
+      ],
+      "metadata_path": "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.metadata.json"
+    },
+    {
       "report_id": "duster_mini_speaker_count_import_20261211_001",
       "json_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
       "markdown_path": "data/reporting/duster_mini_speaker_count_import_20261211_001.md",
@@ -58,12 +108,21 @@
       "json_path": "data/reporting/existing_configuration_missing_data_analysis.json",
       "markdown_path": "data/reporting/existing_configuration_missing_data_analysis.md",
       "depends_on": [
-        "bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001"
+        "bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001",
+        "sandero_expression_source_gap_review",
+        "sandero_journey_source_gap_review"
       ],
-      "depends_on_paths": [],
+      "depends_on_paths": [
+        "data/reporting/sandero_official_web_source_gap_review.json",
+        "data/reporting/sandero_stepway_essential_source_gap_review.json",
+        "data/reporting/sandero_stepway_expression_auto_source_gap_review.json",
+        "data/reporting/sandero_stepway_expression_source_gap_review.json",
+        "data/reporting/sandero_stepway_extreme_auto_source_gap_review.json",
+        "data/reporting/sandero_stepway_extreme_source_gap_review.json",
+        "data/reporting/sandero_tce_catalog_source_gap_review.json"
+      ],
       "depends_on_globs": [
-        "data/reporting/*_completeness.json",
-        "data/reporting/*_source_gap_review.json"
+        "data/reporting/*_completeness.json"
       ],
       "metadata_path": "data/reporting/existing_configuration_missing_data_analysis.metadata.json"
     },
@@ -125,6 +184,26 @@
         "data/reporting/sandero_stepway_price_my26_20261102_reconciliation.json",
         "data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.json"
       ]
+    },
+    {
+      "report_id": "sandero_expression_source_gap_review",
+      "json_path": "data/reporting/sandero_expression_source_gap_review.json",
+      "markdown_path": "data/reporting/sandero_expression_source_gap_review.md",
+      "depends_on": [],
+      "depends_on_paths": [
+        "PDF/Cenniki/NOWE SANDERO expression Eco-G 120 f.pdf"
+      ],
+      "legacy": true
+    },
+    {
+      "report_id": "sandero_journey_source_gap_review",
+      "json_path": "data/reporting/sandero_journey_source_gap_review.json",
+      "markdown_path": "data/reporting/sandero_journey_source_gap_review.md",
+      "depends_on": [],
+      "depends_on_paths": [
+        "PDF/Cenniki/NOWE SANDERO journey Eco-G 120 f.pdf"
+      ],
+      "legacy": true
     },
     {
       "report_id": "sandero_my26_20261102_ecog120_injection_lpg_semantics_review_20261119_001",
