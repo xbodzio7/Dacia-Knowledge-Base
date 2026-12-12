@@ -1,7 +1,7 @@
 # Sandero hatchback brochure residual gap closure — YouClip and Media Display
 
 Report ID: sandero_brochure_gap_closure_20261212_001
-Generated: 2026-12-12T22:47:17.460Z
+Generated: 2026-12-12T22:50:01.713Z
 Analysed commit: fcd61a73cd0290d8b1ce8eebb5c7f4762b302f12
 Status: current
 Scope: Twelve source-backed scalar observations for YouClip and standard Media Display across four source-linked Sandero hatchback Eco-G 120 Expression/Journey configurations.
@@ -43,6 +43,7 @@ The archived candidate ledger records the exact candidate IDs for every accepted
 - The brochure remains `partial_review`; this package does not claim full-document assimilation.
 
 ## Completeness scope synchronization
+- The global source-scoped `configuration_completeness.json` now declares the three slots specifically for `src_pl_sandero_brochure_20260202`, allowing the registered brochure source for both manual hatchback configurations without broadening unrelated source scopes.
 
 - The manual Eco-G 120 completeness scope already declared the three technical slots. Six obsolete `not_stated` decisions for manual Expression/Journey were removed from the active gap-evidence set because the new brochure-backed master rows now satisfy them. The original dated cennik gap-review reports remain the historical record.
 - The automatic Eco-G 120 completeness scope now declares `speaker_count`, `usb_ports_count` and `youclip_mount_points` for its two linked Expression/Journey configurations. The automatic gap-evidence file had no decisions for these slots.
