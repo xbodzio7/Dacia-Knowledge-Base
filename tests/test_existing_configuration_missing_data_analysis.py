@@ -141,6 +141,30 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
                         ),
                     )
 
+    def test_gear_specific_observations_satisfy_one_semantic_slot(self) -> None:
+        missing = {
+            (item["configuration_code"], slot["attribute_code"], slot["fuel_type_code"])
+            for item in self.payload["configurations"]
+            for slot in item["missing_technical_slots"]
+        }
+        expected_covered = {
+            ("sandero_iii_expression_ecog120_automatic", "elasticity_80_120", "lpg"),
+            ("sandero_iii_expression_ecog120_automatic", "elasticity_80_120", "petrol"),
+            ("sandero_iii_journey_ecog120_automatic", "elasticity_80_120", "lpg"),
+            ("sandero_iii_journey_ecog120_automatic", "elasticity_80_120", "petrol"),
+            ("sandero_stepway_iii_expression_ecog120_automatic", "elasticity_80_120", "lpg"),
+            ("sandero_stepway_iii_expression_ecog120_automatic", "elasticity_80_120", "petrol"),
+            ("sandero_stepway_iii_extreme_ecog120_automatic", "elasticity_80_120", "lpg"),
+            ("sandero_stepway_iii_extreme_ecog120_automatic", "elasticity_80_120", "petrol"),
+            ("sandero_iii_essential_tce100_manual", "elasticity_80_120", "petrol"),
+            ("sandero_iii_expression_tce100_manual", "elasticity_80_120", "petrol"),
+            ("sandero_iii_journey_tce100_manual", "elasticity_80_120", "petrol"),
+            ("sandero_stepway_iii_essential_tce110_manual", "elasticity_80_120", "petrol"),
+            ("sandero_stepway_iii_expression_tce110_manual", "elasticity_80_120", "petrol"),
+            ("sandero_stepway_iii_extreme_tce110_manual", "elasticity_80_120", "petrol"),
+        }
+        self.assertTrue(expected_covered.isdisjoint(missing))
+
     def test_not_applicable_slots_are_not_reported_missing(self) -> None:
         for item in self.payload["configurations"]:
             self.assertGreaterEqual(item["classified_not_applicable"], 0)
@@ -148,7 +172,6 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
                 (
                     slot["attribute_code"],
                     slot["fuel_type_code"],
-                    slot["gear_number"],
                 )
                 for slot in item["missing_technical_slots"]
             }
@@ -190,7 +213,6 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
                     item["configuration_code"],
                     slot["attribute_code"],
                     slot["fuel_type_code"],
-                    slot["gear_number"],
                 )
                 for item in current["configurations"]
                 for slot in item["missing_technical_slots"]
