@@ -128,6 +128,12 @@
           "overlap_basis": "Sandero model overlap is expected because the reviewed completeness analysis spans multiple Dacia model families and includes the four Sandero Eco-G 120 Expression/Journey configurations; it is a portfolio-wide gap inventory, not a review of this brochure's individual equipment cells.",
           "excluded_scope": "The existing analysis remains the authoritative inventory of previously reviewed cennik/configurator gaps and its resolved or source-exhausted findings are not reopened; no existing master observations are replaced.",
           "residual_scope": "This package is limited to direct evidence from the separate 2026-02-02 Sandero hatchback brochure for standard YouClip mount count and the Media Display speaker/USB matrix, with source-date provenance and strict separation from optional Media Nav and accessories."
+        },
+        {
+          "report_id": "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
+          "overlap_basis": "This Stepway reconciliation report has a genuine narrow overlap because its downstream_scope_updates explicitly declare the speaker_count, usb_ports_count and youclip_mount_points slots in the two Sandero hatchback completeness scopes; its actual 15 scalar imports, however, are limited to five Stepway configurations.",
+          "excluded_scope": "All 15 Stepway observations (IDs 9000–9014), the five Stepway configurations and the Stepway-specific page decisions remain closed and are not copied. The downstream Sandero scope declarations establish expected slots only; they do not establish that the hatchback values were imported or that Stepway observations apply to hatchback configurations.",
+          "residual_scope": "This package uses only the separate src_pl_sandero_brochure_20260202 hatchback source and its exact Expression/Journey configuration links to resolve the hatchback YouClip count and Media Display speaker/USB values. No Stepway observation or configuration mapping is transferred."
         }
       ]
     }
