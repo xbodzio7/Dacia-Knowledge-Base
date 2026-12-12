@@ -135,8 +135,8 @@
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
-        "git_blob_sha": "b6c5e4a8dfcee755e83300ef4d0153dedc07932c",
-        "sha256": "e3e60de3c971c3e29bf257ebbb641fb545dfe309c3a4acbdb1fe2a4620c1dd20",
+        "git_blob_sha": "e2c675e2792cba27f9c62eb94ef0bb7b9ebc284e",
+        "sha256": "4e01bb6e614b6752a878b7d9c9d36425066b72cadef306ee418ac6288f6fd906",
         "purpose": "Five new observations and existing 1784/2012 mm values."
       },
       {
@@ -154,7 +154,7 @@
     ],
     "scope": "Resolve Stepway brochure page-20 DIM-004 mirror-state semantics and append five exact folded-mirror width observations.",
     "status": "current",
-    "revalidation_note": "Revalidated on PR #1044 after three Bigster Hybrid 155 voltage observations and three exact source links were appended. Stepway folded-mirror evidence and conclusions are unchanged; shared master-input fingerprints are refreshed to the current PR head."
+    "revalidation_note": "Revalidated on the Sandero hatchback brochure PR #1049 after twelve Sandero hatchback scalar observations were appended. This report's Bigster/Duster/Stepway configurations, source evidence and conclusions are unchanged; only the shared configuration_attribute_values.csv input fingerprint was refreshed. The appended rows are exclusively Sandero hatchback and do not overlap this report's model/configuration scope."
   },
   "findings": [
     {
