@@ -212,7 +212,18 @@ def validate_report(repository: Path, report_path: Path) -> dict[str, int | str]
             raise EvidenceLedgerError(f"evidence configuration differs from import row: {import_code}")
         if str(evidence["value"]) != expected["value"]:
             raise EvidenceLedgerError(f"evidence value differs from import row: {import_code}")
-        if not _normalise_text(expected["source_text"]) in _normalise_text(evidence["exact_source_text"]):
+        matching_spec_rows = [
+            row for row in spec.rows
+            if row.configuration_code == evidence["configuration_code"]
+            and row.source_code == evidence["source_code"]
+            and row.value == str(evidence["value"])
+        ]
+        if len(matching_spec_rows) != 1:
+            raise EvidenceLedgerError(f"evidence does not map to exactly one declarative spec row: {import_code}")
+        if evidence["unit"] != spec.unit:
+            raise EvidenceLedgerError(f"evidence unit differs from import spec: {import_code}")
+        source_excerpt = matching_spec_rows[0].source_text
+        if _normalise_text(source_excerpt) not in _normalise_text(evidence["exact_source_text"]):
             raise EvidenceLedgerError(f"import source excerpt is not anchored in accepted evidence: {import_code}")
         if evidence["master_record_id"] != int(expected["id"]):
             raise EvidenceLedgerError(f"evidence master ID differs from canonical import row: {import_code}")
