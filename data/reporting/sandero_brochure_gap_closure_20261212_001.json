@@ -813,14 +813,14 @@
       },
       {
         "path": "data/imports/configuration_values/sandero-page14-speaker-count-20260202.json",
-        "git_blob_sha": "4ffe35c85ab43c2efeb613b9777fcce76d6a5828",
-        "sha256": "97b2f62a7a383eb1230c89c2059852cd87bedf96269b2115e2e2bbce16659ad4",
+        "git_blob_sha": "b4919bb6f300bce6fc751ec25d5fbbdf737ffc65",
+        "sha256": "bf41493aba7d2c0f6fa9b5b14499d9e6aa359f5d7f28f3c4795c8e1b6d2627c2",
         "purpose": "Declarative Journey speaker-count inheritance spec; two exact configuration rows."
       },
       {
         "path": "data/imports/configuration_values/sandero-page14-usb-ports-count-20260202.json",
-        "git_blob_sha": "645c4fe88587037676a27a7b0a1b9060aa3154ae",
-        "sha256": "f59a02f0340d8de2f62bacce0891c7d35817494361883ba5ac408736f9bf6c71",
+        "git_blob_sha": "3d1118ab0f278c6f5b8be0acd39379a7dce46211",
+        "sha256": "73f251c1f25b294484608ff1aa03bd7561151c727573a4b3326c1acf4a04b7bb",
         "purpose": "Declarative Journey front Media Display USB-C inheritance spec; two exact configuration rows."
       },
       {
