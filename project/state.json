@@ -27,117 +27,26 @@
     "attribute_categories": 30
   },
   "current_package": {
-    "package_id": "sandero_brochure_gap_closure_20261212_001",
-    "kind": "source_brochure_data_import",
-    "name": "Sandero Official Brochure Residual Gap Closure",
-    "status": "complete",
-    "goal": "Use the already registered and hash-verified 21-page Sandero brochure to add exact missing observations for source-linked Eco-G 120 Expression/Journey configurations. Target pages 7, 13, 14 and 18; preserve optional-package boundaries and avoid repeating previously reviewed cennik/configurator pages.",
-    "source_code": "src_pl_sandero_brochure_20260202",
-    "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
-    "master_data_changed": true,
-    "source_paths": [
-      "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf"
-    ],
-    "selection_evidence": {
-      "reviewed_report_ids": [
-        "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
-        "existing_configuration_missing_data_analysis",
-        "sandero_expression_source_gap_review",
-        "sandero_journey_source_gap_review",
-        "sandero_my26_20261102_ecog120_injection_lpg_semantics_review_20261119_001",
-        "sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001",
-        "sandero_stepway_full_brochure_inventory_review_20261126",
-        "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208"
-      ],
-      "reviewed_evidence_paths": [
-        "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
-        "data/master/attributes.csv",
-        "data/master/configuration_attribute_availability.csv",
-        "data/master/configuration_attribute_values.csv",
-        "data/master/configurations.csv",
-        "data/master/source_configurations.csv",
-        "data/master/sources.csv",
-        "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.json",
-        "data/reporting/existing_configuration_missing_data_analysis.json",
-        "data/reporting/sandero_equipment_page18_ambiguity_review.json",
-        "data/reporting/sandero_equipment_page18_ambiguity_review.md",
-        "data/reporting/sandero_equipment_page18_unresolved_review_chunk1.json",
-        "data/reporting/sandero_equipment_page18_unresolved_review_chunk1.md",
-        "data/reporting/sandero_equipment_page18_unresolved_review_chunk2.json",
-        "data/reporting/sandero_equipment_page18_unresolved_review_chunk2.md",
-        "data/reporting/sandero_equipment_page19_ambiguity_review.json",
-        "data/reporting/sandero_equipment_page19_ambiguity_review.md",
-        "data/reporting/sandero_equipment_page19_unresolved_review_chunk1.json",
-        "data/reporting/sandero_equipment_page19_unresolved_review_chunk1.md",
-        "data/reporting/sandero_equipment_page19_unresolved_review_chunk2.json",
-        "data/reporting/sandero_equipment_page19_unresolved_review_chunk2.md",
-        "data/reporting/sandero_expression_source_gap_review.json",
-        "data/reporting/sandero_journey_source_gap_review.json",
-        "data/reporting/sandero_my26_20261102_ecog120_injection_lpg_semantics_review_20261119_001.json",
-        "data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.json",
-        "data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json",
-        "data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json",
-        "project/source-audit/sandero-brochure-20260202-audit.md"
-      ],
-      "residual_scope": "Only source-explicit residual facts from the registered 2026-02-02 Sandero hatchback brochure are eligible: YouClip standard mount count and the exact Media Display speaker/USB configuration cells for the four linked Eco-G 120 Expression/Journey configurations. Reuse existing price-list and configurator observations; do not re-import tyre-repair-kit or rear USB-C states already represented, do not transfer Stepway-only evidence, and retain any brochure-versus-later-cennik conflicts as dated source evidence. Reuse the existing hatchback page-18 and page-19 candidate chunks and ambiguity receipts as prior dispositions: do not repeat their 77/65-candidate inventories or re-open unrelated rows. Only the exact YouClip count/applicability and Media Display speaker/USB facts may be revisited where the separate grade-summary evidence or a focused visual cross-check resolves the previously context-only/signature-mismatch fragments; preserve the optional Media Nav Live boundary.",
-      "scope_resolutions": [
-        {
-          "report_id": "sandero_expression_source_gap_review",
-          "overlap_basis": "Sandero model overlap is limited to the Expression Eco-G 120 manual configuration; the reviewed report concerns the separate 2026-06-26 configuration cennik, while this package uses the 2026-02-02 model brochure.",
-          "excluded_scope": "The 2026-06-26 Expression cennik review resolved its wheel-finish slot and contains no remaining qualifying gaps; that source and its resolved observations are not reopened.",
-          "residual_scope": "This package covers only brochure-specific YouClip and multimedia facts not present in the existing scalar master rows, with exact source/date provenance."
-        },
-        {
-          "report_id": "sandero_journey_source_gap_review",
-          "overlap_basis": "Sandero model overlap is limited to the Journey Eco-G 120 manual configuration; the reviewed report concerns the separate 2026-06-26 Journey cennik, while this package uses the 2026-02-02 model brochure.",
-          "excluded_scope": "The 2026-06-26 Journey cennik review resolved wheel-finish and parking-assistance slots; those rows and that source are not re-imported.",
-          "residual_scope": "This package covers only brochure-specific YouClip and multimedia facts absent from current scalar master data; existing tyre-repair and rear-USB availability are preserved."
-        },
-        {
-          "report_id": "sandero_my26_20261102_ecog120_injection_lpg_semantics_review_20261119_001",
-          "overlap_basis": "Sandero model overlap is limited to the same four configurations, but the reviewed report concerns 2026-11-02 cennik injection and LPG-capacity semantics, not the brochure equipment matrix.",
-          "excluded_scope": "Fuel-injection and LPG tank-capacity interpretation remains under its existing review boundary and is not changed by this package.",
-          "residual_scope": "The residual scope is the earlier 2026-02-02 brochure's YouClip mounting and Media Display speaker/USB facts only."
-        },
-        {
-          "report_id": "sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001",
-          "overlap_basis": "Sandero model overlap is limited to the same model family, while the reviewed report addresses 2026-11-02 cennik interior-dimension callouts and decorative trim semantics.",
-          "excluded_scope": "Unmapped dimension callouts and decorative trim descriptors remain deferred; no generic dimension, upholstery or appearance attributes are overloaded.",
-          "residual_scope": "This package addresses distinct brochure equipment facts on YouClip and the Media Display matrix, not the unresolved dimension or trim findings."
-        },
-        {
-          "report_id": "existing_configuration_missing_data_analysis",
-          "overlap_basis": "Sandero model overlap is expected because the reviewed completeness analysis spans multiple Dacia model families and includes the four Sandero Eco-G 120 Expression/Journey configurations; it is a portfolio-wide gap inventory, not a review of this brochure's individual equipment cells.",
-          "excluded_scope": "The existing analysis remains the authoritative inventory of previously reviewed cennik/configurator gaps and its resolved or source-exhausted findings are not reopened; no existing master observations are replaced.",
-          "residual_scope": "This package is limited to direct evidence from the separate 2026-02-02 Sandero hatchback brochure for standard YouClip mount count and the Media Display speaker/USB matrix, with source-date provenance and strict separation from optional Media Nav and accessories."
-        },
-        {
-          "report_id": "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
-          "overlap_basis": "This Stepway reconciliation report has a genuine narrow overlap because its downstream_scope_updates explicitly declare the speaker_count, usb_ports_count and youclip_mount_points slots in the two Sandero hatchback completeness scopes; its actual 15 scalar imports, however, are limited to five Stepway configurations.",
-          "excluded_scope": "All 15 Stepway observations (IDs 9000–9014), the five Stepway configurations and the Stepway-specific page decisions remain closed and are not copied. The downstream Sandero scope declarations establish expected slots only; they do not establish that the hatchback values were imported or that Stepway observations apply to hatchback configurations.",
-          "residual_scope": "This package uses only the separate src_pl_sandero_brochure_20260202 hatchback source and its exact Expression/Journey configuration links to resolve the hatchback YouClip count and Media Display speaker/USB values. No Stepway observation or configuration mapping is transferred."
-        }
-      ]
-    },
-    "completion": {
-      "pull_request": 1052,
-      "package_commit_sha": "f48cc1fcea658471627e81c486736484d9d72e6c",
-      "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
-      "delivery_pull_request": 1049,
-      "delivery_merge_commit_sha": "d9506c1fccf0d801ae319bd7d31328cea7a07200",
-      "completed_on": "2026-12-13",
-      "master_data_changed": true,
-      "result": "Data delivery was merged in PR #1049 (12 source-backed observations, IDs 9054–9065, and five import specifications). PR #1052 closes the delayed canonical lifecycle receipt and updates the bounded package report to complete. Source coverage remains partial_review; no full-brochure assimilation or importer execution is claimed."
-    },
-    "report_id": "sandero_brochure_gap_closure_20261212_001",
-    "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json"
-  },
-  "next_package": {
     "package_id": "pdf_source_page_receipt_coverage_20261213_001",
     "kind": "reliability_guard",
     "name": "Registered PDF Source Page Receipt Coverage Audit",
+    "status": "complete",
+    "goal": "Reconcile registered PDF sources against existing durable page-level extraction and review evidence without reprocessing completed pages; establish a read-only coverage audit and regression-tested source identity/page integrity checks.",
+    "completion": {
+      "pull_request": 1056,
+      "merge_commit_sha": "274d18acbb571b8f984e21123995fca9ef29c21a",
+      "completed_on": "2026-12-13",
+      "master_data_changed": false,
+      "result": "Merged the registered-PDF coverage auditor, regression tests, CI integration, audit snapshot and project documentation. Reconciled the native configurator page ledger (70 sources/654 pages) and Spring brochure 22-page reconciliation. Confirmed 25 configuration PDFs remain outside the standardized page registries; absence is not evidence of no prior processing."
+    },
+    "report_path": "data/reporting/pdf_source_page_coverage_audit_20261213.json"
+  },
+  "next_package": {
+    "package_id": "pdf_existing_documentary_evidence_reconciliation_20261213_001",
+    "kind": "reliability_guard",
+    "name": "Reconcile Existing Documentary Evidence for Remaining PDF Sources",
     "status": "active",
-    "goal": "Reconcile every registered PDF source against existing durable page-level extraction and review evidence without reprocessing completed pages; then extend the no-repeat guard with durable operation receipts, candidate disposition membership and source identity validation across all PDF families."
+    "goal": "Map the 25 registered configuration PDFs without standardized page receipts to their existing documentary audits, source-gap reviews, extraction outputs, and exact physical-page evidence; distinguish source-level audit claims from durable page receipts; resolve the missing Duster source SHA-256, remote source paths, and seven tracked PDF path aliases without re-extracting completed pages or duplicating source records."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -214,8 +123,8 @@
     "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
-  "next_package_selection": "Registered PDF Source Page Receipt Coverage Audit",
-  "rationale": "PR #1055 merged the bounded source-SHA/physical-page guard for five brochure sources. The follow-up audit now reconciles 101 registered PDF sources (95 configuration PDFs and 6 brochures), 106 tracked PDFs, the five-source/114-page/4,256-candidate brochure ledger, the 70-source/654-page native configurator page ledger (all source-code and SHA-256 identities match), and the separate 22-page Spring brochure inventory/source-to-master reconciliation. Twenty-five registered configuration PDFs remain outside these canonical page registries; this is not evidence that they were never processed, and existing source-specific documentary audits/reports must be mapped before any repeat extraction. Also found one Duster source missing SHA-256, two remote Duster paths and seven tracked PDF paths without direct source-registry matches.",
+  "next_package_selection": "Reconcile Existing Documentary Evidence for Remaining PDF Sources",
+  "rationale": "PR #1056 merged as 274d18acbb571b8f984e21123995fca9ef29c21a after all six required checks passed on exact head b2000963e801c106af9480c6a763b4d8e83fc262, with current main unchanged and mergeability confirmed. The audit established 70 configurator sources/654 pages and Spring's 22-page reconciliation; 25 configuration PDFs remain without standardized page receipts. The next package maps existing documentary evidence by source identity and physical page before any repeat extraction, and reconciles the known source registry anomalies.",
   "package_replanning": {
     "from_package_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
     "to_package_id": "sandero_brochure_gap_closure_20261212_001",
