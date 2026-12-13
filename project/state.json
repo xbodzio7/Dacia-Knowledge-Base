@@ -121,7 +121,7 @@
     },
     "completion": {
       "pull_request": 1052,
-      "package_commit_sha": "9a046e6caa225c0668d859c43e1552b3016003c9",
+      "package_commit_sha": "bbbb1c7951cf1f92b9326c851e11e8c2148a0f73",
       "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
       "delivery_pull_request": 1049,
       "delivery_merge_commit_sha": "d9506c1fccf0d801ae319bd7d31328cea7a07200",
