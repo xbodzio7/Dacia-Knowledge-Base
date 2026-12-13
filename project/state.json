@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2084,
+    "tests": 2088,
     "csv_files": 48,
     "rows": 24275,
     "configuration_values": 9034,
@@ -121,7 +121,7 @@
     },
     "completion": {
       "pull_request": 1052,
-      "package_commit_sha": "f9abcc1d75f97014b9431e3cb7798d2c2d8c4004",
+      "package_commit_sha": "f48cc1fcea658471627e81c486736484d9d72e6c",
       "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
       "delivery_pull_request": 1049,
       "delivery_merge_commit_sha": "d9506c1fccf0d801ae319bd7d31328cea7a07200",
