@@ -132,9 +132,8 @@ A fully automated base/head throughput reporter is not present on the verified m
 
 **Still requiring dedicated implementation packages:**
 1. universal No-Repeat Extraction Guard at source/page/candidate level;
-2. universal No-Repeat Extraction Guard at source/page/candidate level;
-3. repository-wide executable file-mode allowlist/check;
-4. automated base/head Data Throughput Monitor and rolling 24-hour merged-data KPI;
-5. reusable workflow-dispatch/write-back orchestration only if the connected GitHub capability or approved Actions mechanism can safely trigger it.
+2. repository-wide executable file-mode allowlist/check;
+3. automated base/head Data Throughput Monitor and rolling 24-hour merged-data KPI;
+4. reusable workflow-dispatch/write-back orchestration only if the connected GitHub capability or approved Actions mechanism can safely trigger it.
 
-Do not claim these remaining items are already automated. Prioritize items 1–4 before increasing batch size. The next data package must continue only after the current reliability PR is merged and the exact source excerpts for the Sandero residual observations are recovered.
+Do not claim these remaining items are already automated. Prioritize items 1–3 before increasing batch size. Resume source/data packages from the canonical next-package selection after this reliability PR is merged; reuse the existing Sandero source excerpts and do not reopen already completed residual observations.
