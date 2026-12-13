@@ -20,6 +20,8 @@ def check() -> None:
         'const workflows = ["quality.yml", "repository-baselines.yml"]',
         "github.rest.actions.createWorkflowDispatch({",
         "run.head_sha === headSha",
+        "pr.draft || pr.base?.ref !== \"main\"",
+        "pr.head.repo?.full_name !== `",
         "pr.head.repo.full_name !== `${owner}/${repo}`",
         "persist-credentials: false",
     )
