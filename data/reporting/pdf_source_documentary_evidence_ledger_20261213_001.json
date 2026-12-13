@@ -19,7 +19,9 @@
     "entries_with_page_render_hashes": 0,
     "missing_source_sha256": [
       "src_pl_duster_price_my26_20261001"
-    ]
+    ],
+    "entries_with_source_page_references": 3,
+    "source_page_reference_records": 8
   },
   "sources": [
     {
@@ -219,12 +221,34 @@
       "artifacts": [
         "data/reporting/duster_ecog120_automatic_gap_evidence.spec",
         "project/packages/duster-ecog120-automatic-cargo-emissions-review-20260725.md",
-        "tools/import_duster_ecog120_automatic_cargo_20260725.py"
+        "tools/import_duster_ecog120_automatic_cargo_20260725.py",
+        "data/imports/configuration_values/duster-page6-cargo-volume-without-spare-wheel-iso3832-20260703.json",
+        "data/imports/configuration_values/duster-page6-maximum-cargo-volume-iso3832-20260703.json"
       ],
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Bounded source-gap evidence and import package; exact pages remain in the spec and have not yet been transcribed."
+      "notes": "Bounded source-gap evidence and import package; exact pages remain in the spec and have not yet been transcribed.",
+      "source_page_references": [
+        {
+          "page": 5,
+          "reference_type": "gap_review_page",
+          "artifacts": [
+            "data/reporting/duster_ecog120_automatic_gap_evidence.spec"
+          ],
+          "notes": "The source-gap spec explicitly records reviewed_pages/source_page 5 for bounded technical non-statement dispositions."
+        },
+        {
+          "page": 6,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "tools/import_duster_ecog120_automatic_cargo_20260725.py",
+            "data/imports/configuration_values/duster-page6-cargo-volume-without-spare-wheel-iso3832-20260703.json",
+            "data/imports/configuration_values/duster-page6-maximum-cargo-volume-iso3832-20260703.json"
+          ],
+          "notes": "The importer and two declarative value specs bind the imported ISO 3832 cargo observations to source page 6."
+        }
+      ]
     },
     {
       "source_code": "src_pl_jogger_price_my26_20260703",
@@ -255,12 +279,47 @@
       "artifacts": [
         "tools/import_bigster_equipment_commercial.py",
         "tools/import_bigster_technical_specifications.py",
-        "data/master/commercial_items.csv"
+        "data/master/commercial_items.csv",
+        "data/imports/bigster_equipment_availability_20260703.csv"
       ],
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Equipment/commercial and technical import outputs; exact source-page inventory remains to be extracted from importer specs."
+      "notes": "Equipment/commercial and technical import outputs; exact source-page inventory remains to be extracted from importer specs.",
+      "source_page_references": [
+        {
+          "page": 4,
+          "reference_type": "import_spec_page",
+          "artifacts": [
+            "data/imports/bigster_equipment_availability_20260703.csv"
+          ],
+          "notes": "The equipment import contract accepts source_page values 4, 5 or 4/5; page 4 is explicitly represented in the source_page column."
+        },
+        {
+          "page": 5,
+          "reference_type": "import_spec_page",
+          "artifacts": [
+            "data/imports/bigster_equipment_availability_20260703.csv"
+          ],
+          "notes": "The equipment import contract accepts source_page values 4, 5 or 4/5; page 5 is explicitly represented in the source_page column."
+        },
+        {
+          "page": 6,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "tools/import_bigster_technical_specifications.py"
+          ],
+          "notes": "The technical importer verifies page-6 technical values and maximum-payload range evidence against the registered PDF."
+        },
+        {
+          "page": 7,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "tools/import_bigster_technical_specifications.py"
+          ],
+          "notes": "The technical importer verifies the page-7 dimension section and its exact source-text values."
+        }
+      ]
     },
     {
       "source_code": "src_pl_spring_price_my25_stock_20260708",
@@ -351,12 +410,31 @@
       "artifacts": [
         "project/packages/jogger-price-list-2026-10-01-commercial-matrix-completion.md",
         "data/reporting/jogger_my26_20261001_paint_and_heated_seat_applicability_review_20261119_001.md",
-        "tools/import_jogger_price_list_commercial_matrix_20261001.py"
+        "tools/import_jogger_price_list_commercial_matrix_20261001.py",
+        "data/imports/jogger_commercial_item_configurations_20261001.csv"
       ],
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Source-linked commercial import and later applicability review; exact physical page list not normalized."
+      "notes": "Source-linked commercial import and later applicability review; exact physical page list not normalized.",
+      "source_page_references": [
+        {
+          "page": 3,
+          "reference_type": "import_spec_page",
+          "artifacts": [
+            "data/imports/jogger_commercial_item_configurations_20261001.csv"
+          ],
+          "notes": "The source_page column assigns the special non-metallic paint commercial matrix rows to printed page 3."
+        },
+        {
+          "page": 4,
+          "reference_type": "import_spec_page",
+          "artifacts": [
+            "data/imports/jogger_commercial_item_configurations_20261001.csv"
+          ],
+          "notes": "The source_page column assigns Media Nav, heated-seat and other commercial matrix rows to printed page 4."
+        }
+      ]
     },
     {
       "source_code": "src_pl_bigster_price_my26_20261001",
