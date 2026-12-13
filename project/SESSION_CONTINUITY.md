@@ -2021,3 +2021,13 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **Current maintenance branch:** `ae/github-script-node24-20261213`, based on `5756399bdc32ddb40cbeb7c8a37e74953828e9ef`. Updates `.github/workflows/dkb-autonomous-engine.yml` from `actions/github-script` v7 / Node 20 to verified v9 SHA `3a2844b7e9c422d3c10d287c895573f7108da1b3` / Node 24, and documents the runtime acceptance boundary. The inline script uses the injected `github` client and does not use the v9-incompatible `require('@actions/github')` pattern.
 - **Next action:** inspect this maintenance diff, open PR, run all six required checks on exact head, merge only when all pass and base is current/clean. Then manually run AE once to verify v9 compatibility; inspect the run summary to confirm the executor's actual outcome. Continue schedule investigation separately.
 - **Safety boundary:** no changes to branch protection or six required checks; no changes to master data, no PDF re-extraction, no broad permissions, no blind retries, no auto-merge from AE.
+
+
+## Latest durable checkpoint override — 2026-12-13 (Jogger/Sandero page-reference extension)
+
+- **Verified main:** `e27accbbdd6a0ef80499944e60e217befb80ffea`; PR #1065 (AE `github-script` v9 / Node.js 24 maintenance) merged after all six required checks passed on exact head `84ff14f490aac4c26a17a9a04e4db9a1f8f66ba9`.
+- **AE action maintenance:** the workflow now pins `actions/github-script` v9 / Node 24 at `3a2844b7e9c422d3c10d287c895573f7108da1b3`. A new post-merge manual run is still needed to verify runtime compatibility; do not infer it from PR CI alone. Schedule delivery remains unverified.
+- **Current PDF evidence candidate:** branch `data/pdf-page-reference-normalization-jogger-sandero-20261213`, based on `e27accbbdd6a0ef80499944e60e217befb80ffea`.
+- **Added references:** Jogger MY26 2026-04-01 page 5 and 2026-07-03 page 4, both from the existing fixed fog-light superseding-observation import contract; Sandero Stepway Essential 2026-06-26 pages 2, 5 and 6 from its existing fixed import contract. Added the Jogger import script to the source artifact index.
+- **No-repeat:** no PDF download, render, extraction or re-review; no master-data change; existing full-page review inventories remain unchanged.
+- **Next action:** validate the exact branch diff and all six required checks, merge automatically only after exact-head PASS/current-base/clean; continue with the next unnormalized source-specific import contracts. Preserve Duster 2026-10-01 SHA as unresolved until exact source bytes are available.
