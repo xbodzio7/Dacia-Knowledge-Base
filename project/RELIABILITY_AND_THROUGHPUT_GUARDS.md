@@ -128,8 +128,10 @@ A fully automated base/head throughput reporter is not present on the verified m
 
 **Added by this package:** explicit manifest self-reference regression coverage; corrected active session checkpoint; a single reliability register documenting existing controls and precise remaining gaps.
 
+**Implemented/enforced by the current evidence-integrity package branch (pending CI and merge):** a read-only validator for completed configuration-value evidence reports, enforcing the accepted-evidence/imported-row bijection and reusing the canonical importer for spec/master parity. It is regression-tested against the completed Sandero brochure receipt and tampering cases. This does not yet cover every historical report format or availability/range/price import family.
+
 **Still requiring dedicated implementation packages:**
-1. shared Source Evidence Ledger schema/validator and accepted-evidence-to-import-row bijection;
+1. universal No-Repeat Extraction Guard at source/page/candidate level;
 2. universal No-Repeat Extraction Guard at source/page/candidate level;
 3. repository-wide executable file-mode allowlist/check;
 4. automated base/head Data Throughput Monitor and rolling 24-hour merged-data KPI;
