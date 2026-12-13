@@ -113,7 +113,7 @@ class PdfSourceCoverageAuditTests(unittest.TestCase):
     def test_reconciles_spring_brochure_inventory_without_candidate_ledger_entry(self):
         spring_report = {
             "sources": [{
-                "source_code": "remote",
+                "source_code": "src_pl_spring_brochure_20260219",
                 "sha256": "",
                 "pages": 22,
             }],
@@ -122,14 +122,14 @@ class PdfSourceCoverageAuditTests(unittest.TestCase):
             "status": "complete",
         }
         sources = self.sources.replace(
-            "https://example.test/remote.pdf,\n",
-            "PDF/Broszury/Spring.pdf," + self.digest + "\n",
+            "3,remote,configuration_pdf,Remote,2026-01-03,https://example.test/remote.pdf,\n",
+            "3,src_pl_spring_brochure_20260219,brochure_pdf,Spring,2026-02-19,PDF/Broszury/Spring.pdf," + self.digest + "\n",
         )
         result = build_coverage_audit(
             sources, {"sources": [], "candidates": []}, self.inventory, [],
             spring_brochure_report=spring_report,
         )
-        spring = next(item for item in result["sources"] if item["source_code"] == "remote")
+        spring = next(item for item in result["sources"] if item["source_code"] == "src_pl_spring_brochure_20260219")
         self.assertEqual(
             spring["page_evidence_status"],
             "rendered_page_inventory_and_source_to_master_reconciliation",
