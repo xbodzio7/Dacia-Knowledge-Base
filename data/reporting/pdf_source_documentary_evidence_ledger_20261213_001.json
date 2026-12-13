@@ -523,7 +523,8 @@
       "artifacts": [
         "project/reviews/bigster-price-list-20261001-technical-scalar-reconciliation.md",
         "data/reporting/bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.md",
-        "project/packages/bigster-price-list-20261001-20261102-commercial-matrix-import.md"
+        "project/packages/bigster-price-list-20261001-20261102-commercial-matrix-import.md",
+        "tools/import_bigster_technical_specifications.py"
       ],
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
