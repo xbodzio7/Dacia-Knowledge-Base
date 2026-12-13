@@ -73,6 +73,19 @@ class PdfSourceCoverageAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(CoverageAuditError, "invalid text/render digest"):
             build_coverage_audit(self.sources, self.ledger, inventory, [])
 
+    def test_rejects_candidate_source_absent_from_registry(self):
+        ledger = {
+            "sources": [{"source_code": "orphan", "source_sha256": self.digest, "declared_pages": 1, "candidate_count": 0}],
+            "candidates": [],
+        }
+        with self.assertRaisesRegex(CoverageAuditError, "absent from source registry"):
+            build_coverage_audit(self.sources, ledger, self.inventory, [])
+
+    def test_rejects_noncontiguous_page_inventory(self):
+        inventory = self.inventory.replace("cfg,cfg,2,", "cfg,cfg,3,")
+        with self.assertRaisesRegex(CoverageAuditError, "contiguous 1-based sequence"):
+            build_coverage_audit(self.sources, self.ledger, inventory, [])
+
     def test_rejects_duplicate_candidate_ledger_source_code(self):
         ledger = {
             "sources": [
