@@ -944,6 +944,42 @@ def self_test() -> int:
         _git(repository, "add", "reports/package.json")
         _git(repository, "commit", "-m", "Merge pull request #123")
         merge_sha = _git(repository, "rev-parse", "HEAD")
+
+        # A later lifecycle PR may promote a package whose delivery PR was
+        # already squash-merged while canonical state still listed it as next.
+        historical_previous = {
+            "current_package": {
+                "package_id": "previous",
+                "kind": "review",
+                "name": "Previous",
+                "status": "complete",
+                "goal": "Previous package",
+            },
+            "next_package": {**previous["next_package"], "status": "active"},
+        }
+        historical_promotion = {
+            "current_package": {
+                **promoted["current_package"],
+                "completion": {
+                    "pull_request": 123,
+                    "merge_commit_sha": merge_sha,
+                    "completed_on": "2026-11-25",
+                    "report_path": "reports/package.json",
+                },
+            },
+            "next_package": promoted["next_package"],
+            "next_package_selection": "Candidate package",
+            "rationale": "The original delivery PR was already merged; this PR closes the delayed lifecycle pointer.",
+        }
+        validate_transition(
+            historical_previous,
+            historical_promotion,
+            repository,
+            head_ref="HEAD",
+            base_ref=base_ref,
+            pull_request_number=124,
+        )
+
         # Resolve the GitHub squash merge from its PR number when the
         # durable state still contains only the original package commit SHA.
         validate_transition(
