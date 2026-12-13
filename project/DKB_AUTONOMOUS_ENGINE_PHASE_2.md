@@ -80,3 +80,13 @@ Do not attempt to run a model agent inside GitHub Actions until a separately pro
 - The safety contract requires the dual-output pattern and rejects the previous summary-only redirection.
 - No executor permissions, package allowlist, workflow triggers, concurrency, PR-dispatch policy, branch protection, required checks, master data or canonical state were changed.
 - Runtime acceptance is pending the six required checks, merge and a real post-merge AE run. That run must show the planner's selected package and the executor's explicit semantic status (for example `success` or `skipped_no_allowlisted_executor`), not merely a zero exit code.
+
+
+## Reactive main-push trigger — 2026-12-14
+
+- Added a narrowly filtered `push` trigger for trusted `main` changes to the AE workflow itself, canonical `project/state.json`, or `tools/dkb_autonomous_engine_*.py`.
+- This provides a reactive fallback when the GitHub scheduled event is delayed or not delivered. The existing periodic schedule and manual dispatch remain unchanged; this does not prove or repair scheduler delivery.
+- The existing job-level `refs/heads/main` guard remains mandatory. The workflow continues to check out trusted `main`; it does not execute code from PR branches.
+- No loop is expected: the workflow's planner and executor are read-only, and dispatching PR validation runs does not push to `main`.
+- The safety contract now checks the exact branch/path allowlist. Permissions, concurrency, executor allowlist, PR dispatch policy, six required checks and branch protection are unchanged.
+- Acceptance criterion: merging this trigger change should produce an AE run with event `push`; inspect its raw logs for the planner's selected package and the executor's explicit semantic status. This is separate from verifying a real `schedule` event.
