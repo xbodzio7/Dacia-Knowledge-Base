@@ -111,7 +111,8 @@ def validate_ledger(
                 or pages != sorted(set(pages))
             ):
                 raise DocumentaryLedgerError(f"invalid declared reviewed page list for {code}")
-            explicit_page_lists += 1        page_references = item.get("source_page_references")
+            explicit_page_lists += 1
+        page_references = item.get("source_page_references")
         if page_references is not None:
             if not isinstance(page_references, list) or not page_references:
                 raise DocumentaryLedgerError(f"invalid source page references for {code}")
