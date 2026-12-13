@@ -51,8 +51,8 @@ The engine runs trusted code from `main`. PR code is executed only by the existi
 
 1. The workflow safety-contract checker passes.
 2. The PR's six required checks pass on the final exact head.
-3. A controlled test confirms the controller dispatches only missing workflows and skips a run already present on the same SHA.
-4. A non-eligible fork/draft/non-main PR is never dispatched.
+3. The in-workflow contract checker verifies the exact workflow allowlist, exact-head matching, main-only execution and same-repository/non-draft/main-base eligibility guards.
+4. A production observation confirms an existing exact-head run is not dispatched again and an eligible PR with no run receives only the missing allowlisted workflow.
 5. The controller does not mutate repository files, PR metadata, branches or merge state.
 
 ## Known limitation
