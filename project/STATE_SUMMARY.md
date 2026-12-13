@@ -1,6 +1,6 @@
 # Project State Summary
 
-> Generated from `project/state.json`. Do not edit manually.
+ > Generated from `project/state.json`. Do not edit manually.
 
 ## Repository
 
@@ -44,7 +44,7 @@ Use the already registered and hash-verified 21-page Sandero brochure to add exa
 
 **PDF Source-Page Extraction Reuse Guard** — `planned`
 
-Extend repeat-prevention across repository PDF analysis workflows by matching immutable source SHA-256 and physical page ranges against existing durable extraction evidence, requiring a documented refresh reason for justified repeats, and enforcing candidate review membership without creating a parallel evidence ledger. Initial coverage is five official brochures/114 pages; broader cennik/source families and durable run-manifest evidence remain follow-up scope.
+Extend repeat-prevention across repository PDF analysis workflows by matching immutable source SHA-256 and physical page ranges against existing durable extraction evidence, requiring a documented refresh reason for justified repeats, and enforcing candidate review membership without creating a parallel evidence ledger.
 
 ## Autonomy
 
