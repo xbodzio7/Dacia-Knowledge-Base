@@ -1,6 +1,6 @@
 # DKB Autonomous Engine — Phase 1: GitHub Automation
 
-**Status:** implementation candidate; validation pending on its PR  
+**Status:** merged to main; first scheduled production observation pending  
 **Scope:** safely dispatch missing required validation workflows for eligible pull requests  
 **Execution:** trusted GitHub Actions workflow on `main`; no local checkout or separate server required
 
@@ -49,11 +49,11 @@ The engine runs trusted code from `main`. PR code is executed only by the existi
 
 ## Acceptance criteria
 
-1. The workflow safety-contract checker passes.
-2. The PR's six required checks pass on the final exact head.
-3. The in-workflow contract checker verifies the exact workflow allowlist, exact-head matching, main-only execution and same-repository/non-draft/main-base eligibility guards.
-4. A production observation confirms an existing exact-head run is not dispatched again and an eligible PR with no run receives only the missing allowlisted workflow.
-5. The controller does not mutate repository files, PR metadata, branches or merge state.
+1. **PASS:** the workflow safety-contract checker passed on all three supported Python versions.
+2. **PASS:** all six required checks passed on exact PR head `69dac01e45b24cd66b1f54ac761fee9a9d44131b` before merge.
+3. **PASS:** the in-workflow contract checker verified the exact workflow allowlist, exact-head matching, main-only execution and same-repository/non-draft/main-base eligibility guards.
+4. **PENDING:** a production observation must confirm that an existing exact-head run is not dispatched again and an eligible PR with no run receives only the missing allowlisted workflow.
+5. **PASS BY DESIGN REVIEW:** the controller has no repository content write, PR write, branch mutation or merge permission.
 
 ## Known limitation
 
