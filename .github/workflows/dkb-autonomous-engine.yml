@@ -1,0 +1,103 @@
+name: DKB Autonomous Engine — GitHub Automation
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: dkb-autonomous-engine-github-automation
+  cancel-in-progress: false
+
+jobs:
+  dispatch-missing-required-workflows:
+    name: Dispatch missing required PR validation
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: "3.14"
+
+      - name: Verify the engine safety contract
+        run: python tools/dkb_autonomous_engine_contract.py --check
+
+      - name: Discover open same-repository PRs and dispatch only missing gates
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            if (context.ref !== "refs/heads/main") {
+              throw new Error("DKB Autonomous Engine must execute from trusted main.");
+            }
+
+            const { owner, repo } = context.repo;
+            const workflows = ["quality.yml", "repository-baselines.yml"];
+            const { data: pullRequests } = await github.rest.pulls.list({
+              owner,
+              repo,
+              state: "open",
+              base: "main",
+              per_page: 100
+            });
+
+            const summary = [];
+            for (const pr of pullRequests) {
+              if (pr.draft || pr.base?.ref !== "main" ||
+                  pr.head?.repo?.full_name !== `${owner}/${repo}` ||
+                  !pr.head?.ref || !/^[A-Za-z0-9._/-]+$/.test(pr.head.ref)) {
+                continue;
+              }
+
+              const headSha = pr.head.sha;
+              const outcomes = [];
+              for (const workflowId of workflows) {
+                const { data } = await github.rest.actions.listWorkflowRuns({
+                  owner,
+                  repo,
+                  workflow_id: workflowId,
+                  branch: pr.head.ref,
+                  per_page: 100
+                });
+                const exactRuns = (data.workflow_runs || [])
+                  .filter(run => run.head_sha === headSha);
+                if (exactRuns.length) {
+                  const active = exactRuns.some(run =>
+                    ["queued", "in_progress", "waiting", "requested", "pending"].includes(run.status)
+                  );
+                  const successful = exactRuns.some(run =>
+                    run.status === "completed" && run.conclusion === "success"
+                  );
+                  outcomes.push(`${workflowId}: ${active ? "already running" : successful ? "already passed" : "run exists; no blind retry"}`);
+                  continue;
+                }
+
+                await github.rest.actions.createWorkflowDispatch({
+                  owner,
+                  repo,
+                  workflow_id: workflowId,
+                  ref: pr.head.ref
+                });
+                outcomes.push(`${workflowId}: dispatched for ${headSha}`);
+              }
+
+              summary.push(`PR #${pr.number} (${headSha.slice(0, 12)}): ${outcomes.join("; ")}`);
+            }
+
+            core.summary
+              .addHeading("DKB Autonomous Engine — dispatch report")
+              .addRaw(summary.length ? summary.join("\n\n") : "No eligible open same-repository PRs.")
+              .addRaw("\n\nThis phase dispatches only missing Quality and Repository Baselines runs. It does not retry failed runs, modify branches, change protection, or merge PRs.")
+              .write();
