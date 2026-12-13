@@ -146,10 +146,11 @@
         "Proved six duplicate PDF alias pairs by identical Git blob object IDs; all seven unmatched tracked paths are explained without adding source records.",
         "Confirmed existing page evidence classes, including Spring MY25 six-page inventory, Jogger MY26 nine-page text-hash capture, Sandero Stepway page-by-page review claims and Duster ten-page documentary review claims.",
         "Created a 25-source machine-readable documentary evidence index referencing 65 existing artifacts; all referenced paths exist in the repository tree.",
-        "Added source identity, artifact existence, evidence-class and page-list validation with regression tests and Quality workflow integration."
+        "Added source identity, artifact existence, evidence-class and page-list validation with regression tests and Quality workflow integration.",
+        "First CI run exposed an overly broad validator assumption (all PDF registry rows); validator was corrected to enforce the exact 25-source cohort declared by the baseline audit, with regression coverage."
       ],
       "outstanding_steps": [
-        "Run the new validator and regression tests in GitHub Actions on the exact PR head; repair any failures.",
+        "Re-run validator and regression tests on the latest PR #1059 head and repair any failures.",
         "Continue extracting explicit physical-page references from existing source-specific import specifications without repeating PDF extraction.",
         "Determine whether the Duster MY26 2026-10-01 source bytes can be recovered; otherwise preserve the missing SHA-256 as unresolved.",
         "Design and validate standardized operation receipts only where existing source bytes and page outputs support them; do not convert narrative claims into receipts."
