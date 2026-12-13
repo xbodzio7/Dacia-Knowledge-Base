@@ -114,7 +114,7 @@ class PdfSourceCoverageAuditTests(unittest.TestCase):
         spring_report = {
             "sources": [{
                 "source_code": "src_pl_spring_brochure_20260219",
-                "sha256": "",
+                "sha256": self.digest,
                 "pages": 22,
             }],
             "scope": {"brochure_page_inventory": "spring-page-inventory.md"},
