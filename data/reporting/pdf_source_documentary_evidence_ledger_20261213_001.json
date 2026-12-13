@@ -555,7 +555,7 @@
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Seven-page source registration and commercial matrix import plus focused follow-up; page references not normalized.",
+      "notes": "Existing physical-page references normalized for pages 1, 3, 4, 5 and 6; import references remain distinct from the bounded page-5 review and page-6 imported dimension observations.",
       "source_page_references": [
         {
           "page": 1,
