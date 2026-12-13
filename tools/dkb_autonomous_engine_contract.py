@@ -87,6 +87,9 @@ def check() -> None:
         "persist-credentials: false",
         "python tools/dkb_autonomous_engine_planner.py --format markdown",
         "python tools/dkb_autonomous_engine_executor.py --format markdown",
+        "shell: bash",
+        "set -o pipefail",
+        '| tee -a "$GITHUB_STEP_SUMMARY"',
         '.addHeading("DKB Autonomous Engine — dispatch report")',
         '["Trigger", context.eventName]',
         '["Schedule", context.payload.schedule || "not scheduled"]',
@@ -100,6 +103,7 @@ def check() -> None:
         "pull-requests: write",
         "github.rest.pulls.merge(",
         "github.rest.repos.updateBranchProtection(",
+        '>> "$GITHUB_STEP_SUMMARY"',
     )
     missing = [marker for marker in required if marker not in content]
     present = [marker for marker in forbidden if marker in content]
