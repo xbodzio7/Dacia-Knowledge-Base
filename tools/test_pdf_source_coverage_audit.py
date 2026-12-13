@@ -73,6 +73,68 @@ class PdfSourceCoverageAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(CoverageAuditError, "invalid text/render digest"):
             build_coverage_audit(self.sources, self.ledger, inventory, [])
 
+    def test_reconciles_native_configurator_ledger_by_source_code_and_hash(self):
+        native = {
+            "review_status": "partial_review",
+            "visual_review_status": "all_pages_rendered",
+            "documents": [{
+                "source_code": "cfg",
+                "sha256": self.digest,
+                "pages": 2,
+                "pages_ledger": [
+                    {"page": 1, "text_sha256": self.digest, "render_sha256": "b" * 64, "render_ok": True},
+                    {"page": 2, "text_sha256": self.digest, "render_sha256": "c" * 64, "render_ok": True},
+                ],
+            }],
+        }
+        result = build_coverage_audit(
+            self.sources, {"sources": [], "candidates": []}, self.inventory,
+            ["PDF/Konfiguratory/cfg/cfg.pdf"], native_page_ledger=native,
+        )
+        cfg = next(item for item in result["sources"] if item["source_code"] == "cfg")
+        self.assertEqual(cfg["page_evidence"]["kind"], "native_configurator_page_ledger")
+        self.assertEqual(cfg["page_evidence"]["pages"], [1, 2])
+
+    def test_rejects_native_page_ledger_source_hash_mismatch(self):
+        native = {
+            "documents": [{
+                "source_code": "cfg",
+                "sha256": "e" * 64,
+                "pages": 1,
+                "pages_ledger": [{"page": 1, "text_sha256": self.digest, "render_sha256": self.digest}],
+            }],
+        }
+        with self.assertRaisesRegex(CoverageAuditError, "native page-ledger source identity mismatch"):
+            build_coverage_audit(
+                self.sources, {"sources": [], "candidates": []}, self.inventory, [],
+                native_page_ledger=native,
+            )
+
+    def test_reconciles_spring_brochure_inventory_without_candidate_ledger_entry(self):
+        spring_report = {
+            "sources": [{
+                "source_code": "remote",
+                "sha256": "",
+                "pages": 22,
+            }],
+            "scope": {"brochure_page_inventory": "spring-page-inventory.md"},
+            "closure_checks": {"all_22_brochure_pages_have_rendered_page_inventory": True},
+            "status": "complete",
+        }
+        sources = self.sources.replace(
+            "https://example.test/remote.pdf,\\n",
+            "PDF/Broszury/Spring.pdf," + self.digest + "\\n",
+        )
+        result = build_coverage_audit(
+            sources, {"sources": [], "candidates": []}, self.inventory, [],
+            spring_brochure_report=spring_report,
+        )
+        spring = next(item for item in result["sources"] if item["source_code"] == "remote")
+        self.assertEqual(
+            spring["page_evidence_status"],
+            "rendered_page_inventory_and_source_to_master_reconciliation",
+        )
+
     def test_rejects_candidate_source_absent_from_registry(self):
         ledger = {
             "sources": [{"source_code": "orphan", "source_sha256": self.digest, "declared_pages": 1, "candidate_count": 0}],
