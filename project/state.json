@@ -133,11 +133,11 @@
     "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json"
   },
   "next_package": {
-    "package_id": "pdf_source_page_receipt_coverage_20261213_001",
+    "package_id": "pdf_existing_documentary_evidence_reconciliation_20261213_001",
     "kind": "reliability_guard",
-    "name": "Registered PDF Source Page Receipt Coverage Audit",
+    "name": "Reconcile Existing Documentary Evidence for Remaining PDF Sources",
     "status": "active",
-    "goal": "Reconcile every registered PDF source against existing durable page-level extraction and review evidence without reprocessing completed pages; then extend the no-repeat guard with durable operation receipts, candidate disposition membership and source identity validation across all PDF families."
+    "goal": "Map the 25 registered configuration PDFs without standardized page receipts to their existing documentary audits, source-gap reviews, extraction outputs, and exact physical-page evidence; distinguish source-level audit claims from durable page receipts; resolve the missing Duster source SHA-256, remote source paths, and seven tracked PDF path aliases without re-extracting completed pages or duplicating source records."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -214,8 +214,8 @@
     "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
-  "next_package_selection": "Registered PDF Source Page Receipt Coverage Audit",
-  "rationale": "PR #1055 merged the bounded source-SHA/physical-page guard for five brochure sources. The follow-up audit now reconciles 101 registered PDF sources (95 configuration PDFs and 6 brochures), 106 tracked PDFs, the five-source/114-page/4,256-candidate brochure ledger, the 70-source/654-page native configurator page ledger (all source-code and SHA-256 identities match), and the separate 22-page Spring brochure inventory/source-to-master reconciliation. Twenty-five registered configuration PDFs remain outside these canonical page registries; this is not evidence that they were never processed, and existing source-specific documentary audits/reports must be mapped before any repeat extraction. Also found one Duster source missing SHA-256, two remote Duster paths and seven tracked PDF paths without direct source-registry matches.",
+  "next_package_selection": "Reconcile Existing Documentary Evidence for Remaining PDF Sources",
+  "rationale": "PR #1056 merged as 274d18acbb571b8f984e21123995fca9ef29c21a after all six required checks passed on exact head b2000963e801c106af9480c6a763b4d8e83fc262. The audit established 70 configurator sources/654 pages and Spring's 22-page reconciliation; 25 configuration PDFs remain without standardized page receipts. The next package maps existing documentary evidence by source identity and physical page before any repeat extraction, and reconciles the known source registry anomalies. The lifecycle state retains the last completed data package as current; the merged reliability audit is recorded in continuity and its report rather than incorrectly promoting a previously planned package in a later PR.",
   "package_replanning": {
     "from_package_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
     "to_package_id": "sandero_brochure_gap_closure_20261212_001",

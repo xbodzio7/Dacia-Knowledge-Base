@@ -42,9 +42,9 @@ Use the already registered and hash-verified 21-page Sandero brochure to add exa
 
 ## Next package
 
-**Registered PDF Source Page Receipt Coverage Audit** — `active`
+**Reconcile Existing Documentary Evidence for Remaining PDF Sources** — `active`
 
-Reconcile every registered PDF source against existing durable page-level extraction and review evidence without reprocessing completed pages; then extend the no-repeat guard with durable operation receipts, candidate disposition membership and source identity validation across all PDF families.
+Map the 25 registered configuration PDFs without standardized page receipts to their existing documentary audits, source-gap reviews, extraction outputs, and exact physical-page evidence; distinguish source-level audit claims from durable page receipts; resolve the missing Duster source SHA-256, remote source paths, and seven tracked PDF path aliases without re-extracting completed pages or duplicating source records.
 
 ## Autonomy
 
