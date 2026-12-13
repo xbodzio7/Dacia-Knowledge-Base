@@ -74,7 +74,7 @@ class SanderoEcoG120ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.coverage["sections"], EXPECTED_SECTIONS)
         self.assertEqual(
             self.coverage["records"]["technical"]["present"],
-            303,  # Source-coverage scope excludes nine model/configuration-only slots.
+            309,  # Six newly imported manual Sandero brochure observations are source-backed in this scope.
         )
         self.assertEqual(
             self.coverage["records"]["equipment"]["present"],
