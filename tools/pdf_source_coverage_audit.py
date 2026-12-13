@@ -69,6 +69,26 @@ def build_coverage_audit(
         if isinstance(code, str) and isinstance(page, int):
             candidate_pages.setdefault(code, set()).add(page)
 
+    registered_by_code = {row.get("code", ""): row for row in registered}
+    candidate_counts = Counter(
+        item.get("source_code") for item in candidates if isinstance(item.get("source_code"), str)
+    )
+    for code, item in ledger_by_code.items():
+        registry_row = registered_by_code.get(code)
+        if registry_row is None:
+            raise CoverageAuditError(f"candidate-ledger source is absent from source registry: {code}")
+        registry_sha = (registry_row.get("sha256") or "").lower()
+        ledger_sha = (item.get("source_sha256") or "").lower()
+        if not registry_sha or registry_sha != ledger_sha:
+            raise CoverageAuditError(f"candidate-ledger source identity mismatch for {code}")
+        if item.get("candidate_count") != candidate_counts.get(code, 0):
+            raise CoverageAuditError(f"candidate count mismatch for {code}")
+        declared_pages = item.get("declared_pages")
+        if not isinstance(declared_pages, int) or declared_pages < 1:
+            raise CoverageAuditError(f"invalid declared page count for {code}")
+        if any(page < 1 or page > declared_pages for page in candidate_pages.get(code, set())):
+            raise CoverageAuditError(f"candidate page outside declared source range for {code}")
+
     inventory_by_code: dict[str, list[dict[str, str]]] = {}
     for row in inventory_rows:
         code = row.get("configuration_code", "")
@@ -117,6 +137,8 @@ def build_coverage_audit(
                 pages = sorted(int(item["page"]) for item in page_rows)
                 if len(pages) != len(set(pages)):
                     raise CoverageAuditError(f"duplicate page inventory rows for {code}")
+                if pages != list(range(1, len(pages) + 1)):
+                    raise CoverageAuditError(f"page inventory is not a contiguous 1-based sequence for {code}")
                 malformed_hashes = [
                     item for item in page_rows
                     if not SHA256_RE.fullmatch(item.get("text_sha256", ""))
