@@ -5,11 +5,13 @@ import tempfile
 from pathlib import Path
 
 from dkb_autonomous_engine_planner import build_plan
+from dkb_autonomous_engine_executor import EXECUTOR_REGISTRY, execution_spec
 
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "dkb-autonomous-engine.yml"
 PLANNER = ROOT / "tools" / "dkb_autonomous_engine_planner.py"
+EXECUTOR = ROOT / "tools" / "dkb_autonomous_engine_executor.py"
 
 
 def _check_planner_contract() -> None:
@@ -49,6 +51,25 @@ def _check_planner_contract() -> None:
         assert empty["status"] == "blocked_no_next_package"
 
 
+def _check_executor_contract() -> None:
+    known = {
+        "status": "ready_for_maintainer",
+        "package": {"id": "pdf_existing_documentary_evidence_reconciliation_20261213_001"},
+    }
+    spec = execution_spec(known)
+    assert spec is not None
+    assert spec[0] == "pdf_source_documentary_evidence_ledger.py"
+    assert "--ledger" in spec
+    assert "--sources" in spec
+
+    unknown = {
+        "status": "ready_for_maintainer",
+        "package": {"id": "unregistered-package"},
+    }
+    assert execution_spec(unknown) is None
+    assert execution_spec({"status": "blocked_no_next_package"}) is None
+
+
 def check() -> None:
     content = WORKFLOW.read_text(encoding="utf-8")
     required = (
@@ -65,6 +86,7 @@ def check() -> None:
         "pr.head?.repo?.full_name !==",
         "persist-credentials: false",
         "python tools/dkb_autonomous_engine_planner.py --format markdown",
+        "python tools/dkb_autonomous_engine_executor.py --format markdown",
         '.addHeading("DKB Autonomous Engine — dispatch report")',
         '["Trigger", context.eventName]',
         '["Schedule", context.payload.schedule || "not scheduled"]',
@@ -83,6 +105,8 @@ def check() -> None:
     present = [marker for marker in forbidden if marker in content]
     if not PLANNER.is_file():
         missing.append("tools/dkb_autonomous_engine_planner.py")
+    if not EXECUTOR.is_file():
+        missing.append("tools/dkb_autonomous_engine_executor.py")
     if missing or present:
         details = []
         if missing:
@@ -91,6 +115,7 @@ def check() -> None:
             details.append("forbidden capabilities found: " + ", ".join(present))
         raise SystemExit("DKB Autonomous Engine contract failed: " + "; ".join(details))
     _check_planner_contract()
+    _check_executor_contract()
 
 
 def main() -> int:
