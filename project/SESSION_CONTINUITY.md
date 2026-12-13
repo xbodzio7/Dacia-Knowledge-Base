@@ -76,19 +76,19 @@ Update **Latest durable checkpoint** below:
 
 Write concise facts and exact identifiers. Keep historical detail in commits, PRs and reports; the checkpoint should contain only enough information to resume safely. Never copy a guessed SHA or stale package pointer into it.
 
-## Current checkpoint override — 2026-12-13 (PDF documentary evidence reconciliation in progress)
+## Current checkpoint override — 2026-12-13 (PDF documentary evidence reconciliation PR #1059)
 
 This is the active resume pointer. Older checkpoints and subsequent historical logs are retained for audit only.
 
 - **Verified default branch:** `main`, SHA `6dde173c50af89c60c8f339d18d67bf8aeaec5b4`.
 - **Current canonical package:** `pdf_existing_documentary_evidence_reconciliation_20261213_001`, status `active`, as recorded in `project/state.json`.
-- **Working branch:** `work/pdf-evidence-reconciliation-20261213`, based on the verified main SHA above. The package is committed on this branch but no PR has been opened yet.
-- **Completed in this branch:** all 25 PDF source codes cross-referenced to existing artifacts; six byte-identical duplicate PDF alias pairs proven by matching Git blob object IDs; all 65 referenced artifact paths verified present; 25-entry machine-readable evidence index added; validator and seven regression tests added; validator/test command integrated into `.github/workflows/quality.yml`.
-- **Durable artifacts:** `data/reporting/pdf_existing_documentary_evidence_reconciliation_20261213_001.md`; `data/reporting/pdf_source_documentary_evidence_ledger_20261213_001.json`; `tools/pdf_source_documentary_evidence_ledger.py`; `tools/test_pdf_source_documentary_evidence_ledger.py`.
-- **Evidence boundaries:** ten source entries have explicit physical-page references or reviewed-page lists; one existing Jogger capture has per-page text SHA-256 values; no per-page render hashes are recorded in this set. Documentary claims remain distinct from standardized operation receipts.
+- **Pull Request:** #1059, `docs(pdf): reconcile existing evidence for 25 registered sources`; branch `work/pdf-evidence-reconciliation-20261213`, base `main`. The branch was current with main (zero commits behind) when PR #1059 was opened. Resolve the live PR head SHA dynamically after this checkpoint commit.
+- **Committed package artifacts:** 25-source documentary report and JSON index; validator `tools/pdf_source_documentary_evidence_ledger.py`; seven regression tests in `tools/test_pdf_source_documentary_evidence_ledger.py`; CLI registration in `tools/dkb.py`; Quality workflow integration in `.github/workflows/quality.yml`.
+- **Evidence reconciliation:** all 25 selected source codes are mapped to existing artifacts; 65 referenced artifact paths were verified in the Git tree. Six byte-identical duplicate PDF alias pairs are proven by matching Git blob object IDs; no source rows or files were duplicated or deleted.
+- **Evidence boundaries:** ten entries contain explicit physical-page references or reviewed-page lists; one existing Jogger capture has per-page text SHA-256 values; no per-page render hashes are recorded in this set. Documentary claims are not standardized page-operation receipts.
 - **Unresolved source identity:** `src_pl_duster_price_my26_20261001` still has no SHA-256 and no archived bytes found. Do not infer a digest from another edition or from the URL.
-- **No-repeat and alias policy:** do not re-extract pages with existing outputs; do not create duplicate source rows or remove/rename alias files. The six pairs are proven duplicates and are retained.
-- **Next action:** validate the new ledger and tests on the exact branch head in GitHub Actions, fix any failures, then continue extracting physical-page references from existing import specifications. Only after exact-head six-check success and current-base/mergeability checks may the PR be automatically squash-merged.
+- **CI diagnostic and repair:** first PR head failed because the validator incorrectly required the 25-entry index to cover every PDF in `sources.csv`, including unrelated brochures/configurator files. The validator and tests were corrected to enforce the exact source cohort declared by the baseline audit. A new exact-head CI run is pending; do not merge until the six required checks pass.
+- **Next action:** inspect the latest PR #1059 head and its exact-head checks; fix any failures. Then continue extracting page references from existing import specifications without repeating PDF extraction. Merge only after all six required checks pass, base is current, branch is zero commits behind, and mergeability is clean.
 - **Execution constraints:** GitHub-first; no local checkout, terminal, Git Bash, Work/Codex or TinyFish. Do not change main branch protection. Never claim a test or workflow passed without a real GitHub Actions result.
 - **Merge policy:** automatic squash merge only after exact-head six-check success, current base, zero commits behind, clean mergeability and all other gates. Use the expected-head SHA guard.
 
