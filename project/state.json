@@ -137,7 +137,29 @@
     "kind": "reliability_guard",
     "name": "Reconcile Existing Documentary Evidence for Remaining PDF Sources",
     "status": "active",
-    "goal": "Map the 25 registered configuration PDFs without standardized page receipts to their existing documentary audits, source-gap reviews, extraction outputs, and exact physical-page evidence; distinguish source-level audit claims from durable page receipts; resolve the missing Duster source SHA-256, remote source paths, and seven tracked PDF path aliases without re-extracting completed pages or duplicating source records."
+    "goal": "Map the 25 registered configuration PDFs without standardized page receipts to their existing documentary audits, source-gap reviews, extraction outputs, and exact physical-page evidence; distinguish source-level audit claims from durable page receipts; resolve the missing Duster source SHA-256, remote source paths, and seven tracked PDF path aliases without re-extracting completed pages or duplicating source records.",
+    "progress": {
+      "updated_on": "2026-12-13",
+      "status": "implementation_in_progress",
+      "completed_steps": [
+        "Cross-referenced all 25 PDF source codes to existing repository audits, reviews, import outputs and evidence artifacts.",
+        "Proved six duplicate PDF alias pairs by identical Git blob object IDs; all seven unmatched tracked paths are explained without adding source records.",
+        "Confirmed existing page evidence classes, including Spring MY25 six-page inventory, Jogger MY26 nine-page text-hash capture, Sandero Stepway page-by-page review claims and Duster ten-page documentary review claims.",
+        "Created a 25-source machine-readable documentary evidence index referencing 65 existing artifacts; all referenced paths exist in the repository tree.",
+        "Added source identity, artifact existence, evidence-class and page-list validation with regression tests and Quality workflow integration."
+      ],
+      "outstanding_steps": [
+        "Run the new validator and regression tests in GitHub Actions on the exact PR head; repair any failures.",
+        "Continue extracting explicit physical-page references from existing source-specific import specifications without repeating PDF extraction.",
+        "Determine whether the Duster MY26 2026-10-01 source bytes can be recovered; otherwise preserve the missing SHA-256 as unresolved.",
+        "Design and validate standardized operation receipts only where existing source bytes and page outputs support them; do not convert narrative claims into receipts."
+      ],
+      "report_path": "data/reporting/pdf_existing_documentary_evidence_reconciliation_20261213_001.md",
+      "ledger_path": "data/reporting/pdf_source_documentary_evidence_ledger_20261213_001.json",
+      "validator_path": "tools/pdf_source_documentary_evidence_ledger.py",
+      "test_path": "tools/test_pdf_source_documentary_evidence_ledger.py",
+      "next_action": "Validate the documentary ledger and tests in CI, then normalize page-level evidence from existing import specifications."
+    }
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
