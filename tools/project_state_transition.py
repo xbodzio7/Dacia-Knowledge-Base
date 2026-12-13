@@ -209,11 +209,7 @@ def _validate_completion(
         raise TransitionError("completion.completed_on must be an ISO date") from exc
 
     report_path = completion.get("report_path")
-    if (
-        package_sha is None
-        and report_path in changed_paths
-        and pull_request_number is not None
-    ):
+    if package_sha is None and report_path in changed_paths:
         raise TransitionError(
             "a delivery PR that changes the completed report must use "
             "completion.package_commit_sha, not a post-merge merge_commit_sha"
@@ -702,25 +698,12 @@ def validate_transition(
 
     if new_status == "complete":
         if old_id != new_id or old_status != "complete":
-            completion = new_current.get("completion")
-            # A package may have been delivered and merged before a later
-            # documentation-only PR promotes the already-merged next_package.
-            # In that case, validate its original merge receipt from repository
-            # history rather than requiring the historical delivery PR number
-            # to equal the current lifecycle-closeout PR number.
-            historical_promotion = (
-                new_id == old_next["package_id"]
-                and isinstance(completion, Mapping)
-                and isinstance(completion.get("merge_commit_sha"), str)
-            )
             _validate_completion(
                 new_current,
                 repository,
                 head_ref,
                 changed_paths=changed_paths,
-                pull_request_number=(
-                    None if historical_promotion else pull_request_number
-                ),
+                pull_request_number=pull_request_number,
             )
         elif new_current.get("completion") is not None:
             historical_report = new_current["completion"].get("report_path")
@@ -948,42 +931,6 @@ def self_test() -> int:
         _git(repository, "add", "reports/package.json")
         _git(repository, "commit", "-m", "Merge pull request #123")
         merge_sha = _git(repository, "rev-parse", "HEAD")
-
-        # A later lifecycle PR may promote a package whose delivery PR was
-        # already squash-merged while canonical state still listed it as next.
-        historical_previous = {
-            "current_package": {
-                "package_id": "previous",
-                "kind": "review",
-                "name": "Previous",
-                "status": "complete",
-                "goal": "Previous package",
-            },
-            "next_package": {**previous["next_package"], "status": "active"},
-        }
-        historical_promotion = {
-            "current_package": {
-                **promoted["current_package"],
-                "completion": {
-                    "pull_request": 123,
-                    "merge_commit_sha": merge_sha,
-                    "completed_on": "2026-11-25",
-                    "report_path": "reports/package.json",
-                },
-            },
-            "next_package": promoted["next_package"],
-            "next_package_selection": "Candidate package",
-            "rationale": "The original delivery PR was already merged; this PR closes the delayed lifecycle pointer.",
-        }
-        validate_transition(
-            historical_previous,
-            historical_promotion,
-            repository,
-            head_ref="HEAD",
-            base_ref=base_ref,
-            pull_request_number=124,
-        )
-
         # Resolve the GitHub squash merge from its PR number when the
         # durable state still contains only the original package commit SHA.
         validate_transition(
