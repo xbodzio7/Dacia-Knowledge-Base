@@ -135,3 +135,16 @@ The existing import/review artifacts support additional physical-page references
 | `src_pl_striker_price_my26_20261102` | 6, 7 | `imported_observation_page` | Existing technical review records scalar/range imports on page 6 and vector-dimension imports on page 7. |
 
 These are explicit references to existing work, not new page extraction, new semantic review, or standardized page-operation receipts. Existing `declared_reviewed_pages` values were not broadened: isolated source-page references must not be promoted into complete reviewed-page inventories.
+
+
+## Pass 4 — Jogger and Sandero Stepway page references recovered (2026-12-13)
+
+Existing fixed import contracts support these additional references without reopening any PDF:
+
+| Source code | Pages | Evidence class | Existing artifact basis |
+|---|---:|---|---|
+| `src_pl_jogger_price_my26_20260401` | 5 | `imported_observation_page` | The existing superseding fog-light observation import explicitly binds the April baseline observation to printed page 5. The pre-existing page-6 review inventory remains unchanged. |
+| `src_pl_jogger_price_my26_20260703` | 4 | `imported_observation_page` | The same import contract explicitly binds the July superseding observation to printed page 4. |
+| `src_pl_sandero_stepway_essential_ecog120_mt_20260626` | 2, 5, 6 | `imported_observation_page` | The fixed source-gap import script assigns wheel finish to page 2, torque RPM ranges to page 5, and dimensions/ground-clearance observations to page 6. |
+
+These are references to page numbers already embedded in source-bound import contracts. They do not broaden declared full-page review inventories, certify visual review, or create operation receipts. No PDF was downloaded, rendered or re-extracted, and no master data was changed.
