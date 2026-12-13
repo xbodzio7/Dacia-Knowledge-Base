@@ -20,8 +20,8 @@
     "missing_source_sha256": [
       "src_pl_duster_price_my26_20261001"
     ],
-    "entries_with_source_page_references": 3,
-    "source_page_reference_records": 8
+    "entries_with_source_page_references": 11,
+    "source_page_reference_records": 27
   },
   "sources": [
     {
@@ -539,14 +539,27 @@
       "artifacts": [
         "project/packages/bigster-my26-20261102-source-binary-recovery.md",
         "project/packages/bigster-my26-20261102-hybrid155-voltage-reconciliation-20261212.md",
-        "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.md"
+        "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.md",
+        "data/imports/configuration_values/bigster-page6-hybrid155-system-voltage-20261102.json"
       ],
       "declared_reviewed_pages": [
         6
       ],
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Binary recovery and exact page-6 voltage reconciliation exist; other pages not consolidated."
+      "notes": "Binary recovery and exact page-6 voltage reconciliation exist; other pages not consolidated.",
+      "source_page_references": [
+        {
+          "page": 6,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "project/packages/bigster-my26-20261102-hybrid155-voltage-reconciliation-20261212.md",
+            "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.md",
+            "data/imports/configuration_values/bigster-page6-hybrid155-system-voltage-20261102.json"
+          ],
+          "notes": "The fixed import specification assigns source_page 6 and binds the 280 V Hybrid 155 cell to exactly three source-linked 4x2 configurations; the existing import report records the same source, date and physical page. Its needs_review status remains unchanged."
+        }
+      ]
     },
     {
       "source_code": "src_pl_duster_price_my26_20261102",
@@ -559,14 +572,32 @@
       "artifacts": [
         "project/packages/duster-my26-20261102-page9-dimension-crosswalk-2026-11-19.md",
         "project/packages/duster-price-list-20261102-commercial-reconciliation.md",
-        "data/reporting/duster_my26_20261102_dimension_diagram_crosswalk_review_20261119.md"
+        "data/reporting/duster_my26_20261102_dimension_diagram_crosswalk_review_20261119.md",
+        "data/reporting/duster_my26_20261102_dimension_diagram_crosswalk_review_20261119.json",
+        "data/imports/configuration_values/duster-page9-front-track-20261102.json",
+        "data/imports/configuration_values/duster-page9-rear-track-20261102.json",
+        "data/imports/configuration_values/duster-page9-ground-clearance-20261102.json"
       ],
       "declared_reviewed_pages": [
         9
       ],
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Exact page-9 diagram crosswalk plus commercial reconciliation; page-9 receipt metadata not standardized."
+      "notes": "Exact page-9 diagram crosswalk plus commercial reconciliation; page-9 receipt metadata not standardized.",
+      "source_page_references": [
+        {
+          "page": 9,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "project/packages/duster-my26-20261102-page9-dimension-crosswalk-2026-11-19.md",
+            "data/reporting/duster_my26_20261102_dimension_diagram_crosswalk_review_20261119.json",
+            "data/imports/configuration_values/duster-page9-front-track-20261102.json",
+            "data/imports/configuration_values/duster-page9-rear-track-20261102.json",
+            "data/imports/configuration_values/duster-page9-ground-clearance-20261102.json"
+          ],
+          "notes": "The completed visual crosswalk maps the printed page-9 diagram to six exact configurations and the three fixed declarative import specs materialize 18 missing front-track, rear-track and ground-clearance observations. This is a page citation for existing imports, not a new review or operation receipt."
+        }
+      ]
     },
     {
       "source_code": "src_pl_sandero_stepway_price_my26_20261102",
@@ -579,12 +610,42 @@
       "artifacts": [
         "project/packages/fuel-tank-capacity-semantics-foundation-20261118.md",
         "data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.md",
-        "project/sources/sandero_stepway_catalogue_price_history_review.json"
+        "project/sources/sandero_stepway_catalogue_price_history_review.json",
+        "data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.json"
       ],
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Source-linked semantic and price-history work; physical page references not consolidated."
+      "notes": "Source-linked semantic and price-history work; physical page references not consolidated.",
+      "source_page_references": [
+        {
+          "page": 2,
+          "reference_type": "gap_review_page",
+          "artifacts": [
+            "data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.md",
+            "data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.json"
+          ],
+          "notes": "The existing source-bound review explicitly classifies printed page 2 as broad marketing material descriptions without precise grade/configuration-level attribute values; no master-data import was made."
+        },
+        {
+          "page": 3,
+          "reference_type": "gap_review_page",
+          "artifacts": [
+            "data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.md",
+            "data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.json"
+          ],
+          "notes": "The existing source-bound review records grade-level appearance and trim descriptors while explicitly preserving narrow attribute semantics; no unsupported configuration-level values were imported."
+        },
+        {
+          "page": 6,
+          "reference_type": "gap_review_page",
+          "artifacts": [
+            "data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.md",
+            "data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.json"
+          ],
+          "notes": "The existing source-bound review records a dimension diagram with unresolved interior callouts and no exact semantic/configuration crosswalk; generic dimensions were not inferred and no master-data import was made."
+        }
+      ]
     },
     {
       "source_code": "src_pl_spring_price_my26_20260206",
