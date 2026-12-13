@@ -1999,3 +1999,14 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **Test design:** smoke checks cover a valid plan, a missing referenced artifact and a missing next package. They run inside `dkb_autonomous_engine_contract.py --check` and do not increase the pytest baseline.
 - **Scope boundary:** this is a useful planning increment, not a fully autonomous agent and not a TinyFish replacement. It does not browse, extract, interpret evidence, execute data tasks or author PRs. Phase 2 document records the remaining architecture and dependencies.
 - **Required next action:** inspect the exact candidate diff and run all six required PR checks on the final head. Merge only after exact-head success, current-main base, zero commits behind, clean mergeability and technical review. Then run the AE manually to verify that the Actions summary correctly reports the canonical next task. Schedule operation remains a separate unverified issue.
+
+
+## Latest durable checkpoint override — 2026-12-13 (Spring/Striker page references prepared)
+
+- **Verified main:** `841e383da9bdcc7812ee624579374078ebec8a06`; PR #1063 is merged as this commit after all six required checks passed on exact head `dafb3d0cc603d05910499d3a496a41a36a905c26`.
+- **Current package:** `pdf_existing_documentary_evidence_reconciliation_20261213_001` remains active in `project/state.json`.
+- **Current candidate branch:** `data/pdf-page-reference-normalization-spring-striker-20261213`, created from the verified main SHA; the Spring summary correction is included in the candidate branch history.
+- **Scope prepared:** normalized only existing documentary page references for Spring MY26 (pages 1, 3, 4, 5, 6) and Striker MY26 (pages 4, 5, 6, 7) in the existing evidence ledger; updated the reconciliation report and canonical progress checkpoint.
+- **No-repeat boundary:** no PDF was downloaded, rendered, re-extracted or re-reviewed. No master data, source registry, reviewed-page inventory or operation receipt was changed. The new references are linked to already-declared artifacts and explicitly classified by evidence type.
+- **Next action:** validate the candidate branch in the six required PR checks; repair only in-scope failures; merge automatically once exact-head checks pass and the base is current/clean.
+- **AE runtime:** manual workflow run #49164798116 completed successfully and executed planner and allowlisted executor steps; scheduled execution remains unverified.

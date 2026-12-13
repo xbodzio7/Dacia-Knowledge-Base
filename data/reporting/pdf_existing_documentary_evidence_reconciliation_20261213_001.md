@@ -56,9 +56,9 @@ The machine-readable ledger records these separately under `source_page_referenc
 | `src_pl_bigster_price_my26_20261102` | `project/packages/bigster-my26-20261102-source-binary-recovery.md`; `project/packages/bigster-my26-20261102-hybrid155-voltage-reconciliation-20261212.md`; `data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.md` | Binary recovery and exact page-6 voltage reconciliation exist; source SHA-256 is registered. Other commercial review pages remain to be consolidated. |
 | `src_pl_duster_price_my26_20261102` | `project/packages/duster-my26-20261102-page9-dimension-crosswalk-2026-11-19.md`; `project/packages/duster-price-list-20261102-commercial-reconciliation.md`; `data/reporting/duster_my26_20261102_dimension_diagram_crosswalk_review_20261119.md` | Exact page-9 diagram crosswalk plus commercial reconciliation; source SHA-256 registered. Exact page-9 receipt metadata still needs normalization. |
 | `src_pl_sandero_stepway_price_my26_20261102` | `project/packages/fuel-tank-capacity-semantics-foundation-20261118.md`; `data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.md`; `project/sources/sandero_stepway_catalogue_price_history_review.json` | Source-linked semantic and price-history work; explicit physical page references exist in reports but need consolidation. |
-| `src_pl_spring_price_my26_20260206` | `project/packages/spring-my26-price-commercial-matrix-import-20261116.md`; `data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.md`; `project/packages/spring-my26-dimension-and-dc40-review-20261120.md` | Seven-page source registration and commercial matrix import plus focused follow-up review. Page references exist; standardized page receipts not identified. |
+| `src_pl_spring_price_my26_20260206` | `project/packages/spring-my26-price-commercial-matrix-import-20261116.md`; `data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.md`; `project/packages/spring-my26-dimension-and-dc40-review-20261120.md` | Existing physical-page references normalized for pages 1, 3, 4, 5 and 6; import references remain distinct from the bounded page-5 review and page-6 imported dimension observations. |
 | `src_pl_jogger_price_my26_20261102` | `project/packages/jogger-my26-20261102-source-capture.md`; `data/source_intake/jogger_my26_20261102_capture.json`; `data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json` | Nine-page source capture includes full-document SHA-256, page count, per-page text SHA-256 values and a page-by-page comparison with the prior edition. This is an existing text-page inventory and must be reused. It lacks render hashes and a standardized operation receipt; do not re-extract its pages. |
-| `src_pl_striker_price_my26_20261102` | `project/packages/striker-my26-catalogue-price-import-20261122.md`; `data/reporting/striker_my26_technical_data_review_20261124_001.md`; `data/reporting/striker_my26_priced_options_packages_matrix_20261124_001.md`; `project/reviews/striker-my26-p-marker-and-package-composition-evidence-review-2026-11-24.md` | Multiple source-linked imports/reviews; page 6 is explicitly used for technical evidence. Standardized page receipts not yet found. |
+| `src_pl_striker_price_my26_20261102` | `project/packages/striker-my26-catalogue-price-import-20261122.md`; `data/reporting/striker_my26_technical_data_review_20261124_001.md`; `data/reporting/striker_my26_priced_options_packages_matrix_20261124_001.md`; `project/reviews/striker-my26-p-marker-and-package-composition-evidence-review-2026-11-24.md` | Existing physical-page references normalized for pages 4, 5, 6 and 7: package cross-check, priced-options matrix, technical scalar/range observations and dimension diagram. |
 
 
 ## Machine-readable documentary evidence index and validation
@@ -119,3 +119,19 @@ The source registry still has two Duster records whose `file_path` is an officia
 - All seven unmatched tracked paths are explained by six byte-identical alias pairs, proven by identical Git blob object IDs in the baseline Git tree.
 - The Duster 2026-10-01 SHA-256 remains unresolved.
 - No PDF was re-extracted, no source record was added, and no existing master-data observation was changed during this pass.
+
+
+## Pass 3 — Spring and Striker page references recovered (2026-12-13)
+
+The existing import/review artifacts support additional physical-page references without reopening either PDF:
+
+| Source code | Pages | Evidence class | Existing artifact basis |
+|---|---:|---|---|
+| `src_pl_spring_price_my26_20260206` | 1, 3, 4 | `import_spec_page` | Existing price/commercial import contract and reconciliation report. |
+| `src_pl_spring_price_my26_20260206` | 5 | `page_inventory_reference` | Focused dimension review cites wheel-size technical footnotes. |
+| `src_pl_spring_price_my26_20260206` | 6 | `imported_observation_page` | Existing dimension review records the diagram and two ground-clearance observations imported for Expression and Extreme. |
+| `src_pl_striker_price_my26_20261102` | 4 | `page_inventory_reference` | Existing priced-options report records the panoramic-roof cross-check. |
+| `src_pl_striker_price_my26_20261102` | 5 | `import_spec_page` | Existing priced-options/packages matrix. |
+| `src_pl_striker_price_my26_20261102` | 6, 7 | `imported_observation_page` | Existing technical review records scalar/range imports on page 6 and vector-dimension imports on page 7. |
+
+These are explicit references to existing work, not new page extraction, new semantic review, or standardized page-operation receipts. Existing `declared_reviewed_pages` values were not broadened: isolated source-page references must not be promoted into complete reviewed-page inventories.
