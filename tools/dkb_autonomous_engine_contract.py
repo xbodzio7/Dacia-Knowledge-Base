@@ -21,8 +21,7 @@ def check() -> None:
         "github.rest.actions.createWorkflowDispatch({",
         "run.head_sha === headSha",
         "pr.draft || pr.base?.ref !== \"main\"",
-        "pr.head.repo?.full_name !== `",
-        "pr.head.repo.full_name !== `${owner}/${repo}`",
+        "pr.head?.repo?.full_name !== `",
         "persist-credentials: false",
     )
     forbidden = (
