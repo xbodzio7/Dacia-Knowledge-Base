@@ -1,0 +1,94 @@
+# Existing documentary evidence reconciliation — 2026-12-13
+
+**Package:** `pdf_existing_documentary_evidence_reconciliation_20261213_001`  
+**Status:** in progress — source-to-document mapping pass 1  
+**Baseline:** `main` at `6dde173c50af89c60c8f339d18d67bf8aeaec5b4`  
+**Input audit:** `data/reporting/pdf_source_page_coverage_audit_20261213.json`
+
+## Purpose and evidence rules
+
+The baseline audit identifies 25 registered configuration PDFs that are absent from the existing standardized candidate/native page ledgers. This is a coverage gap, **not evidence that the pages were never processed**. This reconciliation maps existing documentary outputs and preserves the distinction between:
+
+- **Explicit page inventory / review** — an artifact explicitly enumerates physical PDF pages or states that each page was reviewed.
+- **Documentary audit / import output** — source-linked report, importer, or master-data output exists, but this alone is not a standardized page receipt.
+- **Source-gap disposition** — a bounded review records resolved, unresolved, or source-exhausted slots; it is not proof that every page was processed.
+- **Unresolved identity** — path aliases or source bytes still require exact SHA-256 comparison.
+
+No page is declared unprocessed based on absence from the candidate ledger. No page receipt is synthesized from narrative prose. No source row or PDF is duplicated by this report.
+
+## Mapping of the 25 sources
+
+| Source code | Existing evidence found in repository | Current classification / remaining limitation |
+|---|---|---|
+| `src_pl_sandero_expression_ecog120_mt_20260626` | `data/reporting/sandero_expression_source_gap_review.md`; `project/packages/sandero-residual-source-closure-20260801.md`; `reports/recovered/dkb_source_coverage.md` | Source-gap disposition and source-linked coverage/import history. No standardized physical-page receipt identified yet. |
+| `src_pl_sandero_journey_ecog120_mt_20260626` | `data/reporting/sandero_journey_source_gap_review.md`; `project/packages/sandero-residual-source-closure-20260801.md`; `reports/recovered/dkb_source_coverage.md` | Source-gap disposition and source-linked coverage/import history. No standardized physical-page receipt identified yet. |
+| `src_pl_sandero_stepway_essential_ecog120_mt_20260626` | `data/reporting/sandero_stepway_essential_source_gap_review.md`; `tools/import_sandero_stepway_essential_source_gap_20260626.py`; `tools/close_stepway_essential_reporting_dependencies_20260801.py` | Review states page-by-page inspection against bounded scope records; exact physical-page list/receipt still needs extraction from the source report and import contract. |
+| `src_pl_sandero_stepway_expression_ecog120_at_20260626` | `data/reporting/sandero_stepway_expression_auto_source_gap_review.md`; `tools/close_stepway_expression_auto_reporting_dependencies_20260801.py` | Source-gap disposition; inspect report for explicit reviewed-page list before recording any page receipt. |
+| `src_pl_sandero_stepway_expression_ecog120_mt_20260626` | `data/reporting/sandero_stepway_expression_source_gap_review.md`; `tools/close_stepway_expression_reporting_dependencies_20260801.py` | Source-gap disposition; inspect report for explicit reviewed-page list before recording any page receipt. |
+| `src_pl_sandero_stepway_extreme_ecog120_at_20260626` | `reports/recovered/dkb_source_coverage.md`; `data/reporting/existing_configuration_missing_data_analysis.md`; `data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.md` | Existing completeness/gap dispositions; exact page-level review artifact not yet confirmed. |
+| `src_pl_sandero_stepway_extreme_ecog120_mt_20260626` | `reports/recovered/dkb_source_coverage.md`; `data/reporting/existing_configuration_missing_data_analysis.md`; `data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.md` | Existing completeness/gap dispositions; exact page-level review artifact not yet confirmed. |
+| `src_pl_duster_price_my26_py25_20260206` | `project/reviews/duster-source-intake.md`; `project/reviews/duster-catalog-bootstrap.md`; `project/reviews/duster-technical-specification-import.md`; `project/reviews/duster-catalog-price-import.md`; `tools/duster_technical_specifications.py` | Extensive source-linked import history. Page 9 is explicitly referenced for WLTP/CO₂ observations; other import page references must be inventoried from specs before receipt creation. |
+| `src_pl_jogger_price_my26_20260401` | `project/reviews/jogger-source-binary-archival.md`; `project/reviews/jogger-page6-source-completion.md`; `project/reviews/jogger-wltp-efficiency-range-import.md`; `project/reviews/jogger-equipment-availability-import.md`; `project/reviews/jogger-lpg-capacity-modeling.md` | Explicit source-linked page-6 work and multiple import outputs. Exact page receipts and operation/output digests are not yet standardized. |
+| `src_pl_sandero_stepway_price_my26_20260703` | `data/reporting/interface_source_coverage_repair.json`; `tools/import_sandero_stepway_catalog_completion.py`; `data/master/commercial_items.csv` | Existing source-linked catalogue/import outputs; page-level provenance should be extracted from import specs and repair report. |
+| `src_pl_duster_price_my26_20260703` | `data/reporting/duster_ecog120_automatic_gap_evidence.spec`; `project/packages/duster-ecog120-automatic-cargo-emissions-review-20260725.md`; `tools/import_duster_ecog120_automatic_cargo_20260725.py` | Bounded source-gap evidence and import package; exact pages are available in the spec but not yet transcribed into a common receipt. |
+| `src_pl_jogger_price_my26_20260703` | `project/packages/jogger-my26-fog-light-superseding-observations-20260731.md`; `tools/import_jogger_fog_light_superseding_observations.py`; `tools/jogger_catalogue_price_history.py` | Dated source comparison and import outputs; exact reviewed pages and page-operation receipts remain to be normalized. |
+| `src_pl_bigster_price_my26_20260703` | `tools/import_bigster_equipment_commercial.py`; `tools/import_bigster_technical_specifications.py`; `data/master/commercial_items.csv` | Equipment/commercial and technical import outputs exist; exact source-page inventory must be extracted from importer specs. |
+| `src_pl_spring_price_my25_stock_20260708` | `project/source-audit/spring-price-my25-stock-20260708-page-inventory.md`; `project/source-audit/spring-evidence-ledger-20260802.md`; `project/packages/legacy_pdf_full_assimilation_spring_sources_001.md` | Explicit complete six-page inventory exists. This is the strongest candidate for a durable page receipt; inspect inventory for per-page digests/operation metadata before promoting it. |
+| `src_pl_duster_price_my26_20260901` | `data/reporting/duster_price_20260901_full_documentary_audit.json` | Full documentary audit exists; source URL and SHA-256 are registered. Audit has no page array, so it remains a documentary audit claim, not a standardized page receipt. |
+| `src_pl_sandero_stepway_price_my26_20261001` | `data/reporting/sandero_stepway_price_list_20261001_reconciliation_001.json` | Explicit full review of physical pages 1–9, with supplied-file SHA-256. Page list is explicit; per-page operation/output hashes are not recorded in this artifact. |
+| `src_pl_jogger_price_my26_20261001` | `project/packages/jogger-price-list-2026-10-01-commercial-matrix-completion.md`; `data/reporting/jogger_my26_20261001_paint_and_heated_seat_applicability_review_20261119_001.md`; `tools/import_jogger_price_list_commercial_matrix_20261001.py` | Source-linked commercial import and later applicability review. Extract exact page references from package/spec before recording them as page receipts. |
+| `src_pl_bigster_price_my26_20261001` | `project/reviews/bigster-price-list-20261001-technical-scalar-reconciliation.md`; `data/reporting/bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.md`; `project/packages/bigster-price-list-20261001-20261102-commercial-matrix-import.md` | Source-linked technical, HDC and commercial reconciliation; archive identity and SHA-256 are documented. Exact physical pages need extraction from each report. |
+| `src_pl_duster_price_my26_20261001` | `data/reporting/duster_price_20261001_full_documentary_audit.json` | Ten-page full-document review claim and comparison to 2026-09-01. The audit explicitly says SHA-256 was unavailable under web-only access; source identity must not be retroactively treated as hash-verified. |
+| `src_pl_bigster_price_my26_20261102` | `project/packages/bigster-my26-20261102-source-binary-recovery.md`; `project/packages/bigster-my26-20261102-hybrid155-voltage-reconciliation-20261212.md`; `data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.md` | Binary recovery and exact page-6 voltage reconciliation exist; source SHA-256 is registered. Other commercial review pages remain to be consolidated. |
+| `src_pl_duster_price_my26_20261102` | `project/packages/duster-my26-20261102-page9-dimension-crosswalk-2026-11-19.md`; `project/packages/duster-price-list-20261102-commercial-reconciliation.md`; `data/reporting/duster_my26_20261102_dimension_diagram_crosswalk_review_20261119.md` | Exact page-9 diagram crosswalk plus commercial reconciliation; source SHA-256 registered. Exact page-9 receipt metadata still needs normalization. |
+| `src_pl_sandero_stepway_price_my26_20261102` | `project/packages/fuel-tank-capacity-semantics-foundation-20261118.md`; `data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.md`; `project/sources/sandero_stepway_catalogue_price_history_review.json` | Source-linked semantic and price-history work; explicit physical page references exist in reports but need consolidation. |
+| `src_pl_spring_price_my26_20260206` | `project/packages/spring-my26-price-commercial-matrix-import-20261116.md`; `data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.md`; `project/packages/spring-my26-dimension-and-dc40-review-20261120.md` | Seven-page source registration and commercial matrix import plus focused follow-up review. Page references exist; standardized page receipts not identified. |
+| `src_pl_jogger_price_my26_20261102` | `project/packages/jogger-my26-20261102-source-capture.md`; `data/source_intake/jogger_my26_20261102_capture.json`; `data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json` | Source capture and registration/reconciliation output exist; source SHA-256 registered. Determine whether capture JSON has complete per-page receipts before any reprocessing. |
+| `src_pl_striker_price_my26_20261102` | `project/packages/striker-my26-catalogue-price-import-20261122.md`; `data/reporting/striker_my26_technical_data_review_20261124_001.md`; `data/reporting/striker_my26_priced_options_packages_matrix_20261124_001.md`; `project/reviews/striker-my26-p-marker-and-package-composition-evidence-review-2026-11-24.md` | Multiple source-linked imports/reviews; page 6 is explicitly used for technical evidence. Standardized page receipts not yet found. |
+
+## Source identity and alias exceptions
+
+The seven tracked PDFs without a direct `sources.csv:file_path` match are:
+
+1. `PDF/Cenniki/DACIA BIGSTER cennik MY26 20261001.pdf`
+2. `PDF/Cenniki/DACIA DUSTER cennik MY26 20260901.pdf`
+3. `PDF/Cenniki/DACIA JOGGER cennik MY26 20261001.pdf`
+4. `PDF/Cenniki/DACIA SANDERO cennik MY26 20261102.pdf`
+5. `owner_supplied/2026-09-01/46301fd879.pdf`
+6. `owner_supplied/2026-10-01/691228b661.pdf`
+7. `owner_supplied/2026-11-02/f07ca0a87f.pdf`
+
+Candidate relationships, **not yet accepted as identity matches**:
+
+| Tracked path | Likely source relationship | Required proof |
+|---|---|---|
+| Bigster 2026-10-01 under `PDF/Cenniki/` | Existing source is registered at `owner_supplied/2026-10-01/d477c604e8.pdf` | Compute both file hashes and compare to registered SHA-256 `0964b3a3…`. |
+| Duster 2026-09-01 under `PDF/Cenniki/` | Existing source record uses the official URL; owner-supplied alias is `owner_supplied/2026-09-01/46301fd879.pdf` | Compare both tracked file hashes to registered SHA-256 `d2240bf2…`. |
+| Jogger 2026-10-01 under `PDF/Cenniki/` | Existing source is registered at `owner_supplied/2026-10-01/f5cdbd7878.pdf` | Compare both tracked file hashes to registered SHA-256 `12e536c1…`. |
+| Sandero 2026-11-02 under `PDF/Cenniki/` | Existing source is registered at `owner_supplied/2026-11-02/3b4618d7da.pdf` | Compare both tracked file hashes to registered SHA-256 `8ee10aaf…`. |
+| Duster owner-supplied 2026-11-02 | Likely alias of registered `PDF/Cenniki/DACIA DUSTER cennik MY26 20261102.pdf` | Compare file hash with registered SHA-256 `dd6c65d0…`. |
+| Sandero owner-supplied 2026-10-01 | Likely alias of registered `PDF/Cenniki/DACIA SANDERO cennik MY26 20261001.pdf` | Compare file hash with registered SHA-256 `c980c55e…`. |
+| Duster owner-supplied 2026-09-01 | May be same source bytes as the official URL registered in `sources.csv` | Compare file hash with registered SHA-256 `d2240bf2…`. |
+
+Do not delete or rename any file until byte identity is proven. The source registry currently contains two Duster records with remote `file_path` values: 2026-09-01 and 2026-10-01. The 2026-09-01 record has a valid registered SHA-256; the 2026-10-01 record does not.
+
+## Missing Duster SHA-256
+
+`src_pl_duster_price_my26_20261001` has no registered SHA-256 and its `file_path` is the unversioned official URL `https://cdn.group.renault.com/dac/pl/pdf/cenniki/duster-price.pdf`. The ten-page documentary audit explicitly records `sha256_status: not_available_from_web_only_source_access`. Do not copy the 2026-09-01 or 2026-11-02 digest, infer a hash from the URL, or assign a digest until the exact 2026-10-01 bytes are available and hashed. The report's comparison to the 2026-09-01 edition is documentary evidence, not proof of byte identity.
+
+## Next reconciliation steps
+
+1. Inspect the 25 source-specific reports/import specifications and extract their declared physical pages into a source-to-page matrix. Keep page-level review claims separate from machine-verifiable operation receipts.
+2. Inspect the Spring MY25 six-page inventory and Jogger MY26 source-capture JSON for per-page text/render hashes and operation metadata. Reuse existing outputs; do not render again unless a required digest is absent.
+3. Verify all seven path relationships using repository blob bytes / SHA-256, not filenames. If exact bytes cannot be retrieved through the GitHub connector, record the limitation and do not assert equivalence.
+4. Recover the exact 2026-10-01 Duster PDF bytes before resolving its missing SHA-256. If unavailable, retain the explicit unresolved status.
+5. Design the durable operation receipt as an extension of the existing canonical evidence architecture. Required identity: source code + source SHA-256 + physical page + operation type + output digest. Include explicit empty/no-candidate outcomes. Do not equate candidate inventory or narrative report claims with semantic review.
+6. Add tests for source identity, duplicate receipts, page bounds, empty outcomes, deterministic output digests and no-repeat behavior before broadening the guard.
+
+## Progress and non-claims
+
+- All 25 source codes were cross-referenced to existing repository artifacts in this first mapping pass.
+- This is a documentary cross-reference only; it does **not** certify that every listed source has a complete page receipt.
+- The seven path relationships remain hypotheses pending exact byte-hash comparison.
+- The Duster 2026-10-01 SHA-256 remains unresolved.
+- No PDF was re-extracted, no source record was added, and no existing master-data observation was changed during this pass.
