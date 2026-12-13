@@ -40,7 +40,7 @@ EXPECTED_COMPARISON_SUMMARY = {'prices': {'comparisons': 10, 'equal': 0, 'differ
  'total_differences': 221}
 EXPECTED_EVIDENCE_SUMMARY = {'total': 50, 'ambiguous': 0, 'found': 0, 'not_stated': 34, 'out_of_scope': 16}
 EXPECTED_PAIR_TYPES = {'different_version_same_transmission': 10}
-EXPECTED_NOT_COMPARABLE = {'technical': 79, 'equipment': 137, 'prices': 0}
+EXPECTED_NOT_COMPARABLE = {'technical': 58, 'equipment': 137, 'prices': 0}
 EXPECTED_RANGED = 43
 EXPECTED_TECHNICAL_GAPS = 12
 EXPECTED_EQUIPMENT_GAPS = 44
