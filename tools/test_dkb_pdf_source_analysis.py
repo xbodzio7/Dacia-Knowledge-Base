@@ -238,6 +238,18 @@ class PdfExtractionReuseGuardTests(unittest.TestCase):
         with self.assertRaises(ReuseGuardError):
             inspect_reuse(self.ledger, self.digest, 4, 5)
 
+    def test_canonical_stepway_brochure_pages_are_blocked_as_already_extracted(self):
+        ledger_path = ROOT / "data/reporting/official_dacia_pdf_candidate_ledger.json"
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+        result = inspect_reuse(
+            ledger,
+            "800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48",
+            1,
+            21,
+        )
+        self.assertEqual(result["decision"], "block")
+        self.assertEqual(result["overlap_pages"], list(range(1, 22)))
+
 
 if __name__ == "__main__":
     unittest.main()
