@@ -77,3 +77,8 @@ This first increment automates the missing-dispatch problem. It does not yet dia
 ## Rollout
 
 The controller is introduced through a normal PR. The schedule adjustment becomes active only after that PR is merged to `main`. Observe the next scheduled slots without further cron edits; repeated changes would reset the diagnostic window. If no scheduled run appears after a reasonable observation period, investigate the schedule actor/account and GitHub Actions scheduler state rather than repeatedly changing the workflow.
+
+
+## Phase 2 hand-off
+
+Phase 2 begins with a read-only state-aware task planner. See project/DKB_AUTONOMOUS_ENGINE_PHASE_2.md for its scope, explicit limitations, capability roadmap and acceptance boundary. The planner reports the canonical next package and its recorded action; it does not execute source work or claim TinyFish replacement.
