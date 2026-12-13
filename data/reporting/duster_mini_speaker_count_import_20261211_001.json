@@ -457,7 +457,7 @@
       }
     ],
     "scope": "Duster Mini 4×4 multimedia observations and availability from printed brochure pages 15–17 across six configurations.",
-    "status": "current",
-    "revalidation_note": "Revalidated on the Sandero hatchback brochure PR #1049 after twelve Sandero hatchback scalar observations were appended. This report's Bigster/Duster/Stepway configurations, source evidence and conclusions are unchanged; only the shared configuration_attribute_values.csv input fingerprint was refreshed. The appended rows are exclusively Sandero hatchback and do not overlap this report's model/configuration scope."
+    "status": "needs_review",
+    "revalidation_note": "The shared master scalar CSV changed in PR #1049. The twelve appended observations are exclusively Sandero hatchback and do not overlap this Duster report's configurations, but the repository-wide analytical impact gate requires paired report revalidation. Deferred pending a dedicated impact review; do not treat this report as current."
   }
 }
