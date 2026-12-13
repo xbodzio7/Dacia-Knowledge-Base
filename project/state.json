@@ -133,11 +133,11 @@
     "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json"
   },
   "next_package": {
-    "package_id": "pdf_source_page_reuse_guard_20261213_001",
+    "package_id": "pdf_source_page_receipt_coverage_20261213_001",
     "kind": "reliability_guard",
-    "name": "PDF Source-Page Extraction Reuse Guard",
-    "status": "planned",
-    "goal": "Extend repeat-prevention across repository PDF analysis workflows by matching immutable source SHA-256 and physical page ranges against existing durable extraction evidence, requiring a documented refresh reason for justified repeats, and enforcing candidate review membership without creating a parallel evidence ledger."
+    "name": "Registered PDF Source Page Receipt Coverage Audit",
+    "status": "active",
+    "goal": "Reconcile every registered PDF source against existing durable page-level extraction and review evidence without reprocessing completed pages; then extend the no-repeat guard with durable operation receipts, candidate disposition membership and source identity validation across all PDF families."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -214,8 +214,8 @@
     "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
-  "next_package_selection": "PDF Source-Page Extraction Reuse Guard",
-  "rationale": "PR #1053 merged the accepted-evidence/import-row reconciliation contract, and PR #1054 removed unconditional Stepway full-PDF re-analysis after unrelated main pushes. The next bounded reliability package extends the no-repeat rule to the reusable PDF analysis workflow using the existing canonical candidate ledger. Initial coverage is five official brochures/114 pages; broader cennik/source families, candidate disposition membership and durable run-manifest evidence remain explicit follow-up scope. Resume source/data completion after these safeguards are validated.",
+  "next_package_selection": "Registered PDF Source Page Receipt Coverage Audit",
+  "rationale": "PR #1055 merged the bounded source-SHA/physical-page guard for five brochure sources. The follow-up audit found 101 registered PDF sources (95 configuration PDFs and 6 brochures), 106 tracked PDF files, five candidate-ledger sources/114 pages, and 70 configurator PDFs with 654 existing page-inventory rows. Twenty-six sources have no standardized page receipt in those two registries; this is not evidence that they were never processed. Reconcile existing source-specific reports, page inventories, capture manifests and aliases before implementing durable receipts or running any new extraction.",
   "package_replanning": {
     "from_package_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
     "to_package_id": "sandero_brochure_gap_closure_20261212_001",
