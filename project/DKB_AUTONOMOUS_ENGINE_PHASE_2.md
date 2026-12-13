@@ -1,6 +1,6 @@
 # DKB Autonomous Engine — Phase 2: State-aware task planning
 
-**Status:** planner and first allowlisted read-only executor implemented; awaiting CI and end-to-end workflow verification.
+**Status:** planner and first allowlisted read-only executor merged to `main`; all six required PR checks passed; end-to-end AE workflow execution remains unverified.
 **Purpose:** make every AE run useful before autonomous task execution is available.
 
 ## First capability increment
@@ -27,10 +27,10 @@ The planner is deliberately deterministic. It must not infer applicability, fill
 
 | Capability | Required implementation | State |
 |---|---|---|
-| Read canonical project state and choose the declared task | State-aware planner | Implemented in this candidate |
+| Read canonical project state and choose the declared task | State-aware planner | Implemented on `main` |
 | Check task prerequisites and detect missing artifacts | Read-only artifact preflight | Implemented in this candidate |
 | Discover open PRs and dispatch missing validation | Existing GitHub Actions controller | Implemented; schedule still unverified |
-| Run deterministic repository tools for a declared task | Exact package-ID-to-command allowlist; no shell or PR-controlled arguments | First read-only validator executor implemented; awaiting workflow verification |
+| Run deterministic repository tools for a declared task | Exact package-ID-to-command allowlist; no shell or PR-controlled arguments | Implemented on `main`; six required PR checks passed; workflow execution pending |
 | Recover failed validation safely | Failure classifier, retry policy and exact-head invalidation rules | Not implemented |
 | Acquire public source documents | Source adapter with URL/provenance/hash/page identity checks | Not implemented |
 | Browser interaction with dynamic/third-party sites | Authenticated browser adapter and bounded site workflows | Not implemented |
@@ -61,7 +61,13 @@ Do not attempt to run a model agent inside GitHub Actions until a separately pro
 - No changes to branch protection or the six required checks.
 - No automatic data import without source identity, exact configuration mapping and validated import specifications.
 - No automatic merge except through the existing exact-head/current-main/six-check policy.
-- The first allowlisted deterministic executor must pass CI and an AE workflow run against the current canonical package before source acquisition or master-data write-back is enabled.
+- The first allowlisted deterministic executor has passed all six required PR checks and is merged. Before source acquisition or master-data write-back is enabled, run the AE workflow against the current canonical package and verify its run summary reports the expected planner decision and validator result. The scheduled trigger is still unverified; manual workflow_dispatch is the available test path.
+
+## Validation record — 2026-12-13
+
+- PR #1061 (state-aware planner) was merged to `main` after the six required checks passed.
+- PR #1062 (allowlisted read-only executor) was merged as `dc85d67175688ce07a461cc6dd13d0283527e906`; exact PR head `bbf1bc073eb8ffeb016533abb25f6a03bcdd1082`; all six required checks passed on that exact head.
+- The executor is wired into `.github/workflows/dkb-autonomous-engine.yml` after the planner summary step. The implementation is merged, but no workflow run has yet verified the new executor's runtime output. Do not mark the end-to-end acceptance gate complete until a real AE run confirms it.
 
 ## Candidate validation
 
