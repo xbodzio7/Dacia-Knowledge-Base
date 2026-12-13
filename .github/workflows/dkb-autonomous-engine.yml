@@ -37,6 +37,9 @@ jobs:
       - name: Publish the canonical next-task plan
         run: python tools/dkb_autonomous_engine_planner.py --format markdown >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Execute the allowlisted canonical DKB task
+        run: python tools/dkb_autonomous_engine_executor.py --format markdown >> "$GITHUB_STEP_SUMMARY"
+
       - name: Discover open same-repository PRs and dispatch only missing gates
         uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
         with:
