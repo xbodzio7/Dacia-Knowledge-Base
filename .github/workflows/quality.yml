@@ -124,6 +124,9 @@ jobs:
           }
           printf '%s\n%s\n' "$actual_pdftotext" "$actual_pdfinfo"
 
+      - name: Verify DKB Autonomous Engine workflow safety contract
+        run: python tools/dkb_autonomous_engine_contract.py --check
+
       - name: Run repository data package preflight
         run: python tools/dkb.py package-preflight
 
