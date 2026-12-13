@@ -21,6 +21,11 @@ on:
         required: true
         default: 1
         type: number
+      refresh_reason:
+        description: Specific reason for repeating pages already present in the canonical candidate ledger
+        required: false
+        default: ""
+        type: string
   pull_request:
     paths:
       - ".github/workflows/reusable-pdf-source-analysis.yml"
@@ -57,7 +62,11 @@ jobs:
           grep -Fq "contents: read" "$workflow"
           grep -Fq "persist-credentials: false" "$workflow"
           grep -Fq "expected_sha256" "$workflow"
+          grep -Fq "pdf_extraction_reuse_guard.py" "$workflow"
+          grep -Fq "official_dacia_pdf_candidate_ledger.json" "$workflow"
+          grep -Fq "refresh_reason" "$workflow"
           grep -Fq "git ls-files --error-unmatch" "$workflow"
+          grep -Fq "python tools/test_dkb_pdf_source_analysis.py -v" "$workflow"
           grep -Fq "hashlib.sha256" "$workflow"
           grep -Fq "pdftotext" "$workflow"
           grep -Fq "pdftoppm" "$workflow"
@@ -203,6 +212,21 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
               handle.write(f"pdf_pages={total_pages}\n")
           PY
+
+      - name: Block repeated source-page extraction unless refresh is justified
+        env:
+          EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+          START_PAGE: ${{ inputs.start_page }}
+          END_PAGE: ${{ inputs.end_page }}
+          REFRESH_REASON: ${{ inputs.refresh_reason }}
+        run: |
+          set -euo pipefail
+          python tools/pdf_extraction_reuse_guard.py \\
+            --ledger data/reporting/official_dacia_pdf_candidate_ledger.json \\
+            --source-sha256 "$EXPECTED_SHA256" \\
+            --start-page "$START_PAGE" \\
+            --end-page "$END_PAGE" \\
+            --refresh-reason "$REFRESH_REASON"
 
       - name: Extract text, render images and OCR each page independently
         env:
