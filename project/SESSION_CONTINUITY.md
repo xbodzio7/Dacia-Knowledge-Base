@@ -76,6 +76,21 @@ Update **Latest durable checkpoint** below:
 
 Write concise facts and exact identifiers. Keep historical detail in commits, PRs and reports; the checkpoint should contain only enough information to resume safely. Never copy a guessed SHA or stale package pointer into it.
 
+## Current checkpoint override — 2026-12-13 (AE Phase 2 executor merged)
+
+This is the newest operational resume pointer. It supersedes earlier AE candidate checkpoints, while the PDF evidence package remains the canonical DKB work selector in `project/state.json`.
+
+- **Verified default branch:** `main`, SHA `dc85d67175688ce07a461cc6dd13d0283527e906`, after PR #1062 squash merge.
+- **Merged PR #1061:** state-aware task planner. Its implementation and workflow summary integration are on `main`.
+- **Merged PR #1062:** [feat(ae): add allowlisted read-only task executor](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1062). Exact final head `bbf1bc073eb8ffeb016533abb25f6a03bcdd1082`; all six required checks passed on that exact head; merge commit `dc85d67175688ce07a461cc6dd13d0283527e906`.
+- **AE implementation now on main:** `tools/dkb_autonomous_engine_planner.py`, `tools/dkb_autonomous_engine_executor.py`, updated contract/CLI, and the AE workflow invocation. The executor is restricted to the exact PDF documentary-evidence package ID and a fixed read-only ledger validator command. It uses no shell, arbitrary arguments or PR-controlled executable text; unknown package IDs are skipped safely.
+- **Canonical DKB package:** `pdf_existing_documentary_evidence_reconciliation_20261213_001`, still active in `project/state.json`. Its remaining work is to continue normalizing page references from existing source-specific import specifications, determine whether Duster MY26 2026-10-01 source bytes can be recovered, and design operation receipts only where existing bytes and page outputs support them. Do not re-extract completed pages.
+- **Important acceptance gap:** PR CI validates the implementation and its contract, but the new executor has not yet been observed in a real AE workflow run. The AE schedule has also not been proven to fire. The next AE validation must be a real `workflow_dispatch` run on `main`, confirming both planner and executor sections in the run summary. Do not claim end-to-end runtime success until that is observed.
+- **Current tool limitation:** the connected GitHub actions exposed in this session support reading runs/logs and merging PRs, but no workflow-dispatch action is exposed. Do not fabricate a run or use an unapproved local/terminal workaround. If a manual run is needed, request only the minimal GitHub UI action from the user.
+- **Next action:** obtain one manual AE run, verify the expected ledger validator PASS and planner package ID in its summary, then continue the next uncompleted source-page reference reconciliation step using existing repository artifacts only.
+- **AE schedule diagnosis:** workflow is active and manual run #49159249691 previously succeeded before the executor addition; no scheduled runs were recorded. Root cause remains unproven and likely lies before job execution in GitHub schedule registration/delivery or schedule actor linkage. Keep this separate from code development.
+- **No governance changes:** `main` protection and the six required checks remain unchanged. Automatic squash merge remains authorized only for clean/current PRs with all six exact-head checks passing.
+
 ## Current checkpoint override — 2026-12-13 (PR #1059 merged; source-page reference normalization)
 
 This is the active resume pointer. Older checkpoints and historical logs remain for audit only.
