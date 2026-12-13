@@ -173,7 +173,7 @@ class PdfSourceAnalysisTests(unittest.TestCase):
             Path(__file__).resolve().parents[1]
             / ".github/workflows/sandero-stepway-brochure-inventory.yml"
         ).read_text(encoding="utf-8")
-        self.assertNotIn("\\n  push:\\n", workflow)
+        self.assertNotIn("\n  push:\n", workflow)
         pull_request_block = workflow.split("  pull_request:", 1)[1].split(
             "  workflow_dispatch:", 1
         )[0]
