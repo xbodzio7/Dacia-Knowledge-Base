@@ -312,7 +312,14 @@ class DusterReportingScopeTests(unittest.TestCase):
         )
         self.assertEqual(
             summary["total_differences"],
-            sum(len(pair["differences"]) for pair in default["pairs"]),
+            sum(
+                sum(
+                    item["comparison"] == "different"
+                    for domain in ("prices", "technical", "equipment")
+                    for item in pair[domain]
+                )
+                for pair in default["pairs"]
+            ),
         )
         scope_sets = [scope["configurations"] for scope in SCOPES.values()]
         for index, current in enumerate(scope_sets):
