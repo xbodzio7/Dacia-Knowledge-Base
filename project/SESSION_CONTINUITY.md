@@ -76,22 +76,19 @@ Update **Latest durable checkpoint** below:
 
 Write concise facts and exact identifiers. Keep historical detail in commits, PRs and reports; the checkpoint should contain only enough information to resume safely. Never copy a guessed SHA or stale package pointer into it.
 
-## Current checkpoint override — 2026-12-13 (PDF documentary evidence reconciliation PR #1059)
+## Current checkpoint override — 2026-12-13 (PR #1059 merged; source-page reference normalization)
 
-This is the active resume pointer. Older checkpoints and subsequent historical logs are retained for audit only.
+This is the active resume pointer. Older checkpoints and historical logs remain for audit only.
 
-- **Verified default branch:** `main`, SHA `6dde173c50af89c60c8f339d18d67bf8aeaec5b4`.
-- **Current canonical package:** `pdf_existing_documentary_evidence_reconciliation_20261213_001`, status `active`, as recorded in `project/state.json`.
-- **Pull Request:** #1059, `docs(pdf): reconcile existing evidence for 25 registered sources`; branch `work/pdf-evidence-reconciliation-20261213`, base `main`. The branch was current with main (zero commits behind) when PR #1059 was opened. Resolve the live PR head SHA dynamically after this checkpoint commit.
-- **Committed package artifacts:** 25-source documentary report and JSON index; validator `tools/pdf_source_documentary_evidence_ledger.py`; seven regression tests in `tools/test_pdf_source_documentary_evidence_ledger.py`; CLI registration in `tools/dkb.py`; Quality workflow integration in `.github/workflows/quality.yml`.
-- **Evidence reconciliation:** all 25 selected source codes are mapped to existing artifacts; 65 referenced artifact paths were verified in the Git tree. Six byte-identical duplicate PDF alias pairs are proven by matching Git blob object IDs; no source rows or files were duplicated or deleted.
-- **Evidence boundaries:** ten entries contain explicit physical-page references or reviewed-page lists; one existing Jogger capture has per-page text SHA-256 values; no per-page render hashes are recorded in this set. Documentary claims are not standardized page-operation receipts.
-- **Unresolved source identity:** `src_pl_duster_price_my26_20261001` still has no SHA-256 and no archived bytes found. Do not infer a digest from another edition or from the URL.
-- **CI diagnostic and repair:** first PR head failed because the validator incorrectly required the 25-entry index to cover every PDF in `sources.csv`, including unrelated brochures/configurator files. The validator and tests were corrected to enforce the exact source cohort declared by the baseline audit. A new exact-head CI run is pending; do not merge until the six required checks pass.
-- **Next action:** inspect the latest PR #1059 head and its exact-head checks; fix any failures. Then continue extracting page references from existing import specifications without repeating PDF extraction. Merge only after all six required checks pass, base is current, branch is zero commits behind, and mergeability is clean.
-- **Execution constraints:** GitHub-first; no local checkout, terminal, Git Bash, Work/Codex or TinyFish. Do not change main branch protection. Never claim a test or workflow passed without a real GitHub Actions result.
-- **Merge policy:** automatic squash merge only after exact-head six-check success, current base, zero commits behind, clean mergeability and all other gates. Use the expected-head SHA guard.
-
+- **Verified default branch:** `main`, SHA `53992338bff48e827155a536401ade710d6f3ae7`, after PR #1059 squash merge.
+- **Merged PR #1059:** [docs(pdf): reconcile existing evidence for 25 registered sources](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1059). Exact final head `0e7d6cb485dd89171f84e4d46ff85c2f37fb489e`; all six required checks passed on that exact head; base was current, zero commits behind and mergeable/clean. Merge commit `53992338bff48e827155a536401ade710d6f3ae7`.
+- **Canonical package:** `pdf_existing_documentary_evidence_reconciliation_20261213_001`, still active. The 25-source index, 65 existing artifact references, validator, tests and Quality workflow integration are now on main. Six identical-PDF alias pairs were proven by Git blob IDs. No master data changed and no PDF was re-extracted.
+- **New source-page reference pass:** existing contracts now explicitly map Duster MY26 2026-07-03 to pages 5/6, Jogger MY26 2026-10-01 to pages 3/4, and Bigster MY26 2026-07-03 to pages 4–7. These are stored separately as source-page references; they are not promoted to full reviewed-page inventories or operation receipts.
+- **Still unresolved:** Duster MY26 2026-10-01 has no recoverable registered SHA-256 or archived bytes; preserve null. Remote source paths and remaining explicit page references still need reconciliation. Do not infer identity or re-extract already processed pages.
+- **Active follow-up branch:** `work/pdf-page-reference-normalization-20261213`, created from the post-merge main SHA. It updates the ledger, validator/tests, report, canonical state and this checkpoint. Re-fetch the live branch head, run focused regression tests and all six required checks on the final PR head, then squash-merge only if current-main/zero-behind/clean-mergeability and all six exact-head checks pass.
+- **Next action:** validate the new `source_page_references` contract and continue extracting page references from existing import specs, preserving the distinction between cited pages, reviewed pages, extraction inventories and durable operation receipts.
+- **Execution constraints:** GitHub-first; no local checkout, terminal, Git Bash, Work/Codex or TinyFish. Do not change main branch protection. Never claim a test or workflow passed without a real Actions result.
+- **Merge policy:** automatic squash merge only after exact-head six-check success, current base, zero commits behind, clean mergeability and the expected-head SHA guard.
 ## 7. Latest durable checkpoint
 
 **Snapshot date:** 2026-11-30  

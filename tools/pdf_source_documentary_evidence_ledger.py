@@ -71,6 +71,8 @@ def validate_ledger(
     text_hash_inventories = 0
     render_hash_inventories = 0
     missing_hashes: list[str] = []
+    entries_with_source_page_references = 0
+    source_page_reference_records = 0
     for item in sources:
         if not isinstance(item, dict):
             raise DocumentaryLedgerError("source ledger entry must be an object")
@@ -110,6 +112,46 @@ def validate_ledger(
             ):
                 raise DocumentaryLedgerError(f"invalid declared reviewed page list for {code}")
             explicit_page_lists += 1
+        page_references = item.get("source_page_references")
+        if page_references is not None:
+            if not isinstance(page_references, list) or not page_references:
+                raise DocumentaryLedgerError(f"invalid source page references for {code}")
+            seen_references: set[tuple[int, str, tuple[str, ...]]] = set()
+            for reference in page_references:
+                if not isinstance(reference, dict):
+                    raise DocumentaryLedgerError(f"invalid source page reference for {code}")
+                page = reference.get("page")
+                if not isinstance(page, int) or isinstance(page, bool) or page < 1:
+                    raise DocumentaryLedgerError(f"invalid source page number for {code}")
+                reference_type = reference.get("reference_type")
+                if reference_type not in {
+                    "gap_review_page",
+                    "import_spec_page",
+                    "imported_observation_page",
+                    "page_inventory_reference",
+                }:
+                    raise DocumentaryLedgerError(f"invalid source page reference type for {code}")
+                reference_artifacts = reference.get("artifacts")
+                if (
+                    not isinstance(reference_artifacts, list)
+                    or not reference_artifacts
+                    or any(
+                        not isinstance(path, str)
+                        or not path
+                        or path not in artifacts
+                        for path in reference_artifacts
+                    )
+                ):
+                    raise DocumentaryLedgerError(f"source page reference artifact is not declared for {code}")
+                notes = reference.get("notes")
+                if not isinstance(notes, str) or not notes.strip():
+                    raise DocumentaryLedgerError(f"source page reference notes are missing for {code}")
+                key = (page, reference_type, tuple(sorted(reference_artifacts)))
+                if key in seen_references:
+                    raise DocumentaryLedgerError(f"duplicate source page reference for {code}")
+                seen_references.add(key)
+            source_page_reference_records += len(page_references)
+            entries_with_source_page_references += 1
         for field, counter in (
             ("page_text_hashes", "text"),
             ("page_render_hashes", "render"),
@@ -139,6 +181,8 @@ def validate_ledger(
         "entries_with_explicit_page_lists": explicit_page_lists,
         "entries_with_page_text_hashes": text_hash_inventories,
         "entries_with_page_render_hashes": render_hash_inventories,
+        "entries_with_source_page_references": entries_with_source_page_references,
+        "source_page_reference_records": source_page_reference_records,
         "sources_without_sha256": len(missing_hashes),
     }
 
