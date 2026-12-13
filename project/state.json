@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-12",
+  "updated_on": "2026-12-13",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -27,28 +27,10 @@
     "attribute_categories": 30
   },
   "current_package": {
-    "package_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
-    "kind": "portfolio_completeness_diagnostic",
-    "name": "Portfolio Missing-Data Backlog Refresh After Duster Mini Import",
-    "status": "complete",
-    "goal": "Regenerate the portfolio missing-data backlog after Duster Mini import and semantic slot identity correction; reconcile scoped, unscoped and separately assessed configurations without reopening exhausted source groups.",
-    "report_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
-    "report_path": "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.json",
-    "master_data_changed": false,
-    "completion": {
-      "pull_request": 1047,
-      "package_commit_sha": "5d2ed47abf0572af0dba38f2b5fe17750d28f654",
-      "completed_on": "2026-12-12",
-      "report_path": "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.json",
-      "master_data_changed": false,
-      "result": "Refreshed the diagnostic on main commit 155753ce02f4e0fd9ed411cadb97b22a03b4eeb2. The report reconciles 105 active portfolio configurations: 95 uniquely scoped, four unscoped Sandero Hybrid 155 and six separately assessed Bigster automatic configurations. It records 25 unique missing technical slots, 10 unique missing equipment slots, seven exhausted source groups and zero eligible candidates. No master data changed."
-    }
-  },
-  "next_package": {
     "package_id": "sandero_brochure_gap_closure_20261212_001",
     "kind": "source_brochure_data_import",
     "name": "Sandero Official Brochure Residual Gap Closure",
-    "status": "planned",
+    "status": "complete",
     "goal": "Use the already registered and hash-verified 21-page Sandero brochure to add exact missing observations for source-linked Eco-G 120 Expression/Journey configurations. Target pages 7, 13, 14 and 18; preserve optional-package boundaries and avoid repeating previously reviewed cennik/configurator pages.",
     "source_code": "src_pl_sandero_brochure_20260202",
     "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
@@ -136,7 +118,22 @@
           "residual_scope": "This package uses only the separate src_pl_sandero_brochure_20260202 hatchback source and its exact Expression/Journey configuration links to resolve the hatchback YouClip count and Media Display speaker/USB values. No Stepway observation or configuration mapping is transferred."
         }
       ]
+    },
+    "completion": {
+      "pull_request": 1049,
+      "package_commit_sha": "9a046e6caa225c0668d859c43e1552b3016003c9",
+      "merged_commit_sha": "d9506c1fccf0d801ae319bd7d31328cea7a07200",
+      "completed_on": "2026-12-13",
+      "master_data_changed": true,
+      "result": "Merged the Sandero hatchback brochure residual-gap package: 12 source-backed observations (IDs 9054–9065) and five import specifications for four Eco-G 120 Expression/Journey configurations. Optional Media Nav Live, accessory and rear-USB boundaries were preserved; no Stepway facts were transferred."
     }
+  },
+  "next_package": {
+    "package_id": "source_evidence_ledger_integrity_foundation_20261213_001",
+    "kind": "evidence_integrity_foundation",
+    "name": "Shared Source Evidence Ledger and Import Reconciliation Contract",
+    "status": "planned",
+    "goal": "Create a reusable, schema-validated source evidence ledger binding each accepted fact to exact source identity, page, configuration, attribute, value, import specification and resulting master-data row; enforce one-to-one accepted-evidence/import-row reconciliation and prevent unsupported or duplicate imports."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
