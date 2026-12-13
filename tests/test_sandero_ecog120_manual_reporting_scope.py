@@ -32,7 +32,7 @@ EXPECTED_EQUIPMENT = {'applicable': 345,
  'standard': 277,
  'unknown': 0}
 EXPECTED_SOURCE_REGISTRATION = {'expected': 5, 'future': 0, 'inactive': 0, 'metadata_complete': 5, 'missing': 0, 'registered': 5}
-EXPECTED_AREAS = {'covered': 10, 'denominator': 20, 'missing': 0, 'partial': 10, 'source_missing': 0}
+EXPECTED_AREAS = {'covered': 12, 'denominator': 20, 'missing': 0, 'partial': 8, 'source_missing': 0}
 EXPECTED_SECTIONS = {'covered': 144, 'denominator': 180, 'missing': 9, 'not_applicable': 0, 'partial': 27, 'source_missing': 0}
 EXPECTED_COMPARISON_SUMMARY = {'prices': {'comparisons': 10, 'equal': 0, 'different': 10, 'not_comparable': 0},
  'technical': {'comparisons': 758, 'equal': 492, 'different': 187, 'not_comparable': 79},
