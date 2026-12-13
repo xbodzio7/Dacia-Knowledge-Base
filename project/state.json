@@ -120,13 +120,17 @@
       ]
     },
     "completion": {
-      "pull_request": 1049,
+      "pull_request": 1052,
       "package_commit_sha": "9a046e6caa225c0668d859c43e1552b3016003c9",
-      "merged_commit_sha": "d9506c1fccf0d801ae319bd7d31328cea7a07200",
+      "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
+      "delivery_pull_request": 1049,
+      "delivery_merge_commit_sha": "d9506c1fccf0d801ae319bd7d31328cea7a07200",
       "completed_on": "2026-12-13",
       "master_data_changed": true,
-      "result": "Merged the Sandero hatchback brochure residual-gap package: 12 source-backed observations (IDs 9054–9065) and five import specifications for four Eco-G 120 Expression/Journey configurations. Optional Media Nav Live, accessory and rear-USB boundaries were preserved; no Stepway facts were transferred."
-    }
+      "result": "The bounded Sandero hatchback brochure residual-gap package is complete. Data delivery was merged in PR #1049 (12 source-backed observations, IDs 9054–9065, and five import specifications). This PR closes the canonical lifecycle receipt and report. Source coverage remains partial_review; no full-brochure assimilation or importer execution is claimed."
+    },
+    "report_id": "sandero_brochure_gap_closure_20261212_001",
+    "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json"
   },
   "next_package": {
     "package_id": "source_evidence_ledger_integrity_foundation_20261213_001",
@@ -210,8 +214,8 @@
     "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
-  "next_package_selection": "Sandero Official Brochure Residual Gap Closure: import only source-explicit YouClip standard mounts, Media Display speaker/USB counts, centre-console variants, LPG tyre-repair kit and Journey wheel finish for exact linked Eco-G 120 Expression/Journey configurations.",
-  "rationale": "The refreshed diagnostic confirms that all seven previously ranked cennik/configurator source groups are exhausted. Do not repeat them. The registered Sandero brochure is a separate, hash-verified official source and the current gap list contains exact source-linked slots it can address on pages 7, 13, 14 and 18. Import only direct values; retain ambiguous steering-wheel material, roof-rail height, drive type, key count and any unsupported projection as unresolved.",
+  "next_package_selection": "Shared Source Evidence Ledger and Import Reconciliation Contract",
+  "rationale": "Selected as the next bounded reliability package because the recent Sandero import and earlier reliability work exposed the need for a reusable, machine-validated chain from accepted source evidence through declarative import rows to canonical master-data records. This is a tooling/quality foundation, not a new vehicle-data import; source-backed data work resumes after the contract is in place.",
   "package_replanning": {
     "from_package_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
     "to_package_id": "sandero_brochure_gap_closure_20261212_001",
