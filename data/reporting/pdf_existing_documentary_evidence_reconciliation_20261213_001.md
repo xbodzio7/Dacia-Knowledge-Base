@@ -46,6 +46,27 @@ No page is declared unprocessed based on absence from the candidate ledger. No p
 | `src_pl_jogger_price_my26_20261102` | `project/packages/jogger-my26-20261102-source-capture.md`; `data/source_intake/jogger_my26_20261102_capture.json`; `data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json` | Nine-page source capture includes full-document SHA-256, page count, per-page text SHA-256 values and a page-by-page comparison with the prior edition. This is an existing text-page inventory and must be reused. It lacks render hashes and a standardized operation receipt; do not re-extract its pages. |
 | `src_pl_striker_price_my26_20261102` | `project/packages/striker-my26-catalogue-price-import-20261122.md`; `data/reporting/striker_my26_technical_data_review_20261124_001.md`; `data/reporting/striker_my26_priced_options_packages_matrix_20261124_001.md`; `project/reviews/striker-my26-p-marker-and-package-composition-evidence-review-2026-11-24.md` | Multiple source-linked imports/reviews; page 6 is explicitly used for technical evidence. Standardized page receipts not yet found. |
 
+
+## Machine-readable documentary evidence index and validation
+
+The first reconciliation pass has now been materialized as:
+
+- `data/reporting/pdf_source_documentary_evidence_ledger_20261213_001.json`
+- validator: `tools/pdf_source_documentary_evidence_ledger.py`
+- regression tests: `tools/test_pdf_source_documentary_evidence_ledger.py`
+- CLI: `python tools/dkb.py pdf-source-documentary-evidence-ledger`
+- CI integration: `.github/workflows/quality.yml` runs the validator and its regression tests.
+
+The index contains exactly 25 entries, one for each PDF source in the baseline audit, and references 65 existing evidence artifacts. A recursive Git-tree check confirmed that all 65 referenced paths exist on this branch. The index is intentionally conservative:
+
+- 10 entries contain explicit physical-page references or reviewed-page lists; this does not mean all ten have standardized page receipts.
+- One entry (Jogger MY26 2026-11-02) has per-page text SHA-256 values already stored in the existing capture JSON.
+- Zero entries in this set have per-page render SHA-256 values represented in the new index.
+- The Duster MY26 2026-10-01 source SHA-256 remains null, matching the source registry; the validator rejects any invented or mismatched hash.
+- Every source entry must match its `sources.csv` source code, file path and SHA-256, and every cited artifact must exist. Duplicate/missing source codes, invalid page lists, unsupported evidence classes and missing artifacts fail validation.
+
+This index is a documentary cross-reference and integrity guard, not a replacement for the candidate/native page ledgers and not a page-operation receipt system. It deliberately does not convert report prose into machine-verifiable receipts. The validator and tests are now part of the repository quality workflow, so future edits to this index will be checked automatically.
+
 ## Source identity and alias exceptions
 
 The seven paths reported as unregistered by the baseline audit have now been compared against the recursive Git tree at baseline commit `6dde173c50af89c60c8f339d18d67bf8aeaec5b4`. Identical Git blob object IDs prove byte-for-byte identity within the repository (same Git blob, not merely similar filenames):
