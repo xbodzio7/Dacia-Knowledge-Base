@@ -1940,3 +1940,12 @@ PR #1040: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1040. Initial PR
 **Implementation safeguards:** missing candidate evidence is never classified as proof of an unprocessed page; candidate evidence is not semantic review; configurator text/render inventory is not semantic disposition; candidate ledger entries must match registered source SHA-256 and candidate counts; configurator page inventories must have contiguous 1-based pages and valid per-page hashes. No parallel evidence ledger is introduced.
 
 **Next step:** complete validation of this audit PR on the exact final head. After merge, reconcile the 26-source evidence gap using existing reports and manifests, resolve the source identity/path exceptions, and only then implement durable operation receipts and candidate disposition membership in the existing canonical evidence architecture. Do not reprocess completed PDF pages.
+
+
+## Audit correction — canonical page-ledger reconciliation (2026-12-13)
+
+During follow-up review, an additional pre-existing canonical artifact was found and incorporated: `project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json`. Its 70 configurator documents map to registered source codes and SHA-256 values exactly; the ledger contains 654 contiguous physical-page entries with valid text and render hashes. It explicitly labels visual review as not manually classified, so this is a durable text/render inventory receipt, not semantic review.
+
+A second pre-existing artifact, `data/reporting/spring_my26_brochure_full_source_to_master_reconciliation_20261125.json`, covers the sixth brochure omitted from the candidate ledger. It confirms all 22 Spring brochure pages have rendered page inventory and source-to-master reconciliation. Consequently the standardized page-receipt gap is **25 configuration PDFs**, not 26 sources: the Spring brochure must not be counted as missing. Existing reports for several of those 25 sources already document substantial or full documentary audits; map them by exact source SHA-256 and physical page before any extraction. The audit snapshot and reliability documentation were corrected accordingly.
+
+The coverage-audit implementation now validates native page-ledger source-code/SHA parity, contiguous page numbering and per-page text/render hashes, and the Spring brochure report's source identity and page-inventory closure check. Added regression tests for these cases. This correction was made before PR #1056 validation completes; all required checks must be re-read on the new exact head.
