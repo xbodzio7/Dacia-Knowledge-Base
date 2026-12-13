@@ -148,7 +148,6 @@ def validate_report(repository: Path, report_path: Path) -> dict[str, int | str]
         if not isinstance(evidence["master_record_id"], int) or evidence["master_record_id"] < 1:
             raise EvidenceLedgerError(f"{label}.master_record_id must be positive")
         spec_path = _safe_repo_path(repository, evidence["import_spec_path"], f"{label}.import_spec_path")
-        spec_key = str(spec_path.relative_to(repository))
         if evidence["import_row_code"] in evidence_by_code:
             raise EvidenceLedgerError(f"duplicate evidence mapping for import row {evidence['import_row_code']}")
         evidence_by_code[evidence["import_row_code"]] = evidence
