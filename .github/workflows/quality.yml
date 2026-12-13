@@ -220,6 +220,9 @@ jobs:
       - name: Run reusable PDF source analysis contract tests
         run: python tools/test_dkb_pdf_source_analysis.py -q
 
+      - name: Run registered PDF source coverage audit tests
+        run: python -m unittest -q tools.test_pdf_source_coverage_audit
+
       - name: Check canonical project state
         if: matrix.python-version != '3.14'
         run: python tools/dkb.py project-state --check
