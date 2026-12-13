@@ -53,6 +53,19 @@ def validate_ledger(
     if not registry_by_code:
         raise DocumentaryLedgerError("source registry has no PDF records")
 
+    scope = ledger.get("scope")
+    if not isinstance(scope, dict) or scope.get("basis") != "no_standardized_page_receipt_source_codes":
+        raise DocumentaryLedgerError("ledger source scope is missing or unsupported")
+    scope_codes = scope.get("source_codes")
+    if (
+        not isinstance(scope_codes, list)
+        or not scope_codes
+        or any(not isinstance(code, str) or not code for code in scope_codes)
+        or len(scope_codes) != len(set(scope_codes))
+        or scope.get("source_count") != len(scope_codes)
+    ):
+        raise DocumentaryLedgerError("ledger source scope codes are invalid")
+
     seen: set[str] = set()
     explicit_page_lists = 0
     text_hash_inventories = 0
@@ -110,13 +123,18 @@ def validate_ledger(
                 else:
                     render_hash_inventories += 1
 
-    missing_registry_codes = set(registry_by_code) - seen
-    if missing_registry_codes:
-        raise DocumentaryLedgerError(
-            "ledger omits registered PDF sources: " + ", ".join(sorted(missing_registry_codes))
-        )
+    if seen != set(scope_codes):
+        missing = sorted(set(scope_codes) - seen)
+        unexpected = sorted(seen - set(scope_codes))
+        details = []
+        if missing:
+            details.append("missing=" + ", ".join(missing))
+        if unexpected:
+            details.append("out_of_scope=" + ", ".join(unexpected))
+        raise DocumentaryLedgerError("ledger entries do not match declared source scope: " + "; ".join(details))
     return {
         "registered_pdf_sources": len(registry_by_code),
+        "scoped_pdf_sources": len(scope_codes),
         "ledger_entries": len(sources),
         "entries_with_explicit_page_lists": explicit_page_lists,
         "entries_with_page_text_hashes": text_hash_inventories,
