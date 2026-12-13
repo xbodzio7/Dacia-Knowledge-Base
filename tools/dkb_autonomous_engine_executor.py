@@ -76,10 +76,10 @@ def run(state_path: Path, root: Path) -> dict[str, Any]:
     package_id = package.get("id")
     if spec is None:
         return {
-            "status": "blocked_no_allowlisted_executor",
+            "status": "skipped_no_allowlisted_executor",
             "package_id": package_id,
             "planner_status": plan.get("status"),
-            "exit_code": 2,
+            "exit_code": 0,
         }
 
     command = [sys.executable, str(root / "tools" / spec[0]), *spec[1:]]
