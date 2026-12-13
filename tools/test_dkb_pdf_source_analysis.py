@@ -168,5 +168,26 @@ class PdfSourceAnalysisTests(unittest.TestCase):
             self.assertIn("page 1: text extraction", manifest["failed_operations"])
 
 
+    def test_stepway_inventory_does_not_repeat_extraction_on_every_main_push(self):
+        workflow = (
+            Path(__file__).resolve().parents[1]
+            / ".github/workflows/sandero-stepway-brochure-inventory.yml"
+        ).read_text(encoding="utf-8")
+        self.assertNotIn("\n  push:\n", workflow)
+        pull_request_block = workflow.split("  pull_request:", 1)[1].split(
+            "  workflow_dispatch:", 1
+        )[0]
+        self.assertIn(
+            '      - "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf"',
+            pull_request_block,
+        )
+        self.assertNotIn("tools/pdf_candidate_ledger.py", pull_request_block)
+        self.assertNotIn("project/sources/sandero-stepway-brochure-20260202.json", pull_request_block)
+        self.assertNotIn("sandero-stepway-brochure-inventory.yml", pull_request_block)
+        self.assertIn("refresh_reason:", workflow)
+        self.assertIn("required: true", workflow)
+        self.assertIn('"refresh_reason": os.environ.get("REFRESH_REASON") or None', workflow)
+
+
 if __name__ == "__main__":
     unittest.main()

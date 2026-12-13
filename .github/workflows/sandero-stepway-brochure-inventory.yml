@@ -4,13 +4,12 @@ on:
   pull_request:
     paths:
       - "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf"
-      - "project/sources/sandero-stepway-brochure-20260202.json"
-      - "tools/pdf_candidate_ledger.py"
-      - ".github/workflows/sandero-stepway-brochure-inventory.yml"
   workflow_dispatch:
-  push:
-    branches:
-      - main
+    inputs:
+      refresh_reason:
+        description: Explain why this exact source revision and full-page inventory must be regenerated
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -29,6 +28,19 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
 
+      - name: Require an explicit reason for manual re-analysis
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          REFRESH_REASON: ${{ inputs.refresh_reason }}
+        run: |
+          python - <<'PY'
+          import os
+          reason = os.environ.get("REFRESH_REASON", "").strip()
+          if len(reason) < 20:
+              raise SystemExit("Manual PDF re-analysis requires a specific refresh reason of at least 20 characters.")
+          print(f"Recorded manual refresh reason: {reason}")
+          PY
+
       - name: Install pinned Poppler tools
         run: |
           sudo apt-get update
@@ -39,6 +51,8 @@ jobs:
       - name: Verify PDF integrity and extract all 21 pages
         env:
           INVENTORY_DIR: ${{ runner.temp }}/stepway-inventory
+          REFRESH_REASON: ${{ inputs.refresh_reason || '' }}
+          TRIGGER_EVENT: ${{ github.event_name }}
         run: |
           mkdir -p "${RUNNER_TEMP}/stepway-inventory"
           python tools/pdf_candidate_ledger.py \
@@ -69,6 +83,8 @@ jobs:
           manifest = {
               "source_code": "src_pl_sandero_stepway_brochure_20260202",
               "source_sha256": "800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48",
+              "trigger_event": os.environ.get("TRIGGER_EVENT"),
+              "refresh_reason": os.environ.get("REFRESH_REASON") or None,
               "declared_pages": 21,
               "extracted_pages": len(pages),
               "rendered_pages": len(rendered),

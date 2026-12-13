@@ -1900,3 +1900,14 @@ PR #1040: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1040. Initial PR
 
 **Autonomous Engine:** no scheduled production run has yet been observed for the main merge SHA. The AE workflow is installed on main, but its first schedule event and actual dispatch behavior remain unconfirmed. Do not claim production operation until a run with `event=schedule` is observed.
 
+## Latest durable checkpoint — 2026-12-13 — PR #1053 merged; initial extraction-repeat safeguard
+
+**Verified main SHA:** `cc270bc77420f7be5d550991dc795eb929814590`. PR #1053 was squash-merged successfully after all six required checks passed on its exact final head `d5937718fd3c5da617b520db3611bd6cd9fb0299`. Its merge commit corrects the Sandero package receipt and adds the first read-only accepted-evidence/import-row reconciliation validator. No master data or PDF source files were changed by PR #1053.
+
+**Current follow-up:** branch `reliability/no-repeat-stepway-inventory-trigger-20261213` removes the Stepway inventory workflow's unconditional `push: main` trigger, restricts automatic PR analysis to changes to the archived Stepway PDF binary, and requires a specific reason (at least 20 characters) for a manual full-source re-analysis. The reason and trigger event are retained in the generated inventory manifest. A workflow-contract regression test is added to the existing explicitly invoked PDF-analysis test suite, so the canonical test count is unchanged. Reliability register updated. Latest known branch head after these edits: `d4d1eabdcf6a50f6f27f4d3599e9ff601b1f765f`; re-fetch before validation or PR creation.
+
+**Scope boundary:** this prevents the known 21-page Stepway inventory job from re-extracting and re-rendering after every unrelated merge. It does not yet provide a universal source-SHA/physical-page cache, candidate membership enforcement, durable retention of all ephemeral page artifacts, or duplicate-request detection across every PDF workflow. Do not describe the universal No-Repeat Extraction Guard as complete.
+
+**Autonomous Engine:** querying scheduled runs for the PR #1053 merge SHA returned no schedule-event runs. The AE workflow is installed on main, but a scheduled production cycle remains unobserved. Continue to distinguish configuration from verified runtime execution.
+
+**Next action:** inspect the latest branch diff and focused PDF-analysis contract tests, then open a PR and run the full required six-check matrix on its exact final head. Merge only after current-main/zero-behind/clean-mergeability and all six exact-head checks pass. Afterward, extend the no-repeat mechanism to the reusable page-analysis workflow and durable source/page/candidate evidence rather than adding a parallel ledger.
