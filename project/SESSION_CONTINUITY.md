@@ -2054,3 +2054,14 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **Candidate scope:** add a narrow `push` trigger on `main` only when `.github/workflows/dkb-autonomous-engine.yml`, `project/state.json`, or `tools/dkb_autonomous_engine_*.py` changes. Extend the static safety contract to assert this exact allowlist; document the fallback.
 - **Safety boundary:** preserve `schedule` and `workflow_dispatch`; keep the job-level trusted-main guard and current read-only planner/executor. No PR-origin trigger, no broad permissions, no branch protection or six-check changes, no automatic merge. The push trigger is a reactive fallback, not a fix or proof for schedule delivery.
 - **Next action:** validate the exact candidate diff and six required checks; merge only after all six pass on the final head and base is current/clean. The merge itself should trigger a real `push` AE run; inspect raw planner/executor output to verify runtime semantics. Schedule delivery remains separately unverified.
+
+
+## Latest durable checkpoint override — 2026-12-14 (Duster MY26/PY25 page-reference pass 6)
+
+- **Verified base:** `main` at `f22917bf3d5ba3ce0cd81e1e012fced49deba401` (PR #1069 merge).
+- **Candidate branch:** `data/pdf-page-reference-normalization-duster-my26-py25-20261214`.
+- **Source:** `src_pl_duster_price_my26_py25_20260206`, official Duster MY26/PY25 price list, source SHA-256 already registered as `f6126fd4546031c643248b0e19639aa5736e54f8088567460681c938be3932b7`.
+- **New references:** printed page 1 (`imported_observation_page`) from the existing 24-price catalogue import review and page-1 matrix documentation; pages 8 and 9 (`imported_observation_page`) from the existing fixed technical-specification generator and its import review. Page 9's existing declared reviewed-page list remains `[9]`; no broader review claim is added.
+- **Ledger totals:** 12 of 25 sources with explicit source-page references; 30 reference records.
+- **No-repeat:** no PDF download, rendering, extraction or re-review; no master-data, source-registry, binary or hash changes. Existing discounts/financing exclusions are preserved.
+- **Next action:** run the ledger validator and regression tests in CI; merge only after all six required checks pass on the exact head, base is current and PR is clean/mergeable. Then continue the next unnormalized source-specific importer review.
