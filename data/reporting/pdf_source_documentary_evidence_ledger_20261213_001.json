@@ -76,7 +76,33 @@
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Review states page-by-page inspection against 24 scope records / 12 unique slots; no physical-page list or operation/output digest."
+      "notes": "Review states page-by-page inspection against 24 scope records / 12 unique slots; no physical-page list or operation/output digest.",
+      "source_page_references": [
+        {
+          "page": 2,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "tools/import_sandero_stepway_essential_source_gap_20260626.py"
+          ],
+          "notes": "The fixed wheel-finish observation is explicitly assigned to printed page 2 in the import script's source-page contract."
+        },
+        {
+          "page": 5,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "tools/import_sandero_stepway_essential_source_gap_20260626.py"
+          ],
+          "notes": "The LPG and petrol maximum-torque RPM ranges are explicitly assigned to printed page 5 in the import script's source-page contract."
+        },
+        {
+          "page": 6,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "tools/import_sandero_stepway_essential_source_gap_20260626.py"
+          ],
+          "notes": "The overall height, width with mirrors and ground-clearance observations are explicitly assigned to printed page 6 in the import script's source-page contract."
+        }
+      ]
     },
     {
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
@@ -183,14 +209,25 @@
         "project/reviews/jogger-page6-source-completion.md",
         "project/reviews/jogger-wltp-efficiency-range-import.md",
         "project/reviews/jogger-equipment-availability-import.md",
-        "project/reviews/jogger-lpg-capacity-modeling.md"
+        "project/reviews/jogger-lpg-capacity-modeling.md",
+        "tools/import_jogger_fog_light_superseding_observations.py"
       ],
       "declared_reviewed_pages": [
         6
       ],
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Page 6 work explicitly documented; other page references not yet normalized."
+      "notes": "Page 6 work explicitly documented; other page references not yet normalized.",
+      "source_page_references": [
+        {
+          "page": 5,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "tools/import_jogger_fog_light_superseding_observations.py"
+          ],
+          "notes": "The April baseline fog-light observation is explicitly tied to printed page 5 in the superseding-observation import contract."
+        }
+      ]
     },
     {
       "source_code": "src_pl_sandero_stepway_price_my26_20260703",
@@ -266,7 +303,17 @@
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Dated source comparison and import outputs; exact reviewed pages not normalized."
+      "notes": "Dated source comparison and import outputs; exact reviewed pages not normalized.",
+      "source_page_references": [
+        {
+          "page": 4,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "tools/import_jogger_fog_light_superseding_observations.py"
+          ],
+          "notes": "The July superseding fog-light observation is explicitly tied to printed page 4 in the import contract."
+        }
+      ]
     },
     {
       "source_code": "src_pl_bigster_price_my26_20260703",

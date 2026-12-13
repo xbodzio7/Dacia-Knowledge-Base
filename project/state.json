@@ -150,10 +150,11 @@
         "First CI run exposed an overly broad validator assumption (all PDF registry rows); validator was corrected to enforce the exact 25-source cohort declared by the baseline audit, with regression coverage.",
         "Merged PR #1059 as 53992338bff48e827155a536401ade710d6f3ae7 after all six required checks passed on exact head 0e7d6cb485dd89171f84e4d46ff85c2f37fb489e.",
         "Recovered and normalized explicit source-page references from existing Duster, Jogger and Bigster import contracts without re-extracting PDF pages.",
-        "Normalized existing Spring MY26 physical-page references for pages 1, 3, 4, 5 and 6, and Striker MY26 references for pages 4, 5, 6 and 7; preserved distinctions between import citations, bounded review references and imported observations."
+        "Normalized existing Spring MY26 physical-page references for pages 1, 3, 4, 5 and 6, and Striker MY26 references for pages 4, 5, 6 and 7; preserved distinctions between import citations, bounded review references and imported observations.",
+        "Normalized existing Jogger MY26 2026-04-01 page-5 and 2026-07-03 page-4 superseding fog-light observation references, plus Sandero Stepway Essential 2026-06-26 pages 2, 5 and 6 from fixed import contracts; no source pages reprocessed."
       ],
       "outstanding_steps": [
-        "Continue extracting physical-page references from the remaining source-specific import specifications; do not reprocess Spring or Striker artifacts already normalized.",
+        "Continue extracting physical-page references from remaining source-specific import specifications and audit artifacts; do not reprocess any already normalized pages or repeat existing source review.",
         "Determine whether the Duster MY26 2026-10-01 source bytes can be recovered; otherwise preserve the missing SHA-256 as unresolved.",
         "Design and validate standardized operation receipts only where existing source bytes and page outputs support them; do not convert narrative claims into receipts."
       ],
@@ -161,7 +162,7 @@
       "ledger_path": "data/reporting/pdf_source_documentary_evidence_ledger_20261213_001.json",
       "validator_path": "tools/pdf_source_documentary_evidence_ledger.py",
       "test_path": "tools/test_pdf_source_documentary_evidence_ledger.py",
-      "next_action": "Validate the Spring/Striker page-reference extension and regression tests in CI, then continue with the next unnormalized source-specific specifications.",
+      "next_action": "Validate the Jogger/Sandero page-reference extension and regression tests in CI, then continue with the next unnormalized source-specific specifications.",
       "merged_pull_request": {
         "number": 1059,
         "merge_commit_sha": "53992338bff48e827155a536401ade710d6f3ae7",
