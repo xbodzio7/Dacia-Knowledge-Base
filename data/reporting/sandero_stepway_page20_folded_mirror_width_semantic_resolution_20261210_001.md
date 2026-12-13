@@ -3,7 +3,7 @@
 Report ID: sandero_stepway_page20_folded_mirror_width_semantic_resolution_20261210_001
 Generated: 2026-12-12T00:41:00+01:00
 Analysed commit: 29ab6f46d1286fb732b66c5cefdfa4c431b1e09a
-Status: current
+Status: needs_review
 Scope: Resolve Stepway brochure page-20 DIM-004 mirror-state semantics and append five exact folded-mirror width observations.
 
 ## Evidence
@@ -28,3 +28,8 @@ Existing attribute `overall_width_with_mirrors` is clarified as the unfolded-mir
 ## Boundaries
 
 No existing 2012 mm value was overwritten. No value was projected to non-Stepway Sandero, other models, or configurations outside the five exact brochure-linked Eco-G 120 configurations. The web page is semantic corroboration only; the numeric value is sourced from the archived brochure.
+
+
+## Impact revalidation deferral
+
+The shared master scalar CSV changed in PR #1049. The twelve appended observations are exclusively Sandero hatchback and do not overlap this Stepway report's configurations, but the repository-wide analytical impact gate requires paired report revalidation. Deferred pending a dedicated impact review; do not treat this report as current.
