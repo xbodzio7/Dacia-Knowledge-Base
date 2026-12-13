@@ -254,5 +254,19 @@
     "artifact": "project/source-audit/spring-brochure-20260219-page-inventory.md",
     "all_pages_rendered": true,
     "source_to_master_reconciliation_status": "fully_reconciled"
+  },
+  "delivery": {
+    "pull_request": 1056,
+    "merge_commit_sha": "274d18acbb571b8f984e21123995fca9ef29c21a",
+    "merged_on": "2026-12-13",
+    "validated_head_sha": "b2000963e801c106af9480c6a763b4d8e83fc262",
+    "required_checks": {
+      "Python 3.10": "success",
+      "Python 3.13": "success",
+      "Python 3.14": "success",
+      "Package workflow / Windows": "success",
+      "Generated documentation / documentation-baseline --check": "success",
+      "Repository state / project-state --check": "success"
+    }
   }
 }
