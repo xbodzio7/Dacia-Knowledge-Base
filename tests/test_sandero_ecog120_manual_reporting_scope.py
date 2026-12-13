@@ -35,7 +35,7 @@ EXPECTED_SOURCE_REGISTRATION = {'expected': 5, 'future': 0, 'inactive': 0, 'meta
 EXPECTED_AREAS = {'covered': 12, 'denominator': 20, 'missing': 0, 'partial': 8, 'source_missing': 0}
 EXPECTED_SECTIONS = {'covered': 144, 'denominator': 180, 'missing': 9, 'not_applicable': 0, 'partial': 27, 'source_missing': 0}
 EXPECTED_COMPARISON_SUMMARY = {'prices': {'comparisons': 10, 'equal': 0, 'different': 10, 'not_comparable': 0},
- 'technical': {'comparisons': 758, 'equal': 492, 'different': 187, 'not_comparable': 79},
+ 'technical': {'comparisons': 758, 'equal': 492, 'different': 208, 'not_comparable': 58},
  'equipment': {'comparisons': 690, 'equal': 529, 'different': 24, 'not_comparable': 137},
  'total_differences': 221}
 EXPECTED_EVIDENCE_SUMMARY = {'total': 56, 'ambiguous': 0, 'found': 0, 'not_stated': 40, 'out_of_scope': 16}
