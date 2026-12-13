@@ -30,7 +30,7 @@ The planner is deliberately deterministic. It must not infer applicability, fill
 | Read canonical project state and choose the declared task | State-aware planner | Implemented on `main` |
 | Check task prerequisites and detect missing artifacts | Read-only artifact preflight | Implemented in this candidate |
 | Discover open PRs and dispatch missing validation | Existing GitHub Actions controller | Implemented; schedule still unverified |
-| Run deterministic repository tools for a declared task | Exact package-ID-to-command allowlist; no shell or PR-controlled arguments | Implemented on `main`; six required PR checks passed; workflow execution pending |
+| Run deterministic repository tools for a declared task | Exact package-ID-to-command allowlist; no shell or PR-controlled arguments | Implemented on `main`; six required PR checks passed; planner and executor steps both exited successfully in manual run #49164798116; executor's detailed summary result still needs inspection |
 | Recover failed validation safely | Failure classifier, retry policy and exact-head invalidation rules | Not implemented |
 | Acquire public source documents | Source adapter with URL/provenance/hash/page identity checks | Not implemented |
 | Browser interaction with dynamic/third-party sites | Authenticated browser adapter and bounded site workflows | Not implemented |
@@ -61,7 +61,7 @@ Do not attempt to run a model agent inside GitHub Actions until a separately pro
 - No changes to branch protection or the six required checks.
 - No automatic data import without source identity, exact configuration mapping and validated import specifications.
 - No automatic merge except through the existing exact-head/current-main/six-check policy.
-- The first allowlisted deterministic executor has passed all six required PR checks and is merged. Before source acquisition or master-data write-back is enabled, run the AE workflow against the current canonical package and verify its run summary reports the expected planner decision and validator result. The scheduled trigger is still unverified; manual workflow_dispatch is the available test path.
+- The first allowlisted deterministic executor has passed all six required PR checks and is merged. Before source acquisition or master-data write-back is enabled, inspect the run summary from manual run #49164798116 to confirm the planner decision and executor's semantic result (the step exited 0, but its Markdown output was redirected to the Actions summary and is not present in the raw logs). The scheduled trigger is still unverified; manual workflow_dispatch is the available test path.
 
 ## Validation record — 2026-12-13
 
@@ -72,3 +72,10 @@ Do not attempt to run a model agent inside GitHub Actions until a separately pro
 ## Candidate validation
 
 The workflow contract includes in-memory smoke checks for a valid task, a missing artifact, a missing next package, the exact allowlisted package binding and rejection of an unknown package. These checks do not modify repository data or increase the canonical pytest baseline.
+
+
+## Runtime acceptance and Node.js 24 maintenance — 2026-12-13
+
+- Manual run [#49164798116](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49164798116) completed with `success` on trusted `main` at `dc85d67175688ce07a461cc6dd13d0283527e906`. The safety contract passed; planner and allowlisted executor steps both ran and exited successfully. The raw job log does not contain their Markdown output because each step appends it to `$GITHUB_STEP_SUMMARY`; do not infer the executor's semantic `success` outcome solely from exit code 0 (unknown package IDs are intentionally skipped with exit 0).
+- The schedule remains unverified: the workflow is active, but the repository-wide `event=schedule` run query still returned zero records on 2026-12-13. Manual dispatch success does not prove scheduler delivery.
+- The manual run exposed a Node.js 20 deprecation annotation for the pinned `actions/github-script` v7 SHA. Upstream v8 is the first major using Node 24; v9 is current and also uses Node 24. A dedicated maintenance PR updates the action to the verified v9 commit SHA `3a2844b7e9c422d3c10d287c895573f7108da1b3`. The script uses the injected `github` client and does not import `@actions/github`, so the v9 `require()` breaking change does not affect this script. The update must pass all six required repository checks and a real AE run before being accepted.
