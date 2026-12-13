@@ -76,20 +76,22 @@ Update **Latest durable checkpoint** below:
 
 Write concise facts and exact identifiers. Keep historical detail in commits, PRs and reports; the checkpoint should contain only enough information to resume safely. Never copy a guessed SHA or stale package pointer into it.
 
-## Current checkpoint override — 2026-12-13 (Sandero package and Autonomous Engine Phase 1 merged)
+## Current checkpoint override — 2026-12-13 (PDF documentary evidence reconciliation in progress)
 
 This is the active resume pointer. Older checkpoints and subsequent historical logs are retained for audit only.
 
-- **Verified default branch:** `main`, SHA `188ff18e2d951ef04f7dfa8e10118b6367638749`, after PR #1051 merged.
-- **Latest data package merge:** PR #1049, `data: close Sandero hatchback brochure YouClip and Media Display gaps`; final PR head `9a046e6caa225c0668d859c43e1552b3016003c9`; merge commit `d9506c1fccf0d801ae319bd7d31328cea7a07200`. Added 12 source-backed observations (IDs 9054–9065) and five import specifications for four Eco-G 120 Expression/Journey configurations. Optional Media Nav Live, accessory and rear-USB boundaries were preserved; no Stepway facts were transferred.
-- **Latest automation merge:** PR #1051, `feat(automation): introduce DKB Autonomous Engine GitHub dispatcher`; exact head `69dac01e45b24cd66b1f54ac761fee9a9d44131b`; squash merge commit `188ff18e2d951ef04f7dfa8e10118b6367638749`. All six required checks passed on that exact head. Quality run #49108006695 passed; Repository Baselines run #49108006700 passed. Python 3.10, 3.13, 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check all passed.
-- **Autonomous Engine Phase 1:** merged and active on main. The scheduled controller is configured for every ten minutes and only dispatches missing allowlisted validation workflows for eligible same-repository, non-draft PRs. It does not merge, mutate branches or bypass protection. First scheduled production observation remains pending.
-- **Canonical state in this PR:** `project/state.json` promotes `sandero_brochure_gap_closure_20261212_001` to complete and selects `source_evidence_ledger_integrity_foundation_20261213_001` as next. The report now records completion of this bounded 12-row package while retaining `source.coverage_state=partial_review`; importer execution is explicitly not claimed. PR #1049 remains the data-delivery receipt; PR #1052 closes the delayed canonical lifecycle receipt.
-- **Fresh CI diagnostic boundary:** the latest PR #1049 Quality artifact showed 105 active portfolio configurations, 95 uniquely scoped, four unscoped Sandero Hybrid 155 and six separately assessed Bigster automatic configurations; 19 unique missing technical slots, 10 unique missing equipment slots, seven exhausted source groups and zero eligible import candidates. Do not invent a data import from this snapshot. Source discovery/scope work is required before selecting another import batch.
-- **Active documentation PR:** branch `docs/post-sandero-and-autonomous-engine-checkpoint-20261213`; updates canonical package lifecycle, generated summary, this checkpoint and Phase 1 rollout status. Re-fetch exact PR head/base and all six required checks before merge.
-- **Next action:** verify the first scheduled `dkb-autonomous-engine` run on main. Then implement the planned shared Source Evidence Ledger as a separate bounded package, starting with an audit of existing evidence reports/import contracts and avoiding reprocessing already-reviewed PDF pages.
-- **Execution constraints:** GitHub-first; no local checkout, terminal, Git Bash, Work/Codex or TinyFish. Do not change main branch protection. Never claim a runner was dispatched or an importer/test passed unless an actual workflow result confirms it.
+- **Verified default branch:** `main`, SHA `6dde173c50af89c60c8f339d18d67bf8aeaec5b4`.
+- **Current canonical package:** `pdf_existing_documentary_evidence_reconciliation_20261213_001`, status `active`, as recorded in `project/state.json`.
+- **Working branch:** `work/pdf-evidence-reconciliation-20261213`, based on the verified main SHA above. The package is committed on this branch but no PR has been opened yet.
+- **Completed in this branch:** all 25 PDF source codes cross-referenced to existing artifacts; six byte-identical duplicate PDF alias pairs proven by matching Git blob object IDs; all 65 referenced artifact paths verified present; 25-entry machine-readable evidence index added; validator and seven regression tests added; validator/test command integrated into `.github/workflows/quality.yml`.
+- **Durable artifacts:** `data/reporting/pdf_existing_documentary_evidence_reconciliation_20261213_001.md`; `data/reporting/pdf_source_documentary_evidence_ledger_20261213_001.json`; `tools/pdf_source_documentary_evidence_ledger.py`; `tools/test_pdf_source_documentary_evidence_ledger.py`.
+- **Evidence boundaries:** ten source entries have explicit physical-page references or reviewed-page lists; one existing Jogger capture has per-page text SHA-256 values; no per-page render hashes are recorded in this set. Documentary claims remain distinct from standardized operation receipts.
+- **Unresolved source identity:** `src_pl_duster_price_my26_20261001` still has no SHA-256 and no archived bytes found. Do not infer a digest from another edition or from the URL.
+- **No-repeat and alias policy:** do not re-extract pages with existing outputs; do not create duplicate source rows or remove/rename alias files. The six pairs are proven duplicates and are retained.
+- **Next action:** validate the new ledger and tests on the exact branch head in GitHub Actions, fix any failures, then continue extracting physical-page references from existing import specifications. Only after exact-head six-check success and current-base/mergeability checks may the PR be automatically squash-merged.
+- **Execution constraints:** GitHub-first; no local checkout, terminal, Git Bash, Work/Codex or TinyFish. Do not change main branch protection. Never claim a test or workflow passed without a real GitHub Actions result.
 - **Merge policy:** automatic squash merge only after exact-head six-check success, current base, zero commits behind, clean mergeability and all other gates. Use the expected-head SHA guard.
+
 ## 7. Latest durable checkpoint
 
 **Snapshot date:** 2026-11-30  
