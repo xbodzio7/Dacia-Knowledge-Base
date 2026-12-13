@@ -133,6 +133,11 @@ SCRIPT_COMMANDS = {
         "Apply or verify the source-bounded Sandero and Stepway catalogue completion.",
         "--apply|--verify",
     ),
+    "autonomous-engine-execute": (
+        "dkb_autonomous_engine_executor.py",
+        "Run the exact allowlisted read-only executor for the canonical next package.",
+        "[--state FILE] [--format json|markdown]",
+    ),
     "autonomous-engine-plan": (
         "dkb_autonomous_engine_planner.py",
         "Create a read-only next-task plan from canonical project state.",
