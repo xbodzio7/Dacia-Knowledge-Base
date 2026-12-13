@@ -1974,3 +1974,13 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **Next action:** inspect exact branch diff, create PR, validate all six required checks on its final exact head, then squash-merge under the standing exact-head/current-base policy. After merge, do not edit the cron again during the observation window. Verify an actual `event=schedule` run on main; manual dispatch alone does not prove schedule reliability.
 - **Do not claim:** schedule fixed or production verified until a real scheduled run is observed. If the new cron still produces no scheduled run, investigate schedule actor/account and GitHub-side scheduler state; do not loop through arbitrary cron edits.
 
+
+
+## Candidate checkpoint — 2026-12-13 — AE Phase 2 state-aware planner
+
+- **Base main SHA:** `a3ab1f1b4aa85979baddac59d59c82ab7747933c` (PR #1060 merge). No open PRs were present when the candidate branch was created.
+- **Candidate branch:** `ae/phase-2-state-aware-task-planner-20261213`. It adds a read-only planner at `tools/dkb_autonomous_engine_planner.py`, integrates a Markdown task plan into the AE Actions run summary, exposes `python tools/dkb.py autonomous-engine-plan`, extends the AE safety contract with in-memory planner smoke checks, and documents Phase 2 in `project/DKB_AUTONOMOUS_ENGINE_PHASE_2.md`.
+- **Planner behavior:** reads only canonical `project/state.json`; selects only the declared `next_package`; checks referenced local report/ledger/validator/test/source paths; emits JSON or Markdown; blocks when the package is missing/inactive, has no recorded next action, or references missing artifacts. It does not mutate repository files, import data, download sources, create PRs or merge.
+- **Test design:** smoke checks cover a valid plan, a missing referenced artifact and a missing next package. They run inside `dkb_autonomous_engine_contract.py --check` and do not increase the pytest baseline.
+- **Scope boundary:** this is a useful planning increment, not a fully autonomous agent and not a TinyFish replacement. It does not browse, extract, interpret evidence, execute data tasks or author PRs. Phase 2 document records the remaining architecture and dependencies.
+- **Required next action:** inspect the exact candidate diff and run all six required PR checks on the final head. Merge only after exact-head success, current-main base, zero commits behind, clean mergeability and technical review. Then run the AE manually to verify that the Actions summary correctly reports the canonical next task. Schedule operation remains a separate unverified issue.
