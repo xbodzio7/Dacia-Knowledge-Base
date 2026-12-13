@@ -13,6 +13,11 @@ from reporting.entity_catalog import generate_entity_catalog
 
 
 SCRIPT_COMMANDS = {
+    "pdf-source-documentary-evidence-ledger": (
+        "pdf_source_documentary_evidence_ledger.py",
+        "Validate source identity, documentary classifications and referenced artifacts for the PDF evidence ledger.",
+        "[--ledger FILE] [--sources FILE] [--root DIR]",
+    ),
     "pdf-candidate-ledger": (
         "pdf_candidate_ledger.py",
         "Build or verify deterministic candidate-only artifacts for registered PDF brochures.",
