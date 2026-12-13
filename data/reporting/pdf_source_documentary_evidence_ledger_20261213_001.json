@@ -1,0 +1,564 @@
+{
+  "version": 1,
+  "kind": "pdf_source_documentary_evidence_ledger",
+  "generated_on": "2026-12-13",
+  "baseline_commit": "6dde173c50af89c60c8f339d18d67bf8aeaec5b4",
+  "input_audit": "data/reporting/pdf_source_page_coverage_audit_20261213.json",
+  "source_registry": "data/master/sources.csv",
+  "rules": {
+    "absence_of_candidate_ledger_entry_does_not_prove_unprocessed_pages": true,
+    "documentary_claims_are_not_page_operation_receipts": true,
+    "reviewed_pages_are_claimed_only_when_explicitly_supported": true,
+    "missing_source_sha256_must_remain_null": true,
+    "existing_artifacts_must_be_reused_before_any_reextraction": true
+  },
+  "summary": {
+    "registered_sources": 25,
+    "entries_with_explicit_page_lists": 10,
+    "entries_with_page_text_hashes": 1,
+    "entries_with_page_render_hashes": 0,
+    "missing_source_sha256": [
+      "src_pl_duster_price_my26_20261001"
+    ]
+  },
+  "sources": [
+    {
+      "source_code": "src_pl_sandero_expression_ecog120_mt_20260626",
+      "source_type": "configuration_pdf",
+      "title": "NOWE SANDERO expression Eco-G 120 f.2",
+      "document_date": "2026-06-26",
+      "file_path": "PDF/Cenniki/NOWE SANDERO expression Eco-G 120 f.pdf",
+      "source_sha256": "82a8853d90b492e48595ff33db73632dc309b8a12d08d11dd3c259fca4eaff68",
+      "evidence_class": "source_gap_review_and_import_history",
+      "artifacts": [
+        "data/reporting/sandero_expression_source_gap_review.md",
+        "project/packages/sandero-residual-source-closure-20260801.md",
+        "reports/recovered/dkb_source_coverage.md"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "No exact physical-page inventory identified in the mapped artifacts."
+    },
+    {
+      "source_code": "src_pl_sandero_journey_ecog120_mt_20260626",
+      "source_type": "configuration_pdf",
+      "title": "NOWE SANDERO journey Eco-G 120 f.2",
+      "document_date": "2026-06-26",
+      "file_path": "PDF/Cenniki/NOWE SANDERO journey Eco-G 120 f.pdf",
+      "source_sha256": "7ab1526e7bc2a72ff2b179f30cd0c8c223633f1100d31aa7dd80594325b302a3",
+      "evidence_class": "source_gap_review_and_import_history",
+      "artifacts": [
+        "data/reporting/sandero_journey_source_gap_review.md",
+        "project/packages/sandero-residual-source-closure-20260801.md",
+        "reports/recovered/dkb_source_coverage.md"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "No exact physical-page inventory identified in the mapped artifacts."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
+      "source_type": "configuration_pdf",
+      "title": "NOWE SANDERO STEPWAY essential stepway Eco-G 120 f.2",
+      "document_date": "2026-06-26",
+      "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY essential stepway Eco-G 120 f.pdf",
+      "source_sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
+      "evidence_class": "page_by_page_review_claim",
+      "artifacts": [
+        "data/reporting/sandero_stepway_essential_source_gap_review.md",
+        "tools/import_sandero_stepway_essential_source_gap_20260626.py",
+        "tools/close_stepway_essential_reporting_dependencies_20260801.py"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Review states page-by-page inspection against 24 scope records / 12 unique slots; no physical-page list or operation/output digest."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
+      "source_type": "configuration_pdf",
+      "title": "NOWE SANDERO STEPWAY expression stepway Eco-G 120 auto f.2",
+      "document_date": "2026-06-26",
+      "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY expression stepway Eco-G 120 auto f.pdf",
+      "source_sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
+      "evidence_class": "page_by_page_review_claim",
+      "artifacts": [
+        "data/reporting/sandero_stepway_expression_auto_source_gap_review.md",
+        "tools/close_stepway_expression_auto_reporting_dependencies_20260801.py"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Review states page-by-page inspection against 14 unique gap decisions; no physical-page list or operation/output digest."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
+      "source_type": "configuration_pdf",
+      "title": "NOWE SANDERO STEPWAY expression stepway Eco-G 120 f.2",
+      "document_date": "2026-06-26",
+      "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY expression stepway Eco-G 120 f.pdf",
+      "source_sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
+      "evidence_class": "page_by_page_review_claim",
+      "artifacts": [
+        "data/reporting/sandero_stepway_expression_source_gap_review.md",
+        "tools/close_stepway_expression_reporting_dependencies_20260801.py"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Review states page-by-page inspection against 20 scope records / 10 unique slots and six imports; no physical-page list or operation/output digest."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
+      "source_type": "configuration_pdf",
+      "title": "NOWE SANDERO STEPWAY extreme stepway Eco-G 120 auto f.2",
+      "document_date": "2026-06-26",
+      "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY extreme stepway Eco-G 120 auto f.pdf",
+      "source_sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
+      "evidence_class": "portfolio_gap_disposition",
+      "artifacts": [
+        "reports/recovered/dkb_source_coverage.md",
+        "data/reporting/existing_configuration_missing_data_analysis.md",
+        "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.md"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Portfolio completeness/gap dispositions; exact page-level review artifact not confirmed."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
+      "source_type": "configuration_pdf",
+      "title": "NOWE SANDERO STEPWAY extreme stepway Eco-G 120 f.2",
+      "document_date": "2026-06-26",
+      "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY extreme stepway Eco-G 120 f.pdf",
+      "source_sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
+      "evidence_class": "portfolio_gap_disposition",
+      "artifacts": [
+        "reports/recovered/dkb_source_coverage.md",
+        "data/reporting/existing_configuration_missing_data_analysis.md",
+        "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.md"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Portfolio completeness/gap dispositions; exact page-level review artifact not confirmed."
+    },
+    {
+      "source_code": "src_pl_duster_price_my26_py25_20260206",
+      "source_type": "configuration_pdf",
+      "title": "DACIA DUSTER cennik MY26 PY25",
+      "document_date": "2026-02-06",
+      "file_path": "PDF/Cenniki/DACIA DUSTER cennik MY26 PY25.pdf",
+      "source_sha256": "f6126fd4546031c643248b0e19639aa5736e54f8088567460681c938be3932b7",
+      "evidence_class": "source_linked_import_history",
+      "artifacts": [
+        "project/reviews/duster-source-intake.md",
+        "project/reviews/duster-catalog-bootstrap.md",
+        "project/reviews/duster-technical-specification-import.md",
+        "project/reviews/duster-catalog-price-import.md",
+        "tools/duster_technical_specifications.py"
+      ],
+      "declared_reviewed_pages": [
+        9
+      ],
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Page 9 explicitly referenced for WLTP/CO2 observations; broader page inventory not yet normalized."
+    },
+    {
+      "source_code": "src_pl_jogger_price_my26_20260401",
+      "source_type": "configuration_pdf",
+      "title": "DACIA JOGGER cennik MY26",
+      "document_date": "2026-04-01",
+      "file_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20260401.pdf",
+      "source_sha256": "a03bb2de2cdadd51223e7d1a50aee898729172f39953bf2bfc946613d6e30d7b",
+      "evidence_class": "source_linked_import_history",
+      "artifacts": [
+        "project/reviews/jogger-source-binary-archival.md",
+        "project/reviews/jogger-page6-source-completion.md",
+        "project/reviews/jogger-wltp-efficiency-range-import.md",
+        "project/reviews/jogger-equipment-availability-import.md",
+        "project/reviews/jogger-lpg-capacity-modeling.md"
+      ],
+      "declared_reviewed_pages": [
+        6
+      ],
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Page 6 work explicitly documented; other page references not yet normalized."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_price_my26_20260703",
+      "source_type": "configuration_pdf",
+      "title": "DACIA SANDERO I SANDERO STEPWAY cennik MY26",
+      "document_date": "2026-07-03",
+      "file_path": "PDF/Cenniki/DACIA SANDERO I SANDERO STEPWAY cennik MY26 20260703.pdf",
+      "source_sha256": "5af2dbaf268480ec1e7e6d6e35fd2037b6fba3fb79972026e4f68c08055ba783",
+      "evidence_class": "source_linked_import_history",
+      "artifacts": [
+        "data/reporting/interface_source_coverage_repair.json",
+        "tools/import_sandero_stepway_catalog_completion.py",
+        "data/master/commercial_items.csv"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Existing catalogue/import outputs; page-level provenance not yet consolidated."
+    },
+    {
+      "source_code": "src_pl_duster_price_my26_20260703",
+      "source_type": "configuration_pdf",
+      "title": "DACIA DUSTER cennik MY26",
+      "document_date": "2026-07-03",
+      "file_path": "PDF/Cenniki/DACIA DUSTER cennik MY26 20260703.pdf",
+      "source_sha256": "40bb4f3db9019c500fcb4c759f5ad395aa3b35a68bb22aa74f031fefe09727f2",
+      "evidence_class": "source_gap_spec_and_import",
+      "artifacts": [
+        "data/reporting/duster_ecog120_automatic_gap_evidence.spec",
+        "project/packages/duster-ecog120-automatic-cargo-emissions-review-20260725.md",
+        "tools/import_duster_ecog120_automatic_cargo_20260725.py"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Bounded source-gap evidence and import package; exact pages remain in the spec and have not yet been transcribed."
+    },
+    {
+      "source_code": "src_pl_jogger_price_my26_20260703",
+      "source_type": "configuration_pdf",
+      "title": "DACIA JOGGER cennik MY26",
+      "document_date": "2026-07-03",
+      "file_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20260703.pdf",
+      "source_sha256": "92606411c4d8c10dd830b0d1c387fe663c4c9618422c5db639c13a23138f4a87",
+      "evidence_class": "source_linked_import_history",
+      "artifacts": [
+        "project/packages/jogger-my26-fog-light-superseding-observations-20260731.md",
+        "tools/import_jogger_fog_light_superseding_observations.py",
+        "tools/jogger_catalogue_price_history.py"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Dated source comparison and import outputs; exact reviewed pages not normalized."
+    },
+    {
+      "source_code": "src_pl_bigster_price_my26_20260703",
+      "source_type": "configuration_pdf",
+      "title": "DACIA BIGSTER cennik MY26",
+      "document_date": "2026-07-03",
+      "file_path": "PDF/Cenniki/DACIA BIGSTER cennik MY26 20260703.pdf",
+      "source_sha256": "9528654fb3daf3767a2defbbc80e8a85abceecb11e04bb176aa0b76443be178a",
+      "evidence_class": "source_linked_import_history",
+      "artifacts": [
+        "tools/import_bigster_equipment_commercial.py",
+        "tools/import_bigster_technical_specifications.py",
+        "data/master/commercial_items.csv"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Equipment/commercial and technical import outputs; exact source-page inventory remains to be extracted from importer specs."
+    },
+    {
+      "source_code": "src_pl_spring_price_my25_stock_20260708",
+      "source_type": "configuration_pdf",
+      "title": "DACIA SPRING cennik MY25 stock",
+      "document_date": "2026-07-08",
+      "file_path": "PDF/Cenniki/DACIA SPRING cennik MY25 stock 20260708.pdf",
+      "source_sha256": "809d24ec3710aac02b3f3a2f33e1872689430a1d6887f387936a5ac3ff343ae0",
+      "evidence_class": "explicit_page_inventory_reviewed",
+      "artifacts": [
+        "project/source-audit/spring-price-my25-stock-20260708-page-inventory.md",
+        "project/source-audit/spring-evidence-ledger-20260802.md",
+        "project/packages/legacy_pdf_full_assimilation_spring_sources_001.md"
+      ],
+      "declared_reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "page_text_hashes": false,
+      "page_render_hashes": false,
+      "notes": "All six pages reviewed as parsed text and rendered page image; explicit content inventory, but no per-page text/render or operation/output digests. Reuse; do not re-render."
+    },
+    {
+      "source_code": "src_pl_duster_price_my26_20260901",
+      "source_type": "configuration_pdf",
+      "title": "DACIA DUSTER cennik MY26 09.2026",
+      "document_date": "2026-09-01",
+      "file_path": "https://cdn.group.renault.com/dac/pl/pdf/cenniki/duster-price.pdf.asset.pdf/46301fd879.pdf",
+      "source_sha256": "d2240bf2a6817a7dfd5d52fc792c848fcb1a44de28a4eafa885d5db0c426d1e7",
+      "evidence_class": "documentary_full_document_review_claim",
+      "artifacts": [
+        "data/reporting/duster_price_20260901_full_documentary_audit.json"
+      ],
+      "declared_reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Full documentary audit; exact ten-page claim, source SHA is registered. Audit has no per-page receipt."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_price_my26_20261001",
+      "source_type": "configuration_pdf",
+      "title": "DACIA SANDERO I SANDERO STEPWAY cennik MY26 2026-10-01",
+      "document_date": "2026-10-01",
+      "file_path": "PDF/Cenniki/DACIA SANDERO cennik MY26 20261001.pdf",
+      "source_sha256": "c980c55e273e1db40c8f4e84df5fc849697a36f50afc76988596741bb467a86c",
+      "evidence_class": "explicit_full_page_review_inventory",
+      "artifacts": [
+        "data/reporting/sandero_stepway_price_list_20261001_reconciliation_001.json"
+      ],
+      "declared_reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "JSON explicitly lists physical pages 1–9 as reviewed and supplied-file SHA-256; no per-page operation/output digest."
+    },
+    {
+      "source_code": "src_pl_jogger_price_my26_20261001",
+      "source_type": "configuration_pdf",
+      "title": "DACIA JOGGER cennik MY26 2026-10-01",
+      "document_date": "2026-10-01",
+      "file_path": "owner_supplied/2026-10-01/f5cdbd7878.pdf",
+      "source_sha256": "12e536c1e60e9e7f91228b27a9d962cecacb5a5287d585f419a14af3003e8b46",
+      "evidence_class": "source_linked_import_and_review",
+      "artifacts": [
+        "project/packages/jogger-price-list-2026-10-01-commercial-matrix-completion.md",
+        "data/reporting/jogger_my26_20261001_paint_and_heated_seat_applicability_review_20261119_001.md",
+        "tools/import_jogger_price_list_commercial_matrix_20261001.py"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Source-linked commercial import and later applicability review; exact physical page list not normalized."
+    },
+    {
+      "source_code": "src_pl_bigster_price_my26_20261001",
+      "source_type": "configuration_pdf",
+      "title": "DACIA BIGSTER cennik MY26 2026-10-01",
+      "document_date": "2026-10-01",
+      "file_path": "owner_supplied/2026-10-01/d477c604e8.pdf",
+      "source_sha256": "0964b3a3311708698ef3cee6bd28244f76c1db36d0d9452e128e5113384dac97",
+      "evidence_class": "source_linked_import_and_review",
+      "artifacts": [
+        "project/reviews/bigster-price-list-20261001-technical-scalar-reconciliation.md",
+        "data/reporting/bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.md",
+        "project/packages/bigster-price-list-20261001-20261102-commercial-matrix-import.md"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Technical, HDC and commercial reconciliation; exact physical pages not normalized."
+    },
+    {
+      "source_code": "src_pl_duster_price_my26_20261001",
+      "source_type": "configuration_pdf",
+      "title": "DACIA DUSTER cennik MY26 2026-10-01",
+      "document_date": "2026-10-01",
+      "file_path": "https://cdn.group.renault.com/dac/pl/pdf/cenniki/duster-price.pdf",
+      "source_sha256": null,
+      "evidence_class": "documentary_full_document_review_claim",
+      "artifacts": [
+        "data/reporting/duster_price_20261001_full_documentary_audit.json"
+      ],
+      "declared_reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Audit claims complete ten-page review but explicitly lacks source SHA-256 under web-only access; this is not a hash-bound page receipt."
+    },
+    {
+      "source_code": "src_pl_bigster_price_my26_20261102",
+      "source_type": "configuration_pdf",
+      "title": "DACIA BIGSTER cennik MY26 2026-11-02",
+      "document_date": "2026-11-02",
+      "file_path": "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
+      "source_sha256": "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b",
+      "evidence_class": "source_linked_import_and_review",
+      "artifacts": [
+        "project/packages/bigster-my26-20261102-source-binary-recovery.md",
+        "project/packages/bigster-my26-20261102-hybrid155-voltage-reconciliation-20261212.md",
+        "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.md"
+      ],
+      "declared_reviewed_pages": [
+        6
+      ],
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Binary recovery and exact page-6 voltage reconciliation exist; other pages not consolidated."
+    },
+    {
+      "source_code": "src_pl_duster_price_my26_20261102",
+      "source_type": "configuration_pdf",
+      "title": "DACIA DUSTER cennik MY26 2026-11-02",
+      "document_date": "2026-11-02",
+      "file_path": "PDF/Cenniki/DACIA DUSTER cennik MY26 20261102.pdf",
+      "source_sha256": "dd6c65d048d7531251967ba39bb8ab6767256882325254e9b3eaafac11d89118",
+      "evidence_class": "source_linked_import_and_review",
+      "artifacts": [
+        "project/packages/duster-my26-20261102-page9-dimension-crosswalk-2026-11-19.md",
+        "project/packages/duster-price-list-20261102-commercial-reconciliation.md",
+        "data/reporting/duster_my26_20261102_dimension_diagram_crosswalk_review_20261119.md"
+      ],
+      "declared_reviewed_pages": [
+        9
+      ],
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Exact page-9 diagram crosswalk plus commercial reconciliation; page-9 receipt metadata not standardized."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_price_my26_20261102",
+      "source_type": "configuration_pdf",
+      "title": "DACIA SANDERO I SANDERO STEPWAY cennik MY26 2026-11-02",
+      "document_date": "2026-11-02",
+      "file_path": "owner_supplied/2026-11-02/3b4618d7da.pdf",
+      "source_sha256": "8ee10aaf69a7807655d3fd9251fc999b7192a2b239ae865ea0e7f9e58dbbf28c",
+      "evidence_class": "source_linked_import_and_review",
+      "artifacts": [
+        "project/packages/fuel-tank-capacity-semantics-foundation-20261118.md",
+        "data/reporting/sandero_my26_20261102_interior_dimensions_and_trim_semantics_review_20261119_001.md",
+        "project/sources/sandero_stepway_catalogue_price_history_review.json"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Source-linked semantic and price-history work; physical page references not consolidated."
+    },
+    {
+      "source_code": "src_pl_spring_price_my26_20260206",
+      "source_type": "configuration_pdf",
+      "title": "DACIA SPRING cennik MY26 2026-02-06",
+      "document_date": "2026-02-06",
+      "file_path": "PDF/Cenniki/DACIA SPRING cennik MY26 20260206.pdf",
+      "source_sha256": "ab36fba1106ca4929c42330df7896cea8fe56e8774353f6cbb5a7a94cfc18055",
+      "evidence_class": "source_linked_import_and_review",
+      "artifacts": [
+        "project/packages/spring-my26-price-commercial-matrix-import-20261116.md",
+        "data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.md",
+        "project/packages/spring-my26-dimension-and-dc40-review-20261120.md"
+      ],
+      "declared_reviewed_pages": null,
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Seven-page source registration and commercial matrix import plus focused follow-up; page references not normalized."
+    },
+    {
+      "source_code": "src_pl_jogger_price_my26_20261102",
+      "source_type": "configuration_pdf",
+      "title": "DACIA JOGGER cennik MY26 2026-11-02",
+      "document_date": "2026-11-02",
+      "file_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
+      "source_sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da",
+      "evidence_class": "page_text_hash_inventory",
+      "artifacts": [
+        "project/packages/jogger-my26-20261102-source-capture.md",
+        "data/source_intake/jogger_my26_20261102_capture.json",
+        "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json"
+      ],
+      "declared_reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "page_text_hashes": true,
+      "page_render_hashes": false,
+      "notes": "Nine-page capture stores per-page text SHA-256 and changed/unchanged comparison; no render hashes or standardized operation receipt. Reuse existing text extraction; do not re-extract."
+    },
+    {
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "source_type": "configuration_pdf",
+      "title": "DACIA STRIKER cennik MY26 2026-11-02",
+      "document_date": "2026-11-02",
+      "file_path": "PDF/Cenniki/striker-price.pdf",
+      "source_sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35",
+      "evidence_class": "source_linked_import_and_review",
+      "artifacts": [
+        "project/packages/striker-my26-catalogue-price-import-20261122.md",
+        "data/reporting/striker_my26_technical_data_review_20261124_001.md",
+        "data/reporting/striker_my26_priced_options_packages_matrix_20261124_001.md",
+        "project/reviews/striker-my26-p-marker-and-package-composition-evidence-review-2026-11-24.md"
+      ],
+      "declared_reviewed_pages": [
+        6
+      ],
+      "page_text_hashes": null,
+      "page_render_hashes": null,
+      "notes": "Multiple source-linked imports/reviews; page 6 explicitly used for technical evidence."
+    }
+  ],
+  "scope": {
+    "basis": "no_standardized_page_receipt_source_codes",
+    "source_codes": [
+      "src_pl_sandero_expression_ecog120_mt_20260626",
+      "src_pl_sandero_journey_ecog120_mt_20260626",
+      "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
+      "src_pl_sandero_stepway_expression_ecog120_at_20260626",
+      "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
+      "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
+      "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
+      "src_pl_duster_price_my26_py25_20260206",
+      "src_pl_jogger_price_my26_20260401",
+      "src_pl_sandero_stepway_price_my26_20260703",
+      "src_pl_duster_price_my26_20260703",
+      "src_pl_jogger_price_my26_20260703",
+      "src_pl_bigster_price_my26_20260703",
+      "src_pl_spring_price_my25_stock_20260708",
+      "src_pl_duster_price_my26_20260901",
+      "src_pl_sandero_stepway_price_my26_20261001",
+      "src_pl_jogger_price_my26_20261001",
+      "src_pl_bigster_price_my26_20261001",
+      "src_pl_duster_price_my26_20261001",
+      "src_pl_bigster_price_my26_20261102",
+      "src_pl_duster_price_my26_20261102",
+      "src_pl_sandero_stepway_price_my26_20261102",
+      "src_pl_spring_price_my26_20260206",
+      "src_pl_jogger_price_my26_20261102",
+      "src_pl_striker_price_my26_20261102"
+    ],
+    "source_count": 25,
+    "note": "This ledger intentionally covers the 25 configuration-PDF source codes selected by the baseline page-coverage audit, not every PDF source in sources.csv."
+  }
+}

@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Validate the conservative documentary evidence index for registered PDF sources."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+ALLOWED_EVIDENCE_CLASSES = {
+    "source_gap_review_and_import_history",
+    "page_by_page_review_claim",
+    "portfolio_gap_disposition",
+    "source_linked_import_history",
+    "source_linked_import_and_review",
+    "source_gap_spec_and_import",
+    "explicit_page_inventory_reviewed",
+    "documentary_full_document_review_claim",
+    "explicit_full_page_review_inventory",
+    "page_text_hash_inventory",
+}
+
+
+class DocumentaryLedgerError(ValueError):
+    """Raised when documentary evidence identity or classification is unsafe."""
+
+
+def validate_ledger(
+    ledger: dict[str, Any],
+    source_csv: str,
+    repository_root: Path,
+) -> dict[str, int]:
+    if ledger.get("version") != 1 or ledger.get("kind") != "pdf_source_documentary_evidence_ledger":
+        raise DocumentaryLedgerError("unsupported documentary ledger contract")
+    sources = ledger.get("sources")
+    if not isinstance(sources, list) or not sources:
+        raise DocumentaryLedgerError("ledger sources must be a non-empty array")
+
+    try:
+        registry = list(csv.DictReader(source_csv.splitlines()))
+    except csv.Error as exc:
+        raise DocumentaryLedgerError(f"source registry CSV is invalid: {exc}") from exc
+    registry_by_code = {
+        row.get("code", ""): row
+        for row in registry
+        if (row.get("file_path") or "").lower().split("?", 1)[0].endswith(".pdf")
+    }
+    if not registry_by_code:
+        raise DocumentaryLedgerError("source registry has no PDF records")
+
+    scope = ledger.get("scope")
+    if not isinstance(scope, dict) or scope.get("basis") != "no_standardized_page_receipt_source_codes":
+        raise DocumentaryLedgerError("ledger source scope is missing or unsupported")
+    scope_codes = scope.get("source_codes")
+    if (
+        not isinstance(scope_codes, list)
+        or not scope_codes
+        or any(not isinstance(code, str) or not code for code in scope_codes)
+        or len(scope_codes) != len(set(scope_codes))
+        or scope.get("source_count") != len(scope_codes)
+    ):
+        raise DocumentaryLedgerError("ledger source scope codes are invalid")
+
+    seen: set[str] = set()
+    explicit_page_lists = 0
+    text_hash_inventories = 0
+    render_hash_inventories = 0
+    missing_hashes: list[str] = []
+    for item in sources:
+        if not isinstance(item, dict):
+            raise DocumentaryLedgerError("source ledger entry must be an object")
+        code = item.get("source_code")
+        if not isinstance(code, str) or not code or code in seen:
+            raise DocumentaryLedgerError("ledger has a missing or duplicate source_code")
+        seen.add(code)
+        registry_row = registry_by_code.get(code)
+        if registry_row is None:
+            raise DocumentaryLedgerError(f"ledger source is absent from source registry: {code}")
+        expected_sha = (registry_row.get("sha256") or "").lower() or None
+        actual_sha = item.get("source_sha256")
+        if actual_sha != expected_sha:
+            raise DocumentaryLedgerError(f"source SHA-256 identity mismatch for {code}")
+        if actual_sha is not None and not SHA256_RE.fullmatch(actual_sha):
+            raise DocumentaryLedgerError(f"invalid source SHA-256 for {code}")
+        if actual_sha is None:
+            missing_hashes.append(code)
+        if item.get("file_path") != registry_row.get("file_path"):
+            raise DocumentaryLedgerError(f"source path identity mismatch for {code}")
+        evidence_class = item.get("evidence_class")
+        if evidence_class not in ALLOWED_EVIDENCE_CLASSES:
+            raise DocumentaryLedgerError(f"unsupported evidence class for {code}")
+        artifacts = item.get("artifacts")
+        if not isinstance(artifacts, list) or not artifacts:
+            raise DocumentaryLedgerError(f"evidence artifacts missing for {code}")
+        for artifact in artifacts:
+            if not isinstance(artifact, str) or not artifact or not (repository_root / artifact).is_file():
+                raise DocumentaryLedgerError(f"referenced evidence artifact is missing for {code}: {artifact}")
+        pages = item.get("declared_reviewed_pages")
+        if pages is not None:
+            if (
+                not isinstance(pages, list)
+                or not pages
+                or any(not isinstance(page, int) or isinstance(page, bool) or page < 1 for page in pages)
+                or pages != sorted(set(pages))
+            ):
+                raise DocumentaryLedgerError(f"invalid declared reviewed page list for {code}")
+            explicit_page_lists += 1
+        for field, counter in (
+            ("page_text_hashes", "text"),
+            ("page_render_hashes", "render"),
+        ):
+            value = item.get(field)
+            if value not in (None, True, False):
+                raise DocumentaryLedgerError(f"invalid {field} flag for {code}")
+            if value is True:
+                if counter == "text":
+                    text_hash_inventories += 1
+                else:
+                    render_hash_inventories += 1
+
+    if seen != set(scope_codes):
+        missing = sorted(set(scope_codes) - seen)
+        unexpected = sorted(seen - set(scope_codes))
+        details = []
+        if missing:
+            details.append("missing=" + ", ".join(missing))
+        if unexpected:
+            details.append("out_of_scope=" + ", ".join(unexpected))
+        raise DocumentaryLedgerError("ledger entries do not match declared source scope: " + "; ".join(details))
+    return {
+        "registered_pdf_sources": len(registry_by_code),
+        "scoped_pdf_sources": len(scope_codes),
+        "ledger_entries": len(sources),
+        "entries_with_explicit_page_lists": explicit_page_lists,
+        "entries_with_page_text_hashes": text_hash_inventories,
+        "entries_with_page_render_hashes": render_hash_inventories,
+        "sources_without_sha256": len(missing_hashes),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ledger", type=Path, default=Path("data/reporting/pdf_source_documentary_evidence_ledger_20261213_001.json"))
+    parser.add_argument("--sources", type=Path, default=Path("data/master/sources.csv"))
+    parser.add_argument("--root", type=Path, default=Path("."))
+    args = parser.parse_args()
+    try:
+        ledger = json.loads((args.root / args.ledger).read_text(encoding="utf-8"))
+        source_csv = (args.root / args.sources).read_text(encoding="utf-8")
+        summary = validate_ledger(ledger, source_csv, args.root)
+    except (OSError, json.JSONDecodeError, DocumentaryLedgerError) as exc:
+        print(f"FAIL: {exc}", file=sys.stderr)
+        return 1
+    print("PASS: " + json.dumps(summary, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
