@@ -11,7 +11,7 @@ WORKFLOW = ROOT / ".github" / "workflows" / "dkb-autonomous-engine.yml"
 def check() -> None:
     content = WORKFLOW.read_text(encoding="utf-8")
     required = (
-        'cron: "*/10 * * * *"',
+        'cron: "7,17,27,37,47,57 * * * *"',
         "workflow_dispatch:",
         "  actions: write",
         "  contents: read",
@@ -23,6 +23,11 @@ def check() -> None:
         "pr.draft || pr.base?.ref !== \"main\"",
         "pr.head?.repo?.full_name !== `",
         "persist-credentials: false",
+        '.addHeading("DKB Autonomous Engine — dispatch report")',
+        '["Trigger", context.eventName]',
+        '["Schedule", context.payload.schedule || "not scheduled"]',
+        '["Commit", context.sha]',
+        '["Open PRs scanned", String(pullRequests.length)]',
     )
     forbidden = (
         "pull_request_target:",
