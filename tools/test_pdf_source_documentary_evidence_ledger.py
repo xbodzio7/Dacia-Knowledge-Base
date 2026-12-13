@@ -98,6 +98,43 @@ class DocumentaryEvidenceLedgerTests(unittest.TestCase):
         self.ledger["sources"][0]["evidence_class"] = "verified_page_receipt"
         with self.assertRaisesRegex(DocumentaryLedgerError, "unsupported evidence class"):
             validate_ledger(self.ledger, self.source_csv, self.root)
+    def test_accepts_source_page_reference_without_claiming_full_page_review(self):
+        self.ledger["sources"][0]["source_page_references"] = [
+            {
+                "page": 3,
+                "reference_type": "import_spec_page",
+                "artifacts": ["reports/audit.md"],
+                "notes": "Existing import specification cites physical page 3.",
+            }
+        ]
+        result = validate_ledger(self.ledger, self.source_csv, self.root)
+        self.assertEqual(result["entries_with_explicit_page_lists"], 1)
+        self.assertEqual(result["entries_with_source_page_references"], 1)
+        self.assertEqual(result["source_page_reference_records"], 1)
+
+    def test_rejects_invalid_source_page_reference_number(self):
+        self.ledger["sources"][0]["source_page_references"] = [
+            {
+                "page": 0,
+                "reference_type": "import_spec_page",
+                "artifacts": ["reports/audit.md"],
+                "notes": "Invalid page.",
+            }
+        ]
+        with self.assertRaisesRegex(DocumentaryLedgerError, "invalid source page number"):
+            validate_ledger(self.ledger, self.source_csv, self.root)
+
+    def test_rejects_source_page_reference_to_unlisted_artifact(self):
+        self.ledger["sources"][0]["source_page_references"] = [
+            {
+                "page": 3,
+                "reference_type": "import_spec_page",
+                "artifacts": ["reports/not-listed.md"],
+                "notes": "Artifact must be declared by the source entry.",
+            }
+        ]
+        with self.assertRaisesRegex(DocumentaryLedgerError, "artifact is not declared"):
+            validate_ledger(self.ledger, self.source_csv, self.root)
 
 
 if __name__ == "__main__":
