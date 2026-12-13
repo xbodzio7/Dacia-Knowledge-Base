@@ -1,6 +1,6 @@
 # DKB Autonomous Engine — Phase 2: State-aware task planning
 
-**Status:** planner and first allowlisted read-only executor merged to `main`; all six required PR checks passed; end-to-end AE workflow execution remains unverified.
+**Status:** planner and first allowlisted read-only executor merged to `main`; this increment improves runtime observability; schedule delivery and full autonomous authoring remain unverified.
 **Purpose:** make every AE run useful before autonomous task execution is available.
 
 ## First capability increment
@@ -15,7 +15,7 @@ The engine has a deterministic, read-only planner that:
 6. Fails closed when the package is missing, inactive, lacks a recorded next action, or references missing artifacts.
 7. Records its execution boundary: planning only, with no repository mutation or data import.
 
-The AE workflow publishes this plan to the GitHub Actions run summary, then invokes one explicitly allowlisted executor for the current PDF evidence-ledger package. The executor validates the existing ledger against the source registry and referenced repository artifacts; it does not re-extract pages or alter data. The result is published to the run summary before PR-validation dispatch.
+The AE workflow publishes this plan to the GitHub Actions run summary, then invokes one explicitly allowlisted executor for the current PDF evidence-ledger package. The executor validates the existing ledger against the source registry and referenced repository artifacts; it does not re-extract pages or alter data. Both planner and executor output are now streamed to the job log and appended to the run summary, with pipeline failure propagation enabled.
 
 ## What this phase does not claim
 
@@ -28,9 +28,10 @@ The planner is deliberately deterministic. It must not infer applicability, fill
 | Capability | Required implementation | State |
 |---|---|---|
 | Read canonical project state and choose the declared task | State-aware planner | Implemented on `main` |
-| Check task prerequisites and detect missing artifacts | Read-only artifact preflight | Implemented in this candidate |
+| Check task prerequisites and detect missing artifacts | Read-only artifact preflight | Implemented on `main` |
 | Discover open PRs and dispatch missing validation | Existing GitHub Actions controller | Implemented; schedule still unverified |
-| Run deterministic repository tools for a declared task | Exact package-ID-to-command allowlist; no shell or PR-controlled arguments | Implemented on `main`; six required PR checks passed; planner and executor steps both exited successfully in manual run #49164798116; executor's detailed summary result still needs inspection |
+| Run deterministic repository tools for a declared task | Exact package-ID-to-command allowlist; no shell or PR-controlled arguments | Implemented on `main`; runtime step execution observed in manual run #49164798116 |
+| Make planner/executor outcomes observable in both job logs and run summary | `tee` output with `pipefail`; contract assertions | Implemented in this increment; runtime acceptance pending |
 | Recover failed validation safely | Failure classifier, retry policy and exact-head invalidation rules | Not implemented |
 | Acquire public source documents | Source adapter with URL/provenance/hash/page identity checks | Not implemented |
 | Browser interaction with dynamic/third-party sites | Authenticated browser adapter and bounded site workflows | Not implemented |
@@ -49,7 +50,7 @@ AE should be the control plane, not a second copy of every DKB script:
 - **Publisher:** creates a manifest-scoped branch/PR and invokes existing quality gates.
 - **Supervisor:** verifies exact SHAs, handles bounded retries, records receipts and stops at ACTION_REQUIRED boundaries.
 
-Do not attempt to run a model agent inside GitHub Actions until a separately provisioned model endpoint and secret-management path are explicitly available. The ChatGPT session's reasoning and connected TinyFish tools are not automatically callable from a GitHub runner. The TinyFish connector is available to the assistant in this session, but that does not make it an authenticated service endpoint for repository workflows.
+Do not attempt to run a model agent inside GitHub Actions until a separately provisioned model endpoint and secret-management path are explicitly available. The ChatGPT session's reasoning and connected browser tools are not automatically callable from a GitHub runner. A browser connector available in an assistant session is not an authenticated service endpoint for repository workflows.
 
 ## Safety and acceptance
 
@@ -60,22 +61,22 @@ Do not attempt to run a model agent inside GitHub Actions until a separately pro
 - Missing evidence or artifacts blocks the plan; it never triggers speculative extraction.
 - No changes to branch protection or the six required checks.
 - No automatic data import without source identity, exact configuration mapping and validated import specifications.
-- No automatic merge except through the existing exact-head/current-main/six-check policy.
-- The first allowlisted deterministic executor has passed all six required PR checks and is merged. Before source acquisition or master-data write-back is enabled, inspect the run summary from manual run #49164798116 to confirm the planner decision and executor's semantic result (the step exited 0, but its Markdown output was redirected to the Actions summary and is not present in the raw logs). The scheduled trigger is still unverified; manual workflow_dispatch is the available test path.
+- No automatic merge by AE in this phase. PR merges remain a separately controlled maintainer action under the exact-head/current-main/six-check policy.
+- The first allowlisted deterministic executor has passed all six required PR checks and was observed executing in manual run #49164798116. That run's Markdown output was only in the Actions summary, so the exact semantic result was not independently inspected from the raw job log.
+- The schedule remains unverified; manual workflow_dispatch success does not prove scheduler delivery.
 
 ## Validation record — 2026-12-13
 
 - PR #1061 (state-aware planner) was merged to `main` after the six required checks passed.
 - PR #1062 (allowlisted read-only executor) was merged as `dc85d67175688ce07a461cc6dd13d0283527e906`; exact PR head `bbf1bc073eb8ffeb016533abb25f6a03bcdd1082`; all six required checks passed on that exact head.
-- The executor is wired into `.github/workflows/dkb-autonomous-engine.yml` after the planner summary step. The implementation is merged, but no workflow run has yet verified the new executor's runtime output. Do not mark the end-to-end acceptance gate complete until a real AE run confirms it.
+- PR #1065 upgraded `actions/github-script` to the pinned v9 / Node 24 release; merged to main after all six required checks passed. A post-merge AE run is still needed to verify runtime compatibility.
+- Manual run #49164798116 executed the planner and executor steps successfully, but their output was not mirrored into raw job logs.
 
-## Candidate validation
+## Runtime observability increment — 2026-12-13
 
-The workflow contract includes in-memory smoke checks for a valid task, a missing artifact, a missing next package, the exact allowlisted package binding and rejection of an unknown package. These checks do not modify repository data or increase the canonical pytest baseline.
-
-
-## Runtime acceptance and Node.js 24 maintenance — 2026-12-13
-
-- Manual run [#49164798116](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49164798116) completed with `success` on trusted `main` at `dc85d67175688ce07a461cc6dd13d0283527e906`. The safety contract passed; planner and allowlisted executor steps both ran and exited successfully. The raw job log does not contain their Markdown output because each step appends it to `$GITHUB_STEP_SUMMARY`; do not infer the executor's semantic `success` outcome solely from exit code 0 (unknown package IDs are intentionally skipped with exit 0).
-- The schedule remains unverified: the workflow is active, but the repository-wide `event=schedule` run query still returned zero records on 2026-12-13. Manual dispatch success does not prove scheduler delivery.
-- The manual run exposed a Node.js 20 deprecation annotation for the pinned `actions/github-script` v7 SHA. Upstream v8 is the first major using Node 24; v9 is current and also uses Node 24. A dedicated maintenance PR updates the action to the verified v9 commit SHA `3a2844b7e9c422d3c10d287c895573f7108da1b3`. The script uses the injected `github` client and does not import `@actions/github`, so the v9 `require()` breaking change does not affect this script. The update must pass all six required repository checks and a real AE run before being accepted.
+- Candidate branch: `ae/phase-2-executor-observability-20261213`.
+- Workflow steps now run the planner and executor through `tee -a "$GITHUB_STEP_SUMMARY"`, so their complete Markdown result is visible in both the raw step log and the Actions run summary.
+- Both steps explicitly use Bash and `set -o pipefail`; a failing Python process can no longer be hidden by a successful `tee` process.
+- The safety contract requires the dual-output pattern and rejects the previous summary-only redirection.
+- No executor permissions, package allowlist, workflow triggers, concurrency, PR-dispatch policy, branch protection, required checks, master data or canonical state were changed.
+- Runtime acceptance is pending the six required checks, merge and a real post-merge AE run. That run must show the planner's selected package and the executor's explicit semantic status (for example `success` or `skipped_no_allowlisted_executor`), not merely a zero exit code.
