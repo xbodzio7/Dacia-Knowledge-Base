@@ -44,7 +44,7 @@ EXPECTED_NOT_COMPARABLE = {'technical': 58, 'equipment': 137, 'prices': 0}
 EXPECTED_RANGED = 43
 EXPECTED_TECHNICAL_GAPS = 6
 EXPECTED_EQUIPMENT_GAPS = 44
-EXPECTED_COVERAGE_GAPS = 56
+EXPECTED_COVERAGE_GAPS = 50
 
 
 class SanderoEcoG120ManualReportingScopeTests(unittest.TestCase):
