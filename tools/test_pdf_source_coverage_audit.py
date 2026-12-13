@@ -122,8 +122,8 @@ class PdfSourceCoverageAuditTests(unittest.TestCase):
             "status": "complete",
         }
         sources = self.sources.replace(
-            "https://example.test/remote.pdf,\\n",
-            "PDF/Broszury/Spring.pdf," + self.digest + "\\n",
+            "https://example.test/remote.pdf,\n",
+            "PDF/Broszury/Spring.pdf," + self.digest + "\n",
         )
         result = build_coverage_audit(
             sources, {"sources": [], "candidates": []}, self.inventory, [],
