@@ -528,5 +528,37 @@
       "page_render_hashes": null,
       "notes": "Multiple source-linked imports/reviews; page 6 explicitly used for technical evidence."
     }
-  ]
+  ],
+  "scope": {
+    "basis": "no_standardized_page_receipt_source_codes",
+    "source_codes": [
+      "src_pl_sandero_expression_ecog120_mt_20260626",
+      "src_pl_sandero_journey_ecog120_mt_20260626",
+      "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
+      "src_pl_sandero_stepway_expression_ecog120_at_20260626",
+      "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
+      "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
+      "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
+      "src_pl_duster_price_my26_py25_20260206",
+      "src_pl_jogger_price_my26_20260401",
+      "src_pl_sandero_stepway_price_my26_20260703",
+      "src_pl_duster_price_my26_20260703",
+      "src_pl_jogger_price_my26_20260703",
+      "src_pl_bigster_price_my26_20260703",
+      "src_pl_spring_price_my25_stock_20260708",
+      "src_pl_duster_price_my26_20260901",
+      "src_pl_sandero_stepway_price_my26_20261001",
+      "src_pl_jogger_price_my26_20261001",
+      "src_pl_bigster_price_my26_20261001",
+      "src_pl_duster_price_my26_20261001",
+      "src_pl_bigster_price_my26_20261102",
+      "src_pl_duster_price_my26_20261102",
+      "src_pl_sandero_stepway_price_my26_20261102",
+      "src_pl_spring_price_my26_20260206",
+      "src_pl_jogger_price_my26_20261102",
+      "src_pl_striker_price_my26_20261102"
+    ],
+    "source_count": 25,
+    "note": "This ledger intentionally covers the 25 configuration-PDF source codes selected by the baseline page-coverage audit, not every PDF source in sources.csv."
+  }
 }
