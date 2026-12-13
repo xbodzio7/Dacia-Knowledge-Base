@@ -120,13 +120,14 @@
       ]
     },
     "completion": {
-      "pull_request": 1049,
-      "merge_commit_sha": "d9506c1fccf0d801ae319bd7d31328cea7a07200",
+      "pull_request": 1052,
+      "package_commit_sha": "f9abcc1d75f97014b9431e3cb7798d2c2d8c4004",
       "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
-      "lifecycle_closeout_pull_request": 1052,
+      "delivery_pull_request": 1049,
+      "delivery_merge_commit_sha": "d9506c1fccf0d801ae319bd7d31328cea7a07200",
       "completed_on": "2026-12-13",
       "master_data_changed": true,
-      "result": "Data delivery was merged in PR #1049 (12 source-backed observations, IDs 9054–9065, and five import specifications). PR #1052 records the delayed canonical lifecycle closeout and report status. Source coverage remains partial_review; no full-brochure assimilation or importer execution is claimed."
+      "result": "Data delivery was merged in PR #1049 (12 source-backed observations, IDs 9054–9065, and five import specifications). PR #1052 closes the delayed canonical lifecycle receipt and updates the bounded package report to complete. Source coverage remains partial_review; no full-brochure assimilation or importer execution is claimed."
     },
     "report_id": "sandero_brochure_gap_closure_20261212_001",
     "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json"
