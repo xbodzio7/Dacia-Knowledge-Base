@@ -2044,3 +2044,13 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **No-repeat:** no PDF download, render, extraction or re-review; no master-data change or source-registry row change. All references reuse existing source-bound artifacts.
 - **Candidate branch:** `data/pdf-page-reference-normalization-duster-bigster-sandero-20261214`, based on `067b2ad17b9e880aed3280242a72325a81a3f186`. Updated the evidence ledger, reconciliation report, canonical `project/state.json` and generated `project/STATE_SUMMARY.md`.
 - **Next action:** validate the three-source page-reference extension and regression tests in CI; merge only after all six exact-head checks pass and base is current/clean. Then inspect remaining source-specific import specifications for explicit page citations without reprocessing pages.
+
+
+## Latest durable checkpoint override — 2026-12-14 (PR #1068 merged; AE reactive trigger candidate)
+
+- **Verified merge:** PR #1068 (Duster/Bigster/Sandero page-reference normalization, pass 5) was squash-merged as `286ef4212ae9e2276a33256d255f3866606d6e6b`. Immediately before merge, all six required checks passed on exact head `68698c564ae74af1e4ff3f16ca821e376be88055`; comparison showed zero commits behind and PR was mergeable. No branch protection changes.
+- **PDF ledger result:** 11 of 25 scoped sources now have explicit source-page references, 27 reference records. Existing source-bound artifacts only; no PDF re-extraction or master-data changes.
+- **New AE candidate:** `ae/reactive-main-push-trigger-20261214`, based on merge commit `286ef4212ae9e2276a33256d255f3866606d6e6b`.
+- **Candidate scope:** add a narrow `push` trigger on `main` only when `.github/workflows/dkb-autonomous-engine.yml`, `project/state.json`, or `tools/dkb_autonomous_engine_*.py` changes. Extend the static safety contract to assert this exact allowlist; document the fallback.
+- **Safety boundary:** preserve `schedule` and `workflow_dispatch`; keep the job-level trusted-main guard and current read-only planner/executor. No PR-origin trigger, no broad permissions, no branch protection or six-check changes, no automatic merge. The push trigger is a reactive fallback, not a fix or proof for schedule delivery.
+- **Next action:** validate the exact candidate diff and six required checks; merge only after all six pass on the final head and base is current/clean. The merge itself should trigger a real `push` AE run; inspect raw planner/executor output to verify runtime semantics. Schedule delivery remains separately unverified.
