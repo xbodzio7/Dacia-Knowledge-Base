@@ -120,14 +120,13 @@
       ]
     },
     "completion": {
-      "pull_request": 1052,
-      "package_commit_sha": "bbbb1c7951cf1f92b9326c851e11e8c2148a0f73",
+      "pull_request": 1049,
+      "merge_commit_sha": "d9506c1fccf0d801ae319bd7d31328cea7a07200",
       "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
-      "delivery_pull_request": 1049,
-      "delivery_merge_commit_sha": "d9506c1fccf0d801ae319bd7d31328cea7a07200",
+      "lifecycle_closeout_pull_request": 1052,
       "completed_on": "2026-12-13",
       "master_data_changed": true,
-      "result": "The bounded Sandero hatchback brochure residual-gap package is complete. Data delivery was merged in PR #1049 (12 source-backed observations, IDs 9054–9065, and five import specifications). This PR closes the canonical lifecycle receipt and report. Source coverage remains partial_review; no full-brochure assimilation or importer execution is claimed."
+      "result": "Data delivery was merged in PR #1049 (12 source-backed observations, IDs 9054–9065, and five import specifications). PR #1052 records the delayed canonical lifecycle closeout and report status. Source coverage remains partial_review; no full-brochure assimilation or importer execution is claimed."
     },
     "report_id": "sandero_brochure_gap_closure_20261212_001",
     "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json"
