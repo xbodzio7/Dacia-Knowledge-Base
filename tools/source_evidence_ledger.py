@@ -206,6 +206,8 @@ def validate_report(repository: Path, report_path: Path) -> dict[str, int | str]
             raise EvidenceLedgerError(f"evidence attribute differs from import spec: {import_code}")
         if evidence["pdf_physical_page_index"] != spec.source_page:
             raise EvidenceLedgerError(f"evidence physical page differs from import spec: {import_code}")
+        if evidence["source_section"] != spec.source_section:
+            raise EvidenceLedgerError(f"evidence section differs from import spec: {import_code}")
         if evidence["source_code"] != expected["source_code"]:
             raise EvidenceLedgerError(f"evidence source differs from import row: {import_code}")
         if evidence["configuration_code"] != expected["configuration_code"]:
