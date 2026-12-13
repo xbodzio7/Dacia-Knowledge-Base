@@ -163,3 +163,16 @@ The next three source-specific artifacts were reconciled using their existing so
 The ledger records 11 of the 25 sources with explicit source-page references, comprising 27 page-reference records. The three additions are deliberately classified by evidence type: Duster and Bigster pages cite already imported observations; Sandero pages cite bounded review findings only. The Bigster report's `needs_review` status and Sandero's unresolved findings remain unchanged. Duster's already declared page-9 reviewed-page list is preserved; no other reviewed-page inventory was broadened.
 
 This pass does not create page-operation receipts, page hashes or full-document review claims. The missing SHA-256 for `src_pl_duster_price_my26_20261001` remains unresolved. No source registry records, master data, PDF binaries or branch protections were changed.
+
+
+## Pass 6 — Duster MY26/PY25 catalogue and technical page references recovered (2026-12-14)
+
+Existing source-bound catalogue and technical import artifacts support three additional physical-page references for `src_pl_duster_price_my26_py25_20260206`. This pass reuses prior outputs and import contracts; no PDF was downloaded, rendered, re-extracted or re-reviewed.
+
+| Physical page | Evidence class | Existing artifact basis | Interpretation |
+|---:|---|---|---|
+| 1 | `imported_observation_page` | `project/reviews/duster-catalog-price-import.md`; `project/reviews/duster-catalog-bootstrap.md` | The catalogue-price review records 24 explicit gross catalogue prices from the page-1 matrix; the bootstrap review independently identifies the page-1 version/powertrain matrix. Promotional discounts and financing claims remain excluded. |
+| 8 | `imported_observation_page` | `tools/duster_technical_specifications.py`; `project/reviews/duster-technical-specification-import.md` | The fixed technical generator binds `source_page: 8` to existing page-8 performance/technical observations, including the standing-kilometre value. |
+| 9 | `imported_observation_page` | `tools/duster_technical_specifications.py`; `project/reviews/duster-technical-specification-import.md` | The fixed technical generator binds `source_page: 9` to existing WLTP/CO₂ observations; the review records 20 dated page-9 observations and the printed 2025-10-01 as-of statement. The pre-existing declared reviewed-page list remains `[9]`. |
+
+The ledger now contains 12 of the 25 scoped sources with explicit page references, comprising 30 reference records. Page 1 is supported by existing price-import documentation, while pages 8–9 are bound by the fixed source-page contract in the technical generator. These references do not create a full-page inventory, page hashes or standardized operation receipts. No master data, source registry rows, source binaries or existing page-review claims were changed.
