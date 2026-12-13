@@ -42,9 +42,9 @@ Use the already registered and hash-verified 21-page Sandero brochure to add exa
 
 ## Next package
 
-**PDF Source-Page Extraction Reuse Guard** — `planned`
+**Registered PDF Source Page Receipt Coverage Audit** — `active`
 
-Extend repeat-prevention across repository PDF analysis workflows by matching immutable source SHA-256 and physical page ranges against existing durable extraction evidence, requiring a documented refresh reason for justified repeats, and enforcing candidate review membership without creating a parallel evidence ledger.
+Reconcile every registered PDF source against existing durable page-level extraction and review evidence without reprocessing completed pages; then extend the no-repeat guard with durable operation receipts, candidate disposition membership and source identity validation across all PDF families.
 
 ## Autonomy
 
