@@ -698,12 +698,25 @@ def validate_transition(
 
     if new_status == "complete":
         if old_id != new_id or old_status != "complete":
+            completion = new_current.get("completion")
+            # A package may have been delivered and merged before a later
+            # documentation-only PR promotes the already-merged next_package.
+            # In that case, validate its original merge receipt from repository
+            # history rather than requiring the historical delivery PR number
+            # to equal the current lifecycle-closeout PR number.
+            historical_promotion = (
+                new_id == old_next["package_id"]
+                and isinstance(completion, Mapping)
+                and isinstance(completion.get("merge_commit_sha"), str)
+            )
             _validate_completion(
                 new_current,
                 repository,
                 head_ref,
                 changed_paths=changed_paths,
-                pull_request_number=pull_request_number,
+                pull_request_number=(
+                    None if historical_promotion else pull_request_number
+                ),
             )
         elif new_current.get("completion") is not None:
             historical_report = new_current["completion"].get("report_path")
