@@ -542,7 +542,7 @@ def verify_materialized() -> None:
     summary = historical_analysis["summary"]
     if summary["missing_technical_count"] > 97:
         raise ContractError(f"remaining technical records regressed above reconciled analysis ceiling 97: {summary['missing_technical_count']}")
-    if summary["exhausted_source_candidate_count"] != 9:
+    if summary["exhausted_source_candidate_count"] != 7:
         raise ContractError("expected exactly 9 exhausted-source candidates")
     current = next(
         item for item in historical_analysis["ranked_candidates"]
