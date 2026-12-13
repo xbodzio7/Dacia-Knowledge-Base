@@ -96,9 +96,11 @@ Before extracting a page, table or candidate group:
 5. Preserve PDF physical page index separately from printed page number.
 6. A workflow that produces a full-source extraction/render bundle must not run automatically on every main push. Trigger it only for an actual source-binary change or an intentional manual dispatch with a recorded, specific refresh reason. Changes to the analysis helper, receipt metadata or workflow definition belong in contract/quality tests and must not silently cause a full PDF re-analysis.
 
-**Initial enforcement package (PR branch reliability/no-repeat-stepway-inventory-trigger-20261213, pending validation):** the Stepway brochure inventory workflow no longer runs on every main push; its PR trigger is restricted to the archived PDF binary changing; manual re-analysis requires a reason of at least 20 characters, recorded in the output inventory manifest; and an explicit workflow-contract regression test enforces these trigger boundaries. This prevents the existing unconditional 21-page extraction/render job from repeating after unrelated merges. It does not yet detect every repeated source-SHA/page request across all PDF workflows or persist all ephemeral analysis artifacts.
+**Merged targeted safeguard (PR #1054, merge commit d9d0b1c190b57aa28ba7d5165f2cb5d6f015ce5a):** the Stepway brochure inventory workflow no longer runs automatically on every main push; its PR trigger is restricted to the archived PDF binary changing; manual re-analysis requires a reason of at least 20 characters, recorded in the output inventory manifest; and an explicit workflow-contract regression test enforces these trigger boundaries. This prevents the unconditional 21-page extraction/render job from repeating after unrelated merges.
 
-The universal source/page/candidate guard remains a named implementation gap. Until that broader guard is merged, follow the manual evidence search and reuse policy above.
+**Cross-workflow source/page guard (current PR branch reliability/universal-pdf-page-reuse-guard-20261213, pending validation):** the reusable PDF analysis workflow calls `tools/pdf_extraction_reuse_guard.py` before extraction. It compares the requested source SHA-256 and physical page range with the existing canonical `official_dacia_pdf_candidate_ledger.json`, blocks overlapping pages with prior candidate extraction, and allows a repeat only when a specific refresh reason of at least 20 characters is supplied. Regression tests cover same-hash blocking, new revisions, uncovered pages, explicit refresh and the registered Stepway 1–21 page range. This extends the guard across the five sources represented in the existing candidate ledger; it does not create a parallel ledger.
+
+**Remaining scope limits:** the candidate ledger currently covers five official brochures (114 pages), not every cennik, PDF family or future source. Pages with no candidate record are not treated as proven extracted by this first guard. Candidate review/disposition membership and durable run-manifest retention are not yet universally enforced. Do not describe the overall No-Repeat Extraction Guard as complete.
 
 ## 8. Data Throughput Monitor
 
@@ -133,10 +135,12 @@ A fully automated base/head throughput reporter is not present on the verified m
 
 **Merged in PR #1053 (merge commit cc270bc77420f7be5d550991dc795eb929814590):** a read-only validator for completed configuration-value evidence reports, enforcing the accepted-evidence/imported-row bijection and reusing the canonical importer for spec/master parity. It is regression-tested against the completed Sandero brochure receipt and tampering cases. This does not yet cover every historical report format or availability/range/price import family.
 
-**Implemented on the current follow-up branch (pending CI and merge):** removal of the Stepway inventory workflow's unconditional main-push trigger, restriction of its PR trigger to the actual archived PDF binary, and a required recorded reason for manual full-source re-analysis. This is a narrow repeat-prevention improvement, not the universal source/page/candidate guard.
+**Merged in PR #1054:** removal of the Stepway inventory workflow's unconditional main-push trigger, restriction of its PR trigger to the actual archived PDF binary, and a required recorded reason for manual full-source re-analysis.
+
+**Implemented on the current follow-up branch (pending CI and merge):** source-SHA/physical-page overlap guard in the reusable PDF analysis workflow, reusing the existing official brochure candidate ledger. Scope is limited to five registered brochures/114 pages and pages with candidate records; it is not a universal all-PDF-family guard.
 
 **Still requiring dedicated implementation packages:**
-1. universal No-Repeat Extraction Guard across all source-analysis workflows, source SHA/page identities and candidate review membership;
+1. extend source/page coverage to every registered PDF family and enforce candidate review/disposition membership, including durable provenance for completed extraction runs;
 2. repository-wide executable file-mode allowlist/check;
 3. automated base/head Data Throughput Monitor and rolling 24-hour merged-data KPI;
 4. reusable workflow-dispatch/write-back orchestration only if the connected GitHub capability or approved Actions mechanism can safely trigger it.
