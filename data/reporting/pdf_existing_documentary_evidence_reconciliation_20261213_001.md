@@ -1,7 +1,7 @@
 # Existing documentary evidence reconciliation — 2026-12-13
 
 **Package:** `pdf_existing_documentary_evidence_reconciliation_20261213_001`  
-**Status:** in progress — source-to-document mapping pass 2  
+**Status:** in progress — source-to-document mapping pass 5  
 **Baseline:** `main` at `6dde173c50af89c60c8f339d18d67bf8aeaec5b4`  
 **Input audit:** `data/reporting/pdf_source_page_coverage_audit_20261213.json`
 
@@ -148,3 +148,18 @@ Existing fixed import contracts support these additional references without reop
 | `src_pl_sandero_stepway_essential_ecog120_mt_20260626` | 2, 5, 6 | `imported_observation_page` | The fixed source-gap import script assigns wheel finish to page 2, torque RPM ranges to page 5, and dimensions/ground-clearance observations to page 6. |
 
 These are references to page numbers already embedded in source-bound import contracts. They do not broaden declared full-page review inventories, certify visual review, or create operation receipts. No PDF was downloaded, rendered or re-extracted, and no master data was changed.
+
+
+## Pass 5 — Duster, Bigster and Sandero page references recovered (2026-12-14)
+
+The next three source-specific artifacts were reconciled using their existing source-bound reports and import specifications. No PDF was downloaded, rendered, re-extracted or re-reviewed.
+
+| Source code | Physical pages | Evidence class | Existing artifact basis |
+|---|---:|---|---|
+| `src_pl_duster_price_my26_20261102` | 9 | `imported_observation_page` | The completed page-9 visual crosswalk maps the dimension diagram to six exact configurations; three fixed value specs bind 18 existing front-track, rear-track and ground-clearance observations to the page. |
+| `src_pl_bigster_price_my26_20261102` | 6 | `imported_observation_page` | The fixed Hybrid 155 voltage import spec explicitly sets `source_page: 6` and maps the 280 V value to three exact 4x2 configurations; the existing report records the same source/date/page. |
+| `src_pl_sandero_stepway_price_my26_20261102` | 2, 3, 6 | `gap_review_page` | The existing semantic review explicitly identifies pages 2, 3 and 6 and records unresolved marketing/trim/dimension semantics. No unsupported master-data observations were created. |
+
+The ledger records 11 of the 25 sources with explicit source-page references, comprising 27 page-reference records. The three additions are deliberately classified by evidence type: Duster and Bigster pages cite already imported observations; Sandero pages cite bounded review findings only. The Bigster report's `needs_review` status and Sandero's unresolved findings remain unchanged. Duster's already declared page-9 reviewed-page list is preserved; no other reviewed-page inventory was broadened.
+
+This pass does not create page-operation receipts, page hashes or full-document review claims. The missing SHA-256 for `src_pl_duster_price_my26_20261001` remains unresolved. No source registry records, master data, PDF binaries or branch protections were changed.
