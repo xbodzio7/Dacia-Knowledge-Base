@@ -2010,3 +2010,14 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **No-repeat boundary:** no PDF was downloaded, rendered, re-extracted or re-reviewed. No master data, source registry, reviewed-page inventory or operation receipt was changed. The new references are linked to already-declared artifacts and explicitly classified by evidence type.
 - **Next action:** validate the candidate branch in the six required PR checks; repair only in-scope failures; merge automatically once exact-head checks pass and the base is current/clean.
 - **AE runtime:** manual workflow run #49164798116 completed successfully and executed planner and allowlisted executor steps; scheduled execution remains unverified.
+
+
+## Latest durable checkpoint override — 2026-12-13 (AE Node.js 24 maintenance)
+
+- **Verified main:** `5756399bdc32ddb40cbeb7c8a37e74953828e9ef`; PR #1064 (Spring/Striker documentary page references) merged after all six required checks passed on exact head `e8b74fa07398b5c575a8d2f98e6eeedb2218d932`.
+- **PDF evidence package:** Spring MY26 pages 1, 3, 4, 5, 6 and Striker MY26 pages 4, 5, 6, 7 are now normalized in the evidence ledger; no PDFs were re-extracted. Continue only with unnormalized existing source-specific artifacts.
+- **AE runtime evidence:** manual run #49164798116 completed successfully on trusted main at `dc85d67175688ce07a461cc6dd13d0283527e906`; safety contract passed and planner/executor steps both exited 0. Their Markdown output is in Actions run summary, not raw logs. Executor's semantic result is not yet independently verified; unknown package IDs also return exit 0 as a safe skip.
+- **AE schedule:** still unverified; workflow active but zero `event=schedule` runs were returned by GitHub API on 2026-12-13. Do not claim schedule fixed.
+- **Current maintenance branch:** `ae/github-script-node24-20261213`, based on `5756399bdc32ddb40cbeb7c8a37e74953828e9ef`. Updates `.github/workflows/dkb-autonomous-engine.yml` from `actions/github-script` v7 / Node 20 to verified v9 SHA `3a2844b7e9c422d3c10d287c895573f7108da1b3` / Node 24, and documents the runtime acceptance boundary. The inline script uses the injected `github` client and does not use the v9-incompatible `require('@actions/github')` pattern.
+- **Next action:** inspect this maintenance diff, open PR, run all six required checks on exact head, merge only when all pass and base is current/clean. Then manually run AE once to verify v9 compatibility; inspect the run summary to confirm the executor's actual outcome. Continue schedule investigation separately.
+- **Safety boundary:** no changes to branch protection or six required checks; no changes to master data, no PDF re-extraction, no broad permissions, no blind retries, no auto-merge from AE.
