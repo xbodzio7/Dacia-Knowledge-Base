@@ -217,10 +217,13 @@ class PdfExtractionReuseGuardTests(unittest.TestCase):
         self.assertEqual(result["decision"], "allow")
         self.assertEqual(result["overlap_pages"], [])
 
-    def test_allows_non_overlapping_pages_of_registered_source(self):
-        result = inspect_reuse(self.ledger, self.digest, 1, 2)
-        self.assertEqual(result["decision"], "block")
-        self.assertEqual(result["overlap_pages"], [1, 2])
+    def test_allows_pages_without_candidate_evidence(self):
+        self.ledger["candidates"] = [
+            item for item in self.ledger["candidates"] if item["page"] != 4
+        ]
+        result = inspect_reuse(self.ledger, self.digest, 4, 4)
+        self.assertEqual(result["decision"], "allow")
+        self.assertEqual(result["overlap_pages"], [])
 
     def test_allows_duplicate_page_only_with_specific_refresh_reason(self):
         result = inspect_reuse(
