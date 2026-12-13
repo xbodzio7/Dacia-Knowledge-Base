@@ -1925,3 +1925,18 @@ PR #1040: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1040. Initial PR
 **Autonomous Engine:** the earlier query for schedule-event runs on the prior main merge SHA returned none. Recheck schedule events on the latest main SHA; do not claim a production schedule cycle until an actual `event=schedule` run is observed.
 
 **State-summary validation repair:** the first PR #1055 Repository State check caught that the manually edited `STATE_SUMMARY.md` did not byte-match the canonical `tools/project_state.py::render_summary` output after changing the next-package selector. The summary has now been regenerated to the exact renderer format; no gate was weakened. This correction advances the PR head, so all exact-head checks must be re-read. Latest known commit after the correction: `8ba57f1efb0ea87dea206e23b61ea8c1969c1f42`.
+
+
+## Latest durable checkpoint — 2026-12-13 — PR #1055 merged; registered PDF coverage audit in progress
+
+**Verified main SHA:** `21b2f9702306f08936843207922082aade189e3d`. PR #1055 (Guard reusable PDF analysis against repeated source pages) was squash-merged after all six required checks and its focused PDF workflow contract passed on the exact final head. Merge commit: `21b2f9702306f08936843207922082aade189e3d`.
+
+**Autonomous Engine:** scheduled-run query for the new main SHA returned no `event=schedule` runs. The installed AE workflow still has no observed scheduled production execution. Do not describe it as verified in operation.
+
+**Current branch:** `reliability/pdf-source-coverage-audit-20261213`, based on the verified main SHA above. Adds `tools/pdf_source_coverage_audit.py`, focused regression tests, Quality-workflow integration, and the audit snapshot `data/reporting/pdf_source_page_coverage_audit_20261213.json`. The auditor reconciles the source registry, canonical brochure candidate ledger, configurator page inventory and tracked PDF paths; it is read-only and performs no extraction.
+
+**Verified audit snapshot:** 101 registered PDF sources (95 configuration PDFs and 6 brochures); 106 tracked PDF files; five candidate-ledger brochure sources / 114 pages / 4,256 candidates; 70 configurator PDFs with 654 page-inventory rows, all render-successful and with valid text/render hashes. Twenty-six registered sources have no standardized page receipt in those two registries (25 configuration PDFs plus the Spring brochure). This is not evidence that they were never processed: existing source-specific documentary audits, reports and manifests must be reconciled before any extraction. One active Duster MY26 2026-10-01 record has no SHA-256; two Duster source records use remote URLs as their source paths; seven tracked PDF paths have no direct source-registry path match.
+
+**Implementation safeguards:** missing candidate evidence is never classified as proof of an unprocessed page; candidate evidence is not semantic review; configurator text/render inventory is not semantic disposition; candidate ledger entries must match registered source SHA-256 and candidate counts; configurator page inventories must have contiguous 1-based pages and valid per-page hashes. No parallel evidence ledger is introduced.
+
+**Next step:** complete validation of this audit PR on the exact final head. After merge, reconcile the 26-source evidence gap using existing reports and manifests, resolve the source identity/path exceptions, and only then implement durable operation receipts and candidate disposition membership in the existing canonical evidence architecture. Do not reprocess completed PDF pages.
