@@ -1,0 +1,932 @@
+{
+  "schema_version": 1,
+  "report_id": "sandero_brochure_gap_closure_20261212_001",
+  "package_id": "sandero_brochure_gap_closure_20261212_001",
+  "status": "in_progress",
+  "generated_on": "2026-12-12",
+  "title": "Sandero hatchback brochure residual gap closure — YouClip and Media Display",
+  "source": {
+    "source_code": "src_pl_sandero_brochure_20260202",
+    "document_date": "2026-02-02",
+    "market": "PL",
+    "file_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+    "git_blob_sha": "ef91c6cbaef8d909fbf10aad5e00697ff52feb4c",
+    "sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+    "coverage_state": "partial_review",
+    "reviewed_printed_pages": [
+      7,
+      13,
+      14,
+      17,
+      18
+    ],
+    "reviewed_pdf_physical_page_indices": [
+      8,
+      14,
+      15,
+      18,
+      19
+    ],
+    "page_numbering_note": "Candidate-ledger page is the 1-based physical PDF page index; printed page is one lower for the reviewed pages. Import-spec source_page uses physical PDF page index, as required by tools/import_configuration_values.py."
+  },
+  "scope": {
+    "model": "Sandero III hatchback",
+    "market": "PL",
+    "observation_date": "2026-02-02",
+    "configurations": [
+      "sandero_iii_expression_ecog120_manual",
+      "sandero_iii_journey_ecog120_manual",
+      "sandero_iii_expression_ecog120_automatic",
+      "sandero_iii_journey_ecog120_automatic"
+    ],
+    "attributes": [
+      "youclip_mount_points",
+      "speaker_count",
+      "usb_ports_count"
+    ],
+    "expected_observations": 12,
+    "accepted_evidence_records": 12,
+    "new_master_observations": 12,
+    "source_configuration_relationship": "all four exact source/configuration links were already registered; no links were duplicated",
+    "usb_count_semantics": "usb_ports_count retains the established count of three front Media Display USB-C ports. The rear USB-C port is represented by the separate existing rear_usb_c_ports availability attribute and was not re-imported.",
+    "comparison_scope_files": [
+      "data/reporting/configuration_completeness.json",
+      "data/reporting/sandero_ecog120_automatic_completeness.json",
+      "data/reporting/sandero_ecog120_automatic_gap_evidence.json",
+      "data/reporting/sandero_ecog120_manual_completeness.json",
+      "data/reporting/sandero_ecog120_manual_gap_evidence.json"
+    ]
+  },
+  "imported_records": [
+    {
+      "id": 9054,
+      "code": "sandero_iii_expression_ecog120_manual_youclip_mount_points_20260202",
+      "configuration_code": "sandero_iii_expression_ecog120_manual",
+      "attribute_code": "youclip_mount_points",
+      "value": 3,
+      "source_page": 8,
+      "printed_page": 7,
+      "import_spec_path": "data/imports/configuration_values/sandero-page7-youclip-mount-points-20260202.json"
+    },
+    {
+      "id": 9058,
+      "code": "sandero_iii_expression_ecog120_manual_speaker_count_20260202",
+      "configuration_code": "sandero_iii_expression_ecog120_manual",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "source_page": 14,
+      "printed_page": 13,
+      "import_spec_path": "data/imports/configuration_values/sandero-page13-speaker-count-20260202.json"
+    },
+    {
+      "id": 9060,
+      "code": "sandero_iii_expression_ecog120_manual_usb_ports_count_20260202",
+      "configuration_code": "sandero_iii_expression_ecog120_manual",
+      "attribute_code": "usb_ports_count",
+      "value": 3,
+      "source_page": 14,
+      "printed_page": 13,
+      "import_spec_path": "data/imports/configuration_values/sandero-page13-usb-ports-count-20260202.json"
+    },
+    {
+      "id": 9055,
+      "code": "sandero_iii_journey_ecog120_manual_youclip_mount_points_20260202",
+      "configuration_code": "sandero_iii_journey_ecog120_manual",
+      "attribute_code": "youclip_mount_points",
+      "value": 3,
+      "source_page": 8,
+      "printed_page": 7,
+      "import_spec_path": "data/imports/configuration_values/sandero-page7-youclip-mount-points-20260202.json"
+    },
+    {
+      "id": 9062,
+      "code": "sandero_iii_journey_ecog120_manual_speaker_count_20260202",
+      "configuration_code": "sandero_iii_journey_ecog120_manual",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "source_page": 15,
+      "printed_page": 14,
+      "import_spec_path": "data/imports/configuration_values/sandero-page14-speaker-count-20260202.json"
+    },
+    {
+      "id": 9064,
+      "code": "sandero_iii_journey_ecog120_manual_usb_ports_count_20260202",
+      "configuration_code": "sandero_iii_journey_ecog120_manual",
+      "attribute_code": "usb_ports_count",
+      "value": 3,
+      "source_page": 15,
+      "printed_page": 14,
+      "import_spec_path": "data/imports/configuration_values/sandero-page14-usb-ports-count-20260202.json"
+    },
+    {
+      "id": 9056,
+      "code": "sandero_iii_expression_ecog120_automatic_youclip_mount_points_20260202",
+      "configuration_code": "sandero_iii_expression_ecog120_automatic",
+      "attribute_code": "youclip_mount_points",
+      "value": 3,
+      "source_page": 8,
+      "printed_page": 7,
+      "import_spec_path": "data/imports/configuration_values/sandero-page7-youclip-mount-points-20260202.json"
+    },
+    {
+      "id": 9059,
+      "code": "sandero_iii_expression_ecog120_automatic_speaker_count_20260202",
+      "configuration_code": "sandero_iii_expression_ecog120_automatic",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "source_page": 14,
+      "printed_page": 13,
+      "import_spec_path": "data/imports/configuration_values/sandero-page13-speaker-count-20260202.json"
+    },
+    {
+      "id": 9061,
+      "code": "sandero_iii_expression_ecog120_automatic_usb_ports_count_20260202",
+      "configuration_code": "sandero_iii_expression_ecog120_automatic",
+      "attribute_code": "usb_ports_count",
+      "value": 3,
+      "source_page": 14,
+      "printed_page": 13,
+      "import_spec_path": "data/imports/configuration_values/sandero-page13-usb-ports-count-20260202.json"
+    },
+    {
+      "id": 9057,
+      "code": "sandero_iii_journey_ecog120_automatic_youclip_mount_points_20260202",
+      "configuration_code": "sandero_iii_journey_ecog120_automatic",
+      "attribute_code": "youclip_mount_points",
+      "value": 3,
+      "source_page": 8,
+      "printed_page": 7,
+      "import_spec_path": "data/imports/configuration_values/sandero-page7-youclip-mount-points-20260202.json"
+    },
+    {
+      "id": 9063,
+      "code": "sandero_iii_journey_ecog120_automatic_speaker_count_20260202",
+      "configuration_code": "sandero_iii_journey_ecog120_automatic",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "source_page": 15,
+      "printed_page": 14,
+      "import_spec_path": "data/imports/configuration_values/sandero-page14-speaker-count-20260202.json"
+    },
+    {
+      "id": 9065,
+      "code": "sandero_iii_journey_ecog120_automatic_usb_ports_count_20260202",
+      "configuration_code": "sandero_iii_journey_ecog120_automatic",
+      "attribute_code": "usb_ports_count",
+      "value": 3,
+      "source_page": 15,
+      "printed_page": 14,
+      "import_spec_path": "data/imports/configuration_values/sandero-page14-usb-ports-count-20260202.json"
+    }
+  ],
+  "accepted_evidence_records": [
+    {
+      "evidence_id": "sandero_brochure_gap_closure_20261212_001:sandero_iii_expression_ecog120_manual_youclip_mount_points_20260202",
+      "candidate_ids": [
+        "01a395f129e864db074a51032d878adb45f245cd923b807c34fed9b350fae3d7",
+        "6a0c97fce63eba6e6e951c12f0aa08e4020bd17a7f122c12743d78c9cce0208a",
+        "5cbb05c96f13c9442177149a7b0b0fa92c8e0b9854c40ca0a66e3c0885894283",
+        "73ddc4beae830ff1459a263be93b49c3625d899b5df22138bee688eb40758f92",
+        "eb6720e88172a62e1fdf6778de1bfac8aac0528c303a80019a76e7a06a93b43b"
+      ],
+      "disposition": "accepted",
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+      "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+      "pdf_physical_page_index": 8,
+      "printed_page": 7,
+      "source_section": "SYSTEM MOCOWANIA AKCESORIÓW YOUCLIP",
+      "exact_source_text": "i bagażniku: do trzech zaczepów standardowo oraz\ndwa dodatkowe (za zagłówkami foteli) dostępne\njako akcesoria, czyli razem aż pięć punktów YouClip\nw całym samochodzie.",
+      "configuration_code": "sandero_iii_expression_ecog120_manual",
+      "attribute_code": "youclip_mount_points",
+      "value": 3,
+      "unit": "",
+      "interpretation": "Three points are standard; two additional points behind the headrests are accessories and are excluded. Printed page 17 equipment matrix separately marks YouClip standard across Essential, Expression and Journey.",
+      "prior_master_match": "none; no existing scalar row for this configuration/attribute/date",
+      "import_spec_path": "data/imports/configuration_values/sandero-page7-youclip-mount-points-20260202.json",
+      "import_row_code": "sandero_iii_expression_ecog120_manual_youclip_mount_points_20260202",
+      "master_record_id": 9054,
+      "corroborating_page_refs": [
+        {
+          "pdf_physical_page_index": 18,
+          "printed_page": 17,
+          "candidate_ids": [
+            "eb6720e88172a62e1fdf6778de1bfac8aac0528c303a80019a76e7a06a93b43b"
+          ],
+          "exact_source_text": "System mocowań akcesoriów YouClip                         •                     •                    •",
+          "interpretation": "The equipment matrix marks YouClip standard across Essential, Expression and Journey."
+        }
+      ]
+    },
+    {
+      "evidence_id": "sandero_brochure_gap_closure_20261212_001:sandero_iii_expression_ecog120_manual_speaker_count_20260202",
+      "candidate_ids": [
+        "340025ce279eda4cfe1a728cfc741b588b5c43af5b836b23840594ef50becc92",
+        "201188ec66df75ef57b3128252a923ee935a2e031f28df3cd6ab38191cb219d3",
+        "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+        "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+        "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+        "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+        "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+        "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+        "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66",
+        "f52ac1a46d0f0d27424cc8a40c1840f2ff924a7372bb15df5fef3a7bb174a8d0",
+        "ee482f5e0690a0fdf6b2402e96ffccb08c76804a7d4a54050027a749493339e5"
+      ],
+      "disposition": "accepted",
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+      "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+      "pdf_physical_page_index": 14,
+      "printed_page": 13,
+      "source_section": "MULTIMEDIA I AUDIO",
+      "exact_source_text": " –        światła przeciwmgłowe        przy kierownicy, 4 głośnikami,",
+      "configuration_code": "sandero_iii_expression_ecog120_manual",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "unit": "",
+      "interpretation": "Four speakers are standard in Expression Media Display. The six-speaker Media Nav Live system is optional, not the base configuration.",
+      "prior_master_match": "none; no existing scalar row for this configuration/attribute/date",
+      "import_spec_path": "data/imports/configuration_values/sandero-page13-speaker-count-20260202.json",
+      "import_row_code": "sandero_iii_expression_ecog120_manual_speaker_count_20260202",
+      "master_record_id": 9058,
+      "corroborating_page_refs": [
+        {
+          "pdf_physical_page_index": 19,
+          "printed_page": 18,
+          "candidate_ids": [
+            "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+            "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+            "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+            "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+            "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+            "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+            "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66"
+          ],
+          "exact_source_text": "Media Display: system multimedialny z 10-calowym\nekranem dotykowym, cyfrowym radiem DAB,\nklonowaniem ekranu smartfona przez kabel\nUSB lub bezprzewodowo przez WiFi, Bluetooth®,                           ¤           •           •\nsterowaniem przy kierownicy, 4 głośnikami,\n3 gniazdami USB-C z przodu i 1 gniazdem USB-C\nz tyłu konsoli środkowej",
+          "interpretation": "Media Display is optional for Essential and standard for Expression/Journey; three front USB-C ports are counted by usb_ports_count, while the rear USB-C port remains separately represented."
+        }
+      ]
+    },
+    {
+      "evidence_id": "sandero_brochure_gap_closure_20261212_001:sandero_iii_expression_ecog120_manual_usb_ports_count_20260202",
+      "candidate_ids": [
+        "340025ce279eda4cfe1a728cfc741b588b5c43af5b836b23840594ef50becc92",
+        "5710e525941a8adde7984e8e11819f7ece55126763825a5e4e3fb16942fa5ec4",
+        "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+        "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+        "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+        "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+        "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+        "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+        "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66"
+      ],
+      "disposition": "accepted",
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+      "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+      "pdf_physical_page_index": 14,
+      "printed_page": 13,
+      "source_section": "MULTIMEDIA I AUDIO",
+      "exact_source_text": " –       kół typu Flexwheel Atara 16”  3 gniazdami USB-C",
+      "configuration_code": "sandero_iii_expression_ecog120_manual",
+      "attribute_code": "usb_ports_count",
+      "value": 3,
+      "unit": "",
+      "interpretation": "The scalar preserves the established three front Media Display USB-C ports; rear USB-C remains in its separate existing availability record.",
+      "prior_master_match": "none; no existing scalar row for this configuration/attribute/date",
+      "import_spec_path": "data/imports/configuration_values/sandero-page13-usb-ports-count-20260202.json",
+      "import_row_code": "sandero_iii_expression_ecog120_manual_usb_ports_count_20260202",
+      "master_record_id": 9060,
+      "corroborating_page_refs": [
+        {
+          "pdf_physical_page_index": 19,
+          "printed_page": 18,
+          "candidate_ids": [
+            "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+            "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+            "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+            "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+            "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+            "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+            "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66"
+          ],
+          "exact_source_text": "Media Display: system multimedialny z 10-calowym\nekranem dotykowym, cyfrowym radiem DAB,\nklonowaniem ekranu smartfona przez kabel\nUSB lub bezprzewodowo przez WiFi, Bluetooth®,                           ¤           •           •\nsterowaniem przy kierownicy, 4 głośnikami,\n3 gniazdami USB-C z przodu i 1 gniazdem USB-C\nz tyłu konsoli środkowej",
+          "interpretation": "Media Display is optional for Essential and standard for Expression/Journey; three front USB-C ports are counted by usb_ports_count, while the rear USB-C port remains separately represented."
+        }
+      ]
+    },
+    {
+      "evidence_id": "sandero_brochure_gap_closure_20261212_001:sandero_iii_journey_ecog120_manual_youclip_mount_points_20260202",
+      "candidate_ids": [
+        "01a395f129e864db074a51032d878adb45f245cd923b807c34fed9b350fae3d7",
+        "6a0c97fce63eba6e6e951c12f0aa08e4020bd17a7f122c12743d78c9cce0208a",
+        "5cbb05c96f13c9442177149a7b0b0fa92c8e0b9854c40ca0a66e3c0885894283",
+        "73ddc4beae830ff1459a263be93b49c3625d899b5df22138bee688eb40758f92",
+        "eb6720e88172a62e1fdf6778de1bfac8aac0528c303a80019a76e7a06a93b43b"
+      ],
+      "disposition": "accepted",
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+      "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+      "pdf_physical_page_index": 8,
+      "printed_page": 7,
+      "source_section": "SYSTEM MOCOWANIA AKCESORIÓW YOUCLIP",
+      "exact_source_text": "i bagażniku: do trzech zaczepów standardowo oraz\ndwa dodatkowe (za zagłówkami foteli) dostępne\njako akcesoria, czyli razem aż pięć punktów YouClip\nw całym samochodzie.",
+      "configuration_code": "sandero_iii_journey_ecog120_manual",
+      "attribute_code": "youclip_mount_points",
+      "value": 3,
+      "unit": "",
+      "interpretation": "Three points are standard; two additional points behind the headrests are accessories and are excluded. Printed page 17 equipment matrix separately marks YouClip standard across Essential, Expression and Journey.",
+      "prior_master_match": "none; no existing scalar row for this configuration/attribute/date",
+      "import_spec_path": "data/imports/configuration_values/sandero-page7-youclip-mount-points-20260202.json",
+      "import_row_code": "sandero_iii_journey_ecog120_manual_youclip_mount_points_20260202",
+      "master_record_id": 9055,
+      "corroborating_page_refs": [
+        {
+          "pdf_physical_page_index": 18,
+          "printed_page": 17,
+          "candidate_ids": [
+            "eb6720e88172a62e1fdf6778de1bfac8aac0528c303a80019a76e7a06a93b43b"
+          ],
+          "exact_source_text": "System mocowań akcesoriów YouClip                         •                     •                    •",
+          "interpretation": "The equipment matrix marks YouClip standard across Essential, Expression and Journey."
+        }
+      ]
+    },
+    {
+      "evidence_id": "sandero_brochure_gap_closure_20261212_001:sandero_iii_journey_ecog120_manual_speaker_count_20260202",
+      "candidate_ids": [
+        "8a1689c1344eb8b39a978d5e6f9f8a4f8b5e483b2cb0f19998acd7b308bd52eb",
+        "10afa8b9d98bb8c36af594626cd0670d6bb14bc82a533247f92eb64e74811741",
+        "52ae4fc4b1872fc514ca08bbe503b618148424d262ea82ce8b36b7aeea919a38",
+        "340025ce279eda4cfe1a728cfc741b588b5c43af5b836b23840594ef50becc92",
+        "201188ec66df75ef57b3128252a923ee935a2e031f28df3cd6ab38191cb219d3",
+        "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+        "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+        "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+        "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+        "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+        "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+        "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66",
+        "2694095f115658b113d2cc81aec2a44ffd992eaed0781a38fa087a24165fe879",
+        "accdf6bf30ebc1ba7dc113a2bc7cb172150546b7db96ae376845cf0c82351fdf",
+        "9849a540271f0d5a1f286ee5883532835f44a8c32a2e80311ba7d086f9b9c9ea",
+        "647e68d818e5a33740ab46442e05a1f31ebbfca6a7ac2729634da0c3af209904",
+        "f52ac1a46d0f0d27424cc8a40c1840f2ff924a7372bb15df5fef3a7bb174a8d0"
+      ],
+      "disposition": "accepted",
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+      "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+      "pdf_physical_page_index": 15,
+      "printed_page": 14,
+      "source_section": "GŁÓWNE ELEMENTY WYPOSAŻENIA",
+      "exact_source_text": "journey = expression +",
+      "configuration_code": "sandero_iii_journey_ecog120_manual",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "unit": "",
+      "interpretation": "Journey explicitly inherits Expression equipment; standard Media Display has four speakers. Optional six-speaker Media Nav Live remains excluded.",
+      "prior_master_match": "none; no existing scalar row for this configuration/attribute/date",
+      "import_spec_path": "data/imports/configuration_values/sandero-page14-speaker-count-20260202.json",
+      "import_row_code": "sandero_iii_journey_ecog120_manual_speaker_count_20260202",
+      "master_record_id": 9062,
+      "corroborating_page_refs": [
+        {
+          "pdf_physical_page_index": 19,
+          "printed_page": 18,
+          "candidate_ids": [
+            "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+            "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+            "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+            "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+            "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+            "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+            "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66"
+          ],
+          "exact_source_text": "Media Display: system multimedialny z 10-calowym\nekranem dotykowym, cyfrowym radiem DAB,\nklonowaniem ekranu smartfona przez kabel\nUSB lub bezprzewodowo przez WiFi, Bluetooth®,                           ¤           •           •\nsterowaniem przy kierownicy, 4 głośnikami,\n3 gniazdami USB-C z przodu i 1 gniazdem USB-C\nz tyłu konsoli środkowej",
+          "interpretation": "The equipment matrix confirms standard Media Display for Journey; the separate six-speaker Media Nav Live row is optional."
+        }
+      ]
+    },
+    {
+      "evidence_id": "sandero_brochure_gap_closure_20261212_001:sandero_iii_journey_ecog120_manual_usb_ports_count_20260202",
+      "candidate_ids": [
+        "8a1689c1344eb8b39a978d5e6f9f8a4f8b5e483b2cb0f19998acd7b308bd52eb",
+        "10afa8b9d98bb8c36af594626cd0670d6bb14bc82a533247f92eb64e74811741",
+        "52ae4fc4b1872fc514ca08bbe503b618148424d262ea82ce8b36b7aeea919a38",
+        "340025ce279eda4cfe1a728cfc741b588b5c43af5b836b23840594ef50becc92",
+        "5710e525941a8adde7984e8e11819f7ece55126763825a5e4e3fb16942fa5ec4",
+        "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+        "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+        "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+        "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+        "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+        "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+        "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66"
+      ],
+      "disposition": "accepted",
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+      "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+      "pdf_physical_page_index": 15,
+      "printed_page": 14,
+      "source_section": "GŁÓWNE ELEMENTY WYPOSAŻENIA",
+      "exact_source_text": "journey = expression +",
+      "configuration_code": "sandero_iii_journey_ecog120_manual",
+      "attribute_code": "usb_ports_count",
+      "value": 3,
+      "unit": "",
+      "interpretation": "Journey explicitly inherits Expression equipment; three front Media Display USB-C ports are counted, while rear USB-C remains in the existing separate availability record.",
+      "prior_master_match": "none; no existing scalar row for this configuration/attribute/date",
+      "import_spec_path": "data/imports/configuration_values/sandero-page14-usb-ports-count-20260202.json",
+      "import_row_code": "sandero_iii_journey_ecog120_manual_usb_ports_count_20260202",
+      "master_record_id": 9064,
+      "corroborating_page_refs": [
+        {
+          "pdf_physical_page_index": 19,
+          "printed_page": 18,
+          "candidate_ids": [
+            "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+            "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+            "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+            "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+            "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+            "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+            "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66"
+          ],
+          "exact_source_text": "Media Display: system multimedialny z 10-calowym\nekranem dotykowym, cyfrowym radiem DAB,\nklonowaniem ekranu smartfona przez kabel\nUSB lub bezprzewodowo przez WiFi, Bluetooth®,                           ¤           •           •\nsterowaniem przy kierownicy, 4 głośnikami,\n3 gniazdami USB-C z przodu i 1 gniazdem USB-C\nz tyłu konsoli środkowej",
+          "interpretation": "The equipment matrix confirms standard Media Display for Journey; the separate six-speaker Media Nav Live row is optional."
+        }
+      ]
+    },
+    {
+      "evidence_id": "sandero_brochure_gap_closure_20261212_001:sandero_iii_expression_ecog120_automatic_youclip_mount_points_20260202",
+      "candidate_ids": [
+        "01a395f129e864db074a51032d878adb45f245cd923b807c34fed9b350fae3d7",
+        "6a0c97fce63eba6e6e951c12f0aa08e4020bd17a7f122c12743d78c9cce0208a",
+        "5cbb05c96f13c9442177149a7b0b0fa92c8e0b9854c40ca0a66e3c0885894283",
+        "73ddc4beae830ff1459a263be93b49c3625d899b5df22138bee688eb40758f92",
+        "eb6720e88172a62e1fdf6778de1bfac8aac0528c303a80019a76e7a06a93b43b"
+      ],
+      "disposition": "accepted",
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+      "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+      "pdf_physical_page_index": 8,
+      "printed_page": 7,
+      "source_section": "SYSTEM MOCOWANIA AKCESORIÓW YOUCLIP",
+      "exact_source_text": "i bagażniku: do trzech zaczepów standardowo oraz\ndwa dodatkowe (za zagłówkami foteli) dostępne\njako akcesoria, czyli razem aż pięć punktów YouClip\nw całym samochodzie.",
+      "configuration_code": "sandero_iii_expression_ecog120_automatic",
+      "attribute_code": "youclip_mount_points",
+      "value": 3,
+      "unit": "",
+      "interpretation": "Three points are standard; two additional points behind the headrests are accessories and are excluded. Printed page 17 equipment matrix separately marks YouClip standard across Essential, Expression and Journey.",
+      "prior_master_match": "none; no existing scalar row for this configuration/attribute/date",
+      "import_spec_path": "data/imports/configuration_values/sandero-page7-youclip-mount-points-20260202.json",
+      "import_row_code": "sandero_iii_expression_ecog120_automatic_youclip_mount_points_20260202",
+      "master_record_id": 9056,
+      "corroborating_page_refs": [
+        {
+          "pdf_physical_page_index": 18,
+          "printed_page": 17,
+          "candidate_ids": [
+            "eb6720e88172a62e1fdf6778de1bfac8aac0528c303a80019a76e7a06a93b43b"
+          ],
+          "exact_source_text": "System mocowań akcesoriów YouClip                         •                     •                    •",
+          "interpretation": "The equipment matrix marks YouClip standard across Essential, Expression and Journey."
+        }
+      ]
+    },
+    {
+      "evidence_id": "sandero_brochure_gap_closure_20261212_001:sandero_iii_expression_ecog120_automatic_speaker_count_20260202",
+      "candidate_ids": [
+        "340025ce279eda4cfe1a728cfc741b588b5c43af5b836b23840594ef50becc92",
+        "201188ec66df75ef57b3128252a923ee935a2e031f28df3cd6ab38191cb219d3",
+        "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+        "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+        "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+        "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+        "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+        "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+        "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66",
+        "f52ac1a46d0f0d27424cc8a40c1840f2ff924a7372bb15df5fef3a7bb174a8d0",
+        "ee482f5e0690a0fdf6b2402e96ffccb08c76804a7d4a54050027a749493339e5"
+      ],
+      "disposition": "accepted",
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+      "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+      "pdf_physical_page_index": 14,
+      "printed_page": 13,
+      "source_section": "MULTIMEDIA I AUDIO",
+      "exact_source_text": " –        światła przeciwmgłowe        przy kierownicy, 4 głośnikami,",
+      "configuration_code": "sandero_iii_expression_ecog120_automatic",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "unit": "",
+      "interpretation": "Four speakers are standard in Expression Media Display. The six-speaker Media Nav Live system is optional, not the base configuration.",
+      "prior_master_match": "none; no existing scalar row for this configuration/attribute/date",
+      "import_spec_path": "data/imports/configuration_values/sandero-page13-speaker-count-20260202.json",
+      "import_row_code": "sandero_iii_expression_ecog120_automatic_speaker_count_20260202",
+      "master_record_id": 9059,
+      "corroborating_page_refs": [
+        {
+          "pdf_physical_page_index": 19,
+          "printed_page": 18,
+          "candidate_ids": [
+            "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+            "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+            "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+            "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+            "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+            "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+            "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66"
+          ],
+          "exact_source_text": "Media Display: system multimedialny z 10-calowym\nekranem dotykowym, cyfrowym radiem DAB,\nklonowaniem ekranu smartfona przez kabel\nUSB lub bezprzewodowo przez WiFi, Bluetooth®,                           ¤           •           •\nsterowaniem przy kierownicy, 4 głośnikami,\n3 gniazdami USB-C z przodu i 1 gniazdem USB-C\nz tyłu konsoli środkowej",
+          "interpretation": "Media Display is optional for Essential and standard for Expression/Journey; three front USB-C ports are counted by usb_ports_count, while the rear USB-C port remains separately represented."
+        }
+      ]
+    },
+    {
+      "evidence_id": "sandero_brochure_gap_closure_20261212_001:sandero_iii_expression_ecog120_automatic_usb_ports_count_20260202",
+      "candidate_ids": [
+        "340025ce279eda4cfe1a728cfc741b588b5c43af5b836b23840594ef50becc92",
+        "5710e525941a8adde7984e8e11819f7ece55126763825a5e4e3fb16942fa5ec4",
+        "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+        "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+        "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+        "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+        "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+        "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+        "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66"
+      ],
+      "disposition": "accepted",
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+      "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+      "pdf_physical_page_index": 14,
+      "printed_page": 13,
+      "source_section": "MULTIMEDIA I AUDIO",
+      "exact_source_text": " –       kół typu Flexwheel Atara 16”  3 gniazdami USB-C",
+      "configuration_code": "sandero_iii_expression_ecog120_automatic",
+      "attribute_code": "usb_ports_count",
+      "value": 3,
+      "unit": "",
+      "interpretation": "The scalar preserves the established three front Media Display USB-C ports; rear USB-C remains in its separate existing availability record.",
+      "prior_master_match": "none; no existing scalar row for this configuration/attribute/date",
+      "import_spec_path": "data/imports/configuration_values/sandero-page13-usb-ports-count-20260202.json",
+      "import_row_code": "sandero_iii_expression_ecog120_automatic_usb_ports_count_20260202",
+      "master_record_id": 9061,
+      "corroborating_page_refs": [
+        {
+          "pdf_physical_page_index": 19,
+          "printed_page": 18,
+          "candidate_ids": [
+            "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+            "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+            "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+            "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+            "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+            "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+            "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66"
+          ],
+          "exact_source_text": "Media Display: system multimedialny z 10-calowym\nekranem dotykowym, cyfrowym radiem DAB,\nklonowaniem ekranu smartfona przez kabel\nUSB lub bezprzewodowo przez WiFi, Bluetooth®,                           ¤           •           •\nsterowaniem przy kierownicy, 4 głośnikami,\n3 gniazdami USB-C z przodu i 1 gniazdem USB-C\nz tyłu konsoli środkowej",
+          "interpretation": "Media Display is optional for Essential and standard for Expression/Journey; three front USB-C ports are counted by usb_ports_count, while the rear USB-C port remains separately represented."
+        }
+      ]
+    },
+    {
+      "evidence_id": "sandero_brochure_gap_closure_20261212_001:sandero_iii_journey_ecog120_automatic_youclip_mount_points_20260202",
+      "candidate_ids": [
+        "01a395f129e864db074a51032d878adb45f245cd923b807c34fed9b350fae3d7",
+        "6a0c97fce63eba6e6e951c12f0aa08e4020bd17a7f122c12743d78c9cce0208a",
+        "5cbb05c96f13c9442177149a7b0b0fa92c8e0b9854c40ca0a66e3c0885894283",
+        "73ddc4beae830ff1459a263be93b49c3625d899b5df22138bee688eb40758f92",
+        "eb6720e88172a62e1fdf6778de1bfac8aac0528c303a80019a76e7a06a93b43b"
+      ],
+      "disposition": "accepted",
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+      "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+      "pdf_physical_page_index": 8,
+      "printed_page": 7,
+      "source_section": "SYSTEM MOCOWANIA AKCESORIÓW YOUCLIP",
+      "exact_source_text": "i bagażniku: do trzech zaczepów standardowo oraz\ndwa dodatkowe (za zagłówkami foteli) dostępne\njako akcesoria, czyli razem aż pięć punktów YouClip\nw całym samochodzie.",
+      "configuration_code": "sandero_iii_journey_ecog120_automatic",
+      "attribute_code": "youclip_mount_points",
+      "value": 3,
+      "unit": "",
+      "interpretation": "Three points are standard; two additional points behind the headrests are accessories and are excluded. Printed page 17 equipment matrix separately marks YouClip standard across Essential, Expression and Journey.",
+      "prior_master_match": "none; no existing scalar row for this configuration/attribute/date",
+      "import_spec_path": "data/imports/configuration_values/sandero-page7-youclip-mount-points-20260202.json",
+      "import_row_code": "sandero_iii_journey_ecog120_automatic_youclip_mount_points_20260202",
+      "master_record_id": 9057,
+      "corroborating_page_refs": [
+        {
+          "pdf_physical_page_index": 18,
+          "printed_page": 17,
+          "candidate_ids": [
+            "eb6720e88172a62e1fdf6778de1bfac8aac0528c303a80019a76e7a06a93b43b"
+          ],
+          "exact_source_text": "System mocowań akcesoriów YouClip                         •                     •                    •",
+          "interpretation": "The equipment matrix marks YouClip standard across Essential, Expression and Journey."
+        }
+      ]
+    },
+    {
+      "evidence_id": "sandero_brochure_gap_closure_20261212_001:sandero_iii_journey_ecog120_automatic_speaker_count_20260202",
+      "candidate_ids": [
+        "8a1689c1344eb8b39a978d5e6f9f8a4f8b5e483b2cb0f19998acd7b308bd52eb",
+        "10afa8b9d98bb8c36af594626cd0670d6bb14bc82a533247f92eb64e74811741",
+        "52ae4fc4b1872fc514ca08bbe503b618148424d262ea82ce8b36b7aeea919a38",
+        "340025ce279eda4cfe1a728cfc741b588b5c43af5b836b23840594ef50becc92",
+        "201188ec66df75ef57b3128252a923ee935a2e031f28df3cd6ab38191cb219d3",
+        "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+        "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+        "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+        "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+        "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+        "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+        "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66",
+        "2694095f115658b113d2cc81aec2a44ffd992eaed0781a38fa087a24165fe879",
+        "accdf6bf30ebc1ba7dc113a2bc7cb172150546b7db96ae376845cf0c82351fdf",
+        "9849a540271f0d5a1f286ee5883532835f44a8c32a2e80311ba7d086f9b9c9ea",
+        "647e68d818e5a33740ab46442e05a1f31ebbfca6a7ac2729634da0c3af209904",
+        "f52ac1a46d0f0d27424cc8a40c1840f2ff924a7372bb15df5fef3a7bb174a8d0"
+      ],
+      "disposition": "accepted",
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+      "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+      "pdf_physical_page_index": 15,
+      "printed_page": 14,
+      "source_section": "GŁÓWNE ELEMENTY WYPOSAŻENIA",
+      "exact_source_text": "journey = expression +",
+      "configuration_code": "sandero_iii_journey_ecog120_automatic",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "unit": "",
+      "interpretation": "Journey explicitly inherits Expression equipment; standard Media Display has four speakers. Optional six-speaker Media Nav Live remains excluded.",
+      "prior_master_match": "none; no existing scalar row for this configuration/attribute/date",
+      "import_spec_path": "data/imports/configuration_values/sandero-page14-speaker-count-20260202.json",
+      "import_row_code": "sandero_iii_journey_ecog120_automatic_speaker_count_20260202",
+      "master_record_id": 9063,
+      "corroborating_page_refs": [
+        {
+          "pdf_physical_page_index": 19,
+          "printed_page": 18,
+          "candidate_ids": [
+            "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+            "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+            "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+            "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+            "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+            "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+            "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66"
+          ],
+          "exact_source_text": "Media Display: system multimedialny z 10-calowym\nekranem dotykowym, cyfrowym radiem DAB,\nklonowaniem ekranu smartfona przez kabel\nUSB lub bezprzewodowo przez WiFi, Bluetooth®,                           ¤           •           •\nsterowaniem przy kierownicy, 4 głośnikami,\n3 gniazdami USB-C z przodu i 1 gniazdem USB-C\nz tyłu konsoli środkowej",
+          "interpretation": "The equipment matrix confirms standard Media Display for Journey; the separate six-speaker Media Nav Live row is optional."
+        }
+      ]
+    },
+    {
+      "evidence_id": "sandero_brochure_gap_closure_20261212_001:sandero_iii_journey_ecog120_automatic_usb_ports_count_20260202",
+      "candidate_ids": [
+        "8a1689c1344eb8b39a978d5e6f9f8a4f8b5e483b2cb0f19998acd7b308bd52eb",
+        "10afa8b9d98bb8c36af594626cd0670d6bb14bc82a533247f92eb64e74811741",
+        "52ae4fc4b1872fc514ca08bbe503b618148424d262ea82ce8b36b7aeea919a38",
+        "340025ce279eda4cfe1a728cfc741b588b5c43af5b836b23840594ef50becc92",
+        "5710e525941a8adde7984e8e11819f7ece55126763825a5e4e3fb16942fa5ec4",
+        "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+        "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+        "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+        "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+        "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+        "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+        "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66"
+      ],
+      "disposition": "accepted",
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+      "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+      "pdf_physical_page_index": 15,
+      "printed_page": 14,
+      "source_section": "GŁÓWNE ELEMENTY WYPOSAŻENIA",
+      "exact_source_text": "journey = expression +",
+      "configuration_code": "sandero_iii_journey_ecog120_automatic",
+      "attribute_code": "usb_ports_count",
+      "value": 3,
+      "unit": "",
+      "interpretation": "Journey explicitly inherits Expression equipment; three front Media Display USB-C ports are counted, while rear USB-C remains in the existing separate availability record.",
+      "prior_master_match": "none; no existing scalar row for this configuration/attribute/date",
+      "import_spec_path": "data/imports/configuration_values/sandero-page14-usb-ports-count-20260202.json",
+      "import_row_code": "sandero_iii_journey_ecog120_automatic_usb_ports_count_20260202",
+      "master_record_id": 9065,
+      "corroborating_page_refs": [
+        {
+          "pdf_physical_page_index": 19,
+          "printed_page": 18,
+          "candidate_ids": [
+            "35d82c402d0347711a5a58fb97573ce52a9c7e9a95cd5769f9a43d5758f37144",
+            "ed8b4f532bdd9bebde446be813710c261aec295a40b68e82ddf8854eb105de6d",
+            "4e056e82610ed204063a670ae643520f191f80d0f9c05e632e7958f510267bd0",
+            "d1128ff1fa4c1107bb5fe817df776134017b507d53fd59186d4ddfeff657bd23",
+            "05e87c3422d94b51216852ac2d1dbbc5bb01d150ad2d44d8eacf6607235ea216",
+            "fef3800d0ccbfb4d73062720d0d66e4a87777a51fcb59f3bb097ae2698ebcef8",
+            "42a9b74c8190fd1a7bc5fa43b9f057f0dcf6d208f610342b0b554693f0c87f66"
+          ],
+          "exact_source_text": "Media Display: system multimedialny z 10-calowym\nekranem dotykowym, cyfrowym radiem DAB,\nklonowaniem ekranu smartfona przez kabel\nUSB lub bezprzewodowo przez WiFi, Bluetooth®,                           ¤           •           •\nsterowaniem przy kierownicy, 4 głośnikami,\n3 gniazdami USB-C z przodu i 1 gniazdem USB-C\nz tyłu konsoli środkowej",
+          "interpretation": "The equipment matrix confirms standard Media Display for Journey; the separate six-speaker Media Nav Live row is optional."
+        }
+      ]
+    }
+  ],
+  "preserved_boundaries": [
+    "The source remains partial_review; this bounded package does not promote the 21-page brochure to fully_assimilated.",
+    "YouClip has three standard mounting points. Two additional points behind the rear headrests are accessories and are excluded from the standard count.",
+    "The printed page 17 equipment matrix marks YouClip standard across Essential, Expression and Journey; only the four already linked Eco-G 120 Expression/Journey configurations are in this package.",
+    "Expression Media Display is standard with four speakers; Journey is explicitly marked 'journey = expression +' and inherits that standard configuration.",
+    "The optional Media Nav Live package has six speakers and is not the standard Media Display configuration; no six-speaker base observations were added.",
+    "The three front Media Display USB-C ports are retained as usb_ports_count=3; the rear USB-C state remains in its existing separate availability record and was not re-imported.",
+    "No Sandero Stepway evidence or configuration was transferred.",
+    "No tyre-repair-kit, Journey wheel-finish, centre-console-variant or other unrelated candidate was imported.",
+    "No source/configuration links, availability records, attributes, configurations or range records were added or changed.",
+    "The manual Eco-G 120 completeness scope already declared speaker_count, usb_ports_count and youclip_mount_points; six obsolete 'not_stated' decisions were retired from its active gap-evidence set because the brochure-backed scalar rows now satisfy those slots. The original dated cennik gap-review reports remain the historical record.",
+    "The automatic Eco-G 120 completeness scope now declares the same three technical slots for its two linked Expression/Journey configurations; the automatic gap-evidence file had no decisions for these slots."
+  ],
+  "validation": {
+    "source_registered": true,
+    "source_sha256_matches_registry": true,
+    "archive_sha256_recomputed_in_this_session": false,
+    "exact_source_configuration_pairs_verified": 4,
+    "prior_scalar_matches": 0,
+    "duplicate_semantic_keys": 0,
+    "import_specs_added": 5,
+    "scalar_rows_added": 12,
+    "availability_rows_added": 0,
+    "source_links_added": 0,
+    "exact_candidate_ids_recorded": true,
+    "evidence_to_import_row_bijection": {
+      "accepted_evidence_records": 12,
+      "import_rows": 12,
+      "unmapped_evidence_records": 0,
+      "unreferenced_import_rows": 0
+    },
+    "source_fidelity_basis": "Reused the archived candidate ledger, exact source excerpts and the existing source audit. The source audit records prior rendered review of representative multimedia/safety illustrations and equipment pages; source coverage remains partial_review. No claim of full-document visual assimilation is made.",
+    "importer_execution": "pending exact-head GitHub Actions validation; no local or remote importer run is claimed.",
+    "required_status_checks": [
+      "Python 3.10",
+      "Python 3.13",
+      "Python 3.14",
+      "Package workflow / Windows",
+      "Generated documentation / documentation-baseline --check",
+      "Repository state / project-state --check"
+    ],
+    "completeness_scope_alignment": true,
+    "manual_scope_slots_already_declared": true,
+    "automatic_scope_slots_added": 3,
+    "resolved_manual_gap_decisions_retired": 6,
+    "automatic_gap_decisions_added": 0,
+    "global_source_scoped_slots_added": 3,
+    "global_manual_scope_source_code": "src_pl_sandero_brochure_20260202"
+  },
+  "report_metadata": {
+    "schema_version": 1,
+    "report_id": "sandero_brochure_gap_closure_20261212_001",
+    "generated_at": "2026-12-12T22:50:01.713Z",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "base_commit_sha": "fcd61a73cd0290d8b1ce8eebb5c7f4762b302f12",
+    "input_files": [
+      {
+        "path": "data/imports/configuration_values/sandero-page13-speaker-count-20260202.json",
+        "git_blob_sha": "1bcb946168031837bf456f5c9f14bb67ad826781",
+        "sha256": "3194000bd0d899550e4ddd1e0f5b55c7b78275c7f486b6692ace084a6ae5fcfe",
+        "purpose": "Declarative Expression speaker-count spec; two exact configuration rows."
+      },
+      {
+        "path": "data/imports/configuration_values/sandero-page13-usb-ports-count-20260202.json",
+        "git_blob_sha": "47a5a43ec61c81899dc8a60e5f3a876f912241b5",
+        "sha256": "70c615ddf586e671bec2299aa375c1a218b5d1f4dd4bff80312e3ede6c8509ff",
+        "purpose": "Declarative Expression front Media Display USB-C count spec; two exact configuration rows."
+      },
+      {
+        "path": "data/imports/configuration_values/sandero-page14-speaker-count-20260202.json",
+        "git_blob_sha": "af9f37fa68eaa3bacf9096ab4b73e0649cc2472f",
+        "sha256": "586c33145be89e8faf3fe6552eadc780792defc49fae6d08abeb02a69a51ce53",
+        "purpose": "Declarative Journey speaker-count inheritance spec; two exact configuration rows."
+      },
+      {
+        "path": "data/imports/configuration_values/sandero-page14-usb-ports-count-20260202.json",
+        "git_blob_sha": "204dfcf29fe2f9d1c9fd0983e0b7a521d5cebc30",
+        "sha256": "eb8281c1e2a2b383d551b9ac9a40b532c333f0fa7bd5bfbbe29788d32293cffe",
+        "purpose": "Declarative Journey front Media Display USB-C inheritance spec; two exact configuration rows."
+      },
+      {
+        "path": "data/imports/configuration_values/sandero-page7-youclip-mount-points-20260202.json",
+        "git_blob_sha": "69d9c91ec4c04bd301df06decaf1e1866fdade6d",
+        "sha256": "05877af583b6c3031735212f4497009fb690cc03d7f5e0baf19360354d93f5ea",
+        "purpose": "Declarative YouClip scalar spec; four exact configuration rows."
+      },
+      {
+        "path": "data/master/attributes.csv",
+        "git_blob_sha": "c93c9bf3571f01474069902c1f88c54eddadc28e",
+        "sha256": "6c84af0967fbe158a87570ffb9d1a58a0409a87b07377534b50171de6b0da412",
+        "purpose": "Active attribute data-type and unit contracts."
+      },
+      {
+        "path": "data/master/configuration_attribute_availability.csv",
+        "git_blob_sha": "2b676ec485f5b2fa1c57015e2aca043a8f035c22",
+        "sha256": "c93e6beeb8a91ba69a2fc3e6975f90999c0cf2b50b05baa6a26ca1c241dfd50b",
+        "purpose": "Existing rear USB-C availability retained without mutation."
+      },
+      {
+        "path": "data/master/configuration_attribute_values.csv",
+        "git_blob_sha": "e2c675e2792cba27f9c62eb94ef0bb7b9ebc284e",
+        "sha256": "4e01bb6e614b6752a878b7d9c9d36425066b72cadef306ee418ac6288f6fd906",
+        "purpose": "Canonical post-import scalar observations and duplicate reconciliation."
+      },
+      {
+        "path": "data/master/configurations.csv",
+        "git_blob_sha": "7d3831694be0de775db21a9fe3f3a88826cf1d26",
+        "sha256": "7075724773cbbb284bc1a071a0e51c2fa92b094a9c60a2e39535fa5f9c08afb3",
+        "purpose": "Exact model/body/grade/powertrain/transmission identities."
+      },
+      {
+        "path": "data/master/source_configurations.csv",
+        "git_blob_sha": "fea092ac568c4adf2a4c1c0f2488d9651265195f",
+        "sha256": "98ca7a5dd1547672868de615d20044fd38e7f9030e62869ca68913bbb17f3081",
+        "purpose": "Four exact Sandero hatchback brochure-to-configuration links."
+      },
+      {
+        "path": "data/master/sources.csv",
+        "git_blob_sha": "96411799e1a90511355ebb20be1f60a879616b49",
+        "sha256": "27b607672cb51d45df99c18da6f2cd977b0748cbed09c58abf3fe71d7b636721",
+        "purpose": "Registered source identity and active archive metadata."
+      },
+      {
+        "path": "data/reporting/configuration_completeness.json",
+        "git_blob_sha": "c9a96dd47e16c31db9c991cf1f37a34b62b832dd",
+        "sha256": "081ae75653eb1e91aa9b5a7ca10fb856bf046f37becfb6d11389d34910da8c3a",
+        "purpose": "Global source-scoped completeness specification now explicitly allows the three brochure-backed technical slots for registered Sandero manual configurations."
+      },
+      {
+        "path": "data/reporting/official_dacia_pdf_candidate_ledger.json",
+        "git_blob_sha": "5214f1323e2d3be2a2acde949145e13b9b8bb552",
+        "sha256": "d87a656dbc8af9ba1b37fe85184d9463c631660659a7efcdc4dbf6753b452249",
+        "purpose": "Exact candidate IDs and source excerpts referenced by accepted evidence records."
+      },
+      {
+        "path": "data/reporting/sandero_ecog120_automatic_completeness.json",
+        "git_blob_sha": "182ed8c270ff873e6e1710bfc0e4935af5d50419",
+        "sha256": "91d3cf8b1d4cd2f3128155358ebee37101de2f78b000d51cec1a78dbb65c4407",
+        "purpose": "Automatic completeness scope now declares speaker_count, usb_ports_count and youclip_mount_points for its two exact configurations."
+      },
+      {
+        "path": "data/reporting/sandero_ecog120_automatic_gap_evidence.json",
+        "git_blob_sha": "6316cc6b704338c15b59c56c65767597939bc157",
+        "sha256": "2492d210a2b72edbdc9f7ef4d6064ab41ac604ac6338ae3b5049eb6857a7a215",
+        "purpose": "Automatic gap-evidence set was checked; no decisions existed for these three slots, so no change was required."
+      },
+      {
+        "path": "data/reporting/sandero_ecog120_manual_completeness.json",
+        "git_blob_sha": "6e28c72d45cc7153c34c0412a072d7534f7e16cb",
+        "sha256": "4727f6b44a6010139b3091c5151bae8e379a56cf59ff0429f48a5ecec2ba663f",
+        "purpose": "Existing manual completeness scope already declares the three slots; this file is preserved and verified."
+      },
+      {
+        "path": "data/reporting/sandero_ecog120_manual_gap_evidence.json",
+        "git_blob_sha": "314c00d6ca741b15d4cf180fd5e588e912b4cbe8",
+        "sha256": "084915e61c3e7d008e2bd64e625b9ce9a6b71e077ad39e15b5a051189c7fabdb",
+        "purpose": "Six obsolete 2026-06-26 not-stated decisions for manual Expression/Journey were retired from the active gap set after brochure-backed imports."
+      },
+      {
+        "path": "data/reporting/sandero_equipment_page18_unresolved_review_chunk1.md",
+        "git_blob_sha": "1038c5f380be7327c269877e92ef6883734cf0d0",
+        "sha256": "17880e59c01c37786f85031eb11d9227cdd7fffce0890ec5c4b5e6c0920d70f3",
+        "purpose": "Prior bounded equipment-candidate dispositions; unrelated candidates remain unresolved/out of scope."
+      },
+      {
+        "path": "data/reporting/sandero_equipment_page19_unresolved_review_chunk2.md",
+        "git_blob_sha": "98ac74f6b7218a94eb596c17224dca79bcb1a061",
+        "sha256": "1de4204c7147cf216bd0ed5f0c35aa025d2a3dbb1a09be9ff9589762569a8c14",
+        "purpose": "Prior Media Display and optional Media Nav candidate context; this package resolves only the exact residual values."
+      },
+      {
+        "path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+        "git_blob_sha": "ef91c6cbaef8d909fbf10aad5e00697ff52feb4c",
+        "sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+        "purpose": "Archived official Polish Sandero brochure; immutable source for printed pages 7, 13 and 14."
+      },
+      {
+        "path": "project/source-audit/sandero-brochure-20260202-audit.md",
+        "git_blob_sha": "79be26f88d12a9155f0c862fb1be570b140cbf95",
+        "sha256": "a7ba92a7ebcc98c1b6100d5276a47121fdee57ca7809677e598fa926dff10485",
+        "purpose": "Source identity, physical/printed page crosswalk and prior representative visual review."
+      }
+    ],
+    "scope": "Twelve source-backed scalar observations for YouClip and standard Media Display across four source-linked Sandero hatchback Eco-G 120 Expression/Journey configurations.",
+    "status": "current"
+  }
+}

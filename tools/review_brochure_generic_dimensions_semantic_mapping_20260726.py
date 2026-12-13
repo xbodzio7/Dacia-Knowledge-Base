@@ -407,7 +407,7 @@ def check() -> None:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", required=True)
+    parser.add_argument("--check", action="store_true", help="run the read-only verification (default)")
     parser.parse_args(argv)
     try:
         check()

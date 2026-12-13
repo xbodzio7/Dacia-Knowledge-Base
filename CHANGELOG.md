@@ -9,6 +9,8 @@ All notable changes to this project will be documented in this file.
 
 
 ### Added
+* Aligned Sandero Eco-G 120 manual/automatic completeness scopes with the twelve brochure-backed observations and retired six resolved manual gap decisions from the active missing-evidence set.
+* Added twelve verified Sandero hatchback brochure observations across four source-linked Eco-G 120 Expression/Journey configurations: three standard YouClip mounts, four standard Media Display speakers and three front Media Display USB-C ports per configuration. Optional YouClip accessories, optional six-speaker Media Nav Live and separately tracked rear USB-C availability remain distinct.
 * Completed the Duster Mini 4×4 multimedia import in PR #1043: retained four Expression/Extreme `speaker_count=4` observations from previously reviewed pages 15/17; newly reviewed page 16 adds Journey Mild Hybrid 130 4×4 `speaker_count=6`, a 10-inch Media Nav Live screen, and seven exact availability cells. Existing Journey Hybrid-G 150 scalar observations were preserved; the source-specific brochure speaker-count coverage is 6/6 across six 4×4 configurations, and both price-list scopes have 3/3 speaker-count and 3/3 screen-size coverage, with no cross-powertrain inference or repeated page extraction.
 * Closed a package-lifecycle gap: the state transition gate now rejects a completed report-registry receipt while its package remains queued as `next_package`, including when the completed report predates the candidate PR. Added an isolated regression case for the unchanged-report path and documented the single-PR closeout sequence. Existing generated-documentation equality and baseline checks remain mandatory; generated summaries are produced only by canonical generators.
 * Added semantic same-model overlap detection with mandatory per-report scope resolutions; added a cross-check between completed package receipts, report registry IDs/paths and report completion status. Registered the previously omitted Bigster completion report and added isolated overlap/history regression tests.
@@ -397,10 +399,10 @@ All notable changes to this project will be documented in this file.
 * Lifecycle and catalogue status validation now covers 19 declared rules.
 <!-- dkb:documentation-baseline:changelog:start -->
 * The automated test suite now contains 2084 tests.
-* The verified master-data baseline now contains 48 CSV files and 24263 rows.
-* SQLite verification now covers 48 tables and 24263 rows.
-* Configuration attribute values now contain 9022 dated records.
-* Declarative scalar configuration-value imports now contain 255 versioned JSON specifications.
+* The verified master-data baseline now contains 48 CSV files and 24275 rows.
+* SQLite verification now covers 48 tables and 24275 rows.
+* Configuration attribute values now contain 9034 dated records.
+* Declarative scalar configuration-value imports now contain 260 versioned JSON specifications.
 * Configuration value ranges now contain 472 dated records from 28 range specifications.
 * The canonical catalogue now contains 418 attributes in 30 categories.
 * Equipment availability now contains 11098 records: 8907 `standard`, 713 `optional`, 1396 `not_available`, 82 `package` and 0 `unknown`.

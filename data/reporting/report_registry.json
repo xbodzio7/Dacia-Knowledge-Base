@@ -186,6 +186,25 @@
       ]
     },
     {
+      "report_id": "sandero_brochure_gap_closure_20261212_001",
+      "json_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
+      "markdown_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.md",
+      "depends_on": [
+        "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
+        "sandero_expression_source_gap_review",
+        "sandero_journey_source_gap_review",
+        "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208"
+      ],
+      "depends_on_paths": [
+        "data/reporting/configuration_completeness.json",
+        "data/reporting/official_dacia_pdf_candidate_ledger.json",
+        "data/reporting/sandero_ecog120_automatic_completeness.json",
+        "data/reporting/sandero_ecog120_automatic_gap_evidence.json",
+        "data/reporting/sandero_ecog120_manual_completeness.json",
+        "data/reporting/sandero_ecog120_manual_gap_evidence.json"
+      ]
+    },
+    {
       "report_id": "sandero_expression_source_gap_review",
       "json_path": "data/reporting/sandero_expression_source_gap_review.json",
       "markdown_path": "data/reporting/sandero_expression_source_gap_review.md",

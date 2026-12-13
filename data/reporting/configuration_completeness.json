@@ -222,6 +222,18 @@
       "effective_from": "2026-08-09"
     },
     {
+      "attribute_code": "injection_type",
+      "fuel_type_code": "lpg",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "effective_from": "2026-02-02"
+    },
+    {
+      "attribute_code": "injection_type",
+      "fuel_type_code": "petrol",
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "effective_from": "2026-02-02"
+    },
+    {
       "attribute_code": "interface_language_source_stated",
       "fuel_type_code": "",
       "effective_from": "2026-08-09"
@@ -260,16 +272,16 @@
       "fuel_type_code": ""
     },
     {
-      "attribute_code": "injection_type",
-      "fuel_type_code": "lpg",
-      "source_code": "src_pl_sandero_stepway_brochure_20260202",
-      "effective_from": "2026-02-02"
+      "attribute_code": "minimum_kerb_weight",
+      "fuel_type_code": "",
+      "source_code": "src_pl_cfgpdf_sandero_iii_expression_ecog120_manual_20260809",
+      "effective_from": "2026-08-09"
     },
     {
-      "attribute_code": "injection_type",
-      "fuel_type_code": "petrol",
-      "source_code": "src_pl_sandero_stepway_brochure_20260202",
-      "effective_from": "2026-02-02"
+      "attribute_code": "minimum_kerb_weight",
+      "fuel_type_code": "",
+      "source_code": "src_pl_cfgpdf_sandero_iii_journey_ecog120_manual_20260809",
+      "effective_from": "2026-08-09"
     },
     {
       "attribute_code": "minimum_kerb_weight",
@@ -365,6 +377,11 @@
     {
       "attribute_code": "speaker_count",
       "fuel_type_code": "",
+      "source_code": "src_pl_sandero_brochure_20260202"
+    },
+    {
+      "attribute_code": "speaker_count",
+      "fuel_type_code": "",
       "source_code": "src_pl_sandero_stepway_brochure_20260202",
       "effective_from": "2026-02-02"
     },
@@ -417,6 +434,11 @@
     {
       "attribute_code": "usb_ports_count",
       "fuel_type_code": "",
+      "source_code": "src_pl_sandero_brochure_20260202"
+    },
+    {
+      "attribute_code": "usb_ports_count",
+      "fuel_type_code": "",
       "source_code": "src_pl_sandero_stepway_brochure_20260202",
       "effective_from": "2026-02-02"
     },
@@ -443,20 +465,13 @@
     {
       "attribute_code": "youclip_mount_points",
       "fuel_type_code": "",
+      "source_code": "src_pl_sandero_brochure_20260202"
+    },
+    {
+      "attribute_code": "youclip_mount_points",
+      "fuel_type_code": "",
       "source_code": "src_pl_sandero_stepway_brochure_20260202",
       "effective_from": "2026-02-02"
-    },
-    {
-      "attribute_code": "minimum_kerb_weight",
-      "fuel_type_code": "",
-      "source_code": "src_pl_cfgpdf_sandero_iii_expression_ecog120_manual_20260809",
-      "effective_from": "2026-08-09"
-    },
-    {
-      "attribute_code": "minimum_kerb_weight",
-      "fuel_type_code": "",
-      "source_code": "src_pl_cfgpdf_sandero_iii_journey_ecog120_manual_20260809",
-      "effective_from": "2026-08-09"
     }
   ],
   "equipment_attributes": [

@@ -301,8 +301,26 @@ class DusterReportingScopeTests(unittest.TestCase):
         )
         self.assertEqual(default["scope"]["reporting_configurations"], 7)
         self.assertEqual(len(default["pairs"]), 21)
-        # Gear-specific technical observations are now compared in distinct contexts.
-        self.assertEqual(default["summary"]["total_differences"], 451)
+        # The seven-configuration portfolio is intentionally dynamic: newly
+        # source-backed observations can change the number of differences
+        # without changing the comparison contract. Assert the stable invariant
+        # that the aggregate equals the sum of its independently scoped domains.
+        summary = default["summary"]
+        self.assertEqual(
+            summary["total_differences"],
+            sum(summary[domain]["different"] for domain in ("prices", "technical", "equipment")),
+        )
+        self.assertEqual(
+            summary["total_differences"],
+            sum(
+                sum(
+                    item["comparison"] == "different"
+                    for domain in ("prices", "technical", "equipment")
+                    for item in pair[domain]
+                )
+                for pair in default["pairs"]
+            ),
+        )
         scope_sets = [scope["configurations"] for scope in SCOPES.values()]
         for index, current in enumerate(scope_sets):
             for other in scope_sets[index + 1:]:

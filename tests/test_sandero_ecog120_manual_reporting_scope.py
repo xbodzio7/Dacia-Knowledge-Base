@@ -20,7 +20,7 @@ CONFIGURATIONS = {'sandero_iii_expression_ecog120_manual',
  'sandero_stepway_iii_essential_ecog120_manual',
  'sandero_stepway_iii_expression_ecog120_manual',
  'sandero_stepway_iii_extreme_ecog120_manual'}
-EXPECTED_TECHNICAL = {'applicable': 327, 'coverage_percent': '96.33', 'denominator': 327, 'missing': 12, 'not_applicable': 0, 'present': 315}
+EXPECTED_TECHNICAL = {'applicable': 327, 'coverage_percent': '98.17', 'denominator': 327, 'missing': 6, 'not_applicable': 0, 'present': 321}
 EXPECTED_EQUIPMENT = {'applicable': 345,
  'coverage_percent': '87.25',
  'denominator': 345,
@@ -32,19 +32,19 @@ EXPECTED_EQUIPMENT = {'applicable': 345,
  'standard': 277,
  'unknown': 0}
 EXPECTED_SOURCE_REGISTRATION = {'expected': 5, 'future': 0, 'inactive': 0, 'metadata_complete': 5, 'missing': 0, 'registered': 5}
-EXPECTED_AREAS = {'covered': 10, 'denominator': 20, 'missing': 0, 'partial': 10, 'source_missing': 0}
-EXPECTED_SECTIONS = {'covered': 144, 'denominator': 180, 'missing': 9, 'not_applicable': 0, 'partial': 27, 'source_missing': 0}
+EXPECTED_AREAS = {'covered': 12, 'denominator': 20, 'missing': 0, 'partial': 8, 'source_missing': 0}
+EXPECTED_SECTIONS = {'covered': 146, 'denominator': 180, 'missing': 7, 'not_applicable': 0, 'partial': 27, 'source_missing': 0}
 EXPECTED_COMPARISON_SUMMARY = {'prices': {'comparisons': 10, 'equal': 0, 'different': 10, 'not_comparable': 0},
- 'technical': {'comparisons': 758, 'equal': 492, 'different': 187, 'not_comparable': 79},
+ 'technical': {'comparisons': 758, 'equal': 492, 'different': 208, 'not_comparable': 58},
  'equipment': {'comparisons': 690, 'equal': 529, 'different': 24, 'not_comparable': 137},
  'total_differences': 221}
-EXPECTED_EVIDENCE_SUMMARY = {'total': 56, 'ambiguous': 0, 'found': 0, 'not_stated': 40, 'out_of_scope': 16}
+EXPECTED_EVIDENCE_SUMMARY = {'total': 50, 'ambiguous': 0, 'found': 0, 'not_stated': 34, 'out_of_scope': 16}
 EXPECTED_PAIR_TYPES = {'different_version_same_transmission': 10}
-EXPECTED_NOT_COMPARABLE = {'technical': 79, 'equipment': 137, 'prices': 0}
+EXPECTED_NOT_COMPARABLE = {'technical': 58, 'equipment': 137, 'prices': 0}
 EXPECTED_RANGED = 43
-EXPECTED_TECHNICAL_GAPS = 12
+EXPECTED_TECHNICAL_GAPS = 6
 EXPECTED_EQUIPMENT_GAPS = 44
-EXPECTED_COVERAGE_GAPS = 56
+EXPECTED_COVERAGE_GAPS = 50
 
 
 class SanderoEcoG120ManualReportingScopeTests(unittest.TestCase):
@@ -74,7 +74,7 @@ class SanderoEcoG120ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.coverage["sections"], EXPECTED_SECTIONS)
         self.assertEqual(
             self.coverage["records"]["technical"]["present"],
-            303,  # Source-coverage scope excludes nine model/configuration-only slots.
+            309,  # Six newly imported manual Sandero brochure observations are source-backed in this scope.
         )
         self.assertEqual(
             self.coverage["records"]["equipment"]["present"],

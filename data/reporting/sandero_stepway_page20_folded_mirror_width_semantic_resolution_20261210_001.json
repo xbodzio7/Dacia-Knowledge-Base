@@ -135,8 +135,8 @@
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
-        "git_blob_sha": "b6c5e4a8dfcee755e83300ef4d0153dedc07932c",
-        "sha256": "e3e60de3c971c3e29bf257ebbb641fb545dfe309c3a4acbdb1fe2a4620c1dd20",
+        "git_blob_sha": "e2c675e2792cba27f9c62eb94ef0bb7b9ebc284e",
+        "sha256": "4e01bb6e614b6752a878b7d9c9d36425066b72cadef306ee418ac6288f6fd906",
         "purpose": "Five new observations and existing 1784/2012 mm values."
       },
       {
@@ -153,8 +153,8 @@
       }
     ],
     "scope": "Resolve Stepway brochure page-20 DIM-004 mirror-state semantics and append five exact folded-mirror width observations.",
-    "status": "current",
-    "revalidation_note": "Revalidated on PR #1044 after three Bigster Hybrid 155 voltage observations and three exact source links were appended. Stepway folded-mirror evidence and conclusions are unchanged; shared master-input fingerprints are refreshed to the current PR head."
+    "status": "needs_review",
+    "revalidation_note": "The shared master scalar CSV changed in PR #1049. The twelve appended observations are exclusively Sandero hatchback and do not overlap this Stepway report's configurations, but the repository-wide analytical impact gate requires paired report revalidation. Deferred pending a dedicated impact review; do not treat this report as current."
   },
   "findings": [
     {

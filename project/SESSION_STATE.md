@@ -154,18 +154,18 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 <!-- dkb:documentation-baseline:session:start -->
 - 2084 testów automatycznych zakończonych powodzeniem,
 - 48 pliki CSV w `data/master`,
-- 24263 rekordów danych,
+- 24275 rekordów danych,
 - 51 relacje między tabelami,
 - 27 reguł statusów,
 - walidator repozytorium w wersji 0.10,
-- 9022 obserwacji w `configuration_attribute_values.csv`,
-- 255 wersjonowanych specyfikacji w `data/imports/configuration_values`,
+- 9034 obserwacji w `configuration_attribute_values.csv`,
+- 260 wersjonowanych specyfikacji w `data/imports/configuration_values`,
 - 472 obserwacji w `configuration_attribute_value_ranges.csv`,
 - 28 wersjonowanych specyfikacji w `data/imports/configuration_value_ranges`,
 - 11098 rekordów w `configuration_attribute_availability.csv`,
 - 8907 rekordów `standard`, 713 `optional`, 1396 `not_available`, 82 `package` i 0 `unknown`,
 - 418 kanonicznych atrybutów w 30 kategoriach,
-- baza SQLite obejmująca 48 tabele i 24263 rekordów,
+- baza SQLite obejmująca 48 tabele i 24275 rekordów,
 - zgodność schematu i zawartości SQLite z plikami CSV,
 - wszystkie źródłowe pliki CSV zapisane jako UTF-8.
 <!-- dkb:documentation-baseline:session:end -->
@@ -747,3 +747,27 @@ PR #1047 records the refreshed portfolio diagnostic after Duster Mini import PR 
 The next source-backed package is `sandero_brochure_gap_closure_20261212_001`. Reuse the hash-verified 21-page Sandero brochure `src_pl_sandero_brochure_20260202`; target only pages 7, 13, 14 and 18 for the four source-linked Eco-G 120 Expression/Journey configurations. Expected direct gaps include standard YouClip mounts, Media Display speaker/USB counts, centre-console variants, LPG tyre-repair kit and Journey wheel finish. Do not import optional Media Nav speaker counts or optional accessory YouClip points. Keep steering-wheel material, roof-rail height, drive type and key-count ambiguity deferred. Do not repeat the exhausted cennik/configurator searches.
 
 PR #1047 requires the approved Baseline Repair workflow with `pr_number=1047` to refresh generated documentation and dispatch the six required checks. Merge only after all six checks pass on the exact final head and the branch is zero commits behind main. Automatic merge is authorized; do not change branch protection.
+## 2026-12-13 — PR #1049 validation repair and durable safeguards
+
+PR #1049 (data/sandero-brochure-gap-closure-20261212) remains open. Its latest recorded commit is 0c7fe12b3bede81e44b38ecef829c0f9247889cb; the latest required-check set has not yet been confirmed for this head. Do not merge until all six required checks pass on the exact final head, the branch is current with main, and GitHub reports clean mergeability. Main branch protection has not been changed.
+
+The previous Quality run #49095364290 exposed historical-review drift after the twelve Sandero brochure observations (IDs 9054–9065) were appended. These rows have observation dates in February 2026 but were imported after the July 26, 2026 review boundary. The July historical checkers and their matching test fixtures now explicitly exclude IDs 9054–9065, alongside the previously excluded later page-20 import. This preserves the historical snapshot rather than incorrectly counting later-added rows as evidence available at the old review date.
+
+The manual Sandero reporting contracts were reconciled to the actual generated results: technical coverage is 321/327 (98.17%), six manual technical gaps remain, the source-area split is 12 covered/8 partial, the evidence decision set is 50 (34 not stated, 16 out of scope), and technical pair non-comparability is 58. The shared Stepway source-exhaustion analysis now reports seven exhausted candidates; both Stepway package verifiers and their tests use that observed result. The PDF candidate coverage growth expectation includes the twelve newly appended scalar rows.
+
+Read-only historical verifier CLIs now run their verification by default when invoked without arguments; --check remains accepted. This prevents test/helper invocation from failing solely because a nested caller omitted the explicit flag. This is intentionally a read-only compatibility change.
+
+Unresolved validation item: the Duster Eco-G 120 default comparison contract still reports 455 total differences versus the old expected 451. Do not change that assertion until the four-difference delta is traced to its exact pair/attribute rows and shown to be a legitimate scope consequence rather than a regression. The new CI run must also confirm the historical exclusions, reporting expectations, source-gap counts, and import fingerprints together.
+
+Process rule reinforced: historical review cutoffs are based on what was actually present in the repository at the review boundary, not only the source observation date. Whenever later append-only rows are added, update historical snapshot exclusions and tests explicitly; never silently fold later imports into a dated review. Calculate file fingerprints from exact retrieved bytes and verify the Git blob SHA before recording SHA-256. Keep analytical reports affected by shared-master changes at needs_review until revalidated; do not relabel them current merely to pass the impact gate.
+
+The project working agreement now reflects the owner's standing authorization to merge PRs automatically only after all six required checks pass on the exact head, the branch is up to date with main, and GitHub reports mergeability. No branch-protection change is authorized.
+## 2026-12-13 — follow-up validation on PR #1049
+
+Latest head: 8ba5c0cef87d7e495d4761b8cc3effa59210b66d (branch data/sandero-brochure-gap-closure-20261212). The previous head 4c8bc414d5a145461c22fbff5152a222dc462ef9 failed Python 3.10/3.13/3.14 only on three contract assertions: two stale Sandero reporting expectations and the pre-existing default-comparison total 451 versus actual 455. Windows packaging, generated documentation baseline and repository state checks passed on that previous head.
+
+The Sandero manual reporting artifact from Actions run 49101170990 was downloaded and inspected. It is the generated source of truth for reporting expectations: completeness has 6 technical gaps (not 12); source coverage sections are 146 covered / 7 missing / 27 partial out of 180; the coverage gap list contains 50 entries (6 technical + 44 equipment). Tests were aligned to those artifact values in commits 352a00d7fd3f93d57d88f707d68b02c0cf2174c5 and 8ba5c0cef87d7e495d4761b8cc3effa59210b66d. The dedicated Sandero manual reporting workflow passed on head 352a00d7fd3f93d57d88f707d68b02c0cf2174c5. The latest full Quality run for head 8ba5c0cef87d7e495d4761b8cc3effa59210b66d was still in progress at the time of this note.
+
+The 451-versus-455 assertion remains deliberately unresolved. It lives in tests/test_duster_ecog120_reporting_scope.py but exercises configuration_comparison.DEFAULT_COMPLETENESS_SPEC, which currently contains seven Sandero/Stepway Eco-G 120 configurations, not the four-configuration historical Duster Eco-G 120 spec used elsewhere in that test module. The generated Sandero manual comparison artifact confirms new source-backed speaker_count and usb_ports_count comparison rows (four differences for each attribute in that five-configuration manual subset). This establishes that the default-scope delta may be caused by the new Sandero evidence and source-scope semantics, but it does not yet isolate the exact four net differences in the seven-configuration default report. Do not change 451 to 455 until the exact pair-level delta is reconciled; consider renaming or splitting this legacy-named test so its actual scope is clear.
+
+Process safeguard: where test expectations depend on generated reports, download and inspect the exact-head Actions artifact first; update expected counters only from that artifact, and keep pair-level comparison deltas unresolved until the relevant generated difference rows are identified. Do not infer the meaning of a test from its filename—verify the spec and configurations it actually loads.

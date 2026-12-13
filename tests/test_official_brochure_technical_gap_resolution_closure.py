@@ -69,6 +69,7 @@ class OfficialBrochureTechnicalGapResolutionClosureTests(unittest.TestCase):
             for row in rows(MASTER / "configuration_attribute_values.csv")
             if row["source_code"] in SOURCES
             and not 8970 <= int(row["id"]) <= 8984  # Later page-20 import, outside the July review.
+            and not 9054 <= int(row["id"]) <= 9065  # Later Sandero brochure import, outside the July review.
         ]
         cls.ranges = [
             row
