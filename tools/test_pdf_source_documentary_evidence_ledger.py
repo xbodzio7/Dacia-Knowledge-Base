@@ -25,6 +25,11 @@ class DocumentaryEvidenceLedgerTests(unittest.TestCase):
         self.ledger = {
             "version": 1,
             "kind": "pdf_source_documentary_evidence_ledger",
+            "scope": {
+                "basis": "no_standardized_page_receipt_source_codes",
+                "source_codes": ["source", "remote"],
+                "source_count": 2,
+            },
             "sources": [
                 {
                     "source_code": "source",
@@ -68,9 +73,15 @@ class DocumentaryEvidenceLedgerTests(unittest.TestCase):
         with self.assertRaisesRegex(DocumentaryLedgerError, "SHA-256 identity mismatch"):
             validate_ledger(self.ledger, self.source_csv, self.root)
 
-    def test_rejects_unregistered_or_omitted_sources(self):
+    def test_rejects_omitted_in_scope_source(self):
         self.ledger["sources"].pop()
-        with self.assertRaisesRegex(DocumentaryLedgerError, "omits registered PDF sources"):
+        with self.assertRaisesRegex(DocumentaryLedgerError, "do not match declared source scope"):
+            validate_ledger(self.ledger, self.source_csv, self.root)
+
+    def test_rejects_out_of_scope_source(self):
+        self.ledger["scope"]["source_codes"] = ["source"]
+        self.ledger["scope"]["source_count"] = 1
+        with self.assertRaisesRegex(DocumentaryLedgerError, "out_of_scope"):
             validate_ledger(self.ledger, self.source_csv, self.root)
 
     def test_rejects_missing_evidence_artifact(self):
