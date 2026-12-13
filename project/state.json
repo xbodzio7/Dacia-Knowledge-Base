@@ -133,11 +133,11 @@
     "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json"
   },
   "next_package": {
-    "package_id": "source_evidence_ledger_integrity_foundation_20261213_001",
-    "kind": "evidence_integrity_foundation",
-    "name": "Shared Source Evidence Ledger and Import Reconciliation Contract",
+    "package_id": "pdf_source_page_reuse_guard_20261213_001",
+    "kind": "reliability_guard",
+    "name": "PDF Source-Page Extraction Reuse Guard",
     "status": "planned",
-    "goal": "Create a reusable, schema-validated source evidence ledger binding each accepted fact to exact source identity, page, configuration, attribute, value, import specification and resulting master-data row; enforce one-to-one accepted-evidence/import-row reconciliation and prevent unsupported or duplicate imports."
+    "goal": "Extend repeat-prevention across repository PDF analysis workflows by matching immutable source SHA-256 and physical page ranges against existing durable extraction evidence, requiring a documented refresh reason for justified repeats, and enforcing candidate review membership without creating a parallel evidence ledger."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -214,8 +214,8 @@
     "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
     "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
   },
-  "next_package_selection": "Shared Source Evidence Ledger and Import Reconciliation Contract",
-  "rationale": "Selected as the next bounded reliability package because the recent Sandero import and earlier reliability work exposed the need for a reusable, machine-validated chain from accepted source evidence through declarative import rows to canonical master-data records. This is a tooling/quality foundation, not a new vehicle-data import; source-backed data work resumes after the contract is in place.",
+  "next_package_selection": "PDF Source-Page Extraction Reuse Guard",
+  "rationale": "PR #1053 merged the accepted-evidence/import-row reconciliation contract, and PR #1054 removed unconditional Stepway full-PDF re-analysis after unrelated main pushes. The next bounded reliability package extends the no-repeat rule to the reusable PDF analysis workflow using the existing canonical candidate ledger. Initial coverage is five official brochures/114 pages; broader cennik/source families, candidate disposition membership and durable run-manifest evidence remain explicit follow-up scope. Resume source/data completion after these safeguards are validated.",
   "package_replanning": {
     "from_package_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
     "to_package_id": "sandero_brochure_gap_closure_20261212_001",
