@@ -35,10 +35,16 @@ jobs:
         run: python tools/dkb_autonomous_engine_contract.py --check
 
       - name: Publish the canonical next-task plan
-        run: python tools/dkb_autonomous_engine_planner.py --format markdown >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
+        run: |
+          set -o pipefail
+          python tools/dkb_autonomous_engine_planner.py --format markdown | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Execute the allowlisted canonical DKB task
-        run: python tools/dkb_autonomous_engine_executor.py --format markdown >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
+        run: |
+          set -o pipefail
+          python tools/dkb_autonomous_engine_executor.py --format markdown | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Discover open same-repository PRs and dispatch only missing gates
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
