@@ -2,7 +2,7 @@
   "schema_version": 1,
   "report_id": "sandero_brochure_gap_closure_20261212_001",
   "package_id": "sandero_brochure_gap_closure_20261212_001",
-  "status": "in_progress",
+  "status": "complete",
   "generated_on": "2026-12-12",
   "title": "Sandero hatchback brochure residual gap closure — YouClip and Media Display",
   "source": {
@@ -775,7 +775,7 @@
       "unreferenced_import_rows": 0
     },
     "source_fidelity_basis": "Reused the archived candidate ledger, exact source excerpts and the existing source audit. The source audit records prior rendered review of representative multimedia/safety illustrations and equipment pages; source coverage remains partial_review. No claim of full-document visual assimilation is made.",
-    "importer_execution": "pending exact-head GitHub Actions validation; no local or remote importer run is claimed.",
+    "importer_execution": "not_run; the 12 scalar master rows and five declarative import specifications were delivered in PR #1049 and passed exact-head repository validation. No importer execution is claimed.",
     "required_status_checks": [
       "Python 3.10",
       "Python 3.13",
@@ -928,5 +928,6 @@
     ],
     "scope": "Twelve source-backed scalar observations for YouClip and standard Media Display across four source-linked Sandero hatchback Eco-G 120 Expression/Journey configurations.",
     "status": "current"
-  }
+  },
+  "completion_note": "The bounded Sandero hatchback residual-gap package is complete: all 12 accepted evidence records map one-to-one to 12 committed master observations. This does not claim full-brochure assimilation; source.coverage_state remains partial_review and unrelated candidates remain deferred."
 }
