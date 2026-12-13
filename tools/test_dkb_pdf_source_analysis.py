@@ -12,6 +12,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.dkb_pdf_source_analysis import analyze_pages
+from tools.pdf_extraction_reuse_guard import ReuseGuardError, inspect_reuse
 
 
 class PdfAnalysisRunner:
@@ -187,6 +188,52 @@ class PdfSourceAnalysisTests(unittest.TestCase):
         self.assertIn("refresh_reason:", workflow)
         self.assertIn("required: true", workflow)
         self.assertIn('"refresh_reason": os.environ.get("REFRESH_REASON") or None', workflow)
+
+
+class PdfExtractionReuseGuardTests(unittest.TestCase):
+    def setUp(self):
+        self.digest = "a" * 64
+        self.ledger = {
+            "sources": [
+                {
+                    "source_code": "src_test_brochure",
+                    "source_sha256": self.digest,
+                    "declared_pages": 4,
+                }
+            ],
+            "candidates": [
+                {"source_code": "src_test_brochure", "source_sha256": self.digest, "page": page}
+                for page in (1, 2, 3, 4)
+            ],
+        }
+
+    def test_blocks_pages_already_extracted_for_same_source_hash(self):
+        result = inspect_reuse(self.ledger, self.digest, 2, 3)
+        self.assertEqual(result["decision"], "block")
+        self.assertEqual(result["overlap_pages"], [2, 3])
+
+    def test_allows_a_different_source_revision(self):
+        result = inspect_reuse(self.ledger, "b" * 64, 1, 2)
+        self.assertEqual(result["decision"], "allow")
+        self.assertEqual(result["overlap_pages"], [])
+
+    def test_allows_non_overlapping_pages_of_registered_source(self):
+        result = inspect_reuse(self.ledger, self.digest, 1, 2)
+        self.assertEqual(result["decision"], "block")
+        self.assertEqual(result["overlap_pages"], [1, 2])
+
+    def test_allows_duplicate_page_only_with_specific_refresh_reason(self):
+        result = inspect_reuse(
+            self.ledger, self.digest, 2, 3,
+            "OCR output was incomplete and requires a documented refresh",
+        )
+        self.assertEqual(result["decision"], "allow_with_documented_refresh")
+
+    def test_rejects_malformed_hash_and_out_of_range_pages(self):
+        with self.assertRaises(ReuseGuardError):
+            inspect_reuse(self.ledger, "not-a-hash", 1, 1)
+        with self.assertRaises(ReuseGuardError):
+            inspect_reuse(self.ledger, self.digest, 4, 5)
 
 
 if __name__ == "__main__":
