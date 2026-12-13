@@ -2,7 +2,7 @@ name: DKB Autonomous Engine — GitHub Automation
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "7,17,27,37,47,57 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -98,6 +98,15 @@ jobs:
 
             core.summary
               .addHeading("DKB Autonomous Engine — dispatch report")
+              .addTable([
+                [{data: "Field", header: true}, {data: "Value", header: true}],
+                ["Trigger", context.eventName],
+                ["Schedule", context.payload.schedule || "not scheduled"],
+                ["Ref", context.ref],
+                ["Commit", context.sha],
+                ["Run", `[${context.runId}](https://github.com/${owner}/${repo}/actions/runs/${context.runId})`],
+                ["Open PRs scanned", String(pullRequests.length)]
+              ])
               .addRaw(summary.length ? summary.join("\n\n") : "No eligible open same-repository PRs.")
               .addRaw("\n\nThis phase dispatches only missing Quality and Repository Baselines runs. It does not retry failed runs, modify branches, change protection, or merge PRs.")
               .write();
