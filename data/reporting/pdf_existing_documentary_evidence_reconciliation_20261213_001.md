@@ -48,29 +48,20 @@ No page is declared unprocessed based on absence from the candidate ledger. No p
 
 ## Source identity and alias exceptions
 
-The seven tracked PDFs without a direct `sources.csv:file_path` match are:
+The seven paths reported as unregistered by the baseline audit have now been compared against the recursive Git tree at baseline commit `6dde173c50af89c60c8f339d18d67bf8aeaec5b4`. Identical Git blob object IDs prove byte-for-byte identity within the repository (same Git blob, not merely similar filenames):
 
-1. `PDF/Cenniki/DACIA BIGSTER cennik MY26 20261001.pdf`
-2. `PDF/Cenniki/DACIA DUSTER cennik MY26 20260901.pdf`
-3. `PDF/Cenniki/DACIA JOGGER cennik MY26 20261001.pdf`
-4. `PDF/Cenniki/DACIA SANDERO cennik MY26 20261102.pdf`
-5. `owner_supplied/2026-09-01/46301fd879.pdf`
-6. `owner_supplied/2026-10-01/691228b661.pdf`
-7. `owner_supplied/2026-11-02/f07ca0a87f.pdf`
-
-Candidate relationships, **not yet accepted as identity matches**:
-
-| Tracked path | Likely source relationship | Required proof |
+| Alias paths | Git blob object ID | Result |
 |---|---|---|
-| Bigster 2026-10-01 under `PDF/Cenniki/` | Existing source is registered at `owner_supplied/2026-10-01/d477c604e8.pdf` | Compute both file hashes and compare to registered SHA-256 `0964b3a3…`. |
-| Duster 2026-09-01 under `PDF/Cenniki/` | Existing source record uses the official URL; owner-supplied alias is `owner_supplied/2026-09-01/46301fd879.pdf` | Compare both tracked file hashes to registered SHA-256 `d2240bf2…`. |
-| Jogger 2026-10-01 under `PDF/Cenniki/` | Existing source is registered at `owner_supplied/2026-10-01/f5cdbd7878.pdf` | Compare both tracked file hashes to registered SHA-256 `12e536c1…`. |
-| Sandero 2026-11-02 under `PDF/Cenniki/` | Existing source is registered at `owner_supplied/2026-11-02/3b4618d7da.pdf` | Compare both tracked file hashes to registered SHA-256 `8ee10aaf…`. |
-| Duster owner-supplied 2026-11-02 | Likely alias of registered `PDF/Cenniki/DACIA DUSTER cennik MY26 20261102.pdf` | Compare file hash with registered SHA-256 `dd6c65d0…`. |
-| Sandero owner-supplied 2026-10-01 | Likely alias of registered `PDF/Cenniki/DACIA SANDERO cennik MY26 20261001.pdf` | Compare file hash with registered SHA-256 `c980c55e…`. |
-| Duster owner-supplied 2026-09-01 | May be same source bytes as the official URL registered in `sources.csv` | Compare file hash with registered SHA-256 `d2240bf2…`. |
+| `PDF/Cenniki/DACIA BIGSTER cennik MY26 20261001.pdf` and `owner_supplied/2026-10-01/d477c604e8.pdf` | `fbdd72191b02db3cbd741d17d7c92e6d6d7ec28c` | Exact duplicate bytes; existing Bigster 2026-10-01 source. |
+| `PDF/Cenniki/DACIA DUSTER cennik MY26 20260901.pdf` and `owner_supplied/2026-09-01/46301fd879.pdf` | `ed4e5b99f695099526c1f015929c71048aa21b8a` | Exact duplicate bytes; existing Duster 2026-09-01 source. |
+| `PDF/Cenniki/DACIA JOGGER cennik MY26 20261001.pdf` and `owner_supplied/2026-10-01/f5cdbd7878.pdf` | `1de5422e6c2ea211f0c6afd17f4e7b2130616b59` | Exact duplicate bytes; existing Jogger 2026-10-01 source. |
+| `PDF/Cenniki/DACIA SANDERO cennik MY26 20261102.pdf` and `owner_supplied/2026-11-02/3b4618d7da.pdf` | `193f0bb418de1ddcdb2f5f26a4a9c73bdf3bf5b6` | Exact duplicate bytes; existing Sandero/Stepway 2026-11-02 source. |
+| `PDF/Cenniki/DACIA SANDERO cennik MY26 20261001.pdf` and `owner_supplied/2026-10-01/691228b661.pdf` | `edd89a0c1439f42c8ba9bcc49179cc65371786d6` | Exact duplicate bytes; existing Sandero/Stepway 2026-10-01 source. |
+| `PDF/Cenniki/DACIA DUSTER cennik MY26 20261102.pdf` and `owner_supplied/2026-11-02/f07ca0a87f.pdf` | `01a33dd3ffaef294838a4953960107a14e41511b` | Exact duplicate bytes; existing Duster 2026-11-02 source. |
 
-Do not delete or rename any file until byte identity is proven. The source registry currently contains two Duster records with remote `file_path` values: 2026-09-01 and 2026-10-01. The 2026-09-01 record has a valid registered SHA-256; the 2026-10-01 record does not.
+The six duplicate pairs account for all seven paths reported by the baseline audit: the Duster 2026-09-01 record is registered by remote URL, so both local aliases appear unmatched; the other five pairs each have one canonical registered path. The alias exception is therefore explained without adding any source record. No file was deleted or renamed.
+
+The source registry still has two Duster records whose `file_path` is an official remote URL: 2026-09-01 and 2026-10-01. The 2026-09-01 record has a valid SHA-256 and two exact local aliases above. The 2026-10-01 record has no SHA-256 and no archived PDF alias identified in the tracked tree.
 
 ## Missing Duster SHA-256
 
@@ -80,7 +71,7 @@ Do not delete or rename any file until byte identity is proven. The source regis
 
 1. Inspect the 25 source-specific reports/import specifications and extract their declared physical pages into a source-to-page matrix. Keep page-level review claims separate from machine-verifiable operation receipts.
 2. Reuse the Spring MY25 six-page review inventory and Jogger MY26 nine-page text-hash capture as existing page work. Determine whether a canonical receipt can reference these artifacts without repeating extraction; render hashes are not present in the cited outputs.
-3. Verify all seven path relationships using repository blob bytes / SHA-256, not filenames. If exact bytes cannot be retrieved through the GitHub connector, record the limitation and do not assert equivalence.
+3. Alias reconciliation is now complete for all seven unmatched tracked paths: six exact duplicate pairs were proven by identical Git blob object IDs. Preserve all files; do not create new source rows or duplicate archives.
 4. Recover the exact 2026-10-01 Duster PDF bytes before resolving its missing SHA-256. If unavailable, retain the explicit unresolved status.
 5. Design the durable operation receipt as an extension of the existing canonical evidence architecture. Required identity: source code + source SHA-256 + physical page + operation type + output digest. Include explicit empty/no-candidate outcomes. Do not equate candidate inventory or narrative report claims with semantic review.
 6. Add tests for source identity, duplicate receipts, page bounds, empty outcomes, deterministic output digests and no-repeat behavior before broadening the guard.
@@ -90,6 +81,6 @@ Do not delete or rename any file until byte identity is proven. The source regis
 - All 25 source codes were cross-referenced to existing repository artifacts in this first mapping pass.
 - Follow-up inspection confirmed explicit page-by-page review claims for three Sandero Stepway 2026-06-26 sources, a six-page Spring MY25 page inventory, and a nine-page Jogger MY26 page-text-hash capture. These are differentiated as review claims / inventories rather than overstated as complete standardized receipts.
 - This is a documentary cross-reference only; it does **not** certify that every listed source has a complete page receipt.
-- The seven path relationships remain hypotheses pending exact byte-hash comparison.
+- All seven unmatched tracked paths are explained by six byte-identical alias pairs, proven by identical Git blob object IDs in the baseline Git tree.
 - The Duster 2026-10-01 SHA-256 remains unresolved.
 - No PDF was re-extracted, no source record was added, and no existing master-data observation was changed during this pass.
