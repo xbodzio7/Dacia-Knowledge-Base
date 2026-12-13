@@ -717,6 +717,7 @@ def verify_non_import_boundaries() -> None:
             row for row in scalar
             if row.get("attribute_code") in approved_attributes
             and not 8970 <= int(row.get("id", "0")) <= 8984  # Later page-20 import, outside the July review.
+            and not 9054 <= int(row.get("id", "0")) <= 9065  # Later Sandero brochure import, outside the July review.
         ]
     if dimensions:
         approved = [row for row in dimensions if 2568 <= int(row["id"]) <= 2949]
