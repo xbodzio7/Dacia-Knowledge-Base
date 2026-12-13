@@ -3,7 +3,7 @@
 Report ID: duster_mini_speaker_count_import_20261211_001
 Generated: 2026-12-12T00:41:00+01:00
 Analysed commit: 29ab6f46d1286fb732b66c5cefdfa4c431b1e09a
-Status: current
+Status: needs_review
 Scope: Duster Mini 4×4 multimedia observations and availability from printed brochure pages 15–17 across six configurations.
 
 ## Package identity
@@ -68,3 +68,8 @@ Both existing Duster 4×4 price-list scopes include `speaker_count` and `infotai
 - Focused tests cover all twelve scalar observations and seven availability records.
 - Report metadata pins exact input Git blob SHA and SHA-256 values.
 - Generated baseline counters are intentionally not hand-edited. Run Baseline Repair from `main` with `pr_number=1043`; merge only after all six required checks pass on the final exact head and the branch is zero commits behind `main`.
+
+
+## Impact revalidation deferral
+
+The shared master scalar CSV changed in PR #1049. The twelve appended observations are exclusively Sandero hatchback and do not overlap this Duster report's configurations, but the repository-wide analytical impact gate requires paired report revalidation. Deferred pending a dedicated impact review; do not treat this report as current.
