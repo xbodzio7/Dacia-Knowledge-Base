@@ -758,7 +758,7 @@ Every handoff prompt must state:
 4. the exact in-scope and out-of-scope files or operations;
 5. accepted owner decisions and unresolved questions, without inventing answers;
 6. required tests, validators, generators and acceptance criteria;
-7. safety boundaries: no direct push to protected `main`, no branch-protection changes, no automatic PR merge, and no data import, workflow dispatch or other separately gated mutation unless explicitly authorized;
+7. safety boundaries: no direct push to protected `main`, no branch-protection changes, merge a PR automatically only after all six required checks pass on the exact final head, the branch is up to date with `main` and GitHub reports it mergeable; no data import, workflow dispatch or other separately gated mutation unless explicitly authorized;
 8. the required final execution-report format.
 
 Before editing, Codex must inspect the actual repository/workspace identity, branch, HEAD SHA and working-tree state. A Codex workspace is not automatically synchronized with GitHub and is not itself the source of truth. Never assume that a local or hosted workspace is current, clean or identical to remote `main`; preserve unrelated existing changes and stop if the target state cannot be established safely.
@@ -783,7 +783,7 @@ The Project Owner can return this report and the relevant GitHub links to the ex
 
 The Project Owner does not need to decide which environment is technically preferable. ChatGPT should state one of two clear instructions: continue here in ChatGPT, or switch to Codex and use the prepared prompt. Explain any required user action plainly.
 
-A generic `kontynuuj` authorizes progress only within the already approved project scope. It does not authorize a PR merge, a data-import/apply operation, a workflow dispatch that performs a separately gated action, a branch-protection change, or an irreversible operation. Existing six required `main` checks, exact-head validation and explicit owner merge approval remain mandatory.
+A generic `kontynuuj` authorizes progress within the already approved project scope. It authorizes automatic PR merge once all six required `main` checks pass on the exact final PR head, the branch is zero commits behind current `main`, and GitHub reports clean mergeability. It does not authorize data-import/apply operations, separately gated workflow dispatches, branch-protection changes, or other irreversible operations. Never bypass a failed, pending, stale or missing required check; never change branch protection.
 
 GitHub remains the canonical publication and review surface. Codex work is not considered delivered to the project until its branch/commit/PR state is verified on GitHub. Never claim that a local or ephemeral result has been published, merged or validated remotely without evidence.
 
