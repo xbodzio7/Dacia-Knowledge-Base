@@ -1,9 +1,11 @@
 # Existing documentary evidence reconciliation — 2026-12-13
 
 **Package:** `pdf_existing_documentary_evidence_reconciliation_20261213_001`  
-**Status:** in progress — source-to-document mapping pass 1  
+**Status:** in progress — source-to-document mapping pass 2  
 **Baseline:** `main` at `6dde173c50af89c60c8f339d18d67bf8aeaec5b4`  
 **Input audit:** `data/reporting/pdf_source_page_coverage_audit_20261213.json`
+
+**Latest reconciliation merge:** PR #1059 was squash-merged as `53992338bff48e827155a536401ade710d6f3ae7` after all six required checks passed on exact head `0e7d6cb485dd89171f84e4d46ff85c2f37fb489e`. This pass extends the existing index; it does not repeat extraction or change master data.
 
 ## Purpose and evidence rules
 
@@ -15,6 +17,18 @@ The baseline audit identifies 25 registered configuration PDFs that are absent f
 - **Unresolved identity** — path aliases or source bytes still require exact SHA-256 comparison.
 
 No page is declared unprocessed based on absence from the candidate ledger. No page receipt is synthesized from narrative prose. No source row or PDF is duplicated by this report.
+
+## Pass 2 — exact physical-page references recovered from existing import contracts
+
+The following page references were recovered from existing source-specific declarative specs/importers. They identify pages actually cited by prior work; they do **not** claim complete-document review, page rendering, per-page hashes, or standardized operation receipts.
+
+| Source code | Physical pages | Existing evidence | Interpretation |
+|---|---:|---|---|
+| `src_pl_duster_price_my26_20260703` | 5, 6 | `data/reporting/duster_ecog120_automatic_gap_evidence.spec`; two page-6 cargo value specs; `tools/import_duster_ecog120_automatic_cargo_20260725.py` | Page 5 is a bounded gap-disposition reference; page 6 is tied to imported ISO 3832 cargo observations. |
+| `src_pl_jogger_price_my26_20261001` | 3, 4 | `data/imports/jogger_commercial_item_configurations_20261001.csv` | The explicit `source_page` column maps commercial matrix rows to printed pages 3 and 4. |
+| `src_pl_bigster_price_my26_20260703` | 4, 5, 6, 7 | `data/imports/bigster_equipment_availability_20260703.csv`; `tools/import_bigster_technical_specifications.py` | Equipment rows cite pages 4/5; the technical importer validates page-6 scalar/range evidence and page-7 dimension text. |
+
+The machine-readable ledger records these separately under `source_page_references`. It intentionally leaves `declared_reviewed_pages` unchanged for these entries: isolated import-page references must not be promoted into claims that all pages were reviewed.
 
 ## Mapping of the 25 sources
 
