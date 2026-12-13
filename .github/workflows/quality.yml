@@ -130,6 +130,11 @@ jobs:
       - name: Run repository data package preflight
         run: python tools/dkb.py package-preflight
 
+      - name: Validate documentary PDF evidence ledger and regression tests
+        run: |
+          python tools/dkb.py pdf-source-documentary-evidence-ledger
+          python -m unittest -q tools.test_pdf_source_documentary_evidence_ledger
+
       - name: Regenerate reviewed configuration-gap plan before validation
         run: |
           plan_output="${RUNNER_TEMP}/configuration-gap-resolution-plan"
