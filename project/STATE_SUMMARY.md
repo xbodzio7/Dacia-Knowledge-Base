@@ -42,9 +42,9 @@ Use the already registered and hash-verified 21-page Sandero brochure to add exa
 
 ## Next package
 
-**Shared Source Evidence Ledger and Import Reconciliation Contract** — `planned`
+**PDF Source-Page Extraction Reuse Guard** — `planned`
 
-Create a reusable, schema-validated source evidence ledger binding each accepted fact to exact source identity, page, configuration, attribute, value, import specification and resulting master-data row; enforce one-to-one accepted-evidence/import-row reconciliation and prevent unsupported or duplicate imports.
+Extend repeat-prevention across repository PDF analysis workflows by matching immutable source SHA-256 and physical page ranges against existing durable extraction evidence, requiring a documented refresh reason for justified repeats, and enforcing candidate review membership without creating a parallel evidence ledger. Initial coverage is five official brochures/114 pages; broader cennik/source families and durable run-manifest evidence remain follow-up scope.
 
 ## Autonomy
 
