@@ -36,15 +36,15 @@
 
 ## Current package
 
-**Sandero Official Brochure Residual Gap Closure** — `complete`
+**Registered PDF Source Page Receipt Coverage Audit** — `complete`
 
-Use the already registered and hash-verified 21-page Sandero brochure to add exact missing observations for source-linked Eco-G 120 Expression/Journey configurations. Target pages 7, 13, 14 and 18; preserve optional-package boundaries and avoid repeating previously reviewed cennik/configurator pages.
+Reconcile registered PDF sources against existing durable page-level extraction and review evidence without reprocessing completed pages; establish a read-only coverage audit and regression-tested source identity/page integrity checks.
 
 ## Next package
 
-**Registered PDF Source Page Receipt Coverage Audit** — `active`
+**Reconcile Existing Documentary Evidence for Remaining PDF Sources** — `active`
 
-Reconcile every registered PDF source against existing durable page-level extraction and review evidence without reprocessing completed pages; then extend the no-repeat guard with durable operation receipts, candidate disposition membership and source identity validation across all PDF families.
+Map the 25 registered configuration PDFs without standardized page receipts to their existing documentary audits, source-gap reviews, extraction outputs, and exact physical-page evidence; distinguish source-level audit claims from durable page receipts; resolve the missing Duster source SHA-256, remote source paths, and seven tracked PDF path aliases without re-extracting completed pages or duplicating source records.
 
 ## Autonomy
 
