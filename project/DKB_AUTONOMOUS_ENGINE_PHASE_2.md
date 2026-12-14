@@ -141,5 +141,5 @@ The 2026-11-26 brochure readiness report's Stepway recommendation is stale. The 
 ## Sandero brochure render-only capability — 2026-12-14
 
 - Historical PR #752 audit identifies p.16 (engine table), p.17-18 (equipment matrices) and p.19 (dimension drawing) as previously visually inspected. Multimedia/safety visual review is not page-disambiguated; p.8-10 are conservatively excluded from new operations.
-- A dedicated fixed-source render-only workflow and tested helper are under development. The allowlist is one Sandero brochure package and exact archived PDF SHA/page count; fixed page scope is 1-7, 11-15, 20-21. It records per-page image SHA-256 and renderer/runtime provenance; it performs no text extraction or OCR.
+- A dedicated fixed-source render-only workflow and tested helper are under development. The allowlist is one Sandero brochure package and exact archived PDF SHA/page count; fixed page scope is 1-7, 11-15, 20-21 (14 pages). It records per-page image SHA-256 and renderer/runtime provenance; it performs no text extraction or OCR.
 - The workflow is not yet merged or dispatched. AE still has no executor/dispatcher for this brochure package. Do not describe the package as executed until the workflow artifact has been retained and reviewed.
