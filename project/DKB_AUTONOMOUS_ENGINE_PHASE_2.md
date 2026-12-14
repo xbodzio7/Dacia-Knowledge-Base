@@ -126,3 +126,5 @@ The 2026-11-26 brochure readiness report's Stepway recommendation is stale. The 
 - Remaining capability boundary: AE still does not author source analyses/import packages. The next capability increment should be a narrowly allowlisted, provenance-checked PDF page-render adapter that reuses existing text/candidate evidence and emits retained page-operation receipts; do not broaden to arbitrary paths, shell commands or unrestricted browser automation.
 
 - The same PR also narrows each affected workflow's `.github/workflows/**` positive filter to its own workflow file. Shared `.github/actions/**` remains watched. This avoids cross-trigger fan-out when a single unrelated workflow is edited.
+
+- The AE safety-contract checker now verifies all 14 path-filter contracts: each workflow watches its own workflow file, retains shared-action/data/test/source/tool triggers, excludes AE-only scripts from the broad tool glob, and preserves manual dispatch. This prevents accidental removal or misordering of the negative path guard.
