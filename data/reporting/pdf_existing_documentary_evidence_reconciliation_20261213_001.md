@@ -201,3 +201,18 @@ The existing official source slice and fixed catalogue-completion importer suppo
 These references document existing source-bound imports only. They do not claim that all pages of the seven-page PDF were reviewed, do not add a page-7 review claim, and do not create page-operation receipts or page hashes. The source's registered SHA-256 remains `5af2dbaf268480ec1e7e6d6e35fd2037b6fba3fb79972026e4f68c08055ba783`. No PDF was downloaded, rendered, re-extracted or re-reviewed; no master data, source registry rows, source binaries or branch protections were changed.
 
 The ledger now contains 14 of the 25 scoped sources with explicit page references, comprising 38 reference records. The one unresolved source SHA-256 remains the Duster MY26 2026-10-01 price list.
+
+
+## Pass 9 — Sandero Expression and Journey MY26 2026-06-26 imported-observation pages (2026-12-14)
+
+Three exact page references were recovered from existing structured source-gap reviews, the fixed residual-source-closure importer and its package record.
+
+| Source | Printed page | Existing imported evidence | Evidence class |
+|---|---:|---|---|
+| `src_pl_sandero_expression_ecog120_mt_20260626` | 2 | `wheel_finish = stalowe`, section `Felgi` | `imported_observation_page` |
+| `src_pl_sandero_journey_ecog120_mt_20260626` | 2 | `wheel_finish = aluminiowe`, section `Felgi` | `imported_observation_page` |
+| `src_pl_sandero_journey_ecog120_mt_20260626` | 4 | `parking_assist_system = standard`, section `Komfort` | `imported_observation_page` |
+
+The exact `source_page` values are present in both the structured source-gap review JSON and the fixed importer's `SPEC_ROWS`; the package record independently states the same page-to-observation mapping. These three records describe only already-imported observations. They do not claim a full page inventory, create page-operation receipts or add page hashes. Existing source SHA-256 values remain unchanged. No PDF was downloaded, rendered, re-extracted or re-reviewed; no master data, source registry rows, source binaries or branch protections were changed.
+
+The ledger now contains 16 of the 25 scoped sources with explicit page references, comprising 41 reference records. The Duster MY26 2026-10-01 price list remains the sole source without SHA-256.
