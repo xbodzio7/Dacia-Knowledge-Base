@@ -70,6 +70,12 @@ jobs:
             const expectedPath = "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf";
             const workflowId = "sandero-brochure-render-only.yml";
 
+            const initialReceipt = "data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json";
+            if (fs.existsSync(initialReceipt)) {
+              core.info("The initial 14-page render already has a durable verification receipt; no rerender.");
+              return;
+            }
+
             if (!pkg || pkg.package_id !== packageId ||
                 !["planned", "active"].includes(pkg.status) ||
                 pkg.source_sha256 !== expectedSha ||
