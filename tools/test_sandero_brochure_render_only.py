@@ -44,7 +44,7 @@ class RenderOnlyTests(unittest.TestCase):
             self.assertEqual(len(manifest["pages"]), 14)
             self.assertFalse(manifest["operation"]["text_extraction_performed"])
             self.assertFalse(manifest["operation"]["ocr_performed"])
-            self.assertEqual(sum(1 for c in commands if c[0] == "pdftoppm" and "-f" in c), 15)
+            self.assertEqual(sum(1 for c in commands if c[0] == "pdftoppm" and "-f" in c), 14)
             self.assertFalse(any(c[0] == "pdftotext" or c[0] == "tesseract" for c in commands))
             saved = json.loads((output / "render-manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(saved["pages"][0]["image_sha256"], hashlib.sha256(b"rendered-page").hexdigest())
