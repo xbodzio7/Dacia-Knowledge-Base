@@ -8,7 +8,7 @@
 - Pages: 21
 - SHA-256: adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97
 - Canonical source: PDF/Broszury/DACIA SANDERO broszura 20260202.pdf
-- Audit status: partial_review — the complete text surface was reviewed, but the PDF screenshot service did not provide rendered images for every page. Therefore the source is not promoted to fully_assimilated under SOURCE_ASSIMILATION_STANDARD.
+- Audit status: **fully_assimilated_with_deferrals** — all 21 physical pages have visual-review coverage, all material source facts are classified against repository evidence, and named context-dependent facts remain explicitly deferred. The exact archived PDF identity is unchanged.
 
 ## Page inventory
 
@@ -78,14 +78,36 @@ Already represented in master data or stronger configuration-specific sources in
 - Gear-specific elasticity values on page 16 remain documentary evidence unless a matching canonical attribute/context exists.
 - Accessory products on page 15 remain outside the factory configuration equipment relation.
 
-## Visual review boundary
+## Visual review coverage and retained evidence
 
-Rendered inspection succeeded for representative content-heavy pages including the engine table, equipment pages, multimedia/safety illustrations and the dimension drawing. The web PDF screenshot endpoint repeatedly returned cache-miss errors for other pages. Because the project standard requires rendered inspection of every page before fully_assimilated, this source remains partial_review and is not falsely marked complete.
+All 21 physical pages now have a documented visual-review basis. The page numbering below is the physical PDF page index, not a footer/printed page label.
 
-## Result
+| Physical PDF pages | Coverage basis | Retained evidence / disposition |
+|---|---|---|
+| 1–7 | Newly rendered and visually inspected | Initial render receipt; exact page PNG hashes are retained in `data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json`. |
+| 8–10 | Newly rendered and visually inspected | Residual render receipt and page-to-master reconciliation in `data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json` and `data/reporting/sandero_brochure_pages_8_10_source_to_master_reconciliation_20261214_001.json`. Physical page 8 covers YouClip/cabin visuals; page 9 multimedia systems; page 10 driver-assistance/safety illustrations. |
+| 11–15 | Newly rendered and visually inspected | Initial render receipt; exact page PNG hashes retained in the initial render verification receipt. |
+| 16–19 | Historical visual review, reused without repetition | Historical PR #752 source audit records physical p.16 engine/technical data table, pp.17–18 equipment tables and p.19 dimensions diagram. These pages were not rerendered. Existing technical contradictions, equipment decisions and dimension/capacity deferrals remain in force. |
+| 20–21 | Newly rendered and visually inspected | Initial render receipt; exact page PNG hashes retained in the initial render verification receipt. |
 
-No master-data mutation is justified by this audit alone. Existing configuration-specific values remain authoritative where stronger evidence exists. The remaining work is bounded to:
-1. complete rendered-page review;
-2. decide whether a dedicated under-floor storage attribute is warranted;
-3. reconcile remaining brochure-only technical claims against configuration PDFs/current price lists;
-4. then promote the source to fully_assimilated_with_deferrals if all pages are classified.
+The initial render workflow was bound to the archived source SHA-256 `adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97` and rendered exactly physical pages 1–7, 11–15 and 20–21. The residual workflow rendered only physical pages 8–10 from the same immutable source. Both artifacts were independently verified for archive/manifest identity, exact page inventory, PNG signatures and page-level hashes/sizes. Neither workflow performed text extraction or OCR. Historical pages 16–19 were reused from the prior visual-review record; no already-reviewed page was repeated.
+
+The residual reconciliation confirms:
+- physical p.8: standard three-point YouClip count is already represented by observations 9054–9057; accessory-only headrest mounts are excluded;
+- physical p.9: Media Display base configuration is already represented by observations 9058–9065; optional Media Nav Live six-speaker equipment is not treated as standard;
+- physical p.10: ADAS claims are already represented by stronger dated official MY26 equipment evidence for the exact four linked Sandero Eco-G 120 Expression/Journey configurations.
+
+## Result and explicit deferrals
+
+The source has complete visual-review coverage and its material facts are classified. No additional master-data mutation is justified. Existing configuration-specific values remain authoritative where stronger evidence exists.
+
+The following source-explicit facts remain deliberately deferred, not silently discarded:
+1. Under-floor compartment volume = 78 l: no dedicated attribute currently preserves this separate compartment context, and the brochure does not establish a configuration-specific applicability boundary.
+2. Gear-specific elasticity values on the technical page: retain as documentary evidence until a matching canonical attribute/context exists.
+3. Accessory products: remain outside the factory-configuration equipment relation.
+4. Optional Media Nav Live six-speaker package: do not normalize as standard Media Display equipment.
+5. TCe 100 power, Eco-G 120 gearbox wording, width semantics and country-dependent WLTP placeholders retain the source-aware contradiction/qualification rules above; stronger dated Polish sources govern where applicable.
+
+The page 8–10 reconciliation report records zero new observations, availability rows, source links, attributes or import specifications. Existing observations 9054–9065, five import specifications, page 17 reconciliation and page 18/19 dispositions were not reopened or duplicated.
+
+Under `SOURCE_ASSIMILATION_STANDARD.md`, the source is therefore classified as **fully_assimilated_with_deferrals**. The retained visual artifacts and historical page-review evidence together cover all 21 physical pages; all named deferrals preserve their context and next verification boundary.
