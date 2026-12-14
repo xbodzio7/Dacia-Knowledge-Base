@@ -2243,3 +2243,12 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 
 - The transition validator found that the Stepway reconciliation report also contains downstream Sandero hatchback scope declarations, so conservative model-token matching correctly requires an explicit resolution. Added a resolution stating that Stepway observations IDs 9000-9014 and Stepway configuration/page decisions are excluded; shared slot declarations are context only and no Stepway evidence is transferred.
 - The selected package remains limited to the separate Sandero hatchback PDF and four exact Expression/Journey configurations. Re-run all six required checks on the latest head.
+
+
+## AE queue guard and CI-efficiency checkpoint — 2026-12-14
+
+- PR #1083 was squash-merged as `68c13a2fd0f7cc1b2ac2f40a8d9690f30962d6b1` after all six required checks passed on exact head `3650520e4fab85bdfe1540e2f4ae568748f6854e`; base was current at `fbbd970690b4fffc7458c2d9c8db3e19466aa309`, mergeability clean.
+- The fix separates a valid `planned` queue item from an executable task: planner status is `queued_for_activation` with exit code 0, while executor remains fail-closed and skips non-allowlisted packages. Regression contract covers queued, active, missing-artifact, empty-queue and completed states.
+- CI cost audit: PR #1083 changed only AE scripts/docs but triggered 14 unrelated reporting/export/release workflows because each included broad `tools/**` path matching. PR #1084 adds a negative path pattern `!tools/dkb_autonomous_engine_*.py` to those 14 non-required workflows. Real data, source, test, other tool and workflow changes remain included. The six required checks and Quality/Repository Baselines definitions are unchanged.
+- PR #1084 is open; validate all six required checks on its exact final head before merging. Its own workflow-file changes still legitimately trigger the affected report workflows; the expected savings apply to future AE-only changes.
+- The next source package remains Sandero brochure visual evidence. Existing text inventory and page-specific semantic reports must be reused. No page indices should be guessed; exact render artifacts/receipts must be enumerated before any new PDF operation.
