@@ -181,3 +181,11 @@ The GitHub-first, small-package, exact-head-validated workflow remains the safes
 - Durable page-level verification receipt: `data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json`. This preserves all 14 image hashes and sizes even after the 30-day GitHub artifact expires; image bytes themselves remain in the GitHub Actions artifact, not committed to the repository.
 - Added a fixed-identity verifier and regression tests: `tools/dkb_sandero_render_artifact_verify.py` and `tools/test_dkb_sandero_render_artifact_verify.py`. The verifier rejects a different archive digest, manifest, source identity, page set, unsafe/extra ZIP entry, non-PNG bytes or per-page hash/size mismatch. It is intentionally bound to this one artifact; it is not a generic arbitrary artifact ingestion interface.
 - This is an independently verified result receipt, not yet an autonomous GitHub workflow_run ingestion or automatic repository publication capability. Next increment: a least-privilege, fixed-workflow result adapter that obtains run/artifact metadata itself, invokes this verifier, and opens a narrowly scoped PR for the receipt without accepting arbitrary run IDs, artifact IDs, paths or executable input.
+
+
+## Fixed residual Sandero page dispatch — 2026-12-14
+
+- Added a second exact package/workflow binding for Sandero physical pages 8–10, separate from the completed 14-page render. The dispatcher is gated by trusted `main`, the canonical Sandero package identity/source SHA, existence of the initial verified artifact receipt, and absence of a residual verification receipt.
+- It queries prior workflow-dispatch runs for the same main SHA before dispatching; it does not blindly retry a failed, pending or completed run. The task workflow is fixed to `.github/workflows/sandero-residual-pages-render-only.yml` and the renderer is fixed to pages `(8, 9, 10)`.
+- Renderer checks the immutable registered PDF SHA-256 and exact 21-page count, uses Poppler 24.02.0 at 120 DPI, records page-level hashes/runtime provenance, and performs neither text extraction nor OCR.
+- This is still deterministic rendering only. Visual interpretation, artifact ingestion, durable residual receipt publication and canonical completion remain separate capabilities; no claim of full autonomous source assimilation is made.
