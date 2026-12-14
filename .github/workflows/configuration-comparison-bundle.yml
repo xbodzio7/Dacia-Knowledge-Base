@@ -3,7 +3,7 @@ name: Configuration Comparison Bundle
 on:
   pull_request:
     paths:
-      - ".github/workflows/**"
+      - ".github/workflows/configuration-comparison-bundle.yml"
       - ".github/actions/**"
       - "assets/**"
       - "data/**"
