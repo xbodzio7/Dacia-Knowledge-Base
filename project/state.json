@@ -155,7 +155,9 @@
         "Normalized existing source-page references for Duster MY26 2026-11-02 page 9 (18 already imported dimension observations), Bigster MY26 2026-11-02 page 6 (three already imported Hybrid 155 voltage observations), and Sandero/Stepway MY26 2026-11-02 pages 2, 3 and 6 (bounded review-only findings); no PDFs were reprocessed.",
         "Normalized Duster MY26/PY25 2026-02-06 printed pages 1, 8 and 9 from existing catalogue-price and technical import artifacts; preserved page-9-only reviewed-page declaration and did not reprocess the PDF.",
         "Validated and merged PR #1070: normalized Duster MY26/PY25 2026-02-06 printed pages 1, 8 and 9 from existing catalogue and technical import artifacts; all six required checks passed on exact head f659d0fdde5a8e5024c0418056dd4cbc2bb58463; merge commit 8080547c1af51a869ec7eb7aa175d74dbbe5a4ce.",
-        "Recovered Bigster MY26 2026-10-01 page 4 as a bounded unresolved HDC gap-review reference and page 6 as an existing technical imported-observation reference; no PDF pages reprocessed."
+        "Recovered Bigster MY26 2026-10-01 page 4 as a bounded unresolved HDC gap-review reference and page 6 as an existing technical imported-observation reference; no PDF pages reprocessed.",
+        "Validated and merged PR #1071: normalized Bigster MY26 2026-10-01 printed page 4 HDC gap-review and page 6 technical imported-observation references; all six required checks passed on exact final head d2897c69df0050273873f649b8ef0dc155cba131; squash merge commit b18a63b3dbaade25b1da2c3a1169da947e474349.",
+        "Verified post-merge AE push run #49182126082 on main commit b18a63b3dbaade25b1da2c3a1169da947e474349: safety contract PASS; canonical planner selected the active PDF evidence package; allowlisted executor returned success and its PDF ledger validator PASS reported 25 scoped sources, 13 sources with page references, 32 reference records, and one source without SHA-256."
       ],
       "outstanding_steps": [
         "Continue extracting physical-page references from remaining source-specific import specifications and audit artifacts; do not reprocess any already normalized pages or repeat existing source review.",
@@ -166,11 +168,11 @@
       "ledger_path": "data/reporting/pdf_source_documentary_evidence_ledger_20261213_001.json",
       "validator_path": "tools/pdf_source_documentary_evidence_ledger.py",
       "test_path": "tools/test_pdf_source_documentary_evidence_ledger.py",
-      "next_action": "Validate the Bigster MY26 2026-10-01 page-4/page-6 reference extension and regression tests in CI; after merge, inspect remaining source-specific audit/import artifacts for exact page references, preserving unresolved Duster 2026-10-01 SHA-256.",
+      "next_action": "Continue reviewing remaining source-specific audit/import artifacts for exact physical-page references without repeating completed page reviews or adding redundant page references where an explicit full-page inventory already exists; preserve the unresolved Duster MY26 2026-10-01 SHA-256.",
       "merged_pull_request": {
-        "number": 1059,
-        "merge_commit_sha": "53992338bff48e827155a536401ade710d6f3ae7",
-        "head_sha": "0e7d6cb485dd89171f84e4d46ff85c2f37fb489e",
+        "number": 1071,
+        "merge_commit_sha": "b18a63b3dbaade25b1da2c3a1169da947e474349",
+        "head_sha": "d2897c69df0050273873f649b8ef0dc155cba131",
         "required_checks": "all_six_passed"
       }
     }
