@@ -3,7 +3,7 @@ name: Jogger Eco-G 120 Manual Reporting
 on:
   pull_request:
     paths:
-      - ".github/workflows/**"
+      - ".github/workflows/jogger-ecog120-manual-reporting.yml"
       - ".github/actions/**"
       - "assets/**"
       - "data/**"
