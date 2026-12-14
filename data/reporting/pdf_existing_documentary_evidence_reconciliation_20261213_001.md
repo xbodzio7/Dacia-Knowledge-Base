@@ -1,7 +1,7 @@
 # Existing documentary evidence reconciliation — 2026-12-13
 
 **Package:** `pdf_existing_documentary_evidence_reconciliation_20261213_001`  
-**Status:** in progress — source-to-document mapping pass 5  
+**Status:** in progress — source-to-document mapping pass 11  
 **Baseline:** `main` at `6dde173c50af89c60c8f339d18d67bf8aeaec5b4`  
 **Input audit:** `data/reporting/pdf_source_page_coverage_audit_20261213.json`
 
@@ -239,9 +239,10 @@ Exact page mappings were recovered from the five existing fixed import specifica
 |---|---:|---|
 | `src_pl_sandero_stepway_essential_ecog120_mt_20260626` | 3, 4 | Existing page-3 TFT/Media Control and page-4 manual-air-conditioning alternative-state evidence; pages 2, 5 and 6 remain as previously recorded. |
 | `src_pl_sandero_stepway_expression_ecog120_at_20260626` | 2, 3, 4, 6 | Fixed import specification for wheel finish and technical values on pages 2 and 6; structured configuration evidence for page-3 TFT/Media Display and page-4 manual air conditioning. |
+| `src_pl_sandero_stepway_expression_ecog120_mt_20260626` | 2, 6 | Existing structured source-gap review JSON explicitly records wheel finish on page 2 and ground clearance, dimensions and torque-RPM observations on page 6. |
 | `src_pl_sandero_stepway_extreme_ecog120_mt_20260626` | 3, 4, 6 | Structured manual evidence for page-3 cluster/Media Display and page-4 air-conditioning state; fixed importer binds parking assistance to page 4 and technical values to page 6. |
 | `src_pl_sandero_stepway_extreme_ecog120_at_20260626` | 3, 4, 6 | Structured automatic evidence for page-3 cluster/Media Display and page-4 air-conditioning state; fixed importer binds parking assistance to page 4 and technical values to page 6. |
 
 All new records use `imported_observation_page` and remain source-code-specific. They document existing source-linked observations and alternative-state evidence; they do not assert complete page inventories or page-operation receipts. Existing page references were not duplicated. No master data, source registry rows, source binaries, hashes or branch protections were changed.
 
-The ledger now contains `19` of 25 scoped sources with explicit page references, comprising `56` records. The Duster MY26 2026-10-01 source remains the sole scoped source without SHA-256.
+The ledger now contains `20` of 25 scoped sources with explicit page references, comprising `58` records. The Duster MY26 2026-10-01 source remains the sole scoped source without SHA-256.
