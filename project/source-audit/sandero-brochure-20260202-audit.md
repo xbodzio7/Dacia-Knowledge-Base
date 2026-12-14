@@ -89,3 +89,14 @@ No master-data mutation is justified by this audit alone. Existing configuration
 2. decide whether a dedicated under-floor storage attribute is warranted;
 3. reconcile remaining brochure-only technical claims against configuration PDFs/current price lists;
 4. then promote the source to fully_assimilated_with_deferrals if all pages are classified.
+
+
+## Render-only visual inventory receipt — 2026-12-14
+
+- AE dispatch adapter in PR #1088 dispatched the fixed workflow automatically after merge; no TinyFish or manual workflow dispatch was used.
+- Render workflow [#49357596162](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49357596162) completed successfully against the exact registered PDF SHA `adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97` and 21-page count.
+- Artifact ID `16794175734`, name `sandero-brochure-render-only-49357596162`, ZIP SHA-256 `a6edb94a045de5491ffb6effb1231ce9021cf0671d143c5790b9ed9a4b053b52`, 37,360,804 bytes; expiry `2027-01-13T18:15:21Z`. Manifest SHA-256 `50e736c2e8fac966ab2638d4db9532287e4413fe1857cb442ac4d4fc2252e5ef`. Manifest records all 14 per-page PNG hashes and renderer/runtime provenance.
+- Newly rendered physical pages: 1–7, 11–15, 20–21. Render-only operation: no text extraction, OCR, or data import. Page-level visual classifications and full output identity are recorded in `data/reporting/sandero_brochure_render_only_receipt_20261214_001.md`.
+- Physical pages 16–19 remain excluded as previously visually reviewed; physical pages 8–10 remain conservatively excluded because historical multimedia/safety visual evidence lacks a reliable physical-page mapping. The source therefore remains `partial_review`; do not promote it to fully assimilated.
+- Visual confirmation of page 20 does not close the 78 l under-floor compartment deferral: no dedicated attribute/configuration boundary is established. Colour swatches on page 12 do not establish surcharge/applicability. Trim equipment pages 13–15 overlap existing configuration evidence. No new master-data observation/import is justified.
+- Existing observations 9054–9065, five import specifications, page-17 reconciliation and page-18/19 dispositions remain closed and were not repeated.
