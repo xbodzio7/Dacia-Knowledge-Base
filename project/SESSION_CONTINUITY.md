@@ -2281,3 +2281,13 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - AE post-merge run #49353597362 succeeded but only queued the package and skipped execution because no allowlisted executor exists. The workflow is available on main, but it has not been dispatched; no render artifact exists.
 - Current GitHub connector lacks a workflow-dispatch write action. Do not imply that the workflow was launched. Next engineering increment: implement and test a narrowly allowlisted AE dispatch action for this exact workflow/package, with exact workflow ID, branch `main`, package ID, source identity and idempotency guard; alternatively request the one manual workflow_dispatch action only if the connector remains unable to dispatch.
 - Current approach is safe but not throughput-optimal: keep six required gates, reduce irrelevant workflows, batch mechanical docs/state updates, and add operation receipts. Avoid repeated standalone PRs for documentation-only checkpoints unless they close a meaningful state boundary.
+
+
+## Latest durable checkpoint — 2026-12-14 (PR #1088 merged; first AE task dispatch and render accepted)
+
+- **Verified main:** `7b849de5eb5f7509f6eafab83ff1a923125013b0`; PR #1088 squash-merged after all six required checks passed on exact head `4c24cfc45e50b123f7a79e76582f08449d41482e`.
+- **AE runtime:** run [#49357557532](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49357557532) executed the exact Sandero dispatch adapter successfully and dispatched render workflow [#49357596162](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49357596162) without user intervention or TinyFish.
+- **Render:** workflow succeeded; 14 physical pages rendered (1–7, 11–15, 20–21); artifact ID `16794175734`; ZIP SHA-256 `a6edb94a045de5491ffb6effb1231ce9021cf0671d143c5790b9ed9a4b053b52`; manifest SHA-256 `50e736c2e8fac966ab2638d4db9532287e4413fe1857cb442ac4d4fc2252e5ef`; expires `2027-01-13T18:15:21Z`.
+- **Receipt:** `data/reporting/sandero_brochure_render_only_receipt_20261214_001.md` records source identity, run/artifact provenance, page-by-page visual classifications, all exclusions and no-repeat boundaries.
+- **Source status:** remains `partial_review`. Physical pages 8–10 are still not covered by a reliable retained visual-review receipt; pages 16–19 reuse prior review. No master-data mutation; observations 9054–9065 and existing imports remain closed. 78 l under-floor storage remains deferred.
+- **Next action:** implement narrow artifact ingestion/validation and durable result receipt automation, then decide whether a separate fixed render scope for physical pages 8–10 is justified by exact historical page mapping. Do not rerender existing pages or promote the source prematurely.

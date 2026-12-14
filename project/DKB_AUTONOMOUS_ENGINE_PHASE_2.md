@@ -163,3 +163,12 @@ The GitHub-first, small-package, exact-head-validated workflow remains the safes
 - An idempotency guard searches prior `workflow_dispatch` runs for the same workflow, `main` branch and exact AE commit SHA. Any existing run, regardless of success/failure/pending, suppresses duplicate dispatch; failed runs are not blindly retried.
 - The workflow-contract checker now requires the package ID, exact source SHA/path, workflow filename, event, input, idempotency lookup and local source existence guard. This remains one explicit allowlist entry, not arbitrary workflow dispatch.
 - This is a candidate implementation on an unmerged branch. Runtime acceptance is pending the six required checks, merge and a post-merge AE run. No Sandero render has yet been performed.
+
+
+## First autonomous task dispatch and Sandero render acceptance — 2026-12-14
+
+- PR #1088 added a fixed, package-specific dispatch adapter: trusted `main` only; exact Sandero package ID, source path and SHA; fixed workflow filename/ref/input; idempotency lookup; no arbitrary path, workflow, ref or shell input. PR #1088 merged as `7b849de5eb5f7509f6eafab83ff1a923125013b0` after all six required checks passed on exact head `4c24cfc45e50b123f7a79e76582f08449d41482e`.
+- Post-merge AE run [#49357557532](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49357557532) executed the dispatcher step successfully. It automatically dispatched [Sandero render run #49357596162](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49357596162) on trusted main. This is the first runtime-confirmed package-specific task dispatch by AE; no TinyFish or user action was required.
+- The render job completed successfully and uploaded artifact ID `16794175734`; ZIP SHA-256 `a6edb94a045de5491ffb6effb1231ce9021cf0671d143c5790b9ed9a4b053b52`. The exact manifest and page-level visual classifications are recorded in `data/reporting/sandero_brochure_render_only_receipt_20261214_001.md`.
+- The result proves AE can dispatch one fixed task workflow; it does not yet prove autonomous artifact ingestion, semantic validation, report generation, state transition, general task execution, retry/recovery, PR authoring or AE-managed merge. Artifact ingestion and receipt publication still require the assistant/maintainer workflow.
+- Capability roadmap update: fixed allowlisted task dispatch = implemented and runtime-accepted for one package; artifact/result ingestion = not implemented; generalized source interpretation/data authoring = not implemented.
