@@ -2118,3 +2118,14 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - Added Expression page 3 (TFT 3.5-inch / Media Display) and page 4 (manual air conditioning), plus Journey page 3 (7-inch colour cluster / Media Display).
 - These are imported-observation references, not claims of complete page inventories. Journey page 4 and both page-2 wheel-finish references were already evidenced by the fixed importer/package.
 - Candidate totals: 16/25 scoped sources; 44 page-reference records. No PDF processing or master-data changes.
+
+
+## Latest durable checkpoint — 2026-12-14 (PR #1074 merged; remaining Stepway page references normalized)
+
+- **Verified main:** `37ae1c4ab8005b56f1301a198f64943a1de2ad19`; PR #1074 merged by squash after all six required checks passed on exact head `a57428e4e34e9ebda74727d1076b1bbd9aca2987`.
+- **PR #1074 scope:** Sandero Expression/Journey MY26 2026-06-26 pages 2–4, from existing structured source-gap evidence and fixed import provenance; no PDF reprocessing or master-data changes.
+- **New candidate branch:** `data/pdf-page-reference-normalization-stepway-remaining-20261214`, based on verified main commit `37ae1c4ab8005b56f1301a198f64943a1de2ad19`.
+- **Candidate scope:** Stepway Essential manual pages 3–4; Expression automatic pages 2–4 and 6; Extreme manual and automatic pages 3, 4 and 6. Page mappings are bound to exact source codes through fixed import CSVs/scripts and structured `source_page` evidence. Existing refs are not duplicated.
+- **Candidate ledger totals:** 19/25 scoped sources with explicit page references; 56 reference records. Duster MY26 2026-10-01 remains the only source without SHA-256.
+- **No-repeat:** no PDF download, render, extraction or re-review; no master data, source registry, source binaries or branch protection changes.
+- **Next action:** validate the candidate against the six required PR checks; merge only after exact-head PASS, current base and clean mergeability. Then inspect the post-merge AE semantic run. Continue only with source-code-bound evidence; do not infer pages from narrative review claims.
