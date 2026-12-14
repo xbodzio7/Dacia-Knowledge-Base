@@ -109,7 +109,7 @@
     "artifact": {
       "id": 14725010364,
       "name": "jogger-my26-20261102-source-capture",
-      "zip_sha256": "bdd797fc01abbd918c5c6914ae76e864e6693b20ebc2e464d68925cb721443e",
+      "zip_sha256": "bddb797fc01abbd918c5c6914ae76e864e6693b20ebc2e464d68925cb721443e",
       "size_bytes": 5911532,
       "file_count": 37,
       "created_at_utc": "2026-11-21T20:51:27.208662Z",
