@@ -4,9 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       pr_number:
-        description: "Open same-repository PR number to repair (branch and SHA are discovered automatically)"
+        description: "Open same-repository PR number to repair"
         required: true
         type: number
+      expected_head_sha:
+        description: "Exact PR head SHA authorized for this repair; prevents stale or duplicate-target repair"
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -35,8 +39,12 @@ jobs:
         with:
           script: |
             const number = Number(context.payload.inputs.pr_number);
+            const expectedHead = String(context.payload.inputs.expected_head_sha || "").trim();
             if (!Number.isSafeInteger(number) || number < 1) {
               throw new Error("Provide a valid positive PR number.");
+            }
+            if (!/^[0-9a-f]{40}$/.test(expectedHead)) {
+              throw new Error("Provide the exact 40-character lowercase PR head SHA.");
             }
             const { data: pr } = await github.rest.pulls.get({
               owner: context.repo.owner, repo: context.repo.repo, pull_number: number
@@ -49,6 +57,9 @@ jobs:
             }
             if (!pr.head.ref || pr.head.ref === "main" || !/^[0-9a-f]{40}$/.test(pr.head.sha)) {
               throw new Error("GitHub returned an invalid PR branch or head SHA.");
+            }
+            if (pr.head.sha !== expectedHead) {
+              throw new Error(`PR #${number} moved: expected head ${expectedHead}, current head is ${pr.head.sha}. Refusing stale repair dispatch.`);
             }
             const { data: mainRef } = await github.rest.git.getRef({
               owner: context.repo.owner, repo: context.repo.repo, ref: "heads/main"
