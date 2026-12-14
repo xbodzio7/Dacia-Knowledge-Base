@@ -2088,3 +2088,14 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **Schedule boundary:** the successful run was triggered by `push`, not `schedule`. Scheduled delivery remains unverified; the reactive main-push trigger is the proven automatic path. TinyFish was not used.
 - **No-repeat:** no PDF download, render, extraction or re-review; no master-data or source-registry change. Duster MY26 2026-10-01 SHA-256 remains unresolved and must stay null unless original source bytes are recovered.
 - **Next action:** continue source-specific artifact review for exact physical-page references, avoiding redundant page references where a complete explicit page inventory already exists.
+
+
+## Latest durable checkpoint override — 2026-12-14 (PR #1072 merged; Sandero July import references prepared)
+
+- **Verified main:** `d9fa173b7c0f61163a6b5c02be04154e8b9bd4d2`; PR #1072 is merged. It records PR #1071's Bigster evidence merge and the semantic acceptance of AE run #49182126082.
+- **Post-merge AE:** run [#49183629946](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49183629946) was automatically triggered by `push` on the PR #1072 merge commit. Raw logs confirm planner `ready_for_maintainer`, selected the active PDF evidence package, allowlisted executor `success`, and ledger validator PASS: 25 scoped sources, 13 sources with page references, 32 reference records, one source without SHA-256.
+- **Current candidate branch:** `data/pdf-page-reference-normalization-sandero-july-20260703-20261214`, created from the verified main SHA.
+- **New evidence:** the fixed Sandero/Stepway MY26 2026-07-03 source slice and importer define pages 1–6 for configuration, price, equipment, technical and trim imports. The source slice explicitly preserves raw page/section provenance for every imported observation. These six references are classified `imported_observation_page`; page 7 is not declared reviewed.
+- **Candidate ledger totals:** 14 of 25 scoped sources with explicit page references; 38 page-reference records. Duster MY26 2026-10-01 remains the only source without SHA-256.
+- **No-repeat:** no PDF download, render, extraction or re-review; no master-data or source-registry change.
+- **Next action:** validate the candidate against the six required PR checks; merge only after exact-head PASS, current base and clean mergeability. Then inspect the post-merge AE semantic run and continue the remaining source-specific evidence audit.

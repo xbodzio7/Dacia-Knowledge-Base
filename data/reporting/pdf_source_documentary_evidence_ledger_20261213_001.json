@@ -20,8 +20,8 @@
     "missing_source_sha256": [
       "src_pl_duster_price_my26_20261001"
     ],
-    "entries_with_source_page_references": 13,
-    "source_page_reference_records": 32
+    "entries_with_source_page_references": 14,
+    "source_page_reference_records": 38
   },
   "sources": [
     {
@@ -269,12 +269,69 @@
       "artifacts": [
         "data/reporting/interface_source_coverage_repair.json",
         "tools/import_sandero_stepway_catalog_completion.py",
-        "data/master/commercial_items.csv"
+        "data/master/commercial_items.csv",
+        "project/sources/sandero_stepway_catalog_tce_slice_20260703.json"
       ],
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Existing catalogue/import outputs; page-level provenance not yet consolidated."
+      "notes": "The source slice selects printed pages 1–6 for configuration, price, equipment, technical and trim imports; the fixed importer preserves each imported observation's raw page and section provenance. These are isolated import-page references, not a complete document review.",
+      "source_page_references": [
+        {
+          "page": 1,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "project/sources/sandero_stepway_catalog_tce_slice_20260703.json",
+            "tools/import_sandero_stepway_catalog_completion.py"
+          ],
+          "notes": "The fixed source-slice contract selects printed page 1 for the 2026-07-03 Sandero/Stepway configuration, price, equipment, technical and trim import scope; the importer preserves raw page and section provenance for every imported observation."
+        },
+        {
+          "page": 2,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "project/sources/sandero_stepway_catalog_tce_slice_20260703.json",
+            "tools/import_sandero_stepway_catalog_completion.py"
+          ],
+          "notes": "The fixed source-slice contract selects printed page 2 for the 2026-07-03 Sandero/Stepway configuration, price, equipment, technical and trim import scope; the importer preserves raw page and section provenance for every imported observation."
+        },
+        {
+          "page": 3,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "project/sources/sandero_stepway_catalog_tce_slice_20260703.json",
+            "tools/import_sandero_stepway_catalog_completion.py"
+          ],
+          "notes": "The fixed source-slice contract selects printed page 3 for the 2026-07-03 Sandero/Stepway configuration, price, equipment, technical and trim import scope; the importer preserves raw page and section provenance for every imported observation."
+        },
+        {
+          "page": 4,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "project/sources/sandero_stepway_catalog_tce_slice_20260703.json",
+            "tools/import_sandero_stepway_catalog_completion.py"
+          ],
+          "notes": "The fixed source-slice contract selects printed page 4 for the 2026-07-03 Sandero/Stepway configuration, price, equipment, technical and trim import scope; the importer preserves raw page and section provenance for every imported observation."
+        },
+        {
+          "page": 5,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "project/sources/sandero_stepway_catalog_tce_slice_20260703.json",
+            "tools/import_sandero_stepway_catalog_completion.py"
+          ],
+          "notes": "The fixed source-slice contract selects printed page 5 for the 2026-07-03 Sandero/Stepway configuration, price, equipment, technical and trim import scope; the importer preserves raw page and section provenance for every imported observation."
+        },
+        {
+          "page": 6,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "project/sources/sandero_stepway_catalog_tce_slice_20260703.json",
+            "tools/import_sandero_stepway_catalog_completion.py"
+          ],
+          "notes": "The fixed source-slice contract selects printed page 6 for the 2026-07-03 Sandero/Stepway configuration, price, equipment, technical and trim import scope; the importer preserves raw page and section provenance for every imported observation."
+        }
+      ]
     },
     {
       "source_code": "src_pl_duster_price_my26_20260703",
