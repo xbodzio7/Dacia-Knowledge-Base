@@ -246,3 +246,12 @@ Exact page mappings were recovered from the five existing fixed import specifica
 All new records use `imported_observation_page` and remain source-code-specific. They document existing source-linked observations and alternative-state evidence; they do not assert complete page inventories or page-operation receipts. Existing page references were not duplicated. No master data, source registry rows, source binaries, hashes or branch protections were changed.
 
 The ledger now contains `20` of 25 scoped sources with explicit page references, comprising `58` records. The Duster MY26 2026-10-01 source remains the sole scoped source without SHA-256.
+
+
+## Pass 12 — source recovery boundary and AE runtime checkpoint (2026-12-14)
+
+The complete tracked Git tree at main commit `8b27e59af0ff926e7580f0da49e8ff22edee011b` was checked for the exact Duster MY26 2026-10-01 price-list binary. No such tracked file exists. The repository contains other Duster cennik editions (2026-07-03, 2026-09-01, 2026-11-02 and MY26/PY25), but none is a valid substitute for the October edition. The source registry points to an unversioned mutable CDN URL; its currently served bytes cannot be attributed to the 2026-10-01 edition without independent version evidence. The October source SHA-256 therefore remains intentionally null and externally blocked pending exact bytes or a verifiable versioned official asset.
+
+The AE schedule-delivery question has also advanced: scheduled run [#49232656955](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49232656955) completed successfully on 2026-12-14 at 07:08 UTC. Its raw job log confirms the safety contract, canonical planner, allowlisted ledger executor and validator all passed (20/25 scoped sources with page references, 58 records, one source without SHA-256). This proves schedule delivery occurred at least once, not that every scheduled interval is guaranteed. After PR #1077, push-triggered run [#49244541781](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49244541781) also completed successfully on main SHA `8b27e59af0ff926e7580f0da49e8ff22edee011b` with the same semantic ledger validation.
+
+No PDF was downloaded, rendered, re-extracted or re-reviewed in this pass. No master data, source registry rows, source binaries or branch protections were changed.
