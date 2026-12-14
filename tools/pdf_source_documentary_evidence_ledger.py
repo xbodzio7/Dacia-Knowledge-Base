@@ -23,6 +23,7 @@ ALLOWED_EVIDENCE_CLASSES = {
     "documentary_full_document_review_claim",
     "explicit_full_page_review_inventory",
     "page_text_hash_inventory",
+    "page_operation_receipt",
 }
 
 
@@ -73,6 +74,7 @@ def validate_ledger(
     missing_hashes: list[str] = []
     entries_with_source_page_references = 0
     source_page_reference_records = 0
+    entries_with_page_operation_receipts = 0
     for item in sources:
         if not isinstance(item, dict):
             raise DocumentaryLedgerError("source ledger entry must be an object")
@@ -152,6 +154,39 @@ def validate_ledger(
                 seen_references.add(key)
             source_page_reference_records += len(page_references)
             entries_with_source_page_references += 1
+        receipt_paths = item.get("page_operation_receipts")
+        if receipt_paths is not None:
+            if not isinstance(receipt_paths, list) or not receipt_paths:
+                raise DocumentaryLedgerError(f"invalid page operation receipts for {code}")
+            for receipt_path in receipt_paths:
+                if not isinstance(receipt_path, str) or not receipt_path or receipt_path not in artifacts:
+                    raise DocumentaryLedgerError(f"page operation receipt artifact is not declared for {code}")
+                try:
+                    receipt = json.loads((repository_root / receipt_path).read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError) as exc:
+                    raise DocumentaryLedgerError(f"page operation receipt cannot be read for {code}: {receipt_path}") from exc
+                if receipt.get("version") != 1 or receipt.get("kind") != "pdf_page_operation_receipt" or receipt.get("receipt_status") != "verified_from_retained_workflow_artifact":
+                    raise DocumentaryLedgerError(f"unsupported page operation receipt contract for {code}")
+                receipt_source = receipt.get("source")
+                if not isinstance(receipt_source, dict) or receipt_source.get("source_code") != code or receipt_source.get("sha256") != actual_sha or receipt_source.get("file_path") != item.get("file_path"):
+                    raise DocumentaryLedgerError(f"page operation receipt source identity mismatch for {code}")
+                page_count = receipt_source.get("page_count")
+                operation = receipt.get("operation")
+                outputs = operation.get("outputs") if isinstance(operation, dict) else None
+                output_pages = outputs.get("pages") if isinstance(outputs, dict) else None
+                if not isinstance(page_count, int) or isinstance(page_count, bool) or page_count < 1 or not isinstance(output_pages, list) or len(output_pages) != page_count:
+                    raise DocumentaryLedgerError(f"page operation receipt page inventory is invalid for {code}")
+                for expected_page, output_page in enumerate(output_pages, start=1):
+                    if not isinstance(output_page, dict) or output_page.get("page") != expected_page or not isinstance(output_page.get("text_file"), str) or not isinstance(output_page.get("render_file"), str) or not isinstance(output_page.get("text_sha256"), str) or not SHA256_RE.fullmatch(output_page["text_sha256"]) or not isinstance(output_page.get("render_sha256"), str) or not SHA256_RE.fullmatch(output_page["render_sha256"]):
+                        raise DocumentaryLedgerError(f"page operation receipt output hashes or page sequence are invalid for {code}")
+                execution = receipt.get("execution")
+                artifact = execution.get("artifact") if isinstance(execution, dict) else None
+                if not isinstance(execution, dict) or not isinstance(execution.get("workflow_run_id"), int) or not isinstance(execution.get("workflow_job_id"), int) or not isinstance(artifact, dict) or not isinstance(artifact.get("id"), int) or not isinstance(artifact.get("zip_sha256"), str) or not SHA256_RE.fullmatch(artifact["zip_sha256"]) or artifact.get("archive_status") != "not_archived_in_repository":
+                    raise DocumentaryLedgerError(f"page operation receipt execution or retention metadata is invalid for {code}")
+                verification = receipt.get("verification")
+                if not isinstance(verification, dict) or verification.get("source_pdf_sha256_matches_registry") is not True or verification.get("all_pages_have_text_and_render_hashes") is not True or verification.get("outputs_permanently_archived") is not False:
+                    raise DocumentaryLedgerError(f"page operation receipt verification or retention boundary is invalid for {code}")
+            entries_with_page_operation_receipts += 1
         for field, counter in (
             ("page_text_hashes", "text"),
             ("page_render_hashes", "render"),
@@ -183,6 +218,7 @@ def validate_ledger(
         "entries_with_page_render_hashes": render_hash_inventories,
         "entries_with_source_page_references": entries_with_source_page_references,
         "source_page_reference_records": source_page_reference_records,
+        "entries_with_page_operation_receipts": entries_with_page_operation_receipts,
         "sources_without_sha256": len(missing_hashes),
     }
 
