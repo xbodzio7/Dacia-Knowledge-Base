@@ -99,3 +99,8 @@ Do not attempt to run a model agent inside GitHub Actions until a separately pro
 - Current AE boundary remains: one fixed read-only ledger validator is executable. Source acquisition, browser interaction, evidence interpretation, master-data writing, branch/PR authoring, safe retry/recovery and AE-managed merge are not implemented. The engine is not yet at target functionality.
 - Do not use the stale Spring MY26 dimension/DC40 package as the next task: it was already completed in PR #870. The current canonical task after closing the PDF evidence reliability guard is the Sandero Stepway full 21-page brochure inventory and source-to-master reconciliation. Existing pages 17–19 must be reused, not repeated.
 - TinyFish is not a required component or default execution path. AE remains the intended control plane; any future model-backed worker requires an explicitly provisioned and secured model endpoint rather than assuming a ChatGPT session is callable from GitHub Actions.
+
+
+## Next-package correction — 2026-12-14
+
+The 2026-11-26 brochure readiness report's Stepway recommendation is stale. The Stepway 21-page inventory and the December 8 visual/source-to-master reconciliation are both complete, and the Sandero hatchback residual gap closure is complete in PR #1049/#1052. Do not select or repeat those packages. The canonical next task is `official_dacia_brochure_portfolio_readiness_refresh_20261214_001`, which must reconcile all six brochure sources against current-main reports/master data and select one genuinely incomplete source scope. The historical readiness report is not a live queue.
