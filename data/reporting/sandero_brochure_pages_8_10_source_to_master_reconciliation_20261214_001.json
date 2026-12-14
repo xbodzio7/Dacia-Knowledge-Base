@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "report_id": "sandero_brochure_pages_8_10_source_to_master_reconciliation_20261214_001",
+  "package_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
+  "status": "complete",
+  "generated_on": "2026-12-14",
+  "title": "Sandero brochure pages 8–10 visual-to-master reconciliation",
+  "source": {
+    "source_code": "src_pl_sandero_brochure_20260202",
+    "file_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+    "sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+    "document_date": "2026-02-02",
+    "market": "PL",
+    "page_count": 21,
+    "render_receipts": [
+      "data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json",
+      "data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json"
+    ]
+  },
+  "scope": {
+    "rendered_physical_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      20,
+      21
+    ],
+    "historical_visual_review_pages": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "newly_reconciled_physical_pages": [
+      8,
+      9,
+      10
+    ],
+    "configurations": [
+      "sandero_iii_expression_ecog120_manual",
+      "sandero_iii_journey_ecog120_manual",
+      "sandero_iii_expression_ecog120_automatic",
+      "sandero_iii_journey_ecog120_automatic"
+    ]
+  },
+  "page_reconciliation": [
+    {
+      "physical_page": 8,
+      "printed_page": 7,
+      "visual_scope": "YouClip mounting points and five-seat cabin visual.",
+      "master_reconciliation": {
+        "disposition": "already_represented",
+        "accepted_observation_ids": [
+          9054,
+          9055,
+          9056,
+          9057
+        ],
+        "attribute": "youclip_mount_points",
+        "value": 3,
+        "interpretation": "Three standard mounting points; two additional points behind rear headrests are accessories and excluded from the standard count.",
+        "corroboration": "Printed equipment matrix on physical page 18 marks YouClip standard across Essential, Expression and Journey; this package retains only the four exact registered Expression/Journey Eco-G 120 configuration links."
+      },
+      "no_import_reason": "The four exact configuration observations already exist; the page visual does not establish additional standard points or accessory applicability."
+    },
+    {
+      "physical_page": 9,
+      "printed_page": 8,
+      "visual_scope": "Media Control, Media Display and Media Nav Live multimedia descriptions and illustrations.",
+      "master_reconciliation": {
+        "disposition": "already_represented_with_explicit_option_boundary",
+        "accepted_observation_ids": [
+          9058,
+          9059,
+          9060,
+          9061,
+          9062,
+          9063,
+          9064,
+          9065
+        ],
+        "attributes": [
+          "speaker_count",
+          "usb_ports_count"
+        ],
+        "interpretation": "Expression/Journey Media Display base configuration is represented with four speakers and three front USB-C ports. The optional Media Nav Live six-speaker package is not the standard base configuration. Rear USB-C remains in its separate existing availability attribute."
+      },
+      "no_import_reason": "The brochure's visual descriptions do not establish a new configuration-specific multimedia value; the relevant scalar observations and five import specifications are already committed."
+    },
+    {
+      "physical_page": 10,
+      "printed_page": 9,
+      "visual_scope": "Driver attention/fatigue monitoring, AEBS pedestrian/cyclist detection, lane keeping, traffic-sign recognition and speed warning illustrations.",
+      "master_reconciliation": {
+        "disposition": "already_represented_by_stronger_dated_equipment_evidence",
+        "stronger_source_code": "src_pl_sandero_stepway_catalog_tce_slice_20260703",
+        "stronger_source_type": "official Polish MY26 price-list equipment matrix",
+        "exact_configuration_scope": [
+          "sandero_iii_expression_ecog120_manual",
+          "sandero_iii_journey_ecog120_manual",
+          "sandero_iii_expression_ecog120_automatic",
+          "sandero_iii_journey_ecog120_automatic"
+        ],
+        "attribute_codes": [
+          "driver_attention_monitoring",
+          "automatic_emergency_braking",
+          "lane_keep_assist",
+          "lane_departure_warning",
+          "traffic_sign_recognition"
+        ],
+        "interpretation": "The dated official price-list matrix already records the relevant ADAS states for the exact configurations. The brochure illustrations are not used to expand applicability, infer trim coverage, or create additional availability records."
+      },
+      "no_import_reason": "No distinct exact gap is demonstrated; dated official equipment evidence already governs configuration-level availability."
+    }
+  ],
+  "cross_page_boundaries": [
+    "Do not infer trim applicability from marketing illustrations.",
+    "Do not treat Media Nav Live six-speaker equipment as the standard Media Display configuration.",
+    "Do not re-import YouClip, speaker-count or USB-port observations 9054–9065.",
+    "Do not transfer Stepway evidence or configurations to Sandero hatchback.",
+    "No new master observations, availability rows, source links, attributes or import specifications were justified."
+  ],
+  "result": {
+    "master_data_changed": false,
+    "new_observations": 0,
+    "new_availability_records": 0,
+    "duplicate_imports": 0,
+    "page_8_10_reconciliation": "complete",
+    "source_wide_review_status": "rendered pages 1–15 and 20–21 have verified retained render receipts; pages 16–19 remain covered by historical visual-review evidence in PR #752/source audit. Source audit and generated-documentation freshness must be reconciled before changing the source-level coverage label.",
+    "remaining_documentation_action": "Refresh the canonical Sandero source audit and dependent generated documentation without changing the historical page decisions; only then consider promoting partial_review to fully_assimilated_with_deferrals."
+  },
+  "evidence_paths": [
+    "project/source-audit/sandero-brochure-20260202-audit.md",
+    "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
+    "data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json",
+    "data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json",
+    "data/master/configuration_attribute_availability.csv",
+    "data/master/source_configurations.csv"
+  ]
+}

@@ -121,19 +121,20 @@
         "AE automatically dispatched residual render workflow #49400200028 after PR #1093; only physical pages 8-10 rendered, with no text extraction or OCR.",
         "Downloaded and independently verified artifact #16812639315: ZIP SHA-256 d343c521f836ed38fe2c005eb55460cc242e916d2d50e654f8c42667cd91e4f6; exact four-entry archive, manifest, PNG signatures, per-page hashes and sizes all PASS.",
         "Visually classified pages 8-10: p.8 YouClip accessory mounting points and five-seat cabin visual; p.9 Media Control/Display/Nav Live multimedia; p.10 fatigue/distraction monitoring, AEBS pedestrian/cyclist detection, lane keeping and traffic-sign/speed warning illustrations. These marketing visuals do not establish trim applicability or create new master-data facts.",
-        "Published fixed-identity residual artifact receipt and verifier with PNG-signature regression tests; no master-data mutation or repeated extraction."
+        "Published fixed-identity residual artifact receipt and verifier with PNG-signature regression tests; no master-data mutation or repeated extraction.",
+        "Completed bounded source-to-master reconciliation for rendered physical pages 8-10 using accepted observations 9054-9065 and existing dated official MY26 equipment evidence; no new master records were justified. Report: data/reporting/sandero_brochure_pages_8_10_source_to_master_reconciliation_20261214_001.json."
       ],
       "outstanding_steps": [
-        "Reconcile pages 8-10 visual classifications with the existing text inventory, source-linked master records and dated official price-list/equipment evidence; do not infer trim applicability from marketing pages.",
-        "Close the brochure source review only after material page facts and existing deferrals are explicitly reconciled; import nothing unless a distinct exact gap is proven by authoritative evidence."
+        "Refresh the canonical Sandero source audit and dependent generated documentation to incorporate all retained render receipts and the completed page 8-10 reconciliation; preserve historical page 16-19 decisions and all explicit deferrals.",
+        "Promote the source-level coverage label to fully_assimilated_with_deferrals only after the refreshed audit and documentation-baseline checks pass."
       ],
-      "next_action": "Perform a bounded source-to-master reconciliation for the page 8-10 marketing claims against existing text inventory and dated official price-list/equipment evidence. Preserve the visual-only boundary; no import unless a distinct exact gap is proven.",
+      "next_action": "Refresh the canonical Sandero source audit and dependent generated documentation; do not rerender pages or reopen accepted observations 9054-9065.",
       "residual_scope": "Render only physical pages 8, 9 and 10; previously verified pages 1-7, 11-15, 20-21 and historical reviewed pages 16-19 are excluded."
     },
     "source_paths": [
       "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf"
     ],
-    "next_action": "Perform a bounded source-to-master reconciliation for the page 8-10 marketing claims against existing text inventory and dated official price-list/equipment evidence. Preserve the visual-only boundary; no import unless a distinct exact gap is proven."
+    "next_action": "Refresh the canonical Sandero source audit and dependent generated documentation; do not rerender pages or reopen accepted observations 9054-9065."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -199,9 +200,9 @@
     "updated_on": "2026-12-14",
     "policy": "continuity_persistence_recovery",
     "result": "completed",
-    "current_main_reconciliation": "completed",
+    "current_main_reconciliation": "PR #1094 merged; pages 8-10 source-to-master reconciliation completed on branch pending PR validation",
     "next_package_selection": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
-    "rationale": "PR #1085 merged as 8b02560a0076ad6fafc3f6c935c45125640468d after all six required checks passed. Historical PR #752 audit establishes exact previously inspected pages 16-19; multimedia/safety illustrations are only described categorically, so pages 8-10 are conservatively excluded. Added a strict render-only Sandero workflow for pages 1-7, 11-15, 20-21 with fixed source SHA, 21-page check, per-page image hashes, and no text extraction/OCR. No PDF operation has yet run."
+    "rationale": "PR #1094 retained and verified residual pages 8-10. The new reconciliation report confirms YouClip, multimedia and ADAS claims are already represented by accepted master observations or stronger dated official MY26 price-list evidence. No master data changed. Remaining work is documentation/source-coverage label refresh; do not repeat rendering or imports."
   },
   "next_package_selection": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
   "rationale": "The current six-source portfolio refresh confirms Bigster, Spring and Stepway complete; Sandero hatchback's 21-page text inventory exists but rendered visual review is explicitly incomplete, while its 12 recent data imports are closed. Select Sandero remaining rendered-page evidence as the next package; reuse all valid page outputs and do not repeat prior reviews/imports. Duster Mini and Jogger remain later source-wide candidates.",
@@ -211,5 +212,5 @@
     "reason": "The refreshed portfolio diagnostic is complete in PR #1047; all seven ranked source groups are exhausted. Advance to the distinct registered Sandero brochure source for exact remaining gaps rather than repeating cennik/configurator searches.",
     "decision_ref": "PR #1047; workflow run #48975876954; artifact #16617601075"
   },
-  "next_action": "Perform a bounded source-to-master reconciliation for the page 8-10 marketing claims against existing text inventory and dated official price-list/equipment evidence. Preserve the visual-only boundary; no import unless a distinct exact gap is proven."
+  "next_action": "Refresh the canonical Sandero source audit and dependent generated documentation; do not rerender pages or reopen accepted observations 9054-9065."
 }

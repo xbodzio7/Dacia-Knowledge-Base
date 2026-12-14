@@ -2321,3 +2321,14 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - Only pages 8–10 were visually inspected. Page 8: YouClip mounting/accessory and five-seat cabin visuals. Page 9: Media Control, Media Display and Media Nav Live descriptions/illustrations. Page 10: fatigue/distraction monitoring, AEBS pedestrian/cyclist detection, lane keeping and traffic-sign/speed-warning illustrations. These are marketing/equipment descriptions, not evidence of trim applicability; no new master-data import is justified from these pages alone.
 - Added fixed-identity verifier and PNG signature unit tests: `tools/dkb_sandero_residual_render_artifact_verify.py`, `tools/test_dkb_sandero_residual_render_artifact_verify.py`. No source extraction, OCR, master-data mutation or repeated page rendering.
 - Next: bounded source-to-master reconciliation against existing text inventory, source-linked records and dated official price-list/equipment evidence; update source status only after material facts and deferrals are reconciled.
+
+## Checkpoint — Sandero pages 8–10 source-to-master reconciliation (2026-12-14)
+
+- PR #1094 merged as `3112c16d5ae912f999977d8638875c22a8574f76`; all six required checks passed on exact head `826abe914467c65fa2348658cda7aa756a131481`. Two unrelated, non-required workspace-index download jobs failed; required checks remained green.
+- Added `data/reporting/sandero_brochure_pages_8_10_source_to_master_reconciliation_20261214_001.json` on branch `docs/sandero-page-8-10-source-reconciliation-20261214`.
+- Physical p.8 / printed p.7: YouClip standard count 3 is already represented by observations 9054–9057; two extra headrest points remain accessories and excluded.
+- Physical p.9 / printed p.8: Media Display base configuration is already represented by observations 9058–9065 (four speakers, three front USB-C ports); optional six-speaker Media Nav Live is not treated as standard. Rear USB-C remains separate.
+- Physical p.10 / printed p.9: driver-attention monitoring, AEBS, lane keeping/departure and traffic-sign/speed-warning states are already represented by dated official MY26 equipment evidence for the exact four linked Eco-G 120 Expression/Journey configurations. No trim inference from brochure illustrations.
+- Result: zero new observations, availability rows, source links, attributes or import specifications. No re-extraction, OCR, rerendering or repeated import.
+- `state.json` now records the reconciliation and narrows the remaining work to canonical source-audit/generated-documentation refresh. Do not promote the source coverage label until that refresh passes; do not reopen observations 9054–9065 or pages already reviewed.
+- **Next action:** update the canonical source audit and dependent generated documentation, then validate the exact PR head with all six required checks.
