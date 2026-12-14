@@ -9,6 +9,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_STATE = ROOT / "project" / "state.json"
 
+
 def _local_references(package: dict[str, Any]) -> list[str]:
     refs = []
     for key in ("report_path", "ledger_path", "validator_path", "test_path", "manifest_path", "source_path"):
@@ -19,6 +20,7 @@ def _local_references(package: dict[str, Any]) -> list[str]:
         if isinstance(value, str) and value and "://" not in value:
             refs.append(value)
     return list(dict.fromkeys(refs))
+
 
 def build_plan(state: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
     package = state.get("next_package")
@@ -37,10 +39,15 @@ def build_plan(state: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
     if not isinstance(action, str) or not action.strip():
         action = outstanding[0] if outstanding else None
     package_status = package.get("status", "unknown")
-    if package_status not in {"active", "implementation_in_progress", "in_progress"}:
-        status = "blocked_package_not_active"
-    elif missing:
+    if missing:
         status = "blocked_missing_repository_artifacts"
+    elif package_status == "planned" and (outstanding or action):
+        # A selected, fully referenced package is a valid queue item. It is not
+        # executable until a maintainer activates it, but it must not abort the
+        # orchestration job before the independent PR-validation dispatcher.
+        status = "queued_for_activation"
+    elif package_status not in {"active", "implementation_in_progress", "in_progress"}:
+        status = "blocked_package_not_active"
     elif not outstanding and not action:
         status = "blocked_no_recorded_next_action"
     else:
@@ -60,6 +67,12 @@ def build_plan(state: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
                           "no_merge_or_branch_protection_change"],
     }
 
+
+def planner_exit_code(plan: dict[str, Any]) -> int:
+    """Queued packages are a successful orchestration result, not task execution."""
+    return 0 if plan.get("status") in {"ready_for_maintainer", "queued_for_activation"} else 2
+
+
 def render_markdown(plan: dict[str, Any]) -> str:
     package = plan.get("package") or {}
     lines = [
@@ -77,8 +90,11 @@ def render_markdown(plan: dict[str, Any]) -> str:
     missing = plan.get("missing_paths") or []
     lines.extend(["", "### Artifact checks", ""])
     lines.extend([f"- MISSING: {x}" for x in missing] if missing else ["- All referenced local artifacts exist."])
+    if plan.get("status") == "queued_for_activation":
+        lines.extend(["", "> Queue item is valid and its prerequisites exist. The package remains non-executable until explicitly activated; the engine will continue independent PR-validation dispatch."])
     lines.extend(["", "> Read-only planner: it reports canonical state; it does not execute the task or claim browser/AI-agent capabilities inside GitHub Actions.", ""])
     return "\n".join(lines)
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -93,7 +109,8 @@ def main() -> int:
         raise SystemExit("Canonical project state must contain a JSON object.")
     plan = build_plan(state, args.state.resolve().parents[1])
     print(render_markdown(plan) if args.format == "markdown" else json.dumps(plan, ensure_ascii=False, indent=2))
-    return 0 if plan["status"] == "ready_for_maintainer" else 2
+    return planner_exit_code(plan)
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

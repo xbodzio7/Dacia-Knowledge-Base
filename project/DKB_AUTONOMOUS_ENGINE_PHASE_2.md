@@ -104,3 +104,14 @@ Do not attempt to run a model agent inside GitHub Actions until a separately pro
 ## Next-package correction — 2026-12-14
 
 The 2026-11-26 brochure readiness report's Stepway recommendation is stale. The Stepway 21-page inventory and the December 8 visual/source-to-master reconciliation are both complete, and the Sandero hatchback residual gap closure is complete in PR #1049/#1052. Do not select or repeat those packages. The canonical next task is `official_dacia_brochure_portfolio_readiness_refresh_20261214_001`, which must reconcile all six brochure sources against current-main reports/master data and select one genuinely incomplete source scope. The historical readiness report is not a live queue.
+
+
+## Queued-package orchestration guard — 2026-12-14
+
+- Post-PR #1082 AE push run #49333863740 exposed a control-flow defect: the canonical next package was correctly `planned`, but the planner returned exit code 2 for `blocked_package_not_active`. Because the workflow uses `pipefail`, the job stopped before the independent open-PR validation dispatcher ran.
+- The planner now reports a fully referenced package with status `planned` as `queued_for_activation`. This is a successful orchestration/queue result, not a claim that the package is active or executed.
+- The executor remains fail-closed: `queued_for_activation` is not eligible for any executor and must produce `skipped_no_allowlisted_executor`. Missing artifacts, missing next action, inactive/complete packages and malformed state remain blocking errors.
+- Regression contract covers queued, active, missing-artifact, empty-queue and completed-package cases, including exit-code semantics.
+- This repair prevents a valid queued package from suppressing independent PR-gate dispatch. It does not activate the package, perform Sandero PDF review, create data imports or provide a general-purpose autonomous agent. Those remain separate capability increments.
+- PR #1082 merged as `fbbd970690b4fffc7458c2d9c8db3e19466aa309`; the canonical next package is `sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001`, still `planned` pending a dedicated execution package/adapter.
+- Schedule delivery has been observed in run #49232656955; the current post-merge push run #49333863740 is a counterexample to workflow success before this guard, not evidence that scheduling is broken.

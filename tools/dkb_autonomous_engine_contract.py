@@ -4,7 +4,7 @@ import argparse
 import tempfile
 from pathlib import Path
 
-from dkb_autonomous_engine_planner import build_plan
+from dkb_autonomous_engine_planner import build_plan, planner_exit_code
 from dkb_autonomous_engine_executor import EXECUTOR_REGISTRY, execution_spec
 
 
@@ -36,19 +36,45 @@ def _check_planner_contract() -> None:
         }
         plan = build_plan(sample, root)
         assert plan["status"] == "ready_for_maintainer"
+        assert planner_exit_code(plan) == 0
         assert plan["package"]["id"] == "sample-package"
         assert plan["next_action"] == "Review existing evidence."
         assert plan["missing_paths"] == []
+
+        queued = {
+            "phase": "contract-test",
+            "next_package": {
+                **sample["next_package"],
+                "status": "planned",
+            },
+        }
+        queued_plan = build_plan(queued, root)
+        assert queued_plan["status"] == "queued_for_activation"
+        assert planner_exit_code(queued_plan) == 0
+        assert execution_spec(queued_plan) is None
 
         missing = dict(sample)
         missing["next_package"] = dict(sample["next_package"])
         missing["next_package"]["report_path"] = "reports/missing.json"
         blocked = build_plan(missing, root)
         assert blocked["status"] == "blocked_missing_repository_artifacts"
+        assert planner_exit_code(blocked) == 2
         assert blocked["missing_paths"] == ["reports/missing.json"]
 
         empty = build_plan({"phase": "contract-test"}, root)
         assert empty["status"] == "blocked_no_next_package"
+        assert planner_exit_code(empty) == 2
+
+        completed = {
+            "phase": "contract-test",
+            "next_package": {
+                **sample["next_package"],
+                "status": "complete",
+            },
+        }
+        completed_plan = build_plan(completed, root)
+        assert completed_plan["status"] == "blocked_package_not_active"
+        assert planner_exit_code(completed_plan) == 2
 
 
 def _check_executor_contract() -> None:
