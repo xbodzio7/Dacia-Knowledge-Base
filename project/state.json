@@ -133,72 +133,107 @@
     "report_path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json"
   },
   "next_package": {
-    "package_id": "pdf_existing_documentary_evidence_reconciliation_20261213_001",
-    "kind": "reliability_guard",
-    "name": "Reconcile Existing Documentary Evidence for Remaining PDF Sources",
+    "package_id": "sandero_stepway_full_brochure_inventory_and_source_to_master_reconciliation_20261126_001",
+    "kind": "source_brochure_assimilation",
+    "name": "Sandero Stepway Full Brochure Inventory and Source-to-Master Reconciliation",
     "status": "active",
-    "goal": "Map the 25 registered configuration PDFs without standardized page receipts to their existing documentary audits, source-gap reviews, extraction outputs, and exact physical-page evidence; distinguish source-level audit claims from durable page receipts; resolve the missing Duster source SHA-256, remote source paths, and seven tracked PDF path aliases without re-extracting completed pages or duplicating source records.",
+    "source_code": "src_pl_sandero_stepway_brochure_20260202",
+    "source_path": "PDF/Broszury/DACIA SANDERO STEPWAY broszura 20260202.pdf",
+    "source_sha256": "800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48",
+    "page_count": 21,
+    "goal": "Create a complete text and rendered-page inventory of all 21 pages, reconcile every supported statement, table, footnote, symbol and diagram against current source-linked master records and existing Stepway reviews, and import only exact unsuperseded gaps with explicit configuration/fuel/gear/measurement context. Preserve unresolved signatures, blank cells, country-dependent values, source conflicts and accessory-only facts without inference.",
+    "acceptance_criteria": [
+      "all 21 pages have a text extraction receipt and rendered-page review receipt",
+      "every page-level candidate is classified as existing exact coverage, exact new import, duplicate/corroboration, context-only, conflict, or unresolved",
+      "all existing Stepway page 17-19 imports and review decisions are reused without duplication",
+      "current active configuration and source-configuration links are verified for every proposed import",
+      "no blank gear cells, missing TCe 110 configurations, country-placeholder values or accessory-only facts are inferred",
+      "source hashes and report dependencies are recorded",
+      "master changes are limited to independently verified exact gaps; otherwise the package closes review-only with zero mutation"
+    ],
+    "selection_evidence": {
+      "reviewed_report_ids": [
+        "official_dacia_brochure_portfolio_readiness_review_20261126",
+        "sandero_stepway_page17_max_power_rpm_import_closure_20261104",
+        "sandero_stepway_technical_page17_ambiguity_review",
+        "residual_gap_015",
+        "residual_gap_034",
+        "residual_gap_035",
+        "residual_gap_036",
+        "residual_gap_047",
+        "residual_gap_048"
+      ],
+      "reviewed_evidence_paths": [
+        "data/reporting/official_dacia_brochure_portfolio_coverage_reconciliation_20261014.json",
+        "data/reporting/official_bigster_brochure_full_assimilation_20261125.json",
+        "data/reporting/spring_my26_brochure_full_source_to_master_reconciliation_20261125.json",
+        "data/reporting/jogger_page19_remaining_mass_conflict_closure.json",
+        "data/reporting/jogger_equipment_page20_current_main_reconciliation_20261102.json",
+        "data/reporting/jogger_equipment_page21_current_main_reconciliation_20261104.json",
+        "data/reporting/sandero_brochure_page17_current_main_reconciliation_20261102.json",
+        "data/reporting/sandero_stepway_page17_max_power_rpm_import_closure_20261104.json",
+        "data/reporting/sandero_stepway_equipment_page18_ambiguity_review.json",
+        "data/reporting/sandero_stepway_equipment_page18_unresolved_review_chunk1.json",
+        "data/reporting/sandero_stepway_equipment_page18_unresolved_review_chunk2.json",
+        "data/reporting/sandero_stepway_equipment_page18_unresolved_review_chunk3.json",
+        "data/reporting/sandero_stepway_equipment_page19_unresolved_review_chunk1.json",
+        "data/reporting/sandero_stepway_equipment_page19_unresolved_review_chunk2.json",
+        "data/reporting/duster_mini_page20_exact_scalar_import_closure.json",
+        "data/reporting/duster_mini_equipment_page21_22_gap_import_20261104.json",
+        "data/reporting/duster_mini_equipment_page22_ambiguity_review.json",
+        "data/reporting/duster_mini_equipment_page23_ambiguity_review.json"
+      ],
+      "residual_scope": "Full 21-page source inventory and source-to-master reconciliation for Sandero Stepway. Existing page 17-19 observations, imports and unresolved-candidate decisions are explicitly excluded from duplicate work.",
+      "scope_resolutions": [
+        {
+          "report_id": "sandero_stepway_page17_max_power_rpm_import_closure_20261104",
+          "excluded_scope": "The 10 exact max-power-rpm fuel-context slots already imported are not repeated.",
+          "residual_scope": "Inventory remaining page content and verify all other page-17 candidates."
+        },
+        {
+          "report_id": "residual_gap_015",
+          "excluded_scope": "The single page-18 ambiguity candidate with selected evidence is already covered.",
+          "residual_scope": "The full-page inventory may identify only independently supported additional candidates; do not reuse rejected attached signatures."
+        },
+        {
+          "report_id": "residual_gap_034",
+          "excluded_scope": "40 unresolved page-18 equipment candidates with no selected evidence are not imports.",
+          "residual_scope": "Revisit only if full source review yields new independent exact evidence."
+        },
+        {
+          "report_id": "residual_gap_035",
+          "excluded_scope": "40 unresolved page-18 equipment candidates with no selected evidence are not imports.",
+          "residual_scope": "Revisit only if full source review yields new independent exact evidence."
+        },
+        {
+          "report_id": "residual_gap_036",
+          "excluded_scope": "17 unresolved page-18 equipment candidates with no selected evidence are not imports.",
+          "residual_scope": "Revisit only if full source review yields new independent exact evidence."
+        },
+        {
+          "report_id": "residual_gap_047",
+          "excluded_scope": "40 unresolved page-19 equipment candidates with no selected evidence are not imports.",
+          "residual_scope": "Revisit only if full source review yields new independent exact evidence."
+        },
+        {
+          "report_id": "residual_gap_048",
+          "excluded_scope": "30 unresolved page-19 equipment candidates with no selected evidence are not imports.",
+          "residual_scope": "Revisit only if full source review yields new independent exact evidence."
+        }
+      ]
+    },
     "progress": {
       "updated_on": "2026-12-14",
-      "status": "implementation_in_progress",
+      "status": "selected",
       "completed_steps": [
-        "Cross-referenced all 25 PDF source codes to existing repository audits, reviews, import outputs and evidence artifacts.",
-        "Proved six duplicate PDF alias pairs by identical Git blob object IDs; all seven unmatched tracked paths are explained without adding source records.",
-        "Confirmed existing page evidence classes, including Spring MY25 six-page inventory, Jogger MY26 nine-page text-hash capture, Sandero Stepway page-by-page review claims and Duster ten-page documentary review claims.",
-        "Created a 25-source machine-readable documentary evidence index referencing 65 existing artifacts; all referenced paths exist in the repository tree.",
-        "Added source identity, artifact existence, evidence-class and page-list validation with regression tests and Quality workflow integration.",
-        "First CI run exposed an overly broad validator assumption (all PDF registry rows); validator was corrected to enforce the exact 25-source cohort declared by the baseline audit, with regression coverage.",
-        "Merged PR #1059 as 53992338bff48e827155a536401ade710d6f3ae7 after all six required checks passed on exact head 0e7d6cb485dd89171f84e4d46ff85c2f37fb489e.",
-        "Recovered and normalized explicit source-page references from existing Duster, Jogger and Bigster import contracts without re-extracting PDF pages.",
-        "Normalized existing Spring MY26 physical-page references for pages 1, 3, 4, 5 and 6, and Striker MY26 references for pages 4, 5, 6 and 7; preserved distinctions between import citations, bounded review references and imported observations.",
-        "Normalized existing Jogger MY26 2026-04-01 page-5 and 2026-07-03 page-4 superseding fog-light observation references, plus Sandero Stepway Essential 2026-06-26 pages 2, 5 and 6 from fixed import contracts; no source pages reprocessed.",
-        "Normalized existing source-page references for Duster MY26 2026-11-02 page 9 (18 already imported dimension observations), Bigster MY26 2026-11-02 page 6 (three already imported Hybrid 155 voltage observations), and Sandero/Stepway MY26 2026-11-02 pages 2, 3 and 6 (bounded review-only findings); no PDFs were reprocessed.",
-        "Normalized Duster MY26/PY25 2026-02-06 printed pages 1, 8 and 9 from existing catalogue-price and technical import artifacts; preserved page-9-only reviewed-page declaration and did not reprocess the PDF.",
-        "Validated and merged PR #1070: normalized Duster MY26/PY25 2026-02-06 printed pages 1, 8 and 9 from existing catalogue and technical import artifacts; all six required checks passed on exact head f659d0fdde5a8e5024c0418056dd4cbc2bb58463; merge commit 8080547c1af51a869ec7eb7aa175d74dbbe5a4ce.",
-        "Recovered Bigster MY26 2026-10-01 page 4 as a bounded unresolved HDC gap-review reference and page 6 as an existing technical imported-observation reference; no PDF pages reprocessed.",
-        "Validated and merged PR #1071: normalized Bigster MY26 2026-10-01 printed page 4 HDC gap-review and page 6 technical imported-observation references; all six required checks passed on exact final head d2897c69df0050273873f649b8ef0dc155cba131; squash merge commit b18a63b3dbaade25b1da2c3a1169da947e474349.",
-        "Verified post-merge AE push run #49182126082 on main commit b18a63b3dbaade25b1da2c3a1169da947e474349: safety contract PASS; canonical planner selected the active PDF evidence package; allowlisted executor returned success and its PDF ledger validator PASS reported 25 scoped sources, 13 sources with page references, 32 reference records, and one source without SHA-256.",
-        "Recovered Sandero/Stepway MY26 2026-07-03 printed pages 1–6 from the existing fixed source-slice and catalogue-completion importer; every imported observation retains raw page/section provenance, with no PDF reprocessing or master-data changes.",
-        "Validated and merged PR #1073: normalized Sandero/Stepway MY26 2026-07-03 printed pages 1–6 from the existing fixed source slice and importer; all six required checks passed on exact head f9acd1d7bd616c177cba36572a6ddafb799ae723; squash merge commit 1d427312dc5fbc51becc75145acbf868ed98f1ca.",
-        "Recovered Sandero Expression Eco-G 120 MY26 2026-06-26 page 2 and Sandero Journey Eco-G 120 MY26 2026-06-26 pages 2 and 4 from exact source_page fields in existing structured gap-review JSON, fixed importer SPEC_ROWS and source-closure package; no PDF reprocessing or master-data changes.",
-        "Cross-checked structured Sandero Eco-G manual gap-evidence records and recovered exact page-3/page-4 source-linked alternative-state observations for Expression and Journey; extended the candidate ledger without reprocessing PDFs or changing master data.",
-        "Validated and merged PR #1074: normalized Sandero Expression and Journey MY26 2026-06-26 pages 2–4; all six required checks passed on exact head a57428e4e34e9ebda74727d1076b1bbd9aca2987; squash merge commit 37ae1c4ab8005b56f1301a198f64943a1de2ad19.",
-        "Recovered exact 2026-06-26 Stepway Essential manual pages 3–4, Expression automatic pages 2–4 and 6, and Extreme manual/automatic pages 3, 4 and 6 from fixed import specifications and structured source_page evidence; no PDF reprocessing or master-data changes.",
-        "Recovered Sandero Stepway Expression Eco-G 120 manual MY26 2026-06-26 printed pages 2 and 6 from exact source_page fields in the existing structured source-gap review JSON; no PDF reprocessing or master-data changes.",
-        "Validated and merged PR #1075: normalized existing Stepway Essential, Expression automatic, and Extreme manual/automatic page references; all six required checks passed on exact head c9600fb183ef5f118d7471069bb3b1ba21956935; squash merge commit 300d131304083bf75ab32a6d94df5d848817792f.",
-        "Verified post-#1075 AE push run #49187807963 on main commit 300d131304083bf75ab32a6d94df5d848817792f: safety contract PASS, planner ready, allowlisted executor success, PDF ledger validator PASS with 19/25 scoped sources carrying references, 56 reference records, and one source without SHA-256.",
-        "Validated and merged PR #1076: normalized Stepway Expression manual printed pages 2 and 6 from exact source_page fields in existing structured source-gap evidence; all six required checks passed on exact head 07fdf698eac83c648f24b5c1c99ac5095d90969c; squash merge commit 1d7e11b74b6774701dc706b4bf070c2932118755.",
-        "Verified post-#1076 AE push run #49189280854 on main commit 1d7e11b74b6774701dc706b4bf070c2932118755: safety contract PASS; planner ready_for_maintainer selected this package; allowlisted executor success; ledger validator PASS with 25 scoped sources, 20 sources with page references, 58 reference records, and one source without SHA-256.",
-        "Audited the five remaining scoped sources without source_page_references: Spring MY25 has an explicit six-page inventory and rendered review; Duster MY26 2026-09-01 has no page-specific mapping in its documentary audit; Duster MY26 2026-10-01 claims a ten-page review but has no per-page mappings and its source SHA remains unavailable; Sandero Stepway 2026-10-01 explicitly records pages 1–9 as reviewed; Jogger MY26 2026-11-02 has nine-page text-hash inventory. No defensible new imported-observation page mappings were found; existing inventories were not duplicated or reprocessed.",
-        "Validated and squash-merged PR #1077 as 8b27e59af0ff926e7580f0da49e8ff22edee011b after all six required checks passed on exact head 3418d2d9be421db5d83f3064c5b54fa1e23aa9a1; main base was current and mergeability clean.",
-        "Verified scheduled AE run #49232656955 (event=schedule, 2026-12-14 07:08 UTC) completed successfully on main SHA 1d7e11b74b6774701dc706b4bf070c2932118755; raw logs confirm safety contract PASS, planner ready, allowlisted executor success, and PDF ledger validator PASS (20/25 scoped sources with page references, 58 records, one source without SHA-256). Schedule delivery is now proven at least once; this does not guarantee every scheduled interval will run.",
-        "Verified post-#1077 reactive AE run #49244541781 on main SHA 8b27e59af0ff926e7580f0da49e8ff22edee011b; safety contract PASS, planner ready, executor success, and ledger validator PASS with 20/25 sources, 58 page-reference records, and one unresolved source SHA.",
-        "Audited the complete tracked repository tree at main commit 8b27e59af0ff926e7580f0da49e8ff22edee011b for the original Duster MY26 2026-10-01 PDF: no exact edition is tracked. Only 2026-07-03, 2026-09-01, 2026-11-02 and MY26/PY25 Duster cennik binaries are present; none is a valid substitute for the October edition.",
-        "Validated and squash-merged PR #1078 as 18c591f0d3365c8be9f97626b7cdf2d38606eea0 after all six required checks passed on exact head 5c031526a3bc5920944ccfffc8068fc5fbc406a8; base was current and mergeability clean.",
-        "Recovered the Jogger MY26 2026-11-02 source-capture artifact from workflow run #44948446147/job 136980835720 and verified the retained artifact ZIP digest; reused its exact source identity, nine page-text hashes, nine page-render hashes and command/environment logs without rerunning PDF operations.",
-        "Prepared a first standardized Jogger page-operation receipt at data/source_intake/jogger_my26_20261102_page_operation_receipt.json. It records source SHA-256, full 1–9 output hash sequence, Poppler commands/version, workflow/job/artifact identity and temporary artifact expiry on 2026-12-21; explicitly states outputs are not permanently archived.",
-        "Extended the documentary ledger validator and regression tests to enforce page-operation receipt source identity, sequential page coverage, SHA-256 formats, workflow/artifact provenance and retention caveats; candidate CI validation is pending.",
-        "Validated and squash-merged PR #1079 as dca3ccbae43f168875c87f09437af4df12920bd5 after all six required checks passed on exact head 0d477e4721724e8e050ad192e51606aa37f532b3; main base was current and mergeability clean.",
-        "Verified the merged Jogger page-operation receipt and documentary ledger validator through post-merge AE run #49251213742 on exact main SHA dca3ccbae43f168875c87f09437af4df12920bd5: safety contract PASS, planner ready_for_maintainer, executor success, ledger validator PASS; 1 page-operation receipt, 1 page-render-hash entry, 1 page-text-hash entry, 20/25 scoped sources with page references, 58 reference records, and one source without SHA-256."
+        "Closed the preceding PDF evidence reliability guard after assessing all remaining receipt candidates against retained evidence."
       ],
       "outstanding_steps": [
-        "Assess the existing Spring MY25 and Sandero Stepway MY26 2026-10-01 page artifacts for full page-operation receipt eligibility; reuse retained operations only and do not repeat extraction or rendering.",
-        "Preserve the Duster MY26 2026-10-01 SHA-256 as null and mark recovery externally blocked unless exact October bytes or a verifiable versioned official asset becomes available.",
-        "After remaining documentary evidence eligibility is resolved, close the PDF evidence reliability guard and advance to the next data package: Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review."
+        "Create a full text and rendered-page inventory for the 21-page registered Sandero Stepway brochure, reusing existing page 17–19 reviews and imports without duplication.",
+        "Reconcile every candidate against current source-linked master records and import only exact, unsuperseded gaps."
       ],
-      "report_path": "data/reporting/pdf_existing_documentary_evidence_reconciliation_20261213_001.md",
-      "ledger_path": "data/reporting/pdf_source_documentary_evidence_ledger_20261213_001.json",
-      "validator_path": "tools/pdf_source_documentary_evidence_ledger.py",
-      "test_path": "tools/test_pdf_source_documentary_evidence_ledger.py",
-      "next_action": "Assess the retained Spring MY25 and Sandero Stepway October 2026 page artifacts for standardized operation receipt eligibility without repeating PDF operations; retain the explicit Duster October SHA boundary.",
-      "merged_pull_request": {
-        "number": 1079,
-        "merge_commit_sha": "dca3ccbae43f168875c87f09437af4df12920bd5",
-        "head_sha": "0d477e4721724e8e050ad192e51606aa37f532b3",
-        "required_checks": "all_six_passed"
-      }
-    },
-    "next_action": "Check the repository source registry and tracked PDF paths for the original Duster MY26 2026-10-01 bytes; if unavailable, close the SHA recovery item as externally blocked without inventing a hash. Then assess which existing source/page artifacts can support standardized operation receipts. Keep AE schedule diagnosis separate; the reactive push path is verified."
+      "next_action": "Start with retained source PDF identity and existing extraction/render artifacts; inventory only pages not already fully reviewed, and do not repeat page 17–19 work."
+    }
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -261,7 +296,7 @@
     "active_profile": null
   },
   "recovery_checkpoint": {
-    "updated_on": "2026-11-20",
+    "updated_on": "2026-12-14",
     "policy": "continuity_persistence_recovery",
     "result": "completed",
     "recovered_artifacts_path": "reports/recovered/",
@@ -272,16 +307,16 @@
     "tests_rerun": false,
     "note": "Recovered historical audit/report artifacts and added continuity/persistence/recovery rules. Reports are not master data and must not be treated as current portfolio completeness.",
     "current_main_reconciliation": "completed",
-    "next_package_selection": "Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review",
-    "rationale": "The Jogger metallic-paint pair remains explicitly deferred because the cennik provides no exact colour or configuration crosswalk; Extreme heated seats are confirmed as part of the priced ZIMOWY package and existing mappings are complete. Continue the cennik-only priority with Spring's unresolved Extreme DC 40 kW P marker and dimension diagram, preserving all unproven applicability and measurement semantics."
+    "next_package_selection": "Sandero Stepway Full Brochure Inventory and Source-to-Master Reconciliation",
+    "rationale": "The prior Spring MY26 dimension/DC40 review was already completed in PR #870; the later Striker P-marker/package review and cennik residual refresh are also complete. The current brochure readiness review ranks the 21-page Sandero Stepway full inventory as the next source-backed package. Preserve unresolved evidence boundaries and avoid stale task pointers."
   },
-  "next_package_selection": "Reconcile Existing Documentary Evidence for Remaining PDF Sources",
-  "rationale": "PR #1056 merged as 274d18acbb571b8f984e21123995fca9ef29c21a after all six required checks passed on exact head b2000963e801c106af9480c6a763b4d8e83fc262. The audit established 70 configurator sources/654 pages and Spring's 22-page reconciliation; 25 configuration PDFs remain without standardized page receipts. The next package maps existing documentary evidence by source identity and physical page before any repeat extraction, and reconciles the known source registry anomalies. The lifecycle state retains the last completed data package as current; the merged reliability audit is recorded in continuity and its report rather than incorrectly promoting a previously planned package in a later PR.",
+  "next_package_selection": "Sandero Stepway Full Brochure Inventory and Source-to-Master Reconciliation",
+  "rationale": "The PDF evidence reliability guard is closed: Spring MY25 and Sandero Stepway October 2026 have no retained per-page operation/output digests and complete operation provenance, so no truthful retrospective receipt can be created; do not rerun PDF operations solely to manufacture receipts. Duster MY26 2026-10-01 remains externally blocked with SHA-256 null. The canonical brochure readiness review identifies the 21-page Sandero Stepway brochure as the highest-priority incomplete source-wide inventory; reuse its existing page 17–19 work.",
   "package_replanning": {
     "from_package_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
     "to_package_id": "sandero_brochure_gap_closure_20261212_001",
     "reason": "The refreshed portfolio diagnostic is complete in PR #1047; all seven ranked source groups are exhausted. Advance to the distinct registered Sandero brochure source for exact remaining gaps rather than repeating cennik/configurator searches.",
     "decision_ref": "PR #1047; workflow run #48975876954; artifact #16617601075"
   },
-  "next_action": "Assess retained Spring MY25 and Sandero Stepway MY26 2026-10-01 page artifacts for operation-receipt eligibility without reprocessing; then close the PDF evidence reliability guard and proceed to Spring MY26 2026-02-06 dimension diagram and DC 40 kW marker review."
+  "next_action": "Advance to Sandero Stepway Full Brochure Inventory and Source-to-Master Reconciliation. Reuse existing page 17–19 reviews/imports and inspect only unreviewed pages; do not repeat completed extraction or analysis."
 }
