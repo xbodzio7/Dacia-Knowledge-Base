@@ -20,8 +20,8 @@
     "missing_source_sha256": [
       "src_pl_duster_price_my26_20261001"
     ],
-    "entries_with_source_page_references": 19,
-    "source_page_reference_records": 56
+    "entries_with_source_page_references": 20,
+    "source_page_reference_records": 58
   },
   "sources": [
     {
@@ -248,15 +248,34 @@
       "document_date": "2026-06-26",
       "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY expression stepway Eco-G 120 f.pdf",
       "source_sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
-      "evidence_class": "page_by_page_review_claim",
+      "evidence_class": "source_linked_import_history",
       "artifacts": [
         "data/reporting/sandero_stepway_expression_source_gap_review.md",
-        "tools/close_stepway_expression_reporting_dependencies_20260801.py"
+        "tools/close_stepway_expression_reporting_dependencies_20260801.py",
+        "data/reporting/sandero_stepway_expression_source_gap_review.json"
       ],
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Review states page-by-page inspection against 20 scope records / 10 unique slots and six imports; no physical-page list or operation/output digest."
+      "notes": "The existing structured source-gap review JSON preserves exact source_page fields for the six imported observations: wheel finish on printed page 2 and ground clearance, overall dimensions and LPG/petrol torque-RPM ranges on printed page 6. These are imported-observation references only, not a complete page inventory or operation receipt.",
+      "source_page_references": [
+        {
+          "page": 2,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/reporting/sandero_stepway_expression_source_gap_review.json"
+          ],
+          "notes": "Existing wheel_finish = stalowe observation is explicitly mapped to printed page 2 in the source-specific structured gap-review JSON."
+        },
+        {
+          "page": 6,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/reporting/sandero_stepway_expression_source_gap_review.json"
+          ],
+          "notes": "Existing overall_height, overall_width_with_mirrors, ground_clearance and LPG/petrol max_torque_rpm observations are explicitly mapped to printed page 6 in the source-specific structured gap-review JSON."
+        }
+      ]
     },
     {
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
