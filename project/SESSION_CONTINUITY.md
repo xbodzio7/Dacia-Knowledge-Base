@@ -2078,3 +2078,13 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **PR #1070 closure:** all six required checks passed on exact head `f659d0fdde5a8e5024c0418056dd4cbc2bb58463`; squash merge commit `8080547c1af51a869ec7eb7aa175d74dbbe5a4ce`.
 - **AE reactive run:** merge push automatically started AE run `49180269579` on this main SHA; all workflow steps, including planner and allowlisted executor, completed successfully. Raw semantic output still is not accessible through the available GitHub connector, so no claim is made about the executor's returned outcome beyond process success.
 - **Next action:** validate the Bigster page-reference extension; then continue exact page-reference recovery from remaining artifacts. Preserve the unresolved Duster MY26 2026-10-01 SHA-256.
+
+
+## Latest durable checkpoint override — 2026-12-14 (PR #1071 merged; AE semantic runtime verified)
+
+- **Verified merge:** PR #1071 (Bigster MY26 2026-10-01 page references) passed all six required checks on exact final head `d2897c69df0050273873f649b8ef0dc155cba131` and was squash-merged as `b18a63b3dbaade25b1da2c3a1169da947e474349`.
+- **Corrective detail:** the final candidate explicitly declares `tools/import_bigster_technical_specifications.py` in the source artifact list, satisfying the ledger validator's source-page-reference artifact contract. No PDF was reprocessed and no master data was changed.
+- **AE push run:** merge automatically triggered run [#49182126082](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49182126082) on the merge commit. All workflow steps completed successfully. Raw job logs confirm safety contract PASS; planner status `ready_for_maintainer` and selected package `pdf_existing_documentary_evidence_reconciliation_20261213_001`; executor result `success`; ledger validator PASS with 25 scoped sources, 13 sources with page references, 32 reference records and one source without SHA-256. This is the first verified semantic runtime result for the allowlisted executor after the observability improvement.
+- **Schedule boundary:** the successful run was triggered by `push`, not `schedule`. Scheduled delivery remains unverified; the reactive main-push trigger is the proven automatic path. TinyFish was not used.
+- **No-repeat:** no PDF download, render, extraction or re-review; no master-data or source-registry change. Duster MY26 2026-10-01 SHA-256 remains unresolved and must stay null unless original source bytes are recovered.
+- **Next action:** continue source-specific artifact review for exact physical-page references, avoiding redundant page references where a complete explicit page inventory already exists.
