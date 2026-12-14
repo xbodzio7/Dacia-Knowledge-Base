@@ -2,7 +2,7 @@
 
 - Package ID: `official_dacia_brochure_portfolio_readiness_refresh_20261214_001`
 - Type: portfolio readiness diagnostic and next-package selection
-- Status: active
+- Status: complete
 - Date selected: 2026-12-14
 - Master data changes: none
 
@@ -38,3 +38,14 @@ Refresh the six-source Polish brochure portfolio against current-main evidence a
 ## Next action
 
 Inspect only current-main reports and existing artifacts, then choose the next genuinely incomplete high-yield brochure scope. Do not repeat completed Stepway, Sandero, Bigster or Spring work.
+
+
+## Completion reconciliation — 2026-12-15
+
+The selected Sandero hatchback residual visual/source-to-master work is now complete. The canonical source audit records all 21 physical pages as visually covered and all material facts classified, with explicit deferrals. The 8–10 reconciliation records zero new master-data mutations. Retained evidence:
+
+- `project/source-audit/sandero-brochure-20260202-audit.md`
+- `data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json`
+- `data/reporting/sandero_brochure_pages_8_10_source_to_master_reconciliation_20261214_001.json`
+
+No page rendering, extraction, OCR or import is to be repeated. The repository-level package selector and generated report outputs still require a canonical state/report refresh; this package descriptor's completion does not claim that transition has been performed.
