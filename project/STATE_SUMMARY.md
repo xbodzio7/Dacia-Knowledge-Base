@@ -42,9 +42,9 @@ Use the already registered and hash-verified 21-page Sandero brochure to add exa
 
 ## Next package
 
-**Reconcile Existing Documentary Evidence for Remaining PDF Sources** — `active`
+**Refresh Official Dacia Brochure Portfolio Readiness and Select Next Source Package** — `active`
 
-Map the 25 registered configuration PDFs without standardized page receipts to their existing documentary audits, source-gap reviews, extraction outputs, and exact physical-page evidence; distinguish source-level audit claims from durable page receipts; resolve the missing Duster source SHA-256, remote source paths, and seven tracked PDF path aliases without re-extracting completed pages or duplicating source records.
+Reconcile current-main brochure source status after the Stepway full inventory/reconciliation and Sandero hatchback residual gap closure; identify the highest-yield remaining source-backed package without repeating completed page reviews or imports.
 
 ## Autonomy
 

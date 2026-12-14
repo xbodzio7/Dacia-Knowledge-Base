@@ -90,3 +90,17 @@ Do not attempt to run a model agent inside GitHub Actions until a separately pro
 - No loop is expected: the workflow's planner and executor are read-only, and dispatching PR validation runs does not push to `main`.
 - The safety contract now checks the exact branch/path allowlist. Permissions, concurrency, executor allowlist, PR dispatch policy, six required checks and branch protection are unchanged.
 - Acceptance criterion: merging this trigger change should produce an AE run with event `push`; inspect its raw logs for the planner's selected package and the executor's explicit semantic status. This is separate from verifying a real `schedule` event.
+
+
+## Runtime acceptance and scope correction — 2026-12-14
+
+- Post-PR #1080 main-push AE run [#49254378446](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49254378446) completed successfully on main SHA `2ed74f60ba6f9a5032b72b99f0c0776222f0f81e`. Raw logs confirm the safety contract PASS, canonical planner `ready_for_maintainer`, allowlisted executor `success`, and PDF documentary-ledger validator PASS. The PR-dispatch step also completed successfully. This validates the current controller/planner/first-executor runtime path, not autonomous source interpretation or data authoring.
+- Scheduled delivery has been observed at least once in run #49232656955. This is not a guarantee of every scheduled interval; the filtered main-push trigger is also verified.
+- Current AE boundary remains: one fixed read-only ledger validator is executable. Source acquisition, browser interaction, evidence interpretation, master-data writing, branch/PR authoring, safe retry/recovery and AE-managed merge are not implemented. The engine is not yet at target functionality.
+- Do not use the stale Spring MY26 dimension/DC40 package as the next task: it was already completed in PR #870. The current canonical task after closing the PDF evidence reliability guard is the Sandero Stepway full 21-page brochure inventory and source-to-master reconciliation. Existing pages 17–19 must be reused, not repeated.
+- TinyFish is not a required component or default execution path. AE remains the intended control plane; any future model-backed worker requires an explicitly provisioned and secured model endpoint rather than assuming a ChatGPT session is callable from GitHub Actions.
+
+
+## Next-package correction — 2026-12-14
+
+The 2026-11-26 brochure readiness report's Stepway recommendation is stale. The Stepway 21-page inventory and the December 8 visual/source-to-master reconciliation are both complete, and the Sandero hatchback residual gap closure is complete in PR #1049/#1052. Do not select or repeat those packages. The canonical next task is `official_dacia_brochure_portfolio_readiness_refresh_20261214_001`, which must reconcile all six brochure sources against current-main reports/master data and select one genuinely incomplete source scope. The historical readiness report is not a live queue.
