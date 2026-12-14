@@ -2065,3 +2065,16 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **Ledger totals:** 12 of 25 sources with explicit source-page references; 30 reference records.
 - **No-repeat:** no PDF download, rendering, extraction or re-review; no master-data, source-registry, binary or hash changes. Existing discounts/financing exclusions are preserved.
 - **Next action:** run the ledger validator and regression tests in CI; merge only after all six required checks pass on the exact head, base is current and PR is clean/mergeable. Then continue the next unnormalized source-specific importer review.
+
+
+## Latest durable checkpoint override — 2026-12-14 (Bigster MY26 2026-10-01 page-reference pass 7)
+
+- **Verified base:** `main` at `8080547c1af51a869ec7eb7aa175d74dbbe5a4ce` after PR #1070.
+- **Candidate branch:** `data/pdf-page-reference-normalization-bigster-20261001-20261214`.
+- **Source:** `src_pl_bigster_price_my26_20261001`, official price list archived at `owner_supplied/2026-10-01/d477c604e8.pdf`, SHA-256 `0964b3a3311708698ef3cee6bd28244f76c1db36d0d9452e128e5113384dac97`.
+- **New references:** page 4 `gap_review_page` from the focused HDC applicability review (the qualifier remains unresolved); page 6 `imported_observation_page` from the existing 150-observation technical scalar reconciliation and fixed importer.
+- **Ledger totals:** 13 of 25 sources with explicit page references; 32 reference records.
+- **No-repeat:** no PDF download, rendering, extraction or re-review; no master-data, source-registry, binary or hash changes.
+- **PR #1070 closure:** all six required checks passed on exact head `f659d0fdde5a8e5024c0418056dd4cbc2bb58463`; squash merge commit `8080547c1af51a869ec7eb7aa175d74dbbe5a4ce`.
+- **AE reactive run:** merge push automatically started AE run `49180269579` on this main SHA; all workflow steps, including planner and allowlisted executor, completed successfully. Raw semantic output still is not accessible through the available GitHub connector, so no claim is made about the executor's returned outcome beyond process success.
+- **Next action:** validate the Bigster page-reference extension; then continue exact page-reference recovery from remaining artifacts. Preserve the unresolved Duster MY26 2026-10-01 SHA-256.

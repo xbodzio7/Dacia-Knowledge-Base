@@ -176,3 +176,15 @@ Existing source-bound catalogue and technical import artifacts support three add
 | 9 | `imported_observation_page` | `tools/duster_technical_specifications.py`; `project/reviews/duster-technical-specification-import.md` | The fixed technical generator binds `source_page: 9` to existing WLTP/CO₂ observations; the review records 20 dated page-9 observations and the printed 2025-10-01 as-of statement. The pre-existing declared reviewed-page list remains `[9]`. |
 
 The ledger now contains 12 of the 25 scoped sources with explicit page references, comprising 30 reference records. Page 1 is supported by existing price-import documentation, while pages 8–9 are bound by the fixed source-page contract in the technical generator. These references do not create a full-page inventory, page hashes or standardized operation receipts. No master data, source registry rows, source binaries or existing page-review claims were changed.
+
+
+## Pass 7 — Bigster MY26 2026-10-01 HDC and technical page references (2026-12-14)
+
+Two page references were recovered from existing source-specific artifacts for `src_pl_bigster_price_my26_20261001`:
+
+| Printed page | Evidence class | Existing artifact basis | Interpretation |
+|---:|---|---|---|
+| 4 | `gap_review_page` | `data/reporting/bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.md` | The focused review explicitly identifies page 4, quotes the HDC qualifier and grade-level matrix, and preserves the unresolved applicability truth table as `Do sprawdzenia`. This is a bounded review reference, not a resolved master-data claim. |
+| 6 | `imported_observation_page` | `project/reviews/bigster-price-list-20261001-technical-scalar-reconciliation.md`; `tools/import_bigster_technical_specifications.py` | The existing source-specific technical import reconciles 150 dated observations from the printed page-6 technical table across six exact configurations. These observations are not reimported. |
+
+The ledger now contains 13 of the 25 scoped sources with explicit page references, comprising 32 reference records. The source's declared full-document reconciliation is not converted into a complete page-by-page inventory. No PDF was downloaded, rendered, re-extracted or re-reviewed; no master data, source registry rows, source binaries or source hashes were changed.
