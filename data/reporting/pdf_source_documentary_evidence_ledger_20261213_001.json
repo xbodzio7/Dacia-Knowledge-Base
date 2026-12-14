@@ -20,8 +20,8 @@
     "missing_source_sha256": [
       "src_pl_duster_price_my26_20261001"
     ],
-    "entries_with_source_page_references": 14,
-    "source_page_reference_records": 38
+    "entries_with_source_page_references": 16,
+    "source_page_reference_records": 44
   },
   "sources": [
     {
@@ -35,12 +35,43 @@
       "artifacts": [
         "data/reporting/sandero_expression_source_gap_review.md",
         "project/packages/sandero-residual-source-closure-20260801.md",
-        "reports/recovered/dkb_source_coverage.md"
+        "reports/recovered/dkb_source_coverage.md",
+        "tools/import_sandero_residual_source_closure_20260801.py",
+        "data/reporting/sandero_expression_source_gap_review.json",
+        "data/reporting/sandero_ecog120_manual_gap_evidence.json"
       ],
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "No exact physical-page inventory identified in the mapped artifacts."
+      "notes": "Exact source_page fields in the existing source-gap review JSON and fixed importer SPEC_ROWS are corroborated by the source-closure package; these are imported-observation references only, not a complete page inventory or page-operation receipt.",
+      "source_page_references": [
+        {
+          "page": 2,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "tools/import_sandero_residual_source_closure_20260801.py",
+            "data/reporting/sandero_expression_source_gap_review.json",
+            "project/packages/sandero-residual-source-closure-20260801.md"
+          ],
+          "notes": "Sandero Expression Eco-G 120 manual; imported wheel_finish = stalowe from page 2. The fixed importer binds this observation to printed page 2, section Felgi; the source-gap review JSON independently records source_page 2."
+        },
+        {
+          "page": 3,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/reporting/sandero_ecog120_manual_gap_evidence.json"
+          ],
+          "notes": "Existing source-linked availability observations on printed page 3 record the 3.5-inch TFT instrument cluster and Media Display; exact source_page, source_code and source text are retained in the structured 2026-06-26 Sandero Eco-G manual gap-evidence file."
+        },
+        {
+          "page": 4,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/reporting/sandero_ecog120_manual_gap_evidence.json"
+          ],
+          "notes": "Existing source-linked availability observation on printed page 4 records manual air conditioning; exact source_page, source_code and source text are retained in the structured 2026-06-26 Sandero Eco-G manual gap-evidence file."
+        }
+      ]
     },
     {
       "source_code": "src_pl_sandero_journey_ecog120_mt_20260626",
@@ -53,12 +84,45 @@
       "artifacts": [
         "data/reporting/sandero_journey_source_gap_review.md",
         "project/packages/sandero-residual-source-closure-20260801.md",
-        "reports/recovered/dkb_source_coverage.md"
+        "reports/recovered/dkb_source_coverage.md",
+        "tools/import_sandero_residual_source_closure_20260801.py",
+        "data/reporting/sandero_journey_source_gap_review.json",
+        "data/reporting/sandero_ecog120_manual_gap_evidence.json"
       ],
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "No exact physical-page inventory identified in the mapped artifacts."
+      "notes": "Exact source_page fields in the existing source-gap review JSON and fixed importer SPEC_ROWS are corroborated by the source-closure package; these are imported-observation references only, not a complete page inventory or page-operation receipt.",
+      "source_page_references": [
+        {
+          "page": 2,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "tools/import_sandero_residual_source_closure_20260801.py",
+            "data/reporting/sandero_journey_source_gap_review.json",
+            "project/packages/sandero-residual-source-closure-20260801.md"
+          ],
+          "notes": "Sandero Journey Eco-G 120 manual; wheel_finish = aluminiowe from page 2 and parking_assist_system = standard from page 4. The fixed importer binds this observation to printed page 2, section Felgi; the source-gap review JSON independently records source_page 2."
+        },
+        {
+          "page": 4,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "tools/import_sandero_residual_source_closure_20260801.py",
+            "data/reporting/sandero_journey_source_gap_review.json",
+            "project/packages/sandero-residual-source-closure-20260801.md"
+          ],
+          "notes": "Sandero Journey Eco-G 120 manual; wheel_finish = aluminiowe from page 2 and parking_assist_system = standard from page 4. The fixed importer binds this observation to printed page 4, section Komfort; the source-gap review JSON independently records source_page 4."
+        },
+        {
+          "page": 3,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/reporting/sandero_ecog120_manual_gap_evidence.json"
+          ],
+          "notes": "Existing source-linked availability observations on printed page 3 record the 7-inch colour instrument cluster and Media Display; exact source_page, source_code and source text are retained in the structured 2026-06-26 Sandero Eco-G manual gap-evidence file."
+        }
+      ]
     },
     {
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
