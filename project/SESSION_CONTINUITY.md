@@ -2291,3 +2291,13 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **Receipt:** `data/reporting/sandero_brochure_render_only_receipt_20261214_001.md` records source identity, run/artifact provenance, page-by-page visual classifications, all exclusions and no-repeat boundaries.
 - **Source status:** remains `partial_review`. Physical pages 8–10 are still not covered by a reliable retained visual-review receipt; pages 16–19 reuse prior review. No master-data mutation; observations 9054–9065 and existing imports remain closed. 78 l under-floor storage remains deferred.
 - **Next action:** implement narrow artifact ingestion/validation and durable result receipt automation, then decide whether a separate fixed render scope for physical pages 8–10 is justified by exact historical page mapping. Do not rerender existing pages or promote the source prematurely.
+
+
+## Latest checkpoint — Sandero render artifact independently verified; fixed verifier added (2026-12-14)
+
+- PR #1089 merged as `2b687e4c6e4e1ad894b5fe25a605ebcc097874b9`; post-merge Repository Baselines and Quality both passed all six required checks (run #49366905190 and #49366905102).
+- The optional release-download workspace-index workflow still has an unrelated failure (run #49364967952; 14 assertions on Linux and Windows). It is outside the six required gates and was not caused by the AE change.
+- Downloaded the exact Sandero render artifact #16794175734 and independently verified ZIP SHA-256, manifest SHA-256, exact 14-page allowlist, PNG signatures, image sizes and all per-page SHA-256 values. All passed.
+- Added durable verification receipt `data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json`, with all 14 page hashes/sizes.
+- Added fixed artifact verifier `tools/dkb_sandero_render_artifact_verify.py` and regression tests `tools/test_dkb_sandero_render_artifact_verify.py` on branch `feat/ae-sandero-artifact-verification-20261214`. This is a one-artifact verifier, not yet autonomous workflow_run ingestion or generalized artifact handling.
+- The six required gates remain unchanged; main protection remains unchanged; no TinyFish dependency; no master-data change or repeated PDF extraction.
