@@ -2129,3 +2129,15 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **Candidate ledger totals:** 19/25 scoped sources with explicit page references; 56 reference records. Duster MY26 2026-10-01 remains the only source without SHA-256.
 - **No-repeat:** no PDF download, render, extraction or re-review; no master data, source registry, source binaries or branch protection changes.
 - **Next action:** validate the candidate against the six required PR checks; merge only after exact-head PASS, current base and clean mergeability. Then inspect the post-merge AE semantic run. Continue only with source-code-bound evidence; do not infer pages from narrative review claims.
+
+
+## Latest durable checkpoint — 2026-12-14 (PR #1075 merged; Stepway Expression manual evidence candidate)
+
+- **Verified main:** PR #1075 was squash-merged as `300d131304083bf75ab32a6d94df5d848817792f` after all six required checks passed on exact head `c9600fb183ef5f118d7471069bb3b1ba21956935`. The six checks were verified on that exact SHA; base was current (`behind_by: 0`) and mergeability was clean. Main now points to the merge commit.
+- **PR #1075 scope:** normalized Stepway Essential manual pages 3–4, Expression automatic pages 2–4 and 6, and Extreme manual/automatic pages 3, 4 and 6. No PDF reprocessing or master-data changes.
+- **AE trigger status:** a push-run lookup for the merge SHA returned no associated workflow runs at the time checked. Do not claim a post-#1075 AE run or semantic ledger validation. The reactive trigger was proven by earlier merges, but this particular merge has no verified run yet; recheck the run history before concluding it failed to trigger.
+- **New candidate branch:** `data/pdf-page-reference-normalization-stepway-expression-mt-20261214`, created from main `300d131304083bf75ab32a6d94df5d848817792f`.
+- **New source evidence:** `data/reporting/sandero_stepway_expression_source_gap_review.json` contains exact `source_page` values for the already-imported Stepway Expression manual observations: page 2 (wheel finish) and page 6 (ground clearance, overall dimensions, LPG/petrol torque-RPM). Added only `imported_observation_page` references. This is not a full page inventory or operation receipt.
+- **Candidate ledger totals:** 20/25 scoped sources with explicit page references; 58 reference records. Duster MY26 2026-10-01 remains the only source without SHA-256.
+- **No-repeat:** no PDF download, render, extraction or re-review; no master-data, source-registry or source-binary changes. Existing source SHA-256 values remain unchanged.
+- **Next action:** validate this small candidate against all six required PR checks on its exact head, merge only when all pass and base is current, then verify the AE push-run behavior and continue remaining source-specific artifact review.
