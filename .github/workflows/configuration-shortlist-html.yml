@@ -3,7 +3,7 @@ name: Configuration Shortlist HTML
 on:
   pull_request:
     paths:
-      - ".github/workflows/**"
+      - ".github/workflows/configuration-shortlist-html.yml"
       - ".github/actions/**"
       - "assets/**"
       - "data/**"
