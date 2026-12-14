@@ -3,7 +3,7 @@ name: Configuration Selection Export
 on:
   pull_request:
     paths:
-      - ".github/workflows/**"
+      - ".github/workflows/configuration-selection-export.yml"
       - ".github/actions/**"
       - "assets/**"
       - "data/**"
