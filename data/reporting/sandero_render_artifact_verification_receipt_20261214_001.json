@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "status": "verified",
+  "package_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
+  "workflow_run_id": 49357596162,
+  "artifact_id": 16794175734,
+  "artifact_name": "sandero-brochure-render-only-49357596162",
+  "artifact_sha256": "a6edb94a045de5491ffb6effb1231ce9021cf0671d143c5790b9ed9a4b053b52",
+  "manifest_sha256": "50e736c2e8fac966ab2638d4db9532287e4413fe1857cb442ac4d4fc2252e5ef",
+  "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+  "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+  "expected_page_count": 21,
+  "rendered_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    11,
+    12,
+    13,
+    14,
+    15,
+    20,
+    21
+  ],
+  "verified_page_count": 14,
+  "pages": [
+    {
+      "physical_page": 1,
+      "image_path": "pages/page-001.png",
+      "image_sha256": "2f7370e3b0e74b00d890ca18ffca816c2e46575eaaa67a673bf97b6bc15e3277",
+      "image_size_bytes": 3400910
+    },
+    {
+      "physical_page": 2,
+      "image_path": "pages/page-002.png",
+      "image_sha256": "8cba88da9209f1e01e4c3a98706cd2704d808a0445cab6d619c1d9ffdde5ff57",
+      "image_size_bytes": 2861705
+    },
+    {
+      "physical_page": 3,
+      "image_path": "pages/page-003.png",
+      "image_sha256": "cf8ca6eda17bb82a380537d5611d8ad9f88f27bce924b504cd0b8842c757d8fb",
+      "image_size_bytes": 118651
+    },
+    {
+      "physical_page": 4,
+      "image_path": "pages/page-004.png",
+      "image_sha256": "152a7844c322374d7f713f3c7a8ec442f4f641ed4f631e04bb636efa9e78f1fb",
+      "image_size_bytes": 4147785
+    },
+    {
+      "physical_page": 5,
+      "image_path": "pages/page-005.png",
+      "image_sha256": "c079bc874e69b9ab2270aa20bf610fa72900dc12d37e471034ddcf045ec94f5e",
+      "image_size_bytes": 1416991
+    },
+    {
+      "physical_page": 6,
+      "image_path": "pages/page-006.png",
+      "image_sha256": "e553c7976d1673e21ab988b01f306906d93fe83f71c5572636e896f3ae303a6e",
+      "image_size_bytes": 3685692
+    },
+    {
+      "physical_page": 7,
+      "image_path": "pages/page-007.png",
+      "image_sha256": "8608f8aed05a8d63487b780a14f3ed520077c0f6a6ee8e93a3ff89efd8082ffb",
+      "image_size_bytes": 4527599
+    },
+    {
+      "physical_page": 11,
+      "image_path": "pages/page-011.png",
+      "image_sha256": "b90889485147a44e5b3785785b2a774906c42d5761f74b22a27a80e9d0a52234",
+      "image_size_bytes": 118040
+    },
+    {
+      "physical_page": 12,
+      "image_path": "pages/page-012.png",
+      "image_sha256": "1bbbe9817707ff5ca8afa80c073d4710c15fdb1cbd23573616129e50b8de5c7d",
+      "image_size_bytes": 5838240
+    },
+    {
+      "physical_page": 13,
+      "image_path": "pages/page-013.png",
+      "image_sha256": "01b6525fbe3fd42f749ac8543cc9c7511bee74742966fafbca4b853fa7c28bf6",
+      "image_size_bytes": 3133948
+    },
+    {
+      "physical_page": 14,
+      "image_path": "pages/page-014.png",
+      "image_sha256": "b43b32c47b67295c020d81d7dca393efa6d29e94105be9ad97685d40b3440103",
+      "image_size_bytes": 2880790
+    },
+    {
+      "physical_page": 15,
+      "image_path": "pages/page-015.png",
+      "image_sha256": "05c30441408d227cafe6d11debeffd551e53f7e690f47557d9a775316bfe1241",
+      "image_size_bytes": 2807657
+    },
+    {
+      "physical_page": 20,
+      "image_path": "pages/page-020.png",
+      "image_sha256": "885ed1f468960c30697c7ddde069413a2c93e4efe9a047141df88b7b91b8606f",
+      "image_size_bytes": 1213549
+    },
+    {
+      "physical_page": 21,
+      "image_path": "pages/page-021.png",
+      "image_sha256": "19562a9cdd1077a1232312c82a7684ec9441d5d6be46c700c308ebd5159b35ef",
+      "image_size_bytes": 1644792
+    }
+  ],
+  "text_extraction_performed": false,
+  "ocr_performed": false,
+  "verification": "downloaded_original_github_artifact_zip; exact_archive_sha256; exact_manifest_sha256; fixed_page_allowlist; png_signature; per_page_sha256_and_size"
+}
