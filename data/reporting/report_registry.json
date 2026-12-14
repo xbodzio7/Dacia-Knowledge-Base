@@ -378,20 +378,14 @@
       "json_path": "data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json",
       "markdown_path": "data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.md",
       "depends_on": [
+        "sandero_brochure_gap_closure_20261212_001",
+        "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
         "official_bigster_brochure_full_assimilation_20261125",
         "spring_my26_brochure_full_source_to_master_reconciliation_20261125",
-        "sandero_stepway_full_brochure_inventory_review_20261126",
-        "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
-        "sandero_brochure_gap_closure_20261212_001",
         "duster_mini_speaker_count_import_20261211_001"
       ],
       "depends_on_paths": [
-        "data/reporting/official_dacia_pdf_candidate_ledger.json",
-        "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
-        "data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json",
-        "data/reporting/official_bigster_brochure_full_assimilation_20261125.json",
-        "data/reporting/spring_my26_brochure_full_source_to_master_reconciliation_20261125.json",
-        "data/reporting/duster_mini_speaker_count_import_20261211_001.json"
+        "data/reporting/official_dacia_pdf_candidate_ledger.json"
       ]
     }
   ]
