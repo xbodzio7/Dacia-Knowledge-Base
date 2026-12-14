@@ -163,7 +163,8 @@ class ProjectStateContractTests(unittest.TestCase):
         )[0]
         self.assertIn("pr_number:", dispatch_inputs)
         self.assertNotIn("pr_branch:", dispatch_inputs)
-        self.assertNotIn("expected_head_sha:", dispatch_inputs)
+        self.assertIn("expected_head_sha:", dispatch_inputs)
+        self.assertIn("Exact PR head SHA authorized for this repair", dispatch_inputs)
         self.assertIn('pr.state !== "open"', workflow)
         self.assertIn('pr.base.ref !== "main"', workflow)
         self.assertIn("pr.head.repo.full_name.toLowerCase()", workflow)
