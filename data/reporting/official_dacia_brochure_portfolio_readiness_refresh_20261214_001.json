@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "report_id": "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
+  "package_id": "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
+  "status": "complete",
+  "generated_on": "2026-12-14",
+  "title": "Official Dacia brochure portfolio readiness refresh",
+  "source_of_truth": "data/master/sources.csv",
+  "base_commit_sha": "288ac267cb20b8ffe5beada0f180a87e7dbce3c7",
+  "master_data_changed": false,
+  "summary": {
+    "registered_brochure_sources": 6,
+    "fully_reconciled_sources": 3,
+    "partial_or_targeted_sources": 3,
+    "duplicate_imports_authorized": 0
+  },
+  "sources": [
+    {
+      "source_code": "src_pl_bigster_brochure_20251210",
+      "title": "DACIA BIGSTER broszura",
+      "document_date": "2025-12-10",
+      "pages": 24,
+      "sha256": "76795d4ea524172a324fd44b6a630ffbb14be9d151df8c95de79a8dd4e6aed74",
+      "status": "fully_assimilated_with_deferrals",
+      "evidence": [
+        "data/reporting/official_bigster_brochure_full_assimilation_20261125.json"
+      ],
+      "boundary": "Do not repeat the 24-page inventory or source-to-master reconciliation; preserve documented deferrals."
+    },
+    {
+      "source_code": "src_pl_spring_brochure_20260219",
+      "title": "DACIA SPRING broszura",
+      "document_date": "2026-02-19",
+      "pages": 22,
+      "sha256": "73a4c568ce273bc095f6ecf1cfa4f5f2a92324bb2f0bbc171ba45bb4a4cf3c8d",
+      "status": "fully_reconciled_with_deferrals",
+      "evidence": [
+        "project/source-audit/spring-brochure-20260219-page-inventory.md",
+        "data/reporting/spring_my26_brochure_full_source_to_master_reconciliation_20261125.json"
+      ],
+      "boundary": "All 22 pages have rendered inventory and source-to-master reconciliation; preserve conflicts and explicit deferrals."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_brochure_20260202",
+      "title": "DACIA SANDERO STEPWAY broszura",
+      "document_date": "2026-02-02",
+      "pages": 21,
+      "sha256": "800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48",
+      "status": "full_inventory_and_source_to_master_reconciliation_complete",
+      "evidence": [
+        "data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json",
+        "data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json"
+      ],
+      "new_visual_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        21
+      ],
+      "reused_prior_pages": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "boundary": "15 exact scalar observations already imported for five source-linked Eco-G 120 configurations; do not repeat."
+    },
+    {
+      "source_code": "src_pl_sandero_brochure_20260202",
+      "title": "DACIA SANDERO broszura",
+      "document_date": "2026-02-02",
+      "pages": 21,
+      "sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+      "status": "partial_review_full_text_inventory_rendered_visual_review_incomplete",
+      "evidence": [
+        "project/source-audit/sandero-brochure-20260202-audit.md",
+        "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
+        "data/reporting/sandero_brochure_page17_current_main_reconciliation_20261102.json"
+      ],
+      "explicit_recent_pages": [
+        7,
+        13,
+        14,
+        17,
+        18
+      ],
+      "completed_imports": {
+        "count": 12,
+        "ids": "9054-9065",
+        "pull_requests": [
+          1049,
+          1052
+        ]
+      },
+      "boundary": "Reuse all valid page evidence; do not repeat 12 imports or existing page 17/18/19 dispositions. Full visual review remains incomplete."
+    },
+    {
+      "source_code": "src_pl_duster_mini_brochure_20251020",
+      "title": "DACIA DUSTER mini broszura",
+      "document_date": "2025-10-20",
+      "pages": 25,
+      "sha256": "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e4632dd6ce85e8",
+      "status": "targeted_page_reviews_only_source_wide_inventory_not_recorded",
+      "evidence": [
+        "data/reporting/duster_mini_page20_exact_scalar_import_closure.json",
+        "data/reporting/duster_mini_equipment_page21_22_gap_import_20261104.json",
+        "data/reporting/duster_mini_equipment_page22_ambiguity_review.json",
+        "data/reporting/duster_mini_equipment_page23_ambiguity_review.json",
+        "data/reporting/duster_mini_speaker_count_import_20261211_001.json"
+      ],
+      "reused_pages": [
+        15,
+        16,
+        17,
+        20,
+        21,
+        22,
+        23
+      ],
+      "boundary": "Reuse pages 15-17 and 20-23; preserve manual-only Eco-G and exact powertrain applicability."
+    },
+    {
+      "source_code": "src_pl_jogger_brochure_20251217",
+      "title": "DACIA JOGGER broszura",
+      "document_date": "2025-12-17",
+      "pages": 23,
+      "sha256": "eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6",
+      "status": "targeted_page_reconciliations_complete_source_wide_inventory_not_recorded",
+      "evidence": [
+        "data/reporting/jogger_page19_source_observation_import_closure.json",
+        "data/reporting/jogger_equipment_page20_current_main_reconciliation_20261102.json",
+        "data/reporting/jogger_equipment_page21_current_main_reconciliation_20261104.json"
+      ],
+      "reused_pages": [
+        19,
+        20,
+        21
+      ],
+      "boundary": "Reuse all page 19-21 imports and dispositions; preserve unresolved conflicts."
+    }
+  ],
+  "candidate_ledger_context": {
+    "path": "data/reporting/official_dacia_pdf_candidate_ledger.json",
+    "sources": 5,
+    "pages": 114,
+    "candidates": 4256,
+    "warning": "Candidate presence is not proof of rendering, visual inspection or semantic disposition."
+  },
+  "selection": {
+    "package_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
+    "kind": "source_brochure_assimilation",
+    "source_code": "src_pl_sandero_brochure_20260202",
+    "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+    "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+    "page_count": 21,
+    "rationale": "Sandero has a complete text inventory and an explicitly incomplete rendered visual review. Its bounded 12-row residual import is complete, allowing the remaining evidence gap to be closed without repeating data imports. Duster Mini and Jogger remain later source-wide candidates.",
+    "page_scope": "Reconcile exact retained page-level text/render/review receipts for all 21 pages. Reuse valid artifacts and process only pages lacking valid retained evidence; derive exact missing page indices from artifacts rather than guessing.",
+    "duplicate_exclusions": [
+      "Do not repeat observations IDs 9054-9065 or their five import specs.",
+      "Do not repeat page 17 reconciliation or existing page 18/19 candidate chunks and ambiguity receipts.",
+      "Do not repeat any extraction/render/review with valid retained source identity and output hashes.",
+      "Do not transfer Stepway-only evidence or overwrite stronger dated cennik/configurator observations."
+    ],
+    "acceptance_criteria": [
+      "Inventory exact existing text/render/review evidence for pages 1-21 and identify missing/invalid evidence.",
+      "Reuse valid artifacts; process only pages without valid retained outputs, recording source SHA, physical page, operation, tool/runtime and output SHA-256.",
+      "Classify every page and material source fact against current source-linked master records and stronger dated official sources.",
+      "Preserve TCe 100 power, gearbox wording, width semantics, country-placeholder WLTP, under-floor 78 l, accessory and optional Media Nav boundaries.",
+      "Import only independently verified exact gaps; if none remain, close review-only with zero master mutation.",
+      "Do not mark fully assimilated until every page and material fact is classified."
+    ]
+  },
+  "deferred_priority": [
+    "Duster Mini source-wide inventory; reuse pages 15-17 and 20-23.",
+    "Jogger source-wide inventory; reuse pages 19-21."
+  ]
+}
