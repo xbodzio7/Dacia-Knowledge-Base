@@ -2,7 +2,7 @@
   "schema_version": 1,
   "report_id": "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
   "package_id": "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
-  "status": "complete",
+  "status": "needs_review",
   "generated_on": "2026-12-14",
   "title": "Official Dacia brochure portfolio readiness refresh",
   "source_of_truth": "data/master/sources.csv",
@@ -236,6 +236,7 @@
       }
     ],
     "scope": "Current-main reconciliation of six registered Polish Dacia brochure sources, retained evidence boundaries, and selection of the next non-duplicative Sandero hatchback visual-review package.",
-    "status": "current"
+    "status": "needs_review",
+    "review_note": "Deferred refresh: the Sandero source audit was updated to include complete 21-page visual coverage and the 8-10 source-to-master reconciliation. This report's embedded input Git blob SHA/SHA-256 for project/source-audit/sandero-brochure-20260202-audit.md is therefore stale. Do not treat this report as current until regenerated from the updated audit; retain its existing evidence and imports without repetition."
   }
 }
