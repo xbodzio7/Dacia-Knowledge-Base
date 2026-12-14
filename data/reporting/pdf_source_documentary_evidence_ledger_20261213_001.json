@@ -20,8 +20,8 @@
     "missing_source_sha256": [
       "src_pl_duster_price_my26_20261001"
     ],
-    "entries_with_source_page_references": 16,
-    "source_page_reference_records": 44
+    "entries_with_source_page_references": 19,
+    "source_page_reference_records": 56
   },
   "sources": [
     {
@@ -131,16 +131,17 @@
       "document_date": "2026-06-26",
       "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY essential stepway Eco-G 120 f.pdf",
       "source_sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
-      "evidence_class": "page_by_page_review_claim",
+      "evidence_class": "source_linked_import_history",
       "artifacts": [
         "data/reporting/sandero_stepway_essential_source_gap_review.md",
         "tools/import_sandero_stepway_essential_source_gap_20260626.py",
-        "tools/close_stepway_essential_reporting_dependencies_20260801.py"
+        "tools/close_stepway_essential_reporting_dependencies_20260801.py",
+        "data/reporting/sandero_ecog120_manual_gap_evidence.json"
       ],
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Review states page-by-page inspection against 24 scope records / 12 unique slots; no physical-page list or operation/output digest.",
+      "notes": "Exact source_page mappings are retained in fixed source-gap import specifications and/or structured source-gap evidence. References describe existing source-bound observations only; they are not complete page inventories, page hashes or operation receipts.",
       "source_page_references": [
         {
           "page": 2,
@@ -149,6 +150,22 @@
             "tools/import_sandero_stepway_essential_source_gap_20260626.py"
           ],
           "notes": "The fixed wheel-finish observation is explicitly assigned to printed page 2 in the import script's source-page contract."
+        },
+        {
+          "page": 3,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/reporting/sandero_ecog120_manual_gap_evidence.json"
+          ],
+          "notes": "Existing source-linked alternative-state observations on printed page 3 record the 3.5-inch TFT instrument cluster and Media Control system; exact source_code, source_page and source text are retained in the structured 2026-06-26 Sandero Eco-G manual gap-evidence file."
+        },
+        {
+          "page": 4,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/reporting/sandero_ecog120_manual_gap_evidence.json"
+          ],
+          "notes": "Existing source-linked alternative-state observation on printed page 4 records manual air conditioning; exact source_code, source_page and source text are retained in the structured 2026-06-26 Sandero Eco-G manual gap-evidence file."
         },
         {
           "page": 5,
@@ -175,15 +192,54 @@
       "document_date": "2026-06-26",
       "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY expression stepway Eco-G 120 auto f.pdf",
       "source_sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
-      "evidence_class": "page_by_page_review_claim",
+      "evidence_class": "source_linked_import_history",
       "artifacts": [
         "data/reporting/sandero_stepway_expression_auto_source_gap_review.md",
-        "tools/close_stepway_expression_auto_reporting_dependencies_20260801.py"
+        "tools/close_stepway_expression_auto_reporting_dependencies_20260801.py",
+        "data/imports/sandero_stepway_expression_auto_source_gap_20260626.csv",
+        "tools/import_sandero_stepway_expression_auto_source_gap_20260626.py",
+        "data/reporting/configuration_gap_evidence.json"
       ],
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Review states page-by-page inspection against 14 unique gap decisions; no physical-page list or operation/output digest."
+      "notes": "Exact source_page mappings are retained in fixed source-gap import specifications and/or structured source-gap evidence. References describe existing source-bound observations only; they are not complete page inventories, page hashes or operation receipts.",
+      "source_page_references": [
+        {
+          "page": 2,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/imports/sandero_stepway_expression_auto_source_gap_20260626.csv",
+            "tools/import_sandero_stepway_expression_auto_source_gap_20260626.py"
+          ],
+          "notes": "The fixed automatic-configuration import specification binds the existing wheel_finish = stalowe observation to printed page 2, section Felgi."
+        },
+        {
+          "page": 3,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/reporting/configuration_gap_evidence.json"
+          ],
+          "notes": "Existing source-linked alternative-state observations on printed page 3 record the 3.5-inch TFT instrument cluster and Media Display; exact source_code, source_page and source text are retained in the structured configuration gap-evidence file."
+        },
+        {
+          "page": 4,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/reporting/configuration_gap_evidence.json"
+          ],
+          "notes": "Existing source-linked alternative-state observation on printed page 4 records manual air conditioning; exact source_code, source_page and source text are retained in the structured configuration gap-evidence file."
+        },
+        {
+          "page": 6,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/imports/sandero_stepway_expression_auto_source_gap_20260626.csv",
+            "tools/import_sandero_stepway_expression_auto_source_gap_20260626.py"
+          ],
+          "notes": "The fixed automatic-configuration import specification binds the existing height, width-with-mirrors, ground-clearance and torque-RPM observations to printed page 6."
+        }
+      ]
     },
     {
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
@@ -209,16 +265,48 @@
       "document_date": "2026-06-26",
       "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY extreme stepway Eco-G 120 auto f.pdf",
       "source_sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
-      "evidence_class": "portfolio_gap_disposition",
+      "evidence_class": "source_linked_import_history",
       "artifacts": [
         "reports/recovered/dkb_source_coverage.md",
         "data/reporting/existing_configuration_missing_data_analysis.md",
-        "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.md"
+        "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.md",
+        "data/reporting/configuration_gap_evidence.json",
+        "data/imports/sandero_stepway_extreme_auto_source_gap_20260626.csv",
+        "tools/import_sandero_stepway_extreme_auto_source_gap_20260626.py"
       ],
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Portfolio completeness/gap dispositions; exact page-level review artifact not confirmed."
+      "notes": "Exact source_page mappings are retained in fixed source-gap import specifications and/or structured source-gap evidence. References describe existing source-bound observations only; they are not complete page inventories, page hashes or operation receipts.",
+      "source_page_references": [
+        {
+          "page": 3,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/reporting/configuration_gap_evidence.json"
+          ],
+          "notes": "Existing source-linked alternative-state observations on printed page 3 record the 7-inch colour instrument cluster and Media Display; exact source_code, source_page and source text are retained in the structured configuration gap-evidence file."
+        },
+        {
+          "page": 4,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/imports/sandero_stepway_extreme_auto_source_gap_20260626.csv",
+            "tools/import_sandero_stepway_extreme_auto_source_gap_20260626.py",
+            "data/reporting/configuration_gap_evidence.json"
+          ],
+          "notes": "The fixed automatic-configuration import specification binds parking_assist_system = standard to printed page 4; structured source evidence also records the page-4 automatic-air-conditioning statement."
+        },
+        {
+          "page": 6,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/imports/sandero_stepway_extreme_auto_source_gap_20260626.csv",
+            "tools/import_sandero_stepway_extreme_auto_source_gap_20260626.py"
+          ],
+          "notes": "The fixed automatic-configuration import specification binds the existing height, width-with-mirrors, ground-clearance and torque-RPM observations to printed page 6."
+        }
+      ]
     },
     {
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
@@ -227,16 +315,48 @@
       "document_date": "2026-06-26",
       "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY extreme stepway Eco-G 120 f.pdf",
       "source_sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
-      "evidence_class": "portfolio_gap_disposition",
+      "evidence_class": "source_linked_import_history",
       "artifacts": [
         "reports/recovered/dkb_source_coverage.md",
         "data/reporting/existing_configuration_missing_data_analysis.md",
-        "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.md"
+        "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.md",
+        "data/reporting/sandero_ecog120_manual_gap_evidence.json",
+        "data/imports/sandero_stepway_extreme_source_gap_20260626.csv",
+        "tools/import_sandero_stepway_extreme_source_gap_20260626.py"
       ],
       "declared_reviewed_pages": null,
       "page_text_hashes": null,
       "page_render_hashes": null,
-      "notes": "Portfolio completeness/gap dispositions; exact page-level review artifact not confirmed."
+      "notes": "Exact source_page mappings are retained in fixed source-gap import specifications and/or structured source-gap evidence. References describe existing source-bound observations only; they are not complete page inventories, page hashes or operation receipts.",
+      "source_page_references": [
+        {
+          "page": 3,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/reporting/sandero_ecog120_manual_gap_evidence.json"
+          ],
+          "notes": "Existing source-linked alternative-state observations on printed page 3 record the 7-inch colour instrument cluster and Media Display; exact source_code, source_page and source text are retained in the structured 2026-06-26 Sandero Eco-G manual gap-evidence file."
+        },
+        {
+          "page": 4,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/imports/sandero_stepway_extreme_source_gap_20260626.csv",
+            "tools/import_sandero_stepway_extreme_source_gap_20260626.py",
+            "data/reporting/sandero_ecog120_manual_gap_evidence.json"
+          ],
+          "notes": "The fixed manual-configuration import specification binds parking_assist_system = standard to printed page 4; structured source evidence also records the page-4 automatic-air-conditioning statement."
+        },
+        {
+          "page": 6,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/imports/sandero_stepway_extreme_source_gap_20260626.csv",
+            "tools/import_sandero_stepway_extreme_source_gap_20260626.py"
+          ],
+          "notes": "The fixed manual-configuration import specification binds the existing height, width-with-mirrors, ground-clearance and torque-RPM observations to printed page 6."
+        }
+      ]
     },
     {
       "source_code": "src_pl_duster_price_my26_py25_20260206",
