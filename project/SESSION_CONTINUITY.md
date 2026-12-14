@@ -2237,3 +2237,9 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 
 - The state-transition validator correctly identified model-level overlap with the prior Sandero portfolio and residual-gap reports. Added explicit machine-readable `selection_evidence.scope_resolutions` for both reports, separating their closed work (including IDs 9054-9065 and existing page 17/18/19 dispositions) from the remaining rendered-page evidence scope.
 - The package does not repeat those observations or reviews; the source identity and all no-repeat boundaries remain unchanged. Re-run the exact-head required checks.
+
+
+## PR #1082 fifth CI repair — 2026-12-14
+
+- The transition validator found that the Stepway reconciliation report also contains downstream Sandero hatchback scope declarations, so conservative model-token matching correctly requires an explicit resolution. Added a resolution stating that Stepway observations IDs 9000-9014 and Stepway configuration/page decisions are excluded; shared slot declarations are context only and no Stepway evidence is transferred.
+- The selected package remains limited to the separate Sandero hatchback PDF and four exact Expression/Journey configurations. Re-run all six required checks on the latest head.
