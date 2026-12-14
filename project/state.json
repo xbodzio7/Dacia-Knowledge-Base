@@ -117,20 +117,23 @@
         "Historical PR #752 source audit recovered: p.16 engine table, p.17-18 equipment matrices and p.19 dimension drawing were visually inspected; p.8-10 conservatively excluded because multimedia/safety review is described without exact page disambiguation.",
         "Added a fixed-source, fixed-page render-only runner and workflow. It verifies the archived Sandero PDF SHA-256 and 21-page count, renders only 14 remaining pages, and performs no text extraction or OCR.",
         "Initial fixed render completed and independently verified: physical pages 1-7, 11-15 and 20-21; durable 14-page SHA-256 receipt is data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json.",
-        "AE now has a second exact package/workflow allowlist for the only remaining unreceipted physical pages 8-10; it is gated on the initial verified receipt and absence of a residual verification receipt."
+        "AE now has a second exact package/workflow allowlist for the only remaining unreceipted physical pages 8-10; it is gated on the initial verified receipt and absence of a residual verification receipt.",
+        "AE automatically dispatched residual render workflow #49400200028 after PR #1093; only physical pages 8-10 rendered, with no text extraction or OCR.",
+        "Downloaded and independently verified artifact #16812639315: ZIP SHA-256 d343c521f836ed38fe2c005eb55460cc242e916d2d50e654f8c42667cd91e4f6; exact four-entry archive, manifest, PNG signatures, per-page hashes and sizes all PASS.",
+        "Visually classified pages 8-10: p.8 YouClip accessory mounting points and five-seat cabin visual; p.9 Media Control/Display/Nav Live multimedia; p.10 fatigue/distraction monitoring, AEBS pedestrian/cyclist detection, lane keeping and traffic-sign/speed warning illustrations. These marketing visuals do not establish trim applicability or create new master-data facts.",
+        "Published fixed-identity residual artifact receipt and verifier with PNG-signature regression tests; no master-data mutation or repeated extraction."
       ],
       "outstanding_steps": [
-        "Render only physical pages 8-10 from the exact registered PDF SHA and retain per-page hashes and runtime manifest.",
-        "Visually classify pages 8-10 against existing text inventory, source-linked master records and stronger dated official sources; do not repeat accepted observations 9054-9065 or pages already covered.",
-        "Publish durable residual page receipt and update source status only after all material page facts and existing deferrals are reconciled."
+        "Reconcile pages 8-10 visual classifications with the existing text inventory, source-linked master records and dated official price-list/equipment evidence; do not infer trim applicability from marketing pages.",
+        "Close the brochure source review only after material page facts and existing deferrals are explicitly reconciled; import nothing unless a distinct exact gap is proven by authoritative evidence."
       ],
-      "next_action": "AE dispatches the fixed residual pages 8-10 render workflow after verifying the existing 14-page artifact receipt. Inspect only the three new page images, publish a durable receipt, then complete source-to-master classification; do not rerender existing pages or repeat observations 9054-9065.",
+      "next_action": "Perform a bounded source-to-master reconciliation for the page 8-10 marketing claims against existing text inventory and dated official price-list/equipment evidence. Preserve the visual-only boundary; no import unless a distinct exact gap is proven.",
       "residual_scope": "Render only physical pages 8, 9 and 10; previously verified pages 1-7, 11-15, 20-21 and historical reviewed pages 16-19 are excluded."
     },
     "source_paths": [
       "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf"
     ],
-    "next_action": "AE dispatches the fixed residual pages 8-10 render workflow after verifying the existing 14-page artifact receipt. Inspect only the three new page images, publish a durable receipt, then complete source-to-master classification; do not rerender existing pages or repeat observations 9054-9065."
+    "next_action": "Perform a bounded source-to-master reconciliation for the page 8-10 marketing claims against existing text inventory and dated official price-list/equipment evidence. Preserve the visual-only boundary; no import unless a distinct exact gap is proven."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -208,5 +211,5 @@
     "reason": "The refreshed portfolio diagnostic is complete in PR #1047; all seven ranked source groups are exhausted. Advance to the distinct registered Sandero brochure source for exact remaining gaps rather than repeating cennik/configurator searches.",
     "decision_ref": "PR #1047; workflow run #48975876954; artifact #16617601075"
   },
-  "next_action": "AE dispatches the fixed residual pages 8-10 render workflow after verifying the existing 14-page artifact receipt. Inspect only the three new page images, publish a durable receipt, then complete source-to-master classification; do not rerender existing pages or repeat observations 9054-9065."
+  "next_action": "Perform a bounded source-to-master reconciliation for the page 8-10 marketing claims against existing text inventory and dated official price-list/equipment evidence. Preserve the visual-only boundary; no import unless a distinct exact gap is proven."
 }

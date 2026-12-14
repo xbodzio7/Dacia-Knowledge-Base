@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "verified",
+  "package_id": "sandero_brochure_residual_pages_8_10_20261214_001",
+  "workflow_run_id": 49400200028,
+  "run_attempt": 1,
+  "head_sha": "36eacf0a268cffd4cacf4838ed4e2399d11a175e",
+  "artifact_id": 16812639315,
+  "artifact_name": "sandero-residual-pages-8-10-49400200028",
+  "artifact_sha256": "d343c521f836ed38fe2c005eb55460cc242e916d2d50e654f8c42667cd91e4f6",
+  "manifest_sha256": "a1b4914e003d9473760fd31b15bc7dac18ee9aa8bab92db44662ccc9f7951cb9",
+  "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+  "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+  "expected_page_count": 21,
+  "rendered_pages": [
+    8,
+    9,
+    10
+  ],
+  "verified_page_count": 3,
+  "renderer": "pdftoppm version 24.02.0",
+  "render_dpi": 120,
+  "text_extraction_performed": false,
+  "ocr_performed": false,
+  "archive_entries": [
+    "pages/page-008.png",
+    "pages/page-009.png",
+    "pages/page-010.png",
+    "render-manifest.json"
+  ],
+  "pages": [
+    {
+      "physical_page": 8,
+      "image_path": "pages/page-008.png",
+      "image_sha256": "7b239b3f08eb3aee41128802c80aa93f5eb36313123a707f8dd843117144b640",
+      "image_size_bytes": 3943067,
+      "classification": "YouClip accessory mounting points and five-seat cabin visual; marketing illustration, not evidence of trim applicability or accessory pricing."
+    },
+    {
+      "physical_page": 9,
+      "image_path": "pages/page-009.png",
+      "image_sha256": "cecf8cfe765eb61d6f4a79440c215968e7dc52ebc32ce5ef6c8f5aefe7b7745b",
+      "image_size_bytes": 5983877,
+      "classification": "Media Control, Media Display and Media Nav Live multimedia descriptions/illustrations; version/equipment claims require dated price-list or equipment matrix reconciliation."
+    },
+    {
+      "physical_page": 10,
+      "image_path": "pages/page-010.png",
+      "image_sha256": "fd9d1bd61aa3959233907f1ec52c23eb7396d309356d7f68d5a6148e1199cff7",
+      "image_size_bytes": 1595608,
+      "classification": "Driver assistance and safety marketing illustrations: driver fatigue/distraction monitoring, AEBS with pedestrian/cyclist detection, lane keeping, traffic-sign recognition/speed warning; no trim-level applicability established."
+    }
+  ],
+  "verification": {
+    "exact_zip_entry_set": true,
+    "no_duplicate_entries": true,
+    "no_path_traversal": true,
+    "manifest_identity": true,
+    "png_signatures": true,
+    "per_page_sha256": true,
+    "per_page_sizes": true,
+    "source_identity": true,
+    "run_identity": true,
+    "verification_method": "Downloaded GitHub Actions artifact and independently checked archive digest, manifest, exact ZIP entry set, PNG signatures, and every page hash/size."
+  }
+}
