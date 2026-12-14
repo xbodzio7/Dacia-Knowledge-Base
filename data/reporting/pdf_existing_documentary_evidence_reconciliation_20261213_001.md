@@ -229,3 +229,19 @@ The structured `data/reporting/sandero_ecog120_manual_gap_evidence.json` indepen
 | `src_pl_sandero_journey_ecog120_mt_20260626` | 3 | 7-inch colour instrument cluster; Media Display |
 
 These are existing source-linked availability observations/alternative states, not newly inferred data. Journey page 4 and the wheel-finish page-2 observations are already covered by the fixed source-closure importer and package evidence above. No broader reviewed-page inventory is asserted.
+
+
+## Pass 10 — Sandero Stepway MY26 2026-06-26 remaining configuration page references (2026-12-14)
+
+Exact page mappings were recovered from the five existing fixed import specifications and the structured source-gap evidence files. This pass reuses the already committed import outputs; no PDF was downloaded, rendered, re-extracted or re-reviewed.
+
+| Source | Printed pages | Existing source-bound evidence |
+|---|---:|---|
+| `src_pl_sandero_stepway_essential_ecog120_mt_20260626` | 3, 4 | Existing page-3 TFT/Media Control and page-4 manual-air-conditioning alternative-state evidence; pages 2, 5 and 6 remain as previously recorded. |
+| `src_pl_sandero_stepway_expression_ecog120_at_20260626` | 2, 3, 4, 6 | Fixed import specification for wheel finish and technical values on pages 2 and 6; structured configuration evidence for page-3 TFT/Media Display and page-4 manual air conditioning. |
+| `src_pl_sandero_stepway_extreme_ecog120_mt_20260626` | 3, 4, 6 | Structured manual evidence for page-3 cluster/Media Display and page-4 air-conditioning state; fixed importer binds parking assistance to page 4 and technical values to page 6. |
+| `src_pl_sandero_stepway_extreme_ecog120_at_20260626` | 3, 4, 6 | Structured automatic evidence for page-3 cluster/Media Display and page-4 air-conditioning state; fixed importer binds parking assistance to page 4 and technical values to page 6. |
+
+All new records use `imported_observation_page` and remain source-code-specific. They document existing source-linked observations and alternative-state evidence; they do not assert complete page inventories or page-operation receipts. Existing page references were not duplicated. No master data, source registry rows, source binaries, hashes or branch protections were changed.
+
+The ledger now contains `19` of 25 scoped sources with explicit page references, comprising `56` records. The Duster MY26 2026-10-01 source remains the sole scoped source without SHA-256.
