@@ -44,7 +44,7 @@ Use the already registered and hash-verified 21-page Sandero brochure to add exa
 
 **Refresh Official Dacia Brochure Portfolio Readiness and Select Next Source Package** — `active`
 
-Reconcile the six registered Polish brochure sources against latest merged reports and current master data. Identify fully reconciled sources, targeted-page sources, partial visual inventories and genuinely unreviewed scope; then select exactly one high-yield source-backed package. The November 26 Stepway recommendation is stale: the Stepway 21-page inventory and December 8 visual/source-to-master reconciliation are complete. Sandero hatchback residual imports are complete through PRs #1049/#1052. Reuse existing Duster Mini pages 20–23 and Jogger pages 19–21 reviews. Do not repeat completed Stepway, Sandero, Bigster or Spring work. This diagnostic makes no master-data changes.
+Reconcile current-main brochure source status after the Stepway full inventory/reconciliation and Sandero hatchback residual gap closure; identify the highest-yield remaining source-backed package without repeating completed page reviews or imports.
 
 ## Autonomy
 
