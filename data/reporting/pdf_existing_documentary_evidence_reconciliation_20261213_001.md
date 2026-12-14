@@ -216,3 +216,16 @@ Three exact page references were recovered from existing structured source-gap r
 The exact `source_page` values are present in both the structured source-gap review JSON and the fixed importer's `SPEC_ROWS`; the package record independently states the same page-to-observation mapping. These three records describe only already-imported observations. They do not claim a full page inventory, create page-operation receipts or add page hashes. Existing source SHA-256 values remain unchanged. No PDF was downloaded, rendered, re-extracted or re-reviewed; no master data, source registry rows, source binaries or branch protections were changed.
 
 The ledger now contains 16 of the 25 scoped sources with explicit page references, comprising 41 reference records. The Duster MY26 2026-10-01 price list remains the sole source without SHA-256.
+
+
+### Additional page-3/page-4 observation evidence for Sandero Expression and Journey
+
+The structured `data/reporting/sandero_ecog120_manual_gap_evidence.json` independently preserves exact `source_code`, `source_page`, and source text for existing alternative-state observations:
+
+| Source | Page | Existing source-linked observations |
+|---|---:|---|
+| `src_pl_sandero_expression_ecog120_mt_20260626` | 3 | 3.5-inch TFT instrument cluster; Media Display |
+| `src_pl_sandero_expression_ecog120_mt_20260626` | 4 | Manual air conditioning |
+| `src_pl_sandero_journey_ecog120_mt_20260626` | 3 | 7-inch colour instrument cluster; Media Display |
+
+These are existing source-linked availability observations/alternative states, not newly inferred data. Journey page 4 and the wheel-finish page-2 observations are already covered by the fixed source-closure importer and package evidence above. No broader reviewed-page inventory is asserted.
