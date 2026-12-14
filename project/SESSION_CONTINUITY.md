@@ -2199,3 +2199,14 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - The 2026-11-26 readiness report's Stepway selection is stale: the 21-page full inventory is complete and the 2026-12-08 visual/source-to-master reconciliation is also complete. Sandero hatchback residual gap closure was merged in PR #1049/#1052. Do not repeat either package.
 - Canonical next task: `official_dacia_brochure_portfolio_readiness_refresh_20261214_001`. Reconcile all six registered brochure sources against latest merged reports/master data and select one genuinely incomplete, high-yield source scope. Exclude completed Stepway, Sandero, Bigster and Spring work; reuse existing Jogger and Duster Mini page reviews.
 - Active documentation branch: `docs/close-pdf-evidence-guard-select-stepway-20261214`. Complete six exact-head checks, then squash-merge only if current-main, clean and expected-head verified.
+
+
+## Latest durable checkpoint — 2026-12-14 (PR #1081 merged; six-source brochure readiness refreshed)
+
+- PR #1081 was squash-merged as `288ac267cb20b8ffe5beada0f180a87e7dbce3c7` after all six required checks passed on exact head `88ad2392253b22095e5162c80637103f19295a90`; base SHA `2ed74f60ba6f9a5032b72b99f0c0776222f0f81e`, zero commits behind, clean mergeability.
+- Post-merge AE run #49328227649 on that exact main SHA completed successfully. Safety contract PASS; planner `ready_for_maintainer`; executor result `skipped_no_allowlisted_executor` for the portfolio diagnostic; PR-dispatch step succeeded. The current AE does not execute portfolio diagnostics or author source-data packages.
+- Six-source status is recorded in `data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json`: Bigster (24 pages), Spring (22) and Sandero Stepway (21) are complete with explicit deferrals; Sandero hatchback (21) has a complete text inventory but incomplete rendered visual review; Duster Mini (25) has targeted review pages 15-17 and 20-23; Jogger (23) has targeted review pages 19-21.
+- Sandero hatchback's 12 residual imports (IDs 9054-9065) and five import specs are complete through PR #1049/#1052. Do not repeat them.
+- Selected next package: `sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001`. Reconcile exact retained page-level text/render/review receipts across pages 1-21 and inspect only pages lacking valid evidence. Do not guess missing page indices or rerun existing extraction/render operations. Preserve source SHA `adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97`.
+- Deferred candidates: Duster Mini after reusing pages 15-17 and 20-23; Jogger after reusing pages 19-21. Bigster, Spring and Stepway are closed for current brochure assimilation.
+- No master data changed in the portfolio diagnostic. No TinyFish dependency was introduced.
