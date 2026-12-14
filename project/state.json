@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2088,
+    "tests": 2092,
     "csv_files": 48,
     "rows": 24275,
     "configuration_values": 9034,
@@ -113,15 +113,15 @@
         "Stale Stepway selection rejected; Stepway full inventory and December 8 reconciliation confirmed complete.",
         "Sandero hatchback residual imports confirmed complete through PR #1049/#1052.",
         "Duster Mini pages 15-17 and 20-23 and Jogger pages 19-21 recorded as reuse boundaries.",
-        "Checked the current GitHub tree and retained Actions artifact catalog: no Sandero hatchback source-specific page-render manifest or retained render artifact was found; the audit records representative visual inspection but does not identify exact page indices."
+        "Checked the current GitHub tree and retained Actions artifact catalog: no Sandero hatchback source-specific page-render manifest or retained render artifact was found; the audit records representative visual inspection but does not identify exact page indices.",
+        "Historical PR #752 source audit recovered: p.16 engine table, p.17-18 equipment matrices and p.19 dimension drawing were visually inspected; p.8-10 conservatively excluded because multimedia/safety review is described without exact page disambiguation.",
+        "Added a fixed-source, fixed-page render-only runner and workflow. It verifies the archived Sandero PDF SHA-256 and 21-page count, renders only 15 remaining pages, and performs no text extraction or OCR."
       ],
       "outstanding_steps": [
-        "Recover exact previously visually inspected physical page indices from historical source-review records; do not infer them from narrative descriptions.",
-        "Reconcile exact retained per-page rendered/text/review receipts for Sandero pages 1-21.",
-        "Review only pages without valid existing visual evidence.",
-        "Complete source-to-master fact classification and import only exact verified gaps."
+        "Run the render-only workflow on the immutable main revision and retain its page images plus per-page SHA-256 manifest.",
+        "Review the 15 newly rendered pages and classify each page and material fact against existing source-linked master records; preserve all prior imports and deferrals."
       ],
-      "next_action": "Search historical Sandero source-review PRs, workflow runs and retained artifacts for exact visual-review page indices. Do not start a new render or visual review until prior reviewed pages can be excluded safely."
+      "next_action": "After this render-only workflow merges, dispatch its fixed Sandero package from the immutable main revision; inspect the artifact manifest and images, then complete source-to-master classification without repeating IDs 9054-9065."
     },
     "source_paths": [
       "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf"
@@ -193,7 +193,7 @@
     "result": "completed",
     "current_main_reconciliation": "completed",
     "next_package_selection": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
-    "rationale": "PR #1084 merged as fc41af1822bb2ccbeb4c3a97fea7b885c29707a9 after all six required checks passed on exact head b845344b0573419fa92e546bf43adf6a9bdc6819. Post-merge AE run #49347765759 passed safety contract and planner/executor/dispatch steps; the planned Sandero package is queued_for_activation and correctly skipped by the fail-closed executor. Sandero prior visual-review page indices remain unresolved; no new PDF operation was started."
+    "rationale": "PR #1085 merged as 8b02560a0076ad6fafc3f6c935c45125640468d after all six required checks passed. Historical PR #752 audit establishes exact previously inspected pages 16-19; multimedia/safety illustrations are only described categorically, so pages 8-10 are conservatively excluded. Added a strict render-only Sandero workflow for pages 1-7, 11-15, 20-21 with fixed source SHA, 21-page check, per-page image hashes, and no text extraction/OCR. No PDF operation has yet run."
   },
   "next_package_selection": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
   "rationale": "The current six-source portfolio refresh confirms Bigster, Spring and Stepway complete; Sandero hatchback's 21-page text inventory exists but rendered visual review is explicitly incomplete, while its 12 recent data imports are closed. Select Sandero remaining rendered-page evidence as the next package; reuse all valid page outputs and do not repeat prior reviews/imports. Duster Mini and Jogger remain later source-wide candidates.",
@@ -203,5 +203,5 @@
     "reason": "The refreshed portfolio diagnostic is complete in PR #1047; all seven ranked source groups are exhausted. Advance to the distinct registered Sandero brochure source for exact remaining gaps rather than repeating cennik/configurator searches.",
     "decision_ref": "PR #1047; workflow run #48975876954; artifact #16617601075"
   },
-  "next_action": "Search historical Sandero source-review PRs, workflow runs and retained artifacts for exact visual-review page indices. Do not start a new render or visual review until prior reviewed pages can be excluded safely."
+  "next_action": "After this render-only workflow merges, dispatch its fixed Sandero package from the immutable main revision; inspect the artifact manifest and images, then complete source-to-master classification without repeating IDs 9054-9065."
 }
