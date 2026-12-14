@@ -89,3 +89,15 @@ No master-data mutation is justified by this audit alone. Existing configuration
 2. decide whether a dedicated under-floor storage attribute is warranted;
 3. reconcile remaining brochure-only technical claims against configuration PDFs/current price lists;
 4. then promote the source to fully_assimilated_with_deferrals if all pages are classified.
+
+
+## Historical visual-review scope recovered from PR #752
+
+The original PR #752 added this audit and its 21-page inventory. The audit's narrative can be mapped to exact physical pages where the inventory is unambiguous:
+
+- Page 16: engine / gearbox / performance / WLTP / masses table — previously visually inspected.
+- Pages 17-18: equipment matrices — previously visually inspected.
+- Page 19: dimension drawing — previously visually inspected.
+- Multimedia and safety illustrations are mentioned as visually inspected, but the audit does not say which of pages 8-10 were individually rendered. To avoid repeating any potentially completed review, the render-only package excludes all pages 8-10 conservatively.
+
+This produces a bounded new render scope of pages 1-7, 11-15 and 20-21 (15 pages). This is an explicit conservative exclusion, not a claim that every page 8-10 was individually inspected. The 12 accepted observations 9054-9065 and the existing page 17/18/19 dispositions remain closed; this operation is visual evidence only.
