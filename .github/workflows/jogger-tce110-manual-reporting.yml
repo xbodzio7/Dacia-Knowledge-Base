@@ -3,7 +3,7 @@ name: Jogger TCe 110 Manual Reporting
 on:
   pull_request:
     paths:
-      - ".github/workflows/**"
+      - ".github/workflows/jogger-tce110-manual-reporting.yml"
       - ".github/actions/**"
       - "assets/**"
       - "data/**"
