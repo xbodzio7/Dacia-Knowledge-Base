@@ -1,0 +1,79 @@
+name: Sandero brochure render-only evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      package_id:
+        description: Fixed allowlisted source package
+        required: true
+        type: choice
+        options:
+          - sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001
+  pull_request:
+    paths:
+      - ".github/workflows/sandero-brochure-render-only.yml"
+      - "tools/sandero_brochure_render_only.py"
+      - "tools/test_sandero_brochure_render_only.py"
+      - "project/source-audit/sandero-brochure-20260202-audit.md"
+      - "project/SESSION_CONTINUITY.md"
+      - "project/AI_WORKING_AGREEMENT.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sandero-brochure-render-only-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  contract:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out exact pull-request head without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Validate render-only contract and regression tests
+        run: |
+          set -euo pipefail
+          grep -Fq 'type: choice' .github/workflows/sandero-brochure-render-only.yml
+          grep -Fq 'contents: read' .github/workflows/sandero-brochure-render-only.yml
+          grep -Fq 'text_extraction_performed' tools/sandero_brochure_render_only.py
+          grep -Fq 'ocr_performed' tools/sandero_brochure_render_only.py
+          grep -Fq 'pdftoppm' tools/sandero_brochure_render_only.py
+          ! grep -Fq 'pdftotext' tools/sandero_brochure_render_only.py
+          ! grep -Fq 'tesseract' tools/sandero_brochure_render_only.py
+          python -m unittest -v tools.test_sandero_brochure_render_only
+
+  render:
+    if: github.event_name == 'workflow_dispatch' && inputs.package_id == 'sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out immutable source revision without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install pinned PDF renderer
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends poppler-utils
+          test "$(pdfinfo -v 2>&1 | head -n 1)" = "pdfinfo version 24.02.0"
+          test "$(pdftoppm -v 2>&1 | head -n 1)" = "pdftoppm version 24.02.0"
+      - name: Render only allowlisted outstanding pages
+        run: |
+          set -euo pipefail
+          python tools/sandero_brochure_render_only.py \
+            --source "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf" \
+            --output-dir "${RUNNER_TEMP}/sandero-render-only"
+      - name: Upload render manifest and page images
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sandero-brochure-render-only-${{ github.run_id }}
+          path: ${{ runner.temp }}/sandero-render-only/
+          if-no-files-found: error
+          retention-days: 30
