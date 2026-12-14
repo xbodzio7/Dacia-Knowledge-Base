@@ -143,3 +143,15 @@ The 2026-11-26 brochure readiness report's Stepway recommendation is stale. The 
 - Historical PR #752 audit identifies p.16 (engine table), p.17-18 (equipment matrices) and p.19 (dimension drawing) as previously visually inspected. Multimedia/safety visual review is not page-disambiguated; p.8-10 are conservatively excluded from new operations.
 - A dedicated fixed-source render-only workflow and tested helper are under development. The allowlist is one Sandero brochure package and exact archived PDF SHA/page count; fixed page scope is 1-7, 11-15, 20-21 (14 pages). It records per-page image SHA-256 and renderer/runtime provenance; it performs no text extraction or OCR.
 - The workflow is not yet merged or dispatched. AE still has no executor/dispatcher for this brochure package. Do not describe the package as executed until the workflow artifact has been retained and reviewed.
+
+## Sandero render-only workflow merged; AE execution boundary — 2026-12-14
+
+- PR #1086 merged as `8e0c6b5610c4df6e150b1072612a16758cea235c` after all six required checks passed on exact head `03f57067844bd588063adf69662be97ffdeceeb2`; base `main` was current and protected.
+- The fixed render-only workflow is now present on `main`. It targets the registered Sandero hatchback PDF SHA `adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97`, expects 21 pages and renders exactly 14 pages: 1–7, 11–15, 20–21. It does not run text extraction or OCR.
+- Post-merge AE run #49353597362 succeeded: safety contract PASS; planner selected the Sandero package as `queued_for_activation`; executor returned `skipped_no_allowlisted_executor`; independent PR validation dispatch completed. This proves orchestration continuity, not execution of the brochure task.
+- The workflow has only `workflow_dispatch` for execution. Current GitHub connector exposes read operations and PR/file operations but no workflow-dispatch action; no dispatch or render artifact is claimed. AE also lacks the narrow allowlisted dispatcher for this package.
+- Correction: earlier state text said 15 pages; the fixed page allowlist contains 14. Canonical state and generated summary are corrected in the follow-up checkpoint PR.
+
+## Operating-method assessment — 2026-12-14
+
+The GitHub-first, small-package, exact-head-validated workflow remains the safest operating model, but it is not yet optimal for throughput. The main inefficiencies are (1) AE can plan but not execute this package, (2) task-specific workflows still require manual dispatch, (3) many independent PRs repeat the same six-check validation, and (4) historical status documents can drift unless every run writes one canonical receipt. Improvements should be incremental: a package-specific, fixed-input dispatch adapter; reusable source-operation receipts; event-driven execution after merge; selective non-required CI; and a single end-of-run state update. Preserve all six required checks and main protection. Do not introduce arbitrary shell/path execution, a generic browser agent, or a TinyFish dependency.

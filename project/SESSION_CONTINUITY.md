@@ -2273,3 +2273,11 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - New branch `feat/sandero-brochure-render-only-workflow-20261214` adds a fixed-source render-only runner, four regression tests and workflow. Fixed source SHA `adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97`, expected 21 pages; renders only pages 1-7, 11-15, 20-21 (14 pages), records image SHA-256 and runtime provenance, and does not extract text or run OCR.
 - The 12 accepted observations 9054-9065 and previous page 17-19 semantic/import dispositions remain closed. No master data changed. Render workflow has not yet run; no page images/receipt exist yet.
 - AE does not yet dispatch this new workflow. Follow-up after this PR: merge after six required checks, dispatch the fixed workflow on immutable main, inspect the artifact, then implement the narrow AE allowlisted dispatch adapter if justified.
+
+## Latest checkpoint — PR #1086 merged; AE remains non-executing for Sandero — 2026-12-14
+
+- PR #1086 merged as `8e0c6b5610c4df6e150b1072612a16758cea235c` after all six required checks passed on exact head `03f57067844bd588063adf69662be97ffdeceeb2`.
+- Fixed Sandero render-only allowlist: 14 physical pages (1–7, 11–15, 20–21), not 15. Source PDF SHA `adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97`; expected 21 pages. No text extraction or OCR.
+- AE post-merge run #49353597362 succeeded but only queued the package and skipped execution because no allowlisted executor exists. The workflow is available on main, but it has not been dispatched; no render artifact exists.
+- Current GitHub connector lacks a workflow-dispatch write action. Do not imply that the workflow was launched. Next engineering increment: implement and test a narrowly allowlisted AE dispatch action for this exact workflow/package, with exact workflow ID, branch `main`, package ID, source identity and idempotency guard; alternatively request the one manual workflow_dispatch action only if the connector remains unable to dispatch.
+- Current approach is safe but not throughput-optimal: keep six required gates, reduce irrelevant workflows, batch mechanical docs/state updates, and add operation receipts. Avoid repeated standalone PRs for documentation-only checkpoints unless they close a meaningful state boundary.
