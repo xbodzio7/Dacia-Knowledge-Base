@@ -2199,3 +2199,47 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - The 2026-11-26 readiness report's Stepway selection is stale: the 21-page full inventory is complete and the 2026-12-08 visual/source-to-master reconciliation is also complete. Sandero hatchback residual gap closure was merged in PR #1049/#1052. Do not repeat either package.
 - Canonical next task: `official_dacia_brochure_portfolio_readiness_refresh_20261214_001`. Reconcile all six registered brochure sources against latest merged reports/master data and select one genuinely incomplete, high-yield source scope. Exclude completed Stepway, Sandero, Bigster and Spring work; reuse existing Jogger and Duster Mini page reviews.
 - Active documentation branch: `docs/close-pdf-evidence-guard-select-stepway-20261214`. Complete six exact-head checks, then squash-merge only if current-main, clean and expected-head verified.
+
+
+## Latest durable checkpoint — 2026-12-14 (PR #1081 merged; six-source brochure readiness refreshed)
+
+- PR #1081 was squash-merged as `288ac267cb20b8ffe5beada0f180a87e7dbce3c7` after all six required checks passed on exact head `88ad2392253b22095e5162c80637103f19295a90`; base SHA `2ed74f60ba6f9a5032b72b99f0c0776222f0f81e`, zero commits behind, clean mergeability.
+- Post-merge AE run #49328227649 on that exact main SHA completed successfully. Safety contract PASS; planner `ready_for_maintainer`; executor result `skipped_no_allowlisted_executor` for the portfolio diagnostic; PR-dispatch step succeeded. The current AE does not execute portfolio diagnostics or author source-data packages.
+- Six-source status is recorded in `data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json`: Bigster (24 pages), Spring (22) and Sandero Stepway (21) are complete with explicit deferrals; Sandero hatchback (21) has a complete text inventory but incomplete rendered visual review; Duster Mini (25) has targeted review pages 15-17 and 20-23; Jogger (23) has targeted review pages 19-21.
+- Sandero hatchback's 12 residual imports (IDs 9054-9065) and five import specs are complete through PR #1049/#1052. Do not repeat them.
+- Selected next package: `sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001`. Reconcile exact retained page-level text/render/review receipts across pages 1-21 and inspect only pages lacking valid evidence. Do not guess missing page indices or rerun existing extraction/render operations. Preserve source SHA `adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97`.
+- Deferred candidates: Duster Mini after reusing pages 15-17 and 20-23; Jogger after reusing pages 19-21. Bigster, Spring and Stepway are closed for current brochure assimilation.
+- No master data changed in the portfolio diagnostic. No TinyFish dependency was introduced.
+
+
+## PR #1082 CI repair checkpoint — 2026-12-14
+
+- Initial final-head checks on `8760704c994571d6b38da249a57e0db6fb9217df` exposed two independent validation defects in the newly added portfolio report/state, not in source data: (1) report-freshness requires embedded `report_metadata` with timezone-aware generation time, repository, base SHA, non-empty input fingerprints, scope and status; (2) state-transition validation requires a completed package to carry PR number, report path, completion date and a package commit SHA that changed that exact report.
+- Added provenance metadata to `data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json`, with SHA-1 Git blob and SHA-256 fingerprints for eight exact input files; aligned the Markdown companion's Generated/Analysed commit/Status/Scope fields.
+- Updated `project/state.json` with PR #1082 completion evidence. The report-changing package commit is `a9971d818587bdf9014cb3d76dc0e6d3cedd5beb`; state update commit is `b0f76d495551c4e7c1974be5941f8aa3cc22189f`.
+- Re-run the exact-head six required checks after these repairs. Do not merge until all six pass on the latest head and the PR is current, zero commits behind, mergeable and clean.
+
+
+## PR #1082 second CI repair — 2026-12-14
+
+- Exact-head rerun on `6908cebf7f066eb31774efe7a8f8c00e3b873371` found two remaining contract details: report registry `depends_on_paths` must be a subset of direct report provenance inputs (removed the source CSV and source-audit Markdown, retaining six direct reporting JSON inputs); canonical next-package `selection_evidence.residual_scope` must be explicit and non-empty (added the exact Sandero hatchback boundary and no-repeat exclusions).
+- No master data, source PDFs, extraction outputs, branch protection or required-check definitions changed. Re-run all six required checks on the latest head before any merge.
+
+
+## PR #1082 third CI repair — 2026-12-14
+
+- Exact-head CI clarified report dependency semantics: registered JSON reports must be declared in `depends_on` by report ID; only unregistered JSON report inputs belong in `depends_on_paths`. Updated the six-source readiness report registry accordingly (five registered report IDs plus the unregistered candidate-ledger JSON path).
+- The canonical `next_package` is a `source_` kind and therefore now declares its exact archived source PDF in `source_paths`. The Sandero hatchback SHA and page count remain unchanged.
+- Re-run all six required checks on the latest head. No master data or source binaries changed.
+
+
+## PR #1082 fourth CI repair — 2026-12-14
+
+- The state-transition validator correctly identified model-level overlap with the prior Sandero portfolio and residual-gap reports. Added explicit machine-readable `selection_evidence.scope_resolutions` for both reports, separating their closed work (including IDs 9054-9065 and existing page 17/18/19 dispositions) from the remaining rendered-page evidence scope.
+- The package does not repeat those observations or reviews; the source identity and all no-repeat boundaries remain unchanged. Re-run the exact-head required checks.
+
+
+## PR #1082 fifth CI repair — 2026-12-14
+
+- The transition validator found that the Stepway reconciliation report also contains downstream Sandero hatchback scope declarations, so conservative model-token matching correctly requires an explicit resolution. Added a resolution stating that Stepway observations IDs 9000-9014 and Stepway configuration/page decisions are excluded; shared slot declarations are context only and no Stepway evidence is transferred.
+- The selected package remains limited to the separate Sandero hatchback PDF and four exact Expression/Journey configurations. Re-run all six required checks on the latest head.

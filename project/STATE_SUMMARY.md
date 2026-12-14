@@ -36,15 +36,15 @@
 
 ## Current package
 
-**Sandero Official Brochure Residual Gap Closure** — `complete`
+**Refresh Official Dacia Brochure Portfolio Readiness and Select Next Source Package** — `complete`
 
-Use the already registered and hash-verified 21-page Sandero brochure to add exact missing observations for source-linked Eco-G 120 Expression/Journey configurations. Target pages 7, 13, 14 and 18; preserve optional-package boundaries and avoid repeating previously reviewed cennik/configurator pages.
+Reconcile all six registered Polish brochure sources against current-main reports and select one genuinely incomplete high-yield source scope without repeating completed work.
 
 ## Next package
 
-**Refresh Official Dacia Brochure Portfolio Readiness and Select Next Source Package** — `active`
+**Sandero Brochure Remaining Rendered-Page Inventory and Source-to-Master Closure** — `planned`
 
-Reconcile current-main brochure source status after the Stepway full inventory/reconciliation and Sandero hatchback residual gap closure; identify the highest-yield remaining source-backed package without repeating completed page reviews or imports.
+Complete remaining rendered-page evidence and source-to-master classification for the archived 21-page Sandero hatchback brochure; reuse every valid existing page artifact and review only pages lacking valid evidence, without repeating the 12 completed imports.
 
 ## Autonomy
 
