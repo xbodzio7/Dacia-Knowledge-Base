@@ -255,3 +255,18 @@ The complete tracked Git tree at main commit `8b27e59af0ff926e7580f0da49e8ff22ed
 The AE schedule-delivery question has also advanced: scheduled run [#49232656955](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49232656955) completed successfully on 2026-12-14 at 07:08 UTC. Its raw job log confirms the safety contract, canonical planner, allowlisted ledger executor and validator all passed (20/25 scoped sources with page references, 58 records, one source without SHA-256). This proves schedule delivery occurred at least once, not that every scheduled interval is guaranteed. After PR #1077, push-triggered run [#49244541781](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49244541781) also completed successfully on main SHA `8b27e59af0ff926e7580f0da49e8ff22edee011b` with the same semantic ledger validation.
 
 No PDF was downloaded, rendered, re-extracted or re-reviewed in this pass. No master data, source registry rows, source binaries or branch protections were changed.
+
+
+
+## Pass 13 — first standardized page-operation receipt (Jogger MY26 2026-11-02, 2026-12-14)
+
+The existing source-capture artifact from workflow run [#44948446147](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/44948446147), job `136980835720`, supports the first standardized page-operation receipt without repeating any PDF operation.
+
+- Source: `src_pl_jogger_price_my26_20261102`, exact tracked PDF `PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf`.
+- Source SHA-256: `94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da`; 2,119,710 bytes; nine pages.
+- Operations already executed and evidenced in the raw workflow log: `pdfinfo`; `pdftotext -layout` for full document and each page; `pdftoppm -png -r 120` for all pages; `sha256sum`. Environment: Ubuntu 26.04.1 LTS, runner image `ubuntu-26.04` version `20261116.202.1`, Poppler utilities `26.01.0-2ubuntu0.3`. Python version was not recorded and is deliberately left unspecified.
+- All nine page-text outputs and all nine rendered PNGs have recorded SHA-256 digests in `data/source_intake/jogger_my26_20261102_page_operation_receipt.json`. The output page sequence is complete (1–9). The existing source capture manifest remains a separate provenance artifact.
+- GitHub Actions artifact ID `14725010364`, name `jogger-my26-20261102-source-capture`, ZIP SHA-256 `bdd797fc01abbd918c5c6914ae76e864e6693b20ebc2e464d68925cb721443e`, 37 files, 5,911,532 bytes. It expires on 2026-12-21. The receipt explicitly records that output bytes are not archived in the repository; after expiry, hashes and workflow provenance remain but page outputs cannot be independently re-hashed from this repository.
+- This is a retrospective receipt over retained execution evidence, not a new extraction/render and not a claim that the commands were rerun during receipt creation. No master-data values were changed.
+
+The ledger now records one standardized page-operation receipt and one source with page-render hashes. It still distinguishes operation receipts from imported-observation page references, full-page review inventories and narrative audit claims. The Duster MY26 2026-10-01 source SHA-256 remains null.

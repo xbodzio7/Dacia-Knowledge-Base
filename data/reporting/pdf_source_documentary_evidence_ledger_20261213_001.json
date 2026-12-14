@@ -10,18 +10,20 @@
     "documentary_claims_are_not_page_operation_receipts": true,
     "reviewed_pages_are_claimed_only_when_explicitly_supported": true,
     "missing_source_sha256_must_remain_null": true,
-    "existing_artifacts_must_be_reused_before_any_reextraction": true
+    "existing_artifacts_must_be_reused_before_any_reextraction": true,
+    "page_operation_receipts_must_preserve_source_identity_page_hashes_and_retention_limits": true
   },
   "summary": {
     "registered_sources": 25,
     "entries_with_explicit_page_lists": 10,
     "entries_with_page_text_hashes": 1,
-    "entries_with_page_render_hashes": 0,
+    "entries_with_page_render_hashes": 1,
     "missing_source_sha256": [
       "src_pl_duster_price_my26_20261001"
     ],
     "entries_with_source_page_references": 20,
-    "source_page_reference_records": 58
+    "source_page_reference_records": 58,
+    "entries_with_page_operation_receipts": 1
   },
   "sources": [
     {
@@ -1026,11 +1028,12 @@
       "document_date": "2026-11-02",
       "file_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
       "source_sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da",
-      "evidence_class": "page_text_hash_inventory",
+      "evidence_class": "page_operation_receipt",
       "artifacts": [
         "project/packages/jogger-my26-20261102-source-capture.md",
         "data/source_intake/jogger_my26_20261102_capture.json",
-        "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json"
+        "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
+        "data/source_intake/jogger_my26_20261102_page_operation_receipt.json"
       ],
       "declared_reviewed_pages": [
         1,
@@ -1044,8 +1047,11 @@
         9
       ],
       "page_text_hashes": true,
-      "page_render_hashes": false,
-      "notes": "Nine-page capture stores per-page text SHA-256 and changed/unchanged comparison; no render hashes or standardized operation receipt. Reuse existing text extraction; do not re-extract."
+      "page_render_hashes": true,
+      "notes": "Nine-page source capture is backed by a standardized page-operation receipt with per-page text and render SHA-256 values and exact workflow/artifact provenance. The output bytes remain temporarily available in GitHub Actions artifact 14725010364 until 2026-12-21; they are not permanently archived in the repository. Reuse existing outputs; do not re-extract.",
+      "page_operation_receipts": [
+        "data/source_intake/jogger_my26_20261102_page_operation_receipt.json"
+      ]
     },
     {
       "source_code": "src_pl_striker_price_my26_20261102",

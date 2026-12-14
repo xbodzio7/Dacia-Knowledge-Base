@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -136,6 +137,81 @@ class DocumentaryEvidenceLedgerTests(unittest.TestCase):
         with self.assertRaisesRegex(DocumentaryLedgerError, "artifact is not declared"):
             validate_ledger(self.ledger, self.source_csv, self.root)
 
+    def _add_valid_page_operation_receipt(self):
+        receipt_path = "reports/receipt.json"
+        receipt = {
+            "version": 1,
+            "kind": "pdf_page_operation_receipt",
+            "receipt_status": "verified_from_retained_workflow_artifact",
+            "source": {
+                "source_code": "source",
+                "sha256": self.digest,
+                "file_path": "PDF/source.pdf",
+                "page_count": 2,
+            },
+            "operation": {
+                "outputs": {
+                    "pages": [
+                        {
+                            "page": page,
+                            "text_file": "page-" + str(page) + ".txt",
+                            "text_sha256": "b" * 64,
+                            "render_file": "page-" + str(page) + ".png",
+                            "render_sha256": "c" * 64,
+                        }
+                        for page in (1, 2)
+                    ]
+                }
+            },
+            "execution": {
+                "workflow_run_id": 123,
+                "workflow_job_id": 456,
+                "artifact": {
+                    "id": 789,
+                    "zip_sha256": "d" * 64,
+                    "archive_status": "not_archived_in_repository",
+                },
+            },
+            "verification": {
+                "source_pdf_sha256_matches_registry": True,
+                "all_pages_have_text_and_render_hashes": True,
+                "outputs_permanently_archived": False,
+            },
+        }
+        (self.root / receipt_path).write_text(
+            json.dumps(receipt), encoding="utf-8"
+        )
+        self.ledger["sources"][0]["evidence_class"] = "page_operation_receipt"
+        self.ledger["sources"][0]["artifacts"].append(receipt_path)
+        self.ledger["sources"][0]["page_operation_receipts"] = [receipt_path]
+        return receipt
+
+    def test_accepts_source_bound_page_operation_receipt(self):
+        self._add_valid_page_operation_receipt()
+        result = validate_ledger(self.ledger, self.source_csv, self.root)
+        self.assertEqual(result["entries_with_page_operation_receipts"], 1)
+
+    def test_rejects_page_operation_receipt_source_identity_mismatch(self):
+        receipt = self._add_valid_page_operation_receipt()
+        receipt["source"]["sha256"] = "e" * 64
+        (self.root / "reports" / "receipt.json").write_text(
+            json.dumps(receipt), encoding="utf-8"
+        )
+        with self.assertRaisesRegex(
+            DocumentaryLedgerError, "receipt source identity mismatch"
+        ):
+            validate_ledger(self.ledger, self.source_csv, self.root)
+
+    def test_rejects_page_operation_receipt_incomplete_page_hashes(self):
+        receipt = self._add_valid_page_operation_receipt()
+        receipt["operation"]["outputs"]["pages"].pop()
+        (self.root / "reports" / "receipt.json").write_text(
+            json.dumps(receipt), encoding="utf-8"
+        )
+        with self.assertRaisesRegex(
+            DocumentaryLedgerError, "page inventory is invalid"
+        ):
+            validate_ledger(self.ledger, self.source_csv, self.root)
 
 if __name__ == "__main__":
     unittest.main()
