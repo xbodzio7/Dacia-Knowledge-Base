@@ -2099,3 +2099,14 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **Candidate ledger totals:** 14 of 25 scoped sources with explicit page references; 38 page-reference records. Duster MY26 2026-10-01 remains the only source without SHA-256.
 - **No-repeat:** no PDF download, render, extraction or re-review; no master-data or source-registry change.
 - **Next action:** validate the candidate against the six required PR checks; merge only after exact-head PASS, current base and clean mergeability. Then inspect the post-merge AE semantic run and continue the remaining source-specific evidence audit.
+
+
+## Latest durable checkpoint — 2026-12-14 (PR #1073 merged; Sandero Expression/Journey evidence recovered)
+
+- **Verified main:** `1d427312dc5fbc51becc75145acbf868ed98f1ca`; PR #1073 merged by squash after all six required checks passed on exact head `f9acd1d7bd616c177cba36572a6ddafb799ae723`.
+- **PR #1073 scope:** Sandero/Stepway MY26 2026-07-03 pages 1–6 from the fixed source slice and importer. Page 7 was not claimed as reviewed. No PDF reprocessing or master-data change.
+- **New evidence candidate:** exact existing `source_page` mappings for Sandero Expression Eco-G 120 MY26 2026-06-26 page 2 and Sandero Journey Eco-G 120 MY26 2026-06-26 pages 2 and 4. Mappings are corroborated by structured gap-review JSON, fixed importer `SPEC_ROWS`, and the source-closure package. All are `imported_observation_page`, not full-page inventories or operation receipts.
+- **Candidate branch:** `data/pdf-page-reference-normalization-sandero-expression-journey-20261214`, created from the verified main SHA.
+- **Candidate ledger totals:** 16/25 scoped sources with page references; 41 page-reference records. Duster MY26 2026-10-01 remains the only source without SHA-256.
+- **No-repeat:** no PDF download, render, extraction or re-review; no master data or source registry changes.
+- **Next action:** validate candidate against the six required PR checks; merge only after exact-head PASS, current base and clean mergeability. Continue with remaining Sandero Stepway source-specific importers; do not infer pages from narrative review claims.
