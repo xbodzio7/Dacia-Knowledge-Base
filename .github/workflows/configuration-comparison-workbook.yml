@@ -3,7 +3,7 @@ name: Configuration Comparison Workbook
 on:
   pull_request:
     paths:
-      - ".github/workflows/**"
+      - ".github/workflows/configuration-comparison-workbook.yml"
       - ".github/actions/**"
       - "assets/**"
       - "data/**"
