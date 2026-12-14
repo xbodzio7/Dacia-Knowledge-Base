@@ -161,10 +161,12 @@
         "Recovered Sandero/Stepway MY26 2026-07-03 printed pages 1–6 from the existing fixed source-slice and catalogue-completion importer; every imported observation retains raw page/section provenance, with no PDF reprocessing or master-data changes.",
         "Validated and merged PR #1073: normalized Sandero/Stepway MY26 2026-07-03 printed pages 1–6 from the existing fixed source slice and importer; all six required checks passed on exact head f9acd1d7bd616c177cba36572a6ddafb799ae723; squash merge commit 1d427312dc5fbc51becc75145acbf868ed98f1ca.",
         "Recovered Sandero Expression Eco-G 120 MY26 2026-06-26 page 2 and Sandero Journey Eco-G 120 MY26 2026-06-26 pages 2 and 4 from exact source_page fields in existing structured gap-review JSON, fixed importer SPEC_ROWS and source-closure package; no PDF reprocessing or master-data changes.",
-        "Cross-checked structured Sandero Eco-G manual gap-evidence records and recovered exact page-3/page-4 source-linked alternative-state observations for Expression and Journey; extended the candidate ledger without reprocessing PDFs or changing master data."
+        "Cross-checked structured Sandero Eco-G manual gap-evidence records and recovered exact page-3/page-4 source-linked alternative-state observations for Expression and Journey; extended the candidate ledger without reprocessing PDFs or changing master data.",
+        "Validated and merged PR #1074: normalized Sandero Expression and Journey MY26 2026-06-26 pages 2–4; all six required checks passed on exact head a57428e4e34e9ebda74727d1076b1bbd9aca2987; squash merge commit 37ae1c4ab8005b56f1301a198f64943a1de2ad19.",
+        "Recovered exact 2026-06-26 Stepway Essential manual pages 3–4, Expression automatic pages 2–4 and 6, and Extreme manual/automatic pages 3, 4 and 6 from fixed import specifications and structured source_page evidence; no PDF reprocessing or master-data changes."
       ],
       "outstanding_steps": [
-        "Audit remaining 2026-06-26 Sandero Stepway manual/automatic configuration importers and structured source-gap reports for exact source_page values; do not convert narrative page-by-page review claims into page refs.",
+        "Inspect any remaining scoped 2026-06-26 Sandero Stepway source artifacts not yet normalized; use exact source_code/source_page bindings only and do not repeat PDF work.",
         "Determine whether the Duster MY26 2026-10-01 source bytes can be recovered; otherwise preserve the missing SHA-256 as unresolved.",
         "Design and validate standardized operation receipts only where existing source bytes and page outputs support them; do not convert narrative claims into receipts."
       ],
@@ -172,7 +174,7 @@
       "ledger_path": "data/reporting/pdf_source_documentary_evidence_ledger_20261213_001.json",
       "validator_path": "tools/pdf_source_documentary_evidence_ledger.py",
       "test_path": "tools/test_pdf_source_documentary_evidence_ledger.py",
-      "next_action": "Continue reviewing remaining 2026-06-26 Sandero Stepway configuration importers and structured source-gap evidence for exact source_page values; normalize only page-to-observation mappings explicitly bound to a source_code, and preserve the Duster MY26 2026-10-01 missing SHA-256.",
+      "next_action": "Validate the remaining Stepway page-reference candidate against the six required PR checks; merge only after exact-head PASS, current base and clean mergeability. Then inspect the post-merge AE semantic run and determine whether any remaining scoped source has exact page mappings not yet normalized.",
       "merged_pull_request": {
         "number": 1071,
         "merge_commit_sha": "b18a63b3dbaade25b1da2c3a1169da947e474349",
