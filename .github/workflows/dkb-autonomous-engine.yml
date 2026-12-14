@@ -53,6 +53,54 @@ jobs:
           set -o pipefail
           python tools/dkb_autonomous_engine_executor.py --format markdown | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Dispatch the fixed Sandero render-only package when eligible
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            if (context.ref !== "refs/heads/main") {
+              throw new Error("Sandero dispatch is allowed only from trusted main.");
+            }
+
+            const fs = require("node:fs");
+            const state = JSON.parse(fs.readFileSync("project/state.json", "utf8"));
+            const pkg = state.next_package;
+            const packageId = "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001";
+            const expectedSha = "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97";
+            const expectedPath = "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf";
+            const workflowId = "sandero-brochure-render-only.yml";
+
+            if (!pkg || pkg.package_id !== packageId ||
+                !["planned", "active"].includes(pkg.status) ||
+                pkg.source_sha256 !== expectedSha ||
+                pkg.source_path !== expectedPath ||
+                !fs.existsSync(expectedPath)) {
+              core.info("Sandero render package is not the exact eligible canonical package; no dispatch.");
+              return;
+            }
+
+            const { owner, repo } = context.repo;
+            const { data } = await github.rest.actions.listWorkflowRuns({
+              owner, repo, workflow_id: workflowId, branch: "main",
+              event: "workflow_dispatch", per_page: 100
+            });
+            const prior = (data.workflow_runs || []).find(run => run.head_sha === context.sha);
+            if (prior) {
+              core.info(`Idempotency guard: workflow run #${prior.id} already exists for main SHA ${context.sha}; no retry.`);
+              await core.summary.addHeading("Sandero render-only dispatch")
+                .addRaw(`Skipped: existing run [#${prior.id}](${prior.html_url}) for ${context.sha} (status: ${prior.status}, conclusion: ${prior.conclusion || "pending"}).`)
+                .write();
+              return;
+            }
+
+            await github.rest.actions.createWorkflowDispatch({
+              owner, repo, workflow_id: workflowId, ref: "main",
+              inputs: { package_id: packageId }
+            });
+            await core.summary.addHeading("Sandero render-only dispatch")
+              .addRaw(`Dispatched fixed package \`${packageId}\` from main SHA \`${context.sha}\`. The workflow independently verifies the exact PDF SHA, page count and fixed page allowlist.`)
+              .write();
+
       - name: Discover open same-repository PRs and dispatch only missing gates
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
