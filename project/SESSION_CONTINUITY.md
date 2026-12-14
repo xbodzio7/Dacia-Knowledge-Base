@@ -2218,3 +2218,9 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - Added provenance metadata to `data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json`, with SHA-1 Git blob and SHA-256 fingerprints for eight exact input files; aligned the Markdown companion's Generated/Analysed commit/Status/Scope fields.
 - Updated `project/state.json` with PR #1082 completion evidence. The report-changing package commit is `a9971d818587bdf9014cb3d76dc0e6d3cedd5beb`; state update commit is `b0f76d495551c4e7c1974be5941f8aa3cc22189f`.
 - Re-run the exact-head six required checks after these repairs. Do not merge until all six pass on the latest head and the PR is current, zero commits behind, mergeable and clean.
+
+
+## PR #1082 second CI repair — 2026-12-14
+
+- Exact-head rerun on `6908cebf7f066eb31774efe7a8f8c00e3b873371` found two remaining contract details: report registry `depends_on_paths` must be a subset of direct report provenance inputs (removed the source CSV and source-audit Markdown, retaining six direct reporting JSON inputs); canonical next-package `selection_evidence.residual_scope` must be explicit and non-empty (added the exact Sandero hatchback boundary and no-repeat exclusions).
+- No master data, source PDFs, extraction outputs, branch protection or required-check definitions changed. Re-run all six required checks on the latest head before any merge.
