@@ -100,7 +100,10 @@
         "Complete source-to-master fact classification and import only exact verified gaps."
       ],
       "next_action": "Enumerate existing page-level artifacts and identify exact missing Sandero rendered-review page indices before running any new PDF operation."
-    }
+    },
+    "source_paths": [
+      "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf"
+    ]
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
