@@ -11,6 +11,7 @@ on:
       - ".github/workflows/dkb-autonomous-engine.yml"
       - "project/state.json"
       - "tools/dkb_autonomous_engine_*.py"
+      - "tools/sandero_residual_pages_render_only.py"
 
 permissions:
   actions: write
