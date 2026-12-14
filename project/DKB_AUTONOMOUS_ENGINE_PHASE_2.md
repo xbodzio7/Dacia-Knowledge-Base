@@ -189,3 +189,13 @@ The GitHub-first, small-package, exact-head-validated workflow remains the safes
 - It queries prior workflow-dispatch runs for the same main SHA before dispatching; it does not blindly retry a failed, pending or completed run. The task workflow is fixed to `.github/workflows/sandero-residual-pages-render-only.yml` and the renderer is fixed to pages `(8, 9, 10)`.
 - Renderer checks the immutable registered PDF SHA-256 and exact 21-page count, uses Poppler 24.02.0 at 120 DPI, records page-level hashes/runtime provenance, and performs neither text extraction nor OCR.
 - This is still deterministic rendering only. Visual interpretation, artifact ingestion, durable residual receipt publication and canonical completion remain separate capabilities; no claim of full autonomous source assimilation is made.
+
+
+## Sandero residual page render completion — 2026-12-14
+
+- The renderer-only dispatch path was corrected by PR #1093 and executed automatically from trusted `main`. AE run #49400159481 dispatched residual workflow #49400200028; no TinyFish or user action was involved.
+- Workflow #49400200028 rendered exactly physical pages 8, 9 and 10 of the fixed-source Sandero brochure. It used Poppler 24.02.0 at 120 DPI and performed neither text extraction nor OCR.
+- Artifact #16812639315 was independently downloaded and verified against ZIP digest `d343c521f836ed38fe2c005eb55460cc242e916d2d50e654f8c42667cd91e4f6`, manifest digest `a1b4914e003d9473760fd31b15bc7dac18ee9aa8bab92db44662ccc9f7951cb9`, exact archive-entry allowlist, PNG signatures and all per-page hashes/sizes. Durable receipt: `data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json`.
+- Visual scope: p.8 YouClip/cabin visuals; p.9 multimedia systems; p.10 driver-assistance/safety marketing illustrations. These pages do not establish trim-level availability or surcharges. No master-data changes were made.
+- A fixed-identity verifier and PNG-signature regression tests are now included. This still does not constitute a generic workflow-run ingestion service; the verifier is deliberately bound to this one artifact.
+- Remaining task is a bounded source-to-master reconciliation, then close the Sandero brochure source review only if every material fact and existing deferral is accounted for. Do not re-render pages or reopen accepted observations 9054–9065.
