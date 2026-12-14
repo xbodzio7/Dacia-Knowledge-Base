@@ -88,6 +88,12 @@
           "overlap_basis": "The completed report concerns the same Sandero hatchback brochure source and four Eco-G 120 Expression/Journey configurations, so model and source identity overlap is intentional.",
           "excluded_scope": "All 12 accepted observations IDs 9054-9065, their five import specifications, exact page 7/13/14 facts, page 17 reconciliation and existing page 18/19 ambiguity dispositions are closed and explicitly excluded from duplicate work.",
           "residual_scope": "The remaining work is only page-level visual-evidence inventory and semantic classification outside those completed observations; reuse valid prior outputs and import nothing unless a distinct exact source-backed gap is independently verified."
+        },
+        {
+          "report_id": "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
+          "overlap_basis": "The Stepway reconciliation report contains explicit downstream scope references for Sandero hatchback as well as Stepway, so its broad report-level tokens conservatively overlap Sandero.",
+          "excluded_scope": "All 15 Stepway observations IDs 9000-9014, five Stepway Eco-G 120 configurations, Stepway pages 1-21 visual decisions and Stepway-specific source mappings remain closed and are not copied to the hatchback.",
+          "residual_scope": "This package uses only the separate Sandero hatchback brochure source and its four exact Expression/Journey Eco-G 120 source-configuration links. Shared downstream slot declarations are context only; no Stepway observation or visual review is treated as Sandero evidence."
         }
       ]
     },
