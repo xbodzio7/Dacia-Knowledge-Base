@@ -136,3 +136,10 @@ The 2026-11-26 brochure readiness report's Stepway recommendation is stale. The 
 - PR #1084 merged as `fc41af1822bb2ccbeb4c3a97fea7b885c29707a9` after all six required checks passed on exact head `b845344b0573419fa92e546bf43adf6a9bdc6819`. Fourteen non-required reporting/export/release workflows still ran for this PR because the PR itself changes their workflow files; expected savings apply to future AE-only changes and remain unmeasured until such a PR.
 - Two optional release-download workspace-index subjobs failed their own 14 assertions on Linux and Windows; this did not affect the six required checks or the merge. Track as a separate existing workflow issue rather than attributing it to the AE change.
 - AE remains a state-aware planner/controller with a single read-only ledger validator. The Sandero brochure package is queued but not executable yet; no page rendering, source interpretation or master-data authoring was performed.
+
+
+## Sandero brochure render-only capability — 2026-12-14
+
+- Historical PR #752 audit identifies p.16 (engine table), p.17-18 (equipment matrices) and p.19 (dimension drawing) as previously visually inspected. Multimedia/safety visual review is not page-disambiguated; p.8-10 are conservatively excluded from new operations.
+- A dedicated fixed-source render-only workflow and tested helper are under development. The allowlist is one Sandero brochure package and exact archived PDF SHA/page count; fixed page scope is 1-7, 11-15, 20-21. It records per-page image SHA-256 and renderer/runtime provenance; it performs no text extraction or OCR.
+- The workflow is not yet merged or dispatched. AE still has no executor/dispatcher for this brochure package. Do not describe the package as executed until the workflow artifact has been retained and reviewed.
