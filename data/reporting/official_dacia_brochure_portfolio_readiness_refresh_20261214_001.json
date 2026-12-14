@@ -2,7 +2,7 @@
   "schema_version": 1,
   "report_id": "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
   "package_id": "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
-  "status": "needs_review",
+  "status": "complete",
   "generated_on": "2026-12-14",
   "title": "Official Dacia brochure portfolio readiness refresh",
   "source_of_truth": "data/master/sources.csv",
