@@ -2224,3 +2224,10 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 
 - Exact-head rerun on `6908cebf7f066eb31774efe7a8f8c00e3b873371` found two remaining contract details: report registry `depends_on_paths` must be a subset of direct report provenance inputs (removed the source CSV and source-audit Markdown, retaining six direct reporting JSON inputs); canonical next-package `selection_evidence.residual_scope` must be explicit and non-empty (added the exact Sandero hatchback boundary and no-repeat exclusions).
 - No master data, source PDFs, extraction outputs, branch protection or required-check definitions changed. Re-run all six required checks on the latest head before any merge.
+
+
+## PR #1082 third CI repair — 2026-12-14
+
+- Exact-head CI clarified report dependency semantics: registered JSON reports must be declared in `depends_on` by report ID; only unregistered JSON report inputs belong in `depends_on_paths`. Updated the six-source readiness report registry accordingly (five registered report IDs plus the unregistered candidate-ledger JSON path).
+- The canonical `next_package` is a `source_` kind and therefore now declares its exact archived source PDF in `source_paths`. The Sandero hatchback SHA and page count remain unchanged.
+- Re-run all six required checks on the latest head. No master data or source binaries changed.
