@@ -199,3 +199,13 @@ The GitHub-first, small-package, exact-head-validated workflow remains the safes
 - Visual scope: p.8 YouClip/cabin visuals; p.9 multimedia systems; p.10 driver-assistance/safety marketing illustrations. These pages do not establish trim-level availability or surcharges. No master-data changes were made.
 - A fixed-identity verifier and PNG-signature regression tests are now included. This still does not constitute a generic workflow-run ingestion service; the verifier is deliberately bound to this one artifact.
 - Remaining task is a bounded source-to-master reconciliation, then close the Sandero brochure source review only if every material fact and existing deferral is accounted for. Do not re-render pages or reopen accepted observations 9054–9065.
+
+## Sandero page 8–10 reconciliation — 2026-12-14
+
+- PR #1094 merged as `3112c16d5ae912f999977d8638875c22a8574f76`; all six required checks passed on exact head `826abe914467c65fa2348658cda7aa756a131481`.
+- Bounded reconciliation report: `data/reporting/sandero_brochure_pages_8_10_source_to_master_reconciliation_20261214_001.json`.
+- Physical page 8 (printed 7): YouClip three-point standard count already represented by observations 9054–9057; two extra headrest mounts are accessory-only.
+- Physical page 9 (printed 8): Media Display four-speaker/three-front-USB-C base state already represented by observations 9058–9065; optional Media Nav Live six-speaker package is not promoted to standard equipment.
+- Physical page 10 (printed 9): ADAS claims are already covered by dated official MY26 equipment-matrix records for the exact four linked Sandero Eco-G 120 Expression/Journey configurations. Marketing illustrations do not expand trim applicability.
+- No master data changed; no new observation, availability row, source link, attribute or import spec. The reconciliation is complete, but the canonical source-audit coverage label remains unchanged until its document and generated dependencies are refreshed and validated.
+- This confirms a safe evidence-classification step, not autonomous semantic interpretation by AE: assistant/maintainer still performed the semantic comparison and published the durable report. AE dispatch remains package-specific and does not ingest artifacts or author master data.
