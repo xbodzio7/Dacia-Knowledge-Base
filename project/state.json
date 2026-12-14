@@ -115,13 +115,13 @@
         "Duster Mini pages 15-17 and 20-23 and Jogger pages 19-21 recorded as reuse boundaries.",
         "Checked the current GitHub tree and retained Actions artifact catalog: no Sandero hatchback source-specific page-render manifest or retained render artifact was found; the audit records representative visual inspection but does not identify exact page indices.",
         "Historical PR #752 source audit recovered: p.16 engine table, p.17-18 equipment matrices and p.19 dimension drawing were visually inspected; p.8-10 conservatively excluded because multimedia/safety review is described without exact page disambiguation.",
-        "Added a fixed-source, fixed-page render-only runner and workflow. It verifies the archived Sandero PDF SHA-256 and 21-page count, renders only 15 remaining pages, and performs no text extraction or OCR."
+        "Added a fixed-source, fixed-page render-only runner and workflow. It verifies the archived Sandero PDF SHA-256 and 21-page count, renders only 14 remaining pages, and performs no text extraction or OCR."
       ],
       "outstanding_steps": [
         "Run the render-only workflow on the immutable main revision and retain its page images plus per-page SHA-256 manifest.",
-        "Review the 15 newly rendered pages and classify each page and material fact against existing source-linked master records; preserve all prior imports and deferrals."
+        "Review the 14 newly rendered pages and classify each page and material fact against existing source-linked master records; preserve all prior imports and deferrals."
       ],
-      "next_action": "After this render-only workflow merges, dispatch its fixed Sandero package from the immutable main revision; inspect the artifact manifest and images, then complete source-to-master classification without repeating IDs 9054-9065."
+      "next_action": "Run the fixed Sandero render-only workflow on immutable main using workflow_dispatch; inspect the retained 14-page artifact and manifest, then complete source-to-master classification without repeating IDs 9054-9065. AE does not yet have an allowlisted dispatcher for this workflow."
     },
     "source_paths": [
       "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf"
@@ -203,5 +203,5 @@
     "reason": "The refreshed portfolio diagnostic is complete in PR #1047; all seven ranked source groups are exhausted. Advance to the distinct registered Sandero brochure source for exact remaining gaps rather than repeating cennik/configurator searches.",
     "decision_ref": "PR #1047; workflow run #48975876954; artifact #16617601075"
   },
-  "next_action": "After this render-only workflow merges, dispatch its fixed Sandero package from the immutable main revision; inspect the artifact manifest and images, then complete source-to-master classification without repeating IDs 9054-9065."
+  "next_action": "Run the fixed Sandero render-only workflow on immutable main using workflow_dispatch; inspect the retained 14-page artifact and manifest, then complete source-to-master classification without repeating IDs 9054-9065. AE does not yet have an allowlisted dispatcher for this workflow."
 }
