@@ -164,12 +164,17 @@
         "Cross-checked structured Sandero Eco-G manual gap-evidence records and recovered exact page-3/page-4 source-linked alternative-state observations for Expression and Journey; extended the candidate ledger without reprocessing PDFs or changing master data.",
         "Validated and merged PR #1074: normalized Sandero Expression and Journey MY26 2026-06-26 pages 2–4; all six required checks passed on exact head a57428e4e34e9ebda74727d1076b1bbd9aca2987; squash merge commit 37ae1c4ab8005b56f1301a198f64943a1de2ad19.",
         "Recovered exact 2026-06-26 Stepway Essential manual pages 3–4, Expression automatic pages 2–4 and 6, and Extreme manual/automatic pages 3, 4 and 6 from fixed import specifications and structured source_page evidence; no PDF reprocessing or master-data changes.",
-        "Recovered Sandero Stepway Expression Eco-G 120 manual MY26 2026-06-26 printed pages 2 and 6 from exact source_page fields in the existing structured source-gap review JSON; no PDF reprocessing or master-data changes."
+        "Recovered Sandero Stepway Expression Eco-G 120 manual MY26 2026-06-26 printed pages 2 and 6 from exact source_page fields in the existing structured source-gap review JSON; no PDF reprocessing or master-data changes.",
+        "Validated and merged PR #1075: normalized existing Stepway Essential, Expression automatic, and Extreme manual/automatic page references; all six required checks passed on exact head c9600fb183ef5f118d7471069bb3b1ba21956935; squash merge commit 300d131304083bf75ab32a6d94df5d848817792f.",
+        "Verified post-#1075 AE push run #49187807963 on main commit 300d131304083bf75ab32a6d94df5d848817792f: safety contract PASS, planner ready, allowlisted executor success, PDF ledger validator PASS with 19/25 scoped sources carrying references, 56 reference records, and one source without SHA-256.",
+        "Validated and merged PR #1076: normalized Stepway Expression manual printed pages 2 and 6 from exact source_page fields in existing structured source-gap evidence; all six required checks passed on exact head 07fdf698eac83c648f24b5c1c99ac5095d90969c; squash merge commit 1d7e11b74b6774701dc706b4bf070c2932118755.",
+        "Verified post-#1076 AE push run #49189280854 on main commit 1d7e11b74b6774701dc706b4bf070c2932118755: safety contract PASS; planner ready_for_maintainer selected this package; allowlisted executor success; ledger validator PASS with 25 scoped sources, 20 sources with page references, 58 reference records, and one source without SHA-256.",
+        "Audited the five remaining scoped sources without source_page_references: Spring MY25 has an explicit six-page inventory and rendered review; Duster MY26 2026-09-01 has no page-specific mapping in its documentary audit; Duster MY26 2026-10-01 claims a ten-page review but has no per-page mappings and its source SHA remains unavailable; Sandero Stepway 2026-10-01 explicitly records pages 1–9 as reviewed; Jogger MY26 2026-11-02 has nine-page text-hash inventory. No defensible new imported-observation page mappings were found; existing inventories were not duplicated or reprocessed."
       ],
       "outstanding_steps": [
-        "Continue auditing remaining scoped source artifacts for exact source_code/source_page mappings; reuse existing inventories and avoid repeating completed PDF reviews.",
-        "Determine whether the Duster MY26 2026-10-01 source bytes can be recovered; otherwise preserve the missing SHA-256 as unresolved.",
-        "Design and validate standardized operation receipts only where existing source bytes and page outputs support them; do not convert narrative claims into receipts."
+        "Determine whether the original Duster MY26 2026-10-01 PDF bytes can be recovered from repository-tracked files, the registered source path, or a verifiable official asset; calculate SHA-256 only from exact recovered bytes. If unavailable, preserve null and document the limitation.",
+        "Assess whether existing retained source bytes plus page outputs support standardized, reproducible page-operation receipts for any scoped sources; do not manufacture receipts from narrative review claims or page inventories.",
+        "Continue AE schedule-delivery diagnosis separately from the proven reactive main-push trigger; do not claim schedule delivery works until a schedule-triggered run is observed."
       ],
       "report_path": "data/reporting/pdf_existing_documentary_evidence_reconciliation_20261213_001.md",
       "ledger_path": "data/reporting/pdf_source_documentary_evidence_ledger_20261213_001.json",
@@ -182,7 +187,8 @@
         "head_sha": "d2897c69df0050273873f649b8ef0dc155cba131",
         "required_checks": "all_six_passed"
       }
-    }
+    },
+    "next_action": "Check the repository source registry and tracked PDF paths for the original Duster MY26 2026-10-01 bytes; if unavailable, close the SHA recovery item as externally blocked without inventing a hash. Then assess which existing source/page artifacts can support standardized operation receipts. Keep AE schedule diagnosis separate; the reactive push path is verified."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
