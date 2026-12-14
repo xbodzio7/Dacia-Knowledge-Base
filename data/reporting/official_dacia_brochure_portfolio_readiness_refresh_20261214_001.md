@@ -36,3 +36,8 @@ Sandero is selected because its 21-page text inventory exists, the archived PDF 
 - Do not repeat Sandero imports IDs 9054-9065 or existing page 17/18/19 work.
 - Reuse Duster Mini pages 15-17 and 20-23; reuse Jogger pages 19-21.
 - No master data changed in this diagnostic.
+
+
+## Freshness deferral — 2026-12-14
+
+**Status: needs_review.** This report predates the completed 21-page Sandero visual coverage audit and the page 8–10 source-to-master reconciliation. Its embedded input provenance for `project/source-audit/sandero-brochure-20260202-audit.md` is stale. The report is intentionally retained as historical evidence, not treated as current; regenerate it from the updated audit before using it for a new portfolio decision. Existing accepted observations and retained page evidence must not be repeated.
