@@ -270,3 +270,24 @@ The existing source-capture artifact from workflow run [#44948446147](https://gi
 - This is a retrospective receipt over retained execution evidence, not a new extraction/render and not a claim that the commands were rerun during receipt creation. No master-data values were changed.
 
 The ledger now records one standardized page-operation receipt and one source with page-render hashes. It still distinguishes operation receipts from imported-observation page references, full-page review inventories and narrative audit claims. The Duster MY26 2026-10-01 source SHA-256 remains null.
+
+
+## Pass 14 — remaining page-operation receipt eligibility and reliability-guard closure (2026-12-14)
+
+The two remaining receipt candidates were assessed strictly against retained repository evidence; no PDF operation was repeated.
+
+| Source | Retained evidence | Receipt decision |
+|---|---|---|
+| `src_pl_spring_price_my25_stock_20260708` | Six-page text/rendered review inventory and explicit content audit; no per-page output digests or complete command/environment provenance. | `not_eligible_from_retained_evidence`; do not create a retrospective page-operation receipt and do not re-render solely to create one. |
+| `src_pl_sandero_stepway_price_my26_20261001` | Explicit reviewed-page inventory `[1..9]` and exact source SHA-256 `c980c55e273e1db40c8f4e84df5fc849697a36f50afc76988596741bb467a86c`; no per-page output digests or complete operation provenance. | `not_eligible_from_retained_evidence`; do not create a retrospective page-operation receipt and do not re-extract/re-render solely to create one. |
+| `src_pl_duster_price_my26_20261001` | Exact October binary is absent from the tracked repository; registered CDN URL is mutable/unversioned; no exact SHA-256. | `externally_blocked`; preserve SHA-256 as `null`. Do not substitute another edition or attribute currently served mutable bytes to October 2026. |
+
+These are evidence-bounded negative decisions, not claims that no historical GitHub artifact could exist outside the retained artifacts inspected. No new operation receipts or page hashes are added. The existing Jogger MY26 2026-11-02 receipt remains the only standardized page-operation receipt in this ledger. The ledger remains at 25 scoped sources, 20 with explicit source-page references, 58 reference records, one page-operation receipt, one source with page-render hashes, one source with page-text hashes, and one source without SHA-256.
+
+**PDF evidence reliability guard: complete.** The receipt eligibility question is resolved without repeating PDF work; the Duster source-identity blocker remains explicitly external and does not prevent proceeding with unrelated source packages.
+
+## Corrected next package selection
+
+A stale task pointer in the prior canonical state named the Spring MY26 2026-02-06 dimension/DC 40 kW review. That package was already completed in PR #870 and is documented in `project/packages/spring-my26-dimension-and-dc40-review-20261120.md`; the later Striker P-marker/package review is also complete. Neither is to be repeated.
+
+The current `official_dacia_brochure_portfolio_readiness_review_20261126` identifies `sandero_stepway_full_brochure_inventory_and_source_to_master_reconciliation_20261126_001` as the highest-priority next package. It covers the registered 21-page Sandero Stepway brochure, while explicitly excluding duplicate work on pages 17–19. The canonical state now advances to that package. No master data changed in this closure.
