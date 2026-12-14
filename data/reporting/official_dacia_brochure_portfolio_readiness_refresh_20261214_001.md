@@ -2,6 +2,11 @@
 
 - Report ID: `official_dacia_brochure_portfolio_readiness_refresh_20261214_001`
 - Reviewed: 2026-12-14
+- Report ID: official_dacia_brochure_portfolio_readiness_refresh_20261214_001
+- Generated: 2026-12-14T16:00:00+01:00
+- Analysed commit: 288ac267cb20b8ffe5beada0f180a87e7dbce3c7
+- Status: current
+- Scope: Current-main reconciliation of six registered Polish Dacia brochure sources, retained evidence boundaries, and selection of the next non-duplicative Sandero hatchback visual-review package.
 - Base main SHA: `288ac267cb20b8ffe5beada0f180a87e7dbce3c7`
 - Registered Polish brochure sources: 6
 - Fully reconciled: 3 (Bigster, Spring, Sandero Stepway)
