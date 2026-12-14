@@ -43,8 +43,11 @@
       "report_path": "data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json",
       "selected_next_package": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
       "base_main_sha": "288ac267cb20b8ffe5beada0f180a87e7dbce3c7",
-      "result": "All six sources reconciled. Bigster, Spring and Stepway are complete with explicit deferrals; Sandero hatchback remains partial because rendered visual review is incomplete; Duster Mini and Jogger remain targeted-review sources. No master data changed."
-    }
+      "result": "All six sources reconciled. Bigster, Spring and Stepway are complete with explicit deferrals; Sandero hatchback remains partial because rendered visual review is incomplete; Duster Mini and Jogger remain targeted-review sources. No master data changed.",
+      "pull_request": 1082,
+      "package_commit_sha": "a9971d818587bdf9014cb3d76dc0e6d3cedd5beb"
+    },
+    "report_path": "data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json"
   },
   "next_package": {
     "package_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
