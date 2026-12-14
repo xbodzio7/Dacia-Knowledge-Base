@@ -2301,3 +2301,13 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - Added durable verification receipt `data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json`, with all 14 page hashes/sizes.
 - Added fixed artifact verifier `tools/dkb_sandero_render_artifact_verify.py` and regression tests `tools/test_dkb_sandero_render_artifact_verify.py` on branch `feat/ae-sandero-artifact-verification-20261214`. This is a one-artifact verifier, not yet autonomous workflow_run ingestion or generalized artifact handling.
 - The six required gates remain unchanged; main protection remains unchanged; no TinyFish dependency; no master-data change or repeated PDF extraction.
+
+
+## Checkpoint — Sandero residual pages 8–10 dispatch package prepared (2026-12-14)
+
+- Main baseline: `3f82a11720fa3b5781d51b2a9d74b586f94fe60a` (PR #1090 merge). Post-merge Repository Baselines run #49374903932 and Quality run #49374903961 both completed successfully.
+- The first Sandero render is not pending: run #49357596162 rendered pages 1–7, 11–15 and 20–21; PR #1090 retained independently verified ZIP/manifest/per-page hashes. Do not rerun these pages.
+- Prepared a separate fixed residual renderer and workflow for physical pages 8–10 only: `tools/sandero_residual_pages_render_only.py` and `.github/workflows/sandero-residual-pages-render-only.yml`. It verifies exact source SHA and 21-page count, uses pinned Poppler 24.02.0/120 DPI, emits per-page hashes, and performs no OCR/text extraction.
+- Extended AE with a trusted-main, exact package/workflow dispatcher. It requires the initial 14-page durable receipt, the registered source SHA and no residual receipt; it checks prior workflow_dispatch runs for the same main SHA before dispatch. No TinyFish or user action is required.
+- Canonical `state.json` now marks the Sandero package active and limits remaining render work to pages 8–10, then visual/source-to-master classification. Accepted observations 9054–9065 and all previously covered pages remain closed.
+- This branch is prepared for PR validation; no residual render has run yet. After merge, inspect the AE run and confirm workflow dispatch, then verify the resulting artifact and classify only pages 8–10.
