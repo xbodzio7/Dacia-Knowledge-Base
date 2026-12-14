@@ -2210,3 +2210,11 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - Selected next package: `sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001`. Reconcile exact retained page-level text/render/review receipts across pages 1-21 and inspect only pages lacking valid evidence. Do not guess missing page indices or rerun existing extraction/render operations. Preserve source SHA `adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97`.
 - Deferred candidates: Duster Mini after reusing pages 15-17 and 20-23; Jogger after reusing pages 19-21. Bigster, Spring and Stepway are closed for current brochure assimilation.
 - No master data changed in the portfolio diagnostic. No TinyFish dependency was introduced.
+
+
+## PR #1082 CI repair checkpoint — 2026-12-14
+
+- Initial final-head checks on `8760704c994571d6b38da249a57e0db6fb9217df` exposed two independent validation defects in the newly added portfolio report/state, not in source data: (1) report-freshness requires embedded `report_metadata` with timezone-aware generation time, repository, base SHA, non-empty input fingerprints, scope and status; (2) state-transition validation requires a completed package to carry PR number, report path, completion date and a package commit SHA that changed that exact report.
+- Added provenance metadata to `data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json`, with SHA-1 Git blob and SHA-256 fingerprints for eight exact input files; aligned the Markdown companion's Generated/Analysed commit/Status/Scope fields.
+- Updated `project/state.json` with PR #1082 completion evidence. The report-changing package commit is `a9971d818587bdf9014cb3d76dc0e6d3cedd5beb`; state update commit is `b0f76d495551c4e7c1974be5941f8aa3cc22189f`.
+- Re-run the exact-head six required checks after these repairs. Do not merge until all six pass on the latest head and the PR is current, zero commits behind, mergeable and clean.
