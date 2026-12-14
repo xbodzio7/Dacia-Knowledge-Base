@@ -82,7 +82,6 @@ class DataProductConsumerGuideChecks(unittest.TestCase):
         self.assertNotIn("contents: write", workflow)
 
         expected_paths = (
-            '".github/workflows/**"',
             '".github/actions/**"',
             '"assets/**"',
             '"data/**"',
@@ -120,6 +119,7 @@ class DataProductConsumerGuideChecks(unittest.TestCase):
                 ).read_text(encoding="utf-8")
                 self.assertIn("  pull_request:\n    paths:\n", candidate)
                 self.assertNotIn("paths-ignore:", candidate)
+                self.assertIn(f'      - ".github/workflows/{filename}"\n', candidate)
                 for expected in expected_paths:
                     self.assertIn(f"      - {expected}\n", candidate)
                 self.assertIn("  workflow_dispatch:", candidate)
