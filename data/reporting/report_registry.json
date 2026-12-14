@@ -386,9 +386,12 @@
         "duster_mini_speaker_count_import_20261211_001"
       ],
       "depends_on_paths": [
-        "data/master/sources.csv",
         "data/reporting/official_dacia_pdf_candidate_ledger.json",
-        "project/source-audit/sandero-brochure-20260202-audit.md"
+        "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
+        "data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json",
+        "data/reporting/official_bigster_brochure_full_assimilation_20261125.json",
+        "data/reporting/spring_my26_brochure_full_source_to_master_reconciliation_20261125.json",
+        "data/reporting/duster_mini_speaker_count_import_20261211_001.json"
       ]
     }
   ]
