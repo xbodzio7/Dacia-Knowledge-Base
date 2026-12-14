@@ -34,7 +34,7 @@ def render(source: Path, output: Path) -> dict:
         subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-singlefile", "-png", "-r", "120", str(source), str(prefix)], check=True, capture_output=True, text=True)
         image = prefix.with_suffix(".png")
         data = image.read_bytes()
-        if not data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+        if not data.startswith(b"\x89PNG\r\n\x1a\n"):
             raise ValueError(f"Page {page} did not render as PNG")
         records.append({"physical_page": page, "image_path": image.relative_to(output).as_posix(), "image_sha256": hashlib.sha256(data).hexdigest(), "image_size_bytes": len(data), "render_dpi": 120})
     manifest = {
