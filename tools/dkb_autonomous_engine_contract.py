@@ -96,6 +96,49 @@ def _check_executor_contract() -> None:
     assert execution_spec({"status": "blocked_no_next_package"}) is None
 
 
+CI_EFFICIENCY_WORKFLOWS = (
+    ".github/workflows/sandero-stepway-ecog120-automatic-reporting.yml",
+    ".github/workflows/jogger-hybrid155-automatic-reporting.yml",
+    ".github/workflows/jogger-tce110-manual-reporting.yml",
+    ".github/workflows/jogger-ecog120-automatic-reporting.yml",
+    ".github/workflows/jogger-ecog120-manual-reporting.yml",
+    ".github/workflows/configuration-selection-export.yml",
+    ".github/workflows/configuration-comparison-bundle.yml",
+    ".github/workflows/configuration-comparison-html.yml",
+    ".github/workflows/configuration-shortlist-html.yml",
+    ".github/workflows/configuration-comparison-workbook.yml",
+    ".github/workflows/data-product-release-download.yml",
+    ".github/workflows/data-product-release.yml",
+    ".github/workflows/configuration-shortlist.yml",
+    ".github/workflows/sandero-ecog120-manual-reporting.yml",
+)
+
+
+def _check_ci_efficiency_contract() -> None:
+    for relative in CI_EFFICIENCY_WORKFLOWS:
+        workflow = (ROOT / relative).read_text(encoding="utf-8")
+        required = (
+            f'      - "{relative}"',
+            '      - ".github/actions/**"',
+            '      - "tools/**"',
+            '      - "!tools/dkb_autonomous_engine_*.py"',
+            "  workflow_dispatch:",
+        )
+        missing = [marker for marker in required if marker not in workflow]
+        if missing:
+            raise SystemExit(
+                f"CI efficiency contract failed for {relative}: missing {missing}"
+            )
+        if '      - ".github/workflows/**"' in workflow:
+            raise SystemExit(
+                f"CI efficiency contract failed for {relative}: broad workflow wildcard remains"
+            )
+        if workflow.index('      - "tools/**"') > workflow.index('      - "!tools/dkb_autonomous_engine_*.py"'):
+            raise SystemExit(
+                f"CI efficiency contract failed for {relative}: negative path must follow positive tools path"
+            )
+
+
 def check() -> None:
     content = WORKFLOW.read_text(encoding="utf-8")
     required = (
@@ -153,6 +196,7 @@ def check() -> None:
         raise SystemExit("DKB Autonomous Engine contract failed: " + "; ".join(details))
     _check_planner_contract()
     _check_executor_contract()
+    _check_ci_efficiency_contract()
 
 
 def main() -> int:

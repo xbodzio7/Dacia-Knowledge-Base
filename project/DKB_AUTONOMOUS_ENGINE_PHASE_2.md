@@ -115,3 +115,16 @@ The 2026-11-26 brochure readiness report's Stepway recommendation is stale. The 
 - This repair prevents a valid queued package from suppressing independent PR-gate dispatch. It does not activate the package, perform Sandero PDF review, create data imports or provide a general-purpose autonomous agent. Those remain separate capability increments.
 - PR #1082 merged as `fbbd970690b4fffc7458c2d9c8db3e19466aa309`; the canonical next package is `sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001`, still `planned` pending a dedicated execution package/adapter.
 - Schedule delivery has been observed in run #49232656955; the current post-merge push run #49333863740 is a counterexample to workflow success before this guard, not evidence that scheduling is broken.
+
+
+## Queue guard merged and selective CI dispatch cost — 2026-12-14
+
+- PR #1083 merged as `68c13a2fd0f7cc1b2ac2f40a8d9690f30962d6b1`. Its six required checks passed on exact head `3650520e4fab85bdfe1540e2f4ae568748f6854e`.
+- A canonical package in `planned` state is now reported as `queued_for_activation` and returns a successful planner exit code. This allows independent PR-validation dispatch to proceed. It is not executable: the allowlisted executor still returns no execution spec for queued packages.
+- CI audit found 14 non-required reporting/export/release workflows whose broad `tools/**` pull-request path filter caused them to run for AE-only Python changes. PR #1084 excludes only `tools/dkb_autonomous_engine_*.py` from those 14 filters. Existing positive paths for data, source, tests, other tools and workflow changes remain intact. Required checks, permissions and branch protection are unchanged.
+- The PR that introduces the filter changes those workflow files, so the 14 affected workflows still run for that PR itself. The savings apply to later PRs limited to AE implementation files.
+- Remaining capability boundary: AE still does not author source analyses/import packages. The next capability increment should be a narrowly allowlisted, provenance-checked PDF page-render adapter that reuses existing text/candidate evidence and emits retained page-operation receipts; do not broaden to arbitrary paths, shell commands or unrestricted browser automation.
+
+- The same PR also narrows each affected workflow's `.github/workflows/**` positive filter to its own workflow file. Shared `.github/actions/**` remains watched. This avoids cross-trigger fan-out when a single unrelated workflow is edited.
+
+- The AE safety-contract checker now verifies all 14 path-filter contracts: each workflow watches its own workflow file, retains shared-action/data/test/source/tool triggers, excludes AE-only scripts from the broad tool glob, and preserves manual dispatch. This prevents accidental removal or misordering of the negative path guard.
