@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "kind": "pdf_page_operation_receipt",
+  "receipt_status": "verified_from_retained_workflow_artifact",
+  "source": {
+    "source_code": "src_pl_jogger_price_my26_20261102",
+    "source_type": "configuration_pdf",
+    "document_date": "2026-11-02",
+    "file_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
+    "sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da",
+    "file_size_bytes": 2119710,
+    "page_count": 9,
+    "source_url": "https://cdn.group.renault.com/dac/pl/pdf/cenniki/jogger-price.pdf.asset.pdf/d0a86dff46.pdf"
+  },
+  "operation": {
+    "type": "page_text_extraction_and_raster_render",
+    "captured_at_utc": "2026-11-21T20:51:25.869401+00:00",
+    "commands": [
+      "pdfinfo <source.pdf>",
+      "pdftotext -f 1 -l 1 -layout <source.pdf> <first_page.txt>",
+      "pdftotext -layout <source.pdf> <document.txt>",
+      "pdftotext -f <page> -l <page> -layout <source.pdf> <page-text/new-<page>.txt> (pages 1-9)",
+      "pdftoppm -png -r 120 <source.pdf> <pages/page>",
+      "sha256sum <source.pdf>"
+    ],
+    "environment": {
+      "runner_os": "Ubuntu 26.04.1 LTS",
+      "runner_image": "ubuntu-26.04",
+      "runner_image_version": "20261116.202.1",
+      "poppler_utils_version": "26.01.0-2ubuntu0.3",
+      "python_version": "not_recorded_in_workflow_logs"
+    },
+    "outputs": {
+      "page_text_hash_algorithm": "SHA-256 of exact UTF-8 bytes of each pdftotext output",
+      "page_render_hash_algorithm": "SHA-256 of exact PNG bytes produced by pdftoppm",
+      "pages": [
+        {
+          "page": 1,
+          "text_file": "page-text/new-01.txt",
+          "text_sha256": "16ab06fbdf8dcd482e578847f61e82d9c3aee15a6f56e85c95032993ed39534f",
+          "render_file": "pages/page-1.png",
+          "render_sha256": "f87dc0e9c4509fdbf034e8d97f0a453dc3ea7b2ae86917aab5dcf3c8c3bcdd56"
+        },
+        {
+          "page": 2,
+          "text_file": "page-text/new-02.txt",
+          "text_sha256": "d5291f8e4aad9c66b37588cf82f87fbad4d32f5674fe77dbd94b74d780edec92",
+          "render_file": "pages/page-2.png",
+          "render_sha256": "6db8942bcf9e5202be587837cc0da8cfda71ccd9f7f2f4a54d91a2ff32c565e2"
+        },
+        {
+          "page": 3,
+          "text_file": "page-text/new-03.txt",
+          "text_sha256": "f509228f66f79d0366f952aaca7bdd40e00c0a9c58467f30e464cd41c251374b",
+          "render_file": "pages/page-3.png",
+          "render_sha256": "78648ca2bf505ced81823d93c66b4fc752611da07bcde724eb5de450719d15f9"
+        },
+        {
+          "page": 4,
+          "text_file": "page-text/new-04.txt",
+          "text_sha256": "ef1722244bcc44b17639c37750d6a94f0b923b37b83bc26ab191306ca616deb1",
+          "render_file": "pages/page-4.png",
+          "render_sha256": "820732a1720b2fbbf7df8d7818cc56b25d0656ae03e7b1e4fa9b1cce8ae83a7a"
+        },
+        {
+          "page": 5,
+          "text_file": "page-text/new-05.txt",
+          "text_sha256": "c3f8e24bd4fa376ff1fa089a2edac412a09e0a26e2fd92a316caab7900683f4d",
+          "render_file": "pages/page-5.png",
+          "render_sha256": "279981722b76ec7610ec85ec9d96504c31223470d83735e6fb12657bcbe71710"
+        },
+        {
+          "page": 6,
+          "text_file": "page-text/new-06.txt",
+          "text_sha256": "e765819b590472492af20d96114766a4eecfcedbd56b4bb8d9da0d29e2a1552f",
+          "render_file": "pages/page-6.png",
+          "render_sha256": "73a371d0f08cd39395690e54c2d1e207e3001c47076ae6c65ae6d7362fae42fb"
+        },
+        {
+          "page": 7,
+          "text_file": "page-text/new-07.txt",
+          "text_sha256": "223dd5e01b026d72c97c4b00432000c3e692d676585146cf8183413a3c93a5aa",
+          "render_file": "pages/page-7.png",
+          "render_sha256": "b3d35f6c7f9c3db9a185f6b3f4cdc238005268d0032e2d20925e2f3eaa7c98db"
+        },
+        {
+          "page": 8,
+          "text_file": "page-text/new-08.txt",
+          "text_sha256": "223dd5e01b026d72c97c4b00432000c3e692d676585146cf8183413a3c93a5aa",
+          "render_file": "pages/page-8.png",
+          "render_sha256": "034254b00d4a1418e1aa38cc30ee194ffe5f3fa65b635f1f1e813eddb3037099"
+        },
+        {
+          "page": 9,
+          "text_file": "page-text/new-09.txt",
+          "text_sha256": "1c13a5ecd71f452f32ba86d98817461d3f2313f7b7a5fcad3b6906d23bd60a52",
+          "render_file": "pages/page-9.png",
+          "render_sha256": "147b2906c12143cb881baca9d39a0f98bc9f4bd9106c32460301881127357187"
+        }
+      ]
+    }
+  },
+  "execution": {
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "workflow_run_id": 44948446147,
+    "workflow_job_id": 136980835720,
+    "workflow_head_sha": "dc98fd015af7142a8e30644e0ff480415435dc76",
+    "workflow_name": "source assimilation audit",
+    "artifact": {
+      "id": 14725010364,
+      "name": "jogger-my26-20261102-source-capture",
+      "zip_sha256": "bdd797fc01abbd918c5c6914ae76e864e6693b20ebc2e464d68925cb721443e",
+      "size_bytes": 5911532,
+      "file_count": 37,
+      "created_at_utc": "2026-11-21T20:51:27.208662Z",
+      "expires_at_utc": "2026-12-21T20:51:27Z",
+      "retention": "temporary_github_actions_artifact",
+      "archive_status": "not_archived_in_repository"
+    }
+  },
+  "verification": {
+    "source_pdf_sha256_matches_registry": true,
+    "source_page_count_matches_capture": true,
+    "page_text_hashes_recorded": 9,
+    "page_render_hashes_recorded": 9,
+    "all_pages_have_text_and_render_hashes": true,
+    "outputs_retainable_until_artifact_expiry": true,
+    "outputs_permanently_archived": false,
+    "limitations": [
+      "The page output bytes are retained only in the GitHub Actions artifact and are not committed to the repository; after artifact expiry, the recorded hashes remain but the output bytes cannot be independently re-hashed from this repository.",
+      "This receipt records the prior execution; it does not claim that the capture commands were rerun during receipt creation."
+    ]
+  },
+  "provenance_artifacts": [
+    "data/source_intake/jogger_my26_20261102_capture.json",
+    "project/packages/jogger-my26-20261102-source-capture.md"
+  ]
+}
