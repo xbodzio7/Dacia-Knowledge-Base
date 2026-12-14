@@ -8,7 +8,7 @@
   "artifact_id": 16812639315,
   "artifact_name": "sandero-residual-pages-8-10-49400200028",
   "artifact_sha256": "d343c521f836ed38fe2c005eb55460cc242e916d2d50e654f8c42667cd91e4f6",
-  "manifest_sha256": "MANIFEST_SHA_PLACEHOLDER",
+  "manifest_sha256": "a1b4914e003d9473760fd31b15bc7dac18ee9aa8bab92db44662ccc9f7951cb9",
   "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
   "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
   "expected_page_count": 21,
