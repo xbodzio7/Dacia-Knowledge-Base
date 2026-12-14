@@ -128,3 +128,11 @@ The 2026-11-26 brochure readiness report's Stepway recommendation is stale. The 
 - The same PR also narrows each affected workflow's `.github/workflows/**` positive filter to its own workflow file. Shared `.github/actions/**` remains watched. This avoids cross-trigger fan-out when a single unrelated workflow is edited.
 
 - The AE safety-contract checker now verifies all 14 path-filter contracts: each workflow watches its own workflow file, retains shared-action/data/test/source/tool triggers, excludes AE-only scripts from the broad tool glob, and preserves manual dispatch. This prevents accidental removal or misordering of the negative path guard.
+
+
+## Runtime acceptance and CI dispatch efficiency — 2026-12-14
+
+- PR #1083's planned-package queue handling was runtime-verified after #1084 merged. AE run #49347765759 on main `fc41af1822bb2ccbeb4c3a97fea7b885c29707a9` passed the safety contract, selected the canonical Sandero package as `queued_for_activation`, returned `skipped_no_allowlisted_executor` without error, and completed independent PR-validation dispatch.
+- PR #1084 merged as `fc41af1822bb2ccbeb4c3a97fea7b885c29707a9` after all six required checks passed on exact head `b845344b0573419fa92e546bf43adf6a9bdc6819`. Fourteen non-required reporting/export/release workflows still ran for this PR because the PR itself changes their workflow files; expected savings apply to future AE-only changes and remain unmeasured until such a PR.
+- Two optional release-download workspace-index subjobs failed their own 14 assertions on Linux and Windows; this did not affect the six required checks or the merge. Track as a separate existing workflow issue rather than attributing it to the AE change.
+- AE remains a state-aware planner/controller with a single read-only ledger validator. The Sandero brochure package is queued but not executable yet; no page rendering, source interpretation or master-data authoring was performed.

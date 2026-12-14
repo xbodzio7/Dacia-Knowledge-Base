@@ -112,14 +112,16 @@
         "Six-source portfolio status reconciled against current-main reports and source identities.",
         "Stale Stepway selection rejected; Stepway full inventory and December 8 reconciliation confirmed complete.",
         "Sandero hatchback residual imports confirmed complete through PR #1049/#1052.",
-        "Duster Mini pages 15-17 and 20-23 and Jogger pages 19-21 recorded as reuse boundaries."
+        "Duster Mini pages 15-17 and 20-23 and Jogger pages 19-21 recorded as reuse boundaries.",
+        "Checked the current GitHub tree and retained Actions artifact catalog: no Sandero hatchback source-specific page-render manifest or retained render artifact was found; the audit records representative visual inspection but does not identify exact page indices."
       ],
       "outstanding_steps": [
+        "Recover exact previously visually inspected physical page indices from historical source-review records; do not infer them from narrative descriptions.",
         "Reconcile exact retained per-page rendered/text/review receipts for Sandero pages 1-21.",
         "Review only pages without valid existing visual evidence.",
         "Complete source-to-master fact classification and import only exact verified gaps."
       ],
-      "next_action": "Enumerate existing page-level artifacts and identify exact missing Sandero rendered-review page indices before running any new PDF operation."
+      "next_action": "Search historical Sandero source-review PRs, workflow runs and retained artifacts for exact visual-review page indices. Do not start a new render or visual review until prior reviewed pages can be excluded safely."
     },
     "source_paths": [
       "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf"
@@ -191,7 +193,7 @@
     "result": "completed",
     "current_main_reconciliation": "completed",
     "next_package_selection": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
-    "rationale": "Six-source portfolio reconciled in official_dacia_brochure_portfolio_readiness_refresh_20261214_001. Next is Sandero hatchback remaining rendered-page evidence; Duster Mini and Jogger deferred. No master data changed."
+    "rationale": "PR #1084 merged as fc41af1822bb2ccbeb4c3a97fea7b885c29707a9 after all six required checks passed on exact head b845344b0573419fa92e546bf43adf6a9bdc6819. Post-merge AE run #49347765759 passed safety contract and planner/executor/dispatch steps; the planned Sandero package is queued_for_activation and correctly skipped by the fail-closed executor. Sandero prior visual-review page indices remain unresolved; no new PDF operation was started."
   },
   "next_package_selection": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
   "rationale": "The current six-source portfolio refresh confirms Bigster, Spring and Stepway complete; Sandero hatchback's 21-page text inventory exists but rendered visual review is explicitly incomplete, while its 12 recent data imports are closed. Select Sandero remaining rendered-page evidence as the next package; reuse all valid page outputs and do not repeat prior reviews/imports. Duster Mini and Jogger remain later source-wide candidates.",
@@ -201,5 +203,5 @@
     "reason": "The refreshed portfolio diagnostic is complete in PR #1047; all seven ranked source groups are exhausted. Advance to the distinct registered Sandero brochure source for exact remaining gaps rather than repeating cennik/configurator searches.",
     "decision_ref": "PR #1047; workflow run #48975876954; artifact #16617601075"
   },
-  "next_action": "Enumerate exact existing per-page text/render/review receipts for Sandero hatchback (source SHA adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97); review only pages without valid retained evidence, then reconcile material facts without repeating IDs 9054-9065."
+  "next_action": "Search historical Sandero source-review PRs, workflow runs and retained artifacts for exact visual-review page indices. Do not start a new render or visual review until prior reviewed pages can be excluded safely."
 }

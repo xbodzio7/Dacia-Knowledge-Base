@@ -46,3 +46,12 @@ Closed work excluded from repetition:
 ## Deferred sources
 
 Duster Mini is the next source-wide candidate (25 pages; reuse pages 15-17 and 20-23). Jogger follows (23 pages; reuse pages 19-21). Bigster, Spring and Stepway are closed for current brochure assimilation with explicit deferrals.
+
+
+## Execution readiness checkpoint — 2026-12-14
+
+The current-main Git tree and retained GitHub Actions artifact catalog were checked for source-specific Sandero hatchback rendered-page outputs. No retained Sandero page-render manifest or artifact was found. The source audit records successful visual inspection of representative content-heavy pages, but it does not enumerate their exact physical page indices. The Stepway inventory artifact/report belongs to a different PDF and is not transferable evidence.
+
+**Safety decision:** do not infer the previously inspected pages from narrative labels, do not render all 21 pages as a shortcut, and do not start a new visual review until the exact prior page indices have been recovered from historical Sandero review records. Existing text extraction and completed page-specific semantic/import work remain reusable. The 12 observations IDs 9054–9065, page 17 reconciliation and existing page 18/19 dispositions remain closed.
+
+Next action: inspect historical Sandero source-review PRs, commits and workflow records for exact page-level visual-review scope. If exact indices cannot be recovered, record that uncertainty explicitly and design a bounded, review-only recovery that does not repeat known completed work.
