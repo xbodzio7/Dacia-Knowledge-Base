@@ -101,6 +101,36 @@ jobs:
               .addRaw(`Dispatched fixed package \`${packageId}\` from main SHA \`${context.sha}\`. The workflow independently verifies the exact PDF SHA, page count and fixed page allowlist.`)
               .write();
 
+      - name: Dispatch the fixed Sandero residual pages 8-10 package when eligible
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            if (context.ref !== "refs/heads/main") throw new Error("Residual Sandero dispatch requires trusted main.");
+            const fs = require("node:fs");
+            const state = JSON.parse(fs.readFileSync("project/state.json", "utf8"));
+            const pkg = state.next_package;
+            const packageId = "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001";
+            const initialReceipt = "data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json";
+            const residualReceipt = "data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json";
+            if (!pkg || pkg.package_id !== packageId || !["planned", "active"].includes(pkg.status) ||
+                !fs.existsSync(initialReceipt) || fs.existsSync(residualReceipt) ||
+                pkg.source_sha256 !== "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97") {
+              core.info("Residual pages are not eligible or a durable receipt already exists; no dispatch.");
+              return;
+            }
+            const { owner, repo } = context.repo;
+            const workflowId = "sandero-residual-pages-render-only.yml";
+            const { data } = await github.rest.actions.listWorkflowRuns({ owner, repo, workflow_id: workflowId, branch: "main", event: "workflow_dispatch", per_page: 100 });
+            const prior = (data.workflow_runs || []).find(run => run.head_sha === context.sha);
+            if (prior) {
+              core.info(`Idempotency guard: residual render run #${prior.id} already exists for ${context.sha}; no retry.`);
+              await core.summary.addRaw(`Residual pages dispatch skipped: existing run [#${prior.id}](${prior.html_url}) (${prior.status}/${prior.conclusion || "pending"}).`).write();
+              return;
+            }
+            await github.rest.actions.createWorkflowDispatch({ owner, repo, workflow_id: workflowId, ref: "main", inputs: { package_id: "sandero_brochure_residual_pages_8_10_20261214_001" } });
+            await core.summary.addRaw(`Dispatched fixed residual render for physical pages 8-10 from main SHA ${context.sha}; no OCR or text extraction.`).write();
+
       - name: Discover open same-repository PRs and dispatch only missing gates
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
