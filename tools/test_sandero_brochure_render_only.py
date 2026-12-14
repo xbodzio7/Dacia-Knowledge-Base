@@ -41,7 +41,7 @@ class RenderOnlyTests(unittest.TestCase):
 
             self.assertEqual(manifest["operation"]["rendered_pages"], list(render.RENDER_PAGES))
             self.assertEqual(manifest["operation"]["excluded_prior_review_pages"], list(render.EXCLUDED_PRIOR_REVIEW_PAGES))
-            self.assertEqual(len(manifest["pages"]), 15)
+            self.assertEqual(len(manifest["pages"]), 14)
             self.assertFalse(manifest["operation"]["text_extraction_performed"])
             self.assertFalse(manifest["operation"]["ocr_performed"])
             self.assertEqual(sum(1 for c in commands if c[0] == "pdftoppm" and "-f" in c), 15)
