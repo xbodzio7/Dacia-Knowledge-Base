@@ -236,6 +236,7 @@
       }
     ],
     "scope": "Current-main reconciliation of six registered Polish Dacia brochure sources, retained evidence boundaries, and selection of the next non-duplicative Sandero hatchback visual-review package.",
-    "status": "current"
+    "status": "needs_review",
+    "review_note": "Deferred refresh: the Sandero source audit was updated to include complete 21-page visual coverage and the 8-10 source-to-master reconciliation. This report's embedded input Git blob SHA/SHA-256 for project/source-audit/sandero-brochure-20260202-audit.md is therefore stale. Do not treat this report as current until regenerated from the updated audit; retain its existing evidence and imports without repetition."
   }
 }

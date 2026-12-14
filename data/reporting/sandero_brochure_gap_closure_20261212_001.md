@@ -60,3 +60,8 @@ Every accepted evidence record contains the source SHA-256, candidate IDs, PDF p
 ## Input provenance
 
 The embedded `report_metadata.input_files` records Git blob SHA and SHA-256 for the archived brochure, candidate ledger, prior source/review records, master registries, canonical master tables and all five import specs.
+
+
+## Freshness deferral — 2026-12-14
+
+**Status: needs_review.** This report predates the completed 21-page Sandero visual coverage audit and the page 8–10 source-to-master reconciliation. Its embedded input provenance for `project/source-audit/sandero-brochure-20260202-audit.md` is stale. The report is intentionally retained as historical evidence, not treated as current; regenerate it from the updated audit before using it for a new portfolio decision. Existing accepted observations and retained page evidence must not be repeated.
