@@ -3,7 +3,7 @@ name: Configuration Comparison HTML
 on:
   pull_request:
     paths:
-      - ".github/workflows/**"
+      - ".github/workflows/configuration-comparison-html.yml"
       - ".github/actions/**"
       - "assets/**"
       - "data/**"
