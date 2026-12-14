@@ -2311,3 +2311,13 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - Extended AE with a trusted-main, exact package/workflow dispatcher. It requires the initial 14-page durable receipt, the registered source SHA and no residual receipt; it checks prior workflow_dispatch runs for the same main SHA before dispatch. No TinyFish or user action is required.
 - Canonical `state.json` now marks the Sandero package active and limits remaining render work to pages 8–10, then visual/source-to-master classification. Accepted observations 9054–9065 and all previously covered pages remain closed.
 - This branch is prepared for PR validation; no residual render has run yet. After merge, inspect the AE run and confirm workflow dispatch, then verify the resulting artifact and classify only pages 8–10.
+
+
+## Checkpoint — Sandero residual render verified (2026-12-14)
+
+- PR #1093 merged as `36eacf0a268cffd4cacf4838ed4e2399d11a175e`; AE push run #49400159481 dispatched the fixed residual renderer without user action or TinyFish.
+- Residual workflow run #49400200028 succeeded. Artifact #16812639315 (`sandero-residual-pages-8-10-49400200028`) ZIP SHA-256: `d343c521f836ed38fe2c005eb55460cc242e916d2d50e654f8c42667cd91e4f6`; 11,381,722 bytes; expires 2027-01-13.
+- Independent verification passed: exact four ZIP entries, no duplicate/path traversal, manifest SHA-256 `a1b4914e003d9473760fd31b15bc7dac18ee9aa8bab92db44662ccc9f7951cb9`, exact source SHA and run/main SHA, valid PNG signatures, and all three per-page hashes/sizes. Durable receipt: `data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json`.
+- Only pages 8–10 were visually inspected. Page 8: YouClip mounting/accessory and five-seat cabin visuals. Page 9: Media Control, Media Display and Media Nav Live descriptions/illustrations. Page 10: fatigue/distraction monitoring, AEBS pedestrian/cyclist detection, lane keeping and traffic-sign/speed-warning illustrations. These are marketing/equipment descriptions, not evidence of trim applicability; no new master-data import is justified from these pages alone.
+- Added fixed-identity verifier and PNG signature unit tests: `tools/dkb_sandero_residual_render_artifact_verify.py`, `tools/test_dkb_sandero_residual_render_artifact_verify.py`. No source extraction, OCR, master-data mutation or repeated page rendering.
+- Next: bounded source-to-master reconciliation against existing text inventory, source-linked records and dated official price-list/equipment evidence; update source status only after material facts and deferrals are reconciled.
