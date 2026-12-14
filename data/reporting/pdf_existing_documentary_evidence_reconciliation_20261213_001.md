@@ -188,3 +188,16 @@ Two page references were recovered from existing source-specific artifacts for `
 | 6 | `imported_observation_page` | `project/reviews/bigster-price-list-20261001-technical-scalar-reconciliation.md`; `tools/import_bigster_technical_specifications.py` | The existing source-specific technical import reconciles 150 dated observations from the printed page-6 technical table across six exact configurations. These observations are not reimported. |
 
 The ledger now contains 13 of the 25 scoped sources with explicit page references, comprising 32 reference records. The source's declared full-document reconciliation is not converted into a complete page-by-page inventory. No PDF was downloaded, rendered, re-extracted or re-reviewed; no master data, source registry rows, source binaries or source hashes were changed.
+
+
+## Pass 8 — Sandero/Stepway MY26 2026-07-03 import-page references (2026-12-14)
+
+The existing official source slice and fixed catalogue-completion importer support six additional physical-page references for `src_pl_sandero_stepway_price_my26_20260703`. The source slice selects printed pages 1–6 for configuration, price, equipment, technical and trim imports, and explicitly requires every imported observation to retain raw page and section provenance. The importer defines this exact six-page scope for the raw 2026-07-03 price-list source.
+
+| Physical pages | Evidence class | Existing artifact basis | Interpretation |
+|---:|---|---|---|
+| 1–6 | `imported_observation_page` | `project/sources/sandero_stepway_catalog_tce_slice_20260703.json`; `tools/import_sandero_stepway_catalog_completion.py` | Fixed source-slice/import contract selects these pages for the bounded configuration, price, equipment, technical and trim import. Each imported observation retains its raw page and section provenance. |
+
+These references document existing source-bound imports only. They do not claim that all pages of the seven-page PDF were reviewed, do not add a page-7 review claim, and do not create page-operation receipts or page hashes. The source's registered SHA-256 remains `5af2dbaf268480ec1e7e6d6e35fd2037b6fba3fb79972026e4f68c08055ba783`. No PDF was downloaded, rendered, re-extracted or re-reviewed; no master data, source registry rows, source binaries or branch protections were changed.
+
+The ledger now contains 14 of the 25 scoped sources with explicit page references, comprising 38 reference records. The one unresolved source SHA-256 remains the Duster MY26 2026-10-01 price list.
