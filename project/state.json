@@ -177,22 +177,24 @@
         "Validated and squash-merged PR #1078 as 18c591f0d3365c8be9f97626b7cdf2d38606eea0 after all six required checks passed on exact head 5c031526a3bc5920944ccfffc8068fc5fbc406a8; base was current and mergeability clean.",
         "Recovered the Jogger MY26 2026-11-02 source-capture artifact from workflow run #44948446147/job 136980835720 and verified the retained artifact ZIP digest; reused its exact source identity, nine page-text hashes, nine page-render hashes and command/environment logs without rerunning PDF operations.",
         "Prepared a first standardized Jogger page-operation receipt at data/source_intake/jogger_my26_20261102_page_operation_receipt.json. It records source SHA-256, full 1–9 output hash sequence, Poppler commands/version, workflow/job/artifact identity and temporary artifact expiry on 2026-12-21; explicitly states outputs are not permanently archived.",
-        "Extended the documentary ledger validator and regression tests to enforce page-operation receipt source identity, sequential page coverage, SHA-256 formats, workflow/artifact provenance and retention caveats; candidate CI validation is pending."
+        "Extended the documentary ledger validator and regression tests to enforce page-operation receipt source identity, sequential page coverage, SHA-256 formats, workflow/artifact provenance and retention caveats; candidate CI validation is pending.",
+        "Validated and squash-merged PR #1079 as dca3ccbae43f168875c87f09437af4df12920bd5 after all six required checks passed on exact head 0d477e4721724e8e050ad192e51606aa37f532b3; main base was current and mergeability clean.",
+        "Verified the merged Jogger page-operation receipt and documentary ledger validator through post-merge AE run #49251213742 on exact main SHA dca3ccbae43f168875c87f09437af4df12920bd5: safety contract PASS, planner ready_for_maintainer, executor success, ledger validator PASS; 1 page-operation receipt, 1 page-render-hash entry, 1 page-text-hash entry, 20/25 scoped sources with page references, 58 reference records, and one source without SHA-256."
       ],
       "outstanding_steps": [
-        "Validate the Jogger page-operation receipt candidate and validator regression tests on the exact PR head with all six required checks; merge only when all pass, base is current and mergeability is clean.",
-        "Assess the remaining Spring MY25 and Sandero Stepway MY26 2026-10-01 existing page artifacts for receipt eligibility without repeating completed page work; do not promote narrative claims or partial page references into receipts.",
-        "Keep the Duster MY26 2026-10-01 SHA-256 null and externally blocked unless exact October bytes or a verifiable versioned official asset become available."
+        "Assess the existing Spring MY25 and Sandero Stepway MY26 2026-10-01 page artifacts for full page-operation receipt eligibility; reuse retained operations only and do not repeat extraction or rendering.",
+        "Preserve the Duster MY26 2026-10-01 SHA-256 as null and mark recovery externally blocked unless exact October bytes or a verifiable versioned official asset becomes available.",
+        "After remaining documentary evidence eligibility is resolved, close the PDF evidence reliability guard and advance to the next data package: Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review."
       ],
       "report_path": "data/reporting/pdf_existing_documentary_evidence_reconciliation_20261213_001.md",
       "ledger_path": "data/reporting/pdf_source_documentary_evidence_ledger_20261213_001.json",
       "validator_path": "tools/pdf_source_documentary_evidence_ledger.py",
       "test_path": "tools/test_pdf_source_documentary_evidence_ledger.py",
-      "next_action": "Run the full required CI checks for the Jogger page-operation receipt candidate. After merge, inspect the AE semantic run and then assess other retained page artifacts without repeating extraction or rendering.",
+      "next_action": "Assess the retained Spring MY25 and Sandero Stepway October 2026 page artifacts for standardized operation receipt eligibility without repeating PDF operations; retain the explicit Duster October SHA boundary.",
       "merged_pull_request": {
-        "number": 1078,
-        "merge_commit_sha": "18c591f0d3365c8be9f97626b7cdf2d38606eea0",
-        "head_sha": "5c031526a3bc5920944ccfffc8068fc5fbc406a8",
+        "number": 1079,
+        "merge_commit_sha": "dca3ccbae43f168875c87f09437af4df12920bd5",
+        "head_sha": "0d477e4721724e8e050ad192e51606aa37f532b3",
         "required_checks": "all_six_passed"
       }
     },
@@ -281,5 +283,5 @@
     "reason": "The refreshed portfolio diagnostic is complete in PR #1047; all seven ranked source groups are exhausted. Advance to the distinct registered Sandero brochure source for exact remaining gaps rather than repeating cennik/configurator searches.",
     "decision_ref": "PR #1047; workflow run #48975876954; artifact #16617601075"
   },
-  "next_action": "Validate the first standardized Jogger page-operation receipt candidate through all six required checks; preserve temporary artifact retention limits and keep the Duster MY26 2026-10-01 SHA-256 null."
+  "next_action": "Assess retained Spring MY25 and Sandero Stepway MY26 2026-10-01 page artifacts for operation-receipt eligibility without reprocessing; then close the PDF evidence reliability guard and proceed to Spring MY26 2026-02-06 dimension diagram and DC 40 kW marker review."
 }
