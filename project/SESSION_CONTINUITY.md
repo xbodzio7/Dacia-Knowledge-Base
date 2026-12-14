@@ -2110,3 +2110,11 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **Candidate ledger totals:** 16/25 scoped sources with page references; 41 page-reference records. Duster MY26 2026-10-01 remains the only source without SHA-256.
 - **No-repeat:** no PDF download, render, extraction or re-review; no master data or source registry changes.
 - **Next action:** validate candidate against the six required PR checks; merge only after exact-head PASS, current base and clean mergeability. Continue with remaining Sandero Stepway source-specific importers; do not infer pages from narrative review claims.
+
+
+### PR #1074 candidate refinement — additional Sandero page-3/page-4 source-linked observations
+
+- The structured `data/reporting/sandero_ecog120_manual_gap_evidence.json` contains exact source_code/source_page/source-text mappings for existing alternative-state observations.
+- Added Expression page 3 (TFT 3.5-inch / Media Display) and page 4 (manual air conditioning), plus Journey page 3 (7-inch colour cluster / Media Display).
+- These are imported-observation references, not claims of complete page inventories. Journey page 4 and both page-2 wheel-finish references were already evidenced by the fixed importer/package.
+- Candidate totals: 16/25 scoped sources; 44 page-reference records. No PDF processing or master-data changes.
