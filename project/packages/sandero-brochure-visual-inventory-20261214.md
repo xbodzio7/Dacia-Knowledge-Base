@@ -61,7 +61,7 @@ Next action: inspect historical Sandero source-review PRs, commits and workflow 
 
 PR #752's original source audit now provides enough evidence to establish the following exact prior visual-review pages: p.16 (engine table), p.17-18 (equipment matrices), and p.19 (dimension drawing). It also mentions multimedia/safety illustrations without disambiguating their physical pages. To avoid duplicate work, p.8-10 are conservatively excluded as a group rather than guessing which were rendered.
 
-The fixed render-only operation is limited to pages 1-7, 11-15, 20-21 (15 pages). It verifies the exact archived source path, SHA-256 and 21-page count; renders PNGs with Poppler; hashes every page image; records runtime and renderer provenance; and explicitly performs no text extraction or OCR. Existing text inventory, 12 accepted observations 9054-9065 and prior page 17-19 dispositions remain reused.
+The fixed render-only operation is limited to pages 1-7, 11-15, 20-21 (14 pages). It verifies the exact archived source path, SHA-256 and 21-page count; renders PNGs with Poppler; hashes every page image; records runtime and renderer provenance; and explicitly performs no text extraction or OCR. Existing text inventory, 12 accepted observations 9054-9065 and prior page 17-19 dispositions remain reused.
 
 Workflow: `.github/workflows/sandero-brochure-render-only.yml`  
 Runner: `tools/sandero_brochure_render_only.py`  
