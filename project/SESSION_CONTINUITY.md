@@ -2231,3 +2231,9 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - Exact-head CI clarified report dependency semantics: registered JSON reports must be declared in `depends_on` by report ID; only unregistered JSON report inputs belong in `depends_on_paths`. Updated the six-source readiness report registry accordingly (five registered report IDs plus the unregistered candidate-ledger JSON path).
 - The canonical `next_package` is a `source_` kind and therefore now declares its exact archived source PDF in `source_paths`. The Sandero hatchback SHA and page count remain unchanged.
 - Re-run all six required checks on the latest head. No master data or source binaries changed.
+
+
+## PR #1082 fourth CI repair — 2026-12-14
+
+- The state-transition validator correctly identified model-level overlap with the prior Sandero portfolio and residual-gap reports. Added explicit machine-readable `selection_evidence.scope_resolutions` for both reports, separating their closed work (including IDs 9054-9065 and existing page 17/18/19 dispositions) from the remaining rendered-page evidence scope.
+- The package does not repeat those observations or reviews; the source identity and all no-repeat boundaries remain unchanged. Re-run the exact-head required checks.
