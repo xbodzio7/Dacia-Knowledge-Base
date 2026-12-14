@@ -42,7 +42,7 @@ Reconcile all six registered Polish brochure sources against current-main report
 
 ## Next package
 
-**Sandero Brochure Remaining Rendered-Page Inventory and Source-to-Master Closure** — `planned`
+**Sandero Brochure Remaining Rendered-Page Inventory and Source-to-Master Closure** — `active`
 
 Complete remaining rendered-page evidence and source-to-master classification for the archived 21-page Sandero hatchback brochure; reuse every valid existing page artifact and review only pages lacking valid evidence, without repeating the 12 completed imports.
 

@@ -53,7 +53,7 @@
     "package_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
     "kind": "source_brochure_assimilation",
     "name": "Sandero Brochure Remaining Rendered-Page Inventory and Source-to-Master Closure",
-    "status": "planned",
+    "status": "active",
     "goal": "Complete remaining rendered-page evidence and source-to-master classification for the archived 21-page Sandero hatchback brochure; reuse every valid existing page artifact and review only pages lacking valid evidence, without repeating the 12 completed imports.",
     "source_code": "src_pl_sandero_brochure_20260202",
     "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
@@ -107,7 +107,7 @@
     ],
     "progress": {
       "updated_on": "2026-12-14",
-      "status": "planned",
+      "status": "active",
       "completed_steps": [
         "Six-source portfolio status reconciled against current-main reports and source identities.",
         "Stale Stepway selection rejected; Stepway full inventory and December 8 reconciliation confirmed complete.",
@@ -115,17 +115,22 @@
         "Duster Mini pages 15-17 and 20-23 and Jogger pages 19-21 recorded as reuse boundaries.",
         "Checked the current GitHub tree and retained Actions artifact catalog: no Sandero hatchback source-specific page-render manifest or retained render artifact was found; the audit records representative visual inspection but does not identify exact page indices.",
         "Historical PR #752 source audit recovered: p.16 engine table, p.17-18 equipment matrices and p.19 dimension drawing were visually inspected; p.8-10 conservatively excluded because multimedia/safety review is described without exact page disambiguation.",
-        "Added a fixed-source, fixed-page render-only runner and workflow. It verifies the archived Sandero PDF SHA-256 and 21-page count, renders only 14 remaining pages, and performs no text extraction or OCR."
+        "Added a fixed-source, fixed-page render-only runner and workflow. It verifies the archived Sandero PDF SHA-256 and 21-page count, renders only 14 remaining pages, and performs no text extraction or OCR.",
+        "Initial fixed render completed and independently verified: physical pages 1-7, 11-15 and 20-21; durable 14-page SHA-256 receipt is data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json.",
+        "AE now has a second exact package/workflow allowlist for the only remaining unreceipted physical pages 8-10; it is gated on the initial verified receipt and absence of a residual verification receipt."
       ],
       "outstanding_steps": [
-        "Run the render-only workflow on the immutable main revision and retain its page images plus per-page SHA-256 manifest.",
-        "Review the 14 newly rendered pages and classify each page and material fact against existing source-linked master records; preserve all prior imports and deferrals."
+        "Render only physical pages 8-10 from the exact registered PDF SHA and retain per-page hashes and runtime manifest.",
+        "Visually classify pages 8-10 against existing text inventory, source-linked master records and stronger dated official sources; do not repeat accepted observations 9054-9065 or pages already covered.",
+        "Publish durable residual page receipt and update source status only after all material page facts and existing deferrals are reconciled."
       ],
-      "next_action": "Run the fixed Sandero render-only workflow on immutable main using workflow_dispatch; inspect the retained 14-page artifact and manifest, then complete source-to-master classification without repeating IDs 9054-9065. AE does not yet have an allowlisted dispatcher for this workflow."
+      "next_action": "AE dispatches the fixed residual pages 8-10 render workflow after verifying the existing 14-page artifact receipt. Inspect only the three new page images, publish a durable receipt, then complete source-to-master classification; do not rerender existing pages or repeat observations 9054-9065.",
+      "residual_scope": "Render only physical pages 8, 9 and 10; previously verified pages 1-7, 11-15, 20-21 and historical reviewed pages 16-19 are excluded."
     },
     "source_paths": [
       "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf"
-    ]
+    ],
+    "next_action": "AE dispatches the fixed residual pages 8-10 render workflow after verifying the existing 14-page artifact receipt. Inspect only the three new page images, publish a durable receipt, then complete source-to-master classification; do not rerender existing pages or repeat observations 9054-9065."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -203,5 +208,5 @@
     "reason": "The refreshed portfolio diagnostic is complete in PR #1047; all seven ranked source groups are exhausted. Advance to the distinct registered Sandero brochure source for exact remaining gaps rather than repeating cennik/configurator searches.",
     "decision_ref": "PR #1047; workflow run #48975876954; artifact #16617601075"
   },
-  "next_action": "Run the fixed Sandero render-only workflow on immutable main using workflow_dispatch; inspect the retained 14-page artifact and manifest, then complete source-to-master classification without repeating IDs 9054-9065. AE does not yet have an allowlisted dispatcher for this workflow."
+  "next_action": "AE dispatches the fixed residual pages 8-10 render workflow after verifying the existing 14-page artifact receipt. Inspect only the three new page images, publish a durable receipt, then complete source-to-master classification; do not rerender existing pages or repeat observations 9054-9065."
 }
