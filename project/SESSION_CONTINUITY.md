@@ -2189,13 +2189,13 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **Next work:** inspect the retained Spring MY25 and Sandero Stepway MY26 2026-10-01 artifacts for operation-receipt eligibility using existing outputs only. Keep the Duster MY26 2026-10-01 SHA-256 null and externally blocked absent exact versioned source bytes. Once the PDF evidence reliability guard is closed, resume the next data package: Spring MY26 2026-02-06 Dimension Diagram and DC 40 kW Package Marker Review.
 
 
-## Latest durable checkpoint — 2026-12-14 (PDF evidence guard closed; Stepway selected)
+## Latest durable checkpoint — 2026-12-14 (PDF evidence guard closed; brochure portfolio refresh selected)
 
 - Base `main` before this documentation PR: `2ed74f60ba6f9a5032b72b99f0c0776222f0f81e` (PR #1080 merge).
 - Post-#1080 AE run `#49254378446` completed successfully on the merged main commit: safety contract PASS; canonical planner ready; allowlisted PDF ledger executor success; documentary ledger validator PASS; open-PR validation dispatch step completed successfully. The scheduled delivery remains proven at least once, not guaranteed every interval.
 - Receipt eligibility assessment closed: Spring MY25 and Sandero Stepway October 2026 are not eligible for retrospective operation receipts from retained evidence; do not repeat PDF operations to manufacture receipts. Duster MY26 October 2026 remains externally blocked, SHA-256 `null`.
 - PDF evidence reliability guard is complete. Ledger counts unchanged: 25 scoped sources, 20 with page references, 58 reference records, one standardized page-operation receipt, one page-render-hash entry, one page-text-hash entry, one missing source SHA.
 - Corrected stale package pointer: Spring MY26 dimension/DC40 review was already completed in PR #870; Striker P-marker/package review and cennik residual refresh are also complete.
-- Canonical next package selected from `official_dacia_brochure_portfolio_readiness_review_20261126`: `sandero_stepway_full_brochure_inventory_and_source_to_master_reconciliation_20261126_001`, 21-page source `src_pl_sandero_stepway_brochure_20260202`, SHA-256 `800e6e6df78e55e9fd3ac270dd5df26447c82830c92ced112ee83c3b44595d48`.
-- Reuse all existing page 17–19 inventories, review receipts and imports; do not repeat them. Start from retained source and page artifacts and process only pages not already fully inventoried/reviewed. Import only exact, unsuperseded gaps.
+- The 2026-11-26 readiness report's Stepway selection is stale: the 21-page full inventory is complete and the 2026-12-08 visual/source-to-master reconciliation is also complete. Sandero hatchback residual gap closure was merged in PR #1049/#1052. Do not repeat either package.
+- Canonical next task: `official_dacia_brochure_portfolio_readiness_refresh_20261214_001`. Reconcile all six registered brochure sources against latest merged reports/master data and select one genuinely incomplete, high-yield source scope. Exclude completed Stepway, Sandero, Bigster and Spring work; reuse existing Jogger and Duster Mini page reviews.
 - Active documentation branch: `docs/close-pdf-evidence-guard-select-stepway-20261214`. Complete six exact-head checks, then squash-merge only if current-main, clean and expected-head verified.
