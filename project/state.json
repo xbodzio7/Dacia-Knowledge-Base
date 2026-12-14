@@ -74,7 +74,8 @@
         "data/reporting/sandero_brochure_page17_current_main_reconciliation_20261102.json",
         "data/reporting/official_dacia_pdf_candidate_ledger.json"
       ],
-      "rationale": "Sandero has a complete 21-page text inventory, verified archived source bytes and an explicitly incomplete rendered visual review. Its bounded 12-row residual import is complete. Duster Mini (25 pages) and Jogger (23 pages) remain later source-wide candidates."
+      "rationale": "Sandero has a complete 21-page text inventory, verified archived source bytes and an explicitly incomplete rendered visual review. Its bounded 12-row residual import is complete. Duster Mini (25 pages) and Jogger (23 pages) remain later source-wide candidates.",
+      "residual_scope": "The selected work is limited to the separate Sandero hatchback brochure source (SHA-256 adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97): reconcile exact retained per-page visual/text evidence for 21 pages, review only pages without valid retained visual outputs, and classify source facts against current master and stronger dated official sources. The 12 observations IDs 9054-9065, page 17 reconciliation, existing page 18/19 dispositions, and all valid existing extraction/render artifacts are excluded from repetition."
     },
     "acceptance_criteria": [
       "Inventory exact existing text/render/review evidence for pages 1-21 and identify missing/invalid evidence.",
