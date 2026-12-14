@@ -55,3 +55,16 @@ The current-main Git tree and retained GitHub Actions artifact catalog were chec
 **Safety decision:** do not infer the previously inspected pages from narrative labels, do not render all 21 pages as a shortcut, and do not start a new visual review until the exact prior page indices have been recovered from historical Sandero review records. Existing text extraction and completed page-specific semantic/import work remain reusable. The 12 observations IDs 9054–9065, page 17 reconciliation and existing page 18/19 dispositions remain closed.
 
 Next action: inspect historical Sandero source-review PRs, commits and workflow records for exact page-level visual-review scope. If exact indices cannot be recovered, record that uncertainty explicitly and design a bounded, review-only recovery that does not repeat known completed work.
+
+
+## Historical review recovery and render-only scope — 2026-12-14
+
+PR #752's original source audit now provides enough evidence to establish the following exact prior visual-review pages: p.16 (engine table), p.17-18 (equipment matrices), and p.19 (dimension drawing). It also mentions multimedia/safety illustrations without disambiguating their physical pages. To avoid duplicate work, p.8-10 are conservatively excluded as a group rather than guessing which were rendered.
+
+The fixed render-only operation is limited to pages 1-7, 11-15, 20-21 (15 pages). It verifies the exact archived source path, SHA-256 and 21-page count; renders PNGs with Poppler; hashes every page image; records runtime and renderer provenance; and explicitly performs no text extraction or OCR. Existing text inventory, 12 accepted observations 9054-9065 and prior page 17-19 dispositions remain reused.
+
+Workflow: `.github/workflows/sandero-brochure-render-only.yml`  
+Runner: `tools/sandero_brochure_render_only.py`  
+Tests: `tools/test_sandero_brochure_render_only.py`
+
+The workflow has not yet been dispatched. It becomes runnable after merge to main; the AE dispatch adapter is a separate follow-up and must remain allowlisted to this package.
