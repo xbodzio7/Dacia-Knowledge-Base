@@ -3,7 +3,7 @@ name: Versioned Data Product Release
 on:
   pull_request:
     paths:
-      - ".github/workflows/**"
+      - ".github/workflows/data-product-release.yml"
       - ".github/actions/**"
       - "assets/**"
       - "data/**"
