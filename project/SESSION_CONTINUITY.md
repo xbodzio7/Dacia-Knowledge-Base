@@ -2264,3 +2264,12 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - The current GitHub tree and retained Actions artifact catalog were checked for Sandero hatchback page-render outputs. No source-specific retained render manifest/artifact was found. The source audit says representative content-heavy pages were visually inspected but does not identify their exact physical page indices. The Sandero Stepway inventory is a different PDF/source and cannot be transferred; its artifact is historical and expired.
 - No new Sandero PDF operation or visual review was started. Do not guess missing page indices or rerender/review potentially completed pages. Next action: recover exact prior visual-review page indices from historical Sandero source-review PRs/workflow records; only then scope a render-only operation to genuinely missing evidence.
 - Main SHA at checkpoint: `fc41af1822bb2ccbeb4c3a97fea7b885c29707a9`. Next package remains planned; no master data changed. No TinyFish dependency introduced.
+
+
+## Latest durable checkpoint — 2026-12-14 (PR #1085 merged; Sandero render-only workflow prepared)
+
+- PR #1085 merged as `8b02560a0076ad6fafc3f6c935c45125640468d2` after all six required checks passed on exact head `d7c2bf1663c6e447bdc6a5a7cf548f8cfc872e56`. It records the #1084 CI-filter merge, post-merge AE runtime acceptance and the Sandero evidence boundary.
+- Historical PR #752 files show the original Sandero source audit and page inventory. Exact prior visual pages are recoverable for p.16 (engine table), p.17-18 (equipment matrices) and p.19 (dimension drawing). Multimedia/safety illustrations are described without page disambiguation; conservatively exclude p.8-10 as a group.
+- New branch `feat/sandero-brochure-render-only-workflow-20261214` adds a fixed-source render-only runner, four regression tests and workflow. Fixed source SHA `adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97`, expected 21 pages; renders only pages 1-7, 11-15, 20-21 (14 pages), records image SHA-256 and runtime provenance, and does not extract text or run OCR.
+- The 12 accepted observations 9054-9065 and previous page 17-19 semantic/import dispositions remain closed. No master data changed. Render workflow has not yet run; no page images/receipt exist yet.
+- AE does not yet dispatch this new workflow. Follow-up after this PR: merge after six required checks, dispatch the fixed workflow on immutable main, inspect the artifact, then implement the narrow AE allowlisted dispatch adapter if justified.
