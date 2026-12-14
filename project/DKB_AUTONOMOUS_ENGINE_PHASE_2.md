@@ -155,3 +155,11 @@ The 2026-11-26 brochure readiness report's Stepway recommendation is stale. The 
 ## Operating-method assessment — 2026-12-14
 
 The GitHub-first, small-package, exact-head-validated workflow remains the safest operating model, but it is not yet optimal for throughput. The main inefficiencies are (1) AE can plan but not execute this package, (2) task-specific workflows still require manual dispatch, (3) many independent PRs repeat the same six-check validation, and (4) historical status documents can drift unless every run writes one canonical receipt. Improvements should be incremental: a package-specific, fixed-input dispatch adapter; reusable source-operation receipts; event-driven execution after merge; selective non-required CI; and a single end-of-run state update. Preserve all six required checks and main protection. Do not introduce arbitrary shell/path execution, a generic browser agent, or a TinyFish dependency.
+
+## Sandero allowlisted dispatch adapter — implementation candidate, 2026-12-14
+
+- The AE workflow now has a narrowly scoped dispatch step for exactly one package ID, one archived Sandero PDF path and one expected SHA-256. It dispatches only the fixed `sandero-brochure-render-only.yml` workflow on `main`, passing the package ID choice input.
+- Before dispatch it checks the canonical `project/state.json` package identity/status/source metadata and verifies the source file exists in the checked-out trusted main tree.
+- An idempotency guard searches prior `workflow_dispatch` runs for the same workflow, `main` branch and exact AE commit SHA. Any existing run, regardless of success/failure/pending, suppresses duplicate dispatch; failed runs are not blindly retried.
+- The workflow-contract checker now requires the package ID, exact source SHA/path, workflow filename, event, input, idempotency lookup and local source existence guard. This remains one explicit allowlist entry, not arbitrary workflow dispatch.
+- This is a candidate implementation on an unmerged branch. Runtime acceptance is pending the six required checks, merge and a post-merge AE run. No Sandero render has yet been performed.
