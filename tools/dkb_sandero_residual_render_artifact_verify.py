@@ -12,7 +12,7 @@ SOURCE_SHA256 = "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f9
 RUN_ID = 49400200028
 HEAD_SHA = "36eacf0a268cffd4cacf4838ed4e2399d11a175e"
 PAGES = (8, 9, 10)
-PNG_SIGNATURE = b"\\x89PNG\\r\\n\\x1a\\n"
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
 class VerificationError(ValueError):
