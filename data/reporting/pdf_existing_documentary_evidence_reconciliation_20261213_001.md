@@ -291,3 +291,10 @@ These are evidence-bounded negative decisions, not claims that no historical Git
 A stale task pointer in the prior canonical state named the Spring MY26 2026-02-06 dimension/DC 40 kW review. That package was already completed in PR #870 and is documented in `project/packages/spring-my26-dimension-and-dc40-review-20261120.md`; the later Striker P-marker/package review is also complete. Neither is to be repeated.
 
 The current `official_dacia_brochure_portfolio_readiness_review_20261126` identifies `sandero_stepway_full_brochure_inventory_and_source_to_master_reconciliation_20261126_001` as the highest-priority next package. It covers the registered 21-page Sandero Stepway brochure, while explicitly excluding duplicate work on pages 17–19. The canonical state now advances to that package. No master data changed in this closure.
+
+
+## Correction — superseded Stepway next-package pointer (2026-12-14)
+
+A subsequent current-main cross-check found that the 2026-11-26 brochure readiness report's Stepway recommendation had already been completed after that report was generated. The 21-page Stepway inventory is complete (`data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json`, 706 candidates, all 21 pages inventoried), and the follow-up visual/source-to-master reconciliation is complete (`data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json`, status `complete_with_verified_scalar_imports_and_explicit_deferrals`). The Sandero hatchback residual gap closure is also complete in PR #1049/#1052. Therefore the Stepway package must not be reselected or repeated.
+
+The canonical next task is corrected to `official_dacia_brochure_portfolio_readiness_refresh_20261214_001`: reconcile the six registered brochure sources against latest merged reports and current master data, then select exactly one genuinely incomplete high-yield source scope. The 2026-11-26 readiness report is retained as historical evidence, not treated as a live backlog. No master data changed in this correction.
