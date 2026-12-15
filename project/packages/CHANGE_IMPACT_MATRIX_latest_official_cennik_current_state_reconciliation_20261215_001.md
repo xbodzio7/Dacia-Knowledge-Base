@@ -30,7 +30,7 @@
 | Configuration inventory | Active/inactive classification and source-backed applicability | N/A | artifact: project/packages/latest-official-cennik-current-state-reconciliation-20261215.md | No configuration inventory or applicability records are changed by this source-priority PR; reconciliation is the next package. |
 | Portfolio summaries | Derived counts reconcile with emitted records | N/A | artifact: project/packages/latest-official-cennik-current-state-reconciliation-20261215.md | No portfolio summary output is regenerated or modified in this PR. |
 | Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: project/packages/latest-official-cennik-current-state-reconciliation-20261215.md | No comparison scope or comparison output is changed in this PR. |
-| Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | artifact: project/packages/latest-official-cennik-current-state-reconciliation-20261215.md | Observed: the six-family residual report is explicitly designated for refresh against current main, including the 2026-12-12 Bigster voltage import; it is not represented as current. |
+| Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | artifact: project/packages/latest-official-cennik-current-state-reconciliation-20261215.md | Observed: affected reports are conservatively marked needs_review; the Sandero closeout report's JSON and Markdown provenance were both updated to needs_review with an explicit deferral because source-registry notes changed. The six-family residual report remains scheduled for refresh against current main, including the 2026-12-12 Bigster voltage import. |
 | Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: project/packages/latest-official-cennik-current-state-reconciliation-20261215.md | No export, release asset or consumer-facing output is changed in this PR. |
 | Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: tests/test_official_cennik_source_priority.py | Observed: five focused test cases cover current-source identity and historical-source safeguards; Python 3.10 and 3.13 pass on the current head. |
 | Tooling | Isolated package/release tests; no real remote access | N/A | artifact: tests/test_official_cennik_source_priority.py | No package/release tooling or remote integration behavior is changed. |
@@ -54,7 +54,7 @@
 
 | Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
-| Change-impact matrix did not conform to the required template | brittle test / package contract | Python 3.14 Quality log for run #49638690464 | Replace abbreviated area names with all ten exact template rows; use required evidence prefixes and observed-result notes; complete the ten-item test-contract review | Pending validation on corrected head |
+| Change-impact matrix did not conform to the required template | brittle test / package contract | Python 3.14 Quality log for run #49638690464 | Replace abbreviated area names with all ten exact template rows; use required evidence prefixes and observed-result notes; complete the ten-item test-contract review | CHANGE-IMPACT MATRIX: PASS on commit b3dd0027f058404a9dd0df8ffe4098e902c2427f. |
 
 ## Closure
 
