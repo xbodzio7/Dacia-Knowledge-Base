@@ -8,7 +8,7 @@
 - Default branch: `main`
 - Source of truth: repository
 - Main SHA tracking: dynamic
-- State updated: 2026-12-14
+- State updated: 2026-12-15
 
 ## Phase
 
@@ -36,15 +36,15 @@
 
 ## Current package
 
-**Refresh Official Dacia Brochure Portfolio Readiness and Select Next Source Package** — `complete`
+**Sandero Brochure Remaining Rendered-Page Inventory and Source-to-Master Closure** — `complete`
 
-Reconcile all six registered Polish brochure sources against current-main reports and select one genuinely incomplete high-yield source scope without repeating completed work.
+Complete remaining rendered-page evidence and source-to-master classification for the archived 21-page Sandero hatchback brochure; reuse every valid existing page artifact and review only pages lacking valid evidence, without repeating the 12 completed imports.
 
 ## Next package
 
-**Sandero Brochure Remaining Rendered-Page Inventory and Source-to-Master Closure** — `active`
+**Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation** — `planned`
 
-Complete remaining rendered-page evidence and source-to-master classification for the archived 21-page Sandero hatchback brochure; reuse every valid existing page artifact and review only pages lacking valid evidence, without repeating the 12 completed imports.
+Complete residual source-wide page-level visual inventory and source-to-master classification for the archived 25-page Polish Duster Mini brochure, reusing existing text extraction and all prior page-specific review/import evidence; inspect only pages 1–14, 18–19 and 24–25.
 
 ## Autonomy
 
