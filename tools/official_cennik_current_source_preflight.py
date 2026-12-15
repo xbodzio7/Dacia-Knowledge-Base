@@ -45,6 +45,7 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
         errors.append("manifest historical_sources must be a list")
         historical = []
 
+    declared_current_codes = {item.get("source_code") for item in current if isinstance(item, dict)}
     source_rows: dict[str, list[dict[str, str]]] = {}
     for row in sources:
         source_rows.setdefault(row.get("code", ""), []).append(row)
@@ -55,12 +56,13 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
         source_code = row.get("source_code", "")
         configuration_code = row.get("configuration_code", "")
         pair = (source_code, configuration_code)
-        if pair in linked_pairs:
-            errors.append(f"duplicate source/configuration link: {source_code} / {configuration_code}")
-        linked_pairs.add(pair)
-        links_by_source.setdefault(source_code, []).append(configuration_code)
-        if configuration_code not in configuration_codes:
-            errors.append(f"source link references unknown configuration: {source_code} / {configuration_code}")
+        if source_code in declared_current_codes:
+            if pair in linked_pairs:
+                errors.append(f"duplicate source/configuration link: {source_code} / {configuration_code}")
+            linked_pairs.add(pair)
+            links_by_source.setdefault(source_code, []).append(configuration_code)
+            if configuration_code not in configuration_codes:
+                errors.append(f"source link references unknown configuration: {source_code} / {configuration_code}")
 
     current_codes: set[str] = set()
     current_models: set[str] = set()
