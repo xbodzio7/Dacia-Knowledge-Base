@@ -81,6 +81,9 @@ jobs:
       - name: Show Python version
         run: python --version
 
+      - name: Freeze completeness analysis date for this run
+        run: echo "DKB_ANALYSIS_AS_OF=$(date -u +%F)" >> "$GITHUB_ENV"
+
       - name: Reject brittle shared-master test contracts
         if: (github.event_name == 'pull_request') && matrix.python-version == '3.14'
         env:
