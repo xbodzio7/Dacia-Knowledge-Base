@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "pdf_existing_page_artifact_semantic_reconciliation",
+  "review_id": "striker_my26_pages_2_8_existing_text_artifact_review_20261216_001",
+  "reviewed_on": "2026-12-16",
+  "source_code": "src_pl_striker_price_my26_20261102",
+  "source": {
+    "path": "PDF/Cenniki/striker-price.pdf",
+    "sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35",
+    "document_date": "2026-11-02",
+    "market": "PL",
+    "page_count": 8
+  },
+  "existing_artifact": {
+    "workflow_run_id": 45487054378,
+    "workflow_run_sha": "5695c54ba971e710ac381e3a52b9f5f27d8d18c5",
+    "artifact_id": 14963738199,
+    "artifact_name": "striker-my26-20261102-source-text-audit",
+    "artifact_sha256": "058dd3f3708ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c",
+    "size_bytes": 3856700,
+    "retention_expires": "2026-12-24T21:03:17Z",
+    "verification": "Downloaded ZIP SHA-256 independently matches GitHub artifact digest; capture manifest matches the registered source SHA, byte size and 8-page count."
+  },
+  "pages": [
+    {
+      "physical_page": 2,
+      "printed_page": 2,
+      "text_file": "page-text/page-02.txt",
+      "text_sha256": "265422220d0fd40704e5744adc3ba496ecba96ec6e989f8986740aaa18f4a394",
+      "render_file": "pages/page-2.png",
+      "render_sha256": "697a8413361c0f32f9743c6216f1a9c65ff8c1775ad1a1483391d4173d79fc42",
+      "disposition": "reviewed_no_import",
+      "findings": [
+        "Marketing/narrative page describing Light Visio 7-inch display, partly electric front-seat adjustment, upholstery, up-to-600-litre luggage compartment, hands-free electric tailgate, dual boot floor, fixed panoramic glass roof, YouClip cup holders, USB-C ports and an ice scraper.",
+        "The page does not provide a trim/configuration applicability matrix for these claims. The existing page-3–5 equipment matrix and page-4 roof cross-check remain the applicability evidence; no new configuration availability rows are inferred from page 2."
+      ],
+      "master_data_change": false
+    },
+    {
+      "physical_page": 8,
+      "printed_page": 8,
+      "text_file": "page-text/page-08.txt",
+      "text_sha256": "cb8bee95eb5d7f043c8218af66d9a39e66f9668f06d9c3492a99effe630d57a4",
+      "render_file": "pages/page-8.png",
+      "render_sha256": "e0695b27c5494ecb9fd6f7e77732a49c9ab7831ebfc44b0823d83e1b2d1ec29a",
+      "disposition": "reviewed_excluded_commercial_legal",
+      "findings": [
+        "Legal and commercial conditions, Mobilize Financial Services credit/rental conditions, Dacia Zen warranty terms, offer validity and pricing/legal caveats.",
+        "The explicit offer-status date is 02.11.2026, consistent with the source edition. Financing, promotions, warranty and legal text are excluded from vehicle configuration master data."
+      ],
+      "master_data_change": false
+    }
+  ],
+  "full_document_coverage": "All eight pages now have page-specific evidence distributed across the existing page-1 catalogue-price import, pages-3–5 equipment import, pages-6–7 technical review and this pages-2/8 reconciliation. This closes page-location/review coverage for this source without repeating extraction.",
+  "result": {
+    "new_observations": 0,
+    "new_availability_rows": 0,
+    "new_import_specs": 0,
+    "source_registry_changes": 0,
+    "master_data_mutations": 0,
+    "pdf_reextraction": false,
+    "pdf_rerender": false
+  }
+}
