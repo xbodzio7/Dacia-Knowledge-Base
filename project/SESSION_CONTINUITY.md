@@ -1,3 +1,15 @@
+# Latest durable checkpoint — 2026-12-16 (Striker pages 2 and 8 reconciled from retained artifact)
+
+- **Verified main at checkpoint start:** `46a83b5f201860380034b5f7c4f75765eb8a06e4` (PR #1111 squash-merged). Post-merge AE run #49677801207 and Repository Baselines #49677801116 completed SUCCESS on this SHA; Quality #49677801198 was still in progress at last poll.
+- **Striker pages 2 and 8:** reused existing source-text audit artifact #14963738199 from run #45487054378. The ZIP digest independently matches GitHub's published digest; embedded source manifest matches the registered PDF SHA, size and eight-page count. Both page text and render hashes are recorded in `data/reporting/striker_my26_pages_2_8_existing_text_artifact_review_20261216_001.json`.
+- Page 2 is narrative/marketing only and has no trim applicability crosswalk; do not infer availability from its claims. Page 8 is legal/commercial/financing/warranty text; its offer-status date 02.11.2026 matches the edition and the content is excluded from configuration master data.
+- Striker page evidence now spans pages 1–8 through existing price/equipment/technical artifacts and this reconciliation. No PDF extraction, rendering, master-data mutation or source-registry change was performed. Six named Striker semantic deferrals remain as before.
+- **Remaining page targets:** Bigster pages 2, 3, 7 and 8 only. Bigster's initial price-import package states that the eight-page PDF was text-extracted from an owner-supplied Library item; locate/reuse that extraction output rather than repeating extraction. The earlier source binary recovery run #43695500250 currently has no retained artifact.
+- Current cennik package remains `planned`; do not activate or alter status manually. Historical Duster October missing SHA remains non-blocking.
+- **Next:** locate the existing Bigster full-text extraction output/artifact and inspect only existing retained page material for 2,3,7,8. Then check Duster/Jogger source confirmation dates separately from price effective dates and refresh six-family residual coverage.
+
+---
+
 # Latest durable checkpoint — 2026-12-16 (PR #1110 merged; evidence references consolidated)
 
 - **Verified main:** `0e9a0f61d0eafcdda0c8b635cad88795d977deb5`.
