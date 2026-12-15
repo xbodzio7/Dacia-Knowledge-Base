@@ -135,3 +135,22 @@ Apply `project/SESSION_FAILURE_PREVENTION.md` Section 18 before every continuati
 - Preserve exact failed-run logs and retry only the failing stage after repairing the cause. Never re-run source extraction, page review, unrelated generators or successful workflow jobs as collateral.
 - Keep one durable checkpoint with exact evidence paths/hashes, source and report fingerprints, completed/no-op/excluded/blocked items, run/PR IDs and one next action. Update it with each material transition.
 - Runner design preference: zero-input dispatch wherever a single eligible target can be derived safely from repository state. If explicit input is unavoidable, minimize it to one stable identifier and derive every other value. The assistant should dispatch and monitor workflows directly whenever the connected GitHub capability permits; ask the Project Owner to dispatch only when the capability/permissions are genuinely unavailable. Never ask the user to re-enter parameters already derivable from an open PR, canonical state or package selector.
+
+
+## 9. Current-edition-first cennik completion (Project Owner priority, 2026-12-15)
+
+The machine-readable temporal source selector is `data/source_intake/official_cennik_source_priority_20261215.json`. It defines exactly one current Polish MY26 cennik source per model family represented in the current portfolio. Read it before selecting any price-list task.
+
+Operating rules:
+
+1. **Current first:** reconcile the latest verified cennik for each model/year/market before any older source. The current set is Sandero/Sandero Stepway, Duster, Jogger, Bigster, Spring and Striker as listed in the manifest.
+2. **Historical second:** earlier cenniks remain available for price timelines and change analysis, but are temporally marked `historical` in the manifest. An older missing hash, missing local archive or incomplete page receipt is not a blocker when a newer current edition is archived and hash-verified.
+3. **Do not confuse lifecycle with time:** `data/master/sources.csv.status=active` means the source record is active in the registry. The validator permits only this lifecycle value for that column. Current/historical is a separate temporal role; never write `historical` into that status column.
+4. **No duplicate price rows for unchanged amounts:** compare every printed price cell with current master data. If unchanged, reuse the price fact and record explicit confirmation by the latest source/date. Keep the current-source confirmation date separate from the original date on which the price changed; the UI must not present an old change date as proof that the value is stale.
+5. **Use the printed date for each data section:** a newer cennik can explicitly date its technical table to an earlier date (for example Bigster November price list / October technical table). Reuse the exact prior technical observations when the newer source confirms unchanged content and applicability.
+6. **Current source gaps only:** compare the complete latest cennik's prices, configuration matrix, equipment, options, packages, scalar technical values and ranges against exact master keys. Import only verified gaps. Historical-source-only candidates cannot outrank current-source gaps.
+7. **No-repeat:** reuse existing hashes, text extracts, page renders, page reviews, import specs and dispositions. Reprocess only pages or facts with a documented source/content delta.
+8. **Refresh stale conclusions:** a report is a dated assessment, not live truth. Refresh its conclusions against current main and all master changes after its base SHA before using it to declare a queue exhausted. Preserve old reports as historical evidence.
+9. **One coherent package:** group the current six-model reconciliation into one logical current-source closure package; do not create one PR per model or a new duplicate gap ledger.
+
+The 2026-12-10 cennik residual report is a useful prior baseline, but its conclusions must be refreshed against current main (including the 2026-12-12 Bigster Hybrid 155 voltage import). Its prior "no further safe import" conclusion must not be copied without this refresh.
