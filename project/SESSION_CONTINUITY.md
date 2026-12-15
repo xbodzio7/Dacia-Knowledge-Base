@@ -1,3 +1,17 @@
+# Latest durable checkpoint — 2026-12-16 (PR #1110 merged; evidence references consolidated)
+
+- **Verified main:** `0e9a0f61d0eafcdda0c8b635cad88795d977deb5`.
+- **PR #1110:** squash-merged successfully; merge commit `0e9a0f61d0eafcdda0c8b635cad88795d977deb5`. It records the PR #1109 merge and prior AE verification.
+- **Post-merge AE:** run [49676503028](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49676503028) completed SUCCESS on exact main SHA above.
+- **Post-merge Repository Baselines:** run [49676503045](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49676503045) completed SUCCESS on exact main SHA above. **Quality** run [49676503009](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49676503009) was still in progress when this checkpoint was prepared; poll before claiming all main workflows green.
+- **Documentary evidence consolidation:** current Bigster source pages 4–5 are now recorded as existing commercial import-page references; Striker page 3 is recorded from its existing equipment report. Existing Striker pages 4–7 and Bigster page 6 references remain unchanged. Ledger summary counts were recomputed from its source entries. No page review, PDF extraction, master-data mutation or source-registry change occurred.
+- **Remaining exact lookup targets:** Bigster pages 2, 3, 7, 8; Striker pages 2, 8. Targeted repository search did not locate source-specific review receipts for these pages. Missing search hits are not proof that the pages were never processed. Continue checking historical PR/workflow artifacts and exact-source reports before considering any new extraction; do not repeat completed pages.
+- **Current cennik package:** `latest_official_cennik_current_state_reconciliation_20261215_001` remains `planned`; historical Duster October missing-binary issue remains non-blocking. Do not activate or change package status manually.
+- **Execution approach:** continue with AE and GitHub-native workflows; do not switch to TinyFish. Current AE master-contract preflight is read-only and does not execute PDF review/import.
+- **Next:** poll Quality run #49676503009, then continue the six-page evidence lookup, verify Duster/Jogger current-source confirmation dates separately from original price effective dates, and refresh six-family residual coverage only after those dispositions. Import only exact verified current-source gaps.
+
+---
+
 # Latest durable checkpoint — 2026-12-16 (PR #1109 merged; AE preflight verified)
 
 - **Verified main:** `557fdccbfa35dc1ccf1de0abba3d204d0cea8617`.

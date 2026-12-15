@@ -22,7 +22,7 @@
       "src_pl_duster_price_my26_20261001"
     ],
     "entries_with_source_page_references": 20,
-    "source_page_reference_records": 58,
+    "source_page_reference_records": 61,
     "entries_with_page_operation_receipts": 1
   },
   "sources": [
@@ -851,7 +851,8 @@
         "project/packages/bigster-my26-20261102-source-binary-recovery.md",
         "project/packages/bigster-my26-20261102-hybrid155-voltage-reconciliation-20261212.md",
         "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.md",
-        "data/imports/configuration_values/bigster-page6-hybrid155-system-voltage-20261102.json"
+        "data/imports/configuration_values/bigster-page6-hybrid155-system-voltage-20261102.json",
+        "data/reporting/bigster_price_list_20261001_20261102_commercial_matrix_reconciliation.json"
       ],
       "declared_reviewed_pages": [
         6
@@ -860,6 +861,22 @@
       "page_render_hashes": null,
       "notes": "Binary recovery and exact page-6 voltage reconciliation exist; other pages not consolidated.",
       "source_page_references": [
+        {
+          "page": 4,
+          "reference_type": "import_spec_page",
+          "artifacts": [
+            "data/reporting/bigster_price_list_20261001_20261102_commercial_matrix_reconciliation.json"
+          ],
+          "notes": "The existing commercial reconciliation explicitly identifies printed page 4 for the 2026-11-02 source and records the corresponding dated option/package mappings. This is an import-page reference, not a full-page semantic review or operation receipt."
+        },
+        {
+          "page": 5,
+          "reference_type": "import_spec_page",
+          "artifacts": [
+            "data/reporting/bigster_price_list_20261001_20261102_commercial_matrix_reconciliation.json"
+          ],
+          "notes": "The existing commercial reconciliation explicitly identifies printed page 5 for the 2026-11-02 source and records the corresponding dated option/package mappings. This is an import-page reference, not a full-page semantic review or operation receipt."
+        },
         {
           "page": 6,
           "reference_type": "imported_observation_page",
@@ -1065,7 +1082,8 @@
         "project/packages/striker-my26-catalogue-price-import-20261122.md",
         "data/reporting/striker_my26_technical_data_review_20261124_001.md",
         "data/reporting/striker_my26_priced_options_packages_matrix_20261124_001.md",
-        "project/reviews/striker-my26-p-marker-and-package-composition-evidence-review-2026-11-24.md"
+        "project/reviews/striker-my26-p-marker-and-package-composition-evidence-review-2026-11-24.md",
+        "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json"
       ],
       "declared_reviewed_pages": [
         6
@@ -1074,6 +1092,14 @@
       "page_render_hashes": null,
       "notes": "Multiple source-linked imports/reviews; page 6 explicitly used for technical evidence.",
       "source_page_references": [
+        {
+          "page": 3,
+          "reference_type": "imported_observation_page",
+          "artifacts": [
+            "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json"
+          ],
+          "notes": "The existing Striker equipment report explicitly declares reviewed_pages [3,4,5] and records the completed 682-observation equipment matrix across these printed pages. This reference reuses that report; it does not create a new page receipt or broaden the source's declared full-document review."
+        },
         {
           "page": 4,
           "reference_type": "page_inventory_reference",
