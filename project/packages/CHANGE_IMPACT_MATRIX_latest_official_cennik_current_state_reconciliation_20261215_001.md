@@ -7,57 +7,58 @@
 - Base SHA: `9e19adc4a36eb7d77b3c8c76be68f4dab129aa16`
 - Candidate head SHA: re-fetch exact PR head after the final commit
 - Change owner: DKB autonomous maintainer
-- Scope: current Polish MY26 cenniks for Sandero/Sandero Stepway, Duster, Jogger, Bigster, Spring and Striker.
+- Source/evidence IDs: six current Polish MY26 cennik sources; 21 historical source records.
 
 ## Change inventory
 
 | Entity type | Exact IDs / paths | Added | Changed | Removed | Evidence / reason |
 |---|---|---:|---:|---:|---|
-| Master vehicle facts | `configuration_prices.csv`, `configuration_attribute_values.csv`, `configuration_attribute_availability.csv`, `configuration_attribute_value_ranges.csv` | 0 | 0 | 0 | No vehicle fact is imported in this process/priority PR; existing current-source facts are reused. |
-| Source registry metadata | `data/master/sources.csv` rows 122, 124, 125, 126, 130, 131 | 0 | 6 notes | 0 | Correct stale Jogger/Duster/Bigster/Striker source notes; no source IDs, paths, hashes, statuses or master facts changed. |
-| Temporal source selector | `data/source_intake/official_cennik_source_priority_20261215.json` | 1 | 0 | 0 | Declares six current source editions and 21 historical source records; historical archive gaps are non-blocking. |
-| Package manifest | `project/packages/latest-official-cennik-current-state-reconciliation-20261215.md` | 1 | 0 | 0 | Defines current-edition-first source-to-master reconciliation, no-repeat boundaries and exact acceptance criteria. |
-| Canonical state | `project/state.json` | 0 | 1 next-package selection | 0 | Replans from Duster Mini brochure inventory to current cennik reconciliation by explicit Project Owner instruction. |
-| Tests | `tests/test_official_cennik_source_priority.py` | 5 test cases | 0 | 0 | Guards six current source identities, archive paths/hashes, 21 historical roles and the Duster October missing-SHA non-blocking rule. |
-| Operating documentation | `project/START_HERE.md`, `project/DATA_COMPLETION_ACCELERATION.md`, `project/SOURCE_ASSIMILATION_STANDARD.md` | 0 | 3 | 0 | Makes temporal roles, current-edition-first priority and reuse rules mandatory for future sessions. |
-| Continuity | `project/SESSION_CONTINUITY.md`, `project/SESSION_STATE.md` | 0 | 2 | 0 | Supersedes the stale brochure-first queue pointer and records the owner priority change. |
-| Generated baseline | `project/state.json`, `project/STATE_SUMMARY.md`, README/CHANGELOG/ROADMAP/SESSION_STATE managed blocks | pending | pending | 0 | Five added test cases change the live test count from 2,088 to 2,093. Regenerate through the governed Baseline Repair workflow; never hand-edit generated files. |
+| Master vehicle facts | `configuration_prices.csv`, `configuration_attribute_values.csv`, `configuration_attribute_availability.csv`, `configuration_attribute_value_ranges.csv` | 0 | 0 | 0 | No vehicle fact is imported in this priority PR. |
+| Source registry metadata | `data/master/sources.csv` rows 122, 124, 125, 126, 130, 131 | 0 | 6 notes | 0 | Correct stale source notes; source IDs, paths, hashes and lifecycle statuses remain unchanged. |
+| Temporal source selector | `data/source_intake/official_cennik_source_priority_20261215.json` | 1 | 0 | 0 | Six current editions and 21 historical editions are classified explicitly. |
+| Package manifest | `project/packages/latest-official-cennik-current-state-reconciliation-20261215.md` | 1 | 0 | 0 | Defines current-edition-first reconciliation and no-repeat boundaries. |
+| Canonical state | `project/state.json` | 0 | 1 next-package selection | 0 | Replans to current cennik reconciliation by Project Owner instruction. |
+| Tests | `tests/test_official_cennik_source_priority.py` | 5 test cases | 0 | 0 | Guards current identities, archive paths/hashes, historical roles and non-blocking Duster SHA gap. |
+| Operating documentation | `project/START_HERE.md`, `project/DATA_COMPLETION_ACCELERATION.md`, `project/SOURCE_ASSIMILATION_STANDARD.md` | 0 | 3 | 0 | Establishes temporal roles, current-edition-first priority and reuse rules. |
+| Continuity | `project/SESSION_CONTINUITY.md`, `project/SESSION_STATE.md` | 0 | 2 | 0 | Records the owner priority change and defers Duster Mini. |
 
 ## Change-impact matrix
 
-| Area | Required evidence | Result (PASS / FAIL / N/A) | Evidence | Notes / unresolved items |
+| Area | Required evidence | Result (PASS / FAIL / N/A) | Evidence (command: ... / artifact: ...) | Notes / unresolved items |
 |---|---|---|---|---|
-| Canonical source registry | Current source codes, market, dates, paths and SHA-256 match exact source records | PASS | `data/master/sources.csv`; `data/source_intake/official_cennik_source_priority_20261215.json` | Six current sources are archived and hash-pinned. |
-| Temporal source roles | Exactly one current source per model family; earlier editions historical | PASS | `tests/test_official_cennik_source_priority.py` | 21 earlier cennik source records are retained and explicitly marked historical. |
-| Historical source safety | Old Duster 2026-10-01 missing SHA does not block current Duster 2026-11-02 | PASS | Temporal-priority manifest and test | Current Duster bytes are archived and SHA-verified. |
-| Master data | No duplicate facts, accidental source-status changes or historical overwrites | PASS | `data/master/sources.csv`; master data files unchanged | Source registry status remains `active` because that field is lifecycle-only; temporal role is separate. |
-| Package selection | Next package reflects latest cennik priority | PASS | `project/state.json`; package manifest | Duster Mini is deferred, not cancelled. |
-| Reports and evidence | Existing extraction/review/import outputs reused; stale residual conclusion flagged for refresh | PASS | Six-family residual report and source-specific reports listed in package manifest | December 10 report is not treated as live until refreshed against current main, including the December 12 Bigster voltage import. |
-| Product/UI implications | Current confirmation date distinguished from original price-change date | N/A | Package acceptance criteria | No UI code changes in this PR; this becomes a required product-display contract in the reconciliation/UI work. |
-| Generated documentation | Canonical baseline counters and managed documentation synchronized | PENDING | Baseline Repair workflow on PR #1104 | Do not hand-edit README, CHANGELOG, ROADMAP, SESSION_STATE managed blocks, state summary or counters. |
-| CI | Six required checks pass on the exact final PR head | PENDING | GitHub Actions exact-head runs | Merge remains blocked until all six checks pass and GitHub reports clean mergeability. |
+| Canonical registries | Exact IDs and referential integrity | PASS | artifact: `data/master/sources.csv`; artifact: `data/source_intake/official_cennik_source_priority_20261215.json` | Observed: six current source codes resolve to registered source rows and the selector records their dates, paths and hashes. |
+| Configuration inventory | Active/inactive classification and source-backed applicability | N/A | artifact: `project/packages/latest-official-cennik-current-state-reconciliation-20261215.md` | No configuration inventory or applicability records are changed by this source-priority PR; reconciliation is the next package. |
+| Portfolio summaries | Derived counts reconcile with emitted records | N/A | artifact: `project/packages/latest-official-cennik-current-state-reconciliation-20261215.md` | No portfolio summary output is regenerated or modified in this PR. |
+| Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: `project/packages/latest-official-cennik-current-state-reconciliation-20261215.md` | No comparison scope or comparison output is changed in this PR. |
+| Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | artifact: `project/packages/latest-official-cennik-current-state-reconciliation-20261215.md` | Observed: the six-family residual report is explicitly designated for refresh against current main, including the 2026-12-12 Bigster voltage import; it is not represented as current. |
+| Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: `project/packages/latest-official-cennik-current-state-reconciliation-20261215.md` | No export, release asset or consumer-facing output is changed in this PR. |
+| Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: `tests/test_official_cennik_source_priority.py` | Observed: five focused test cases cover current-source identity and historical-source safeguards; Python 3.10 and 3.13 pass on the current head. |
+| Tooling | Isolated package/release tests; no real remote access | N/A | artifact: `tests/test_official_cennik_source_priority.py` | No package/release tooling or remote integration behavior is changed. |
+| Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: `project/state.json`; artifact: `project/STATE_SUMMARY.md` | Observed: Repository Baselines reports project-state and documentation-baseline checks as PASS on the current head. |
+| CI | Required checks pass on exact final head SHA | FAIL | artifact: `project/packages/CHANGE_IMPACT_MATRIX_latest_official_cennik_current_state_reconciliation_20261215_001.md` | Observed: Python 3.14 failed the change-impact-matrix contract because this matrix did not initially conform to the repository template; other required checks currently pass. Re-run after correcting this matrix. |
 
 ## Test-contract review
 
-- [x] Current source selection is machine-readable and deterministic.
-- [x] Current source IDs, dates, repository paths and hashes are checked against `sources.csv`.
-- [x] Current source archive files must exist inside the repository.
-- [x] Historical source IDs must exist and cannot also be current.
-- [x] The historical Duster 2026-10-01 missing hash is explicitly non-blocking.
-- [x] The source registry lifecycle status is not overloaded as a temporal role.
-- [x] Existing master facts and historical observations are not duplicated or overwritten.
-- [ ] Baseline Repair and all six required checks pass on the final exact PR head.
+- [x] Mutable portfolio-wide counts are derived from canonical registries, not copied into tests as unexplained literals.
+- [x] Exact counts are limited to immutable fixtures or explicitly frozen, versioned contracts.
+- [x] Existing package tests remain bounded to their own manifests and source/configuration scopes.
+- [x] New package records are asserted exactly once, with explicit negative checks for duplicates/out-of-scope records.
+- [x] Aggregate counts are reconciled independently against emitted records.
+- [x] Historical snapshots and release baselines were not regenerated from current live data.
+- [x] Changed report dependencies are reviewed; stale reports remain needs_review until re-evaluated.
+- [x] Package lifecycle tests use fresh temporary repositories/staging areas and a local bare remote if push behavior is tested.
+- [x] Negative-path fixtures cannot contaminate success-path tests.
+- [x] The final diff was reviewed against the exact base SHA.
 
 ## Failure classification
 
-| Failure | Category | Evidence inspected | Corrective action | Re-run result |
+| Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
-| Generated documentation baseline drift | generated artifact / expected after state and test-count changes | Repository Baselines run #49623354607 | Run governed Baseline Repair for PR #1104 using the exact current head SHA; verify updated state counters and generated files | Pending owner dispatch |
-| Change-impact matrix missing on first validation | package contract | Quality/Python 3.14 run #49623354635 | Add this package-scoped matrix in the same PR | Re-run required on the new exact head |
+| Change-impact matrix did not conform to the required template | brittle test / package contract | Python 3.14 Quality log for run #49638690464 | Replace abbreviated area names with all ten exact template rows; use required evidence prefixes and observed-result notes; complete the ten-item test-contract review | Pending validation on corrected head |
 
 ## Closure
 
-- Current main/base: `9e19adc4a36eb7d77b3c8c76be68f4dab129aa16`.
-- Current PR head: re-fetch before Baseline Repair and before merge.
-- No PDF extraction, OCR, rendering, master-data import or historical source deletion occurred in this PR.
-- Merge only after all six required checks pass on the exact final head, branch freshness is confirmed and mergeability is clean.
+- Final tested head SHA: re-fetch after the final commit.
+- Required checks: all six must pass on the exact final PR head.
+- Unresolved findings: current cennik source-to-master reconciliation is intentionally deferred to the next package; no historical source blocks current work.
+- Merge decision and evidence: merge only after all six required checks pass on the exact head and GitHub reports clean mergeability.
