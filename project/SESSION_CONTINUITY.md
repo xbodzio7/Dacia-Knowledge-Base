@@ -1,16 +1,16 @@
-# Latest durable checkpoint — 2026-12-15 (current cennik AE audit merged)
+# Latest durable checkpoint — 2026-12-16 (current cennik contract audit and documentation merged)
 
-- **Verified main:** `d605908fcd628f2c0d7270bee06addafd0b060f4`.
-- **PR #1107:** squash-merged after all six required checks passed on exact PR head `142b34eb201a66a2a8e7024d9d43b18137239ff9`.
-- **AE run:** [49667128797](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49667128797) completed SUCCESS on current main. Source preflight PASS; all six existing importer contracts PASS (Duster, Jogger, Sandero/Stepway, Bigster, Spring, Striker).
-- **Durable audit result:** `data/reporting/dacia_my26_cennik_master_contract_audit_20261215_001.json`. This is read-only validation, not full printed-cell reconciliation.
-- **Master data:** no master CSV, source registry, PDF, or package lifecycle changes in PR #1107. All nine source/master blob hashes in the audit report match the December 15 delta-review inputs. Current cennik package remains `planned`.
-- **Existing page evidence reused:** Duster pages 1–10, Sandero/Stepway pages 1–9, Jogger pages 1–9, Spring pages 1–7. Located page-specific evidence for Bigster pages 1, 4–6 and Striker pages 1, 3–7. No page-specific review artifact located yet for Bigster 2, 3, 7, 8 and Striker 2, 8; these are evidence-location/review tasks, not confirmed missing facts.
-- **Do not reopen** the resolved Jogger October special non-metallic paint correction (2,700 PLN); retain November current-source 2,800 PLN mappings. Keep Duster 230/260 V, Jogger metallic applicability, Bigster HDC/dimension semantics, Spring Electric 70 power/battery conflict, Striker CO2/tyre/interior/luggage semantics, and Sandero Eco-G/interior/trim semantics deferred absent new exact evidence.
-- **Next action:** close only the remaining Bigster/Striker page-evidence inventory gaps, reusing archived PDFs and retained extractions; then verify the reused Duster/Jogger latest-source confirmation-date representation and refresh the six-family report. Do not re-extract reviewed pages, import speculative rows, or begin Duster Mini brochure work before the current cennik package closes.
-- **PR policy:** squash-merge only after all six required checks PASS on the exact final PR head. Do not change branch protection.
+- **Verified main:** `991c1b1701ace61d5cf19572ea46c9a4d7613b76`.
+- **PR #1107:** squash-merged; current-cennik master contract audit passed on its exact head. AE run [49667128797](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49667128797) completed SUCCESS on its resulting main SHA `d605908fcd628f2c0d7270bee06addafd0b060f4`.
+- **PR #1108:** squash-merged as `991c1b1701ace61d5cf19572ea46c9a4d7613b76`; added `data/reporting/dacia_my26_cennik_master_contract_audit_20261215_001.json` and continuity checkpoint. No master data, source registry, PDF, package status, workflow permissions or branch protection changed.
+- **Post-merge verification:** Quality run [49669637984](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49669637984) and Repository Baselines run [49669637920](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49669637920) both completed SUCCESS on exact main SHA `991c1b1701ace61d5cf19572ea46c9a4d7613b76`.
+- **Audit result:** source preflight PASS for six current official sources and 21 historical sources; all six importer contracts PASS. All nine source/master input blob hashes match the December 15 delta-review inputs. This is a read-only contract audit, not completion of printed-cell reconciliation.
+- **Current cennik package:** `latest_official_cennik_current_state_reconciliation_20261215_001` remains `planned`; do not activate or change status manually. Historical Duster October missing-binary issue remains non-blocking.
+- **Remaining targeted evidence work:** Bigster pages 2, 3, 7, 8 and Striker pages 2, 8. Existing page-specific evidence was not located in the reports checked; this is not proof those pages were never processed. Reuse repository reports, source intake, action artifacts and page outputs before any new extraction. Do not repeat Bigster page 6 or Striker pages 3–7 work.
+- **Next:** finish only the evidence lookup/disposition for those six pages; then verify Duster/Jogger current-source confirmation dates separately from original price effective dates; finally refresh the six-family residual coverage report. Keep semantic deferrals explicit and import only exact verified current-source gaps.
 
 ---
+
 
 # Session Continuity and Fast Resume
 
