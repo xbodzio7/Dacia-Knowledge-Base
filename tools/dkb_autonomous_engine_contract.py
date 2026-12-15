@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 
 from dkb_autonomous_engine_planner import build_plan, planner_exit_code
-from dkb_autonomous_engine_executor import EXECUTOR_REGISTRY, PREFLIGHT_REGISTRY, execution_spec, preflight_spec
+from dkb_autonomous_engine_executor import EXECUTOR_REGISTRY, execution_spec, preflight_spec
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -192,7 +192,7 @@ def check() -> None:
         '"official_cennik_current_source_preflight.py"',
         '"read_only_prerequisite_check"',
         '"preflight_success"',
-        '"preflight_failed'",
+        '"preflight_failed"',
         'name: Dispatch the fixed Sandero render-only package when eligible',
         'const packageId = "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001"',
         'const expectedSha = "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97"',
