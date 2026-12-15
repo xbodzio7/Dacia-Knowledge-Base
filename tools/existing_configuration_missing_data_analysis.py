@@ -21,7 +21,7 @@ OUT_METADATA = REPORTING / "existing_configuration_missing_data_analysis.metadat
 PACKAGE = ROOT / "project" / "packages" / "post-jogger-context-completeness-reanalysis-20260801.md"
 STATE = ROOT / "project" / "state.json"
 EXHAUSTED_CLASSIFICATION = "source_exhausted_not_stated"
-DEFAULT_ANALYSIS_AS_OF = datetime.now(timezone.utc).date().isoformat()
+DEFAULT_ANALYSIS_AS_OF = os.environ.get("DKB_ANALYSIS_AS_OF") or datetime.now(timezone.utc).date().isoformat()
 REPORT_ID = "existing_configuration_missing_data_analysis"
 REPORT_SCOPE = (
     f"Source-scoped completeness through {DEFAULT_ANALYSIS_AS_OF}, with explicit "
