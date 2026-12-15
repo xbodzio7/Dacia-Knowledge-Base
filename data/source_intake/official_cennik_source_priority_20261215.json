@@ -218,7 +218,7 @@
       "temporal_role": "historical",
       "superseded_by": "src_pl_duster_price_my26_20261102",
       "non_blocking": true,
-      "reason": "Historical edition with missing SHA-256 and mutable URL; retained as historical evidence only. Its missing hash does not block the archived/hash-verified 2026-11-02 current source."
+      "reason": "Historical edition with missing SHA-256 and mutable URL; retained as historical evidence only. Its missing hash is explicitly non-blocking and does not block the archived/hash-verified 2026-11-02 current source."
     },
     {
       "source_code": "src_pl_jogger_price_my26_20260401",
