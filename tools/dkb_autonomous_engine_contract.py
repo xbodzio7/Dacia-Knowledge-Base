@@ -9,6 +9,7 @@ from pathlib import Path
 from dkb_autonomous_engine_planner import build_plan, planner_exit_code
 from dkb_autonomous_engine_executor import EXECUTOR_REGISTRY, execution_spec, preflight_spec
 from official_cennik_current_source_preflight import validate as validate_cennik_preflight
+from official_cennik_current_master_contract_audit import AUDIT_COMMANDS
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,6 +17,7 @@ WORKFLOW = ROOT / ".github" / "workflows" / "dkb-autonomous-engine.yml"
 PLANNER = ROOT / "tools" / "dkb_autonomous_engine_planner.py"
 EXECUTOR = ROOT / "tools" / "dkb_autonomous_engine_executor.py"
 CENNIK_PREFLIGHT = ROOT / "tools" / "official_cennik_current_source_preflight.py"
+CENNIK_MASTER_AUDIT = ROOT / "tools" / "official_cennik_current_master_contract_audit.py"
 
 
 def _check_planner_contract() -> None:
@@ -108,7 +110,7 @@ def _check_executor_contract() -> None:
         },
     }
     preflight = preflight_spec(queued_cennik)
-    assert preflight == ("official_cennik_current_source_preflight.py",)
+    assert preflight == ("official_cennik_current_master_contract_audit.py",)
     assert preflight_spec({
         "status": "queued_for_activation",
         "package": {"id": "unregistered-package", "kind": "source_cennik_reconciliation"},
@@ -128,6 +130,20 @@ def _check_executor_contract() -> None:
             "kind": "source_cennik_reconciliation",
         },
     }) is None
+
+
+def _check_cennik_master_audit_contract() -> None:
+    expected = {
+        "Duster": ("import_duster_price_list_20261102.py",),
+        "Jogger": ("import_jogger_price_list_20261102.py", "--check"),
+        "Sandero / Sandero Stepway": ("import_sandero_stepway_price_list_20261102.py", "--check"),
+        "Bigster": ("import_bigster_price_list_commercial_matrix_20261001_20261102.py", "--check"),
+        "Spring": ("import_spring_my26_price_commercial_matrix_20260206.py", "--check"),
+        "Striker": ("import_striker_price_list_commercial_matrix_20261102.py", "--check"),
+    }
+    assert dict(AUDIT_COMMANDS) == expected
+    assert len(AUDIT_COMMANDS) == 6
+    assert all("--apply" not in command for _, command in AUDIT_COMMANDS)
 
 
 def _check_cennik_preflight_contract() -> None:
@@ -304,7 +320,7 @@ def check() -> None:
     executor_required = (
         "def preflight_spec(plan: dict[str, Any])",
         "latest_official_cennik_current_state_reconciliation_20261215_001",
-        "official_cennik_current_source_preflight.py",
+        "official_cennik_current_master_contract_audit.py",
         "read_only_prerequisite_check",
         "preflight_success",
         "preflight_failed",
@@ -317,6 +333,8 @@ def check() -> None:
         missing.append("tools/dkb_autonomous_engine_executor.py")
     if not CENNIK_PREFLIGHT.is_file():
         missing.append("tools/official_cennik_current_source_preflight.py")
+    if not CENNIK_MASTER_AUDIT.is_file():
+        missing.append("tools/official_cennik_current_master_contract_audit.py")
     if missing or present:
         details = []
         if missing:
@@ -327,6 +345,7 @@ def check() -> None:
     _check_planner_contract()
     _check_executor_contract()
     _check_cennik_preflight_contract()
+    _check_cennik_master_audit_contract()
     _check_ci_efficiency_contract()
 
 
