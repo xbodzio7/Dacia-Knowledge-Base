@@ -112,7 +112,10 @@
         "Existing current-source imports and residual reports mapped for reuse.",
         "Current official cennik source preflight and all six importer contract checks passed on main SHA d605908fcd628f2c0d7270bee06addafd0b060f4 (AE run 49667128797).",
         "Read-only master contract audit merged in PR #1107; all nine source/master input blobs matched the December 15 delta-review inputs.",
-        "Durable audit/checkpoint report merged in PR #1108; post-merge Quality and Repository Baselines workflows both completed SUCCESS on main SHA 991c1b1701ace61d5cf19572ea46c9a4d7613b76."
+        "Durable audit/checkpoint report merged in PR #1108; post-merge Quality and Repository Baselines workflows both completed SUCCESS on main SHA 991c1b1701ace61d5cf19572ea46c9a4d7613b76.",
+        "PR #1109 merged as main SHA 557fdccbfa35dc1ccf1de0abba3d204d0cea8617; the canonical STATE_SUMMARY date correction passed all six required PR checks on exact head 140fac5168afa22f6d0a0ff6ee4f66a24f465ee6.",
+        "Post-merge AE run 49673738840 completed SUCCESS on main SHA 557fdccbfa35dc1ccf1de0abba3d204d0cea8617; its allowlisted current-cennik master contract preflight passed for all six model families without PDF extraction or master-data writes.",
+        "Post-merge Repository Baselines run 49673738936 completed SUCCESS on main SHA 557fdccbfa35dc1ccf1de0abba3d204d0cea8617; Quality run 49673739197 was still in progress at checkpoint capture."
       ],
       "outstanding_steps": [
         "Complete evidence-location and page-specific disposition for Bigster MY26 2026-11-02 pages 2, 3, 7 and 8, reusing existing artifacts and reviewing only pages without valid evidence.",
@@ -120,7 +123,7 @@
         "Verify current-source confirmation dates separately from original price effective/change dates for reused Duster and Jogger price rows.",
         "Refresh six-family cennik source-to-master residual coverage only after remaining page dispositions and named semantic deferrals are recorded; import only exact verified current-source gaps."
       ],
-      "next_action": "Continue targeted evidence lookup for the six Bigster/Striker pages above; do not rerun PDF extraction or rendering where retained evidence exists."
+      "next_action": "Continue targeted evidence lookup for Bigster MY26 2026-11-02 pages 2, 3, 7 and 8 and Striker pages 2 and 8; distinguish source-page references from full review/operation receipts and do not repeat existing work."
     }
   },
   "autonomy": {
@@ -187,7 +190,7 @@
     "updated_on": "2026-12-16",
     "policy": "current-edition-first-cennik-priority",
     "result": "in_progress",
-    "current_main_reconciliation": "PR #1108 merged; main SHA 991c1b1701ace61d5cf19572ea46c9a4d7613b76. Post-merge Quality run 49669637984 and Repository Baselines run 49669637920 both SUCCESS.",
+    "current_main_reconciliation": "PR #1109 merged as main SHA 557fdccbfa35dc1ccf1de0abba3d204d0cea8617. All six required PR checks passed on exact head 140fac5168afa22f6d0a0ff6ee4f66a24f465ee6. Post-merge AE run 49673738840 and Repository Baselines run 49673738936 completed SUCCESS; Quality run 49673739197 was in progress at checkpoint capture.",
     "next_package_selection": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "rationale": "User priority changed from brochure-first to current-cennik-first. The source temporal-role manifest identifies six current sources and 21 historical cennik records; historical archive gaps are non-blocking."
   },
@@ -199,5 +202,5 @@
     "reason": "Project Owner priority override on 2026-12-15: current latest cenniks take precedence over historical-source cleanup and brochure backlog. The Duster 2026-10-01 missing hash is explicitly historical/non-blocking; the current Duster 2026-11-02 source is verified.",
     "decision_ref": "Project Owner instruction 2026-12-15; data/source_intake/official_cennik_source_priority_20261215.json; prior six-family report dacia_my26_cennik_residual_coverage_refresh_20261210_001."
   },
-  "next_action": "Continue targeted evidence lookup for the six Bigster/Striker pages above; do not rerun PDF extraction or rendering where retained evidence exists."
+  "next_action": "Continue targeted evidence lookup for Bigster MY26 2026-11-02 pages 2, 3, 7 and 8 and Striker pages 2 and 8; distinguish source-page references from full review/operation receipts and do not repeat existing work."
 }
