@@ -32,7 +32,7 @@ EXECUTOR_REGISTRY: dict[str, tuple[str, ...]] = {
 # It does not activate or execute the package's reconciliation/import work.
 PREFLIGHT_REGISTRY: dict[str, tuple[str, ...]] = {
     "latest_official_cennik_current_state_reconciliation_20261215_001": (
-        "official_cennik_current_source_preflight.py",
+        "official_cennik_current_master_contract_audit.py",
     ),
 }
 
@@ -79,7 +79,7 @@ def _markdown(result: dict[str, Any]) -> str:
     ]
     if result.get("execution_boundary") == "read_only_prerequisite_check":
         lines.extend([
-            "> This is a read-only prerequisite check for the queued cennik package. It verifies source manifest/registry identity, archived-byte SHA-256 and source/configuration links. It does not count PDF pages, reconcile cennik cells, activate the package, extract PDFs, import master data, mutate repository files, create PRs, or merge changes.",
+            "> This is a read-only prerequisite audit for the queued cennik package. It verifies source manifest/registry identity, archived-byte SHA-256 and source/configuration links, then runs the six fixed model-specific import checks. It does not perform apply/import operations, extract PDFs, reconcile every printed cennik cell, activate the package, mutate repository files, create PRs, or merge changes.",
             "",
         ])
     else:
@@ -127,7 +127,7 @@ def run(state_path: Path, root: Path) -> dict[str, Any]:
         return {
             "status": "preflight_failed" if is_preflight else "failed",
             "package_id": package_id,
-            "executor": "official-cennik-current-source-preflight" if is_preflight else "pdf-source-documentary-evidence-ledger",
+            "executor": "official-cennik-current-master-contract-audit" if is_preflight else "pdf-source-documentary-evidence-ledger",
             "error": str(exc),
             "exit_code": 1,
             "execution_boundary": "read_only_prerequisite_check" if is_preflight else "allowlisted_read_only_validator",
@@ -139,7 +139,7 @@ def run(state_path: Path, root: Path) -> dict[str, Any]:
             ("success" if completed.returncode == 0 else "failed")
         ),
         "package_id": package_id,
-        "executor": "official-cennik-current-source-preflight" if is_preflight else "pdf-source-documentary-evidence-ledger",
+        "executor": "official-cennik-current-master-contract-audit" if is_preflight else "pdf-source-documentary-evidence-ledger",
         "exit_code": completed.returncode,
         "stdout": completed.stdout[-4000:],
         "stderr": completed.stderr[-4000:],
