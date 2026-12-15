@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "kind": "official_polish_cennik_temporal_priority",
+  "as_of": "2026-12-15",
+  "repository": "xbodzio7/Dacia-Knowledge-Base",
+  "market": "PL",
+  "policy": {
+    "selection_key": [
+      "model_family",
+      "model_year",
+      "market"
+    ],
+    "priority": "latest verified official dated cennik for the exact model-year and market",
+    "current_role": "the current edition used for present-state price/equipment/technical reconciliation",
+    "historical_role": "retained for price history, change analysis and source provenance; never blocks current-edition completion solely because an older source has incomplete archive metadata",
+    "source_registry_status_semantics": "data/master/sources.csv status='active' is a record-lifecycle enum, not a temporal current/historical flag. The status validator permits only 'active' for sources.csv. Temporal roles are defined here; do not write 'historical' into that status column.",
+    "unchanged_price_rule": "If the latest cennik reprints an unchanged catalogue price, reuse the existing price fact without duplicate master rows, but preserve an explicit latest-source confirmation and date in the source-to-master reconciliation. The product UI must distinguish latest confirmation date from the original price-change/effective date.",
+    "technical_date_rule": "A technical table printed in a newer cennik may explicitly carry an older technical-data date. Use the date printed for that table and reuse the exact prior technical evidence when content and applicability match; do not force the cennik cover date onto every fact.",
+    "mutable_url_rule": "A mutable CDN URL is a locator, not immutable source identity. Historical sources with missing SHA-256 remain historical evidence and do not block a newer archived/hash-verified source.",
+    "no_repeat_rule": "Reuse existing extraction, page review, import specs and master observations. Reprocess only exact changed or unverified scope; do not re-extract unchanged pages."
+  },
+  "current_sources": [
+    {
+      "model": "Sandero / Sandero Stepway",
+      "model_year": "MY26",
+      "market": "PL",
+      "source_code": "src_pl_sandero_stepway_price_my26_20261102",
+      "document_date": "2026-11-02",
+      "repository_path": "owner_supplied/2026-11-02/3b4618d7da.pdf",
+      "sha256": "8ee10aaf69a7807655d3fd9251fc999b7192a2b239ae865ea0e7f9e58dbbf28c",
+      "scope": "Latest MY26 prices, equipment/options/packages, technical data and dimensions; 19 exact configurations.",
+      "reconciliation": "15 current catalogue price rows; 111 scalar observations; 27 equipment availability observations; 209 commercial mappings. Reuse accepted rows and retain named Eco-G injection, LPG-capacity and interior/trim deferrals.",
+      "temporal_role": "current"
+    },
+    {
+      "model": "Duster",
+      "model_year": "MY26",
+      "market": "PL",
+      "source_code": "src_pl_duster_price_my26_20261102",
+      "document_date": "2026-11-02",
+      "repository_path": "PDF/Cenniki/DACIA DUSTER cennik MY26 20261102.pdf",
+      "sha256": "dd6c65d048d7531251967ba39bb8ab6767256882325254e9b3eaafac11d89118",
+      "scope": "Latest MY26 price list; 16 price cells, options/packages, technical table and dimension diagram.",
+      "reconciliation": "All 16 price cells were checked and reused from existing price history; 64 commercial mappings and 18 page-9 dimension observations are represented. Page-6 Hybrid 155 voltage conflict (230 V table versus 260 V narrative) remains unresolved. The 2026-10-01 source without SHA is historical and non-blocking.",
+      "temporal_role": "current"
+    },
+    {
+      "model": "Jogger",
+      "model_year": "MY26",
+      "market": "PL",
+      "source_code": "src_pl_jogger_price_my26_20261102",
+      "document_date": "2026-11-02",
+      "repository_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
+      "sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da",
+      "scope": "Latest MY26 price list; 11 catalogue price cells, commercial matrix and technical table.",
+      "reconciliation": "All 11 prices match the 2026-10-01 edition and are reused without duplicate price rows; 12 dated special non-metallic paint mappings added. Technical table is unchanged and reused. Metallic-paint 2,800/3,000 PLN applicability remains unresolved.",
+      "temporal_role": "current"
+    },
+    {
+      "model": "Bigster",
+      "model_year": "MY26",
+      "market": "PL",
+      "source_code": "src_pl_bigster_price_my26_20261102",
+      "document_date": "2026-11-02",
+      "repository_path": "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
+      "sha256": "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b",
+      "scope": "Latest MY26 catalogue prices and options/packages; technical table explicitly dated 2026-10-01.",
+      "reconciliation": "13 current catalogue price rows and 86 commercial mappings. Page-6 technical content dated 2026-10-01 is reused from that source; the 280 V Hybrid 155 observation is separately reconciled for three exact 4x2 configurations. Existing 150 scalar and 564 equipment observations are reused; HDC and additional dimension semantics remain deferred.",
+      "temporal_role": "current"
+    },
+    {
+      "model": "Spring",
+      "model_year": "MY26",
+      "market": "PL",
+      "source_code": "src_pl_spring_price_my26_20260206",
+      "document_date": "2026-02-06",
+      "repository_path": "PDF/Cenniki/DACIA SPRING cennik MY26 20260206.pdf",
+      "sha256": "ab36fba1106ca4929c42330df7896cea8fe56e8774353f6cbb5a7a94cfc18055",
+      "scope": "Latest registered MY26 Polish Dacia-branded price-list copy; 3 configurations.",
+      "reconciliation": "3 catalogue-price observations, 10 commercial mappings and 2 page-6 ground-clearance observations. The PDF is a Dacia-branded PGD distribution copy, not claimed to be a manufacturer-CDN binary. Page-2/page-5 Electric 70 power/battery conflict remains unresolved; other technical facts are reused from the official brochure/configurator evidence.",
+      "temporal_role": "current"
+    },
+    {
+      "model": "Striker",
+      "model_year": "MY26",
+      "market": "PL",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "document_date": "2026-11-02",
+      "repository_path": "PDF/Cenniki/striker-price.pdf",
+      "sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35",
+      "scope": "Latest registered MY26 price list; 11 exact configurations; pages 1–8.",
+      "reconciliation": "11 catalogue-price rows, 121 commercial mappings, 682 equipment availability observations, 423 scalar technical observations and 21 value ranges are already represented. Remaining deferrals: Hybrid 155 CO2 95/96 applicability, tyre fitment, folded-seat luggage-volume semantics and unnamed interior dimensions.",
+      "temporal_role": "current"
+    }
+  ],
+  "historical_sources": [
+    {
+      "source_code": "src_pl_sandero_expression_ecog120_mt_20260626",
+      "model": "Sandero",
+      "document_date": "2026-06-26",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_sandero_stepway_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Historical configuration-specific cennik; retain for chronology, not current portfolio selection."
+    },
+    {
+      "source_code": "src_pl_sandero_journey_ecog120_mt_20260626",
+      "model": "Sandero",
+      "document_date": "2026-06-26",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_sandero_stepway_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Historical configuration-specific cennik; retain for chronology, not current portfolio selection."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
+      "model": "Sandero Stepway",
+      "document_date": "2026-06-26",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_sandero_stepway_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Historical configuration-specific cennik; retain for chronology, not current portfolio selection."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
+      "model": "Sandero Stepway",
+      "document_date": "2026-06-26",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_sandero_stepway_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Historical configuration-specific cennik; retain for chronology, not current portfolio selection."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
+      "model": "Sandero Stepway",
+      "document_date": "2026-06-26",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_sandero_stepway_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Historical configuration-specific cennik; retain for chronology, not current portfolio selection."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
+      "model": "Sandero Stepway",
+      "document_date": "2026-06-26",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_sandero_stepway_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Historical configuration-specific cennik; retain for chronology, not current portfolio selection."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
+      "model": "Sandero Stepway",
+      "document_date": "2026-06-26",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_sandero_stepway_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Historical configuration-specific cennik; retain for chronology, not current portfolio selection."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_price_my26_20260703",
+      "model": "Sandero / Sandero Stepway",
+      "document_date": "2026-07-03",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_sandero_stepway_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Superseded MY26 edition; retained for price and equipment change history."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+      "model": "Sandero / Sandero Stepway",
+      "document_date": "2026-08-11",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_sandero_stepway_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Owner-supplied full extract; retained as historical comparison."
+    },
+    {
+      "source_code": "src_pl_sandero_stepway_price_my26_20261001",
+      "model": "Sandero / Sandero Stepway",
+      "document_date": "2026-10-01",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_sandero_stepway_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Superseded MY26 edition; retained for price and equipment change history."
+    },
+    {
+      "source_code": "src_pl_duster_price_my26_py25_20260206",
+      "model": "Duster",
+      "document_date": "2026-02-06",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_duster_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Older MY26/PY25 edition; historical only."
+    },
+    {
+      "source_code": "src_pl_duster_price_my26_20260703",
+      "model": "Duster",
+      "document_date": "2026-07-03",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_duster_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Superseded MY26 edition; historical only."
+    },
+    {
+      "source_code": "src_pl_duster_price_my26_20260901",
+      "model": "Duster",
+      "document_date": "2026-09-01",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_duster_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Superseded MY26 edition; historical only."
+    },
+    {
+      "source_code": "src_pl_duster_price_my26_20261001",
+      "model": "Duster",
+      "document_date": "2026-10-01",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_duster_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Historical edition with missing SHA-256 and mutable URL; retained as historical evidence only. Its missing hash is explicitly non-blocking and does not block the archived/hash-verified 2026-11-02 current source."
+    },
+    {
+      "source_code": "src_pl_jogger_price_my26_20260401",
+      "model": "Jogger",
+      "document_date": "2026-04-01",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_jogger_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Superseded MY26 edition; historical only."
+    },
+    {
+      "source_code": "src_pl_jogger_price_my26_20260703",
+      "model": "Jogger",
+      "document_date": "2026-07-03",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_jogger_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Superseded MY26 edition; historical only."
+    },
+    {
+      "source_code": "src_pl_jogger_price_my26_20261001",
+      "model": "Jogger",
+      "document_date": "2026-10-01",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_jogger_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Historical price/commercial edition; page-5 technical content is reused because the 2026-11-02 edition is unchanged."
+    },
+    {
+      "source_code": "src_pl_bigster_price_my26_20260703",
+      "model": "Bigster",
+      "document_date": "2026-07-03",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_bigster_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Superseded MY26 price/commercial edition; historical only."
+    },
+    {
+      "source_code": "src_pl_bigster_price_my26_20261001",
+      "model": "Bigster",
+      "document_date": "2026-10-01",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_bigster_price_my26_20261102",
+      "non_blocking": true,
+      "reason": "Historical price/commercial edition; retained as the current technical reference because the 2026-11-02 cennik explicitly dates its technical table 2026-10-01."
+    },
+    {
+      "source_code": "src_pl_spring_price_my25_stock_20260303",
+      "model": "Spring",
+      "document_date": "2026-03-03",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_spring_price_my26_20260206",
+      "non_blocking": true,
+      "reason": "Historical MY25 dealer-stock offer; never generalize to MY26."
+    },
+    {
+      "source_code": "src_pl_spring_price_my25_stock_20260708",
+      "model": "Spring",
+      "document_date": "2026-07-08",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_spring_price_my26_20260206",
+      "non_blocking": true,
+      "reason": "Historical MY25 dealer-stock offer; never generalize to MY26."
+    }
+  ],
+  "current_coverage_summary": {
+    "model_families": 6,
+    "source_date_entries": 6,
+    "latest_source_dates": [
+      "2026-11-02",
+      "2026-02-06"
+    ],
+    "notes": [
+      "Five model families have a registered 2026-11-02 MY26 cennik: Sandero/Sandero Stepway, Duster, Jogger, Bigster and Striker.",
+      "Spring's latest registered MY26 cennik is the 2026-02-06 Dacia-branded PGD distribution copy; its provenance caveat is explicit.",
+      "Duster 2026-10-01 missing SHA is historical and non-blocking because the 2026-11-02 source is archived and hash-verified.",
+      "The 2026-12-10 residual report is a prior assessment, not a live truth: refresh its conclusions against current main and preserve the post-2026-12-10 Bigster voltage import."
+    ]
+  }
+}

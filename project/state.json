@@ -7,7 +7,7 @@
     "source_of_truth": "repository",
     "main_sha_tracking": "dynamic"
   },
-  "phase": "Dacia Official Brochure Assimilation",
+  "phase": "Dacia Latest Official Cennik Data Completion",
   "reference_delivery": {
     "name": "Sandero Stepway Full Modal Evidence Boundary",
     "pull_request": 638,
@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2088,
+    "tests": 2093,
     "csv_files": 48,
     "rows": 24275,
     "configuration_values": 9034,
@@ -51,80 +51,73 @@
     }
   },
   "next_package": {
-    "package_id": "duster_mini_brochure_residual_source_wide_inventory_20261215_001",
-    "kind": "source_brochure_assimilation",
-    "name": "Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation",
+    "package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
+    "kind": "source_cennik_reconciliation",
+    "name": "Latest Official Polish Cennik Current-State Reconciliation",
     "status": "planned",
-    "goal": "Complete residual source-wide page-level visual inventory and source-to-master classification for the archived 25-page Polish Duster Mini brochure, reusing existing text extraction and all prior page-specific review/import evidence; inspect only pages 1–14, 18–19 and 24–25.",
-    "source_code": "src_pl_duster_mini_brochure_20251020",
+    "goal": "Reconcile the latest verified Polish MY26 cennik for each of six Dacia model families against current main master data; reuse all completed extraction/review/import evidence, refresh stale reports, import only exact remaining current-source gaps and preserve older editions as historical.",
     "source_paths": [
-      "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf"
+      "owner_supplied/2026-11-02/3b4618d7da.pdf",
+      "PDF/Cenniki/DACIA DUSTER cennik MY26 20261102.pdf",
+      "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
+      "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
+      "PDF/Cenniki/DACIA SPRING cennik MY26 20260206.pdf",
+      "PDF/Cenniki/striker-price.pdf"
     ],
-    "source_sha256": "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e8",
-    "page_count": 25,
-    "manifest_path": "project/packages/duster-mini-brochure-residual-source-wide-inventory-20261215.md",
+    "manifest_path": "project/packages/latest-official-cennik-current-state-reconciliation-20261215.md",
+    "source_priority_manifest": "data/source_intake/official_cennik_source_priority_20261215.json",
     "selection_evidence": {
       "reviewed_report_ids": [
-        "official_dacia_brochure_portfolio_readiness_review_20261126",
-        "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
-        "duster_mini_speaker_count_import_20261211_001"
+        "dacia_my26_cennik_residual_coverage_refresh_20261210_001"
       ],
       "reviewed_evidence_paths": [
-        "project/packages/duster-mini-brochure-residual-source-wide-inventory-20261215.md",
-        "data/reporting/official_dacia_pdf_candidate_ledger.json",
-        "data/reporting/official_dacia_brochure_portfolio_readiness_review_20261126.json",
-        "data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json",
-        "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
-        "data/reporting/duster_mini_page20_exact_scalar_import_closure.json",
-        "data/reporting/duster_mini_equipment_page21_22_gap_import_20261104.json",
-        "data/reporting/duster_mini_equipment_page22_ambiguity_review.json",
-        "data/reporting/duster_mini_equipment_page23_ambiguity_review.json"
+        "data/source_intake/official_cennik_source_priority_20261215.json",
+        "data/reporting/dacia_my26_cennik_residual_coverage_refresh_20261210_001.json",
+        "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json",
+        "data/reporting/official_polish_dacia_my26_cennik_residual_coverage_20261119.json",
+        "data/reporting/duster_price_list_20261102_commercial_reconciliation.json",
+        "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
+        "data/reporting/sandero_stepway_price_my26_20261102_reconciliation.json",
+        "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.json",
+        "data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.json",
+        "data/reporting/striker_my26_technical_data_review_20261124_001.json",
+        "data/reporting/striker_my26_priced_options_packages_matrix_20261124_001.json",
+        "data/master/sources.csv",
+        "data/master/source_configurations.csv",
+        "data/master/configurations.csv",
+        "data/master/configuration_prices.csv",
+        "data/master/commercial_item_configurations.csv",
+        "data/master/configuration_attribute_values.csv",
+        "data/master/configuration_attribute_availability.csv",
+        "data/master/configuration_attribute_value_ranges.csv",
+        "project/packages/latest-official-cennik-current-state-reconciliation-20261215.md"
       ],
-      "residual_scope": "Only physical pages 1–14, 18–19 and 24–25 of the archived Duster Mini PDF (SHA-256 84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e): render/review these 18 pages and classify their 460 existing unreviewed candidate rows. Reuse all 25-page text extraction and prior reviews/imports for pages 15–17 and 20–23; no OCR, re-extraction, duplicate import or master mutation without exact independent evidence.",
+      "residual_scope": "Refresh the prior six-family cennik residual assessment against current main and the six current sources in the temporal-priority manifest. Reconcile all current price/configuration/equipment/options/packages/technical scalar/range cells, reusing existing evidence and source dates. Import only verified current-source gaps; mark all earlier cenniks historical and non-blocking. Do not rerender/re-extract pages with valid retained evidence.",
       "scope_resolutions": [
         {
-          "report_id": "official_dacia_brochure_portfolio_readiness_review_20261126",
-          "overlap_basis": "The prior Duster Mini portfolio entry explicitly covers the Duster model and targeted brochure review, so model-level scope overlaps this Duster source package.",
-          "excluded_scope": "Reuse the prior source identity and all already closed Duster Mini evidence; pages 15–17 and 20–23 are excluded from rerender/review, including existing scalar, equipment and ambiguity dispositions.",
-          "residual_scope": "This package is limited to the separate archived 2025-10-20 Duster Mini brochure source and its 18 pages without the documented targeted page reviews: 1–14, 18–19 and 24–25."
-        },
-        {
-          "report_id": "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
-          "overlap_basis": "The six-source Dacia portfolio diagnostic includes Duster Mini as a Duster model brochure source and therefore overlaps the selected Duster source family.",
-          "excluded_scope": "Reuse its portfolio-level status and all linked Duster Mini reports; do not repeat any page-specific work already recorded for pages 15–17 and 20–23.",
-          "residual_scope": "Perform only the 18-page residual visual inventory and semantic classification for pages 1–14, 18–19 and 24–25 of the exact archived Duster Mini PDF; candidate rows are not presumed to be missing attributes."
-        },
-        {
-          "report_id": "duster_mini_speaker_count_import_20261211_001",
-          "overlap_basis": "This Duster Mini report covers the same exact Duster brochure source and six Duster 4x4 configurations, so source and model scope intentionally overlap.",
-          "excluded_scope": "All speaker-count and infotainment-screen observations, associated availability dispositions and reviewed pages 15–17 are reused exactly; no reimport or repeat visual review is allowed.",
-          "residual_scope": "The remaining work is confined to physical pages 1–14, 18–19 and 24–25, excluding pages 15–17 and the separate previously reviewed pages 20–23."
+          "report_id": "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
+          "overlap_basis": "The prior report covers Duster, Jogger, Bigster, Sandero, Sandero Stepway, Spring and Striker, which overlap all six model families in this current cennik package.",
+          "excluded_scope": "Reuse all completed imports, exact page reviews, source identities and existing master facts from that report and its dependencies. Do not repeat its extraction, rerender, duplicate price or equipment import. Its no-op conclusion is not treated as live because current main changed after its base SHA.",
+          "residual_scope": "Recheck only the current-main delta and current-edition confirmation for the six model families; refresh stale conclusions, repair inaccurate source-register notes, identify exact current-source gaps and import only those gaps. Historical source defects are explicitly non-blocking."
         }
       ]
     },
-    "acceptance_criteria": [
-      "Revalidate the immutable source SHA-256, 25-page count, candidate-ledger source identity and retained receipt identities.",
-      "Reuse the existing 25-page text inventory; do not rerun text extraction or OCR.",
-      "Render and inspect only physical pages 1–14, 18–19 and 24–25; preserve page-level hashes and artifact provenance.",
-      "Classify all 460 residual candidate rows with durable semantic dispositions and reconcile against current source-linked master data and stronger dated official Polish price lists.",
-      "Import only independently verified exact gaps; otherwise close review-only with zero master mutation.",
-      "Preserve Eco-G 120 manual-only scope, exact Duster 4x4 dimension evidence boundaries and the blocked Hybrid-G 150 4x4 applicability."
-    ],
     "progress": {
       "updated_on": "2026-12-15",
       "status": "planned",
       "completed_steps": [
-        "Package manifest prepared and merged in PR #1102.",
-        "Existing 25-page text extraction and page-specific evidence for pages 15–17 and 20–23 identified for reuse.",
-        "Residual scope bounded to 18 pages and 460 unreviewed candidate rows."
+        "Latest source edition identified for each of the six model families.",
+        "Current and historical temporal roles recorded in a machine-readable manifest.",
+        "Historical Duster 2026-10-01 missing-SHA issue classified as non-blocking.",
+        "Existing current-source imports and residual reports mapped for reuse."
       ],
       "outstanding_steps": [
-        "Verify current-main source bytes and exact page/candidate identities.",
-        "Render and review only the 18 residual pages.",
-        "Classify all residual candidates against existing master data and dated official evidence.",
-        "Publish source-wide report and receipts; import only exact verified gaps."
+        "Verify current source identities and archive SHA/page counts against the candidate main tree.",
+        "Refresh six-family cennik source-to-master analysis against current main.",
+        "Import only exact current-source gaps that remain after reuse and matching.",
+        "Update report provenance, source-register notes and project state at closeout."
       ],
-      "next_action": "Verify immutable Duster Mini source identity and retained evidence before rendering only the 18 residual pages."
+      "next_action": "Run the current-edition-first reconciliation against the six manifest-selected sources; reuse all valid evidence and do not begin the Duster Mini brochure package yet."
     }
   },
   "autonomy": {
@@ -189,19 +182,19 @@
   },
   "recovery_checkpoint": {
     "updated_on": "2026-12-15",
-    "policy": "continuity_persistence_recovery",
+    "policy": "current-edition-first-cennik-priority",
     "result": "completed",
-    "current_main_reconciliation": "PR #1102 merged; PR #1103 records Sandero source closeout and Duster Mini next-package activation.",
-    "next_package_selection": "duster_mini_brochure_residual_source_wide_inventory_20261215_001",
-    "rationale": "Sandero source-wide coverage is fully documented with deferrals; Duster Mini is selected using three registered overlapping reports, exact reused evidence paths and explicit residual/excluded scopes."
+    "current_main_reconciliation": "PR #1103 merged; main SHA 9e19adc4a36eb7d77b3c8c76be68f4dab129aa16.",
+    "next_package_selection": "latest_official_cennik_current_state_reconciliation_20261215_001",
+    "rationale": "User priority changed from brochure-first to current-cennik-first. The source temporal-role manifest identifies six current sources and 21 historical cennik records; historical archive gaps are non-blocking."
   },
-  "next_package_selection": "Duster Mini residual source-wide brochure inventory selected after formal closure of the completed Sandero hatchback brochure package.",
-  "rationale": "Sandero's 21-page source audit, verified render receipts, historical page-review evidence and pages 8–10 source-to-master reconciliation now establish full assimilation with explicit deferrals and zero further master mutation. Duster Mini is the next highest-yield archived brochure source: its 25-page text extraction already exists, targeted reviews/imports for pages 15–17 and 20–23 are reusable, and exactly 18 pages with 460 unreviewed candidates remain. The selection is source-bounded and excludes all completed work.",
+  "next_package_selection": "Current official Polish cenniks for all six Dacia model families selected ahead of historical cennik defects and the Duster Mini brochure backlog, per explicit Project Owner instruction on 2026-12-15.",
+  "rationale": "The Project Owner clarified that current latest cennik data is the highest priority and older editions are historical context only. The Duster 2026-10-01 missing SHA is non-blocking because the 2026-11-02 Duster cennik is archived and hash-verified. A temporal-role manifest now identifies one current source per model family, explicitly marks earlier cenniks historical, and preserves existing page reviews/imports. The next package refreshes the prior six-family cennik analysis against current main and imports only exact remaining current-source gaps; Duster Mini brochure work is deferred.",
   "package_replanning": {
-    "from_package_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
-    "to_package_id": "sandero_brochure_gap_closure_20261212_001",
-    "reason": "The refreshed portfolio diagnostic is complete in PR #1047; all seven ranked source groups are exhausted. Advance to the distinct registered Sandero brochure source for exact remaining gaps rather than repeating cennik/configurator searches.",
-    "decision_ref": "PR #1047; workflow run #48975876954; artifact #16617601075"
+    "from_package_id": "duster_mini_brochure_residual_source_wide_inventory_20261215_001",
+    "to_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
+    "reason": "Project Owner priority override on 2026-12-15: current latest cenniks take precedence over historical-source cleanup and brochure backlog. The Duster 2026-10-01 missing hash is explicitly historical/non-blocking; the current Duster 2026-11-02 source is verified.",
+    "decision_ref": "Project Owner instruction 2026-12-15; data/source_intake/official_cennik_source_priority_20261215.json; prior six-family report dacia_my26_cennik_residual_coverage_refresh_20261210_001."
   },
-  "next_action": "Start Duster Mini source identity and evidence preflight; reuse existing extraction and inspect only physical pages 1–14, 18–19 and 24–25."
+  "next_action": "Start the six-family current-cennik reconciliation. Reuse existing evidence and imports, refresh stale report conclusions against current main, and import only exact verified current-source gaps."
 }

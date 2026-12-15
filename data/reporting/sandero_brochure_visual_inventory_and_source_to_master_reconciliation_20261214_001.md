@@ -13,7 +13,8 @@
 - Report ID: sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001
 - Generated: 2026-12-15T15:20:00+01:00
 - Analysed commit: fdb47654ffc62596a4a796058f050389f9b5742c
-- Status: current
+- Status: needs_review
+- Review note: Upstream source registry notes changed in PR #1104. Vehicle facts, source identity and page evidence are unchanged; provenance remains deferred until the dependent report is regenerated or revalidated against the updated source registry.
 - Scope: Complete 21-page Polish Sandero hatchback brochure visual inventory and source-to-master reconciliation, reusing historical page reviews and verified render receipts; no new master-data mutation.
 
 ## Page coverage
