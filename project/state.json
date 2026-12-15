@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-15",
+  "updated_on": "2026-12-16",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -103,21 +103,24 @@
       ]
     },
     "progress": {
-      "updated_on": "2026-12-15",
+      "updated_on": "2026-12-16",
       "status": "planned",
       "completed_steps": [
         "Latest source edition identified for each of the six model families.",
         "Current and historical temporal roles recorded in a machine-readable manifest.",
         "Historical Duster 2026-10-01 missing-SHA issue classified as non-blocking.",
-        "Existing current-source imports and residual reports mapped for reuse."
+        "Existing current-source imports and residual reports mapped for reuse.",
+        "Current official cennik source preflight and all six importer contract checks passed on main SHA d605908fcd628f2c0d7270bee06addafd0b060f4 (AE run 49667128797).",
+        "Read-only master contract audit merged in PR #1107; all nine source/master input blobs matched the December 15 delta-review inputs.",
+        "Durable audit/checkpoint report merged in PR #1108; post-merge Quality and Repository Baselines workflows both completed SUCCESS on main SHA 991c1b1701ace61d5cf19572ea46c9a4d7613b76."
       ],
       "outstanding_steps": [
-        "Verify current source identities and archive SHA/page counts against the candidate main tree.",
-        "Refresh six-family cennik source-to-master analysis against current main.",
-        "Import only exact current-source gaps that remain after reuse and matching.",
-        "Update report provenance, source-register notes and project state at closeout."
+        "Complete evidence-location and page-specific disposition for Bigster MY26 2026-11-02 pages 2, 3, 7 and 8, reusing existing artifacts and reviewing only pages without valid evidence.",
+        "Complete evidence-location and page-specific disposition for Striker MY26 2026-11-02 pages 2 and 8, reusing existing artifacts and reviewing only pages without valid evidence.",
+        "Verify current-source confirmation dates separately from original price effective/change dates for reused Duster and Jogger price rows.",
+        "Refresh six-family cennik source-to-master residual coverage only after remaining page dispositions and named semantic deferrals are recorded; import only exact verified current-source gaps."
       ],
-      "next_action": "Run the current-edition-first reconciliation against the six manifest-selected sources; reuse all valid evidence and do not begin the Duster Mini brochure package yet."
+      "next_action": "Continue targeted evidence lookup for the six Bigster/Striker pages above; do not rerun PDF extraction or rendering where retained evidence exists."
     }
   },
   "autonomy": {
@@ -181,10 +184,10 @@
     "active_profile": null
   },
   "recovery_checkpoint": {
-    "updated_on": "2026-12-15",
+    "updated_on": "2026-12-16",
     "policy": "current-edition-first-cennik-priority",
-    "result": "completed",
-    "current_main_reconciliation": "PR #1103 merged; main SHA 9e19adc4a36eb7d77b3c8c76be68f4dab129aa16.",
+    "result": "in_progress",
+    "current_main_reconciliation": "PR #1108 merged; main SHA 991c1b1701ace61d5cf19572ea46c9a4d7613b76. Post-merge Quality run 49669637984 and Repository Baselines run 49669637920 both SUCCESS.",
     "next_package_selection": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "rationale": "User priority changed from brochure-first to current-cennik-first. The source temporal-role manifest identifies six current sources and 21 historical cennik records; historical archive gaps are non-blocking."
   },
@@ -196,5 +199,5 @@
     "reason": "Project Owner priority override on 2026-12-15: current latest cenniks take precedence over historical-source cleanup and brochure backlog. The Duster 2026-10-01 missing hash is explicitly historical/non-blocking; the current Duster 2026-11-02 source is verified.",
     "decision_ref": "Project Owner instruction 2026-12-15; data/source_intake/official_cennik_source_priority_20261215.json; prior six-family report dacia_my26_cennik_residual_coverage_refresh_20261210_001."
   },
-  "next_action": "Start the six-family current-cennik reconciliation. Reuse existing evidence and imports, refresh stale report conclusions against current main, and import only exact verified current-source gaps."
+  "next_action": "Continue targeted evidence lookup for the six Bigster/Striker pages above; do not rerun PDF extraction or rendering where retained evidence exists."
 }
