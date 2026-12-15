@@ -249,6 +249,7 @@ def _check_ci_efficiency_contract() -> None:
 
 def check() -> None:
     content = WORKFLOW.read_text(encoding="utf-8")
+    executor_content = EXECUTOR.read_text(encoding="utf-8") if EXECUTOR.is_file() else ""
     required = (
         'cron: "7,17,27,37,47,57 * * * *"',
         "workflow_dispatch:",
@@ -271,12 +272,6 @@ def check() -> None:
         "persist-credentials: false",
         "python tools/dkb_autonomous_engine_planner.py --format markdown",
         "python tools/dkb_autonomous_engine_executor.py --format markdown",
-        "def preflight_spec(plan: dict[str, Any])",
-        '"latest_official_cennik_current_state_reconciliation_20261215_001"',
-        '"official_cennik_current_source_preflight.py"',
-        '"read_only_prerequisite_check"',
-        '"preflight_success"',
-        '"preflight_failed"',
         'name: Dispatch the fixed Sandero render-only package when eligible',
         'const packageId = "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001"',
         'const expectedSha = "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97"',
@@ -306,6 +301,15 @@ def check() -> None:
         '>> "$GITHUB_STEP_SUMMARY"',
     )
     missing = [marker for marker in required if marker not in content]
+    executor_required = (
+        "def preflight_spec(plan: dict[str, Any])",
+        "latest_official_cennik_current_state_reconciliation_20261215_001",
+        "official_cennik_current_source_preflight.py",
+        "read_only_prerequisite_check",
+        "preflight_success",
+        "preflight_failed",
+    )
+    missing.extend(f"executor marker: {marker}" for marker in executor_required if marker not in executor_content)
     present = [marker for marker in forbidden if marker in content]
     if not PLANNER.is_file():
         missing.append("tools/dkb_autonomous_engine_planner.py")
