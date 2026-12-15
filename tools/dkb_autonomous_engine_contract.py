@@ -5,13 +5,14 @@ import tempfile
 from pathlib import Path
 
 from dkb_autonomous_engine_planner import build_plan, planner_exit_code
-from dkb_autonomous_engine_executor import EXECUTOR_REGISTRY, execution_spec
+from dkb_autonomous_engine_executor import EXECUTOR_REGISTRY, PREFLIGHT_REGISTRY, execution_spec, preflight_spec
 
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "dkb-autonomous-engine.yml"
 PLANNER = ROOT / "tools" / "dkb_autonomous_engine_planner.py"
 EXECUTOR = ROOT / "tools" / "dkb_autonomous_engine_executor.py"
+CENNIK_PREFLIGHT = ROOT / "tools" / "official_cennik_current_source_preflight.py"
 
 
 def _check_planner_contract() -> None:
@@ -95,6 +96,29 @@ def _check_executor_contract() -> None:
     assert execution_spec(unknown) is None
     assert execution_spec({"status": "blocked_no_next_package"}) is None
 
+    queued_cennik = {
+        "status": "queued_for_activation",
+        "package": {
+            "id": "latest_official_cennik_current_state_reconciliation_20261215_001",
+            "kind": "source_cennik_reconciliation",
+            "status": "planned",
+        },
+    }
+    preflight = preflight_spec(queued_cennik)
+    assert preflight == ("official_cennik_current_source_preflight.py",)
+    assert preflight_spec({
+        "status": "queued_for_activation",
+        "package": {"id": "unregistered-package", "kind": "source_cennik_reconciliation"},
+    }) is None
+    assert preflight_spec({
+        "status": "queued_for_activation",
+        "package": {
+            "id": "latest_official_cennik_current_state_reconciliation_20261215_001",
+            "kind": "other",
+        },
+    }) is None
+    assert preflight_spec({"status": "blocked_no_next_package"}) is None
+
 
 CI_EFFICIENCY_WORKFLOWS = (
     ".github/workflows/sandero-stepway-ecog120-automatic-reporting.yml",
@@ -163,6 +187,12 @@ def check() -> None:
         "persist-credentials: false",
         "python tools/dkb_autonomous_engine_planner.py --format markdown",
         "python tools/dkb_autonomous_engine_executor.py --format markdown",
+        "def preflight_spec(plan: dict[str, Any])",
+        '"latest_official_cennik_current_state_reconciliation_20261215_001"',
+        '"official_cennik_current_source_preflight.py"',
+        '"read_only_prerequisite_check"',
+        '"preflight_success"',
+        '"preflight_failed'",
         'name: Dispatch the fixed Sandero render-only package when eligible',
         'const packageId = "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001"',
         'const expectedSha = "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97"',
@@ -197,6 +227,8 @@ def check() -> None:
         missing.append("tools/dkb_autonomous_engine_planner.py")
     if not EXECUTOR.is_file():
         missing.append("tools/dkb_autonomous_engine_executor.py")
+    if not CENNIK_PREFLIGHT.is_file():
+        missing.append("tools/official_cennik_current_source_preflight.py")
     if missing or present:
         details = []
         if missing:
