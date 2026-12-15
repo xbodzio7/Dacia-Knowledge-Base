@@ -50,7 +50,7 @@ def execution_spec(plan: dict[str, Any]) -> tuple[str, ...] | None:
 
 
 def preflight_spec(plan: dict[str, Any]) -> tuple[str, ...] | None:
-    if plan.get("status") not in {"queued_for_activation", "ready_for_maintainer"}:
+    if plan.get("status") != "queued_for_activation":
         return None
     package = plan.get("package")
     if not isinstance(package, dict):
