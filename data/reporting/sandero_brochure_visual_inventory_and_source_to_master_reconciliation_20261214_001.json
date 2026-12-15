@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "report_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
+  "package_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
+  "status": "fully_assimilated_with_deferrals",
+  "generated_on": "2026-12-15",
+  "title": "Sandero hatchback brochure — full visual inventory and source-to-master closeout",
+  "source": {
+    "source_code": "src_pl_sandero_brochure_20260202",
+    "document_date": "2026-02-02",
+    "market": "PL",
+    "file_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+    "sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+    "page_count": 21,
+    "coverage_state": "fully_assimilated_with_deferrals"
+  },
+  "scope": {
+    "physical_pages": 21,
+    "rendered_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      20,
+      21
+    ],
+    "historically_reviewed_pages": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "configurations": [
+      "sandero_iii_expression_ecog120_manual",
+      "sandero_iii_journey_ecog120_manual",
+      "sandero_iii_expression_ecog120_automatic",
+      "sandero_iii_journey_ecog120_automatic"
+    ],
+    "prior_observations_reused": [
+      9054,
+      9055,
+      9056,
+      9057,
+      9058,
+      9059,
+      9060,
+      9061,
+      9062,
+      9063,
+      9064,
+      9065
+    ]
+  },
+  "evidence": [
+    "project/source-audit/sandero-brochure-20260202-audit.md",
+    "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
+    "data/reporting/sandero_brochure_pages_8_10_source_to_master_reconciliation_20261214_001.json",
+    "data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json",
+    "data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json"
+  ],
+  "page_coverage": {
+    "1-7": "Verified render receipt; all seven pages covered.",
+    "8-10": "Verified residual render receipt and explicit source-to-master reconciliation.",
+    "11-15": "Verified render receipt; all five pages covered.",
+    "16-19": "Historical visual review reused from PR #752; physical page 16 engine/technical table, pages 17-18 equipment matrices, page 19 dimensions diagram. No rerender.",
+    "20-21": "Verified render receipt; both pages covered."
+  },
+  "reconciliation": {
+    "new_observations": 0,
+    "new_availability_records": 0,
+    "new_source_links": 0,
+    "new_attributes": 0,
+    "new_import_specifications": 0,
+    "duplicate_imports": 0,
+    "master_data_changed": false,
+    "detail": "Pages 8-10 are reconciled against observations 9054-9065 and stronger dated official MY26 equipment evidence. No distinct exact source-backed gap justified a new master mutation."
+  },
+  "deferrals": [
+    {
+      "id": "under_floor_compartment_78_l",
+      "status": "needs_review",
+      "reason": "No dedicated canonical attribute preserves the separate under-floor compartment context; no configuration-specific applicability boundary is established."
+    },
+    {
+      "id": "gear_specific_elasticity",
+      "status": "needs_review",
+      "reason": "Retain as documentary evidence until a matching canonical attribute/context exists."
+    },
+    {
+      "id": "accessories",
+      "status": "out_of_scope",
+      "reason": "Accessory products remain outside factory-configuration equipment relations."
+    },
+    {
+      "id": "media_nav_live_six_speaker_option",
+      "status": "out_of_scope",
+      "reason": "Optional six-speaker Media Nav Live is not normalized as standard Media Display equipment."
+    },
+    {
+      "id": "technical_semantics",
+      "status": "needs_review",
+      "reason": "TCe 100 power, Eco-G 120 gearbox wording, width semantics and country-dependent WLTP placeholders retain source-aware conflict/qualification boundaries; stronger dated Polish sources govern where applicable."
+    }
+  ],
+  "findings": [],
+  "result": {
+    "status": "fully_assimilated_with_deferrals",
+    "all_21_pages_accounted_for": true,
+    "all_material_facts_classified": true,
+    "master_data_changed": false,
+    "no_repeat_compliant": true
+  },
+  "report_metadata": {
+    "schema_version": 1,
+    "report_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
+    "generated_at": "2026-12-15T15:20:00+01:00",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "base_commit_sha": "fdb47654ffc62596a4a796058f050389f9b5742c",
+    "input_files": [
+      {
+        "path": "project/source-audit/sandero-brochure-20260202-audit.md",
+        "git_blob_sha": "50c80480c178a9af314a52e67382f24e48c42d47",
+        "sha256": "b96b20caaba0448178e21e841ec28a9d7394ff67169a236f3a81a2eebe252d0f"
+      },
+      {
+        "path": "data/reporting/sandero_brochure_pages_8_10_source_to_master_reconciliation_20261214_001.json",
+        "git_blob_sha": "6788d2dfd0b07f224c9734497e1dea9f6818d758",
+        "sha256": "818ac234df2468e9437d4f255e8e455367d92d3609eb4f6294830e7096f753b6"
+      },
+      {
+        "path": "data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json",
+        "git_blob_sha": "47399b9ad664033f53dcf2de8b1dddae1ea476c7",
+        "sha256": "48f95c6f2f33dbb15d23fc6c9d5ffa2009409f6495b3db7a1d5c91d58dcfa937"
+      },
+      {
+        "path": "data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json",
+        "git_blob_sha": "59f267fa0b27995fd0e5f3cdb436af2aecb486cc",
+        "sha256": "6d7334ea7f13b66c79cc8ea1e46a63155b333aec19a751d049c86bc79b3894ff"
+      },
+      {
+        "path": "data/reporting/sandero_brochure_gap_closure_20261212_001.json",
+        "git_blob_sha": "a840a15ecca92cc746a0fa05d84395f9ff42229a",
+        "sha256": "425e88086f9bde308747f69de257bfeae47cd6f7c1e102f482009a332c0822d9"
+      }
+    ],
+    "scope": "Complete 21-page Polish Sandero hatchback brochure visual inventory and source-to-master reconciliation, reusing historical page reviews and verified render receipts; no new master-data mutation.",
+    "status": "current"
+  }
+}
