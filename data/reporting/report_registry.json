@@ -387,6 +387,21 @@
       "depends_on_paths": [
         "data/reporting/official_dacia_pdf_candidate_ledger.json"
       ]
+    },
+    {
+      "report_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
+      "json_path": "data/reporting/sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001.json",
+      "markdown_path": "data/reporting/sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001.md",
+      "depends_on": [
+        "sandero_brochure_gap_closure_20261212_001"
+      ],
+      "depends_on_paths": [
+        "project/source-audit/sandero-brochure-20260202-audit.md",
+        "data/reporting/sandero_brochure_pages_8_10_source_to_master_reconciliation_20261214_001.json",
+        "data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json",
+        "data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json",
+        "data/reporting/sandero_brochure_gap_closure_20261212_001.json"
+      ]
     }
   ]
 }
