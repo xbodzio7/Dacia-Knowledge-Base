@@ -780,3 +780,11 @@ PR #1081 merged as `288ac267cb20b8ffe5beada0f180a87e7dbce3c7`. Its post-merge AE
 Current six-source status: Bigster 24 pages and Spring 22 pages are fully reconciled with deferrals; Sandero Stepway 21 pages has full inventory plus source-to-master reconciliation; Sandero hatchback 21 pages has full text inventory but rendered visual review remains incomplete; Duster Mini 25 pages has targeted review of pages 15-17 and 20-23; Jogger 23 pages has targeted review of pages 19-21. The candidate ledger (5 sources, 114 pages, 4,256 candidates) is not itself proof of visual or semantic review.
 
 Sandero hatchback imports from PR #1049/#1052 are complete: 12 observations IDs 9054-9065 and five specs. Do not repeat. The next package is `sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001`: reconcile exact existing page-level receipts for all 21 pages, review only pages lacking valid retained visual evidence, and finish source-to-master classification. Duster Mini and Jogger remain later source-wide candidates. No master data changed in this diagnostic.
+
+## 2026-12-15 — current cennik priority reset
+
+The Project Owner clarified that the latest Polish cenniks are the primary source for current product data and older cenniks are historical context only. PR #1104 adds a machine-readable current/historical source selector for six model families, test coverage for source identity and temporal roles, corrects stale source-register notes, and replans the next package from Duster Mini brochure inventory to current cennik reconciliation.
+
+Current sources: Sandero/Sandero Stepway 2026-11-02; Duster 2026-11-02; Jogger 2026-11-02; Bigster 2026-11-02; Spring 2026-02-06 (Dacia-branded PGD distribution copy); Striker 2026-11-02. All six source binaries are already archived. The Duster 2026-10-01 missing SHA is historical and non-blocking because the 2026-11-02 source is hash-verified.
+
+PR #1104 is open on head `0a57e665338f60139a81851581a1ce07c00d6222` at this checkpoint. The next package refreshes the prior six-family cennik report against current main and imports only exact remaining current-source gaps. Reuse all existing extraction, review and import evidence. Duster Mini is deferred, not cancelled.
