@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "kind": "official_polish_my26_cennik_post_20261210_delta_reconciliation",
+  "report_metadata": {
+    "report_id": "dacia_my26_cennik_post_20261210_delta_review_20261215_001",
+    "generated_at": "2026-12-15T18:00:00+01:00",
+    "reviewed_on": "2026-12-15",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "base_commit_sha": "88e534efa3d1a49687a2feb0921554865c6c2050",
+    "status": "reviewed_with_deferrals",
+    "scope": "Focused current-main delta review of the six manifest-selected Polish MY26 cennik sources and the master-data changes after the 2026-12-10 six-family residual assessment. This is not a replacement for the complete page-by-page current-source reconciliation."
+  },
+  "inputs": [
+    {
+      "path": "data/source_intake/official_cennik_source_priority_20261215.json",
+      "git_blob_sha": "2a3f750f0afba553ed5abca182b0fda8ebf28bc7"
+    },
+    {
+      "path": "data/master/sources.csv",
+      "git_blob_sha": "e0c5eb7bd2df5334c3cb25f8a0d2b55c4f298ea3"
+    },
+    {
+      "path": "data/master/source_configurations.csv",
+      "git_blob_sha": "fea092ac568c4adf2a4c1c0f2488d9651265195f"
+    },
+    {
+      "path": "data/master/configurations.csv",
+      "git_blob_sha": "7d3831694be0de775db21a9fe3f3a88826cf1d26"
+    },
+    {
+      "path": "data/master/configuration_prices.csv",
+      "git_blob_sha": "cf756fe3bec49d650012a52f4b42ccb9702b839a"
+    },
+    {
+      "path": "data/master/commercial_item_configurations.csv",
+      "git_blob_sha": "f69efcb794364127f56f2db40a1459d1898f0aec"
+    },
+    {
+      "path": "data/master/configuration_attribute_values.csv",
+      "git_blob_sha": "e2c675e2792cba27f9c62eb94ef0bb7b9ebc284e"
+    },
+    {
+      "path": "data/master/configuration_attribute_availability.csv",
+      "git_blob_sha": "2b676ec485f5b2fa1c57015e2aca043a8f035c22"
+    },
+    {
+      "path": "data/master/configuration_attribute_value_ranges.csv",
+      "git_blob_sha": "bee657130ca86a5b2acd440590756b37d17fffcf"
+    }
+  ],
+  "source_identity_check": {
+    "result": "PASS",
+    "method": "Compared all six current_sources entries in the temporal-priority manifest with their exact source_code rows in data/master/sources.csv.",
+    "checks": [
+      "source_code exists",
+      "document_date matches",
+      "repository path matches",
+      "SHA-256 matches",
+      "source registry lifecycle status remains active"
+    ],
+    "sources": [
+      {
+        "model": "Sandero / Sandero Stepway",
+        "source_code": "src_pl_sandero_stepway_price_my26_20261102",
+        "date": "2026-11-02",
+        "sha256": "8ee10aaf69a7807655d3fd9251fc999b7192a2b239ae865ea0e7f9e58dbbf28c"
+      },
+      {
+        "model": "Duster",
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "date": "2026-11-02",
+        "sha256": "dd6c65d048d7531251967ba39bb8ab6767256882325254e9b3eaafac11d89118"
+      },
+      {
+        "model": "Jogger",
+        "source_code": "src_pl_jogger_price_my26_20261102",
+        "date": "2026-11-02",
+        "sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da"
+      },
+      {
+        "model": "Bigster",
+        "source_code": "src_pl_bigster_price_my26_20261102",
+        "date": "2026-11-02",
+        "sha256": "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b"
+      },
+      {
+        "model": "Spring",
+        "source_code": "src_pl_spring_price_my26_20260206",
+        "date": "2026-02-06",
+        "sha256": "ab36fba1106ca4929c42330df7896cea8fe56e8774353f6cbb5a7a94cfc18055"
+      },
+      {
+        "model": "Striker",
+        "source_code": "src_pl_striker_price_my26_20261102",
+        "date": "2026-11-02",
+        "sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35"
+      }
+    ],
+    "limitation": "This check establishes agreement between the selector manifest and source registry. It does not independently recompute SHA-256 from the PDF bytes or re-count PDF pages."
+  },
+  "master_coverage_by_current_source": [
+    {
+      "model": "Sandero / Sandero Stepway",
+      "date": "2026-11-02",
+      "source_configuration_links": 19,
+      "catalogue_price_cells": 15,
+      "source_specific_price_rows": 15,
+      "reused_price_rows": 0,
+      "commercial_mappings": 209,
+      "scalar_observations": 111,
+      "availability_observations": 27,
+      "value_ranges": 0
+    },
+    {
+      "model": "Duster",
+      "date": "2026-11-02",
+      "source_configuration_links": 16,
+      "catalogue_price_cells": 16,
+      "source_specific_price_rows": 0,
+      "reused_price_rows": 16,
+      "commercial_mappings": 64,
+      "scalar_observations": 18,
+      "availability_observations": 0,
+      "value_ranges": 0
+    },
+    {
+      "model": "Jogger",
+      "date": "2026-11-02",
+      "source_configuration_links": 12,
+      "catalogue_price_cells": 11,
+      "source_specific_price_rows": 0,
+      "reused_price_rows": 11,
+      "commercial_mappings": 12,
+      "scalar_observations": 0,
+      "availability_observations": 0,
+      "value_ranges": 0
+    },
+    {
+      "model": "Bigster",
+      "date": "2026-11-02",
+      "source_configuration_links": 3,
+      "catalogue_price_cells": 13,
+      "source_specific_price_rows": 13,
+      "reused_price_rows": 0,
+      "commercial_mappings": 86,
+      "scalar_observations": 3,
+      "availability_observations": 0,
+      "value_ranges": 0
+    },
+    {
+      "model": "Spring",
+      "date": "2026-02-06",
+      "source_configuration_links": 3,
+      "catalogue_price_cells": 3,
+      "source_specific_price_rows": 3,
+      "reused_price_rows": 0,
+      "commercial_mappings": 10,
+      "scalar_observations": 2,
+      "availability_observations": 0,
+      "value_ranges": 0
+    },
+    {
+      "model": "Striker",
+      "date": "2026-11-02",
+      "source_configuration_links": 11,
+      "catalogue_price_cells": 11,
+      "source_specific_price_rows": 11,
+      "reused_price_rows": 0,
+      "commercial_mappings": 121,
+      "scalar_observations": 423,
+      "availability_observations": 682,
+      "value_ranges": 21
+    }
+  ],
+  "totals": {
+    "current_source_configuration_links": 64,
+    "catalogue_price_cells": 69,
+    "direct_current_source_price_rows": 42,
+    "reused_price_rows": 27,
+    "current_source_commercial_mappings": 502,
+    "current_source_scalar_observations": 557,
+    "current_source_availability_observations": 709,
+    "current_source_value_ranges": 21,
+    "additional_reused_technical_evidence": {
+      "bigster_20261001_scalar_observations": 150,
+      "bigster_20261001_availability_observations": 564,
+      "jogger_20261001_commercial_mappings": 54
+    },
+    "combined_current_state_commercial_mappings_including_reused_jogger_october": 556,
+    "combined_current_state_scalar_observations_including_reused_bigster_october": 707,
+    "combined_current_state_availability_observations_including_reused_bigster_october": 1273
+  },
+  "post_20261210_delta": {
+    "bigster_hybrid155_voltage": {
+      "report_id": "bigster_my26_20261102_hybrid155_voltage_import_20261212_001",
+      "source_code": "src_pl_bigster_price_my26_20261102",
+      "source_page": 6,
+      "printed_value": 280,
+      "unit": "V",
+      "configurations": [
+        "bigster_expression_hybrid155_4x2_automatic",
+        "bigster_extreme_hybrid155_4x2_automatic",
+        "bigster_journey_hybrid155_4x2_automatic"
+      ],
+      "master_observations_added": 3,
+      "source_configuration_links_added": 3,
+      "duplicates": 0,
+      "historical_observations_overwritten": 0,
+      "disposition": "imported_and_present_in_current_master"
+    }
+  },
+  "findings": [
+    {
+      "id": "current-source-identities-match-temporal-selector",
+      "status": "resolved",
+      "detail": "All six selected current MY26 Polish cennik source codes have matching date, path and SHA-256 metadata between the temporal-priority manifest and sources.csv."
+    },
+    {
+      "id": "bigster-november-hybrid155-voltage-post-report-import",
+      "status": "resolved",
+      "detail": "The three 280 V Hybrid 155 observations for the exact 4x2 Expression, Extreme and Journey configurations were added on 2026-12-12. The 2026-12-10 residual report predates this import and its prior scalar total is stale by three observations."
+    },
+    {
+      "id": "duster-october-missing-sha-historical-nonblocking",
+      "status": "resolved",
+      "detail": "Duster 2026-10-01 remains historical and non-blocking. The current 2026-11-02 source has matching manifest/registry SHA metadata and is the current edition."
+    },
+    {
+      "id": "full-current-source-cell-by-cell-reconciliation",
+      "status": "needs_review",
+      "detail": "This delta review verifies selector/registry identity and current master source-code row counts, but does not independently revisit every printed price/equipment/technical cell or recompute source PDF hashes/page counts."
+    },
+    {
+      "id": "price-confirmation-date-vs-original-price-date",
+      "status": "needs_review",
+      "detail": "Unchanged Duster and Jogger price rows are reused rather than duplicated. The user-facing layer still needs an explicit representation of latest-source confirmation date distinct from the original price date."
+    }
+  ],
+  "no_master_data_changes": true,
+  "no_pdf_reextraction_or_rerender": true,
+  "supersedes": "No supersession of the 2026-12-10 report. This is a focused delta addendum; the older report remains needs_review and must not be presented as a live complete reconciliation."
+}
