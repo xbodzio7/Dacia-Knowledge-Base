@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import tempfile
 from pathlib import Path
 
 from dkb_autonomous_engine_planner import build_plan, planner_exit_code
 from dkb_autonomous_engine_executor import EXECUTOR_REGISTRY, execution_spec, preflight_spec
+from official_cennik_current_source_preflight import validate as validate_cennik_preflight
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,6 +121,80 @@ def _check_executor_contract() -> None:
         },
     }) is None
     assert preflight_spec({"status": "blocked_no_next_package"}) is None
+
+
+def _check_cennik_preflight_contract() -> None:
+    models = ("Sandero / Sandero Stepway", "Duster", "Jogger", "Bigster", "Spring", "Striker")
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        (root / "data/source_intake").mkdir(parents=True)
+        (root / "data/master").mkdir(parents=True)
+        (root / "sources").mkdir()
+        current = []
+        source_rows = []
+        link_rows = ["source_code,configuration_code"]
+        configuration_rows = ["code"]
+        for index, model in enumerate(models):
+            code = f"current_{index}"
+            relative = f"sources/{code}.pdf"
+            payload = f"archive-{index}".encode()
+            (root / relative).write_bytes(payload)
+            digest = hashlib.sha256(payload).hexdigest()
+            current.append({
+                "model": model, "source_code": code, "market": "PL",
+                "document_date": "2026-11-02", "repository_path": relative,
+                "sha256": digest, "temporal_role": "current",
+            })
+            source_rows.append(
+                f"{code},PL,2026-11-02,{relative},{digest},active"
+            )
+            config = f"configuration_{index}"
+            link_rows.append(f"{code},{config}")
+            configuration_rows.append(config)
+
+        historical_code = "historical_old"
+        historical = [{
+            "source_code": historical_code, "temporal_role": "historical",
+            "non_blocking": True, "superseded_by": current[0]["source_code"],
+        }]
+        source_rows.append(
+            f"{historical_code},PL,2026-01-01,sources/historical.pdf,,active"
+        )
+        manifest = {"current_sources": current, "historical_sources": historical}
+        (root / "data/source_intake/official_cennik_source_priority_20261215.json").write_text(
+            json.dumps(manifest), encoding="utf-8"
+        )
+        (root / "data/master/sources.csv").write_text(
+            "code,market,document_date,file_path,sha256,status\n"
+            + "\n".join(source_rows) + "\n", encoding="utf-8"
+        )
+        (root / "data/master/source_configurations.csv").write_text(
+            "\n".join(link_rows) + "\n", encoding="utf-8"
+        )
+        (root / "data/master/configurations.csv").write_text(
+            "\n".join(configuration_rows) + "\n", encoding="utf-8"
+        )
+
+        passed = validate_cennik_preflight(root)
+        assert passed["status"] == "pass"
+        assert passed["current_source_count"] == 6
+        assert passed["historical_source_count"] == 1
+
+        first_source = root / current[0]["repository_path"]
+        first_source.write_bytes(b"tampered")
+        tampered = validate_cennik_preflight(root)
+        assert tampered["status"] == "fail"
+        assert any("SHA-256 mismatch" in error for error in tampered["errors"])
+
+        first_source.write_bytes(f"archive-0".encode())
+        (root / "data/master/source_configurations.csv").write_text(
+            "source_code,configuration_code\n"
+            + "\n".join(line for line in link_rows[1:] if not line.startswith("current_0,")) + "\n",
+            encoding="utf-8",
+        )
+        missing_link = validate_cennik_preflight(root)
+        assert missing_link["status"] == "fail"
+        assert any("no source-to-configuration links" in error for error in missing_link["errors"])
 
 
 CI_EFFICIENCY_WORKFLOWS = (
@@ -238,6 +315,7 @@ def check() -> None:
         raise SystemExit("DKB Autonomous Engine contract failed: " + "; ".join(details))
     _check_planner_contract()
     _check_executor_contract()
+    _check_cennik_preflight_contract()
     _check_ci_efficiency_contract()
 
 
