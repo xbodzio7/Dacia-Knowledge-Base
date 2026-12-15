@@ -209,3 +209,16 @@ The GitHub-first, small-package, exact-head-validated workflow remains the safes
 - Physical page 10 (printed 9): ADAS claims are already covered by dated official MY26 equipment-matrix records for the exact four linked Sandero Eco-G 120 Expression/Journey configurations. Marketing illustrations do not expand trim applicability.
 - No master data changed; no new observation, availability row, source link, attribute or import spec. The reconciliation is complete, but the canonical source-audit coverage label remains unchanged until its document and generated dependencies are refreshed and validated.
 - This confirms a safe evidence-classification step, not autonomous semantic interpretation by AE: assistant/maintainer still performed the semantic comparison and published the durable report. AE dispatch remains package-specific and does not ingest artifacts or author master data.
+
+
+## Queued current-cennik prerequisite preflight — 2026-12-15
+
+The canonical queue now selects `latest_official_cennik_current_state_reconciliation_20261215_001`. AE has an exact package-ID allowlist entry for one **preflight-only** command while that package remains `planned` / `queued_for_activation`.
+
+- `tools/official_cennik_current_source_preflight.py` compares the six current source entries with `data/master/sources.csv`, hashes the actual archived PDF bytes, verifies source-to-configuration links against the configuration registry, and checks current/historical role separation.
+- `PREFLIGHT_REGISTRY` maps only the exact current-cennik package ID to that fixed script. It accepts only the expected `source_cennik_reconciliation` kind and a planner state of `queued_for_activation` or `ready_for_maintainer`.
+- The result is explicitly `preflight_success` or `preflight_failed`, not package execution success. Unknown package IDs and other queued packages remain skipped.
+- The check is read-only and uses only standard-library Python. It does not count PDF pages, interpret price/equipment/technical cells, reconcile master data, activate the package, extract PDFs, import data, create branches/PRs or merge changes.
+- This allows the periodic/push AE controller to verify prerequisites for the selected cennik task without weakening the planned-package activation guard or pretending the six-family reconciliation has been performed.
+
+Runtime acceptance is pending the merge and a post-merge AE run. That run must show `preflight_success`, six actual archived-byte hashes verified, all six current source identities and source/configuration links, and the explicit read-only scope boundary. The separate current-cennik reconciliation package remains planned until its governed activation/implementation path is completed.
