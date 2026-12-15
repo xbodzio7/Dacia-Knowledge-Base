@@ -65,7 +65,7 @@ class OfficialCennikSourcePriorityTests(unittest.TestCase):
         self.assertIn(code, historical)
         self.assertEqual(self.sources[code]["sha256"], "")
         self.assertIn(
-            "does not block",
+            "non-blocking",
             historical[code]["reason"].lower(),
         )
         current_duster = next(
