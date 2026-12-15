@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "kind": "official_polish_my26_current_cennik_master_contract_audit",
+  "report_metadata": {
+    "report_id": "dacia_my26_cennik_master_contract_audit_20261215_001",
+    "generated_at": "2026-12-15T22:48:48Z",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "main_commit_sha": "d605908fcd628f2c0d7270bee06addafd0b060f4",
+    "autonomous_engine_run_id": 49667128797,
+    "autonomous_engine_run_url": "https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49667128797",
+    "status": "passed_with_source_reconciliation_remaining",
+    "package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
+    "package_status": "planned"
+  },
+  "source_preflight": {
+    "result": "PASS",
+    "current_source_count": 6,
+    "historical_source_count": 21,
+    "checks": [
+      "temporal selector matches source registry",
+      "archived PDF byte hashes match",
+      "source-to-configuration links valid",
+      "current and historical roles remain distinct"
+    ]
+  },
+  "model_contract_audit": {
+    "result": "PASS",
+    "passed": 6,
+    "total": 6,
+    "checks": [
+      {
+        "model": "Duster",
+        "result": "PASS",
+        "details": {
+          "configurations": 16,
+          "versions": 4,
+          "dated_commercial_mappings": 64,
+          "catalogue_price_rows_reused": 16,
+          "technical_scalar_observations_reused": 391,
+          "technical_ranges_reused": 16,
+          "equipment_availability_observations_reused": 1152
+        }
+      },
+      {
+        "model": "Jogger",
+        "result": "PASS",
+        "details": {
+          "dated_commercial_mappings": 12,
+          "optional": 12,
+          "catalogue_price_rows": 0,
+          "historical_october_special_nonmetallic_paint_mappings": 12,
+          "verified_historical_price_pln": 2700
+        }
+      },
+      {
+        "model": "Sandero / Sandero Stepway",
+        "result": "PASS",
+        "details": {
+          "check_mode": "--check"
+        }
+      },
+      {
+        "model": "Bigster",
+        "result": "PASS",
+        "details": {
+          "commercial_items": 2,
+          "dated_commercial_mappings": 172,
+          "october_mappings": 86,
+          "november_mappings": 86
+        }
+      },
+      {
+        "model": "Spring",
+        "result": "PASS",
+        "details": {
+          "catalogue_price_rows": 3,
+          "commercial_mappings": 10,
+          "source_configuration_links": 3,
+          "source_grade_links": 3
+        }
+      },
+      {
+        "model": "Striker",
+        "result": "PASS",
+        "details": {
+          "commercial_items": 11,
+          "dated_commercial_mappings": 121,
+          "catalogue_price_rows": 11,
+          "technical_scalar_observations": 423,
+          "technical_ranges": 21,
+          "equipment_availability_observations": 682
+        }
+      }
+    ]
+  },
+  "unchanged_master_input_blobs": [
+    {
+      "path": "data/source_intake/official_cennik_source_priority_20261215.json",
+      "git_blob_sha": "2a3f750f0afba553ed5abca182b0fda8ebf28bc7"
+    },
+    {
+      "path": "data/master/sources.csv",
+      "git_blob_sha": "e0c5eb7bd2df5334c3cb25f8a0d2b55c4f298ea3"
+    },
+    {
+      "path": "data/master/source_configurations.csv",
+      "git_blob_sha": "fea092ac568c4adf2a4c1c0f2488d9651265195f"
+    },
+    {
+      "path": "data/master/configurations.csv",
+      "git_blob_sha": "7d3831694be0de775db21a9fe3f3a88826cf1d26"
+    },
+    {
+      "path": "data/master/configuration_prices.csv",
+      "git_blob_sha": "cf756fe3bec49d650012a52f4b42ccb9702b839a"
+    },
+    {
+      "path": "data/master/commercial_item_configurations.csv",
+      "git_blob_sha": "f69efcb794364127f56f2db40a1459d1898f0aec"
+    },
+    {
+      "path": "data/master/configuration_attribute_values.csv",
+      "git_blob_sha": "e2c675e2792cba27f9c62eb94ef0bb7b9ebc284e"
+    },
+    {
+      "path": "data/master/configuration_attribute_availability.csv",
+      "git_blob_sha": "2b676ec485f5b2fa1c57015e2aca043a8f035c22"
+    },
+    {
+      "path": "data/master/configuration_attribute_value_ranges.csv",
+      "git_blob_sha": "bee657130ca86a5b2acd440590756b37d17fffcf"
+    }
+  ],
+  "documented_page_coverage": [
+    {
+      "model": "Duster",
+      "page_count": 10,
+      "documented_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "complete_with_named_deferrals",
+      "evidence": "duster_price_list_20261102_commercial_reconciliation.json"
+    },
+    {
+      "model": "Sandero / Sandero Stepway",
+      "page_count": 9,
+      "documented_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "status": "complete_with_named_deferrals",
+      "evidence": "sandero_stepway_price_my26_20261102_reconciliation.json"
+    },
+    {
+      "model": "Jogger",
+      "page_count": 9,
+      "documented_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "status": "complete_with_named_deferrals",
+      "evidence": "jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json"
+    },
+    {
+      "model": "Spring",
+      "page_count": 7,
+      "documented_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "status": "all_pages_have_recorded_dispositions",
+      "evidence": "spring_my26_price_commercial_matrix_reconciliation_20261116.json"
+    },
+    {
+      "model": "Bigster",
+      "page_count": 8,
+      "documented_pages": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "pages_without_located_page_specific_review_in_this_audit": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "status": "partial_page_inventory",
+      "evidence": [
+        "bigster_price_list_20261102_price_import.json",
+        "bigster_price_list_20261001_20261102_commercial_matrix_reconciliation.json",
+        "bigster_my26_20261102_hybrid155_voltage_import_20261212_001.json"
+      ]
+    },
+    {
+      "model": "Striker",
+      "page_count": 8,
+      "documented_pages": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "pages_without_located_page_specific_review_in_this_audit": [
+        2,
+        8
+      ],
+      "status": "partial_page_inventory",
+      "evidence": [
+        "striker_my26_catalogue_price_import_20261122_001.json",
+        "striker_my26_equipment_page3_5_matrix_import_20261209_001.json",
+        "striker_my26_technical_data_review_20261124_001.json"
+      ]
+    }
+  ],
+  "confirmed_deferrals": [
+    {
+      "model": "Duster",
+      "topic": "Hybrid 155 battery voltage",
+      "detail": "Page-2 narrative 260 V versus page-6 technical table 230 V; retain both source contexts."
+    },
+    {
+      "model": "Jogger",
+      "topic": "Metallic paint applicability",
+      "detail": "The 2,800/3,000 PLN pair has no exact named-colour/configuration crosswalk. The October special non-metallic correction to 2,700 PLN is resolved; do not reopen without contrary visual evidence."
+    },
+    {
+      "model": "Bigster",
+      "topic": "HDC and additional dimensions",
+      "detail": "Grade/drivetrain qualifier and dimension callouts lack exact canonical crosswalks."
+    },
+    {
+      "model": "Spring",
+      "topic": "Electric 70 technical conflict",
+      "detail": "Page-2 narrative and page-5 table disagree on power and battery capacity; preserve both contexts."
+    },
+    {
+      "model": "Striker",
+      "topic": "Technical applicability and semantics",
+      "detail": "Hybrid 155 CO2 95/96 applicability, tyre fitment, folded-seat luggage volume and interior dimension semantics remain unresolved."
+    },
+    {
+      "model": "Sandero / Sandero Stepway",
+      "topic": "Eco-G and interior/trim semantics",
+      "detail": "Fuel-specific injection, LPG total-versus-fillable capacity, interior dimension callouts and distinct decorative trim attributes remain deferred."
+    }
+  ],
+  "scope_boundary": {
+    "read_only": true,
+    "master_data_changed": false,
+    "package_activated": false,
+    "pdf_reextraction_or_rerender": false,
+    "imports_or_apply": false,
+    "full_printed_cell_reconciliation_complete": false,
+    "explanation": "The audit proves that the six existing importer specifications match the current master and that source identity checks pass. It does not replace full source-page inventory or resolve named semantic conflicts."
+  },
+  "next_actions": [
+    "Complete page-specific evidence inventory for Bigster pages 2, 3, 7 and 8, reusing retained artifacts and reviewing only pages without valid evidence.",
+    "Complete page-specific evidence inventory for Striker pages 2 and 8, reusing retained artifacts and reviewing only pages without valid evidence.",
+    "Verify current-source confirmation dates separately from original price effective/change dates for reused Duster and Jogger price rows.",
+    "Refresh the six-family source-to-master residual report only after the remaining page dispositions and named deferrals are verified."
+  ]
+}
