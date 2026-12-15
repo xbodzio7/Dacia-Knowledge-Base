@@ -298,3 +298,15 @@ The current `official_dacia_brochure_portfolio_readiness_review_20261126` identi
 A subsequent current-main cross-check found that the 2026-11-26 brochure readiness report's Stepway recommendation had already been completed after that report was generated. The 21-page Stepway inventory is complete (`data/reporting/sandero_stepway_full_brochure_inventory_review_20261126.json`, 706 candidates, all 21 pages inventoried), and the follow-up visual/source-to-master reconciliation is complete (`data/reporting/sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208.json`, status `complete_with_verified_scalar_imports_and_explicit_deferrals`). The Sandero hatchback residual gap closure is also complete in PR #1049/#1052. Therefore the Stepway package must not be reselected or repeated.
 
 The canonical next task is corrected to `official_dacia_brochure_portfolio_readiness_refresh_20261214_001`: reconcile the six registered brochure sources against latest merged reports and current master data, then select exactly one genuinely incomplete high-yield source scope. The 2026-11-26 readiness report is retained as historical evidence, not treated as a live backlog. No master data changed in this correction.
+
+
+## Pass 8 — Bigster and Striker current-source import references consolidated (2026-12-16)
+
+Existing source-specific artifacts were rechecked before any new PDF operation. The documentary ledger now records these additional current-source page references:
+
+| Source | Printed pages | Evidence class | Existing artifact basis | Boundary |
+|---|---:|---|---|---|
+| Bigster MY26 2026-11-02 | 4–5 | `import_spec_page` | `data/reporting/bigster_price_list_20261001_20261102_commercial_matrix_reconciliation.json` | Existing dated option/package mappings only; no equipment availability or full-page semantic review is claimed. |
+| Striker MY26 2026-11-02 | 3 | `imported_observation_page` | `data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json` | Reuses the existing report's explicit reviewed_pages [3, 4, 5] and 682 equipment observations. |
+
+Previously recorded Striker references for pages 4–7 and Bigster page 6 remain unchanged. The six remaining lookup targets are still Bigster pages 2, 3, 7 and 8, and Striker pages 2 and 8. The targeted repository search did not locate source-specific review receipts for those targets; this is not proof they were never reviewed. Do not re-extract or re-review until existing workflow artifacts, reports or receipts have been checked further. No PDF operation, master-data change, source-registry change or page-operation receipt was created in this pass.
