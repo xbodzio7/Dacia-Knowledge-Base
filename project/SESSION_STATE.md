@@ -787,4 +787,4 @@ The Project Owner clarified that the latest Polish cenniks are the primary sourc
 
 Current sources: Sandero/Sandero Stepway 2026-11-02; Duster 2026-11-02; Jogger 2026-11-02; Bigster 2026-11-02; Spring 2026-02-06 (Dacia-branded PGD distribution copy); Striker 2026-11-02. All six source binaries are already archived. The Duster 2026-10-01 missing SHA is historical and non-blocking because the 2026-11-02 source is hash-verified.
 
-PR #1104 is open on head `0a57e665338f60139a81851581a1ce07c00d6222` at this checkpoint. The next package refreshes the prior six-family cennik report against current main and imports only exact remaining current-source gaps. Reuse all existing extraction, review and import evidence. Duster Mini is deferred, not cancelled.
+PR #1104 is open at this checkpoint; always re-fetch its exact current head and required-check status before baseline repair or merge. The next package refreshes the prior six-family cennik report against current main and imports only exact remaining current-source gaps. Reuse all existing extraction, review and import evidence. Duster Mini is deferred, not cancelled.
