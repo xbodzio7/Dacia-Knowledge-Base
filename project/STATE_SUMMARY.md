@@ -12,7 +12,7 @@
 
 ## Phase
 
-**Dacia Official Brochure Assimilation**
+**Dacia Latest Official Cennik Data Completion**
 
 ## Reference delivery
 
@@ -23,7 +23,7 @@
 
 ## Verified baseline
 
-- Tests: 2088
+- Tests: 2093
 - Master CSV files: 48
 - Master rows: 24275
 - Configuration values: 9034
@@ -42,9 +42,9 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 ## Next package
 
-**Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation** — `planned`
+**Latest Official Polish Cennik Current-State Reconciliation** — `planned`
 
-Complete residual source-wide page-level visual inventory and source-to-master classification for the archived 25-page Polish Duster Mini brochure, reusing existing text extraction and all prior page-specific review/import evidence; inspect only pages 1–14, 18–19 and 24–25.
+Reconcile the latest verified Polish MY26 cennik for each of six Dacia model families against current main master data; reuse all completed extraction/review/import evidence, refresh stale reports, import only exact remaining current-source gaps and preserve older editions as historical.
 
 ## Autonomy
 
