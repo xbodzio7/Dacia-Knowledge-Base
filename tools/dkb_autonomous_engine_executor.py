@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one explicitly allowlisted, read-only DKB task for the canonical AE package."""
+"""Run an explicitly allowlisted, read-only DKB task for the canonical AE package."""
 from __future__ import annotations
 
 import argparse
@@ -28,6 +28,14 @@ EXECUTOR_REGISTRY: dict[str, tuple[str, ...]] = {
     ),
 }
 
+# A planned package may run only this fixed, read-only prerequisite check.
+# It does not activate or execute the package's reconciliation/import work.
+PREFLIGHT_REGISTRY: dict[str, tuple[str, ...]] = {
+    "latest_official_cennik_current_state_reconciliation_20261215_001": (
+        "official_cennik_current_source_preflight.py",
+    ),
+}
+
 
 def execution_spec(plan: dict[str, Any]) -> tuple[str, ...] | None:
     if plan.get("status") != "ready_for_maintainer":
@@ -39,6 +47,18 @@ def execution_spec(plan: dict[str, Any]) -> tuple[str, ...] | None:
     if not isinstance(package_id, str):
         return None
     return EXECUTOR_REGISTRY.get(package_id)
+
+
+def preflight_spec(plan: dict[str, Any]) -> tuple[str, ...] | None:
+    if plan.get("status") not in {"queued_for_activation", "ready_for_maintainer"}:
+        return None
+    package = plan.get("package")
+    if not isinstance(package, dict):
+        return None
+    package_id = package.get("id")
+    if not isinstance(package_id, str) or package.get("kind") != "source_cennik_reconciliation":
+        return None
+    return PREFLIGHT_REGISTRY.get(package_id)
 
 
 def _markdown(result: dict[str, Any]) -> str:
@@ -56,9 +76,17 @@ def _markdown(result: dict[str, Any]) -> str:
         (result.get("stdout") or result.get("stderr") or "No output.")[:4000],
         "```",
         "",
-        "> This executor runs only the fixed, read-only PDF documentary-ledger validator. It does not download sources, extract PDFs, import master data, mutate repository files, create PRs, or merge changes.",
-        "",
     ]
+    if result.get("execution_boundary") == "read_only_prerequisite_check":
+        lines.extend([
+            "> This is a read-only prerequisite check for the queued cennik package. It verifies source manifest/registry identity, archived-byte SHA-256 and source/configuration links. It does not count PDF pages, reconcile cennik cells, activate the package, extract PDFs, import master data, mutate repository files, create PRs, or merge changes.",
+            "",
+        ])
+    else:
+        lines.extend([
+            "> This executor runs only the fixed, read-only PDF documentary-ledger validator. It does not download sources, extract PDFs, import master data, mutate repository files, create PRs, or merge changes.",
+            "",
+        ])
     return "\n".join(lines)
 
 
@@ -71,9 +99,10 @@ def run(state_path: Path, root: Path) -> dict[str, Any]:
         return {"status": "blocked_invalid_state", "error": "state must be a JSON object", "exit_code": 2}
 
     plan = build_plan(state, root)
-    spec = execution_spec(plan)
     package = plan.get("package") or {}
     package_id = package.get("id")
+    preflight = preflight_spec(plan)
+    spec = preflight if preflight is not None else execution_spec(plan)
     if spec is None:
         return {
             "status": "skipped_no_allowlisted_executor",
@@ -82,6 +111,7 @@ def run(state_path: Path, root: Path) -> dict[str, Any]:
             "exit_code": 0,
         }
 
+    is_preflight = preflight is not None
     command = [sys.executable, str(root / "tools" / spec[0]), *spec[1:]]
     try:
         completed = subprocess.run(
@@ -95,20 +125,25 @@ def run(state_path: Path, root: Path) -> dict[str, Any]:
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
         return {
-            "status": "failed",
+            "status": "preflight_failed" if is_preflight else "failed",
             "package_id": package_id,
-            "executor": "pdf-source-documentary-evidence-ledger",
+            "executor": "official-cennik-current-source-preflight" if is_preflight else "pdf-source-documentary-evidence-ledger",
             "error": str(exc),
             "exit_code": 1,
+            "execution_boundary": "read_only_prerequisite_check" if is_preflight else "allowlisted_read_only_validator",
         }
     return {
-        "status": "success" if completed.returncode == 0 else "failed",
+        "status": (
+            ("preflight_success" if completed.returncode == 0 else "preflight_failed")
+            if is_preflight else
+            ("success" if completed.returncode == 0 else "failed")
+        ),
         "package_id": package_id,
-        "executor": "pdf-source-documentary-evidence-ledger",
+        "executor": "official-cennik-current-source-preflight" if is_preflight else "pdf-source-documentary-evidence-ledger",
         "exit_code": completed.returncode,
         "stdout": completed.stdout[-4000:],
         "stderr": completed.stderr[-4000:],
-        "execution_boundary": "allowlisted_read_only_validator",
+        "execution_boundary": "read_only_prerequisite_check" if is_preflight else "allowlisted_read_only_validator",
     }
 
 
