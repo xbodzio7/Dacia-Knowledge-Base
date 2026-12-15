@@ -1,0 +1,76 @@
+# Latest Official Polish Cennik Current-State Reconciliation
+
+**Package ID:** `latest_official_cennik_current_state_reconciliation_20261215_001`  
+**Status:** planned  
+**Priority:** owner-directed highest priority; current cenniks before historical PDFs and brochure backlog  
+**As of:** 2026-12-15
+
+## Purpose
+
+Re-establish one unambiguous current-data baseline for the six Dacia model families represented in the current Polish MY26 cennik set. The latest source for each model is the primary reference for present product state. Older cenniks remain available for historical price/change analysis, but their incomplete metadata must not block work on a newer verified edition.
+
+The machine-readable temporal selection is `data/source_intake/official_cennik_source_priority_20261215.json`. Its `current_sources` and `historical_sources` arrays are the temporal-role authority for this snapshot.
+
+## Current source set
+
+| Model | Current source date | Source code | Archive SHA-256 |
+|---|---|---|---|
+| Sandero / Sandero Stepway | 2026-11-02 | `src_pl_sandero_stepway_price_my26_20261102` | `8ee10aaf69a7807655d3fd9251fc999b7192a2b239ae865ea0e7f9e58dbbf28c` |
+| Duster | 2026-11-02 | `src_pl_duster_price_my26_20261102` | `dd6c65d048d7531251967ba39bb8ab6767256882325254e9b3eaafac11d89118` |
+| Jogger | 2026-11-02 | `src_pl_jogger_price_my26_20261102` | `94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da` |
+| Bigster | 2026-11-02 | `src_pl_bigster_price_my26_20261102` | `592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b` |
+| Spring | 2026-02-06 | `src_pl_spring_price_my26_20260206` | `ab36fba1106ca4929c42330df7896cea8fe56e8774353f6cbb5a7a94cfc18055` |
+| Striker | 2026-11-02 | `src_pl_striker_price_my26_20261102` | `d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35` |
+
+All six current source files are already in the repository. No upload is currently required to begin this package.
+
+## Historical source treatment
+
+The 21 earlier cennik records listed in the priority manifest are explicitly temporal-role `historical`. They remain in the source registry and master history. In particular:
+
+- Duster 2026-10-01 has no SHA-256 and only a mutable CDN locator. It is historical and non-blocking; the 2026-11-02 Duster cennik is archived and hash-verified.
+- Jogger 2026-10-01 remains a technical-history reference where the November edition's technical table is unchanged.
+- Bigster 2026-10-01 remains the technical-data reference because the November cennik explicitly dates its technical table to 2026-10-01.
+- Spring MY25 stock cenniks remain separate historical stock offers and must not be generalized to MY26.
+
+The `sources.csv.status` value `active` is a record-lifecycle status, not a temporal role. Do not change it to `historical`; the allowed enum is enforced by `tools/validators/statuses.py`. Use the temporal-priority manifest instead.
+
+## Existing work to reuse — no repeat extraction
+
+- Sandero/Sandero Stepway: current November prices, technical observations, equipment availability, dimensions and named semantic deferrals are already recorded.
+- Duster: all 16 November price cells were reconciled and reused from price history; 64 commercial mappings and 18 exact page-9 dimension observations exist. Keep the 230 V technical-table / 260 V narrative conflict unresolved.
+- Jogger: all 11 November prices match the October edition and are reused; 12 dated special non-metallic paint mappings exist. The October technical table is reused. Keep metallic-paint applicability unresolved.
+- Bigster: 13 November catalogue prices and 86 commercial mappings exist. The November technical table is explicitly dated October 1; reuse the 150 scalar and 564 availability observations from that technical edition, plus the separately reconciled 280 V Hybrid 155 observations. Keep HDC and unsupported dimension semantics unresolved.
+- Spring: 3 price rows, 10 commercial mappings and 2 ground-clearance observations exist. Reuse brochure/configurator facts; preserve the page-2/page-5 Electric 70 conflict.
+- Striker: 11 prices, 121 commercial mappings, 682 equipment availability observations, 423 scalar values and 21 ranges exist. Reuse these; do not repeat pages 3–7 extraction or import.
+
+## Required work
+
+1. Revalidate the six current source identities, archive paths, SHA-256 values and exact page counts against the current main tree.
+2. Refresh the December 10 cennik residual analysis against current main, including the December 12 Bigster voltage import and the latest source notes. Do not copy stale conclusions without rechecking.
+3. Reconcile each current source's complete price/configuration matrix against `configuration_prices.csv`, preserving current-source confirmation even where the amount is unchanged and the master row is reused.
+4. Reconcile each current source's equipment/options/packages against `configuration_attribute_availability.csv` and `commercial_item_configurations.csv`, including exact grade/configuration applicability.
+5. Reconcile technical scalars and ranges against current master data using the source's printed technical-data date, not merely the cover date.
+6. Assign each residual fact one canonical disposition: already correct, missing importable, requires update, source conflict, model limitation, out of scope, or needs review.
+7. Import only exact, independently verified current-source gaps. Preserve history; do not duplicate unchanged values or overwrite older observations.
+8. Correct stale source-register notes and mark earlier editions historical in the temporal-priority manifest.
+9. Publish one refreshed source-to-master coverage report with explicit per-model current/historical roles, page coverage, imported/reused counts and named deferrals.
+
+## Acceptance criteria
+
+- Exactly one current source is declared for each of the six model families and MY26/PL scope.
+- Every current source path and SHA-256 matches `data/master/sources.csv` and the archived bytes.
+- All historical source codes remain available and are explicitly marked historical in the manifest.
+- A missing SHA on an older historical source cannot block a newer hash-verified current source.
+- All facts from the latest cennik are either represented, imported, or have a named evidence/semantic deferral.
+- Current-source confirmation dates are distinguishable from original price-change dates.
+- No completed PDF page is re-extracted or re-reviewed without a documented source/content delta.
+- Full required CI runs on the final exact PR head.
+
+## Explicit non-goals
+
+- No historical source deletion or rewriting of historical master observations.
+- No broad brochure reprocessing while current cennik coverage is being reconciled.
+- No configurator-derived replacement of dated cennik values.
+- No inferred values from blank cells, P markers, ambiguous qualifiers or unlabelled diagrams.
+- No duplicate master rows solely to repeat an unchanged value from a newer edition.
