@@ -232,3 +232,18 @@ Rules:
 7. When source-page visual inspection or current-master comparison is unavailable, stop the affected promotion/import step. Continue only with independent documentation or code review and state the exact limitation.
 
 These states describe evidence workflow progress; they must not be written into typed vehicle master-data values or availability fields.
+
+
+## Temporal role: current edition versus historical edition
+
+For every model/year/market, select one current cennik edition using the source priority manifest `data/source_intake/official_cennik_source_priority_20261215.json`. This temporal role is independent of the source registry lifecycle status.
+
+- `current`: latest verified dated cennik selected for the exact model-year and market; primary basis for the present product state.
+- `historical`: an earlier edition retained for price history, product-change analysis and provenance. It must not block current-edition completion merely because its archive/hash/page receipt is incomplete.
+- A newer cennik may repeat unchanged prices or technical tables. Reuse existing master facts rather than creating duplicates, but record that the newer source explicitly confirms the current value and date.
+- If the newer cennik states that its technical table is valid as of an earlier date, retain that section-level date and reuse the matching earlier technical source; do not assign the cover date to every fact.
+- Historical observations and source files are never deleted or overwritten merely because a newer edition exists.
+
+**Important schema distinction:** `data/master/sources.csv.status` is a lifecycle field and its allowed value is `active` only. It does not mean the source is the newest edition. Never set it to `historical`; temporal roles belong in the priority manifest. A historical source with missing SHA-256 is retained as historical and non-blocking when the selected current edition has verified bytes.
+
+The current source selector is tested by `tests/test_official_cennik_source_priority.py`. When a new official cennik is registered, update the selector and test in the same PR.
