@@ -121,6 +121,13 @@ def _check_executor_contract() -> None:
         },
     }) is None
     assert preflight_spec({"status": "blocked_no_next_package"}) is None
+    assert preflight_spec({
+        "status": "ready_for_maintainer",
+        "package": {
+            "id": "latest_official_cennik_current_state_reconciliation_20261215_001",
+            "kind": "source_cennik_reconciliation",
+        },
+    }) is None
 
 
 def _check_cennik_preflight_contract() -> None:
