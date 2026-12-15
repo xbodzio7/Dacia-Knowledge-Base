@@ -155,6 +155,7 @@
       }
     ],
     "scope": "Complete 21-page Polish Sandero hatchback brochure visual inventory and source-to-master reconciliation, reusing historical page reviews and verified render receipts; no new master-data mutation.",
-    "status": "current"
+    "status": "needs_review",
+    "review_note": "Upstream source registry notes changed in PR #1104. The report's vehicle facts, source identity and page evidence are unchanged, but provenance is conservatively marked needs_review until the dependent report is regenerated or revalidated against the updated source registry."
   }
 }
