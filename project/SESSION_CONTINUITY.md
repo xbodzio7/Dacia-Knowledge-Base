@@ -1,3 +1,17 @@
+# Latest durable checkpoint — 2026-12-15 (current cennik AE audit merged)
+
+- **Verified main:** `d605908fcd628f2c0d7270bee06addafd0b060f4`.
+- **PR #1107:** squash-merged after all six required checks passed on exact PR head `142b34eb201a66a2a8e7024d9d43b18137239ff9`.
+- **AE run:** [49667128797](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/49667128797) completed SUCCESS on current main. Source preflight PASS; all six existing importer contracts PASS (Duster, Jogger, Sandero/Stepway, Bigster, Spring, Striker).
+- **Durable audit result:** `data/reporting/dacia_my26_cennik_master_contract_audit_20261215_001.json`. This is read-only validation, not full printed-cell reconciliation.
+- **Master data:** no master CSV, source registry, PDF, or package lifecycle changes in PR #1107. All nine source/master blob hashes in the audit report match the December 15 delta-review inputs. Current cennik package remains `planned`.
+- **Existing page evidence reused:** Duster pages 1–10, Sandero/Stepway pages 1–9, Jogger pages 1–9, Spring pages 1–7. Located page-specific evidence for Bigster pages 1, 4–6 and Striker pages 1, 3–7. No page-specific review artifact located yet for Bigster 2, 3, 7, 8 and Striker 2, 8; these are evidence-location/review tasks, not confirmed missing facts.
+- **Do not reopen** the resolved Jogger October special non-metallic paint correction (2,700 PLN); retain November current-source 2,800 PLN mappings. Keep Duster 230/260 V, Jogger metallic applicability, Bigster HDC/dimension semantics, Spring Electric 70 power/battery conflict, Striker CO2/tyre/interior/luggage semantics, and Sandero Eco-G/interior/trim semantics deferred absent new exact evidence.
+- **Next action:** close only the remaining Bigster/Striker page-evidence inventory gaps, reusing archived PDFs and retained extractions; then verify the reused Duster/Jogger latest-source confirmation-date representation and refresh the six-family report. Do not re-extract reviewed pages, import speculative rows, or begin Duster Mini brochure work before the current cennik package closes.
+- **PR policy:** squash-merge only after all six required checks PASS on the exact final PR head. Do not change branch protection.
+
+---
+
 # Session Continuity and Fast Resume
 
 **Project:** Dacia Knowledge Base (DKB)  
