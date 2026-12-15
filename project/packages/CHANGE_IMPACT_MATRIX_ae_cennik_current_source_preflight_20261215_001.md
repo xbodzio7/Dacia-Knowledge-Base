@@ -8,7 +8,7 @@
 |---|---|---|
 | AE executor | `tools/dkb_autonomous_engine_executor.py` | Adds a separate exact package-ID preflight registry; preserves the existing ready-only executor registry and unknown-package fail-closed behavior. |
 | Source validation | `tools/official_cennik_current_source_preflight.py` | Verifies six current manifest entries, source registry identity, actual archived PDF SHA-256, current-source configuration links, referenced configuration existence, and historical-role non-blocking metadata. |
-| Regression tests | `tests/test_official_cennik_current_source_preflight.py` | Covers valid inputs, archived-byte hash mismatch and missing source/configuration links using isolated temporary fixtures. |
+| Regression tests | `tools/dkb_autonomous_engine_contract.py` | Adds isolated temporary-fixture assertions for valid inputs, archived-byte hash mismatch and missing source/configuration links. No new test-discovery count or canonical baseline change. |
 | AE safety contract | `tools/dkb_autonomous_engine_contract.py` | Guards the exact cennik package/kind allowlist and confirms other queued/unknown packages do not gain executors. |
 | AE documentation | `project/DKB_AUTONOMOUS_ENGINE_PHASE_2.md` | Records the preflight-only boundary and runtime acceptance criteria. |
 | Master data / source evidence | No master CSV, source PDF, import specification or source registry content is changed. | Read-only inputs only; no imports or evidence reinterpretation. |
