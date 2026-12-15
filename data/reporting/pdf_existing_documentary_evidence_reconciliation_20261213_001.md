@@ -310,3 +310,13 @@ Existing source-specific artifacts were rechecked before any new PDF operation. 
 | Striker MY26 2026-11-02 | 3 | `imported_observation_page` | `data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json` | Reuses the existing report's explicit reviewed_pages [3, 4, 5] and 682 equipment observations. |
 
 Previously recorded Striker references for pages 4–7 and Bigster page 6 remain unchanged. The six remaining lookup targets are still Bigster pages 2, 3, 7 and 8, and Striker pages 2 and 8. The targeted repository search did not locate source-specific review receipts for those targets; this is not proof they were never reviewed. Do not re-extract or re-review until existing workflow artifacts, reports or receipts have been checked further. No PDF operation, master-data change, source-registry change or page-operation receipt was created in this pass.
+
+
+## Pass 9 — Striker pages 2 and 8 reused from retained source-text artifact (2026-12-16)
+
+- Source identity: `src_pl_striker_price_my26_20261102`, SHA-256 `d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35`, eight pages.
+- Reused workflow artifact #14963738199 from run #45487054378 (main SHA `5695c54ba971e710ac381e3a52b9f5f27d8d18c5`). The downloaded ZIP SHA-256 independently matches the GitHub artifact digest `058dd3f3708ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c`; the embedded capture manifest matches source SHA, file size and page count.
+- Physical/printed page 2: narrative product-marketing content (Light Visio, comfort, luggage area, panoramic glass roof, YouClip, USB-C and other convenience features). It does not provide trim/configuration applicability. Existing page-3–5 equipment evidence and page-4 roof cross-check remain authoritative; no new availability rows are inferred.
+- Page 8: legal/commercial terms, financing/rental, warranty and offer conditions. The explicit offer-status date is 02.11.2026. These terms are outside vehicle-configuration master scope.
+- Durable receipt: `data/reporting/striker_my26_pages_2_8_existing_text_artifact_review_20261216_001.json`. Page text and render hashes are preserved there. Striker page-specific evidence now covers all eight pages through existing imports/reviews plus this receipt; no PDF extraction/rerendering was repeated.
+- Result: zero new observations, availability rows, import specifications, source registry changes or master-data mutations. Striker's six previously identified semantic deferrals remain unchanged.
