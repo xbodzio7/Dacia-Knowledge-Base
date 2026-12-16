@@ -17,7 +17,7 @@ WORKFLOW = ROOT / ".github" / "workflows" / "dkb-autonomous-engine.yml"
 PLANNER = ROOT / "tools" / "dkb_autonomous_engine_planner.py"
 EXECUTOR = ROOT / "tools" / "dkb_autonomous_engine_executor.py"
 CENNIK_PREFLIGHT = ROOT / "tools" / "official_cennik_current_source_preflight.py"
-CENNIK_MASTER_AUDIT = ROOT / "tools" / "official_cennik_current_state_reconciliation.py"
+CENNIK_MASTER_AUDIT = ROOT / "tools" / "official_cennik_current_master_contract_audit.py"
 
 
 def _check_planner_contract() -> None:
@@ -320,7 +320,7 @@ def check() -> None:
     executor_required = (
         "def preflight_spec(plan: dict[str, Any])",
         "latest_official_cennik_current_state_reconciliation_20261215_001",
-        "official_cennik_current_master_contract_audit.py",
+        "official_cennik_current_state_reconciliation.py",
         "read_only_prerequisite_check",
         "preflight_success",
         "preflight_failed",
