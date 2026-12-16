@@ -287,7 +287,7 @@ def compare_retained_catalogue_prices(root: Path = ROOT) -> dict[str, Any]:
                     "model": model, "page": 1, "configuration_code": configuration_code,
                     "amount": int(amount), "source_code": source_code,
                     "master_source_code": prior_source, "price_date": "2026-09-01",
-                    "source_confirmation_date": report["source"]["document_date"],
+                    "source_confirmation_date": "2026-11-02",
                     "evidence_report": relative,
                     "prior_disposition": "current_page_1_prices_confirmed_unchanged_vs_prior_source",
                 })
