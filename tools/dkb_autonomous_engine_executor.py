@@ -32,7 +32,7 @@ EXECUTOR_REGISTRY: dict[str, tuple[str, ...]] = {
 # It does not activate or execute the package's reconciliation/import work.
 PREFLIGHT_REGISTRY: dict[str, tuple[str, ...]] = {
     "latest_official_cennik_current_state_reconciliation_20261215_001": (
-        "official_cennik_current_master_contract_audit.py",
+        "official_cennik_current_state_reconciliation.py",\n        "--json",
     ),
 }
 
@@ -79,7 +79,7 @@ def _markdown(result: dict[str, Any]) -> str:
     ]
     if result.get("execution_boundary") == "read_only_prerequisite_check":
         lines.extend([
-            "> This is a read-only prerequisite audit for the queued cennik package. It verifies source manifest/registry identity, archived-byte SHA-256 and source/configuration links, then runs the six fixed model-specific import checks. It does not perform apply/import operations, extract PDFs, reconcile every printed cennik cell, activate the package, mutate repository files, create PRs, or merge changes.",
+            "> This is a read-only current-cennik evidence reconciliation. It verifies all six archived PDF identities and page counts, requires retained page-level review evidence for every physical page, fingerprints current master inputs, and runs the six fixed model-specific importer contract checks. It reuses existing reports and does not extract/render PDFs, apply imports, mutate master data, or resolve named semantic deferrals.",
             "",
         ])
     else:
@@ -127,7 +127,7 @@ def run(state_path: Path, root: Path) -> dict[str, Any]:
         return {
             "status": "preflight_failed" if is_preflight else "failed",
             "package_id": package_id,
-            "executor": "official-cennik-current-master-contract-audit" if is_preflight else "pdf-source-documentary-evidence-ledger",
+            "executor": "official-cennik-current-state-reconciliation" if is_preflight else "pdf-source-documentary-evidence-ledger",
             "error": str(exc),
             "exit_code": 1,
             "execution_boundary": "read_only_prerequisite_check" if is_preflight else "allowlisted_read_only_validator",
