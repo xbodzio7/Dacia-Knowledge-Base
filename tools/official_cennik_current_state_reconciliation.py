@@ -145,6 +145,25 @@ def _blob_sha(path: Path) -> str:
     ).hexdigest()
 
 
+def _pdf_page_count(path: Path) -> int:
+    for module_name in ("pypdf", "PyPDF2"):
+        try:
+            module = __import__(module_name)
+        except ImportError:
+            continue
+        return len(module.PdfReader(str(path)).pages)
+    executable = shutil.which("pdfinfo")
+    if executable is None:
+        raise RuntimeError("neither pypdf/PyPDF2 nor pdfinfo is available")
+    completed = subprocess.run(
+        [executable, str(path)], check=True, capture_output=True, text=True, timeout=30
+    )
+    match = re.search(r"^Pages:\\s+(\\d+)\\s*$", completed.stdout, re.MULTILINE)
+    if not match:
+        raise RuntimeError("pdfinfo did not report a physical page count")
+    return int(match.group(1))
+
+
 def validate_page_evidence(root: Path, manifest: dict[str, Any]) -> dict[str, Any]:
     errors: list[str] = []
     results: list[dict[str, Any]] = []
@@ -161,8 +180,7 @@ def validate_page_evidence(root: Path, manifest: dict[str, Any]) -> dict[str, An
         if actual_sha != source.get("sha256"):
             errors.append(f"{code}: archived PDF SHA-256 mismatch")
         try:
-            with fitz.open(source_path) as document:
-                actual_pages = document.page_count
+            actual_pages = _pdf_page_count(source_path)
         except Exception as exc:  # PyMuPDF exposes several parse exception types.
             errors.append(f"{code}: cannot read archived PDF page count: {exc}")
             continue
