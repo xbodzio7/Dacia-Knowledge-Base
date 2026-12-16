@@ -1,3 +1,14 @@
+# Latest durable checkpoint — 2026-12-16 (PR #1112 merged; Duster/Jogger price confirmations recorded)
+
+- **Verified main:** `43136cf8bc1e03226e9c2e67e3c40b74183bf317` before this documentation package. PR #1112 (Striker pages 2 and 8) was merged by squash as `43136cf8bc1e03226e9c2e67e3c40b74183bf317`; all six required PR checks passed on exact head `77a8a4977e04422acc76da96326f266371c4cd85`.
+- **Post-merge workflows:** Quality #49679865355, AE #49679865273 and Repository Baselines #49679865252 all completed SUCCESS on the new main SHA.
+- **Duster/Jogger catalogue price confirmation:** 16 Duster and 11 Jogger existing master rows were compared with their current official 2026-11-02 cenniks (page 1). All 27 amounts match exactly. Duster master rows retain original effective date 2026-09-01 and Jogger rows retain 2026-10-01; 2026-11-02 is the current edition confirmation date and 2026-12-16 is the repository check date. No master rows were changed or duplicated. Detailed row-level receipt: `data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json`.
+- **Bigster pages 2, 3, 7 and 8:** previous full-document extraction/render operation is known to have run in workflow #43695500250, but its artifact expired. Because the archived PDF is already in the repository and the old output is unavailable, the efficient next action is a targeted rerun of only pages 2, 3, 7 and 8—not a full-document rerun. Preserve output artifact and durable page-operation receipt, then make semantic dispositions. Do not claim semantic review until this is completed.
+- **Current cennik package:** `latest_official_cennik_current_state_reconciliation_20261215_001` remains `planned`; historical Duster October missing-SHA issue remains non-blocking.
+- **Next:** targeted Bigster four-page analysis; then refresh six-family current-source residual coverage and import only exact verified current-source gaps.
+
+---
+
 # Latest durable checkpoint — 2026-12-16 (Striker pages 2 and 8 reconciled from retained artifact)
 
 - **Verified main at checkpoint start:** `46a83b5f201860380034b5f7c4f75765eb8a06e4` (PR #1111 squash-merged). Post-merge AE run #49677801207 and Repository Baselines #49677801116 completed SUCCESS on this SHA; Quality #49677801198 was still in progress at last poll.

@@ -1,0 +1,697 @@
+{
+  "schema_version": 1,
+  "report_id": "dacia_my26_reused_catalogue_price_confirmations_20261216",
+  "generated_on": "2026-12-16",
+  "baseline_main_sha": "43136cf8bc1e03226e9c2e67e3c40b74183bf317",
+  "purpose": "Record current-edition confirmation of unchanged Duster and Jogger catalogue prices without rewriting their original effective dates or creating duplicate master rows.",
+  "sources": [
+    {
+      "model": "Duster",
+      "source_code": "src_pl_duster_price_my26_20261102",
+      "source_date": "2026-11-02",
+      "source_sha256": "dd6c65d048d7531251967ba39bb8ab6767256882325254e9b3eaafac11d89118",
+      "printed_page": 1,
+      "reconciliation_report": "data/reporting/duster_price_list_20261102_commercial_reconciliation.json",
+      "confirmed_rows": 16,
+      "original_price_source_code": "src_pl_duster_price_my26_20260901",
+      "original_price_effective_date": "2026-09-01"
+    },
+    {
+      "model": "Jogger",
+      "source_code": "src_pl_jogger_price_my26_20261102",
+      "source_date": "2026-11-02",
+      "source_sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da",
+      "printed_page": 1,
+      "reconciliation_report": "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
+      "confirmed_rows": 11,
+      "original_price_source_code": "src_pl_jogger_price_my26_20261001",
+      "original_price_effective_date": "2026-10-01"
+    }
+  ],
+  "confirmation_check_date": "2026-12-16",
+  "summary": {
+    "duster_rows": 16,
+    "jogger_rows": 11,
+    "total_rows": 27,
+    "exact_matches": 27,
+    "master_rows_reused": 27,
+    "new_master_rows": 0,
+    "master_data_mutations": 0
+  },
+  "semantics": {
+    "original_price_effective_date": "The date stored in configuration_prices.csv remains the date the price originally became effective.",
+    "current_source_confirmation_date": "2026-11-02 is the edition date of the current official cennik that was checked against the existing amount; it does not replace the original effective date.",
+    "confirmation_check_date": "2026-12-16 is the date this repository reconciliation was verified.",
+    "rule": "Never change price_date or source_code on an existing price row solely because a later official cennik reconfirms the same amount. Record confirmation separately."
+  },
+  "rows": [
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_essential_ecog120_4x2_manual",
+      "master_price_row": {
+        "id": 154,
+        "code": "duster_iii_essential_ecog120_4x2_manual_pl_20260901",
+        "amount": 82000,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_expression_ecog120_4x2_manual",
+      "master_price_row": {
+        "id": 155,
+        "code": "duster_iii_expression_ecog120_4x2_manual_pl_20260901",
+        "amount": 90000,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_extreme_ecog120_4x2_manual",
+      "master_price_row": {
+        "id": 156,
+        "code": "duster_iii_extreme_ecog120_4x2_manual_pl_20260901",
+        "amount": 96000,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_journey_ecog120_4x2_manual",
+      "master_price_row": {
+        "id": 157,
+        "code": "duster_iii_journey_ecog120_4x2_manual_pl_20260901",
+        "amount": 96200,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_expression_ecog120_4x2_automatic",
+      "master_price_row": {
+        "id": 158,
+        "code": "duster_iii_expression_ecog120_4x2_automatic_pl_20260901",
+        "amount": 96900,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_extreme_ecog120_4x2_automatic",
+      "master_price_row": {
+        "id": 159,
+        "code": "duster_iii_extreme_ecog120_4x2_automatic_pl_20260901",
+        "amount": 102900,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_journey_ecog120_4x2_automatic",
+      "master_price_row": {
+        "id": 160,
+        "code": "duster_iii_journey_ecog120_4x2_automatic_pl_20260901",
+        "amount": 103100,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_expression_mildhybrid140_4x2_manual",
+      "master_price_row": {
+        "id": 161,
+        "code": "duster_iii_expression_mildhybrid140_4x2_manual_pl_20260901",
+        "amount": 97600,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_extreme_mildhybrid140_4x2_manual",
+      "master_price_row": {
+        "id": 162,
+        "code": "duster_iii_extreme_mildhybrid140_4x2_manual_pl_20260901",
+        "amount": 103600,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_journey_mildhybrid140_4x2_manual",
+      "master_price_row": {
+        "id": 163,
+        "code": "duster_iii_journey_mildhybrid140_4x2_manual_pl_20260901",
+        "amount": 103800,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_expression_hybrid155_4x2_automatic",
+      "master_price_row": {
+        "id": 164,
+        "code": "duster_iii_expression_hybrid155_4x2_automatic_pl_20260901",
+        "amount": 112100,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_extreme_hybrid155_4x2_automatic",
+      "master_price_row": {
+        "id": 165,
+        "code": "duster_iii_extreme_hybrid155_4x2_automatic_pl_20260901",
+        "amount": 118100,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_journey_hybrid155_4x2_automatic",
+      "master_price_row": {
+        "id": 166,
+        "code": "duster_iii_journey_hybrid155_4x2_automatic_pl_20260901",
+        "amount": 118300,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_expression_hybridg150_4x4_automatic",
+      "master_price_row": {
+        "id": 167,
+        "code": "duster_iii_expression_hybridg150_4x4_automatic_pl_20260901",
+        "amount": 119900,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_extreme_hybridg150_4x4_automatic",
+      "master_price_row": {
+        "id": 168,
+        "code": "duster_iii_extreme_hybridg150_4x4_automatic_pl_20260901",
+        "amount": 125900,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Duster",
+      "configuration_code": "duster_iii_journey_hybridg150_4x4_automatic",
+      "master_price_row": {
+        "id": 169,
+        "code": "duster_iii_journey_hybridg150_4x4_automatic_pl_20260901",
+        "amount": 126100,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-09-01",
+      "original_source_code": "src_pl_duster_price_my26_20260901",
+      "current_source_confirmation": {
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Jogger",
+      "configuration_code": "jogger_essential_5seat_ecog120_manual",
+      "master_price_row": {
+        "id": 170,
+        "code": "jogger_essential_5seat_ecog120_manual_pl_20261001",
+        "amount": 77900,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-10-01",
+      "original_source_code": "src_pl_jogger_price_my26_20261001",
+      "current_source_confirmation": {
+        "source_code": "src_pl_jogger_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Jogger",
+      "configuration_code": "jogger_expression_5seat_ecog120_manual",
+      "master_price_row": {
+        "id": 171,
+        "code": "jogger_expression_5seat_ecog120_manual_pl_20261001",
+        "amount": 82050,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-10-01",
+      "original_source_code": "src_pl_jogger_price_my26_20261001",
+      "current_source_confirmation": {
+        "source_code": "src_pl_jogger_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Jogger",
+      "configuration_code": "jogger_extreme_5seat_ecog120_manual",
+      "master_price_row": {
+        "id": 172,
+        "code": "jogger_extreme_5seat_ecog120_manual_pl_20261001",
+        "amount": 89900,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-10-01",
+      "original_source_code": "src_pl_jogger_price_my26_20261001",
+      "current_source_confirmation": {
+        "source_code": "src_pl_jogger_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Jogger",
+      "configuration_code": "jogger_extreme_5seat_ecog120_automatic",
+      "master_price_row": {
+        "id": 173,
+        "code": "jogger_extreme_5seat_ecog120_automatic_pl_20261001",
+        "amount": 96800,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-10-01",
+      "original_source_code": "src_pl_jogger_price_my26_20261001",
+      "current_source_confirmation": {
+        "source_code": "src_pl_jogger_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Jogger",
+      "configuration_code": "jogger_expression_5seat_hybrid155_automatic",
+      "master_price_row": {
+        "id": 174,
+        "code": "jogger_expression_5seat_hybrid155_automatic_pl_20261001",
+        "amount": 103550,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-10-01",
+      "original_source_code": "src_pl_jogger_price_my26_20261001",
+      "current_source_confirmation": {
+        "source_code": "src_pl_jogger_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Jogger",
+      "configuration_code": "jogger_extreme_5seat_hybrid155_automatic",
+      "master_price_row": {
+        "id": 175,
+        "code": "jogger_extreme_5seat_hybrid155_automatic_pl_20261001",
+        "amount": 111400,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-10-01",
+      "original_source_code": "src_pl_jogger_price_my26_20261001",
+      "current_source_confirmation": {
+        "source_code": "src_pl_jogger_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Jogger",
+      "configuration_code": "jogger_expression_7seat_ecog120_manual",
+      "master_price_row": {
+        "id": 177,
+        "code": "jogger_expression_7seat_ecog120_manual_pl_20261001",
+        "amount": 86550,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-10-01",
+      "original_source_code": "src_pl_jogger_price_my26_20261001",
+      "current_source_confirmation": {
+        "source_code": "src_pl_jogger_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Jogger",
+      "configuration_code": "jogger_extreme_7seat_ecog120_manual",
+      "master_price_row": {
+        "id": 178,
+        "code": "jogger_extreme_7seat_ecog120_manual_pl_20261001",
+        "amount": 94400,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-10-01",
+      "original_source_code": "src_pl_jogger_price_my26_20261001",
+      "current_source_confirmation": {
+        "source_code": "src_pl_jogger_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Jogger",
+      "configuration_code": "jogger_extreme_7seat_ecog120_automatic",
+      "master_price_row": {
+        "id": 179,
+        "code": "jogger_extreme_7seat_ecog120_automatic_pl_20261001",
+        "amount": 101300,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-10-01",
+      "original_source_code": "src_pl_jogger_price_my26_20261001",
+      "current_source_confirmation": {
+        "source_code": "src_pl_jogger_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Jogger",
+      "configuration_code": "jogger_expression_7seat_hybrid155_automatic",
+      "master_price_row": {
+        "id": 180,
+        "code": "jogger_expression_7seat_hybrid155_automatic_pl_20261001",
+        "amount": 108050,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-10-01",
+      "original_source_code": "src_pl_jogger_price_my26_20261001",
+      "current_source_confirmation": {
+        "source_code": "src_pl_jogger_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    },
+    {
+      "model": "Jogger",
+      "configuration_code": "jogger_extreme_7seat_hybrid155_automatic",
+      "master_price_row": {
+        "id": 181,
+        "code": "jogger_extreme_7seat_hybrid155_automatic_pl_20261001",
+        "amount": 115900,
+        "currency": "PLN",
+        "price_type": "catalog_gross"
+      },
+      "original_price_effective_date": "2026-10-01",
+      "original_source_code": "src_pl_jogger_price_my26_20261001",
+      "current_source_confirmation": {
+        "source_code": "src_pl_jogger_price_my26_20261102",
+        "source_date": "2026-11-02",
+        "printed_page": 1,
+        "confirmed_on": "2026-12-16"
+      },
+      "reconciliation": {
+        "result": "exact_amount_match",
+        "master_row_reused": true,
+        "new_master_price_row": false
+      }
+    }
+  ]
+}

@@ -320,3 +320,8 @@ Previously recorded Striker references for pages 4–7 and Bigster page 6 remain
 - Page 8: legal/commercial terms, financing/rental, warranty and offer conditions. The explicit offer-status date is 02.11.2026. These terms are outside vehicle-configuration master scope.
 - Durable receipt: `data/reporting/striker_my26_pages_2_8_existing_text_artifact_review_20261216_001.json`. Page text and render hashes are preserved there. Striker page-specific evidence now covers all eight pages through existing imports/reviews plus this receipt; no PDF extraction/rerendering was repeated.
 - Result: zero new observations, availability rows, import specifications, source registry changes or master-data mutations. Striker's six previously identified semantic deferrals remain unchanged.
+
+
+## Current-source catalogue price confirmations — 2026-12-16
+
+A row-level confirmation receipt, `data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json`, records 27 exact matches between current 2026-11-02 official cenniks and existing catalogue-price master rows: 16 Duster and 11 Jogger. All amounts match. Existing `price_date` and `source_code` values are intentionally preserved: Duster prices remain effective from 2026-09-01 and Jogger prices from 2026-10-01. The current source edition date (2026-11-02) and the check date (2026-12-16) are separate confirmation metadata. No duplicate price rows or master-data mutations were made.
