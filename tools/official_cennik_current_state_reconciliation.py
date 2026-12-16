@@ -68,6 +68,7 @@ PAGE_EVIDENCE: dict[str, dict[int, tuple[str, tuple[str, ...]]]] = {
         6: ("technical_table_reconciled_with_dated_voltage_import", (
             "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json",
             "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.json",
+            "data/reporting/bigster_my26_20261102_hybrid155_voltage_impact_revalidation_20261216_001.json",
         )),
         7: ("dimensions_reviewed_semantic_mapping_deferred", ("data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json",)),
         8: ("legal_commercial_context_reviewed_no_master_import", ("data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json",)),
@@ -144,6 +145,20 @@ def _blob_sha(path: Path) -> str:
     ).hexdigest()
 
 
+def _evidence_fingerprints(root: Path, report_paths: tuple[str, ...]) -> list[dict[str, str]]:
+    """Bind each page disposition to the exact retained report bytes."""
+    fingerprints = []
+    for relative in report_paths:
+        path = root / relative
+        if path.is_file():
+            fingerprints.append({
+                "path": relative,
+                "sha256": _sha256(path),
+                "git_blob_sha": _blob_sha(path),
+            })
+    return fingerprints
+
+
 def _pdf_page_count(path: Path) -> int:
     for module_name in ("pypdf", "PyPDF2"):
         try:
@@ -200,6 +215,7 @@ def validate_page_evidence(root: Path, manifest: dict[str, Any]) -> dict[str, An
                 "page": page,
                 "disposition": disposition,
                 "evidence_reports": list(report_paths),
+                "evidence_report_fingerprints": _evidence_fingerprints(root, report_paths),
                 "evidence_files_present": not missing_reports,
             })
         results.append({

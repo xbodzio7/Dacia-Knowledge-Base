@@ -12,6 +12,7 @@ from official_cennik_current_state_reconciliation import (  # noqa: E402
     EXPECTED_PAGE_COUNTS,
     NAMED_DEFERRALS,
     PAGE_EVIDENCE,
+    _evidence_fingerprints,
 )
 
 
@@ -44,6 +45,15 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
                     self.assertTrue(report_paths)
                     for report_path in report_paths:
                         self.assertTrue((ROOT / report_path).is_file(), report_path)
+        bigster_code = "src_pl_bigster_price_my26_20261102"
+        revalidation = "data/reporting/bigster_my26_20261102_hybrid155_voltage_impact_revalidation_20261216_001.json"
+        self.assertIn(revalidation, PAGE_EVIDENCE[bigster_code][6][1])
+        fingerprints = _evidence_fingerprints(ROOT, PAGE_EVIDENCE[bigster_code][6][1])
+        self.assertEqual({item["path"] for item in fingerprints}, set(PAGE_EVIDENCE[bigster_code][6][1]))
+        for item in fingerprints:
+            self.assertEqual(len(item["sha256"]), 64)
+            self.assertEqual(len(item["git_blob_sha"]), 40)
+
 
     def test_semantic_deferrals_are_explicit_and_non_blocking(self) -> None:
         self.assertTrue(NAMED_DEFERRALS)
