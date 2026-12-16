@@ -4,8 +4,8 @@
 
 - Package: `latest_official_cennik_current_state_reconciliation_20261215_001`
 - Change: read-only page-evidence reconciliation runner and Autonomous Engine allowlist integration.
-- Base SHA: `fd3b93f387808f258a3fd942cb08752ac1eed5a3`
-- Branch: `feature/six-family-cennik-page-evidence-runner-20261216`
+- Base SHA: `ddeee76c7f6a90f713d74ff62b30dc84db96d3b9`
+- Branch: `audit/cennik-evidence-fingerprint-provenance-20261216`
 - Master-data mutation: none.
 
 ## Change inventory
