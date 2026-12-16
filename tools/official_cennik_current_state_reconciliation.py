@@ -25,7 +25,7 @@ from official_cennik_current_source_preflight import validate as validate_source
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path("data/source_intake/official_cennik_source_priority_20261215.json")
-MASTER_INPUTS = (
+EXPECTED_PAGE_COUNTS = {\n    "src_pl_sandero_stepway_price_my26_20261102": 9,\n    "src_pl_duster_price_my26_20261102": 10,\n    "src_pl_jogger_price_my26_20261102": 9,\n    "src_pl_bigster_price_my26_20261102": 8,\n    "src_pl_spring_price_my26_20260206": 7,\n    "src_pl_striker_price_my26_20261102": 8,\n}\n\nMASTER_INPUTS = (
     "data/master/sources.csv",
     "data/master/source_configurations.csv",
     "data/master/configurations.csv",
@@ -142,7 +142,7 @@ def validate_page_evidence(root: Path, manifest: dict[str, Any]) -> dict[str, An
     for source in manifest.get("current_sources", []):
         code = source.get("source_code")
         path_value = source.get("repository_path")
-        expected_pages = source.get("page_count")
+        expected_pages = EXPECTED_PAGE_COUNTS.get(str(code))
         source_path = root / str(path_value)
         page_map = PAGE_EVIDENCE.get(str(code), {})
         if not source_path.is_file():
