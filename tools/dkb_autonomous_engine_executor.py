@@ -140,7 +140,7 @@ def run(state_path: Path, root: Path) -> dict[str, Any]:
             ("success" if completed.returncode == 0 else "failed")
         ),
         "package_id": package_id,
-        "executor": "official-cennik-current-master-contract-audit" if is_preflight else "pdf-source-documentary-evidence-ledger",
+        "executor": "official-cennik-current-state-reconciliation" if is_preflight else "pdf-source-documentary-evidence-ledger",
         "exit_code": completed.returncode,
         "stdout": completed.stdout[-4000:],
         "stderr": completed.stderr[-4000:],
