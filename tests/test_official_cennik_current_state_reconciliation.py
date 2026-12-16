@@ -63,15 +63,21 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
             any(item["model"] == "Bigster" and item.get("page") == 7 for item in NAMED_DEFERRALS)
         )
         comparison = compare_retained_catalogue_prices(ROOT)
-        self.assertEqual(comparison["facts_compared"], 27)
-        self.assertEqual(comparison["disposition_counts"], {"already_correct": 27})
+        self.assertEqual(comparison["facts_compared"], 73)
+        self.assertEqual(comparison["disposition_counts"], {"already_correct": 73})
         self.assertEqual(comparison["master_mutations"], 0)
         self.assertEqual(comparison["pdf_operations"], 0)
         spring = [item for item in comparison["dispositions"] if item["model"] == "Spring"]
         self.assertEqual(len(spring), 3)
         self.assertTrue(all(item["prior_disposition_is_stale"] for item in spring))
-        self.assertEqual(len(comparison["not_machine_comparable_models"]), 3)
+        self.assertEqual(len(comparison["not_machine_comparable_models"]), 0)
         self.assertIn("Bigster", comparison["machine_comparable_models"])
+        self.assertIn("Sandero / Sandero Stepway", comparison["machine_comparable_models"])
+        self.assertIn("Duster", comparison["machine_comparable_models"])
+        self.assertIn("Jogger", comparison["machine_comparable_models"])
+        unchanged = [item for item in comparison["dispositions"] if item["model"] in ("Duster", "Jogger")]
+        self.assertEqual(len(unchanged), 27)
+        self.assertTrue(all(item.get("source_confirmation_date") == "2026-11-02" for item in unchanged))
 
 
 if __name__ == "__main__":
