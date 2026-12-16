@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "report_id": "bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001",
+  "generated_on": "2026-12-16",
+  "kind": "official_cennik_remaining_page_evidence_review",
+  "status": "reviewed_with_named_semantic_deferrals",
+  "source": {
+    "source_code": "src_pl_bigster_price_my26_20261102",
+    "title": "DACIA BIGSTER cennik MY26",
+    "market": "PL",
+    "document_date": "2026-11-02",
+    "effective_from": "2026-11-02",
+    "repository_path": "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
+    "sha256": "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b",
+    "page_count": 8
+  },
+  "evidence": {
+    "repository_commit": "db959b57363926a98be7f3c059eb739e70acc03d",
+    "workflow_runs": [
+      {
+        "run_id": 49792839577,
+        "workflow": "Reusable PDF source analysis",
+        "run_number": 548,
+        "conclusion": "success",
+        "artifact_id": 16997285881,
+        "artifact_name": "dkb-pdf-analysis-49792839577",
+        "artifact_sha256": "8a04b831493d86e1c1031f44cc53801b5a02c7c4e91c6609937f6983664775e8",
+        "pages": [
+          2,
+          3
+        ]
+      },
+      {
+        "run_id": 49792843906,
+        "workflow": "Reusable PDF source analysis",
+        "run_number": 549,
+        "conclusion": "success",
+        "artifact_id": 16997030757,
+        "artifact_name": "dkb-pdf-analysis-49792843906",
+        "artifact_sha256": "727a530c8de3b9eb5a5d869315bac333950d9a9e196f8b8b06be9abd9acd1902",
+        "pages": [
+          7,
+          8
+        ]
+      }
+    ],
+    "rendered_page_images": [
+      {
+        "page": 2,
+        "sha256": "12cc3c5ff4d79138072b726622e39578451bf01ca2a9018031c11bf24e2b81f2",
+        "origin": "artifact 16997285881"
+      },
+      {
+        "page": 3,
+        "sha256": "fca9fad53545563510a83fc3fb0ede08a2a105ed7b054661a9ee50fc5a7c4bc2",
+        "origin": "artifact 16997285881"
+      },
+      {
+        "page": 7,
+        "sha256": "ae4832c9e30dfa45cb8b8b917bec1a5e601bce34348fd95f2beff98c241b329b",
+        "origin": "artifact 16997030757"
+      },
+      {
+        "page": 8,
+        "sha256": "23c9a7d9764d5c6ae47cc5d73c63958007149f9e060ee9467c2dda995229dbe5",
+        "origin": "artifact 16997030757"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": 2,
+      "disposition": "reviewed_marketing_context_no_master_import",
+      "findings": [
+        "Digital instrument cluster is stated as 10-inch; central portrait touchscreen as 10.1-inch.",
+        "Wireless smartphone charging is described.",
+        "Driver seat electric adjustment is described; front seats have manually adjustable lumbar support.",
+        "Journey and Extreme with Hybrid 155 are described as having a centre console with cupholders and a cooled storage compartment.",
+        "Boot capacity is stated as up to 702 litres (667 dm3 VDA); powered tailgate operation is described.",
+        "Panoramic glass roof, five-seat cabin and 40/20/40 rear bench folding are described."
+      ],
+      "boundary": "Marketing narrative does not independently establish exact configuration applicability or replace detailed equipment matrices and technical tables. No scalar, range, availability or commercial master rows are imported from this page."
+    },
+    {
+      "page": 3,
+      "disposition": "reviewed_trim_summary_non_authoritative_no_master_import",
+      "findings": [
+        "Page summarizes Essential, Expression, Extreme and Journey equipment.",
+        "Essential summary includes core safety systems, manual air conditioning, Media Display, 7-inch driver display, rear camera/sensors and 17-inch alloy wheels.",
+        "Expression adds dual-zone automatic climate control, automatic wipers, shark-fin antenna, driver-seat lumbar adjustment, passenger-seat height adjustment, electrically folding mirrors, electric parking brake and 40/20/40 rear bench.",
+        "Extreme summary adds panoramic roof, dark rear windows, modular roof bars, automatic high beam, keyless entry, Media Nav Live and a boot organizer.",
+        "Journey summary includes dark rear windows, powered tailgate, keyless entry, 10-inch driver display, automatic high beam, Media Nav Live, wireless charging and 18-inch alloy wheels."
+      ],
+      "boundary": "The page is a marketing summary. Exact availability, package conditions and configuration scope remain governed by the detailed pages 4-5 matrix and existing source-specific imports. No duplicate equipment or package rows are created."
+    },
+    {
+      "page": 7,
+      "disposition": "visually_reviewed_dimensions_candidates_semantic_mapping_deferred",
+      "findings": {
+        "overall_length_mm": 4570,
+        "width_without_mirrors_mm": 1812,
+        "width_with_mirrors_mm": 2069,
+        "front_track_mm": 1573,
+        "rear_track_mm": 1547,
+        "front_overhang_mm": 854,
+        "rear_overhang_mm_candidates": [
+          1015,
+          1012
+        ],
+        "wheelbase_mm_candidates": [
+          2702,
+          2704
+        ],
+        "ground_clearance_mm_candidates": [
+          220,
+          219
+        ],
+        "height_mm_candidates": [
+          1711,
+          1706
+        ],
+        "interior_transverse_dimensions_mm": [
+          1443,
+          1432
+        ],
+        "seatback_angles_degrees": [
+          14,
+          14
+        ],
+        "seat_height_annotations_mm": [
+          931,
+          935
+        ]
+      },
+      "boundary": "The printed footnote identifies paired values with *4x2/4x4, but the exact pairing/order for each paired dimension is not safely established from the diagram alone. Values remain source-derived candidates and are not mapped to canonical attributes or imported. Reuse the earlier October technical-page review and existing master facts; do not repeat extraction or invent a drivetrain mapping."
+    },
+    {
+      "page": 8,
+      "disposition": "reviewed_legal_commercial_context_no_master_import",
+      "findings": [
+        "Page states the offer is informational/marketing and limited by promotion terms.",
+        "Contains finance and leasing examples for Essential mild hybrid-G 140 and related terms.",
+        "Contains Dacia Zen warranty conditions.",
+        "Offer state date is 2026-11-02; details available in Dacia showrooms.",
+        "Includes general price-validity, VAT and sales-terms disclaimers."
+      ],
+      "boundary": "Finance, leasing, warranty and legal conditions are not vehicle configuration facts and are excluded from the configuration master."
+    }
+  ],
+  "overall_result": {
+    "pages_reviewed": [
+      2,
+      3,
+      7,
+      8
+    ],
+    "pages_with_importable_master_gaps": 0,
+    "master_data_mutations": 0,
+    "duplicate_imports": 0,
+    "current_cennik_page_evidence_coverage": "all 8 pages now have page-specific evidence when combined with prior reconciliations",
+    "remaining_named_deferral": "Page 7 paired 4x2/4x4 dimension mapping and semantic crosswalk; do not block current-cennik residual reconciliation on unresolved diagram semantics."
+  },
+  "policy": {
+    "no_repeat_extraction": true,
+    "source_first": true,
+    "marketing_summary_not_authoritative_for_exact_fitment": true,
+    "unknown_not_unavailable": true,
+    "historical_observations_preserved": true
+  }
+}
