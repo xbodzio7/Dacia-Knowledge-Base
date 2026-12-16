@@ -129,6 +129,13 @@ jobs:
       - name: Install and verify pinned PDF tools
         run: |
           set -euo pipefail
+          # Hosted runners may expose a Microsoft package feed that returns 403.
+          # PDF analysis needs only Ubuntu packages, so disable that external feed for this job.
+          for source in /etc/apt/sources.list.d/*; do
+            if [ -f "$source" ] && grep -q "packages.microsoft.com" "$source"; then
+              sudo mv "$source" "$source.disabled"
+            fi
+          done
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends \
             poppler-utils tesseract-ocr=5.3.4-1build5 \
@@ -221,11 +228,11 @@ jobs:
           REFRESH_REASON: ${{ inputs.refresh_reason }}
         run: |
           set -euo pipefail
-          python tools/pdf_extraction_reuse_guard.py \\
-            --ledger data/reporting/official_dacia_pdf_candidate_ledger.json \\
-            --source-sha256 "$EXPECTED_SHA256" \\
-            --start-page "$START_PAGE" \\
-            --end-page "$END_PAGE" \\
+          python tools/pdf_extraction_reuse_guard.py \
+            --ledger data/reporting/official_dacia_pdf_candidate_ledger.json \
+            --source-sha256 "$EXPECTED_SHA256" \
+            --start-page "$START_PAGE" \
+            --end-page "$END_PAGE" \
             --refresh-reason "$REFRESH_REASON"
 
       - name: Extract text, render images and OCR each page independently
