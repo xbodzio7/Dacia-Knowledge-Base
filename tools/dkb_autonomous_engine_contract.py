@@ -110,7 +110,7 @@ def _check_executor_contract() -> None:
         },
     }
     preflight = preflight_spec(queued_cennik)
-    assert preflight == ("official_cennik_current_master_contract_audit.py",)
+    assert preflight == ("official_cennik_current_state_reconciliation.py", "--json")
     assert preflight_spec({
         "status": "queued_for_activation",
         "package": {"id": "unregistered-package", "kind": "source_cennik_reconciliation"},
