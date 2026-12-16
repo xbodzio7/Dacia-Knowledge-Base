@@ -124,10 +124,11 @@
         "Recovered and visually reviewed Bigster MY26 2026-11-02 pages 2, 3, 7 and 8 from successful existing PDF-analysis artifacts (runs 49792839577 and 49792843906); persisted page-specific dispositions and artifact/image hashes in data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json. No re-extraction, duplicate import or master-data mutation."
       ],
       "outstanding_steps": [
-        "Refresh six-family cennik source-to-master residual coverage against current main, reusing all accepted page evidence/imports and the December 16 price confirmations; classify only exact remaining current-source gaps.",
-        "Import only independently verified current-source gaps and preserve named semantic/source conflicts as non-blocking deferrals where appropriate."
+        "Implement a reproducible, read-only six-family current-cennik reconciliation runner that independently validates source archive identity/page counts, consumes existing page evidence and import specifications, compares current-source cells with current main master records, and emits explicit per-model/per-page dispositions with input provenance.",
+        "Run focused tests and the runner on current main; inspect exact residuals and preserve ambiguous applicability/source conflicts as named deferrals.",
+        "Only after the report independently proves exact missing current-source facts, prepare narrowly scoped imports; otherwise close the current-cennik package as a verified no-op with a refreshed report."
       ],
-      "next_action": "Complete the remaining evidence-location and page-specific disposition for Bigster MY26 2026-11-02 pages 2, 3, 7 and 8; then refresh six-family current-cennik residual coverage."
+      "next_action": "Refresh the six-family current-official-cennik source-to-master residual assessment against current main. Reuse the completed Bigster page 2/3/7/8 evidence receipt, Striker pages 2/8 retained-artifact review, the six importer contract audit, and the 27 Duster/Jogger price confirmations. Do not repeat PDF extraction/rendering or duplicate imports. The existing read-only contract audit is not a full printed-cell reconciliation; build and validate the missing reconciliation runner/report before considering any master-data writes. Keep page-7 Bigster dimension pairing and all other named semantic/source conflicts deferred."
     }
   },
   "autonomy": {
