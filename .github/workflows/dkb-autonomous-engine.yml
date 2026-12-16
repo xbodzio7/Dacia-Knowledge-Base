@@ -138,6 +138,49 @@ jobs:
             await github.rest.actions.createWorkflowDispatch({ owner, repo, workflow_id: workflowId, ref: "main", inputs: { package_id: "sandero_brochure_residual_pages_8_10_20261214_001" } });
             await core.summary.addRaw(`Dispatched fixed residual render for physical pages 8-10 from main SHA ${context.sha}; no OCR or text extraction.`).write();
 
+      - name: Dispatch the fixed Bigster cennik pages 2, 3, 7 and 8 analysis when eligible
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            if (context.ref !== "refs/heads/main") throw new Error("Bigster PDF analysis dispatch requires trusted main.");
+            const fs = require("node:fs");
+            const sourcePath = "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf";
+            const expectedSha = "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b";
+            const receiptPath = "data/source_intake/bigster_my26_20261102_pages_2_3_7_8_operation_receipt.json";
+            if (fs.existsSync(receiptPath)) {
+              core.info("Bigster pages 2,3,7,8 already have a durable page-operation receipt; no extraction.");
+              return;
+            }
+            if (!fs.existsSync(sourcePath)) throw new Error("Archived Bigster PDF is missing from trusted main.");
+            const { owner, repo } = context.repo;
+            const workflowId = "reusable-pdf-source-analysis.yml";
+            const { data } = await github.rest.actions.listWorkflowRuns({
+              owner, repo, workflow_id: workflowId, branch: "main",
+              event: "workflow_dispatch", per_page: 100
+            });
+            const priorForThisMain = (data.workflow_runs || []).filter(run => run.head_sha === context.sha);
+            if (priorForThisMain.length) {
+              const latest = priorForThisMain[0];
+              core.info(`A PDF-analysis run #${latest.id} already exists for this exact main SHA; no duplicate dispatch.`);
+              await core.summary.addRaw(`Bigster targeted analysis is idempotently held: PDF-analysis run [#${latest.id}](${latest.html_url}) already exists for main SHA ${context.sha}. Recover its artifact and write the durable receipt before any retry.`).write();
+              return;
+            }
+            const shared = {
+              source_path: sourcePath,
+              expected_sha256: expectedSha,
+              refresh_reason: "Prior run #43695500250 completed but its analysis artifact expired; targeted recovery of missing page outputs only. Pages 4-6 are deliberately excluded because they already have usable evidence."
+            };
+            for (const [startPage, endPage] of [[2, 3], [7, 8]]) {
+              await github.rest.actions.createWorkflowDispatch({
+                owner, repo, workflow_id: workflowId, ref: "main",
+                inputs: { ...shared, start_page: String(startPage), end_page: String(endPage) }
+              });
+            }
+            await core.summary.addHeading("Bigster targeted PDF analysis")
+              .addRaw(`Dispatched two bounded jobs for exact archived source \`${sourcePath}\` (SHA-256 \`${expectedSha}\`): pages 2-3 and 7-8. Existing pages 4-6 are excluded from extraction. The analysis artifacts are retained for 90 days; recover and persist page hashes/text plus run identifiers before any later rerun. Dispatch initiated from main SHA \`${context.sha}\`.`)
+              .write();
+
       - name: Discover open same-repository PRs and dispatch only missing gates
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
