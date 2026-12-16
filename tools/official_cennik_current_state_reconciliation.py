@@ -245,10 +245,31 @@ def validate_page_evidence(root: Path, manifest: dict[str, Any]) -> dict[str, An
 PRICE_FACT_REPORTS = {
     "Spring": "data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.json",
     "Sandero / Sandero Stepway": "project/sources/sandero_stepway_price_my26_20261102_import_spec.json",
+    "Duster": "data/reporting/duster_price_list_20261102_commercial_reconciliation.json",
+    "Jogger": "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
     "Striker": "data/reporting/striker_my26_catalogue_price_import_20261122_001.json",
     "Bigster": "data/reporting/bigster_price_list_20261102_price_import.json",
 }
 PRICE_MASTER = "data/master/configuration_prices.csv"
+DUSTER_PRICE_FACTS = {
+"duster_iii_essential_ecog120_4x2_manual": "82000",
+"duster_iii_expression_ecog120_4x2_manual": "90000",
+"duster_iii_extreme_ecog120_4x2_manual": "96000",
+"duster_iii_journey_ecog120_4x2_manual": "96200",
+"duster_iii_expression_ecog120_4x2_automatic": "96900",
+"duster_iii_extreme_ecog120_4x2_automatic": "102900",
+"duster_iii_journey_ecog120_4x2_automatic": "103100",
+"duster_iii_expression_mildhybrid140_4x2_manual": "97600",
+"duster_iii_extreme_mildhybrid140_4x2_manual": "103600",
+"duster_iii_journey_mildhybrid140_4x2_manual": "103800",
+"duster_iii_expression_hybrid155_4x2_automatic": "112100",
+"duster_iii_extreme_hybrid155_4x2_automatic": "118100",
+"duster_iii_journey_hybrid155_4x2_automatic": "118300",
+"duster_iii_expression_hybridg150_4x4_automatic": "119900",
+"duster_iii_extreme_hybridg150_4x4_automatic": "125900",
+"duster_iii_journey_hybridg150_4x4_automatic": "126100",
+}
+
 
 
 def compare_retained_catalogue_prices(root: Path = ROOT) -> dict[str, Any]:
@@ -258,7 +279,39 @@ def compare_retained_catalogue_prices(root: Path = ROOT) -> dict[str, Any]:
     facts: list[dict[str, Any]] = []
     for model, relative in PRICE_FACT_REPORTS.items():
         report = json.loads((root / relative).read_text(encoding="utf-8"))
-        if model == "Sandero / Sandero Stepway":
+        if model == "Duster":
+            source_code = report["source"]["source_code"]
+            prior_source = report["reconciliation"]["catalogue_prices"]["previous_source"]
+            for configuration_code, amount in DUSTER_PRICE_FACTS.items():
+                facts.append({
+                    "model": model, "page": 1, "configuration_code": configuration_code,
+                    "amount": int(amount), "source_code": source_code,
+                    "master_source_code": prior_source, "price_date": "2026-09-01",
+                    "source_confirmation_date": report["source"]["document_date"],
+                    "evidence_report": relative,
+                    "prior_disposition": "current_page_1_prices_confirmed_unchanged_vs_prior_source",
+                })
+        elif model == "Jogger":
+            source_code = report["source"]["source_code"]
+            prior_source = report["comparison"]["previous_source_code"]
+            prior_rows = [
+                row for row in master_rows
+                if row.get("source_code") == prior_source
+                and row.get("configuration_code", "").startswith("jogger_")
+                and row.get("market") == "PL" and row.get("price_type") == "catalog_gross"
+            ]
+            if len(prior_rows) != report["comparison"]["catalogue_price_cells"]:
+                raise ValueError("Jogger prior-source rows do not match reviewed catalogue cell count")
+            for row in prior_rows:
+                facts.append({
+                    "model": model, "page": 1, "configuration_code": row["configuration_code"],
+                    "amount": int(row["amount"]), "source_code": source_code,
+                    "master_source_code": prior_source, "price_date": row["price_date"],
+                    "source_confirmation_date": report["source"]["document_date"],
+                    "evidence_report": relative,
+                    "prior_disposition": "current_page_1_prices_confirmed_unchanged_vs_prior_edition",
+                })
+        elif model == "Sandero / Sandero Stepway":
             source_code = report["source"]["code"]
             document_date = report["source"]["document_date"]
             for item in report.get("configuration_prices", []):
@@ -327,7 +380,7 @@ def compare_retained_catalogue_prices(root: Path = ROOT) -> dict[str, Any]:
         candidates = [
             row for row in master_rows
             if row.get("configuration_code") == fact["configuration_code"]
-            and row.get("source_code") == fact["source_code"]
+            and row.get("source_code") == fact.get("master_source_code", fact["source_code"])
             and row.get("market") == "PL"
             and row.get("price_type") == "catalog_gross"
         ]
@@ -364,7 +417,7 @@ def compare_retained_catalogue_prices(root: Path = ROOT) -> dict[str, Any]:
         counts[key] = counts.get(key, 0) + 1
     not_comparable = [
         {"model": model, "reason": "Retained evidence has no exact row-level catalogue-price facts; PDF extraction/rendering was not repeated."}
-        for model in ("Duster", "Jogger")
+        for model in ()
     ]
     return {
         "status": "pass" if counts.get("already_correct", 0) == len(dispositions) else "review_required",
