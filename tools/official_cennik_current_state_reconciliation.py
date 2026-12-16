@@ -141,7 +141,7 @@ def _sha256(path: Path) -> str:
 def _blob_sha(path: Path) -> str:
     data = path.read_bytes()
     return hashlib.sha1(
-        b"blob " + str(len(data)).encode("ascii") + b"\\0" + data
+        b"blob " + str(len(data)).encode("ascii") + bytes([0]) + data
     ).hexdigest()
 
 
