@@ -28,6 +28,8 @@ EXECUTOR_REGISTRY: dict[str, tuple[str, ...]] = {
     ),
 }
 
+# The cennik evidence runner delegates its six importer-contract checks to
+# official_cennik_current_master_contract_audit.py; keep that dependency explicit.
 # A planned package may run only this fixed, read-only prerequisite check.
 # It does not activate or execute the package's reconciliation/import work.
 PREFLIGHT_REGISTRY: dict[str, tuple[str, ...]] = {
