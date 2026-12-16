@@ -105,7 +105,7 @@
     },
     "progress": {
       "updated_on": "2026-12-16",
-      "status": "planned",
+      "status": "in_progress",
       "completed_steps": [
         "Latest source edition identified for each of the six model families.",
         "Current and historical temporal roles recorded in a machine-readable manifest.",
@@ -120,11 +120,12 @@
         "PR #1110 merged as main SHA 0e9a0f61d0eafcdda0c8b635cad88795d977deb5; post-merge AE run 49676503028 and Repository Baselines run 49676503045 completed SUCCESS on that exact SHA; Quality run 49676503009 was still in progress at checkpoint update.",
         "Targeted documentary-ledger reconciliation recovered Bigster current-source pages 4–5 import references and Striker page 3 equipment-import reference from existing artifacts; no PDF processing or master-data mutation.",
         "Completed Striker MY26 current-source pages 2 and 8 by reusing and independently verifying retained source-text artifact #14963738199; all eight pages now have page-specific evidence. No re-extraction, rerendering or master-data mutation.",
-        "Verified and durably recorded 27 unchanged catalogue prices against current 2026-11-02 Duster/Jogger cenniks: 16 Duster and 11 Jogger rows reused; original effective dates preserved; no master rows changed (report dacia_my26_reused_catalogue_price_confirmations_20261216)."
+        "Verified and durably recorded 27 unchanged catalogue prices against current 2026-11-02 Duster/Jogger cenniks: 16 Duster and 11 Jogger rows reused; original effective dates preserved; no master rows changed (report dacia_my26_reused_catalogue_price_confirmations_20261216).",
+        "Recovered and visually reviewed Bigster MY26 2026-11-02 pages 2, 3, 7 and 8 from successful existing PDF-analysis artifacts (runs 49792839577 and 49792843906); persisted page-specific dispositions and artifact/image hashes in data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json. No re-extraction, duplicate import or master-data mutation."
       ],
       "outstanding_steps": [
-        "Complete evidence-location and page-specific disposition for Bigster MY26 2026-11-02 pages 2, 3, 7 and 8, reusing existing artifacts and reviewing only pages without valid evidence.",
-        "Refresh six-family cennik source-to-master residual coverage only after remaining page dispositions and named semantic deferrals are recorded; import only exact verified current-source gaps."
+        "Refresh six-family cennik source-to-master residual coverage against current main, reusing all accepted page evidence/imports and the December 16 price confirmations; classify only exact remaining current-source gaps.",
+        "Import only independently verified current-source gaps and preserve named semantic/source conflicts as non-blocking deferrals where appropriate."
       ],
       "next_action": "Complete the remaining evidence-location and page-specific disposition for Bigster MY26 2026-11-02 pages 2, 3, 7 and 8; then refresh six-family current-cennik residual coverage."
     }
@@ -195,7 +196,7 @@
     "result": "in_progress",
     "current_main_reconciliation": "PR #1109 merged as main SHA 557fdccbfa35dc1ccf1de0abba3d204d0cea8617. All six required PR checks passed on exact head 140fac5168afa22f6d0a0ff6ee4f66a24f465ee6. Post-merge AE run 49673738840 and Repository Baselines run 49673738936 completed SUCCESS; Quality run 49673739197 was in progress at checkpoint capture.",
     "next_package_selection": "latest_official_cennik_current_state_reconciliation_20261215_001",
-    "rationale": "User priority changed from brochure-first to current-cennik-first. The source temporal-role manifest identifies six current sources and 21 historical cennik records; historical archive gaps are non-blocking."
+    "rationale": "All remaining Bigster current-cennik pages now have page-specific evidence; proceed to current-main six-family residual reconciliation. Page-7 paired dimension semantics remain deferred and non-blocking."
   },
   "next_package_selection": "Current official Polish cenniks for all six Dacia model families selected ahead of historical cennik defects and the Duster Mini brochure backlog, per explicit Project Owner instruction on 2026-12-15.",
   "rationale": "The Project Owner clarified that current latest cennik data is the highest priority and older editions are historical context only. The Duster 2026-10-01 missing SHA is non-blocking because the 2026-11-02 Duster cennik is archived and hash-verified. A temporal-role manifest now identifies one current source per model family, explicitly marks earlier cenniks historical, and preserves existing page reviews/imports. The next package refreshes the prior six-family cennik analysis against current main and imports only exact remaining current-source gaps; Duster Mini brochure work is deferred.",
@@ -205,5 +206,5 @@
     "reason": "Project Owner priority override on 2026-12-15: current latest cenniks take precedence over historical-source cleanup and brochure backlog. The Duster 2026-10-01 missing hash is explicitly historical/non-blocking; the current Duster 2026-11-02 source is verified.",
     "decision_ref": "Project Owner instruction 2026-12-15; data/source_intake/official_cennik_source_priority_20261215.json; prior six-family report dacia_my26_cennik_residual_coverage_refresh_20261210_001."
   },
-  "next_action": "Continue targeted evidence lookup for Bigster MY26 2026-11-02 pages 2, 3, 7 and 8 and Striker pages 2 and 8; distinguish source-page references from full review/operation receipts and do not repeat existing work."
+  "next_action": "Refresh the six-family current-official-cennik source-to-master residual coverage against current main. Reuse the completed Bigster page evidence (2, 3, 7, 8), prior page reviews/imports and the 27 Duster/Jogger current-price confirmations. Do not repeat PDF extraction or block on the named Bigster page-7 4x2/4x4 dimension-pairing deferral."
 }
