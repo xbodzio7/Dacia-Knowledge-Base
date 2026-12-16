@@ -330,7 +330,9 @@ def compare_retained_catalogue_prices(root: Path = ROOT) -> dict[str, Any]:
                     "configuration_code": item["configuration_code"],
                     "amount": int(item["amount"]),
                     "source_code": source_code,
-                    "price_date": document_date,
+                    "master_source_code": "src_pl_sandero_stepway_price_my26_20260811",
+                    "price_date": "2026-08-11",
+                    "source_confirmation_date": document_date,
                     "evidence_report": relative,
                     "prior_disposition": "unchanged_price_confirmed_in_retained_import_spec",
                 })
