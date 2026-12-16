@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-16",
+  "updated_on": "2026-12-17",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2096,
+    "tests": 2099,
     "csv_files": 48,
     "rows": 24275,
     "configuration_values": 9034,
@@ -104,7 +104,7 @@
       ]
     },
     "progress": {
-      "updated_on": "2026-12-16",
+      "updated_on": "2026-12-17",
       "status": "in_progress",
       "completed_steps": [
         "Latest source edition identified for each of the six model families.",
@@ -121,14 +121,15 @@
         "Targeted documentary-ledger reconciliation recovered Bigster current-source pages 4–5 import references and Striker page 3 equipment-import reference from existing artifacts; no PDF processing or master-data mutation.",
         "Completed Striker MY26 current-source pages 2 and 8 by reusing and independently verifying retained source-text artifact #14963738199; all eight pages now have page-specific evidence. No re-extraction, rerendering or master-data mutation.",
         "Verified and durably recorded 27 unchanged catalogue prices against current 2026-11-02 Duster/Jogger cenniks: 16 Duster and 11 Jogger rows reused; original effective dates preserved; no master rows changed (report dacia_my26_reused_catalogue_price_confirmations_20261216).",
-        "Recovered and visually reviewed Bigster MY26 2026-11-02 pages 2, 3, 7 and 8 from successful existing PDF-analysis artifacts (runs 49792839577 and 49792843906); persisted page-specific dispositions and artifact/image hashes in data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json. No re-extraction, duplicate import or master-data mutation."
+        "Recovered and visually reviewed Bigster MY26 2026-11-02 pages 2, 3, 7 and 8 from successful existing PDF-analysis artifacts (runs 49792839577 and 49792843906); persisted page-specific dispositions and artifact/image hashes in data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json. No re-extraction, duplicate import or master-data mutation.",
+        "PR #1130 merged as main SHA ab2798d1f74faff8e242f5ddf68c704da720c7e7 after all six required checks passed; retained exact catalogue-price comparison now covers 73 facts across all six current model families, all already correct, with no master mutations or PDF operations."
       ],
       "outstanding_steps": [
-        "Implement a reproducible, read-only six-family current-cennik reconciliation runner that independently validates source archive identity/page counts, consumes existing page evidence and import specifications, compares current-source cells with current main master records, and emits explicit per-model/per-page dispositions with input provenance.",
-        "Run focused tests and the runner on current main; inspect exact residuals and preserve ambiguous applicability/source conflicts as named deferrals.",
-        "Only after the report independently proves exact missing current-source facts, prepare narrowly scoped imports; otherwise close the current-cennik package as a verified no-op with a refreshed report."
+        "Extend exact row-level source-to-master comparison beyond catalogue prices, beginning with Striker where retained current-source import facts cover equipment availability, priced options/packages, technical scalar values and bounded ranges. Compare import-spec natural keys and values against current master; do not repeat PDF extraction/rendering.",
+        "Use the Striker result to define a reusable comparison contract and then add other model families only where retained exact source facts and import specs are available. Keep source conflicts and semantic ambiguities as named deferrals.",
+        "After all six families have evidence-backed dispositions, refresh the six-family report and import only exact verified missing facts; otherwise close as a verified no-op. Do not activate the package before the full reconciliation is complete."
       ],
-      "next_action": "Refresh the six-family current-official-cennik source-to-master residual assessment against current main. Reuse the completed Bigster page 2/3/7/8 evidence receipt, Striker pages 2/8 retained-artifact review, the six importer contract audit, and the 27 Duster/Jogger price confirmations. Do not repeat PDF extraction/rendering or duplicate imports. The existing read-only contract audit is not a full printed-cell reconciliation; build and validate the missing reconciliation runner/report before considering any master-data writes. Keep page-7 Bigster dimension pairing and all other named semantic/source conflicts deferred."
+      "next_action": "Start exact non-price source-to-master comparison using retained Striker MY26 import CSV/JSON facts for pages 3–7 (682 equipment-availability rows, 121 priced option/package mappings, 423 technical scalar observations and 21 technical ranges). Compare against current master natural keys and values, fingerprint every retained input, preserve P-marker/CO2/dimension deferrals, and perform no PDF operations or master writes. Then extend the proven method to the other five model families."
     }
   },
   "autonomy": {
@@ -207,5 +208,5 @@
     "reason": "Project Owner priority override on 2026-12-15: current latest cenniks take precedence over historical-source cleanup and brochure backlog. The Duster 2026-10-01 missing hash is explicitly historical/non-blocking; the current Duster 2026-11-02 source is verified.",
     "decision_ref": "Project Owner instruction 2026-12-15; data/source_intake/official_cennik_source_priority_20261215.json; prior six-family report dacia_my26_cennik_residual_coverage_refresh_20261210_001."
   },
-  "next_action": "Refresh the six-family current-official-cennik source-to-master residual coverage against current main. Reuse the completed Bigster page evidence (2, 3, 7, 8), prior page reviews/imports and the 27 Duster/Jogger current-price confirmations. Do not repeat PDF extraction or block on the named Bigster page-7 4x2/4x4 dimension-pairing deferral."
+  "next_action": "Start exact non-price source-to-master comparison using retained Striker MY26 import CSV/JSON facts for pages 3–7 (682 equipment-availability rows, 121 priced option/package mappings, 423 technical scalar observations and 21 technical ranges). Compare against current master natural keys and values, fingerprint every retained input, preserve P-marker/CO2/dimension deferrals, and perform no PDF operations or master writes. Then extend the proven method to the other five model families."
 }
