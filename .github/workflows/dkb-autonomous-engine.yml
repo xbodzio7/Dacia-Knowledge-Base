@@ -40,6 +40,13 @@ jobs:
         with:
           python-version: "3.14"
 
+      - name: Install PDF page-count utility for cennik preflight
+        run: |
+          if ! command -v pdfinfo >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install --yes --no-install-recommends poppler-utils
+          fi
+          pdfinfo -v
       - name: Verify the engine safety contract
         run: python tools/dkb_autonomous_engine_contract.py --check
 
