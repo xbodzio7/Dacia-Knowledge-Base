@@ -149,8 +149,9 @@ jobs:
             const sourcePath = "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf";
             const expectedSha = "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b";
             const receiptPath = "data/source_intake/bigster_my26_20261102_pages_2_3_7_8_operation_receipt.json";
-            if (fs.existsSync(receiptPath)) {
-              core.info("Bigster pages 2,3,7,8 already have a durable page-operation receipt; no extraction.");
+            const evidenceReportPath = "data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json";
+            if (fs.existsSync(receiptPath) || fs.existsSync(evidenceReportPath)) {
+              core.info("Bigster pages 2,3,7,8 already have durable page-specific evidence; no extraction or rerender.");
               return;
             }
             if (!fs.existsSync(sourcePath)) throw new Error("Archived Bigster PDF is missing from trusted main.");

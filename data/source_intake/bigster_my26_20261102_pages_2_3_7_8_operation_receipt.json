@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "receipt_id": "bigster_my26_20261102_pages_2_3_7_8_operation_receipt_20261216_001",
+  "kind": "existing_pdf_analysis_evidence_reuse_receipt",
+  "status": "complete",
+  "source": {
+    "source_code": "src_pl_bigster_price_my26_20261102",
+    "repository_path": "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
+    "sha256": "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b",
+    "page_count": 8
+  },
+  "pages": [
+    2,
+    3,
+    7,
+    8
+  ],
+  "evidence_report": "data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json",
+  "evidence_runs": [
+    {
+      "run_id": 49792839577,
+      "artifact_id": 16997285881,
+      "pages": [
+        2,
+        3
+      ],
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49792843906,
+      "artifact_id": 16997030757,
+      "pages": [
+        7,
+        8
+      ],
+      "conclusion": "success"
+    }
+  ],
+  "rendered_image_hashes": {
+    "2": "12cc3c5ff4d79138072b726622e39578451bf01ca2a9018031c11bf24e2b81f2",
+    "3": "fca9fad53545563510a83fc3fb0ede08a2a105ed7b054661a9ee50fc5a7c4bc2",
+    "7": "ae4832c9e30dfa45cb8b8b917bec1a5e601bce34348fd95f2beff98c241b329b",
+    "8": "23c9a7d9764d5c6ae47cc5d73c63958007149f9e060ee9467c2dda995229dbe5"
+  },
+  "duplicate_dispatches": [
+    {
+      "run_id": 49866443097,
+      "conclusion": "success",
+      "note": "Accidentally dispatched by the autonomous engine because the durable evidence report existed but the expected operation-receipt path had not yet been populated. Output is not needed; do not re-review or re-import."
+    },
+    {
+      "run_id": 49866451218,
+      "conclusion": "success",
+      "note": "Accidentally dispatched by the autonomous engine because the durable evidence report existed but the expected operation-receipt path had not yet been populated. Output is not needed; do not re-review or re-import."
+    }
+  ],
+  "policy": {
+    "no_repeat_extraction": true,
+    "no_repeat_rendering": true,
+    "no_duplicate_import": true,
+    "reuse_existing_report": true
+  },
+  "completed_on": "2026-12-16"
+}
