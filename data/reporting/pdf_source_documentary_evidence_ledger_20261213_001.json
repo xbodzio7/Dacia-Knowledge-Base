@@ -1,7 +1,7 @@
 {
   "version": 1,
   "kind": "pdf_source_documentary_evidence_ledger",
-  "generated_on": "2026-12-14",
+  "generated_on": "2026-12-16",
   "baseline_commit": "6dde173c50af89c60c8f339d18d67bf8aeaec5b4",
   "input_audit": "data/reporting/pdf_source_page_coverage_audit_20261213.json",
   "source_registry": "data/master/sources.csv",
@@ -21,8 +21,8 @@
     "missing_source_sha256": [
       "src_pl_duster_price_my26_20261001"
     ],
-    "entries_with_source_page_references": 20,
-    "source_page_reference_records": 63,
+    "entries_with_source_page_references": 21,
+    "source_page_reference_records": 65,
     "entries_with_page_operation_receipts": 1
   },
   "sources": [
@@ -904,7 +904,8 @@
         "data/reporting/duster_my26_20261102_dimension_diagram_crosswalk_review_20261119.json",
         "data/imports/configuration_values/duster-page9-front-track-20261102.json",
         "data/imports/configuration_values/duster-page9-rear-track-20261102.json",
-        "data/imports/configuration_values/duster-page9-ground-clearance-20261102.json"
+        "data/imports/configuration_values/duster-page9-ground-clearance-20261102.json",
+        "data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json"
       ],
       "declared_reviewed_pages": [
         9
@@ -924,6 +925,15 @@
             "data/imports/configuration_values/duster-page9-ground-clearance-20261102.json"
           ],
           "notes": "The completed visual crosswalk maps the printed page-9 diagram to six exact configurations and the three fixed declarative import specs materialize 18 missing front-track, rear-track and ground-clearance observations. This is a page citation for existing imports, not a new review or operation receipt."
+        },
+        {
+          "page": 1,
+          "reference_type": "price_confirmation_page",
+          "artifacts": [
+            "data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json",
+            "data/reporting/duster_price_list_20261102_commercial_reconciliation.json"
+          ],
+          "notes": "Current 2026-11-02 page-1 catalogue prices were compared with the existing master price rows. Amounts match exactly; original price effective dates and original source provenance remain unchanged. This is a current-source confirmation, not a new import."
         }
       ]
     },
@@ -1050,7 +1060,8 @@
         "project/packages/jogger-my26-20261102-source-capture.md",
         "data/source_intake/jogger_my26_20261102_capture.json",
         "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
-        "data/source_intake/jogger_my26_20261102_page_operation_receipt.json"
+        "data/source_intake/jogger_my26_20261102_page_operation_receipt.json",
+        "data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json"
       ],
       "declared_reviewed_pages": [
         1,
@@ -1068,6 +1079,17 @@
       "notes": "Nine-page source capture is backed by a standardized page-operation receipt with per-page text and render SHA-256 values and exact workflow/artifact provenance. The output bytes remain temporarily available in GitHub Actions artifact 14725010364 until 2026-12-21; they are not permanently archived in the repository. Reuse existing outputs; do not re-extract.",
       "page_operation_receipts": [
         "data/source_intake/jogger_my26_20261102_page_operation_receipt.json"
+      ],
+      "source_page_references": [
+        {
+          "page": 1,
+          "reference_type": "price_confirmation_page",
+          "artifacts": [
+            "data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json",
+            "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json"
+          ],
+          "notes": "Current 2026-11-02 page-1 catalogue prices were compared with the existing master price rows. Amounts match exactly; original price effective dates and original source provenance remain unchanged. This is a current-source confirmation, not a new import."
+        }
       ]
     },
     {
