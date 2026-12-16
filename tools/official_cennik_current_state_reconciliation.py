@@ -242,6 +242,103 @@ def validate_page_evidence(root: Path, manifest: dict[str, Any]) -> dict[str, An
     }
 
 
+PRICE_FACT_REPORTS = {
+    "Spring": "data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.json",
+    "Striker": "data/reporting/striker_my26_catalogue_price_import_20261122_001.json",
+}
+PRICE_MASTER = "data/master/configuration_prices.csv"
+
+
+def compare_retained_catalogue_prices(root: Path = ROOT) -> dict[str, Any]:
+    """Compare retained exact price cells with current master natural keys."""
+    with (root / PRICE_MASTER).open(encoding="utf-8", newline="") as handle:
+        master_rows = list(csv.DictReader(handle))
+    facts: list[dict[str, Any]] = []
+    for model, relative in PRICE_FACT_REPORTS.items():
+        report = json.loads((root / relative).read_text(encoding="utf-8"))
+        if model == "Spring":
+            source_code = report["source_code"]
+            document_date = report["source"]["document_date"]
+            for item in report.get("dispositions", []):
+                if item.get("master_target") != "configuration_prices.csv":
+                    continue
+                fact_text = str(item.get("fact", ""))
+                amount_text = fact_text.split()[0] if fact_text else ""
+                if amount_text.isdigit():
+                    facts.append({
+                        "model": model, "page": item.get("page"),
+                        "configuration_code": item.get("configuration"),
+                        "amount": int(amount_text), "source_code": source_code,
+                        "price_date": document_date, "evidence_report": relative,
+                        "prior_disposition": item.get("disposition"),
+                    })
+        else:
+            source = report["source"]
+            for item in report.get("page_1_matrix", []):
+                facts.append({
+                    "model": model, "page": 1,
+                    "configuration_code": item["configuration_code"],
+                    "amount": int(item["amount"]),
+                    "source_code": source["source_code"],
+                    "price_date": source["document_date"],
+                    "evidence_report": relative,
+                    "prior_disposition": "imported_from_retained_page_1_matrix",
+                })
+    dispositions: list[dict[str, Any]] = []
+    for fact in facts:
+        candidates = [
+            row for row in master_rows
+            if row.get("configuration_code") == fact["configuration_code"]
+            and row.get("source_code") == fact["source_code"]
+            and row.get("market") == "PL"
+            and row.get("price_type") == "catalog_gross"
+        ]
+        exact = [
+            row for row in candidates
+            if row.get("amount") == str(fact["amount"])
+            and row.get("currency_code") == "PLN"
+            and row.get("price_date") == fact["price_date"]
+        ]
+        if len(exact) == 1 and len(candidates) == 1:
+            disposition = "already_correct"
+        elif not candidates:
+            disposition = "missing_importable"
+        elif len(candidates) > 1:
+            disposition = "needs_review"
+        elif not exact:
+            disposition = "requires_update"
+        else:
+            disposition = "needs_review"
+        dispositions.append({
+            **fact, "market": "PL", "price_type": "catalog_gross",
+            "currency_code": "PLN", "master_match_count": len(candidates),
+            "exact_match_count": len(exact),
+            "master_row_ids": [row.get("id") for row in candidates],
+            "disposition": disposition,
+            "prior_disposition_is_stale": (
+                fact.get("prior_disposition") == "missing_importable"
+                and disposition == "already_correct"
+            ),
+        })
+    counts: dict[str, int] = {}
+    for item in dispositions:
+        key = item["disposition"]
+        counts[key] = counts.get(key, 0) + 1
+    not_comparable = [
+        {"model": model, "reason": "Retained evidence has no exact row-level catalogue-price facts; PDF extraction/rendering was not repeated."}
+        for model in ("Sandero / Sandero Stepway", "Duster", "Jogger", "Bigster")
+    ]
+    return {
+        "status": "pass" if counts.get("already_correct", 0) == len(dispositions) else "review_required",
+        "comparison_scope": "retained exact catalogue-price facts only; not a six-family full reconciliation",
+        "machine_comparable_models": sorted({item["model"] for item in facts}),
+        "not_machine_comparable_models": not_comparable,
+        "facts_compared": len(dispositions), "disposition_counts": counts,
+        "dispositions": dispositions, "master_rows_read": len(master_rows),
+        "master_mutations": 0, "pdf_operations": 0,
+    }
+
+
 def run(root: Path = ROOT) -> dict[str, Any]:
     try:
         manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
@@ -251,6 +348,7 @@ def run(root: Path = ROOT) -> dict[str, Any]:
     source_preflight = validate_source_preflight(root)
     page_evidence = validate_page_evidence(root, manifest)
     contract_audit = audit(root)
+    source_to_master_price_comparison = compare_retained_catalogue_prices(root)
     input_fingerprints = []
     for relative in (str(MANIFEST), *MASTER_INPUTS):
         path = root / relative
@@ -292,12 +390,14 @@ def run(root: Path = ROOT) -> dict[str, Any]:
         "current_source_preflight": source_preflight,
         "page_evidence_reconciliation": page_evidence,
         "six_model_importer_contract_audit": contract_audit,
+        "source_to_master_price_comparison": source_to_master_price_comparison,
         "current_master_input_fingerprints": input_fingerprints,
         "named_non_blocking_deferrals": NAMED_DEFERRALS,
         "scope_boundary": [
             "Read-only: no master-data writes, import/apply operations, package activation, PDF extraction or rendering.",
             "Uses retained source-specific page reviews and existing import specifications; it does not re-extract or independently OCR/parse printed cells.",
-            "The importer audit checks current master/import contracts; page dispositions and semantic boundaries remain grounded in the cited source-specific reports.",
+            "The importer audit checks current master/import contracts. The row-level price comparison consumes retained exact Spring/Striker price facts; four other families remain explicitly not machine-comparable until exact structured evidence is available.",
+            "The price comparison is partial and must not be represented as full six-family source-to-master reconciliation.",
             "A PASS means archive identity, page coverage, retained evidence references and all six importer contracts are valid; it does not claim that every semantic deferral is resolved.",
         ],
         "errors": errors,
