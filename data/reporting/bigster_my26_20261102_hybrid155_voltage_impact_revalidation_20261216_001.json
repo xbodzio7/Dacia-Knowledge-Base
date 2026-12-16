@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "report_id": "bigster_my26_20261102_hybrid155_voltage_impact_revalidation_20261216_001",
+  "kind": "targeted_master_impact_revalidation",
+  "reviewed_on": "2026-12-16",
+  "repository": "xbodzio7/Dacia-Knowledge-Base",
+  "base_commit_sha": "04b0264ee5dc94390b94aa60bf19ec03485fb507",
+  "source": {
+    "source_code": "src_pl_bigster_price_my26_20261102",
+    "document_date": "2026-11-02",
+    "market": "PL",
+    "path": "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
+    "sha256": "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b",
+    "printed_page": 6,
+    "printed_section": "ELEKTRYFIKACJA",
+    "printed_text": "280V full hybrid"
+  },
+  "reviewed_change_context": {
+    "prior_report": "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.json",
+    "prior_status": "needs_review",
+    "prior_revalidation_note": "The shared master scalar CSV changed in PR #1049; the twelve appended observations are exclusively Sandero hatchback and do not overlap this Bigster report's configurations.",
+    "impact_question": "Did subsequent shared configuration_attribute_values.csv changes alter or conflict with the three Bigster Hybrid 155 voltage observations?"
+  },
+  "master_verification": {
+    "table": "data/master/configuration_attribute_values.csv",
+    "exact_rows": [
+      {
+        "id": "9051",
+        "code": "bigster_expression_hybrid155_4x2_automatic_hybrid_system_voltage_20261102",
+        "configuration_code": "bigster_expression_hybrid155_4x2_automatic",
+        "attribute_code": "hybrid_system_voltage",
+        "value": "280",
+        "observation_date": "2026-11-02",
+        "source_code": "src_pl_bigster_price_my26_20261102"
+      },
+      {
+        "id": "9052",
+        "code": "bigster_extreme_hybrid155_4x2_automatic_hybrid_system_voltage_20261102",
+        "configuration_code": "bigster_extreme_hybrid155_4x2_automatic",
+        "attribute_code": "hybrid_system_voltage",
+        "value": "280",
+        "observation_date": "2026-11-02",
+        "source_code": "src_pl_bigster_price_my26_20261102"
+      },
+      {
+        "id": "9053",
+        "code": "bigster_journey_hybrid155_4x2_automatic_hybrid_system_voltage_20261102",
+        "configuration_code": "bigster_journey_hybrid155_4x2_automatic",
+        "attribute_code": "hybrid_system_voltage",
+        "value": "280",
+        "observation_date": "2026-11-02",
+        "source_code": "src_pl_bigster_price_my26_20261102"
+      }
+    ],
+    "source_configuration_links": [
+      {
+        "id": "484",
+        "source_code": "src_pl_bigster_price_my26_20261102",
+        "configuration_code": "bigster_expression_hybrid155_4x2_automatic"
+      },
+      {
+        "id": "485",
+        "source_code": "src_pl_bigster_price_my26_20261102",
+        "configuration_code": "bigster_extreme_hybrid155_4x2_automatic"
+      },
+      {
+        "id": "486",
+        "source_code": "src_pl_bigster_price_my26_20261102",
+        "configuration_code": "bigster_journey_hybrid155_4x2_automatic"
+      }
+    ],
+    "import_spec": "data/imports/configuration_values/bigster-page6-hybrid155-system-voltage-20261102.json",
+    "result": "All three exact 280 V observations remain present with the expected source date, source code and configuration links. The current import specification matches those three master facts. No conflicting or changed Bigster target row was found in the inspected master table."
+  },
+  "historical_context": {
+    "preserved_observations": [
+      {
+        "source_code": "src_pl_bigster_price_my26_20260703",
+        "value": "200",
+        "date": "2026-07-03",
+        "configurations": 3
+      },
+      {
+        "source_code": "src_pl_bigster_brochure_20251210",
+        "value": "280",
+        "date": "2025-12-10",
+        "configurations": 3
+      }
+    ],
+    "disposition": "No historical observation was overwritten. This targeted revalidation does not resolve separate historical/source-context discrepancies."
+  },
+  "result": {
+    "status": "revalidated_no_change",
+    "target_observations": 3,
+    "target_source_configuration_links": 3,
+    "missing_rows": 0,
+    "changed_rows": 0,
+    "duplicate_rows_added": 0,
+    "master_data_mutation": false,
+    "pdf_reextraction": false,
+    "pdf_rerender": false
+  },
+  "scope_boundary": [
+    "This is a targeted impact revalidation of the Bigster 2026-11-02 Hybrid 155 280 V import only.",
+    "It does not constitute a complete six-family printed-cell reconciliation.",
+    "The separate Bigster 2026-10-01 page-2 narrative versus page-6 technical-table voltage discrepancy remains deferred.",
+    "No PDF extraction or rendering was repeated; retained source evidence and the existing import specification were reused."
+  ]
+}
