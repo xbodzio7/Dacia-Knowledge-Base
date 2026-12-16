@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""Read-only six-family current-cennik evidence and master-contract reconciliation.
+
+The runner deliberately reuses retained source-specific page reviews and importer
+contracts. It verifies archived PDF identity/page counts, requires explicit
+page-level dispositions for every physical page, fingerprints current master
+inputs, and runs the existing six-model read-only importer audit. It never
+extracts/renders PDFs, applies imports, or mutates master data.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+import fitz
+
+from official_cennik_current_master_contract_audit import audit
+from official_cennik_current_source_preflight import validate as validate_source_preflight
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = Path("data/source_intake/official_cennik_source_priority_20261215.json")
+MASTER_INPUTS = (
+    "data/master/sources.csv",
+    "data/master/source_configurations.csv",
+    "data/master/configurations.csv",
+    "data/master/configuration_prices.csv",
+    "data/master/commercial_item_configurations.csv",
+    "data/master/configuration_attribute_values.csv",
+    "data/master/configuration_attribute_availability.csv",
+    "data/master/configuration_attribute_value_ranges.csv",
+)
+
+# Every physical page has a retained review/disposition. Multiple reports may
+# support a page; the registry is explicit so missing evidence fails closed.
+PAGE_EVIDENCE: dict[str, dict[int, tuple[str, tuple[str, ...]]]] = {
+    "src_pl_sandero_stepway_price_my26_20261102": {
+        page: ("reviewed_source_to_master", ("data/reporting/sandero_stepway_price_my26_20261102_reconciliation.json",))
+        for page in range(1, 10)
+    },
+    "src_pl_duster_price_my26_20261102": {
+        page: ("reviewed_source_to_master_or_out_of_scope_legal", ("data/reporting/duster_price_list_20261102_commercial_reconciliation.json",))
+        for page in range(1, 11)
+    },
+    "src_pl_jogger_price_my26_20261102": {
+        page: ("reviewed_source_to_master", ("data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",))
+        for page in range(1, 10)
+    },
+    "src_pl_bigster_price_my26_20261102": {
+        1: ("catalogue_price_matrix_reconciled", ("data/reporting/bigster_price_list_20261102_price_import.json",)),
+        2: ("marketing_context_reviewed_no_master_import", ("data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json",)),
+        3: ("trim_summary_reviewed_no_master_import", ("data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json",)),
+        4: ("commercial_matrix_reconciled", ("data/reporting/bigster_price_list_20261001_20261102_commercial_matrix_reconciliation.json",)),
+        5: ("commercial_matrix_reconciled", ("data/reporting/bigster_price_list_20261001_20261102_commercial_matrix_reconciliation.json",)),
+        6: ("technical_table_reconciled_with_dated_voltage_import", (
+            "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json",
+            "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.json",
+        )),
+        7: ("dimensions_reviewed_semantic_mapping_deferred", ("data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json",)),
+        8: ("legal_commercial_context_reviewed_no_master_import", ("data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json",)),
+    },
+    "src_pl_spring_price_my26_20260206": {
+        page: ("reviewed_source_to_master_with_named_cell_dispositions", ("data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.json",))
+        for page in range(1, 8)
+    },
+    "src_pl_striker_price_my26_20261102": {
+        1: ("catalogue_prices_reconciled", ("data/reporting/striker_my26_catalogue_price_import_20261122_001.json",)),
+        2: ("retained_source_text_reviewed_no_master_import", ("data/reporting/striker_my26_pages_2_8_existing_text_artifact_review_20261216_001.json",)),
+        3: ("equipment_matrix_reconciled", ("data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json",)),
+        4: ("equipment_matrix_reconciled", ("data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json",)),
+        5: ("equipment_options_packages_reconciled", (
+            "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json",
+            "data/reporting/striker_my26_priced_options_packages_matrix_20261124_001.json",
+        )),
+        6: ("technical_scalars_ranges_reconciled", ("data/reporting/striker_my26_technical_data_review_20261124_001.json",)),
+        7: ("technical_dimensions_reviewed_with_named_deferrals", ("data/reporting/striker_my26_technical_data_review_20261124_001.json",)),
+        8: ("legal_context_reviewed_no_master_import", ("data/reporting/striker_my26_pages_2_8_existing_text_artifact_review_20261216_001.json",)),
+    },
+}
+
+NAMED_DEFERRALS = [
+    {
+        "model": "Bigster",
+        "page": 7,
+        "item": "paired 4x2/4x4 dimensions",
+        "reason": "The diagram does not establish a safe exact pairing for all paired values; do not infer drivetrain mapping.",
+        "blocking": False,
+    },
+    {
+        "model": "Sandero / Sandero Stepway",
+        "item": "Eco-G 120 injection and LPG-capacity semantics",
+        "reason": "The source wording does not establish fuel-specific injection or total-versus-fillable capacity semantics.",
+        "blocking": False,
+    },
+    {
+        "model": "Jogger",
+        "page": 3,
+        "item": "historical October special-paint text-layer delta",
+        "reason": "The November source and current master are retained; historical extracted-text discrepancy remains separate and non-blocking.",
+        "blocking": False,
+    },
+    {
+        "model": "Spring",
+        "page": 4,
+        "item": "P marker applicability",
+        "reason": "P is not interpreted as optional, standard, unavailable or package-included without an authoritative legend.",
+        "blocking": False,
+    },
+    {
+        "model": "Striker",
+        "page": 6,
+        "item": "Hybrid 155 CO2 95/96",
+        "reason": "The printed pair has no exact grade/wheel applicability crosswalk.",
+        "blocking": False,
+    },
+]
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _blob_sha(path: Path) -> str:
+    data = path.read_bytes()
+    return hashlib.sha1(
+        b"blob " + str(len(data)).encode("ascii") + b"\\0" + data
+    ).hexdigest()
+
+
+def validate_page_evidence(root: Path, manifest: dict[str, Any]) -> dict[str, Any]:
+    errors: list[str] = []
+    results: list[dict[str, Any]] = []
+    for source in manifest.get("current_sources", []):
+        code = source.get("source_code")
+        path_value = source.get("repository_path")
+        expected_pages = source.get("page_count")
+        source_path = root / str(path_value)
+        page_map = PAGE_EVIDENCE.get(str(code), {})
+        if not source_path.is_file():
+            errors.append(f"{code}: archived PDF is missing: {path_value}")
+            continue
+        actual_sha = _sha256(source_path)
+        if actual_sha != source.get("sha256"):
+            errors.append(f"{code}: archived PDF SHA-256 mismatch")
+        try:
+            with fitz.open(source_path) as document:
+                actual_pages = document.page_count
+        except Exception as exc:  # PyMuPDF exposes several parse exception types.
+            errors.append(f"{code}: cannot read archived PDF page count: {exc}")
+            continue
+        if actual_pages != expected_pages:
+            errors.append(f"{code}: expected {expected_pages} pages, found {actual_pages}")
+        expected_page_set = set(range(1, actual_pages + 1))
+        if set(page_map) != expected_page_set:
+            missing = sorted(expected_page_set - set(page_map))
+            extra = sorted(set(page_map) - expected_page_set)
+            errors.append(f"{code}: page evidence coverage mismatch; missing={missing}, extra={extra}")
+        pages: list[dict[str, Any]] = []
+        for page in sorted(page_map):
+            disposition, report_paths = page_map[page]
+            missing_reports = [p for p in report_paths if not (root / p).is_file()]
+            if missing_reports:
+                errors.append(f"{code} page {page}: missing evidence reports {missing_reports}")
+            pages.append({
+                "page": page,
+                "disposition": disposition,
+                "evidence_reports": list(report_paths),
+                "evidence_files_present": not missing_reports,
+            })
+        results.append({
+            "model": source.get("model"),
+            "source_code": code,
+            "document_date": source.get("document_date"),
+            "repository_path": path_value,
+            "expected_page_count": expected_pages,
+            "actual_page_count": actual_pages,
+            "archive_sha256": actual_sha,
+            "archive_sha256_verified": actual_sha == source.get("sha256"),
+            "pages": pages,
+            "page_coverage_complete": set(page_map) == expected_page_set and not any(
+                not page["evidence_files_present"] for page in pages
+            ),
+        })
+    return {
+        "status": "pass" if not errors else "fail",
+        "sources_checked": len(results),
+        "physical_pages_covered": sum(len(item["pages"]) for item in results),
+        "all_page_evidence_present": not errors,
+        "sources": results,
+        "errors": errors,
+    }
+
+
+def run(root: Path = ROOT) -> dict[str, Any]:
+    try:
+        manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return {"status": "blocked_input_error", "errors": [str(exc)]}
+
+    source_preflight = validate_source_preflight(root)
+    page_evidence = validate_page_evidence(root, manifest)
+    contract_audit = audit(root)
+    input_fingerprints = []
+    for relative in (str(MANIFEST), *MASTER_INPUTS):
+        path = root / relative
+        if not path.is_file():
+            input_fingerprints.append({"path": relative, "present": False})
+            continue
+        input_fingerprints.append({
+            "path": relative,
+            "present": True,
+            "sha256": _sha256(path),
+            "git_blob_sha": _blob_sha(path),
+        })
+
+    errors = []
+    if source_preflight.get("status") != "pass":
+        errors.extend(source_preflight.get("errors", ["source preflight failed"]))
+    if page_evidence.get("status") != "pass":
+        errors.extend(page_evidence.get("errors", ["page evidence validation failed"]))
+    if contract_audit.get("status") != "pass":
+        errors.append("six-model importer contract audit did not pass")
+
+    try:
+        main_sha = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=root, check=True,
+            capture_output=True, text=True, timeout=15,
+        ).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        main_sha = None
+
+    return {
+        "schema_version": 1,
+        "report_id": "dacia_my26_current_cennik_page_evidence_reconciliation",
+        "kind": "read_only_current_cennik_source_to_master_evidence_reconciliation",
+        "status": "pass" if not errors else "fail",
+        "generated_at_utc": __import__("datetime").datetime.now(
+            __import__("datetime").timezone.utc
+        ).isoformat(),
+        "repository_head_sha": main_sha,
+        "current_source_preflight": source_preflight,
+        "page_evidence_reconciliation": page_evidence,
+        "six_model_importer_contract_audit": contract_audit,
+        "current_master_input_fingerprints": input_fingerprints,
+        "named_non_blocking_deferrals": NAMED_DEFERRALS,
+        "scope_boundary": [
+            "Read-only: no master-data writes, import/apply operations, package activation, PDF extraction or rendering.",
+            "Uses retained source-specific page reviews and existing import specifications; it does not re-extract or independently OCR/parse printed cells.",
+            "The importer audit checks current master/import contracts; page dispositions and semantic boundaries remain grounded in the cited source-specific reports.",
+            "A PASS means archive identity, page coverage, retained evidence references and all six importer contracts are valid; it does not claim that every semantic deferral is resolved.",
+        ],
+        "errors": errors,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    args = parser.parse_args()
+    result = run()
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        print("Current official Polish MY26 cennik evidence reconciliation: " + result["status"].upper())
+        print(f"Sources: {result.get('page_evidence_reconciliation', {}).get('sources_checked', 0)}; "
+              f"physical pages: {result.get('page_evidence_reconciliation', {}).get('physical_pages_covered', 0)}")
+        for error in result.get("errors", []):
+            print("ERROR: " + error)
+        for item in result.get("named_non_blocking_deferrals", []):
+            print(f"DEFERRED: {item['model']} — {item['item']}")
+    return 0 if result["status"] == "pass" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
