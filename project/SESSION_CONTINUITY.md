@@ -2408,3 +2408,14 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **PR #1104 status:** open. Re-fetch its exact current head, main base, mergeability and all six required checks before any baseline repair or merge; do not rely on a SHA or run status stored in this continuity note.
 - Adding five tests and changing canonical state requires generated baseline synchronization. Do not edit `project/STATE_SUMMARY.md` manually. If the required checks expose baseline drift, run the governed Baseline Repair workflow on PR #1104 with the exact current head SHA, then recheck the new head.
 - **Next action:** complete PR #1104 validation/merge; then execute the current-edition-first six-family reconciliation. Do not start Duster Mini brochure work before that package closes.
+
+
+# Latest durable checkpoint — 2026-12-16 (Bigster evidence receipt merged; next action corrected)
+
+- **Current main at checkpoint:** `3f9c83751d23f078be687a4786d1b6b90afd3cc0` (PR #1118 merged). No open PRs were present when checked.
+- **Completed and reusable:** Bigster MY26 2026-11-02 pages 2, 3, 7 and 8 have page-specific evidence and an operation receipt from PR #1118. Reuse the retained artifacts; do not extract or render these pages again. Striker pages 2 and 8 have already been reviewed from retained artifact #14963738199. Duster/Jogger page-1 catalogue prices: 16 + 11 rows independently confirmed against the 2026-11-02 editions; existing effective dates retained, no duplicate rows.
+- **Six importer contracts:** the read-only six-family contract audit passed, but it does not constitute a complete printed-cell/page-by-page source-to-master reconciliation. Do not report the six-family package as complete on that basis.
+- **Outstanding technical work:** implement and test the missing reproducible read-only reconciliation runner. It must validate current source identities and archive hashes/page counts, consume existing evidence/import specs, compare all current cennik fact classes with current main, and emit per-model/per-page dispositions with input provenance. Only independently verified exact residuals may proceed to import; ambiguous semantics remain deferrals.
+- **No-repeat boundary:** do not repeat any accepted PDF extraction/rendering, Bigster page analysis, Striker page analysis, price confirmation or existing imports. Historical Duster October missing-SHA remains non-blocking. Bigster page-7 dimension pairing remains `Do sprawdzenia`.
+- **State correction:** `project/state.json` next_action now points to the six-family residual assessment and explicitly distinguishes the read-only importer audit from full reconciliation. Package remains `planned`; do not manually activate it or mutate master data before the runner/report is validated.
+- **Current working branch:** `docs/cennik-current-main-continuity-20261216`; state correction commit: `191bdbc28ef635e6ff8472d9b87e8e7cc22045a0`.
