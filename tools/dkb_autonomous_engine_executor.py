@@ -32,7 +32,8 @@ EXECUTOR_REGISTRY: dict[str, tuple[str, ...]] = {
 # It does not activate or execute the package's reconciliation/import work.
 PREFLIGHT_REGISTRY: dict[str, tuple[str, ...]] = {
     "latest_official_cennik_current_state_reconciliation_20261215_001": (
-        "official_cennik_current_state_reconciliation.py",\n        "--json",
+        "official_cennik_current_state_reconciliation.py",
+        "--json",
     ),
 }
 
