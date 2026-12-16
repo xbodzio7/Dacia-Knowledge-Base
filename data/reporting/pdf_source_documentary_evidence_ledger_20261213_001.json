@@ -930,8 +930,7 @@
           "page": 1,
           "reference_type": "page_inventory_reference",
           "artifacts": [
-            "data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json",
-            "data/reporting/duster_price_list_20261102_commercial_reconciliation.json"
+            "data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json"
           ],
           "notes": "Current 2026-11-02 page-1 catalogue prices were compared with the existing master price rows. Amounts match exactly; original price effective dates and original source provenance remain unchanged. This is a current-source confirmation, not a new import."
         }
