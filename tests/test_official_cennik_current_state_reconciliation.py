@@ -1,0 +1,57 @@
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from official_cennik_current_state_reconciliation import (  # noqa: E402
+    EXPECTED_PAGE_COUNTS,
+    NAMED_DEFERRALS,
+    PAGE_EVIDENCE,
+)
+
+
+class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.manifest = json.loads(
+            (ROOT / "data/source_intake/official_cennik_source_priority_20261215.json")
+            .read_text(encoding="utf-8")
+        )
+
+    def test_every_current_source_has_exact_physical_page_coverage(self) -> None:
+        current = self.manifest["current_sources"]
+        self.assertEqual(len(current), 6)
+        self.assertEqual(set(PAGE_EVIDENCE), {item["source_code"] for item in current})
+        self.assertEqual(set(EXPECTED_PAGE_COUNTS), set(PAGE_EVIDENCE))
+        for source in current:
+            code = source["source_code"]
+            expected = EXPECTED_PAGE_COUNTS[code]
+            self.assertEqual(
+                sorted(PAGE_EVIDENCE[code]),
+                list(range(1, expected + 1)),
+                code,
+            )
+
+    def test_every_page_points_to_existing_retained_evidence(self) -> None:
+        for code, pages in PAGE_EVIDENCE.items():
+            for page, (_disposition, report_paths) in pages.items():
+                with self.subTest(source_code=code, page=page):
+                    self.assertTrue(report_paths)
+                    for report_path in report_paths:
+                        self.assertTrue((ROOT / report_path).is_file(), report_path)
+
+    def test_semantic_deferrals_are_explicit_and_non_blocking(self) -> None:
+        self.assertTrue(NAMED_DEFERRALS)
+        self.assertTrue(all(item["blocking"] is False for item in NAMED_DEFERRALS))
+        self.assertTrue(
+            any(item["model"] == "Bigster" and item.get("page") == 7 for item in NAMED_DEFERRALS)
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
