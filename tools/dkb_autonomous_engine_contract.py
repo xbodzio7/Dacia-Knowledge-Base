@@ -17,7 +17,7 @@ WORKFLOW = ROOT / ".github" / "workflows" / "dkb-autonomous-engine.yml"
 PLANNER = ROOT / "tools" / "dkb_autonomous_engine_planner.py"
 EXECUTOR = ROOT / "tools" / "dkb_autonomous_engine_executor.py"
 CENNIK_PREFLIGHT = ROOT / "tools" / "official_cennik_current_source_preflight.py"
-CENNIK_MASTER_AUDIT = ROOT / "tools" / "official_cennik_current_master_contract_audit.py"
+CENNIK_MASTER_AUDIT = ROOT / "tools" / "official_cennik_current_state_reconciliation.py"
 
 
 def _check_planner_contract() -> None:
