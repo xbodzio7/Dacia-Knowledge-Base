@@ -15,10 +15,9 @@ import hashlib
 import json
 import subprocess
 import sys
+import shutil
 from pathlib import Path
 from typing import Any
-
-import fitz
 
 from official_cennik_current_master_contract_audit import audit
 from official_cennik_current_source_preflight import validate as validate_source_preflight
@@ -158,10 +157,10 @@ def _pdf_page_count(path: Path) -> int:
     completed = subprocess.run(
         [executable, str(path)], check=True, capture_output=True, text=True, timeout=30
     )
-    match = re.search(r"^Pages:\\s+(\\d+)\\s*$", completed.stdout, re.MULTILINE)
-    if not match:
-        raise RuntimeError("pdfinfo did not report a physical page count")
-    return int(match.group(1))
+    for line in completed.stdout.splitlines():
+        if line.startswith("Pages:"):
+            return int(line.split(":", 1)[1].strip())
+    raise RuntimeError("pdfinfo did not report a physical page count")
 
 
 def validate_page_evidence(root: Path, manifest: dict[str, Any]) -> dict[str, Any]:
