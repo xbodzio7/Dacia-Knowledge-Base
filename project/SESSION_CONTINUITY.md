@@ -2419,3 +2419,13 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **No-repeat boundary:** do not repeat any accepted PDF extraction/rendering, Bigster page analysis, Striker page analysis, price confirmation or existing imports. Historical Duster October missing-SHA remains non-blocking. Bigster page-7 dimension pairing remains `Do sprawdzenia`.
 - **State correction:** `project/state.json` next_action now points to the six-family residual assessment and explicitly distinguishes the read-only importer audit from full reconciliation. Package remains `planned`; do not manually activate it or mutate master data before the runner/report is validated.
 - **Current working branch:** `docs/cennik-current-main-continuity-20261216`; state correction commit: `191bdbc28ef635e6ff8472d9b87e8e7cc22045a0`.
+
+
+# Latest durable checkpoint — 2026-12-17 (Duster current-cennik option mappings compared)
+
+- **Base main:** `0df6ffd95d9cc62169d1f4a48b70931d887f62d4` (PR #1131 merged; post-merge Quality was still running when last checked).
+- **Duster current source:** added `tools/duster_current_cennik_option_mapping_reconciliation.py` and focused tests. The comparator consumes the retained `data/imports/duster_price_list_20261102_mappings.csv` (page 3) and compares exact natural keys/values against `data/master/commercial_item_configurations.csv`.
+- **Result from independent current-main data inspection:** all 64 retained option-to-configuration mappings have exactly one master candidate and all values match (64/64); zero missing, mismatched or duplicate mappings. No PDF operation, import or master mutation. Comparator fingerprints both input files when executed.
+- **Regression tests:** three new tests; canonical test baseline updated from 2099 to 2102 in `project/state.json` and `project/STATE_SUMMARY.md`. Generated managed documentation blocks must be refreshed by the normal documentation-baseline apply path if required by CI; do not hand-edit those blocks.
+- **Scope boundary:** this covers Duster page-3 option mapping only, not full Duster equipment/technical reconciliation. Do not interpret older Duster brochure or earlier cennik facts as current November 2026 evidence.
+- **Next:** extend exact current-edition comparison to Bigster using only November 2026 cennik facts and retained import specifications, then assess Jogger, Sandero and Spring for current-edition retained facts. Keep the six-family package planned until evidence-backed dispositions are complete.
