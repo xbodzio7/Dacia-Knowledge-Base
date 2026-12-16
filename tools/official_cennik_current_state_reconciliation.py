@@ -245,6 +245,7 @@ def validate_page_evidence(root: Path, manifest: dict[str, Any]) -> dict[str, An
 PRICE_FACT_REPORTS = {
     "Spring": "data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.json",
     "Striker": "data/reporting/striker_my26_catalogue_price_import_20261122_001.json",
+    "Bigster": "data/reporting/bigster_price_list_20261102_price_import.json",
 }
 PRICE_MASTER = "data/master/configuration_prices.csv"
 
@@ -272,7 +273,7 @@ def compare_retained_catalogue_prices(root: Path = ROOT) -> dict[str, Any]:
                         "price_date": document_date, "evidence_report": relative,
                         "prior_disposition": item.get("disposition"),
                     })
-        else:
+        elif model == "Striker":
             source = report["source"]
             for item in report.get("page_1_matrix", []):
                 facts.append({
@@ -283,6 +284,19 @@ def compare_retained_catalogue_prices(root: Path = ROOT) -> dict[str, Any]:
                     "price_date": source["document_date"],
                     "evidence_report": relative,
                     "prior_disposition": "imported_from_retained_page_1_matrix",
+                })
+        else:
+            source_code = report["source_code"]
+            document_date = report["source"]["document_date"]
+            for item in report.get("prices", []):
+                facts.append({
+                    "model": model, "page": 1,
+                    "configuration_code": item["configuration_code"],
+                    "amount": int(item["amount"]),
+                    "source_code": source_code,
+                    "price_date": item["price_date"],
+                    "evidence_report": relative,
+                    "prior_disposition": "imported_from_retained_page_1_price_matrix",
                 })
     dispositions: list[dict[str, Any]] = []
     for fact in facts:
@@ -326,7 +340,7 @@ def compare_retained_catalogue_prices(root: Path = ROOT) -> dict[str, Any]:
         counts[key] = counts.get(key, 0) + 1
     not_comparable = [
         {"model": model, "reason": "Retained evidence has no exact row-level catalogue-price facts; PDF extraction/rendering was not repeated."}
-        for model in ("Sandero / Sandero Stepway", "Duster", "Jogger", "Bigster")
+        for model in ("Sandero / Sandero Stepway", "Duster", "Jogger")
     ]
     return {
         "status": "pass" if counts.get("already_correct", 0) == len(dispositions) else "review_required",
