@@ -22,7 +22,7 @@
       "src_pl_duster_price_my26_20261001"
     ],
     "entries_with_source_page_references": 20,
-    "source_page_reference_records": 61,
+    "source_page_reference_records": 63,
     "entries_with_page_operation_receipts": 1
   },
   "sources": [
@@ -1083,15 +1083,31 @@
         "data/reporting/striker_my26_technical_data_review_20261124_001.md",
         "data/reporting/striker_my26_priced_options_packages_matrix_20261124_001.md",
         "project/reviews/striker-my26-p-marker-and-package-composition-evidence-review-2026-11-24.md",
-        "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json"
+        "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json",
+        "data/reporting/striker_my26_pages_2_8_existing_text_artifact_review_20261216_001.json"
       ],
       "declared_reviewed_pages": [
-        6
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
       ],
       "page_text_hashes": null,
       "page_render_hashes": null,
       "notes": "Multiple source-linked imports/reviews; page 6 explicitly used for technical evidence.",
       "source_page_references": [
+        {
+          "page": 2,
+          "reference_type": "page_inventory_reference",
+          "artifacts": [
+            "data/reporting/striker_my26_pages_2_8_existing_text_artifact_review_20261216_001.json"
+          ],
+          "notes": "Existing source-text audit artifact #14963738199 from workflow run #45487054378 was downloaded and independently verified against its published SHA-256. The page-2 extracted text and rendered image were semantically reviewed in the durable pages-2/8 reconciliation; this is narrative evidence only, not a trim/configuration applicability matrix."
+        },
         {
           "page": 3,
           "reference_type": "imported_observation_page",
@@ -1131,6 +1147,14 @@
             "data/reporting/striker_my26_technical_data_review_20261124_001.md"
           ],
           "notes": "The existing technical review identifies printed page 7 as the visually reviewed vector dimension diagram and source for imported exterior dimensions; no new extraction is performed here."
+        },
+        {
+          "page": 8,
+          "reference_type": "page_inventory_reference",
+          "artifacts": [
+            "data/reporting/striker_my26_pages_2_8_existing_text_artifact_review_20261216_001.json"
+          ],
+          "notes": "Existing source-text audit artifact #14963738199 from workflow run #45487054378 was downloaded and independently verified against its published SHA-256. The page-8 extracted text and rendered image were reviewed; legal/financing/warranty/offer terms are excluded from vehicle configuration master data and the offer-status date matches 02.11.2026."
         }
       ]
     }
