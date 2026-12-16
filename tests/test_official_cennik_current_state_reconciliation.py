@@ -13,6 +13,7 @@ from official_cennik_current_state_reconciliation import (  # noqa: E402
     NAMED_DEFERRALS,
     PAGE_EVIDENCE,
     _evidence_fingerprints,
+    compare_retained_catalogue_prices,
 )
 
 
@@ -61,6 +62,16 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
         self.assertTrue(
             any(item["model"] == "Bigster" and item.get("page") == 7 for item in NAMED_DEFERRALS)
         )
+        comparison = compare_retained_catalogue_prices(ROOT)
+        self.assertEqual(comparison["facts_compared"], 27)
+        self.assertEqual(comparison["disposition_counts"], {"already_correct": 27})
+        self.assertEqual(comparison["master_mutations"], 0)
+        self.assertEqual(comparison["pdf_operations"], 0)
+        spring = [item for item in comparison["dispositions"] if item["model"] == "Spring"]
+        self.assertEqual(len(spring), 3)
+        self.assertTrue(all(item["prior_disposition_is_stale"] for item in spring))
+        self.assertEqual(len(comparison["not_machine_comparable_models"]), 3)
+        self.assertIn("Bigster", comparison["machine_comparable_models"])
 
 
 if __name__ == "__main__":
