@@ -1,3 +1,15 @@
+# Latest durable checkpoint — 2026-12-17 (Duster option mappings merged; Bigster voltage comparator prepared)
+
+- PR #1132 was squash-merged as main SHA `8b2ee18d65aa523ab5efb5bba06e244395b48e94` after all six required checks passed on exact head `4b35d9639fd6fcfdb1afbf5e88eafefb873ca57e`.
+- Duster current MY26 2026-11-02 page-3 option mapping comparison is closed: 64/64 retained mappings have exactly one exact master match; zero missing, mismatched or duplicate mappings. No PDF operations or master mutations.
+- New branch `feat/bigster-current-cennik-voltage-row-reconciliation-20261217` adds a read-only comparator and three tests for the retained Bigster MY26 2026-11-02 page-6 Hybrid 155 voltage import specification. Scope is exactly three 280 V rows for Expression, Extreme and Journey Hybrid 155 4x2 automatic. It fingerprints the spec, master scalar table and source registry; validates the registered current source SHA/date; no PDF extraction, import or master writes.
+- Prior Bigster voltage impact revalidation confirmed the same three rows remain present. This new comparator makes the row-level check reproducible; it is not complete Bigster printed-cell reconciliation. The 13 Bigster catalogue prices remain covered by the existing six-family 73-price comparison and are not duplicated here.
+- Historical July 2026 cennik and December 2025 brochure voltage observations remain historical. Other retained Bigster technical import specs are from earlier editions and are excluded from this current-source comparator.
+- Test baseline updated 2102 → 2105 in canonical state and generated summary. No package activation or master-data mutation.
+- **Next:** validate this PR on its exact final head with all six required checks; after merge, continue identifying only exact retained current-edition facts for Bigster, then Jogger, Sandero and Spring. Do not report the six-family package complete until all source cells have evidence-backed dispositions.
+
+---
+
 # Latest durable checkpoint — 2026-12-16 (PR #1112 merged; Duster/Jogger price confirmations recorded)
 
 - **Verified main:** `43136cf8bc1e03226e9c2e67e3c40b74183bf317` before this documentation package. PR #1112 (Striker pages 2 and 8) was merged by squash as `43136cf8bc1e03226e9c2e67e3c40b74183bf317`; all six required PR checks passed on exact head `77a8a4977e04422acc76da96326f266371c4cd85`.
