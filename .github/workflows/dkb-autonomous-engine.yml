@@ -226,14 +226,11 @@ jobs:
               event: "workflow_dispatch", per_page: 100
             });
             const runs = data.workflow_runs || [];
-            const successful = runs.find(run => run.status === "completed" && run.conclusion === "success");
-            const activeRun = runs.find(run => ["queued", "in_progress", "waiting", "requested", "pending"].includes(run.status));
-            const sameHeadRun = runs.find(run => run.head_sha === context.sha);
-            if (successful || activeRun || sameHeadRun) {
-              const prior = successful || activeRun || sameHeadRun;
-              core.info("Idempotency guard: existing Duster Mini render run #" + prior.id + " prevents repeat dispatch.");
+            const priorRun = runs[0];
+            if (priorRun) {
+              core.info("Idempotency guard: any prior Duster Mini render run blocks automatic retry.");
               await core.summary.addHeading("Duster Mini residual render-only dispatch")
-                .addRaw("Skipped: existing run [#" + prior.id + "](" + prior.html_url + ") (status: " + prior.status + ", conclusion: " + (prior.conclusion || "pending") + ").")
+                .addRaw("Skipped: prior run [#" + priorRun.id + "](" + priorRun.html_url + ") exists (status: " + priorRun.status + ", conclusion: " + (priorRun.conclusion || "pending") + "). Recover its artifact or investigate before an explicit retry.")
                 .write();
               return;
             }
