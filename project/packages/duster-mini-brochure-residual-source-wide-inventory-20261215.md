@@ -142,3 +142,13 @@ This manifest is preparatory only. Do not activate it in `project/state.json` un
 - Page 8's Essential 4-speaker statement is already covered by exact configuration observation ID 6100. Page 18's three-trim speaker-count group was closed by PR #1137.
 - Accessory-specific values on page 11 (including 80 kg for the roof carrier) are not vehicle roof-load facts. Page 9 YouClip point counts remain accessory/system context without an existing attribute contract.
 - No new master observations were justified by this review. Page 12 ADAS descriptions and the non-speaker equipment rows on page 18 remain for exact availability reconciliation; source-wide package remains in progress.
+
+
+## Final source-to-master reconciliation — 2026-12-17
+
+- Reconciled all 46 page-12 candidates against `data/master/configuration_attribute_availability.csv` and the existing exact-stock cards. The three Eco-G 120 automatic cards already provide 203 exact equipment observations; generic ADAS descriptions on page 12 do not authorize any additional configuration projection.
+- Reconciled all 49 page-18 candidates. The exact Extreme Eco-G 120 automatic stock card already contributes 75 equipment observations; the three-trim speaker-count group was previously closed with nine observations in PR #1137 (IDs 9066–9074).
+- No additional master rows were justified. No repeated imports, page rendering, text extraction or OCR.
+- The 460 residual candidates now have documented page-level dispositions. Explicit 4x4 technical and accessory/system-context deferrals remain non-imports, not missing vehicle parameters.
+- Final reconciliation report: `data/reporting/duster_mini_residual_visual_page_review_20261217_001.json`.
+- Package status: complete.
