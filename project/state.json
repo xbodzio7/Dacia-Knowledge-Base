@@ -123,11 +123,11 @@
         "Reviewed page 18 Extreme equipment list and reconciled the four-speaker Media Display statement against the retained ledger, registered source/configuration links and current master; imported three previously missing exact Extreme 4x2 speaker-count observations (IDs 9066-9068)."
       ],
       "outstanding_steps": [
-        "Visually inspect the 18 pages and classify all 460 candidates as represented, importable gap, corroboration, context, accessory/option, conflict or unresolved.",
+        "Visually inspect and classify the remaining 459 retained candidate rows; the page-18 Extreme speaker-count fact group is closed.",
         "Reconcile every proposed fact with exact Duster configuration/powertrain applicability and current master data; preserve manual-only Eco-G and do not infer 4x4 dimensions or Hybrid-G 150 4x4 configurations.",
         "Import only exact verified missing facts in append-only batches and update the durable report/state."
       ],
-      "next_action": "Continue source-to-master classification of the remaining material candidates on the 18 rendered pages; reuse the new page-18 speaker-count import and all prior page-review evidence."
+      "next_action": "Continue source-to-master classification of the remaining 459 retained candidates; reuse the closed page-18 speaker-count fact group and all prior page-review evidence."
     }
   },
   "autonomy": {
