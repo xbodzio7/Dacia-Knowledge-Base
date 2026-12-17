@@ -45,7 +45,7 @@ def reconcile(root: Path = ROOT) -> dict[str, Any]:
     source_identity_valid = (
         len(source_rows) == 1
         and source_rows[0].get("sha256") == SOURCE_SHA256
-        and source_rows[0].get("source_date") == DATE
+        and source_rows[0].get("document_date") == DATE
     )
     expected = []
     for row in spec.get("rows", []):
