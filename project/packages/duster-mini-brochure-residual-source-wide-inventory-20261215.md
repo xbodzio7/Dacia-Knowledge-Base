@@ -2,7 +2,7 @@
 
 - Package ID: `duster_mini_brochure_residual_source_wide_inventory_20261215_001`
 - Kind: source brochure assimilation
-- Status: planned (prepared for activation after the canonical Sandero closeout)
+- Status: in progress (activated after the canonical Sandero closeout on 2026-12-17)
 - Selected: 2026-12-15
 - Source code: `src_pl_duster_mini_brochure_20251020`
 - PDF: `PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf`
@@ -111,3 +111,14 @@ These are extraction candidates, not 460 missing master-data attributes. Dedupli
 ## Activation gate
 
 This manifest is preparatory only. Do not activate it in `project/state.json` until the completed Sandero package has been formally closed in canonical state and the portfolio report/state provenance blockers have been resolved.
+
+## Render-only execution activated — 2026-12-17
+
+- Workflow: .github/workflows/duster-mini-brochure-render-only.yml
+- Runner: tools/duster_mini_brochure_render_only.py
+- Fixed physical-page allowlist: 1-14, 18-19, 24-25 (18 pages).
+- Excluded prior-reviewed pages: 15-17 and 20-23.
+- The runner verifies the exact source SHA-256 and 25-page count, renders at 120 DPI, and records an image SHA-256 for each page.
+- Text extraction and OCR are explicitly disabled; the existing 1,047-row candidate ledger is reused unchanged.
+- The DKB Autonomous Engine dispatches this fixed workflow only when this exact package is active in canonical state. A successful or active prior run blocks repeat dispatch.
+- The render artifact is an evidence input only. It does not import data or mutate master CSVs.
