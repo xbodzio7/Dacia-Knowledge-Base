@@ -207,7 +207,7 @@ jobs:
             const state = JSON.parse(fs.readFileSync("project/state.json", "utf8"));
             const pkg = state.next_package;
             const packageId = "duster_mini_brochure_residual_source_wide_inventory_20261215_001";
-            const expectedSha = "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e8";
+            const expectedSha = "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e4632dd6ce85e8";
             const expectedPath = "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf";
             const manifestPath = "project/packages/duster-mini-brochure-residual-source-wide-inventory-20261215.md";
             const workflowId = "duster-mini-brochure-render-only.yml";
@@ -226,11 +226,11 @@ jobs:
               event: "workflow_dispatch", per_page: 100
             });
             const runs = data.workflow_runs || [];
-            const priorRun = runs[0];
+            const priorRun = runs.find(run => run.head_sha === context.sha);
             if (priorRun) {
-              core.info("Idempotency guard: any prior Duster Mini render run blocks automatic retry.");
+              core.info("Idempotency guard: a Duster Mini render run already exists for this exact main SHA.");
               await core.summary.addHeading("Duster Mini residual render-only dispatch")
-                .addRaw("Skipped: prior run [#" + priorRun.id + "](" + priorRun.html_url + ") exists (status: " + priorRun.status + ", conclusion: " + (priorRun.conclusion || "pending") + "). Recover its artifact or investigate before an explicit retry.")
+                .addRaw("Skipped: run for this exact main SHA [#" + priorRun.id + "](" + priorRun.html_url + ") exists (status: " + priorRun.status + ", conclusion: " + (priorRun.conclusion || "pending") + "). Recover its artifact or investigate before an explicit retry.")
                 .write();
               return;
             }

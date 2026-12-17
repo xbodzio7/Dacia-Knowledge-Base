@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 
 SOURCE_PATH = "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf"
-SOURCE_SHA256 = "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e8"
+SOURCE_SHA256 = "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e4632dd6ce85e8"
 EXPECTED_PAGE_COUNT = 25
 # Reuse visual reviews for pages 15-17 and 20-23. Render only the 18
 # outstanding pages identified by the retained candidate ledger/package.

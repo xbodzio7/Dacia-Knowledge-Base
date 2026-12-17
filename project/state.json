@@ -62,7 +62,7 @@
     "manifest_path": "project/packages/duster-mini-brochure-residual-source-wide-inventory-20261215.md",
     "source_code": "src_pl_duster_mini_brochure_20251020",
     "source_path": "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf",
-    "source_sha256": "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e8",
+    "source_sha256": "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e4632dd6ce85e8",
     "page_count": 25,
     "candidate_ledger_path": "data/reporting/official_dacia_pdf_candidate_ledger.json",
     "residual_pages": [
