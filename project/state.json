@@ -121,14 +121,18 @@
         "Confirmed the existing page-review/import boundary: pages 15-17 and 20-23 are excluded from repeat work; the residual scope is exactly 18 pages and 460 candidates.",
         "Rendered only physical pages 1-14, 18-19 and 24-25 at 120 DPI; verified the source SHA-256, 25-page count and per-image hashes from the render-only receipt (GitHub run 50032777826).",
         "Reviewed and reconciled the retained page-15 Expression, page-16 Journey and newly rendered page-18 Extreme speaker-count evidence; imported nine exact Expression/Extreme/Journey 4x2 observations (IDs 9066-9074).",
-        "Updated the Duster Eco-G 120 manual active and historical completeness scopes to include speaker_count; the historical 2026-02-06 scope exposes the one unsupported Essential slot instead of silently omitting the new fact."
+        "Updated the Duster Eco-G 120 manual active and historical completeness scopes to include speaker_count; the historical 2026-02-06 scope exposes the one unsupported Essential slot instead of silently omitting the new fact.",
+        "Downloaded and visually reviewed the retained render artifact for all 18 residual pages (1-14, 18-19, 24-25); recorded all 460 candidate IDs in a durable page-group review without repeating extraction, OCR or rendering.",
+        "Confirmed page-24 4x2 dimensions are already covered by 100 exact observations (10 attributes × 10 source-linked 4x2 configurations; IDs 2850-2949); confirmed Essential 4-speaker coverage already exists (ID 6100) and page-18 Extreme speaker-count closure is in PR #1137."
       ],
       "outstanding_steps": [
-        "Visually inspect and classify the remaining 459 retained candidate rows; the page-18 Extreme speaker-count fact group is closed.",
         "Reconcile every proposed fact with exact Duster configuration/powertrain applicability and current master data; preserve manual-only Eco-G and do not infer 4x4 dimensions or Hybrid-G 150 4x4 configurations.",
-        "Import only exact verified missing facts in append-only batches and update the durable report/state."
+        "Import only exact verified missing facts in append-only batches and update the durable report/state.",
+        "Reconcile page 12 ADAS descriptions and page 18 non-speaker equipment rows against exact configuration-level availability records/import specs and existing page-21-23 review reports.",
+        "Preserve the explicit no-import boundary for 4x4 dimensions on pages 7 and 24 until exact technical source/configuration links exist; do not infer them from equipment-only links."
       ],
-      "next_action": "Continue source-to-master classification of the remaining 459 retained candidates; reuse the closed Expression/Extreme/Journey speaker-count fact group and all prior page-review evidence."
+      "next_action": "Compare page-12 ADAS and page-18 non-speaker equipment statements against current availability master/import specs, using exact grade/configuration keys; import only verified missing states and retain no-repeat page evidence.",
+      "review_report_path": "data/reporting/duster_mini_residual_visual_page_review_20261217_001.json"
     }
   },
   "autonomy": {
