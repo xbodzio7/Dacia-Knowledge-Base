@@ -1,33 +1,37 @@
-# Duster Mini Extreme 4x2 speaker-count residual import — 2026-12-17
+# Duster Mini Expression, Extreme and Journey 4x2 speaker-count residual import — 2026-12-17
 
 - Package ID: `duster_mini_extreme_4x2_speaker_count_import_20261217_001`
-- Status: complete for this bounded three-record import
+- Status: complete for this bounded nine-record import
 - Source: `src_pl_duster_mini_brochure_20251020`
 - Source SHA-256: `84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e8`
-- Physical page: 18
-- Candidate ID: `6feda855c078b360434d976c68a7286b8712fec23c871d1de9c250688d0c0`
+- Physical pages: 15, 16 and 18
+- Retained candidate IDs: page 15 `e0df994b15ca7ee7042b4f71ca7509a3dd8647fd4256b2ff792589cf0d99862f`; page 16 `501be00fbecbeca4db407cacac7619dea37cd2d5815e4aeec6e0fda599c361fe`; page 18 `6feda855c078b360434d976c68a7286b8712fec23c871d1de9c250831ce4bc15`.
 
 ## Evidence and result
 
-The visually reviewed page 18 section **EXTREME = EXPRESSION +** explicitly states that the Media Display system has four speakers. The retained candidate ledger records the exact source line: `Bluetooth®, 4 głośniki i pakiet usług zdalnych`.
+The retained page-15 Expression evidence states four speakers; page 16 Journey states six speakers; the newly rendered page 18 Extreme section states four speakers. The prior page-15/16 reviews and their candidate-ledger records were reused without re-rendering or re-reviewing.
 
-The current master had no speaker-count observation for these three source-linked, active Extreme 4x2 configurations. Existing 4x4 Extreme records from page 17 were reused; no previously reviewed page was repeated.
+| Trim | Configuration | Value | Master row |
+|---|---|---:|---:|
+| Extreme | Eco-G 120 4x2 manual | 4 | 9066 |
+| Extreme | Mild Hybrid 140 4x2 manual | 4 | 9067 |
+| Extreme | Hybrid 155 4x2 automatic | 4 | 9068 |
+| Expression | Eco-G 120 4x2 manual | 4 | 9069 |
+| Expression | Mild Hybrid 140 4x2 manual | 4 | 9070 |
+| Expression | Hybrid 155 4x2 automatic | 4 | 9071 |
+| Journey | Eco-G 120 4x2 manual | 6 | 9072 |
+| Journey | Mild Hybrid 140 4x2 manual | 6 | 9073 |
+| Journey | Hybrid 155 4x2 automatic | 6 | 9074 |
 
-| Configuration | Value | New master row |
-|---|---:|---:|
-| Duster Extreme Eco-G 120 4x2 manual | 4 speakers | 9066 |
-| Duster Extreme Mild Hybrid 140 4x2 manual | 4 speakers | 9067 |
-| Duster Extreme Hybrid 155 4x2 automatic | 4 speakers | 9068 |
+## Scope controls
 
-## Controls
-
-- The source PDF identity and 25-page count were verified by the render-only receipt.
-- Only configurations explicitly represented in the source link register were included.
-- No value was projected to Eco-G 120 automatic, Eco-G 100, Mild Hybrid 130 4x2 or other configurations.
-- No colour, surcharge, accessory or option data was imported.
-- No current Polish cennik speaker-count conflict was found.
-- Three append-only master rows and one declarative import spec were added.
+- Only nine exact, active, source-linked 4x2 configurations were included.
+- The historical Duster Eco-G 120 manual scope now includes `speaker_count`; three of four configurations have source-dated observations by 2026-02-06. Essential remains explicitly missing because the retained brochure does not state its speaker count.
+- The active scope includes the attribute and resolves all four configurations using the historical brochure records plus later exact configurator observations already in the master.
+- No value was projected to Essential, Eco-G 120 automatic, Eco-G 100 or any unlinked configuration.
+- Existing 4x4 observations were reused unchanged.
+- No colours, surcharges, accessories or option packages were imported.
 
 ## Wider source review
 
-This closes only the page-18 Extreme speaker-count gap. The wider Duster Mini package remains active: 460 retained candidates across 18 residual pages still require grouped semantic disposition and source-to-master reconciliation. The 7 previously reviewed pages remain excluded from repeat work.
+This closes the Expression/Extreme/Journey 4x2 speaker-count fact group. The wider Duster Mini residual review remains active; 459 retained candidate rows still require classification. The 7 previously reviewed pages remain excluded from repeat processing.
