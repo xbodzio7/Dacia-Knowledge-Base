@@ -6,7 +6,7 @@
 - Selected: 2026-12-15
 - Source code: `src_pl_duster_mini_brochure_20251020`
 - PDF: `PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf`
-- Source SHA-256: `84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e8`
+- Source SHA-256: `84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e4632dd6ce85e8`
 - Pages: 25
 - Existing text candidate rows: 1,047
 - Master data changes at selection: none
