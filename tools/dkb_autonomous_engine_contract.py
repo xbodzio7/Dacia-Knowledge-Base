@@ -291,7 +291,7 @@ def check() -> None:
         'name: Dispatch the fixed Sandero render-only package when eligible',
         'name: Dispatch the fixed Duster Mini residual render-only package when eligible',
         'const packageId = "duster_mini_brochure_residual_source_wide_inventory_20261215_001"',
-        'const expectedSha = "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e8"',
+        'const expectedSha = "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e4632dd6ce85e8"',
         'const expectedPath = "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf"',
         'const workflowId = "duster-mini-brochure-render-only.yml"',
         'const priorRun = runs[0]',
