@@ -120,5 +120,5 @@ This manifest is preparatory only. Do not activate it in `project/state.json` un
 - Excluded prior-reviewed pages: 15-17 and 20-23.
 - The runner verifies the exact source SHA-256 and 25-page count, renders at 120 DPI, and records an image SHA-256 for each page.
 - Text extraction and OCR are explicitly disabled; the existing 1,047-row candidate ledger is reused unchanged.
-- The DKB Autonomous Engine dispatches this fixed workflow only when this exact package is active in canonical state. A successful or active prior run blocks repeat dispatch.
+- The DKB Autonomous Engine dispatches this fixed workflow only when this exact package is active in canonical state. Any prior workflow run blocks automatic repeat dispatch; recover its artifact or investigate before an explicit retry.
 - The render artifact is an evidence input only. It does not import data or mutate master CSVs.
