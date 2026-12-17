@@ -43,12 +43,12 @@ SCOPES = {
             "duster_iii_extreme_ecog120_4x2_manual",
             "duster_iii_journey_ecog120_4x2_manual",
         },
-        "technical_slots": 43,
-        "technical_records": 172,
-        "technical_present": 171,
+        "technical_slots": 44,
+        "technical_records": 176,
+        "technical_present": 175,
         "technical_missing": 1,
-        "technical_coverage_percent": "99.42",
-        "technical_comparisons": 273,
+        "technical_coverage_percent": "99.43",
+        "technical_comparisons": 276,
         "technical_differences": 2,
         "technical_not_comparable": 3,
         "equipment_records": 232,
@@ -241,8 +241,28 @@ class DusterReportingScopeTests(unittest.TestCase):
                 name,
             )
             self.assertEqual(report["areas"]["missing"], 0, name)
-            self.assertEqual(report["sections"]["missing"], 0, name)
-            self.assertEqual(report["gaps"], [], name)
+            expected_missing_sections = 1 if name == "ecog120" else 0
+            self.assertEqual(
+                report["sections"]["missing"], expected_missing_sections, name
+            )
+            if name == "ecog120":
+                self.assertEqual(
+                    report["gaps"],
+                    [
+                        {
+                            "source_code": "src_pl_duster_price_my26_py25_20260206",
+                            "configuration_code": "duster_iii_essential_ecog120_4x2_manual",
+                            "area": "technical",
+                            "section": "Infotainment",
+                            "attribute_code": "speaker_count",
+                            "fuel_type_code": "",
+                            "state": "record_missing",
+                        }
+                    ],
+                    name,
+                )
+            else:
+                self.assertEqual(report["gaps"], [], name)
 
     def test_comparisons_have_expected_complete_pairs(self) -> None:
         for name, scope in SCOPES.items():
@@ -299,15 +319,23 @@ class DusterReportingScopeTests(unittest.TestCase):
             )
             self.assertEqual(summary["total_differences"], scope["total_differences"], name)
 
-    def test_empty_evidence_is_valid_because_the_scopes_have_no_gaps(self) -> None:
-        expected = {
+    def test_evidence_summary_preserves_historical_not_stated_slot(self) -> None:
+        empty = {
             "ambiguous": 0,
             "found": 0,
             "not_stated": 0,
             "out_of_scope": 0,
             "total": 0,
         }
+        historical_not_stated = {
+            "ambiguous": 0,
+            "found": 0,
+            "not_stated": 1,
+            "out_of_scope": 0,
+            "total": 1,
+        }
         for name, report in self.comparison.items():
+            expected = historical_not_stated if name == "ecog120" else empty
             self.assertEqual(report["evidence_summary"], expected, name)
 
     def test_reporting_denominators_remain_independent(self) -> None:
