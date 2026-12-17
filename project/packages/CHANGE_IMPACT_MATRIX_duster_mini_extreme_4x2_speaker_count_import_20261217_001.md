@@ -21,7 +21,7 @@
 | Reports and package registry | Duster Mini JSON/Markdown report and residual source inventory | 1 | 2 | 0 | Nine imported rows and three retained candidate IDs are recorded |
 | Tests and review tooling | Duster reporting-scope test; dated brochure closure test/verifier; candidate coverage test | 0 | 3 | 0 | Historical gap and post-cutoff row boundaries are made explicit |
 | Project documentation | State, session continuity, changelog, state summary and impact matrix | 1 | 5 | 0 | Canonical counts and next action updated |
-| Exports and release assets | No schema/version change | 0 | 0 | 0 | Derived release outputs are rebuilt by existing release workflows |
+| Derived release outputs | No schema/version change | 0 | 0 | 0 | Derived release outputs are rebuilt by existing release workflows |
 
 ## Change-impact matrix
 
