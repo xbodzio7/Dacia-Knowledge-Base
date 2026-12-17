@@ -1,0 +1,79 @@
+name: Duster Mini brochure residual render-only evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      package_id:
+        description: Fixed allowlisted source package
+        required: true
+        type: choice
+        options:
+          - duster_mini_brochure_residual_source_wide_inventory_20261215_001
+  pull_request:
+    paths:
+      - ".github/workflows/duster-mini-brochure-render-only.yml"
+      - "tools/duster_mini_brochure_render_only.py"
+      - "tools/test_duster_mini_brochure_render_only.py"
+      - "project/packages/duster-mini-brochure-residual-source-wide-inventory-20261215.md"
+      - "project/SESSION_CONTINUITY.md"
+      - "project/AI_WORKING_AGREEMENT.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: duster-mini-brochure-render-only-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  contract:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out exact pull-request head without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Validate render-only contract and regression tests
+        run: |
+          set -euo pipefail
+          grep -Fq 'type: choice' .github/workflows/duster-mini-brochure-render-only.yml
+          grep -Fq 'contents: read' .github/workflows/duster-mini-brochure-render-only.yml
+          grep -Fq 'text_extraction_performed' tools/duster_mini_brochure_render_only.py
+          grep -Fq 'ocr_performed' tools/duster_mini_brochure_render_only.py
+          grep -Fq 'pdftoppm' tools/duster_mini_brochure_render_only.py
+          ! grep -Fq 'pdftotext' tools/duster_mini_brochure_render_only.py
+          ! grep -Fq 'tesseract' tools/duster_mini_brochure_render_only.py
+          python -m unittest discover -s tests -p test_duster_mini_brochure_render_only.py -v
+
+  render:
+    if: github.event_name == 'workflow_dispatch' && inputs.package_id == 'duster_mini_brochure_residual_source_wide_inventory_20261215_001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out immutable source revision without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install pinned PDF renderer
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends poppler-utils
+          test "$(pdfinfo -v 2>&1 | head -n 1)" = "pdfinfo version 24.02.0"
+          test "$(pdftoppm -v 2>&1 | head -n 1)" = "pdftoppm version 24.02.0"
+      - name: Render only the 18 residual pages
+        run: |
+          set -euo pipefail
+          python tools/duster_mini_brochure_render_only.py \
+            --source "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf" \
+            --output-dir "${RUNNER_TEMP}/duster-mini-render-only"
+      - name: Upload render manifest and page images
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: duster-mini-brochure-render-only-${{ github.run_id }}
+          path: ${{ runner.temp }}/duster-mini-render-only/
+          if-no-files-found: error
+          retention-days: 30

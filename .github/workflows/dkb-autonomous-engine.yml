@@ -194,6 +194,55 @@ jobs:
               .addRaw(`Dispatched two bounded jobs for exact archived source \`${sourcePath}\` (SHA-256 \`${expectedSha}\`): pages 2-3 and 7-8. Existing pages 4-6 are excluded from extraction. The analysis artifacts are retained for 90 days; recover and persist page hashes/text plus run identifiers before any later rerun. Dispatch initiated from main SHA \`${context.sha}\`.`)
               .write();
 
+      - name: Dispatch the fixed Duster Mini residual render-only package when eligible
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            if (context.ref !== "refs/heads/main") {
+              throw new Error("Duster Mini dispatch is allowed only from trusted main.");
+            }
+
+            const fs = require("node:fs");
+            const state = JSON.parse(fs.readFileSync("project/state.json", "utf8"));
+            const pkg = state.next_package;
+            const packageId = "duster_mini_brochure_residual_source_wide_inventory_20261215_001";
+            const expectedSha = "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e8";
+            const expectedPath = "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf";
+            const manifestPath = "project/packages/duster-mini-brochure-residual-source-wide-inventory-20261215.md";
+            const workflowId = "duster-mini-brochure-render-only.yml";
+
+            if (!pkg || pkg.package_id !== packageId || pkg.status !== "active" ||
+                pkg.source_sha256 !== expectedSha || pkg.source_path !== expectedPath ||
+                pkg.manifest_path !== manifestPath || pkg.page_count !== 25 ||
+                !fs.existsSync(expectedPath) || !fs.existsSync(manifestPath)) {
+              core.info("Duster Mini residual package is not the exact active canonical package; no dispatch.");
+              return;
+            }
+
+            const { owner, repo } = context.repo;
+            const { data } = await github.rest.actions.listWorkflowRuns({
+              owner, repo, workflow_id: workflowId, branch: "main",
+              event: "workflow_dispatch", per_page: 100
+            });
+            const runs = data.workflow_runs || [];
+            const priorRun = runs[0];
+            if (priorRun) {
+              core.info("Idempotency guard: any prior Duster Mini render run blocks automatic retry.");
+              await core.summary.addHeading("Duster Mini residual render-only dispatch")
+                .addRaw("Skipped: prior run [#" + priorRun.id + "](" + priorRun.html_url + ") exists (status: " + priorRun.status + ", conclusion: " + (priorRun.conclusion || "pending") + "). Recover its artifact or investigate before an explicit retry.")
+                .write();
+              return;
+            }
+
+            await github.rest.actions.createWorkflowDispatch({
+              owner, repo, workflow_id: workflowId, ref: "main",
+              inputs: { package_id: packageId }
+            });
+            await core.summary.addHeading("Duster Mini residual render-only dispatch")
+              .addRaw("Dispatched fixed package " + packageId + " from main SHA " + context.sha + ". Only pages 1-14, 18-19 and 24-25 are rendered; pages 15-17 and 20-23 are excluded. No text extraction or OCR.")
+              .write();
+
       - name: Discover open same-repository PRs and dispatch only missing gates
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
