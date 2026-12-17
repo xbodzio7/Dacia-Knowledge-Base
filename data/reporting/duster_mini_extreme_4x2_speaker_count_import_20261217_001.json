@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "report_id": "duster_mini_extreme_4x2_speaker_count_import_20261217_001",
+  "package_id": "duster_mini_extreme_4x2_speaker_count_import_20261217_001",
+  "status": "complete",
+  "generated_on": "2026-12-17",
+  "title": "Duster Mini Extreme 4x2 speaker-count residual import",
+  "source": {
+    "source_code": "src_pl_duster_mini_brochure_20251020",
+    "document_date": "2025-10-20",
+    "file_path": "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf",
+    "sha256": "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e8",
+    "physical_page": 18,
+    "source_section": "WERSJE WYPOSAŻENIA — EXTREME",
+    "candidate_id": "6feda855c078b360434d976c68a7286b8712fec23c871d1de9c250688d0c0"
+  },
+  "scope": {
+    "attribute_code": "speaker_count",
+    "observation_date": "2025-10-20",
+    "source_statement": "System Media Display: Bluetooth®, 4 głośniki i pakiet usług zdalnych",
+    "candidate_disposition": "exact_new_import_candidate",
+    "configurations": [
+      {
+        "configuration_code": "duster_iii_extreme_ecog120_4x2_manual",
+        "value": 4,
+        "trim": "Extreme",
+        "powertrain": "Eco-G 120 4x2 manual"
+      },
+      {
+        "configuration_code": "duster_iii_extreme_mildhybrid140_4x2_manual",
+        "value": 4,
+        "trim": "Extreme",
+        "powertrain": "Mild Hybrid 140 4x2 manual"
+      },
+      {
+        "configuration_code": "duster_iii_extreme_hybrid155_4x2_automatic",
+        "value": 4,
+        "trim": "Extreme",
+        "powertrain": "Hybrid 155 4x2 automatic"
+      }
+    ],
+    "expected_slots": 3,
+    "present_before_import": 0,
+    "imported_slots": 3,
+    "missing_after_import": 0
+  },
+  "imported_records": [
+    {
+      "id": 9066,
+      "configuration_code": "duster_iii_extreme_ecog120_4x2_manual",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "page": 18
+    },
+    {
+      "id": 9067,
+      "configuration_code": "duster_iii_extreme_mildhybrid140_4x2_manual",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "page": 18
+    },
+    {
+      "id": 9068,
+      "configuration_code": "duster_iii_extreme_hybrid155_4x2_automatic",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "page": 18
+    }
+  ],
+  "validation": {
+    "source_sha256_verified": true,
+    "source_page_visually_reviewed": true,
+    "candidate_id_matches_retained_ledger": true,
+    "source_configuration_pairs_registered": true,
+    "configurations_active": true,
+    "duplicate_records": 0,
+    "current_cennik_conflict_found": false,
+    "attribute_contract": {
+      "data_type": "integer",
+      "unit": "",
+      "status": "active"
+    },
+    "import_spec": "data/imports/configuration_values/duster-mini-page18-extreme-4x2-speaker-count-20251020.json",
+    "master_mutations": 3
+  },
+  "boundaries": [
+    "Only the three exact Extreme 4x2 configurations linked to the brochure source were populated.",
+    "No projection to Eco-G 120 automatic, Eco-G 100, Mild Hybrid 130 4x2 or other configurations.",
+    "Previously imported Extreme 4x4 speaker-count records from page 17 were reused unchanged.",
+    "Previously reviewed pages 15-17 and 20-23 were not re-rendered or re-reviewed.",
+    "No colour, surcharge, accessory or option records were imported.",
+    "The wider 460-candidate source-wide reconciliation remains in progress."
+  ],
+  "completed_on": "2026-12-17"
+}
