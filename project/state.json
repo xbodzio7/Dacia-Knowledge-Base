@@ -54,7 +54,7 @@
     "package_id": "duster_mini_brochure_residual_source_wide_inventory_20261215_001",
     "kind": "source_brochure_assimilation",
     "name": "Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation",
-    "status": "planned",
+    "status": "active",
     "goal": "Review the 18 outstanding physical pages of the archived 25-page Polish Duster Mini brochure, classify all 460 retained text candidates against current source-linked master data and import only exact verified missing facts. Reuse all prior page reviews and imports.",
     "source_paths": [
       "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf"
