@@ -25,10 +25,10 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-def fingerprint(path: Path) -> dict[str, str]:
+def fingerprint(path: Path, root: Path = ROOT) -> dict[str, str]:
     data = path.read_bytes()
     return {
-        "path": str(path.relative_to(ROOT)),
+        "path": str(path.relative_to(root)),
         "sha256": hashlib.sha256(data).hexdigest(),
         "git_blob_sha": hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest(),
     }
@@ -108,7 +108,7 @@ def reconcile(root: Path = ROOT) -> dict[str, Any]:
             "master_mutations": 0,
             "pdf_operations": 0,
         },
-        "input_fingerprints": [fingerprint(path) for path in paths],
+        "input_fingerprints": [fingerprint(path, root) for path in paths],
         "scope_boundary": [
             "The 13 Bigster catalogue prices are already covered by the six-family catalogue-price comparison; they are not counted again here.",
             "Older July 2026 cennik and December 2025 brochure observations remain historical and are not promoted to current evidence.",
