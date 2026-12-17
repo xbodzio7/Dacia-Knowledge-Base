@@ -2450,3 +2450,13 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - The 11 Jogger catalogue prices are already covered by the six-family comparison. Historical October metallic-paint pair and previous-edition paint discrepancy remain deferred; no named colour is inferred. No PDF extraction/rendering, import or master mutation.
 - Canonical test baseline advanced 2105 → 2108; state summary and four generated documentation baseline blocks synchronized. PR validation is pending.
 - Next: validate the exact Jogger PR head; after six required PASS checks, squash-merge. Then assess Sandero and Spring for retained exact current-edition facts. Do not repeat PDF work or promote historical sources.
+
+
+# 2026-12-17 — Shift to actionable missing-data intake (Duster Mini)
+
+- PR #1134 merged after all six required checks passed; merge SHA d271ab72198d9f39e10a04f685dcd0216e366294. Jogger's 12 retained 2026-11-02 special non-metallic paint mappings are exactly represented in master; no mutation.
+- Current-cennik retained import comparisons confirmed existing master coverage for the checked source fact sets: 73 catalogue-price facts, 1,247 Striker facts, 64 Duster commercial mappings, 18 Duster page-9 technical scalars, 86 Bigster commercial mappings, 3 Bigster Hybrid 155 voltage rows, 12 Jogger paint mappings, 209 Sandero commercial mappings, 111 Sandero scalar values, 27 Sandero equipment availability rows and 10 Spring commercial mappings. These are verification counts, not newly imported records. Cennik source/semantic deferrals remain unresolved and must not be described as fully reconciled.
+- The next actionable source-backed backlog is the Duster Mini 2025-10-20 brochure: the retained text ledger already contains 1,047 candidates across 25 pages; prior reviews/imports cover pages 15-17 and 20-23. Exactly 460 candidates remain on pages 1-14, 18-19 and 24-25.
+- Activated package duster_mini_brochure_residual_source_wide_inventory_20261215_001. Added a fixed render-only runner/workflow and an idempotent AE dispatch gate. It verifies source SHA-256 84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e8, page count 25, renders only the 18 residual pages at 120 DPI, and records per-image hashes. No text extraction, OCR, PDF repeat work, import or master mutation in this render phase.
+- Test baseline advanced 2108 -> 2112; project state summary and managed documentation baseline blocks synchronized.
+- Next: inspect the render artifact, classify the 460 existing candidates, and append only exact verified missing facts. Preserve manual-only Eco-G, exact configuration boundaries, and all prior page review/import receipts.
