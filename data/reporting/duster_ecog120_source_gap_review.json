@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "as_of": "2026-08-01",
+  "kind": "configuration_source_gap_review",
+  "model_code": "duster",
+  "configuration_code": "duster_iii_essential_ecog120_4x2_manual",
+  "source_code": "src_pl_duster_price_my26_py25_20260206",
+  "source_path": "PDF/Cenniki/DACIA DUSTER cennik MY26 PY25.pdf",
+  "source_sha256": "f6126fd4546031c643248b0e19639aa5736e54f8088567460681c938be3932b7",
+  "source_observation_date": "2026-02-06",
+  "initial_gap": {
+    "reported_records": 1,
+    "unique_slots": 1,
+    "scope_files": [
+      "duster_ecog120_completeness.json",
+      "historical/duster_ecog120_completeness_20260206.json"
+    ]
+  },
+  "resolution": {
+    "scalar_values": [],
+    "ranges": [],
+    "reporting_context_corrections": []
+  },
+  "excluded_alternatives": [
+    {
+      "attribute_code": "speaker_count",
+      "value": "4",
+      "reason": "The exact Essential Eco-G 120 configurator observation is dated 2026-08-09 and is later than the 2026-02-06 historical source cutoff; it cannot be projected backward."
+    }
+  ],
+  "reconciliation": {
+    "classification": "source_exhausted_not_stated",
+    "resolved_unique_slots": 0,
+    "remaining_unique_slots": 1,
+    "remaining_slots": [
+      {
+        "attribute_code": "speaker_count",
+        "fuel_type_code": "",
+        "reason": "not_stated_in_source"
+      }
+    ],
+    "boundary": "The 2026-02-06 Polish Duster MY26/PY25 price list does not state the speaker count for the Essential Eco-G 120 4x2 manual configuration. The retained 2025-10-20 brochure review covers Expression, Journey and Extreme, not Essential. The later 2026-08-09 configurator observation is outside this historical cutoff; no value is inferred or backdated."
+  }
+}

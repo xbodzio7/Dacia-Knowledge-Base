@@ -17,9 +17,9 @@
   "baseline": {
     "tests": 2112,
     "csv_files": 48,
-    "rows": 24275,
-    "configuration_values": 9034,
-    "configuration_import_specs": 260,
+    "rows": 24284,
+    "configuration_values": 9043,
+    "configuration_import_specs": 263,
     "configuration_value_ranges": 472,
     "configuration_range_import_specs": 28,
     "availability_records": 11098,
@@ -118,15 +118,17 @@
       "status": "in_progress",
       "completed_steps": [
         "Revalidated the retained 25-page text candidate ledger against the exact Duster Mini source SHA-256; 1,047 candidates are already recorded, so no text extraction is needed.",
-        "Confirmed the existing page-review/import boundary: pages 15-17 and 20-23 are excluded from repeat work; the residual scope is exactly 18 pages and 460 candidates."
+        "Confirmed the existing page-review/import boundary: pages 15-17 and 20-23 are excluded from repeat work; the residual scope is exactly 18 pages and 460 candidates.",
+        "Rendered only physical pages 1-14, 18-19 and 24-25 at 120 DPI; verified the source SHA-256, 25-page count and per-image hashes from the render-only receipt (GitHub run 50032777826).",
+        "Reviewed and reconciled the retained page-15 Expression, page-16 Journey and newly rendered page-18 Extreme speaker-count evidence; imported nine exact Expression/Extreme/Journey 4x2 observations (IDs 9066-9074).",
+        "Updated the Duster Eco-G 120 manual active and historical completeness scopes to include speaker_count; the historical 2026-02-06 scope exposes the one unsupported Essential slot instead of silently omitting the new fact."
       ],
       "outstanding_steps": [
-        "Render only pages 1-14, 18-19 and 24-25 at the pinned 120 DPI, recording page/image hashes and runtime provenance.",
-        "Visually inspect the 18 pages and classify all 460 candidates as represented, importable gap, corroboration, context, accessory/option, conflict or unresolved.",
+        "Visually inspect and classify the remaining 459 retained candidate rows; the page-18 Extreme speaker-count fact group is closed.",
         "Reconcile every proposed fact with exact Duster configuration/powertrain applicability and current master data; preserve manual-only Eco-G and do not infer 4x4 dimensions or Hybrid-G 150 4x4 configurations.",
         "Import only exact verified missing facts in append-only batches and update the durable report/state."
       ],
-      "next_action": "Dispatch and inspect the render-only artifact for the exact 18-page residual allowlist; then convert only visually verified source facts into import specifications and append missing master rows."
+      "next_action": "Continue source-to-master classification of the remaining 459 retained candidates; reuse the closed Expression/Extreme/Journey speaker-count fact group and all prior page-review evidence."
     }
   },
   "autonomy": {

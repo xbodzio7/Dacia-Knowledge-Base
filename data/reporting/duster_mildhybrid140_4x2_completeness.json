@@ -141,6 +141,10 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "speaker_count",
+      "fuel_type_code": ""
+    },
+    {
       "attribute_code": "standard_tyre_specification",
       "fuel_type_code": ""
     },

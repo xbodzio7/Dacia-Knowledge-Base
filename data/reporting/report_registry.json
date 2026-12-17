@@ -119,7 +119,8 @@
         "data/reporting/sandero_stepway_expression_source_gap_review.json",
         "data/reporting/sandero_stepway_extreme_auto_source_gap_review.json",
         "data/reporting/sandero_stepway_extreme_source_gap_review.json",
-        "data/reporting/sandero_tce_catalog_source_gap_review.json"
+        "data/reporting/sandero_tce_catalog_source_gap_review.json",
+        "data/reporting/duster_ecog120_source_gap_review.json"
       ],
       "depends_on_globs": [
         "data/reporting/*_completeness.json"

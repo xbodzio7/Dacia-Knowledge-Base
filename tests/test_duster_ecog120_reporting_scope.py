@@ -43,15 +43,20 @@ SCOPES = {
             "duster_iii_extreme_ecog120_4x2_manual",
             "duster_iii_journey_ecog120_4x2_manual",
         },
-        "technical_slots": 42,
-        "technical_records": 168,
-        "technical_comparisons": 270,
+        "technical_slots": 43,
+        "technical_records": 172,
+        "technical_present": 171,
+        "technical_missing": 1,
+        "technical_coverage_percent": "99.42",
+        "technical_comparisons": 276,
+        "technical_differences": 2,
+        "technical_not_comparable": 3,
         "equipment_records": 232,
         "pair_count": 6,
         "equal_prices": 0,
         "different_prices": 6,
         "equipment_differences": 81,
-        "total_differences": 87,
+        "total_differences": 89,
     },
     "hybrid140": {
         "spec": REPOSITORY / "data" / "reporting" / "duster_hybrid140_completeness.json",
@@ -80,15 +85,16 @@ SCOPES = {
             "duster_iii_extreme_hybrid155_4x2_automatic",
             "duster_iii_journey_hybrid155_4x2_automatic",
         },
-        "technical_slots": 36,
-        "technical_records": 108,
-        "technical_comparisons": 129,
+        "technical_slots": 37,
+        "technical_records": 111,
+        "technical_comparisons": 132,
+        "technical_differences": 2,
         "equipment_records": 174,
         "pair_count": 3,
         "equal_prices": 0,
         "different_prices": 3,
         "equipment_differences": 28,
-        "total_differences": 31,
+        "total_differences": 33,
     },
     "mildhybrid130_4x2": {
         "spec": REPOSITORY / "data" / "reporting" / "duster_mildhybrid130_4x2_completeness.json",
@@ -135,15 +141,16 @@ SCOPES = {
             "duster_iii_extreme_mildhybrid140_4x2_manual",
             "duster_iii_journey_mildhybrid140_4x2_manual",
         },
-        "technical_slots": 39,
-        "technical_records": 117,
-        "technical_comparisons": 138,
+        "technical_slots": 40,
+        "technical_records": 120,
+        "technical_comparisons": 141,
+        "technical_differences": 2,
         "equipment_records": 174,
         "pair_count": 3,
         "equal_prices": 0,
         "different_prices": 3,
         "equipment_differences": 28,
-        "total_differences": 31,
+        "total_differences": 33,
     },
 }
 
@@ -193,22 +200,31 @@ class DusterReportingScopeTests(unittest.TestCase):
     def test_completeness_is_one_hundred_percent(self) -> None:
         for name, scope in SCOPES.items():
             expected = scope["technical_records"]
+            present = scope.get("technical_present", expected)
+            missing = scope.get("technical_missing", 0)
+            coverage = scope.get("technical_coverage_percent", "100.00")
             report = self.completeness[name]
             self.assertEqual(
                 report["technical"],
                 {
                     "applicable": expected,
-                    "coverage_percent": "100.00",
+                    "coverage_percent": coverage,
                     "denominator": expected,
-                    "missing": 0,
+                    "missing": missing,
                     "not_applicable": 0,
-                    "present": expected,
+                    "present": present,
                 },
                 name,
             )
             self.assertEqual(report["equipment"]["coverage_percent"], "100.00", name)
             self.assertEqual(report["equipment"]["recorded"], scope["equipment_records"], name)
-            self.assertEqual(report["gaps"], {"equipment": [], "technical": []}, name)
+            if name == "ecog120":
+                self.assertEqual(report["gaps"]["equipment"], [], name)
+                self.assertEqual(len(report["gaps"]["technical"]), 1, name)
+                self.assertIn("speaker_count", str(report["gaps"]["technical"]), name)
+                self.assertIn("duster_iii_essential_ecog120_4x2_manual", str(report["gaps"]["technical"]), name)
+            else:
+                self.assertEqual(report["gaps"], {"equipment": [], "technical": []}, name)
 
     def test_source_coverage_is_complete(self) -> None:
         for name, report in self.coverage.items():
@@ -225,8 +241,28 @@ class DusterReportingScopeTests(unittest.TestCase):
                 name,
             )
             self.assertEqual(report["areas"]["missing"], 0, name)
-            self.assertEqual(report["sections"]["missing"], 0, name)
-            self.assertEqual(report["gaps"], [], name)
+            expected_missing_sections = 1 if name == "ecog120" else 0
+            self.assertEqual(
+                report["sections"]["missing"], expected_missing_sections, name
+            )
+            if name == "ecog120":
+                self.assertEqual(
+                    report["gaps"],
+                    [
+                        {
+                            "source_code": "src_pl_duster_price_my26_py25_20260206",
+                            "configuration_code": "duster_iii_essential_ecog120_4x2_manual",
+                            "area": "technical",
+                            "section": "Infotainment",
+                            "attribute_code": "speaker_count",
+                            "fuel_type_code": "",
+                            "state": "record_missing",
+                        }
+                    ],
+                    name,
+                )
+            else:
+                self.assertEqual(report["gaps"], [], name)
 
     def test_comparisons_have_expected_complete_pairs(self) -> None:
         for name, scope in SCOPES.items():
@@ -238,9 +274,10 @@ class DusterReportingScopeTests(unittest.TestCase):
                 Counter({"different_version_same_transmission": pair_count}),
                 name,
             )
+            expected_not_comparable = {0, 1} if name == "ecog120" else {0}
             self.assertEqual(
                 {pair["summary"]["technical"]["not_comparable"] for pair in report["pairs"]},
-                {0},
+                expected_not_comparable,
                 name,
             )
 
@@ -255,8 +292,8 @@ class DusterReportingScopeTests(unittest.TestCase):
                 {
                     "comparisons": technical_comparisons,
                     "different": scope.get("technical_differences", 0),
-                    "equal": technical_comparisons - scope.get("technical_differences", 0),
-                    "not_comparable": 0,
+                    "equal": technical_comparisons - scope.get("technical_differences", 0) - scope.get("technical_not_comparable", 0),
+                    "not_comparable": scope.get("technical_not_comparable", 0),
                 },
                 name,
             )
@@ -282,15 +319,23 @@ class DusterReportingScopeTests(unittest.TestCase):
             )
             self.assertEqual(summary["total_differences"], scope["total_differences"], name)
 
-    def test_empty_evidence_is_valid_because_the_scopes_have_no_gaps(self) -> None:
-        expected = {
+    def test_evidence_summary_preserves_historical_not_stated_slot(self) -> None:
+        empty = {
             "ambiguous": 0,
             "found": 0,
             "not_stated": 0,
             "out_of_scope": 0,
             "total": 0,
         }
+        historical_not_stated = {
+            "ambiguous": 0,
+            "found": 0,
+            "not_stated": 1,
+            "out_of_scope": 0,
+            "total": 1,
+        }
         for name, report in self.comparison.items():
+            expected = historical_not_stated if name == "ecog120" else empty
             self.assertEqual(report["evidence_summary"], expected, name)
 
     def test_reporting_denominators_remain_independent(self) -> None:

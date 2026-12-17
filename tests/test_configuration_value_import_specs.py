@@ -634,12 +634,36 @@ class ConfigurationValueImportSpecTests(unittest.TestCase):
                     "duster_iii_extreme_hybridg150_4x4_automatic",
                 },
             },
+            "duster-mini-page15-expression-4x2-speaker-count-20251020.json": {
+                "page": 15, "id_start": 9069, "attribute": "speaker_count", "value": "4", "row_count": 3,
+                "configurations": {
+                    "duster_iii_expression_ecog120_4x2_manual",
+                    "duster_iii_expression_mildhybrid140_4x2_manual",
+                    "duster_iii_expression_hybrid155_4x2_automatic",
+                },
+            },
+            "duster-mini-page16-journey-4x2-speaker-count-20251020.json": {
+                "page": 16, "id_start": 9072, "attribute": "speaker_count", "value": "6", "row_count": 3,
+                "configurations": {
+                    "duster_iii_journey_ecog120_4x2_manual",
+                    "duster_iii_journey_mildhybrid140_4x2_manual",
+                    "duster_iii_journey_hybrid155_4x2_automatic",
+                },
+            },
+            "duster-mini-page18-extreme-4x2-speaker-count-20251020.json": {
+                "page": 18, "id_start": 9066, "attribute": "speaker_count", "value": "4", "row_count": 3,
+                "configurations": {
+                    "duster_iii_extreme_ecog120_4x2_manual",
+                    "duster_iii_extreme_mildhybrid140_4x2_manual",
+                    "duster_iii_extreme_hybrid155_4x2_automatic",
+                },
+            },
         }
         selected = {
             spec.path.name: spec
             for spec in self.specs
             if spec.path.name.startswith("duster-mini-page") and any(
-                f"duster-mini-page{page}-" in spec.path.name for page in (15, 16, 17)
+                f"duster-mini-page{page}-" in spec.path.name for page in (15, 16, 17, 18)
             )
         }
         self.assertEqual(set(selected), set(expected_specs))

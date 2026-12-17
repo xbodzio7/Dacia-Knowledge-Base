@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "report_id": "duster_mini_extreme_4x2_speaker_count_import_20261217_001",
+  "package_id": "duster_mini_extreme_4x2_speaker_count_import_20261217_001",
+  "status": "complete",
+  "generated_on": "2026-12-17",
+  "title": "Duster Mini Expression, Extreme and Journey 4x2 speaker-count residual import",
+  "source": {
+    "source_code": "src_pl_duster_mini_brochure_20251020",
+    "document_date": "2025-10-20",
+    "file_path": "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf",
+    "sha256": "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e8",
+    "physical_page": 18,
+    "source_section": "WERSJE WYPOSAŻENIA — EXTREME",
+    "candidate_id": "6feda855c078b360434d976c68a7286b8712fec23c871d1de9c250831ce4bc15",
+    "physical_pages": [
+      15,
+      16,
+      18
+    ]
+  },
+  "scope": {
+    "attribute_code": "speaker_count",
+    "observation_date": "2025-10-20",
+    "source_statement": "System Media Display: Bluetooth®, 4 głośniki i pakiet usług zdalnych",
+    "candidate_disposition": "exact_new_import_candidate",
+    "configurations": [
+      {
+        "configuration_code": "duster_iii_expression_ecog120_4x2_manual",
+        "value": 4,
+        "trim": "Expression",
+        "page": 15
+      },
+      {
+        "configuration_code": "duster_iii_expression_mildhybrid140_4x2_manual",
+        "value": 4,
+        "trim": "Expression",
+        "page": 15
+      },
+      {
+        "configuration_code": "duster_iii_expression_hybrid155_4x2_automatic",
+        "value": 4,
+        "trim": "Expression",
+        "page": 15
+      },
+      {
+        "configuration_code": "duster_iii_extreme_ecog120_4x2_manual",
+        "value": 4,
+        "trim": "Extreme",
+        "page": 18
+      },
+      {
+        "configuration_code": "duster_iii_extreme_mildhybrid140_4x2_manual",
+        "value": 4,
+        "trim": "Extreme",
+        "page": 18
+      },
+      {
+        "configuration_code": "duster_iii_extreme_hybrid155_4x2_automatic",
+        "value": 4,
+        "trim": "Extreme",
+        "page": 18
+      },
+      {
+        "configuration_code": "duster_iii_journey_ecog120_4x2_manual",
+        "value": 6,
+        "trim": "Journey",
+        "page": 16
+      },
+      {
+        "configuration_code": "duster_iii_journey_mildhybrid140_4x2_manual",
+        "value": 6,
+        "trim": "Journey",
+        "page": 16
+      },
+      {
+        "configuration_code": "duster_iii_journey_hybrid155_4x2_automatic",
+        "value": 6,
+        "trim": "Journey",
+        "page": 16
+      }
+    ],
+    "expected_slots": 9,
+    "present_before_import": 0,
+    "imported_slots": 9,
+    "missing_after_import": 0,
+    "source_statements": [
+      {
+        "trim": "Expression",
+        "page": 15,
+        "value": 4,
+        "text": "DAB, 1 port USB-C, 4 głośniki, system mocowania fotelików"
+      },
+      {
+        "trim": "Journey",
+        "page": 16,
+        "value": 6,
+        "text": "Bluetooth®, 6 głośników, system"
+      },
+      {
+        "trim": "Extreme",
+        "page": 18,
+        "value": 4,
+        "text": "Bluetooth®, 4 głośniki i pakiet usług"
+      }
+    ]
+  },
+  "imported_records": [
+    {
+      "id": 9066,
+      "configuration_code": "duster_iii_extreme_ecog120_4x2_manual",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "page": 18
+    },
+    {
+      "id": 9067,
+      "configuration_code": "duster_iii_extreme_mildhybrid140_4x2_manual",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "page": 18
+    },
+    {
+      "id": 9068,
+      "configuration_code": "duster_iii_extreme_hybrid155_4x2_automatic",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "page": 18
+    },
+    {
+      "id": 9069,
+      "configuration_code": "duster_iii_expression_ecog120_4x2_manual",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "page": 15
+    },
+    {
+      "id": 9070,
+      "configuration_code": "duster_iii_expression_mildhybrid140_4x2_manual",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "page": 15
+    },
+    {
+      "id": 9071,
+      "configuration_code": "duster_iii_expression_hybrid155_4x2_automatic",
+      "attribute_code": "speaker_count",
+      "value": 4,
+      "page": 15
+    },
+    {
+      "id": 9072,
+      "configuration_code": "duster_iii_journey_ecog120_4x2_manual",
+      "attribute_code": "speaker_count",
+      "value": 6,
+      "page": 16
+    },
+    {
+      "id": 9073,
+      "configuration_code": "duster_iii_journey_mildhybrid140_4x2_manual",
+      "attribute_code": "speaker_count",
+      "value": 6,
+      "page": 16
+    },
+    {
+      "id": 9074,
+      "configuration_code": "duster_iii_journey_hybrid155_4x2_automatic",
+      "attribute_code": "speaker_count",
+      "value": 6,
+      "page": 16
+    }
+  ],
+  "validation": {
+    "source_sha256_verified": true,
+    "source_page_visually_reviewed": true,
+    "candidate_id_matches_retained_ledger": true,
+    "source_configuration_pairs_registered": true,
+    "configurations_active": true,
+    "duplicate_records": 0,
+    "current_cennik_conflict_found": false,
+    "attribute_contract": {
+      "data_type": "integer",
+      "unit": "",
+      "status": "active"
+    },
+    "import_spec": "data/imports/configuration_values/duster-mini-page18-extreme-4x2-speaker-count-20251020.json",
+    "master_mutations": 9,
+    "source_pages_visually_reviewed": [
+      18
+    ],
+    "prior_page_reviews_reused": [
+      15,
+      16
+    ],
+    "prior_pages_reprocessed": []
+  },
+  "boundaries": [
+    "Only the nine exact Expression, Extreme and Journey 4x2 configurations linked to the brochure source were populated.",
+    "The Expression and Journey facts reuse the retained page-15 and page-16 review evidence; neither page was re-rendered or re-reviewed.",
+    "Page 18 was rendered once in the allowlisted render-only run and visually reviewed for the Extreme statement.",
+    "No value was projected to the Essential trim, Eco-G 120 automatic, Eco-G 100 or any unlinked configuration.",
+    "Previously imported Expression, Extreme and Journey 4x4 speaker-count records were reused unchanged.",
+    "No colour, surcharge, accessory or option records were imported.",
+    "The historical Eco-G 120 manual scope now exposes the one still-unsupported Essential speaker-count slot rather than projecting a value.",
+    "The wider 459-candidate source-wide reconciliation remains in progress."
+  ],
+  "completed_on": "2026-12-17",
+  "source_candidates": [
+    {
+      "page": 15,
+      "candidate_id": "e0df994b15ca7ee7042b4f71ca7509a3dd8647fd4256b2ff792589cf0d99862f",
+      "text": "DAB, 1 port USB-C, 4 głośniki, system mocowania fotelików",
+      "prior_review_reused": true
+    },
+    {
+      "page": 16,
+      "candidate_id": "501be00fbecbeca4db407cacac7619dea37cd2d5815e4aeec6e0fda599c361fe",
+      "text": "Bluetooth®, 6 głośników, system",
+      "prior_review_reused": true
+    },
+    {
+      "page": 18,
+      "candidate_id": "6feda855c078b360434d976c68a7286b8712fec23c871d1de9c250831ce4bc15",
+      "text": "Bluetooth®, 4 głośniki i pakiet usług",
+      "prior_review_reused": false
+    }
+  ]
+}
