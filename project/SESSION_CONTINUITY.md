@@ -1,3 +1,16 @@
+# Latest durable checkpoint — 2026-12-17 (Duster Mini speaker-count 4x2 coverage; PR #1137)
+
+- **Verified main/base:** `79be65421181816f034177a76a70e17f17a79012`.
+- **Working branch:** `feature/duster-mini-extreme-4x2-speaker-count-20261217`; pre-documentation head: `d222d459cbb9d47b8b8fc3fe64b821b4379e28c0`. **PR:** [#1137](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1137).
+- **Render:** Duster Mini render-only run [#50032777826](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/50032777826) succeeded. Artifact #17106240238 covers only pages 1–14, 18–19 and 24–25; source SHA-256, 25-page count, renderer 24.02.0, 120 DPI and 18 page-image hashes were recorded. Pages 15–17 and 20–23 were excluded from rendering.
+- **Data additions:** nine source-backed `speaker_count` observations were added (IDs 9066–9074): Expression 4 speakers (page 15), Extreme 4 speakers (page 18), Journey 6 speakers (page 16), each for the three source-linked 4x2 configurations. Page-15/16 review evidence was reused without re-render/re-review; page 18 was visually reviewed from the new artifact. Import specs: `duster-mini-page15-expression-4x2-speaker-count-20251020.json`, `duster-mini-page16-journey-4x2-speaker-count-20251020.json`, `duster-mini-page18-extreme-4x2-speaker-count-20251020.json`.
+- **Scope correctness:** active Duster Eco-G 120 manual scope includes speaker count and resolves all four trims using existing later exact configurator observations plus the brochure. Historical 2026-02-06 scope now reports one honest gap for Essential; no value is inferred. The July 2026 brochure closure contract excludes these later import IDs.
+- **Canonical baseline:** 24,284 master rows; 9,043 configuration values; 263 scalar import specs. State and generated baseline documentation have been synchronized on the branch.
+- **CI repair:** first PR run #50067476054 exposed a missing package impact matrix, an unregistered speaker-count slot in the Duster Eco-G 120 scopes, and stale dated review counts. Corrective matrix, scope, test and verifier updates are included; final exact-head CI is pending. Do not merge before all six required checks pass.
+- **Remaining work:** the wider Duster Mini residual review remains active; 459 retained candidate rows still require classification. Continue with source-to-master reconciliation and import only exact supported gaps.
+
+---
+
 # Latest durable checkpoint — 2026-12-17 (Duster Mini page-18 gap imported; residual render verified)
 
 - **Verified main/base:** `79be65421181816f034177a76a70e17f17a79012`.
