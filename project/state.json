@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2102,
+    "tests": 2105,
     "csv_files": 48,
     "rows": 24275,
     "configuration_values": 9034,
@@ -123,15 +123,17 @@
         "Verified and durably recorded 27 unchanged catalogue prices against current 2026-11-02 Duster/Jogger cenniks: 16 Duster and 11 Jogger rows reused; original effective dates preserved; no master rows changed (report dacia_my26_reused_catalogue_price_confirmations_20261216).",
         "Recovered and visually reviewed Bigster MY26 2026-11-02 pages 2, 3, 7 and 8 from successful existing PDF-analysis artifacts (runs 49792839577 and 49792843906); persisted page-specific dispositions and artifact/image hashes in data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json. No re-extraction, duplicate import or master-data mutation.",
         "PR #1130 merged as main SHA ab2798d1f74faff8e242f5ddf68c704da720c7e7 after all six required checks passed; retained exact catalogue-price comparison now covers 73 facts across all six current model families, all already correct, with no master mutations or PDF operations.",
-        "Added a read-only Duster MY26 2026-11-02 current-cennik page-3 option-mapping comparator; all 64 retained option-to-configuration price mappings have one exact current-master match, with input fingerprinting and zero PDF operations or master mutations. Regression coverage adds three tests."
+        "Added a read-only Duster MY26 2026-11-02 current-cennik page-3 option-mapping comparator; all 64 retained option-to-configuration price mappings have one exact current-master match, with input fingerprinting and zero PDF operations or master mutations. Regression coverage adds three tests.",
+        "Added a read-only Bigster current-cennik Hybrid 155 voltage comparator for the retained 2026-11-02 page-6 import specification; exact current-master row comparison is limited to the three 280 V Hybrid 155 configurations and excludes older editions."
       ],
       "outstanding_steps": [
-        "Extend exact row-level current-source reconciliation beyond catalogue prices and the completed Striker facts and Duster option mappings. Add other families only where retained exact source facts and import specs are available; do not treat older brochure/cennik imports as evidence for the current edition.",
+        "Extend exact row-level current-source reconciliation beyond catalogue prices, the completed Striker facts, Duster option mappings and the targeted Bigster Hybrid 155 voltage facts. Add other families only where retained exact source facts and import specs are available; do not treat older brochure/cennik imports as evidence for the current edition.",
         "Use the reusable comparison contract for Bigster, Jogger, Sandero and Spring where current-edition source facts are independently retained; preserve source conflicts and semantic ambiguities as named deferrals.",
         "After all six families have evidence-backed dispositions, refresh the six-family report and import only exact verified missing facts; otherwise close as a verified no-op. Do not activate the package before full reconciliation is complete."
       ],
       "next_action": "Extend current-edition exact row-level comparison to Bigster using only November 2026 cennik facts and retained import specifications (including the already revalidated Hybrid 155 voltage rows); fingerprint every input and compare natural keys and values against current master. Do not promote older July/October brochure imports to current-source evidence. Then assess Jogger, Sandero and Spring for retained facts attributable to their selected current cennik editions."
-    }
+    },
+    "next_action": "Validate the retained Bigster 2026-11-02 Hybrid 155 voltage specification against current master using the new read-only row comparator; then identify other exact current-edition Bigster facts before assessing Jogger, Sandero and Spring. Do not promote older source editions or claim full six-family closure."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -209,5 +211,5 @@
     "reason": "Project Owner priority override on 2026-12-15: current latest cenniks take precedence over historical-source cleanup and brochure backlog. The Duster 2026-10-01 missing hash is explicitly historical/non-blocking; the current Duster 2026-11-02 source is verified.",
     "decision_ref": "Project Owner instruction 2026-12-15; data/source_intake/official_cennik_source_priority_20261215.json; prior six-family report dacia_my26_cennik_residual_coverage_refresh_20261210_001."
   },
-  "next_action": "Extend current-edition exact row-level comparison to Bigster using only November 2026 cennik facts and retained import specifications (including the already revalidated Hybrid 155 voltage rows); fingerprint every input and compare natural keys and values against current master. Do not promote older July/October brochure imports to current-source evidence. Then assess Jogger, Sandero and Spring for retained facts attributable to their selected current cennik editions."
+  "next_action": "Validate the retained Bigster 2026-11-02 Hybrid 155 voltage specification against current master using the new read-only row comparator; then identify other exact current-edition Bigster facts before assessing Jogger, Sandero and Spring. Do not promote older source editions or claim full six-family closure."
 }
