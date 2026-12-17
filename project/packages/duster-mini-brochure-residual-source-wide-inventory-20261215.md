@@ -128,6 +128,6 @@ This manifest is preparatory only. Do not activate it in `project/state.json` un
 
 - Render-only workflow run `50032777826` completed successfully for exactly the 18 allowlisted pages; pages 15–17 and 20–23 remained excluded.
 - The render receipt confirms source SHA-256 `84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e8`, 25 pages, and 18 page-image hashes.
-- Page 18's Extreme equipment list contains a four-speaker Media Display statement. After checking current master rows and exact source/configuration links, three missing Extreme 4x2 speaker-count observations were imported (Eco-G 120 manual, Mild Hybrid 140 manual, Hybrid 155 automatic).
+- Page 18's Extreme equipment list contains a four-speaker Media Display statement. After checking current master rows and exact source/configuration links, nine Expression, Extreme and Journey 4x2 speaker-count observations were imported using retained page-15/16 reviews and the new page-18 visual review.
 - Import report: `data/reporting/duster_mini_extreme_4x2_speaker_count_import_20261217_001.json`.
-- This closes only that three-record fact group; the full 460-candidate source-wide reconciliation remains in progress. Do not mark the source complete yet.
+- This closes only that nine-record Expression/Extreme/Journey fact group; the full 460-candidate source-wide reconciliation remains in progress. Do not mark the source complete yet.
