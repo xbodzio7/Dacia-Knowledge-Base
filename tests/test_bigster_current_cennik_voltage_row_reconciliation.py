@@ -36,9 +36,9 @@ class BigsterCurrentCennikVoltageReconciliationTests(unittest.TestCase):
         }
         (self.root / MODULE.SPEC_PATH).write_text(json.dumps(spec), encoding="utf-8")
         with (self.root / MODULE.SOURCE_REGISTRY_PATH).open("w", newline="", encoding="utf-8") as handle:
-            writer = csv.DictWriter(handle, fieldnames=("code", "sha256", "source_date"))
+            writer = csv.DictWriter(handle, fieldnames=("code", "sha256", "document_date"))
             writer.writeheader()
-            writer.writerow({"code": MODULE.SOURCE, "sha256": MODULE.SOURCE_SHA256, "source_date": MODULE.DATE})
+            writer.writerow({"code": MODULE.SOURCE, "sha256": MODULE.SOURCE_SHA256, "document_date": MODULE.DATE})
         self.master_path = self.root / MODULE.MASTER_PATH
         self.fields = ("configuration_code", "code", "attribute_code", "fuel_type_code", "gear_number", "value", "observation_date", "source_code", "notes")
 
