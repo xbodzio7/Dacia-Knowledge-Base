@@ -45,7 +45,7 @@ jobs:
           grep -Fq 'pdftoppm' tools/duster_mini_brochure_render_only.py
           ! grep -Fq 'pdftotext' tools/duster_mini_brochure_render_only.py
           ! grep -Fq 'tesseract' tools/duster_mini_brochure_render_only.py
-          python -m unittest -v tools.test_duster_mini_brochure_render_only
+          python -m unittest discover -s tests -p test_duster_mini_brochure_render_only.py -v
 
   render:
     if: github.event_name == 'workflow_dispatch' && inputs.package_id == 'duster_mini_brochure_residual_source_wide_inventory_20261215_001'
