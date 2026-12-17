@@ -226,11 +226,11 @@ jobs:
               event: "workflow_dispatch", per_page: 100
             });
             const runs = data.workflow_runs || [];
-            const priorRun = runs[0];
+            const priorRun = runs.find(run => run.head_sha === context.sha);
             if (priorRun) {
-              core.info("Idempotency guard: any prior Duster Mini render run blocks automatic retry.");
+              core.info("Idempotency guard: a Duster Mini render run already exists for this exact main SHA.");
               await core.summary.addHeading("Duster Mini residual render-only dispatch")
-                .addRaw("Skipped: prior run [#" + priorRun.id + "](" + priorRun.html_url + ") exists (status: " + priorRun.status + ", conclusion: " + (priorRun.conclusion || "pending") + "). Recover its artifact or investigate before an explicit retry.")
+                .addRaw("Skipped: run for this exact main SHA [#" + priorRun.id + "](" + priorRun.html_url + ") exists (status: " + priorRun.status + ", conclusion: " + (priorRun.conclusion || "pending") + "). Recover its artifact or investigate before an explicit retry.")
                 .write();
               return;
             }
