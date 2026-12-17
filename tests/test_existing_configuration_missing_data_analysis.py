@@ -340,7 +340,7 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
         )
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
         self.assertEqual(metadata["report_id"], analysis.REPORT_ID)
-        self.assertEqual(len(metadata["input_files"]), 44)
+        self.assertEqual(len(metadata["input_files"]), 45)
         self.assertEqual(metadata["status"], "needs_review")
         self.assertIn("active configurations", metadata["review_note"])
         self.assertIn("HDC applicability interpretation remains Do sprawdzenia", metadata["deferral"])
