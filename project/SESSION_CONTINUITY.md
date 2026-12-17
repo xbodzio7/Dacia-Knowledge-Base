@@ -1,3 +1,15 @@
+# Latest durable checkpoint — 2026-12-17 (Duster Mini page-18 gap imported; residual render verified)
+
+- **Verified main/base:** `79be65421181816f034177a76a70e17f17a79012`.
+- **Working branch:** `feature/duster-mini-extreme-4x2-speaker-count-20261217`; pre-documentation head: `fd45c51ae1609ff5ba5d0ada93cbfc98505edbae`. No PR created yet.
+- **Render:** Duster Mini render-only run [#50032777826](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/50032777826) succeeded. Artifact #17106240238 contains exactly physical pages 1–14, 18–19 and 24–25. Its manifest verifies the registered PDF SHA-256, 25-page count, renderer 24.02.0, 120 DPI, all 18 PNG hashes, and exclusion of pages 15–17 and 20–23. No text extraction or OCR was performed by that workflow; the retained 1,047-row candidate ledger was reused.
+- **First residual data closure:** page 18 explicitly states four speakers for the Extreme Media Display. Compared against the active source/configuration links and current master, three exact Extreme 4x2 slots were missing. Added rows 9066–9068 for Eco-G 120 manual, Mild Hybrid 140 manual and Hybrid 155 automatic; existing 4x4 rows were reused. Import spec: `data/imports/configuration_values/duster-mini-page18-extreme-4x2-speaker-count-20251020.json`; report: `data/reporting/duster_mini_extreme_4x2_speaker_count_import_20261217_001.json`.
+- **Canonical baseline:** 24,278 master rows; 9,037 configuration values; 261 scalar import specs. State and generated baseline documentation have been synchronized on the branch.
+- **Scope:** this closes one candidate fact group and adds three actual data observations. The wider source package remains active; 459 candidate rows still require classification. No previously reviewed pages were rerendered or re-reviewed, and no data was projected to unlinked configurations.
+- **Next:** validate this branch with all six required checks; after successful exact-head validation, merge and continue classifying the remaining candidates, importing only exact source-backed gaps.
+
+---
+
 # Latest durable checkpoint — 2026-12-17 (Duster option mappings merged; Bigster voltage comparator prepared)
 
 - PR #1132 was squash-merged as main SHA `8b2ee18d65aa523ab5efb5bba06e244395b48e94` after all six required checks passed on exact head `4b35d9639fd6fcfdb1afbf5e88eafefb873ca57e`.
