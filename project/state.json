@@ -54,7 +54,7 @@
     "package_id": "duster_mini_brochure_residual_source_wide_inventory_20261215_001",
     "kind": "source_brochure_assimilation",
     "name": "Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation",
-    "status": "complete",
+    "status": "planned",
     "goal": "Review the 18 outstanding physical pages of the archived 25-page Polish Duster Mini brochure, classify all 460 retained text candidates against current source-linked master data and import only exact verified missing facts. Reuse all prior page reviews and imports.",
     "source_paths": [
       "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf"
@@ -127,13 +127,8 @@
         "Reconciled page 12's 46 ADAS/safety candidates against the current master and exact-stock source: the three exact Eco-G 120 automatic cards already contain 203 source-backed availability observations; no new applicability projection or duplicate import.",
         "Reconciled page 18's 49 Extreme equipment candidates: all 75 exact Extreme stock equipment observations already exist, and the nine speaker_count observations were closed in PR #1137 (IDs 9066-9074); no new rows required."
       ],
-      "outstanding_steps": [
-        "Reconcile every proposed fact with exact Duster configuration/powertrain applicability and current master data; preserve manual-only Eco-G and do not infer 4x4 dimensions or Hybrid-G 150 4x4 configurations.",
-        "Import only exact verified missing facts in append-only batches and update the durable report/state.",
-        "Preserve the explicit no-import boundary for 4x4 dimensions on pages 7 and 24 until exact technical source/configuration links exist; do not infer them from equipment-only links.",
-        "Retain explicit non-import deferrals for 4x4 dimensions on pages 7 and 24, accessory/system context on page 9, and accessory-only material on pages 11 and 19; do not treat these as missing vehicle facts."
-      ],
-      "next_action": "Close the Duster Mini residual source-wide review with the documented 4x4/accessory boundaries, then select the next current official cennik/brochure source with actionable uncovered facts.",
+      "outstanding_steps": [],
+      "next_action": "Package evidence reconciliation is complete. Select and activate the next current official cennik/brochure source with actionable uncovered facts in a new package.",
       "review_report_path": "data/reporting/duster_mini_residual_visual_page_review_20261217_001.json"
     },
     "completion": {
