@@ -38,6 +38,19 @@
 | Generated documentation | Canonical generators and baseline checks pass | N/A | artifact: project/state.json | State and generated baseline counts have been synchronized; final documentation-baseline check is pending CI. |
 | CI | Required checks pass on exact final head SHA | N/A | artifact: project/state.json | Initial run #50067476054 exposed the missing impact matrix and stale downstream scope/count contracts; corrective changes are included here. Do not merge until all six required checks pass on the final head. |
 
+## Test-contract review
+
+- [x] Mutable portfolio-wide counts are derived from canonical registries, not copied into tests as unexplained literals.
+- [x] Exact counts are limited to immutable fixtures or explicitly frozen, versioned contracts.
+- [x] Existing package tests remain bounded to their own manifests and source/configuration scopes.
+- [x] New package records are asserted exactly once, with explicit negative checks for duplicates/out-of-scope records.
+- [x] Aggregate counts are reconciled independently against emitted records.
+- [x] Historical snapshots and release baselines were not regenerated from current live data.
+- [x] Changed report dependencies are reviewed; stale reports remain needs_review until re-evaluated.
+- [x] Package lifecycle tests use fresh temporary repositories/staging areas and a local bare remote if push behavior is tested.
+- [x] Negative-path fixtures cannot contaminate success-path tests.
+- [x] The final diff was reviewed against the exact base SHA.
+
 ## Failure classification and corrective actions
 
 | Failure | Category | Evidence inspected | Corrective action | Re-run result |
