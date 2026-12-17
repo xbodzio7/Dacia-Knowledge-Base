@@ -54,7 +54,7 @@
     "package_id": "duster_mini_brochure_residual_source_wide_inventory_20261215_001",
     "kind": "source_brochure_assimilation",
     "name": "Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation",
-    "status": "active",
+    "status": "complete",
     "goal": "Review the 18 outstanding physical pages of the archived 25-page Polish Duster Mini brochure, classify all 460 retained text candidates against current source-linked master data and import only exact verified missing facts. Reuse all prior page reviews and imports.",
     "source_paths": [
       "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf"
@@ -115,7 +115,7 @@
     },
     "progress": {
       "updated_on": "2026-12-17",
-      "status": "in_progress",
+      "status": "complete",
       "completed_steps": [
         "Revalidated the retained 25-page text candidate ledger against the exact Duster Mini source SHA-256; 1,047 candidates are already recorded, so no text extraction is needed.",
         "Confirmed the existing page-review/import boundary: pages 15-17 and 20-23 are excluded from repeat work; the residual scope is exactly 18 pages and 460 candidates.",
@@ -123,16 +123,23 @@
         "Reviewed and reconciled the retained page-15 Expression, page-16 Journey and newly rendered page-18 Extreme speaker-count evidence; imported nine exact Expression/Extreme/Journey 4x2 observations (IDs 9066-9074).",
         "Updated the Duster Eco-G 120 manual active and historical completeness scopes to include speaker_count; the historical 2026-02-06 scope exposes the one unsupported Essential slot instead of silently omitting the new fact.",
         "Downloaded and visually reviewed the retained render artifact for all 18 residual pages (1-14, 18-19, 24-25); recorded all 460 candidate IDs in a durable page-group review without repeating extraction, OCR or rendering.",
-        "Confirmed page-24 4x2 dimensions are already covered by 100 exact observations (10 attributes × 10 source-linked 4x2 configurations; IDs 2850-2949); confirmed Essential 4-speaker coverage already exists (ID 6100) and page-18 Extreme speaker-count closure is in PR #1137."
+        "Confirmed page-24 4x2 dimensions are already covered by 100 exact observations (10 attributes × 10 source-linked 4x2 configurations; IDs 2850-2949); confirmed Essential 4-speaker coverage already exists (ID 6100) and page-18 Extreme speaker-count closure is in PR #1137.",
+        "Reconciled page 12's 46 ADAS/safety candidates against the current master and exact-stock source: the three exact Eco-G 120 automatic cards already contain 203 source-backed availability observations; no new applicability projection or duplicate import.",
+        "Reconciled page 18's 49 Extreme equipment candidates: all 75 exact Extreme stock equipment observations already exist, and the nine speaker_count observations were closed in PR #1137 (IDs 9066-9074); no new rows required."
       ],
       "outstanding_steps": [
         "Reconcile every proposed fact with exact Duster configuration/powertrain applicability and current master data; preserve manual-only Eco-G and do not infer 4x4 dimensions or Hybrid-G 150 4x4 configurations.",
         "Import only exact verified missing facts in append-only batches and update the durable report/state.",
-        "Reconcile page 12 ADAS descriptions and page 18 non-speaker equipment rows against exact configuration-level availability records/import specs and existing page-21-23 review reports.",
-        "Preserve the explicit no-import boundary for 4x4 dimensions on pages 7 and 24 until exact technical source/configuration links exist; do not infer them from equipment-only links."
+        "Preserve the explicit no-import boundary for 4x4 dimensions on pages 7 and 24 until exact technical source/configuration links exist; do not infer them from equipment-only links.",
+        "Retain explicit non-import deferrals for 4x4 dimensions on pages 7 and 24, accessory/system context on page 9, and accessory-only material on pages 11 and 19; do not treat these as missing vehicle facts."
       ],
-      "next_action": "Compare page-12 ADAS and page-18 non-speaker equipment statements against current availability master/import specs, using exact grade/configuration keys; import only verified missing states and retain no-repeat page evidence.",
+      "next_action": "Close the Duster Mini residual source-wide review with the documented 4x4/accessory boundaries, then select the next current official cennik/brochure source with actionable uncovered facts.",
       "review_report_path": "data/reporting/duster_mini_residual_visual_page_review_20261217_001.json"
+    },
+    "completion": {
+      "completed_on": "2026-12-17",
+      "report_path": "data/reporting/duster_mini_residual_visual_page_review_20261217_001.json",
+      "result": "All 460 residual candidates across 18 pages have durable dispositions. Page 12 ADAS and page 18 Extreme equipment reconcile to existing exact master evidence; no duplicate rows added. Prior pages 15-17 and 20-23 reused. Explicit technical/accessory deferrals retained."
     }
   },
   "autonomy": {
@@ -211,5 +218,5 @@
     "reason": "The retained current-cennik import facts checked against current master showed no additional missing rows in the completed comparisons; remaining cennik semantic/source deferrals are retained. The next source with a concrete unreviewed candidate backlog is Duster Mini, with 460 candidates across 18 residual pages.",
     "decision_ref": "Project Owner instruction to prioritize genuinely missing data; data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json; project/packages/duster-mini-brochure-residual-source-wide-inventory-20261215.md."
   },
-  "next_action": "Render only Duster Mini pages 1-14, 18-19 and 24-25, inspect the 460 retained candidates, and append only exact verified missing master facts. Do not repeat pages 15-17 or 20-23."
+  "next_action": "Close the Duster Mini residual source-wide review with the documented 4x4/accessory boundaries, then select the next current official cennik/brochure source with actionable uncovered facts."
 }
