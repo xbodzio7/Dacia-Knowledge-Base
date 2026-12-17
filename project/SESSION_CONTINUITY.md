@@ -2441,3 +2441,12 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - **Regression tests:** three new tests; canonical test baseline updated from 2099 to 2102 in `project/state.json` and `project/STATE_SUMMARY.md`. Generated managed documentation blocks must be refreshed by the normal documentation-baseline apply path if required by CI; do not hand-edit those blocks.
 - **Scope boundary:** this covers Duster page-3 option mapping only, not full Duster equipment/technical reconciliation. Do not interpret older Duster brochure or earlier cennik facts as current November 2026 evidence.
 - **Next:** extend exact current-edition comparison to Bigster using only November 2026 cennik facts and retained import specifications, then assess Jogger, Sandero and Spring for current-edition retained facts. Keep the six-family package planned until evidence-backed dispositions are complete.
+
+
+# Latest durable checkpoint — 2026-12-17 (Bigster voltage comparator merged; Jogger paint comparator prepared)
+
+- PR #1133 squash-merged as main SHA `bf1db31ba258b16b3a6384b8decfd71a1bc56038` after all six required checks passed on exact head `475e68150b599247d983c2dc41e59c6532b78eda`. Bigster current-cennik Hybrid 155 voltage comparator is read-only and confirms three exact 280 V rows; no PDF operations or master mutations.
+- New branch `feat/jogger-current-cennik-paint-row-reconciliation-20261217` adds `tools/jogger_current_cennik_paint_row_reconciliation.py` and three regression tests. Scope is limited to the 12 retained 2026-11-02 Jogger page-3 special non-metallic paint mappings at 2,800 PLN. It checks exact natural keys/values against current master, source registry identity and current temporal role, and fingerprints four inputs.
+- The 11 Jogger catalogue prices are already covered by the six-family comparison. Historical October metallic-paint pair and previous-edition paint discrepancy remain deferred; no named colour is inferred. No PDF extraction/rendering, import or master mutation.
+- Canonical test baseline advanced 2105 → 2108; state summary and four generated documentation baseline blocks synchronized. PR validation is pending.
+- Next: validate the exact Jogger PR head; after six required PASS checks, squash-merge. Then assess Sandero and Spring for retained exact current-edition facts. Do not repeat PDF work or promote historical sources.
