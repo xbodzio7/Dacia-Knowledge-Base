@@ -131,3 +131,14 @@ This manifest is preparatory only. Do not activate it in `project/state.json` un
 - Page 18's Extreme equipment list contains a four-speaker Media Display statement. After checking current master rows and exact source/configuration links, nine Expression, Extreme and Journey 4x2 speaker-count observations were imported using retained page-15/16 reviews and the new page-18 visual review.
 - Import report: `data/reporting/duster_mini_extreme_4x2_speaker_count_import_20261217_001.json`.
 - This closes only that nine-record Expression/Extreme/Journey fact group; the full 460-candidate source-wide reconciliation remains in progress. Do not mark the source complete yet.
+
+
+## Residual visual review — 2026-12-17
+
+- Reused render artifact from workflow run `50032777826` (artifact `17106240238`); visually reviewed exactly the 18 allowlisted pages: 1–14, 18–19 and 24–25. No text extraction, OCR or additional rendering was performed.
+- Durable page-group review: `data/reporting/duster_mini_residual_visual_page_review_20261217_001.json` (460 retained candidate IDs grouped by physical page).
+- Page 24 4x2 dimension evidence is already represented by 100 exact observations (10 attributes × 10 source-related 4x2 configurations; IDs 2850–2949). Do not duplicate these rows.
+- The 4x4 dimensions on pages 7 and 24 remain explicitly deferred because the brochure has no accepted technical source/configuration links for those exact technical observations. In particular, do not create an inferred 4x4 projection from equipment-only links.
+- Page 8's Essential 4-speaker statement is already covered by exact configuration observation ID 6100. Page 18's three-trim speaker-count group was closed by PR #1137.
+- Accessory-specific values on page 11 (including 80 kg for the roof carrier) are not vehicle roof-load facts. Page 9 YouClip point counts remain accessory/system context without an existing attribute contract.
+- No new master observations were justified by this review. Page 12 ADAS descriptions and the non-speaker equipment rows on page 18 remain for exact availability reconciliation; source-wide package remains in progress.
