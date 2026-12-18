@@ -2563,3 +2563,14 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - Canonical baseline: 2,120 tests (two new regression tests), 24,356 master rows, 9,087 configuration values, 11,120 availability records.
 - Four current and four historical Jogger completeness scopes now include canonical `wireless_charging`; four current reporting tests have updated denominators, coverage and comparison expectations.
 - Remaining work: continue the residual equipment-line crosswalk on pages 14–17; do not repeat the wireless charging review, previous steering_type/usb_ports_count imports, page 18 accessory exclusions, or closed pages.
+
+
+## 2026-12-18 — Jogger pages 14–17 residual bulk batch
+
+- Added 44 availability observations: 22 `front_12v_socket` standard and 22 `cargo_cover` (11 standard for five-seat versions, 3 optional for Expression seven-seat, 1 explicitly not available for Essential seven-seat, 7 unknown for Extreme/Journey seven-seat).
+- Added canonical attribute `front_12v_socket` (ID 426), distinct from existing `boot_12v_socket`.
+- Added 11 `third_row_folding` technical values for all seven-seat configurations; five-seat configurations are `not_applicable` in all four current and historical scopes.
+- The current PR now adds 77 observation rows in total (22 wireless charging + 44 availability + 11 technical values) and one new attribute. The cumulative source reconciliation includes the earlier 22 USB-C rows: 99 observation rows, 84 source-confirmed facts and 15 reviewed unknown states.
+- The 189 candidate records on pages 14–17 are not fully exhausted. This batch resolves only the explicitly listed facts. YouClip mounting-point count and exact YouClip phone-holder mapping remain unresolved and were not imported.
+- Updated canonical baseline: 2,122 tests, 24,412 master rows, 9,098 configuration values, 11,164 availability records and 419 attributes.
+- No PDF rerender or re-extraction; all existing candidate ledger and page receipts reused.
