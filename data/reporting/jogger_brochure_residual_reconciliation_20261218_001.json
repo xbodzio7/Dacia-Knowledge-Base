@@ -142,7 +142,7 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "jogger_brochure_residual_reconciliation_20261218_001",
-    "generated_at": "2026-12-18T14:21:33.601Z",
+    "generated_at": "2026-12-18T14:28:14.517Z",
     "reviewed_on": "2026-12-18",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
     "base_commit_sha": "6dee85bfb9fba31c39cf5123cbe1649a54ebb14d",
@@ -284,12 +284,12 @@
     }
   ],
   "dependent_specs_updated": [
-    "data/reporting/jogger_ecog120_manual_completeness.json",
     "data/reporting/jogger_ecog120_automatic_completeness.json",
+    "data/reporting/jogger_ecog120_manual_completeness.json",
     "data/reporting/jogger_hybrid155_automatic_completeness.json",
     "data/reporting/jogger_tce110_manual_completeness.json",
-    "data/reporting/historical/jogger_ecog120_manual_completeness.json",
     "data/reporting/historical/jogger_ecog120_automatic_completeness.json",
+    "data/reporting/historical/jogger_ecog120_manual_completeness.json",
     "data/reporting/historical/jogger_hybrid155_automatic_completeness.json",
     "data/reporting/historical/jogger_tce110_manual_completeness.json"
   ],
