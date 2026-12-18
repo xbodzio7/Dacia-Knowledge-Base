@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "kind": "jogger_emergency_brake_assist_availability",
+  "reviewed_on": "2026-12-18",
+  "observation_date": "2026-08-09",
+  "source_ledger": "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json",
+  "source_ledger_commit": "6dee85bfb9fba31c39cf5123cbe1649a54ebb14d",
+  "source_page": 4,
+  "source_section": "BEZPIECZEŃSTWO",
+  "canonical_attribute": {
+    "id": 426,
+    "code": "emergency_brake_assist",
+    "category": "Brakes",
+    "name": "Emergency brake assist",
+    "data_type": "boolean",
+    "unit": "",
+    "description": "Assists the driver by increasing braking force during emergency braking; distinct from automatic emergency braking (AEBS/AEB).",
+    "status": "active"
+  },
+  "aliases": [
+    {
+      "alias_code": "afu",
+      "canonical_code": "emergency_brake_assist",
+      "status": "read_legacy_only",
+      "rationale": "Official Polish configurator abbreviation AFU (wspomaganie nagłego hamowania) denotes emergency brake assist; keep read-only to prevent a duplicate attribute."
+    },
+    {
+      "alias_code": "eba",
+      "canonical_code": "emergency_brake_assist",
+      "status": "read_legacy_only",
+      "rationale": "Official brochure abbreviation EBA denotes the same emergency brake-assist function; keep read-only to prevent a duplicate attribute."
+    },
+    {
+      "alias_code": "brake_assist",
+      "canonical_code": "emergency_brake_assist",
+      "status": "read_legacy_only",
+      "rationale": "English legacy synonym for emergency brake assist; keep read-only so new observations use the canonical code."
+    }
+  ],
+  "distinct_from": {
+    "attribute_code": "automatic_emergency_braking",
+    "source_text": "aktywny system wspomagania nagłego hamowania z funkcją wykrywania pieszych, rowerzystów (AEBS07)",
+    "reason": "Page 4 lists AFU and AEBS07 as separate safety features; automatic_emergency_braking remains a separate canonical attribute."
+  },
+  "availability_id_start": 11099,
+  "availability_status": "standard",
+  "evidence_phrase": "wspomaganie nagłego hamowania (AFU)",
+  "corroborating_phrase": "AEBS07",
+  "source_documents": [
+    {
+      "configuration_code": "jogger_essential_5seat_ecog120_manual",
+      "source_code": "src_pl_cfgpdf_jogger_essential_5seat_ecog120_manual_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_5/jogger_essential_5seat_ecog120_manual.pdf",
+      "source_sha256": "a0998ceb6937c2bf3808d20268249929c120bb92c64d343cfb86e04899d14222",
+      "page": 4,
+      "page_text_sha256": "1ec576898f3d475b6f1fcafcd3aa3169441f486ef8345e3c5b868dc257db88f7",
+      "page_render_sha256": "62d84e012c066c2abeda0eebf85f78a641ea567ef7801ea78721a15f9c683f0f",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_expression_5seat_tce110_manual",
+      "source_code": "src_pl_cfgpdf_jogger_expression_5seat_tce110_manual_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_5/jogger_expression_5seat_tce110_manual.pdf",
+      "source_sha256": "bd34263fca958889eb9bf8bedde40566b947495fbdc671ba6e1484e36320eb34",
+      "page": 4,
+      "page_text_sha256": "9b6a38d98e81ae37593726ea414275f50487f629827b2e4bcaa4e97c8f4d5300",
+      "page_render_sha256": "cbbaff2a2186dbc439e53ec941abded4b4d79509e416650ad2d2bf5d7be2e4d5",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_expression_5seat_ecog120_manual",
+      "source_code": "src_pl_cfgpdf_jogger_expression_5seat_ecog120_manual_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_5/jogger_expression_5seat_ecog120_manual.pdf",
+      "source_sha256": "de287be72e4d2df15196058a4ea4be04f578ce42abf13052bdb24b44bb174154",
+      "page": 4,
+      "page_text_sha256": "af16594790eff8849f93552563e8c1acf771c867fb54431cc554702f273a367f",
+      "page_render_sha256": "ac6bd7caf51926a364513164122349696792d1474debdf72ff87b92b423edca7",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_expression_5seat_hybrid155_automatic",
+      "source_code": "src_pl_cfgpdf_jogger_expression_5seat_hybrid155_automatic_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_5/jogger_expression_5seat_hybrid155_automatic.pdf",
+      "source_sha256": "ae58190d3628ecd68f393a3f299e3ab24c16e2cb5b28d0c40811bb3b852b2c81",
+      "page": 4,
+      "page_text_sha256": "5c954148c22237f5d5e2e6f6743388804744249cbdb17a6b33fee5e28c6fc933",
+      "page_render_sha256": "74f64065f5dbad0e479127a56f8a9050189c23b503d64dcc94e660c3d0d5097d",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_extreme_5seat_tce110_manual",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_5seat_tce110_manual_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_5/jogger_extreme_5seat_tce110_manual.pdf",
+      "source_sha256": "dfa6cb67d12bc284b9c13a0bf55aeed6753faa0945eec0a0964f10d855018106",
+      "page": 4,
+      "page_text_sha256": "faa2ef1bf2903ba97601f9f63f5be982b5c0d2c843f733e61aa5608a9d06dc15",
+      "page_render_sha256": "18bfc853834d58fa502369bae4445100fd26c073ac3791f1e8206f6bf3109df9",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_extreme_5seat_ecog120_manual",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_5seat_ecog120_manual_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_5/jogger_extreme_5seat_ecog120_manual.pdf",
+      "source_sha256": "a22e284ee4d6472d6ba01e0d9734b2409a9b869b473c971e0c190b55a957c086",
+      "page": 4,
+      "page_text_sha256": "6378106d7239e00d5f89cf748fe004d75b1140a735da5d37353e32a665b06de4",
+      "page_render_sha256": "15c8343579db25fb0eb5820ae1d7468c192fd020f4ab2218ae4405c0185efdfd",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_extreme_5seat_ecog120_automatic",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_5seat_ecog120_automatic_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_5/jogger_extreme_5seat_ecog120_automatic.pdf",
+      "source_sha256": "7ea8d47fbebc121bb6336d62f23eca9d832368ebc386bbbfddf10a57b637c0bb",
+      "page": 4,
+      "page_text_sha256": "a6061830b0ac179f41a96c0d6b43c94b8700715d33d75ced43ad1022da111aa9",
+      "page_render_sha256": "d289cff6829ff7095d01b7ab5a8c1d0864989757bf9081fc004412457bd0438f",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_extreme_5seat_hybrid155_automatic",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_5seat_hybrid155_automatic_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_5/jogger_extreme_5seat_hybrid155_automatic.pdf",
+      "source_sha256": "09796c340fecd50856d3351f605d663c993aa7b006364d6b0de30351b175ffde",
+      "page": 4,
+      "page_text_sha256": "b93c0cf7d498542c09e9abc02e6a3683f21b3db821d022543980d7113e157255",
+      "page_render_sha256": "74b1f9cc410fb922e42ccbb4bcc773c9465a3f44b281340d0392f6d538641a49",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_journey_5seat_tce110_manual",
+      "source_code": "src_pl_cfgpdf_jogger_journey_5seat_tce110_manual_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_5/jogger_journey_5seat_tce110_manual.pdf",
+      "source_sha256": "55a1c29d15771927243a4aa0aa7e56120887eae0742bb2ed28fba937de059a69",
+      "page": 4,
+      "page_text_sha256": "a7b81370fa73254876036ee62e4d6649ce11423fb91d16923f4683fb60d4035d",
+      "page_render_sha256": "606bb90ff6117df648383290068deaefa7c0f9ff03802bc8fc80d84bef5477b8",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_journey_5seat_ecog120_automatic",
+      "source_code": "src_pl_cfgpdf_jogger_journey_5seat_ecog120_automatic_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_5/jogger_journey_5seat_ecog120_automatic.pdf",
+      "source_sha256": "57af2ba4e491231c1926b6b459a3b774960786e4f492f9a928b605d692446763",
+      "page": 4,
+      "page_text_sha256": "69b39ee75b5d8e2e16ab9893c9e76fcb101dbbefa047137ed10f2b07635fd808",
+      "page_render_sha256": "c38963eff11721cb9aa6ff88053ef97bf78f8abc98b95a53fd29d06fda177fac",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_journey_5seat_hybrid155_automatic",
+      "source_code": "src_pl_cfgpdf_jogger_journey_5seat_hybrid155_automatic_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_5/jogger_journey_5seat_hybrid155_automatic.pdf",
+      "source_sha256": "dc8ee9e69fbf89ba160c5ea0ebb43bfb83aeb88290d0739d7e39aeb31ac0f555",
+      "page": 4,
+      "page_text_sha256": "39be0739a1fec19b2163ac7eb4ff28829f6d17ee09c0454a8b6878d22d5cd613",
+      "page_render_sha256": "4f76eca947f1b5e0915ecf860d125162d15b8c2d385e13e284aa0bfb0b32b728",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_essential_7seat_ecog120_manual",
+      "source_code": "src_pl_cfgpdf_jogger_essential_7seat_ecog120_manual_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_7/jogger_essential_7seat_ecog120_manual.pdf",
+      "source_sha256": "d8aa6088fa7389d5d92fe64f35b6bc4edf51fc44e26006d148b672e62bf612ed",
+      "page": 4,
+      "page_text_sha256": "e2a79a0b6f881c2a9b6ec20dff93359dc165cdb845d3b65f3958ba4623868006",
+      "page_render_sha256": "90743bba8677e03f6f0ba261463342ce580436307ed541209cf581be6d8dabee",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_expression_7seat_tce110_manual",
+      "source_code": "src_pl_cfgpdf_jogger_expression_7seat_tce110_manual_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_7/jogger_expression_7seat_tce110_manual.pdf",
+      "source_sha256": "3b8153e57e228649ea2b2fe1faeeac0767898c1085e15175cd1024123470fd2c",
+      "page": 4,
+      "page_text_sha256": "4254544fe22f2681e05c1d935e35cb9478f1c5eb41e14e64f6d0ff9462497de6",
+      "page_render_sha256": "b61c45bfe6afe0657e02d9f9c9d15535ac2c82e9ba40a522cdbf173f174c1e41",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_expression_7seat_ecog120_manual",
+      "source_code": "src_pl_cfgpdf_jogger_expression_7seat_ecog120_manual_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_7/jogger_expression_7seat_ecog120_manual.pdf",
+      "source_sha256": "19c804d4c3d2954fe060ff8ad74b5dbd53c39e88a862d5c36e7fe5af4a9704de",
+      "page": 4,
+      "page_text_sha256": "fa4ff9a7b6e854d5e0adeed695361207ecd7e120e1988238a4e1969432bc3579",
+      "page_render_sha256": "142b48adcd6b55a1fee2ae531c5abedfc0bfb18bab3595ee8a7ef0b8fa90a18d",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_expression_7seat_hybrid155_automatic",
+      "source_code": "src_pl_cfgpdf_jogger_expression_7seat_hybrid155_automatic_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_7/jogger_expression_7seat_hybrid155_automatic.pdf",
+      "source_sha256": "059b70c43057c0dacdbe7033157f33055cfb201fe2ce76582830cc7d10b14f66",
+      "page": 4,
+      "page_text_sha256": "09f0378355ee0c164c4fc379a484d6b903980565e8703acfee6463551f20c60c",
+      "page_render_sha256": "12075458a78e708cd42b291e7f1306ad2ed204e874cc493e2321fadcda93df47",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_extreme_7seat_tce110_manual",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_7seat_tce110_manual_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_7/jogger_extreme_7seat_tce110_manual.pdf",
+      "source_sha256": "a855189e1441d77ffabdab154c84267418363628b688e4b8e93aa750b446d86d",
+      "page": 4,
+      "page_text_sha256": "516ce06812a433809c329de67ecff6ccd41a75a69d1acdbb7c550f87055c1832",
+      "page_render_sha256": "f223272df3f86dfbd1cd4b44a8c641622e3c322fb601bc0255093e477cfe71c4",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_extreme_7seat_ecog120_manual",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_7seat_ecog120_manual_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_7/jogger_extreme_7seat_ecog120_manual.pdf",
+      "source_sha256": "ca61da2b8a3a40ba184366260c3359d2250e0ae73d1eaa5522ba97f84c3ab619",
+      "page": 4,
+      "page_text_sha256": "e96a21e8df43600b723d9f7e63f78bfe7db7b9da098e5651e778bf3bb7841cb9",
+      "page_render_sha256": "ae3462e6014374480952544228e465ef26060cb75c5b471ebf332b8bdeb4707c",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_extreme_7seat_ecog120_automatic",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_7seat_ecog120_automatic_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_7/jogger_extreme_7seat_ecog120_automatic.pdf",
+      "source_sha256": "526ac346d9c9ac6b30ccdf8d1900335999b48250e658093b5ae64ab96c97a1d0",
+      "page": 4,
+      "page_text_sha256": "d31d4c68d85479d20ff8f11340eaf3ecf0b0e6e392c3ed59847c4d586fc16e55",
+      "page_render_sha256": "bf975036c6b2b4e7b6fc06ce9a961781367ccc413f75b4fb52ad427688bc8cd8",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_extreme_7seat_hybrid155_automatic",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_7seat_hybrid155_automatic_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_7/jogger_extreme_7seat_hybrid155_automatic.pdf",
+      "source_sha256": "c9fde131591a05f5b5c3f1df5fa026b01a5e063ef1c6e1127c645479f6ac6fee",
+      "page": 4,
+      "page_text_sha256": "bce4399aaca63fe5a5a35f54ec02b70e4dbc2e40c64c2030be5101855e1e7055",
+      "page_render_sha256": "35f0903394edbbdb2dbf88dd0dce359d50ef7cbe2a69bf9e0e2166b29dbe09a5",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_journey_7seat_tce110_manual",
+      "source_code": "src_pl_cfgpdf_jogger_journey_7seat_tce110_manual_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_7/jogger_journey_7seat_tce110_manual.pdf",
+      "source_sha256": "4e5379d6576cb81737b7f6cd6ca270c7f7638e7452ba3dfacfbe453a0948eb4c",
+      "page": 4,
+      "page_text_sha256": "9c004f68e104f788f39c72c9a55b5f3cf4994aba6b42019d209e842cdc059ca3",
+      "page_render_sha256": "3879b4437474e80009a4344932f042fc64937a1b07cbf382973906c94323981d",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_journey_7seat_ecog120_automatic",
+      "source_code": "src_pl_cfgpdf_jogger_journey_7seat_ecog120_automatic_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_7/jogger_journey_7seat_ecog120_automatic.pdf",
+      "source_sha256": "33abfa33012825e57ad4819f8bcacd60166bdebb47c2fa5e991f7b9d5b16779c",
+      "page": 4,
+      "page_text_sha256": "cc6b1604fffa0addb3f1d18413a20225489b87078fafc60a50079f6eef9f8210",
+      "page_render_sha256": "75aaca46567a6b4a92ea8c64ba2d94aa65b77919551d292c2c4cc6263c3c49da",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    },
+    {
+      "configuration_code": "jogger_journey_7seat_hybrid155_automatic",
+      "source_code": "src_pl_cfgpdf_jogger_journey_7seat_hybrid155_automatic_20260809",
+      "source_path": "PDF/Konfiguratory/2026-08-09/jogger_7/jogger_journey_7seat_hybrid155_automatic.pdf",
+      "source_sha256": "44215858eea7dcbab714b4341fc9544878025545373caeca16091f106237a2c7",
+      "page": 4,
+      "page_text_sha256": "c5cd5dbfc46aef6f65a017e97d86eb87304c05cdff9d3fee00368c449dbb7592",
+      "page_render_sha256": "53f20370d5f944419f2626c43c845c71401a132ffb201949927b450e36806d5b",
+      "page_render_ok": true,
+      "source_relationship": "documents"
+    }
+  ]
+}
