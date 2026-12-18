@@ -134,9 +134,7 @@
         "Publish final report/receipts and update project state."
       ],
       "next_action": "Continue the row-level equipment crosswalk for pages 14-17; reuse current cennik and configuration evidence and do not repeat extraction."
-    },
-    "report_id": "jogger_brochure_residual_reconciliation_20261218_001",
-    "report_path": "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json"
+    }
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
