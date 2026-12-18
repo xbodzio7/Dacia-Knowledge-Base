@@ -76,7 +76,7 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(configurations["jogger_expression_5seat_tce110_manual"]["status"], "inactive")
 
         with (REPOSITORY / "data/master/configuration_prices.csv").open(encoding="utf-8", newline="") as stream:
-            prices = {row["configuration_code"]: row for row in csv.DictReader(stream) if row["source_code"] == "src_pl_jogger_price_my26_20261102"}
+            prices = {row["configuration_code"]: row for row in csv.DictReader(stream) if row["source_code"] == "src_pl_jogger_price_my26_20261208"}
         self.assertEqual(prices["jogger_expression_5seat_ecog120_automatic"]["amount"], "88950")
         self.assertEqual(prices["jogger_expression_7seat_ecog120_automatic"]["amount"], "93450")
         self.assertEqual(prices["jogger_expression_5seat_ecog120_automatic"]["price_date"], "2026-12-08")
@@ -89,13 +89,16 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
             for row in availability:
                 if row["configuration_code"] == code and row["attribute_code"] in {
                     "roof_rails", "modular_roof_rails", "cargo_cover", "front_12v_socket",
-                    "spare_wheel_type", "wireless_charging",
+                    "spare_wheel_type", "wireless_charging", "automatic_climate_control",
+                    "electronic_parking_brake", "keyless_entry", "manual_air_conditioning",
                 }:
                     if row["attribute_code"] not in latest or row["observation_date"] > latest[row["attribute_code"]]["observation_date"]:
                         latest[row["attribute_code"]] = row
             self.assertEqual(latest["roof_rails"]["availability_status"], "not_available")
             self.assertEqual(latest["modular_roof_rails"]["availability_status"], "standard")
             self.assertEqual(latest["cargo_cover"]["availability_status"], "standard")
+            for attribute in ("automatic_climate_control", "electronic_parking_brake", "keyless_entry", "manual_air_conditioning"):
+                self.assertEqual(latest[attribute]["availability_status"], "standard")
         with_window = [
             row for row in availability
             if row["configuration_code"] == "jogger_expression_7seat_ecog120_automatic"
