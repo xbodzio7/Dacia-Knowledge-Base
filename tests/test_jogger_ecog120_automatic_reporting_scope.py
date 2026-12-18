@@ -34,34 +34,34 @@ class JoggerEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         scope = self.completeness["scope"]
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
         self.assertEqual(scope["reporting_configurations"], 4)
-        self.assertEqual(scope["technical_slots"], 56)
-        self.assertEqual(scope["equipment_attributes"], 54)
+        self.assertEqual(scope["technical_slots"], 57)
+        self.assertEqual(scope["equipment_attributes"], 56)
         self.assertEqual(scope["sources"], 1)
 
     def test_completeness_is_exact_and_gap_free(self) -> None:
         self.assertEqual(
             self.completeness["technical"],
             {
-                "applicable": 224,
+                "applicable": 226,
                 "coverage_percent": "100.00",
-                "denominator": 224,
+                "denominator": 228,
                 "missing": 0,
-                "not_applicable": 0,
-                "present": 224,
+                "not_applicable": 2,
+                "present": 226,
             },
         )
         self.assertEqual(
             self.completeness["equipment"],
             {
-                "applicable": 216,
+                "applicable": 224,
                 "coverage_percent": "100.00",
-                "denominator": 216,
+                "denominator": 224,
                 "missing": 0,
                 "not_applicable": 0,
                 "not_available": 20,
                 "optional": 14,
-                "recorded": 216,
-                "standard": 182,
+                "recorded": 224,
+                "standard": 190,
                 "unknown": 0,
             },
         )
@@ -73,9 +73,9 @@ class JoggerEcoG120AutomaticReportingScopeTests(unittest.TestCase):
             {"expected": 1, "future": 0, "inactive": 0, "metadata_complete": 1, "missing": 0, "registered": 1},
         )
         self.assertEqual(self.coverage["areas"], {"covered": 16, "denominator": 16, "missing": 0, "partial": 0, "source_missing": 0})
-        self.assertEqual(self.coverage["sections"], {"covered": 128, "denominator": 128, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0})
-        self.assertEqual(self.coverage["records"]["technical"]["present"], 220)
-        self.assertEqual(self.coverage["records"]["equipment"]["present"], 216)
+        self.assertEqual(self.coverage["sections"], {"covered": 136, "denominator": 136, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0})
+        self.assertEqual(self.coverage["records"]["technical"]["present"], 222)
+        self.assertEqual(self.coverage["records"]["equipment"]["present"], 220)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 4)
         self.assertEqual(self.coverage["gaps"], [])
 
@@ -86,7 +86,7 @@ class JoggerEcoG120AutomaticReportingScopeTests(unittest.TestCase):
             Counter(pair["pair_type"] for pair in pairs),
             Counter({"different_version_same_transmission": 4, "same_version_same_transmission": 2}),
         )
-        self.assertEqual({pair["summary"]["technical"]["not_comparable"] for pair in pairs}, {0, 10})
+        self.assertEqual({pair["summary"]["technical"]["not_comparable"] for pair in pairs}, {0, 11})
         self.assertEqual({pair["summary"]["equipment"]["not_comparable"] for pair in pairs}, {0})
         self.assertEqual({pair["summary"]["prices"]["not_comparable"] for pair in pairs}, {0})
 
@@ -95,8 +95,8 @@ class JoggerEcoG120AutomaticReportingScopeTests(unittest.TestCase):
             self.comparison["summary"],
             {
                 "prices": {"comparisons": 6, "equal": 0, "different": 6, "not_comparable": 0},
-                "technical": {"comparisons": 380, "equal": 300, "different": 40, "not_comparable": 40},
-                "equipment": {"comparisons": 324, "equal": 288, "different": 36, "not_comparable": 0},
+                "technical": {"comparisons": 386, "equal": 302, "different": 40, "not_comparable": 44},
+                "equipment": {"comparisons": 336, "equal": 300, "different": 36, "not_comparable": 0},
                 "total_differences": 82,
             },
         )
