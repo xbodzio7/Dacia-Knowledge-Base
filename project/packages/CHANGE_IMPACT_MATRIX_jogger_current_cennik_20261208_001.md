@@ -56,6 +56,14 @@
 - Existing PDF page captures and render receipts are reused. No already-processed page is re-rendered or re-extracted.
 - The 189-candidate residual ledger is not marked complete merely because the current import batch is closed.
 
+## Failure classification
+
+| Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
+|---|---|---|---|---|
+| Active Jogger configurations had availability observations linked to the superseded 2026-11-02 source code, while the current source relationship is 2026-12-08. | product / provenance integrity | `data/master/configuration_attribute_availability.csv`; `data/master/source_configurations.csv`; current cennik page comparison recorded above | Repointed 38 unchanged-page observations for active configurations to the current 2026-12-08 source identity and updated their observation dates/record IDs; historical-only configurations were left unchanged. | Pending full Quality and comparison workflow results on the updated head. |
+| Project evidence manifest retained paths to three retired, consolidated change-impact matrices. | stale report / repository state | `project/state.json`; candidate-tree package directory | Removed only the three obsolete paths; retained the consolidated matrix and still-existing evidence paths. | Project state and package preflight PASS on the updated head. |
+| Quality rejected the consolidated matrix because the required failure-classification section was absent. | brittle test / documentation contract | Quality workflow log for the exact prior head | Added this section and recorded the two inspected failures and corrective actions. | Pending Quality rerun on the updated head. |
+
 ## Closure
 
 - Final tested head SHA: pending.
