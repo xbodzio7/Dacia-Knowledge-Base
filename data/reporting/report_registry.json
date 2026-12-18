@@ -401,6 +401,18 @@
         "data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json",
         "data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json"
       ]
+    },
+    {
+      "report_id": "jogger_brochure_residual_reconciliation_20261218_001",
+      "json_path": "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json",
+      "markdown_path": "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.md",
+      "depends_on": [
+        "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
+        "official_dacia_brochure_portfolio_readiness_refresh_20261214_001"
+      ],
+      "depends_on_paths": [
+        "data/reporting/official_dacia_pdf_candidate_ledger.json"
+      ]
     }
   ]
 }

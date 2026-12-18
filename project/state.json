@@ -15,10 +15,10 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2116,
+    "tests": 2118,
     "csv_files": 49,
-    "rows": 24290,
-    "configuration_values": 9043,
+    "rows": 24312,
+    "configuration_values": 9065,
     "configuration_import_specs": 263,
     "configuration_value_ranges": 472,
     "configuration_range_import_specs": 28,
@@ -94,7 +94,33 @@
         "data/reporting/jogger_equipment_page21_current_main_reconciliation_20261104.json",
         "data/imports/brochure_technical_values/jogger-chassis-20251217.json",
         "data/imports/brochure_technical_values/jogger-hybrid-performance-completion-20251217.json",
-        "data/imports/configuration_cargo_values/jogger-brochure-cargo-20251217.json"
+        "data/imports/configuration_cargo_values/jogger-brochure-cargo-20251217.json",
+        "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json",
+        "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.md",
+        "data/reporting/brochure_equipment_inheritance_and_colour_review.json",
+        "data/reporting/brochure_generic_dimensions_semantic_mapping_review.json",
+        "data/reporting/verified_pdf_candidate_ledger_review.md",
+        "data/imports/brochure_technical_values/jogger-steering-type-20251217.json",
+        "tools/import_jogger_brochure_steering_type_20261218.py",
+        "tests/test_jogger_brochure_steering_type_20261218.py",
+        "data/reporting/historical/jogger_ecog120_manual_completeness.json",
+        "data/reporting/historical/jogger_ecog120_automatic_completeness.json",
+        "data/reporting/historical/jogger_hybrid155_automatic_completeness.json",
+        "data/reporting/historical/jogger_tce110_manual_completeness.json",
+        "data/reporting/jogger_ecog120_manual_completeness.json",
+        "data/reporting/jogger_ecog120_automatic_completeness.json",
+        "data/reporting/jogger_hybrid155_automatic_completeness.json",
+        "data/reporting/jogger_tce110_manual_completeness.json",
+        "tests/test_jogger_ecog120_automatic_reporting_scope.py",
+        "tests/test_jogger_ecog120_manual_reporting_scope.py",
+        "tests/test_jogger_hybrid155_automatic_reporting_scope.py",
+        "tests/test_jogger_tce110_manual_reporting_scope.py",
+        "tools/review_official_brochure_technical_gap_resolution_closure_20260726.py",
+        "tests/test_official_brochure_technical_gap_resolution_closure.py",
+        "tools/review_brochure_chassis_modeling_closure_20260726.py",
+        "tests/test_brochure_chassis_modeling_closure_review.py",
+        "tests/test_verified_pdf_candidate_coverage_reconciliation.py",
+        "project/packages/CHANGE_IMPACT_MATRIX_jogger_brochure_residual_reconciliation_20261218_001.md"
       ],
       "excluded_scope": "Reuse all page 19-21 existing reviews, reports, receipts and imports. Do not rerender, re-extract or re-review those pages.",
       "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values.",
@@ -116,15 +142,24 @@
       "completed_steps": [
         "Verified the archived Jogger brochure source identity and existing 817-candidate ledger.",
         "Identified 279 candidates on pages 19-21 as previously reviewed; excluded these pages from repeat work.",
-        "Identified 538 retained candidates on pages 1-18 and 22-23 for source-to-master reconciliation."
+        "Identified 538 retained candidates on pages 1-18 and 22-23 for source-to-master reconciliation.",
+        "Reused the retained candidate ledger and prior page 19-21 reviews; no PDF extraction or rendering was repeated.",
+        "Reduced the 538 residual candidates: page-13 colour and page-22 dimension reviews reused; pages 1-12 and 23 classified as non-import except one already-covered cargo duplicate.",
+        "Recorded page-18 accessory boundaries: 310 L cargo box is not vehicle boot capacity; 1,200 kg is not universal across powertrains; 80 kg tow-hitch vertical load lacks exact configuration applicability.",
+        "Confirmed repeated 1819 dm3 boot-capacity mentions are already covered by the existing cargo import.",
+        "Imported 22 source-backed steering_type observations (IDs 9075-9096) for all 22 Jogger configurations; page 14 Essential equipment and pages 15-17 grade inheritance provide exact scope.",
+        "Updated all four Jogger historical completeness specifications to include the new steering_type slot; this prevents false out-of-spec failures in the existing model reporting workflows.",
+        "Synchronized all four current and four historical Jogger completeness scopes with the new steering_type observations, and updated their regression expectations.",
+        "Refreshed verified repository baseline and generated documentation to 2,118 tests, 24,312 master rows and 9,065 configuration values.",
+        "Preserved historical 2026-07 brochure review boundaries by excluding the new IDs 9075-9096 from those dated verifiers; synchronized live Jogger source-coverage section counts."
       ],
       "outstanding_steps": [
-        "Locate and reuse existing page-level extraction/render receipts for pages 1-18 and 22-23; do not repeat extraction or rendering if durable outputs exist.",
-        "Classify material candidates against current Jogger technical, configuration, cargo and equipment master data and current dated official Polish cenniki.",
+        "Complete fact-by-fact reconciliation of pages 14-17 against current Jogger configuration evidence and canonical attributes.",
+        "Resolve page-18 accessory specifications only if a suitable accessory-level data contract and exact applicability are evidenced.",
         "Import only exact, source-backed gaps with canonical attribute mapping and duplicate checks.",
-        "Publish durable report/receipts and update project state."
+        "Publish final report/receipts and update project state."
       ],
-      "next_action": "Reuse all existing artifacts and reconcile the 538 candidates; import verified missing data rather than repeat PDF extraction."
+      "next_action": "Continue the row-level equipment crosswalk for the remaining items on pages 14-17; reuse current cennik and configuration evidence and do not repeat extraction."
     }
   },
   "autonomy": {

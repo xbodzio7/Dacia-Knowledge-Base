@@ -182,6 +182,10 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "steering_type",
+      "fuel_type_code": ""
+    },
+    {
       "attribute_code": "top_speed",
       "fuel_type_code": ""
     },

@@ -212,6 +212,7 @@ def verify_current_coverage() -> None:
         and not 8970 <= int(row.get("id", "0")) <= 8984  # Added after the 2026-07-26 review cutoff.
         and not 9054 <= int(row.get("id", "0")) <= 9065  # Sandero brochure observations added after the 2026-07-26 review cutoff.
         and not 9066 <= int(row.get("id", "0")) <= 9074  # Duster Mini speaker-count observations added after the 2026-07-26 review cutoff.
+        and not 9075 <= int(row.get("id", "0")) <= 9096  # Jogger steering-type observations added after the 2026-07-26 review cutoff.
     ]
     ranges = [
         row

@@ -174,11 +174,11 @@
       "fuel_type_code": ""
     },
     {
-      "attribute_code": "overall_width_with_mirrors",
+      "attribute_code": "overall_width",
       "fuel_type_code": ""
     },
     {
-      "attribute_code": "overall_width",
+      "attribute_code": "overall_width_with_mirrors",
       "fuel_type_code": ""
     },
     {
@@ -203,6 +203,10 @@
     },
     {
       "attribute_code": "start_stop_system",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "steering_type",
       "fuel_type_code": ""
     },
     {

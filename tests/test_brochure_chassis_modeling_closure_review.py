@@ -60,6 +60,7 @@ class BrochureChassisModelingClosureReviewTests(unittest.TestCase):
             row
             for row in rows(MASTER / "configuration_attribute_values.csv")
             if row["source_code"] in SOURCES and row["attribute_code"] in ATTRIBUTES
+            and not 9075 <= int(row["id"]) <= 9096  # Later Jogger steering observations are outside this dated chassis closure.
         ]
         cls.ranges = [
             row

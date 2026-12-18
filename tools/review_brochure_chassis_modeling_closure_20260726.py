@@ -256,6 +256,7 @@ def reviewed_scalar_values() -> list[dict[str, str]]:
         for row in rows(MASTER / "configuration_attribute_values.csv")
         if row.get("source_code") in source_attributes
         and row.get("attribute_code") in source_attributes[row["source_code"]]
+        and not 9075 <= int(row.get("id", "0")) <= 9096  # Later Jogger steering observations are outside this dated chassis closure.
     ]
 
 
