@@ -114,7 +114,11 @@ def collect() -> tuple[list[dict[str, str]], list[dict[str, str]], int]:
                         "configuration_code": code,
                         "label": item["label"],
                         "value": raw_value,
-                        "reason": "composite_or_non_scalar_value",
+                        "reason": (
+                            "drive_type_enum_unmapped"
+                            if attr == "drive_type"
+                            else "composite_or_non_scalar_value"
+                        ),
                     })
                     continue
                 slot = (code, attr, "", "")
