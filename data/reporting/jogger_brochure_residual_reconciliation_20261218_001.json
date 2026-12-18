@@ -100,5 +100,22 @@
     "Complete fact-by-fact reconciliation of pages 14-17 against current Jogger configuration evidence and canonical attributes; record matched, duplicate, non-import or genuine-gap decisions.",
     "Resolve page-18 accessory specifications only if an appropriate accessory-level data contract and exact applicability are evidenced.",
     "Import only exact confirmed missing values, then publish final report and receipts."
-  ]
+  ],
+  "report_metadata": {
+    "schema_version": 1,
+    "report_id": "jogger_brochure_residual_reconciliation_20261218_001",
+    "generated_at": "2026-12-18T14:15:00+01:00",
+    "reviewed_on": "2026-12-18",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "base_commit_sha": "46ddb0e18c63042f0e24369ea2003b70df8b97d8",
+    "input_files": [
+      {
+        "path": "data/reporting/official_dacia_pdf_candidate_ledger.json",
+        "git_blob_sha": "5214f1323e2d3be2a2acde949145e13b9b8bb552",
+        "sha256": "d87a656dbc8af9ba1b37fe85184d9463c631660659a7efcdc4dbf6753b452249"
+      }
+    ],
+    "scope": "Checkpoint reconciliation of the retained 2025-12-17 Jogger brochure candidate ledger against existing page reviews, current Jogger MY26 cennik evidence and current master coverage; no PDF extraction or rendering.",
+    "status": "needs_review"
+  }
 }
