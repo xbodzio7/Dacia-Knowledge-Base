@@ -40,3 +40,24 @@ A single source-bounded batch adds 22 availability observations for the canonica
 The brochure explicitly lists wireless charging for Extreme and Journey. It does not state it in the Essential or Expression lists; omission is not evidence of unavailability, so those configurations remain `unknown`. No `not_available` status was inferred. The two retained candidate anchors are `afc700112fd56420d40f1d1d6b02a149e312a4c4e5253e445bf376efb402f61f` (page 16) and `ff842135e08ddba1bbc2e6a2bcfc999de9a740955cc0c2cef553d098ae2f6aa1` (page 17).
 
 IDs 11099–11120; source `src_pl_jogger_brochure_20251217`; observation date 2025-12-17. No PDF rerender or re-extraction.
+
+
+## Additional page 14–17 bulk imports
+
+The residual crosswalk identified three further source-backed data points and added them in one batch:
+
+| Attribute | Applicability | New records | Disposition |
+|---|---|---:|---|
+| `front_12v_socket` | All 22 configurations | 22 availability rows | Standard; distinct from `boot_12v_socket`. |
+| `cargo_cover` | All 22 configurations | 22 availability rows | 11 standard (five-seat), 3 optional (Expression seven-seat), 1 explicitly not available (Essential seven-seat), 7 unknown (Extreme/Journey seven-seat; no inference). |
+| `third_row_folding` | 11 seven-seat configurations | 11 technical values | Two independently folding and removable third-row seats; the 11 five-seat configurations are explicitly not applicable. |
+
+The front socket required a new canonical boolean attribute, `front_12v_socket`, because `boot_12v_socket` is specifically the luggage-compartment socket. `third_row_folding` reused its existing canonical string attribute. All 44 availability rows and 11 scalar values have source/configuration links and duplicate checks.
+
+### Deliberate non-imports
+
+- Page 14 names YouClip mounting points but gives no numeric count; the integer `youclip_mount_points` attribute remains unpopulated.
+- Pages 16–17 mention a removable/detachable phone holder, but do not explicitly identify it as the YouClip-compatible holder. No speculative mapping to `youclip_phone_holder` was made.
+- The 189 candidate records across pages 14–17 have not all been exhausted. This package resolves only the listed facts; remaining candidates stay open for bulk reconciliation.
+
+Cumulative retained page-14–18/22–23 reconciliation: 99 master observation rows (84 source-confirmed facts and 15 reviewed unknown states), including the earlier 22 USB-C values. The current PR adds 77 observation rows plus one new canonical attribute. No PDF rerender or re-extraction.
