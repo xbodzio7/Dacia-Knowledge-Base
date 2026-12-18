@@ -424,7 +424,11 @@
         "data/imports/brochure_technical_values/jogger-steering-type-20251217.json",
         "tools/import_jogger_brochure_steering_type_20261218.py",
         "tests/test_jogger_brochure_steering_type_20261218.py",
-        "data/master/configuration_attribute_values.csv"
+        "data/master/configuration_attribute_values.csv",
+        "data/reporting/historical/jogger_ecog120_manual_completeness.json",
+        "data/reporting/historical/jogger_ecog120_automatic_completeness.json",
+        "data/reporting/historical/jogger_hybrid155_automatic_completeness.json",
+        "data/reporting/historical/jogger_tce110_manual_completeness.json"
       ]
     }
   ]
