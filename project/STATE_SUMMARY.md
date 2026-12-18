@@ -42,9 +42,9 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 ## Next package
 
-**Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation** — `active`
+**Jogger 2025-12-17 Brochure Residual Source-Wide Inventory and Reconciliation** — `planned`
 
-Review the 18 outstanding physical pages of the archived 25-page Polish Duster Mini brochure, classify all 460 retained text candidates against current source-linked master data and import only exact verified missing facts. Reuse all prior page reviews and imports.
+Reconcile retained candidates from the archived Polish Jogger brochure against current source-linked master data and import only exact verified missing facts. Reuse all existing page-specific reports, receipts and imports; do not repeat completed pages or extraction.
 
 ## Autonomy
 
