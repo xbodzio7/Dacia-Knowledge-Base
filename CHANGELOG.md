@@ -406,7 +406,7 @@ All notable changes to this project will be documented in this file.
 * Lifecycle and catalogue status validation now covers 19 declared rules.
 <!-- dkb:documentation-baseline:changelog:start -->
 * The automated test suite now contains 2126 tests.
-* The verified master-data baseline now contains 49 CSV files and 24778 rows.
+* The verified master-data baseline now contains 49 CSV files and 24780 rows.
 * SQLite verification now covers 49 tables and 24778 rows.
 * Configuration attribute values now contain 9193 dated records.
 * Declarative scalar configuration-value imports now contain 263 versioned JSON specifications.
