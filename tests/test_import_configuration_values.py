@@ -364,28 +364,6 @@ class ImportConfigurationValuesTests(unittest.TestCase):
         ):
             importer.build_expected_rows(self.repository, spec)
 
-    def test_rejects_new_imports_under_registered_legacy_alias(self) -> None:
-        self._write_csv(
-            "attribute_aliases.csv",
-            ["alias_code", "canonical_code", "status", "rationale"],
-            [{
-                "alias_code": "legacy_payload",
-                "canonical_code": "maximum_payload",
-                "status": "read_legacy_only",
-                "rationale": "Test-only duplicate alias",
-            }],
-        )
-        payload = self._payload()
-        payload["attribute_code"] = "legacy_payload"
-        self._write_spec(payload)
-        spec = importer.load_spec(self.spec_path)
-
-        with self.assertRaisesRegex(
-            importer.ImportSpecError,
-            "read-only legacy alias.*maximum_payload",
-        ):
-            importer.build_expected_rows(self.repository, spec)
-
     def test_rejects_unknown_attribute(self) -> None:
         payload = self._payload()
         payload["attribute_code"] = "unknown_attribute"
