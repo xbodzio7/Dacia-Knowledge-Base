@@ -37,7 +37,7 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
         self.assertEqual(scope["reporting_configurations"], 6)
         self.assertEqual(scope["technical_slots"], 55)
-        self.assertEqual(scope["equipment_attributes"], 53)
+        self.assertEqual(scope["equipment_attributes"], 54)
         self.assertEqual(scope["sources"], 1)
 
     def test_completeness_is_exact_and_gap_free(self) -> None:
@@ -55,15 +55,15 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(
             self.completeness["equipment"],
             {
-                "applicable": 318,
+                "applicable": 324,
                 "coverage_percent": "100.00",
-                "denominator": 318,
+                "denominator": 324,
                 "missing": 0,
                 "not_applicable": 0,
                 "not_available": 66,
                 "optional": 24,
-                "recorded": 318,
-                "standard": 228,
+                "recorded": 324,
+                "standard": 234,
                 "unknown": 0,
             },
         )
@@ -75,9 +75,9 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
             {"expected": 1, "future": 0, "inactive": 0, "metadata_complete": 1, "missing": 0, "registered": 1},
         )
         self.assertEqual(self.coverage["areas"], {"covered": 24, "denominator": 24, "missing": 0, "partial": 0, "source_missing": 0})
-        self.assertEqual(self.coverage["sections"], {"covered": 192, "denominator": 192, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0})
+        self.assertEqual(self.coverage["sections"], {"covered": 198, "denominator": 198, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0})
         self.assertEqual(self.coverage["records"]["technical"]["present"], 330)
-        self.assertEqual(self.coverage["records"]["equipment"]["present"], 318)
+        self.assertEqual(self.coverage["records"]["equipment"]["present"], 324)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 6)
         self.assertEqual(self.coverage["gaps"], [])
 
@@ -98,7 +98,7 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
             {
                 "prices": {"comparisons": 15, "equal": 0, "different": 15, "not_comparable": 0},
                 "technical": {"comparisons": 930, "equal": 750, "different": 90, "not_comparable": 90},
-                "equipment": {"comparisons": 795, "equal": 607, "different": 188, "not_comparable": 0},
+                "equipment": {"comparisons": 810, "equal": 622, "different": 188, "not_comparable": 0},
                 "total_differences": 293,
             },
         )
