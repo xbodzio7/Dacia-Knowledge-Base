@@ -24,7 +24,7 @@ MAPPING = {
     "Protokół homologacji": ("homologation_protocol", "text"),
     "Przyspieszenie 0-100 km/h (s)": ("acceleration_0_100", "number"),
     "Rodzaj nadwozia": ("body_style_source_stated", "text"),
-    "Rodzaj napędu": ("drive_layout", "text"),
+    "Rodzaj napędu": ("drive_type", "enum"),
     "Rodzaj paliwa": ("fuel_type", "text"),
     "Rodzaj skrzyni biegów": ("gearbox_source_description", "text"),
     "Rozstaw osi": ("wheelbase", "integer"),
@@ -40,6 +40,12 @@ def parse(value: str, kind: str) -> str | None:
     value = value.strip()
     if kind == "text":
         return value or None
+    if kind == "enum":
+        return {
+            "przedni": "fwd",
+            "4x2": "4x2",
+            "4x4": "4x4",
+        }.get(value.casefold())
     value = value.replace(",", ".")
     if kind == "integer":
         return value if re.fullmatch(r"-?\d+", value) else None
@@ -78,11 +84,14 @@ def collect() -> tuple[list[dict[str, str]], list[dict[str, str]], int]:
     next_id = max((int(r["id"]) for r in existing if r.get("id", "").isdigit()), default=0) + 1
 
     source_drive_values = set()
-    current_drive_values = {
-        r.get("value", "").strip()
-        for r in existing
-        if r.get("attribute_code") == "drive_layout" and r.get("value", "").strip()
-    }
+    with (ROOT / "data/master/enums/drive_types.csv").open(
+        encoding="utf-8-sig", newline=""
+    ) as handle:
+        current_drive_values = {
+            row.get("code", "").strip()
+            for row in csv.DictReader(handle)
+            if row.get("status") == "active"
+        }
     rows: list[dict[str, str]] = []
     deferred: list[dict[str, str]] = []
     occupied = 0
@@ -97,15 +106,19 @@ def collect() -> tuple[list[dict[str, str]], list[dict[str, str]], int]:
                     continue
                 attr, kind = mapping
                 raw_value = item["value"].strip()
-                if attr == "drive_layout":
-                    source_drive_values.add(raw_value)
                 value = parse(raw_value, kind)
+                if attr == "drive_type" and value is not None:
+                    source_drive_values.add(value)
                 if value is None:
                     deferred.append({
                         "configuration_code": code,
                         "label": item["label"],
                         "value": raw_value,
-                        "reason": "composite_or_non_scalar_value",
+                        "reason": (
+                            "drive_type_enum_unmapped"
+                            if attr == "drive_type"
+                            else "composite_or_non_scalar_value"
+                        ),
                     })
                     continue
                 slot = (code, attr, "", "")
@@ -139,7 +152,7 @@ def collect() -> tuple[list[dict[str, str]], list[dict[str, str]], int]:
     unresolved_drive_values = sorted(source_drive_values - current_drive_values)
     if unresolved_drive_values:
         raise ValueError(
-            "drive_layout source vocabulary is not fully represented in current master data: "
+            "drive_type source vocabulary is not fully represented in current master data: "
             + ", ".join(unresolved_drive_values)
         )
     if conflicts:

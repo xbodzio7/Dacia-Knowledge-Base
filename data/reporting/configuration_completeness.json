@@ -80,11 +80,6 @@
       "fuel_type_code": ""
     },
     {
-      "attribute_code": "drive_layout",
-      "fuel_type_code": "",
-      "effective_from": "2026-08-09"
-    },
-    {
       "attribute_code": "drive_type",
       "fuel_type_code": ""
     },

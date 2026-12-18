@@ -23,6 +23,7 @@ try:
         _write_csv_atomic,
         read_csv,
         verify_registered_sources,
+        reject_legacy_attribute_write,
     )
 except ModuleNotFoundError:  # package import in unit tests
     from tools.import_configuration_values import (
@@ -34,6 +35,7 @@ except ModuleNotFoundError:  # package import in unit tests
         _write_csv_atomic,
         read_csv,
         verify_registered_sources,
+        reject_legacy_attribute_write,
     )
 
 SPEC_VERSION = 1
@@ -275,6 +277,10 @@ def build_expected_rows(repository: Path, spec: RangeImportSpec) -> tuple[dict[s
     """Build exact target rows after validating repository references."""
 
     master = repository / "data" / "master"
+    try:
+        reject_legacy_attribute_write(repository, spec.attribute_code)
+    except ValueError as exc:
+        raise ImportSpecError(str(exc)) from exc
     _, attributes = read_csv(master / "attributes.csv")
     _, configurations = read_csv(master / "configurations.csv")
     _, sources = read_csv(master / "sources.csv")

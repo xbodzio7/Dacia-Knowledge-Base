@@ -198,3 +198,8 @@ The shared dictionary `data/master/enums/equipment_availability_statuses.csv` de
 - `unknown` — the source does not permit a reliable classification.
 
 A `package` status does not by itself create a package-component relationship or identify the package. Preserve the raw source marker in notes. See D-015 and D-035 in `DECISIONS.md`.
+
+
+## Canonical attribute aliases
+
+`data/master/attribute_aliases.csv` is the authoritative registry of deprecated attribute codes that remain readable for historical observations but are prohibited for new imports. Each alias points directly to one active canonical attribute and has status `read_legacy_only`. Both scalar and range declarative importers validate this registry before creating observations. Existing master rows are not rewritten automatically: migration requires source-backed value normalization, collision checks and preservation of provenance.

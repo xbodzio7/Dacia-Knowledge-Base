@@ -40,6 +40,11 @@ class ConfigurationValueRangeTests(unittest.TestCase):
             [["1", "fuel_consumption", "Efficiency", "Fuel consumption", "decimal", "L/100 km", "Combined consumption", "active"]],
         )
         write_csv(
+            master / "attribute_aliases.csv",
+            ["alias_code", "canonical_code", "status", "rationale"],
+            [],
+        )
+        write_csv(
             master / "configurations.csv",
             ["id", "code", "status"],
             [["1", "example_configuration", "active"]],
@@ -138,6 +143,28 @@ class ConfigurationValueRangeTests(unittest.TestCase):
         checked, errors = validate_configuration_value_ranges(repository)
         self.assertEqual(checked, 1)
         self.assertEqual(errors, [])
+
+    def test_import_rejects_legacy_alias_attribute(self) -> None:
+        repository, spec_path = self.fixture()
+        master = repository / "data/master"
+        write_csv(
+            master / "attributes.csv",
+            ["id", "code", "category", "name", "data_type", "unit", "description", "status"],
+            [
+                ["1", "fuel_consumption", "Efficiency", "Fuel consumption", "decimal", "L/100 km", "Combined consumption", "active"],
+                ["2", "legacy_consumption", "Efficiency", "Legacy fuel consumption", "decimal", "L/100 km", "Duplicate alias", "active"],
+            ],
+        )
+        write_csv(
+            master / "attribute_aliases.csv",
+            ["alias_code", "canonical_code", "status", "rationale"],
+            [["legacy_consumption", "fuel_consumption", "read_legacy_only", "Test alias"]],
+        )
+        payload = json.loads(spec_path.read_text(encoding="utf-8"))
+        payload["attribute_code"] = "legacy_consumption"
+        spec_path.write_text(json.dumps(payload), encoding="utf-8")
+        with self.assertRaisesRegex(importer.ImportSpecError, "read-only legacy alias.*fuel_consumption"):
+            importer.plan_import(repository, importer.load_spec(spec_path))
 
     def test_spec_rejects_noncanonical_decimal_endpoint(self) -> None:
         _, spec_path = self.fixture()

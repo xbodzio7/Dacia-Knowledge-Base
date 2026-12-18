@@ -40,6 +40,14 @@ class SourceCoverageTests(unittest.TestCase):
         reporting = repository / 'data' / 'reporting'
         reporting.mkdir(parents=True)
 
+        # Completeness validation loads the repository-level alias registry;
+        # isolated fixtures must model an intentionally empty registry.
+        self.write_csv(
+            master / 'attribute_aliases.csv',
+            ['alias_code', 'canonical_code', 'status', 'rationale'],
+            [],
+        )
+
         self.write_csv(
             master / 'configurations.csv',
             ['id', 'code', 'version_code', 'status'],
