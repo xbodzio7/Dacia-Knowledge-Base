@@ -52,7 +52,7 @@ The Project Owner explicitly requires completion of all portfolio-wide, historic
 
 The Bigster MY26 Polish price-list binary effective 2026-11-02 is now archived in `main` through PR #825. The source PDF was downloaded from the official Dacia/Renault Group CDN by the post-merge GitHub Actions workflow and passed exact identity checks:
 
-- SHA-256: `592f28852122b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b`
+- SHA-256: `592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b`
 - Size: 1,995,398 bytes; PDF page count: 8.
 - First-page markers include model year 2026, effective date 02.11.2026 and all 13 catalogue-price cells.
 - Manifest: `data/source_intake/bigster_my26_20261102_capture.json`.
@@ -152,7 +152,7 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 ## Verified Quality Baseline
 
 <!-- dkb:documentation-baseline:session:start -->
-- 2118 testów automatycznych zakończonych powodzeniem,
+- 2122 testów automatycznych zakończonych powodzeniem,
 - 49 pliki CSV w `data/master`,
 - 24757 rekordów danych,
 - 51 relacje między tabelami,
@@ -164,7 +164,7 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 - 28 wersjonowanych specyfikacji w `data/imports/configuration_value_ranges`,
 - 11387 rekordów w `configuration_attribute_availability.csv`,
 - 9101 rekordów `standard`, 750 `optional`, 1433 `not_available`, 82 `package` i 21 `unknown`,
-- 418 kanonicznych atrybutów w 30 kategoriach,
+- 420 kanonicznych atrybutów w 30 kategoriach,
 - baza SQLite obejmująca 49 tabele i 24757 rekordów,
 - zgodność schematu i zawartości SQLite z plikami CSV,
 - wszystkie źródłowe pliki CSV zapisane jako UTF-8.
@@ -321,7 +321,7 @@ Exact selected-evidence checks found no missing or duplicate codes in the review
 
 The next package is **Official Bigster Brochure Full Assimilation**. It will inventory all 24 pages, reuse existing page 20–22 reviews, reconcile against the 2026-10-01 official price list, preserve conflicts and import only exact unsuperseded gaps.
 
-PR #775 corrected the generated state summary and merged as `d457774820839acf58c0b87920587a710e8e4ace`; its PR Quality run passed all four jobs. The post-merge main Quality run #41937756490 was still in progress at this handoff.
+PR #775 corrected the generated state summary and merged as `d457774820839acf58c0b87920587a710e8e4ace`; its PR Quality run passed all four jobs. The post-merge main Quality run #41937756472 was still in progress at this handoff.
 
 
 ## Bigster page 21 — YouClip mount points import (2026-11-05)
@@ -451,7 +451,7 @@ PR #832 was merged into `main` with squash commit `d48a22262d5127108bd139474a890
 
 The importer verifies the archived PDF SHA-256, exact configuration/grade scope, uniqueness and master/specification consistency. The six mandatory exact-head CI checks passed on PR head `01788e61bd104232e77001af901f938712ac00bc`; source-fidelity review also passed. No independent approval was available or required under D-026. PR #832 is closed and merged.
 
-Post-merge master baseline: 48 CSV files, 22,791 master rows, 8,492 configuration values, 189 configuration import specifications, 451 value ranges, 25 range import specifications, 10,399 availability records, 419 attributes and 30 attribute categories; test baseline 1,988. The canonical state and generated summary are synchronized in the follow-up state-closure package.
+Post-merge master baseline: 48 CSV files, 22,791 master rows, 8,492 configuration values, 189 configuration import specifications, 451 value ranges, 25 range import specifications, 10,399 availability records, 418 attributes and 30 attribute categories; test baseline 1,988. The canonical state and generated summary are synchronized in the follow-up state-closure package.
 
 Next: audit current registered Polish MY26 price lists against master price and commercial mappings, keeping the owner's cennik-first priority. Brochures remain deferred; do not use configurator inference to fill price-list gaps.
 
@@ -494,7 +494,7 @@ PR #870 was merged into `main` as `285cf33151a489dafdce53b45434b22ad76717e1` fro
 
 The Spring MY26 2026-02-06 cennik review resolved the Extreme DC 40 kW P marker as part of the POWER package, not a standalone option. It added exactly two source-specific 155 mm ground-clearance observations for Expression Electric 70 and Extreme Electric 100. Essential remains explicitly `not_stated` because its 14-inch wheels do not meet the source's 15-inch qualifier. Other dimension callouts remain excluded where applicability or measurement semantics are not explicit. The source-scoped technical comparison logic ensures that a slot bound to one source is not treated as a missing observation for unrelated source editions.
 
-Final baseline: 2,018 tests, 48 master CSV files, 22,857 master rows, 8,530 configuration values, 193 configuration import specifications, 451 value ranges, 25 range import specifications, 10,399 availability records, 420 attributes and 30 attribute categories.
+Final baseline: 2,018 tests, 48 master CSV files, 22,857 master rows, 8,530 configuration values, 193 configuration import specifications, 451 value ranges, 25 range import specifications, 10,399 availability records, 418 attributes and 30 attribute categories.
 
 ## PR portfolio cleanup — 2026-11-21
 
@@ -513,7 +513,7 @@ Striker remains deferred until price-list reconciliation is complete for all mod
 
 ## Jogger MY26 2026-11-02 — source registration and paint reconciliation closed
 
-PR #874 was merged into `main` as `6e6a73882c7e46d6993f177532b3c3e099ccbf30` from the exact reviewed head `f56a9b63279bdfaf270e11f0d490d12b10814ed4`. All six required checks passed on that head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, generated documentation baseline and repository state.
+PR #874 was merged into `main` as `6e6a73882c7e46d6993f177532b3c3e099ccbf30` from the exact reviewed head `f56a9b63279bdfaf270e11f0d472d12b10814ed4`. All six required checks passed on that head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, generated documentation baseline and repository state.
 
 The official nine-page Jogger MY26 cennik effective 2026-11-02 is archived and registered as `src_pl_jogger_price_my26_20261102`. Twelve exact configuration links and three grade links were added. The 12 special non-metallic paint mappings at 2,800 PLN were added using the existing commercial item. All 11 catalogue vehicle-price cells match the previous edition, so no duplicate catalogue price rows were created. No technical or equipment rows were added.
 
@@ -712,7 +712,7 @@ Canonical `project/state.json` still names `sandero_stepway_full_brochure_source
 
 ## Verified PR #1033 post-merge state — 2026-12-10
 
-PR #1033 is merged as `5aab5ddb4e9ac1b117e526620961e5109ccd9d08` after all six required checks passed on exact head `7738e81c6ace3e3d0d3fdbb7f310837ba8cf0ad2`. The current canonical package is Striker MY26 equipment pages 3–5 complete; the planned next package is the six-family official Polish MY26 cennik residual coverage refresh. Recorded counters on main are 24,227 master rows, 8,998 configuration values, 490 ranges and 11,091 availability records.
+PR #1033 is merged as `5aab5ddb4e9ac1b117e526620961e5109ccd9d08` after all six required checks passed on exact head `7738e81c6ace3e3d0d3fdbb7f310837ba8cf0ad2`. The current canonical package is Striker MY26 equipment pages 3–5 complete; the planned next package is the six-family official Polish MY26 cennik residual coverage refresh. Recorded counters on main are 24,227 master rows, 8,998 configuration values, 472 ranges and 11,091 availability records.
 
 A read-only source/master reuse check confirms that current cennik price, commercial, scalar, range and equipment records are already present across Sandero/Stepway, Duster, Jogger, Bigster, Spring and Striker. No additional safely importable cennik row was identified in this pass. The older five-family report has stale Jogger paint and Bigster archive findings; Jogger page-19 brochure reconciliation is also already complete. Do not repeat those tasks.
 
@@ -788,3 +788,14 @@ The Project Owner clarified that the latest Polish cenniks are the primary sourc
 Current sources: Sandero/Sandero Stepway 2026-11-02; Duster 2026-11-02; Jogger 2026-11-02; Bigster 2026-11-02; Spring 2026-02-06 (Dacia-branded PGD distribution copy); Striker 2026-11-02. All six source binaries are already archived. The Duster 2026-10-01 missing SHA is historical and non-blocking because the 2026-11-02 source is hash-verified.
 
 PR #1104 is open at this checkpoint; always re-fetch its exact current head and required-check status before baseline repair or merge. The next package refreshes the prior six-family cennik report against current main and imports only exact remaining current-source gaps. Reuse all existing extraction, review and import evidence. Duster Mini is deferred, not cancelled.
+
+
+## Jogger current MY26 cennik and brochure bulk completion — 2026-12-18
+
+PR #1149 batches the current Polish Jogger MY26 cennik effective 2026-12-08 with the retained 2025-12-17 brochure evidence. Exact stable-ID comparison against main confirms 423 new master rows: 289 availability, 106 scalar values, 18 ranges, two prices, two configurations, four source/configuration links and two canonical attributes. The 395 observation rows comprise 138 brochure availability +52 brochure scalar values and 151 current-cennik availability +54 current-cennik scalar values. The 21 added availability states marked `unknown` remain unresolved, not unavailable.
+
+The two new active Expression Eco-G 120 automatic configurations (5-seat 88,950 PLN; 7-seat 93,450 PLN) have complete declared coverage: 57 technical slots and 60 equipment attributes each, with 113/114 technical and 119/120 equipment slots present; the remaining two slots are explicitly not applicable. New canonical attributes: `front_12v_socket` (ID 426) and `third_row_opening_window` (ID 427).
+
+The brochure candidate ledger contains 134 candidate fragments on pages 14–17 and 221 across pages 14–18, 22–23. Candidate totals are not missing-value totals. Preserve unresolved YouClip mounting-point count and exact phone-holder mapping. Reuse prior page reviews and imports; no PDF rerender or re-extraction.
+
+The current PR head still requires a fresh complete six-check validation after all final corrections. Do not merge from cancelled or stale CI evidence. The immediate next data task is exact candidate-level reconciliation of remaining current-cennik pages 2–3 for the 13 active priced configurations, reusing all existing rows and the completed page-5 technical table.
