@@ -23,3 +23,20 @@ Optional Media Nav Live descriptions repeat the three-port count; they do not re
 ## Resume boundary
 
 Pages 1–12 are already closed as non-import except repeated cargo mentions already covered; page 13 reuses the existing colour review; pages 19–21 reuse existing reviews/imports; page 22 is already reconciled; page 23 is legal/navigation; page 18 is accessory-level. Continue the unresolved exact equipment crosswalk on pages 14–17 only. Do not rerender or repeat completed analysis.
+
+
+## Wireless charging — pages 14–17
+
+A single source-bounded batch adds 22 availability observations for the canonical `wireless_charging` attribute:
+
+| Grade | Source page | Configurations | Status | New rows |
+|---|---:|---:|---|---:|
+| Essential | 14 | 2 | `unknown` | 2 |
+| Expression | 15 | 6 | `unknown` | 6 |
+| Extreme | 16 | 8 | `standard` | 8 |
+| Journey | 17 | 6 | `standard` | 6 |
+| **Total** | | **22** | **14 standard / 8 unknown** | **22** |
+
+The brochure explicitly lists wireless charging for Extreme and Journey. It does not state it in the Essential or Expression lists; omission is not evidence of unavailability, so those configurations remain `unknown`. No `not_available` status was inferred. The two retained candidate anchors are `afc700112fd56420d40f1d1d6b02a149e312a4c4e5253e445bf376efb402f61f` (page 16) and `ff842135e08ddba1bbc2e6a2bcfc999de9a740955cc0c2cef553d098ae2f6aa1` (page 17).
+
+IDs 11099–11120; source `src_pl_jogger_brochure_20251217`; observation date 2025-12-17. No PDF rerender or re-extraction.
