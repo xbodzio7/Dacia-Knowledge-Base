@@ -32,7 +32,7 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         scope = self.completeness["scope"]
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
         self.assertEqual(scope["reporting_configurations"], 2)
-        self.assertEqual(scope["technical_slots"], 48)
+        self.assertEqual(scope["technical_slots"], 57)
         self.assertEqual(scope["equipment_attributes"], 7)
         self.assertEqual(scope["sources"], 1)
 
@@ -60,7 +60,7 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
         self.assertEqual(self.coverage["areas"]["missing"], 0)
         self.assertEqual(self.coverage["sections"]["missing"], 0)
-        self.assertEqual(self.coverage["records"]["technical"]["present"], 95)
+        self.assertEqual(self.coverage["records"]["technical"]["present"], 113)
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 13)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 2)
         self.assertEqual(self.coverage["gaps"], [])
