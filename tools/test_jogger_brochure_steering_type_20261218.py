@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-import import_jogger_brochure_steering_type_20261218 as importer
+from tools import import_jogger_brochure_steering_type_20261218 as importer
 
 
 class JoggerSteeringTypeImportTests(unittest.TestCase):
