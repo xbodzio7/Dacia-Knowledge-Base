@@ -23,6 +23,7 @@ try:
         _write_csv_atomic,
         read_csv,
         verify_registered_sources,
+        reject_legacy_attribute_write,
     )
 except ModuleNotFoundError:  # package import in unit tests
     from tools.import_configuration_values import (
@@ -34,6 +35,7 @@ except ModuleNotFoundError:  # package import in unit tests
         _write_csv_atomic,
         read_csv,
         verify_registered_sources,
+        reject_legacy_attribute_write,
     )
 
 SPEC_VERSION = 1
