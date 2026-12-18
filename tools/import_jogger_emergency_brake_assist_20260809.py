@@ -132,6 +132,7 @@ def load_spec() -> dict[str, Any]:
 
 def verify_ledger(spec: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
     ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
+    ensure(file_sha256(LEDGER_PATH) == spec.get("source_ledger_sha256"), "retained configurator page ledger SHA-256 differs")
     ensure(ledger.get("summary", {}).get("documents") == 70, "configurator ledger document baseline differs")
     documents = {item.get("configuration_code"): item for item in ledger.get("documents", []) if isinstance(item, dict)}
     selected: dict[str, dict[str, Any]] = {}
