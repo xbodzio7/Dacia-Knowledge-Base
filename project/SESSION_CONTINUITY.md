@@ -1,3 +1,13 @@
+# Jogger USB-port import and CI contract checkpoint — 2026-12-18
+
+- PR #1148 branch `data/jogger-journey-usb-ports-page17-20261218` now contains 22 verified Jogger `usb_ports_count` observations (IDs 9097–9118), not just the initial six Journey rows. Exact source mapping: Essential=1 USB-C socket (page 14); Expression=3 (page 15); Extreme=3 (page 16); Journey=3 (page 17). All 22 configurations are covered. Optional Media Nav Live text repeats the three-port count and was not counted as additional sockets.
+- Reused the retained candidate ledger and exact source text. No PDF rerendering or re-extraction. Pages 1–12 are already closed as non-import; page 13 reuses the existing colour review; pages 19–21 are already reviewed; page 22 dimensions/cargo and page 23 legal/navigation are closed. Page 18 accessory facts remain deferred.
+- The first CI attempt on the initial six-row commit exposed a real dependent-contract failure: `usb_ports_count` was not declared in Jogger completeness scopes. Corrected the source interpretation across all four trims, expanded to all 22 configurations, synchronized all four current and four historical completeness specs, and updated the four current reporting regression tests. Current Jogger reporting workflows then passed on the updated head; repository baselines and Quality were still running at this checkpoint.
+- Canonical baseline after this PR branch's 22 additions: 2,118 tests, 49 master CSV files, 24,334 master rows and 9,087 configuration values. README, CHANGELOG, SESSION_STATE and STATE_SUMMARY baseline counters synchronized.
+- Next: finish the unresolved fact-by-fact equipment crosswalk on pages 14–17 only. Do not repeat pages 1–13 or any previously reviewed/extracted material. Keep page-18 accessory applicability deferred unless a suitable data contract is established.
+
+---
+
 - PR #1145 exact-head validation found one transition-contract defect: Jogger `selection_evidence.reviewed_report_ids` was missing. Added the registered brochure portfolio readiness report ID and an explicit Jogger overlap resolution; rerun the six required checks on the new exact head. The failed Python 3.14 run had no code/runtime compatibility issue; it stopped at the project-state transition guard.
 # Latest durable checkpoint — 2026-12-18 (Jogger source selection and Duster Mini lifecycle correction)
 

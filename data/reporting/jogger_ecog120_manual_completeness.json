@@ -247,6 +247,12 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "usb_ports_count",
+      "fuel_type_code": "",
+      "source_code": "src_pl_jogger_brochure_20251217",
+      "effective_from": "2025-12-17"
+    },
+    {
       "attribute_code": "wheelbase",
       "fuel_type_code": ""
     }
