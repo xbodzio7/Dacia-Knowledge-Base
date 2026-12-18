@@ -73,7 +73,7 @@ class SanderoFrontWheelDriveValueTests(unittest.TestCase):
         }
         self.assertEqual(
             set(drive_types),
-            {"fwd", "rwd", "awd", "4x4"},
+            {"fwd", "rwd", "awd", "4x4", "4x2"},
         )
         self.assertEqual(
             drive_types["fwd"]["name"],
