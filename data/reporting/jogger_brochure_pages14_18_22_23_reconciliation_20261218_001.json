@@ -173,7 +173,7 @@
       "new_master_records": 22,
       "attribute_code": "front_12v_socket",
       "availability_status": "standard",
-      "configurations": "all 22 active Jogger configurations",
+      "configurations": "all 22 brochure-listed Jogger configurations",
       "source_text": "1 gniazdo 12 V z przodu"
     },
     {
@@ -182,8 +182,8 @@
       "new_master_records": 11,
       "attribute_code": "third_row_folding",
       "value": "2 niezależnie składane i wyjmowane siedzenia",
-      "configurations": "all 11 active seven-seat Jogger configurations",
-      "not_applicable_configurations": "all 11 active five-seat Jogger configurations",
+      "configurations": "all 11 brochure-listed seven-seat Jogger configurations",
+      "not_applicable_configurations": "all 11 brochure-listed five-seat Jogger configurations",
       "source_text": "2 niezależnie składane i wyjmowane siedzenia w 3. rzędzie (w wersji 7-miejscowej)"
     },
     {
@@ -238,7 +238,7 @@
       "new_master_records": 22,
       "attribute_code": "spare_wheel_type",
       "availability_status": "optional",
-      "configurations": "all 22 active Jogger configurations",
+      "configurations": "all 22 brochure-listed Jogger configurations",
       "source_text": "Koło zapasowe + podnośnik; zamiast zestawu naprawczego do kół"
     },
     {
@@ -247,7 +247,7 @@
       "new_master_records": 22,
       "attribute_code": "roof_rails",
       "availability_status": "standard",
-      "configurations": "all 22 active Jogger configurations",
+      "configurations": "all 22 brochure-listed Jogger configurations",
       "source_text": "Relingi dachowe"
     },
     {
