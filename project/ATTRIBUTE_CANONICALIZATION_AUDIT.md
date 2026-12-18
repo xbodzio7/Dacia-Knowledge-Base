@@ -20,7 +20,7 @@ The machine-readable candidate register is `data/reporting/attribute_alias_candi
 
 ### Highest-confidence duplicate candidates
 
-1. **`drive_layout` → `drive_type`** — 75 same-configuration pairs. The data contains Polish `przedni` alongside English `fwd`; values require a controlled enum normalization map. No observation should be discarded.
+1. **`drive_layout` → `drive_type`** — 75 same-configuration pairs. The data contains Polish `przedni` alongside English `fwd`. Importantly, an existing regression test already requires the canonical enum `drive_type=fwd` for seven exact Sandero source/configuration pairs and explicitly forbids parallel `drive_layout` / `drivetrain_type` observations for those sources. This is strong evidence that `drive_type` is the intended canonical concept; remaining legacy values still need controlled normalization and a full reference scan. No observation should be discarded.
 2. **`vehicle_length` → `overall_length`** — same overall-length meaning and unit; the former has no scalar observations, while the latter has 99.
 3. **`vehicle_height` → `overall_height`** — same overall-height meaning and unit; the former has no scalar observations, while the latter has 108.
 4. **`cylinder_count` → `number_of_cylinders`** — same meaning; 156 observations use the former and none use the latter.
