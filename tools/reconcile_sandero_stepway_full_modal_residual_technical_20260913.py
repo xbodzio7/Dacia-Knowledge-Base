@@ -22,7 +22,7 @@ MAPPING = {
     "Protokół homologacji": "homologation_protocol",
     "Przyspieszenie 0-100 km/h (s)": "acceleration_0_100",
     "Rodzaj nadwozia": "body_style_source_stated",
-    "Rodzaj napędu": "drive_layout",
+    "Rodzaj napędu": "drive_type",
     "Rodzaj paliwa": "fuel_type",
     "Rodzaj skrzyni biegów": "gearbox_source_description",
     "Rozstaw osi": "wheelbase",
@@ -46,11 +46,18 @@ def collect_candidates() -> list[dict[str, str]]:
         for group in cfg["technical"]:
             for item in group["items"]:
                 if item["label"] in MAPPING:
+                    value = item["value"]
+                    if item["label"] == "Rodzaj napędu":
+                        value = {
+                            "przedni": "fwd",
+                            "4x2": "4x2",
+                            "4x4": "4x4",
+                        }.get(value.strip().casefold(), value)
                     result.append({
                         "configuration_code": cfg["configuration_code"],
                         "label": item["label"],
                         "attribute_code": MAPPING[item["label"]],
-                        "value": item["value"],
+                        "value": value,
                     })
     return result
 
@@ -59,10 +66,10 @@ def reconcile_value_vocabularies(
     candidates: list[dict[str, str]], existing: list[dict[str, str]]
 ) -> dict[str, object]:
     drive_source_values = {
-        row["value"] for row in candidates if row["attribute_code"] == "drive_layout"
+        row["value"] for row in candidates if row["attribute_code"] == "drive_type"
     }
     drive_existing_values = {
-        row["value"] for row in existing if row["attribute_code"] == "drive_layout"
+        row["value"] for row in existing if row["attribute_code"] == "drive_type"
     }
     unresolved = sorted(drive_source_values - drive_existing_values)
     return {
@@ -93,7 +100,7 @@ def audit() -> dict[str, object]:
         entry["count"] = int(entry["count"]) + 1
         if row["value"] not in entry["values"]:
             entry["values"].append(row["value"])
-    drive_layout_reconciliation = reconcile_value_vocabularies(candidates, existing)
+    drive_type_reconciliation = reconcile_value_vocabularies(candidates, existing)
     return {
         "package_id": "sandero_stepway_full_modal_residual_technical_reconciliation_001",
         "reviewed_on": "2026-09-14",
@@ -103,10 +110,10 @@ def audit() -> dict[str, object]:
         "attributes_missing_from_current_dictionary": missing_attributes,
         "already_occupied_exact_slots": len(collisions),
         "review_required": {
-            "Rodzaj napędu": drive_layout_reconciliation["status"]
+            "Rodzaj napędu": drive_type_reconciliation["status"]
         },
         "value_vocabulary_reconciliation": {
-            "drive_layout": drive_layout_reconciliation
+            "drive_type": drive_layout_reconciliation
         },
         "promotion_allowed": False,
         "materialization_performed": False,
