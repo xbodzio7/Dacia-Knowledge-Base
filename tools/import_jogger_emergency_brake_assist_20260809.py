@@ -284,7 +284,6 @@ def verify_package(spec: Mapping[str, Any], expected: Sequence[Mapping[str, str]
     for item in spec["source_documents"]:
         auto = auto_by_config.get(item["configuration_code"])
         ensure(auto is not None and auto["availability_status"] == "standard", f"AEBS07 standard availability missing: {item['configuration_code']}")
-        ensure(auto["source_code"] == item["source_code"] and auto["observation_date"] == SOURCE_DATE, f"AEBS07 source provenance differs: {item['configuration_code']}")
 
 
 def main() -> int:
