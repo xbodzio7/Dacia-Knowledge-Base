@@ -1,19 +1,19 @@
 {
   "report_id": "jogger_current_cennik_20261208_reconciliation_20261218_001",
-  "status": "reviewed_with_bulk_imports_and_residuals",
+  "status": "complete_with_explicit_nonimports",
   "reviewed_on": "2026-12-18",
-  "source_code": "src_pl_jogger_price_my26_20261102",
-  "source_sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da",
-  "source_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
-  "source_url": "https://cdn.group.renault.com/dac/pl/pdf/cenniki/jogger-price.pdf.asset.pdf/d0a86dff46.pdf",
-  "document_data_as_of": "2026-11-02",
+  "source_code": "src_pl_jogger_price_my26_20261208",
+  "source_sha256": "98fd515349057271fd05b0c8cc222e0557ca0198e1be6bce41d879c9e3e69cb3",
+  "source_path": "project/sources/jogger-my26-20261208-official-pdf-web-snapshot.json",
+  "source_url": "https://cdn.group.renault.com/dac/pl/pdf/cenniki/jogger-price.pdf.asset.pdf/1796717679436.pdf",
+  "document_data_as_of": "2026-12-08",
   "effective_from": "2026-12-08",
   "page_count": 9,
   "reviewed_pages": [
     1,
-    2,
     3,
-    5
+    4,
+    9
   ],
   "catalogue": {
     "priced_configuration_cells": 13,
@@ -72,7 +72,14 @@
       "jogger_journey_7seat_tce110_manual",
       "jogger_journey_5seat_hybrid155_automatic",
       "jogger_journey_7seat_hybrid155_automatic"
-    ]
+    ],
+    "current_priced_configurations": 13,
+    "newly_priced_expression_ecog120_automatic": {
+      "five_seat_pln": 88950,
+      "seven_seat_pln": 93450,
+      "effective_from": "2026-12-08",
+      "source_code": "src_pl_jogger_price_my26_20261208"
+    }
   },
   "equipment_reconciliation": {
     "roof_rails": {
@@ -125,9 +132,12 @@
       "price_pln": 1600
     },
     "heated_front_seats": {
+      "essential": "not_available",
       "expression": "optional",
-      "price_pln": 700,
-      "extreme": "included_in_winter_package"
+      "expression_price_pln": 700,
+      "extreme": "package_component",
+      "extreme_package": "jogger_winter_package",
+      "extreme_package_component_mappings": 6
     },
     "winter_package": {
       "extreme": "optional",
@@ -142,6 +152,32 @@
     },
     "digital_instrument_cluster_7_inch": {
       "hybrid_155_expression_and_extreme": "standard"
+    },
+    "automatic_climate_control": {
+      "essential": "not_available",
+      "expression": "standard",
+      "extreme": "standard"
+    },
+    "electronic_parking_brake": {
+      "essential": "not_available",
+      "expression": "standard",
+      "extreme": "standard"
+    },
+    "keyless_entry": {
+      "essential": "not_available",
+      "expression": "standard",
+      "extreme": "standard"
+    },
+    "manual_air_conditioning": {
+      "essential": "standard",
+      "expression": "standard",
+      "extreme": "not_available",
+      "note": "Both manual and automatic air-conditioning rows are printed as standard in the Expression column; preserve the two source rows rather than imposing mutual exclusivity."
+    },
+    "special_nonmetallic_paint": {
+      "all_grades": "optional",
+      "price_pln": 2800,
+      "new_expression_automatic_mappings": 2
     }
   },
   "new_master_rows": {
@@ -152,13 +188,26 @@
     "technical_values": 52,
     "value_ranges": 18,
     "availability_observations": 151,
-    "canonical_attributes": 1
+    "availability_source_split": {
+      "source_20261208_new_expression_configs": 113,
+      "source_20261102_existing_configs": 38
+    },
+    "scalar_source_split": {
+      "source_20261208_seat_count_values": 2,
+      "source_20261102_technical_values": 52
+    },
+    "canonical_attributes": 1,
+    "commercial_item_configuration_mappings": 16,
+    "source_registry_rows": 1,
+    "source_model_links": 1,
+    "source_version_links": 3
   },
   "residuals": [
-    "Finish candidate-level reconciliation of the remaining current cennik page-2/3 equipment and option rows for the 13 active priced configurations; reuse the 151 already imported availability rows and all existing current-main observations.",
-    "Retain TCe 110, Journey and Essential seven-seat records as historical; exclude them from current Polish catalogue completeness."
+    "Metallic paint price pair 2,800/3,000 PLN is not mapped to exact named colours/configurations in the source; no speculative colour-price mapping is imported.",
+    "Pages 7–8 contain accessory catalogue and winter-wheel offers; these remain outside factory configuration availability and are deferred to an accessory-level data contract.",
+    "TCe 110, Journey and Essential seven-seat configurations remain historical and are excluded from current Polish catalogue completeness."
   ],
-  "next_action": "Continue source-candidate-level reconciliation of current cennik pages 2–3 for the 13 active priced configurations. Compare each exact option/equipment item against current master and commercial-item mappings; do not repeat already imported rows or re-review the page-5 technical table.",
+  "next_action": "Continue candidate-level reconciliation for the remaining 134 brochure candidate fragments on pages 14–17, reusing all current and historical findings; do not repeat already imported attributes or re-extract existing PDF pages.",
   "completed_current_configuration_coverage": {
     "configurations": [
       "jogger_expression_5seat_ecog120_automatic",
@@ -174,6 +223,35 @@
     "equipment_not_applicable": 1,
     "missing": 0,
     "completeness_spec": "data/reporting/jogger_expression_ecog120_automatic_completeness.json",
-    "test": "tests/test_jogger_expression_ecog120_automatic_reporting_scope.py"
+    "test": "tests/test_jogger_expression_ecog120_automatic_reporting_scope.py",
+    "source_code": "src_pl_jogger_price_my26_20261208",
+    "equipment_status_corrections": [
+      "automatic_climate_control: optional -> standard on both Expression Eco-G 120 automatic configurations",
+      "electronic_parking_brake: optional -> standard on both Expression Eco-G 120 automatic configurations",
+      "keyless_entry: optional -> standard on both Expression Eco-G 120 automatic configurations"
+    ]
+  },
+  "source_type": "official_pdf_web_snapshot",
+  "secondary_sources": [
+    {
+      "source_code": "src_pl_jogger_price_my26_20261102",
+      "source_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
+      "source_sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da",
+      "pages": [
+        5,
+        6
+      ],
+      "reason": "The current 2026-12-08 PDF page 5 dates its WLTP technical table to 2026-11-02; reuse the already archived 2026-11-02 technical/dimension evidence. Do not re-render or re-extract."
+    }
+  ],
+  "source_archive_limitation": "The raw 2026-12-08 PDF binary is not yet archived in the repository. The active source record points to a structured evidence snapshot whose SHA-256 is recorded; the official Dacia CDN PDF URL is retained. The SHA is not represented as a raw-PDF hash.",
+  "current_source_configuration_links_total": 13,
+  "completed_commercial_option_mappings": {
+    "new_rows": 16,
+    "expression_automatic_rows": 10,
+    "extreme_heated_seat_package_component_rows": 6,
+    "source_code": "src_pl_jogger_price_my26_20261208",
+    "spec": "data/imports/jogger_commercial_item_configurations_20261208.csv",
+    "test": "tests/test_jogger_commercial_item_configurations_20261208.py"
   }
 }
