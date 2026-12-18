@@ -24,7 +24,8 @@
     "18": 34,
     "22": 36,
     "23": 17,
-    "total": 221
+    "total": 221,
+    "pages_14_17": 134
   },
   "method": "Reused the existing verified candidate ledger and current master CSVs; no PDF rendering or re-extraction.",
   "findings": [
@@ -263,7 +264,7 @@
       "source_text": "Modułowe relingi dachowe"
     }
   ],
-  "confirmed_new_master_records": 148,
+  "confirmed_new_master_records": 193,
   "duplicate_imports": 0,
   "pdf_rerendered": false,
   "pdf_reextracted": false,
@@ -276,9 +277,9 @@
     "duplicate_imports": 0,
     "ids": "11099-11120 plus the two current Expression Eco-G 120 automatic observations"
   },
-  "total_new_master_rows": 165,
-  "new_master_rows_in_current_pr": 143,
-  "reviewed_unknown_records": 17,
+  "total_new_master_rows": 212,
+  "new_master_rows_in_current_pr": 190,
+  "reviewed_unknown_records": 19,
   "new_attribute_records": 1,
   "front_12v_socket_disposition": {
     "standard": 24,
