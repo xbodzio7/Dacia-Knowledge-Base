@@ -401,6 +401,27 @@
         "data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json",
         "data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json"
       ]
+    },
+    {
+      "report_id": "jogger_brochure_residual_reconciliation_20261218_001",
+      "json_path": "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json",
+      "markdown_path": "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.md",
+      "depends_on": [
+        "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
+        "official_dacia_brochure_portfolio_readiness_refresh_20261214_001"
+      ],
+      "depends_on_paths": [
+        "data/reporting/verified_pdf_candidate_ledger_review.md",
+        "data/reporting/brochure_equipment_inheritance_and_colour_review.json",
+        "data/reporting/brochure_generic_dimensions_semantic_mapping_review.json",
+        "data/imports/configuration_cargo_values/jogger-brochure-cargo-20251217.json",
+        "data/imports/brochure_technical_values/generic-dimensions-20251020-20260202.json",
+        "data/imports/brochure_technical_values/jogger-chassis-20251217.json",
+        "data/imports/brochure_technical_values/jogger-hybrid-performance-completion-20251217.json",
+        "data/reporting/jogger_technical_page19_reviewed_fact_reconciliation.json",
+        "data/reporting/jogger_equipment_page20_current_main_reconciliation_20261102.json",
+        "data/reporting/jogger_equipment_page21_current_main_reconciliation_20261104.json"
+      ]
     }
   ]
 }
