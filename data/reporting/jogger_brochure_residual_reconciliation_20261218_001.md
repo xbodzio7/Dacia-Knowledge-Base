@@ -4,7 +4,7 @@ Report ID: jogger_brochure_residual_reconciliation_20261218_001
 Generated: 2026-12-18T14:15:00+01:00  
 Analysed commit: 46ddb0e18c63042f0e24369ea2003b70df8b97d8  
 Status: needs_review  
-Scope: Checkpoint reconciliation of the retained Jogger brochure candidate ledger against existing page reviews, current Jogger MY26 cennik evidence and current master coverage; no PDF extraction or rendering.
+Scope: Jogger brochure residual reconciliation checkpoint
 
 **Report:** `jogger_brochure_residual_reconciliation_20261218_001`  
 **Status:** in progress; durable scope reduction  
