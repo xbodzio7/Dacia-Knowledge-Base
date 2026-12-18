@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "kind": "jogger_steering_type_observations",
+  "reviewed_on": "2026-12-18",
+  "observation_date": "2025-12-17",
+  "source_code": "src_pl_jogger_brochure_20251217",
+  "source_page": 14,
+  "source_section": "06. WERSJE WYPOSAŻENIA — GŁÓWNE ELEMENTY WYPOSAŻENIA (ESSENTIAL)",
+  "value_id_start": 9075,
+  "configurations": [
+    "jogger_essential_5seat_ecog120_manual",
+    "jogger_expression_5seat_ecog120_manual",
+    "jogger_extreme_5seat_ecog120_manual",
+    "jogger_extreme_5seat_ecog120_automatic",
+    "jogger_journey_5seat_ecog120_automatic",
+    "jogger_expression_5seat_tce110_manual",
+    "jogger_extreme_5seat_tce110_manual",
+    "jogger_journey_5seat_tce110_manual",
+    "jogger_expression_5seat_hybrid155_automatic",
+    "jogger_extreme_5seat_hybrid155_automatic",
+    "jogger_journey_5seat_hybrid155_automatic",
+    "jogger_essential_7seat_ecog120_manual",
+    "jogger_expression_7seat_ecog120_manual",
+    "jogger_extreme_7seat_ecog120_manual",
+    "jogger_extreme_7seat_ecog120_automatic",
+    "jogger_journey_7seat_ecog120_automatic",
+    "jogger_expression_7seat_tce110_manual",
+    "jogger_extreme_7seat_tce110_manual",
+    "jogger_journey_7seat_tce110_manual",
+    "jogger_expression_7seat_hybrid155_automatic",
+    "jogger_extreme_7seat_hybrid155_automatic",
+    "jogger_journey_7seat_hybrid155_automatic"
+  ],
+  "observations": [
+    {
+      "attribute_code": "steering_type",
+      "value": "Elektryczne wspomaganie układu kierowniczego",
+      "source_text": "Elektryczne wspomaganie układu kierowniczego"
+    }
+  ],
+  "evidence_candidate_ids": [
+    "2404d9582fc1d8f88b170140d4d7e4a9aa00402c667d0dce10fa12c79d069d62",
+    "d7f86285c2af9f5bb7c3cf57ac8d5f6ebf52658298eda11288e0207e21b05446"
+  ],
+  "inheritance_evidence": [
+    {
+      "grade": "essential",
+      "page": 14,
+      "rule": "Base equipment list contains the steering-system statement."
+    },
+    {
+      "grade": "expression",
+      "page": 15,
+      "rule": "expression = essential+."
+    },
+    {
+      "grade": "extreme",
+      "page": 16,
+      "rule": "extreme = expression+."
+    },
+    {
+      "grade": "journey",
+      "page": 17,
+      "rule": "journey = expression+."
+    }
+  ],
+  "applicability_basis": "The archived brochure source is linked to all 22 active Jogger configurations in data/master/source_configurations.csv. The grade inheritance chain covers all four grades. No exact conflicting current cennik fact exists; current Jogger master had zero steering_type values before this import."
+}
