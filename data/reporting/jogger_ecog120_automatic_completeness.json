@@ -302,7 +302,8 @@
     "steering_wheel_reach_adjustment",
     "traffic_sign_recognition",
     "tyre_pressure_monitoring_system",
-    "tyre_repair_kit"
+    "tyre_repair_kit",
+    "wireless_charging"
   ],
   "not_applicable": {
     "technical": [],
