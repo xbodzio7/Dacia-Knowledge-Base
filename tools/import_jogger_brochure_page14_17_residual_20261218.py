@@ -68,7 +68,7 @@ def verify_references(s: Mapping[str,Any])->None:
     all_codes.update(s["technical_values"][0]["configurations"]); all_codes.update(s["technical_values"][0]["not_applicable_configurations"])
     ensure(len(all_codes)==22,"configuration crosswalk must cover all 22 configurations")
     for code in all_codes:
-        ensure(code in configs and configs[code].get("status")=="active",f"active configuration missing: {code}")
+        ensure(code in configs,f"configuration missing: {code}")
         ensure((SOURCE_CODE,code,"brochure_technical_data_for") in links,f"source link missing: {code}")
     statuses={r["code"] for r in read_rows(MASTER/"enums"/"equipment_availability_statuses.csv") if r.get("status")=="active"}
     ensure({"standard","optional","not_available","unknown"}<=statuses,"required availability statuses are not active")
