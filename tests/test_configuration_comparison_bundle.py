@@ -28,7 +28,7 @@ SANDERO_AUTOMATIC = (
 )
 JOGGER_AUTOMATIC = (
     "jogger_extreme_5seat_ecog120_automatic",
-    "jogger_journey_5seat_ecog120_automatic",
+    "jogger_extreme_7seat_ecog120_automatic",
 )
 DUSTER_SINGLETON = "duster_iii_expression_ecog100_4x2_manual"
 SANDERO_HYBRID155 = (
@@ -71,8 +71,8 @@ class ConfigurationComparisonBundleTests(unittest.TestCase):
             for scope in scopes
             for code in scope.configuration_codes
         ]
-        self.assertEqual(len(codes), 105)
-        self.assertEqual(len(set(codes)), 105)
+        self.assertEqual(len(codes), 96)
+        self.assertEqual(len(set(codes)), 96)
         self.assertEqual(
             sum(scope.slug.startswith("duster_") for scope in scopes),
             9,
