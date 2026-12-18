@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "report_id": "jogger_brochure_residual_reconciliation_20261218_001",
+  "reviewed_on": "2026-12-18",
+  "status": "in_progress_with_durable_scope_reduction",
+  "model": "Jogger",
+  "source": {
+    "source_code": "src_pl_jogger_brochure_20251217",
+    "path": "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf",
+    "sha256": "eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6",
+    "document_date": "2025-12-17",
+    "pages": 23
+  },
+  "ledger": {
+    "path": "data/reporting/official_dacia_pdf_candidate_ledger.json",
+    "candidate_count": 817,
+    "residual_candidate_count_before_review": 538,
+    "previously_reviewed_pages": [
+      19,
+      20,
+      21
+    ],
+    "previously_reviewed_candidate_count": 279
+  },
+  "candidate_dispositions": [
+    {
+      "scope": "pages 1-12",
+      "candidates": 246,
+      "disposition": "closed_non_import_except_duplicate_cargo_mentions",
+      "detail": "Narrative/navigation material is not promoted to structured observations. Repeated 1819 dm3 maximum-boot-capacity mentions on pages 2 and 8 are already covered by the existing Jogger cargo import; no re-import."
+    },
+    {
+      "scope": "page 13",
+      "candidates": 16,
+      "disposition": "reuse_existing_colour_review_no_new_import",
+      "detail": "Seven named colours, finish footnotes and Essential restrictions are documented in brochure_equipment_inheritance_and_colour_review.json. The current 2026-11-02 cennik does not assign the metallic price pair to exact named colours/grades."
+    },
+    {
+      "scope": "pages 14-17",
+      "candidates": 189,
+      "disposition": "row_level_crosswalk_still_required",
+      "detail": "These pages contain grade equipment tables and inheritance statements. Current master contains 22 Jogger configurations, 2,070 availability rows across 67 attribute groups, and 2,652 configuration-value rows across 92 attributes. These totals are a baseline, not proof every brochure line is mapped. No duplicate rows are imported from candidate text alone."
+    },
+    {
+      "scope": "page 18",
+      "candidates": 34,
+      "disposition": "accessory_level_facts_deferred_from_vehicle_configuration_import",
+      "detail": "The 310 L Aero Cargo Box figure is accessory capacity, not vehicle boot capacity. The 1,200 kg trailer statement is not a universal Jogger limit: current configuration-linked observations include 1,000 kg for Hybrid 155 and 1,200 kg for other powertrains. The 80 kg vertical load belongs to the removable tow-hitch accessory; no tongue_weight value exists, but exact configuration applicability is not established. Do not project accessory statements across all 22 configurations."
+    },
+    {
+      "scope": "page 22",
+      "candidates": 36,
+      "disposition": "already_reviewed_and_imported_no_repeat",
+      "detail": "Existing visual semantic mapping review documents 11 dimension attributes across 22 exact Jogger configurations; 242 scalar observations are retained in the existing generic dimensions import. Do not rerender or re-extract."
+    },
+    {
+      "scope": "page 23",
+      "candidates": 17,
+      "disposition": "closed_non_import",
+      "detail": "Legal notice, publication credits, navigation and calls to action are not vehicle observations."
+    },
+    {
+      "scope": "pages 19-21",
+      "candidates": 279,
+      "disposition": "previously_reviewed_excluded",
+      "detail": "Reuse existing technical page-19 reconciliation and equipment page-20/page-21 reports, imports and receipts. No repeat review or extraction."
+    }
+  ],
+  "current_cennik_priority": {
+    "source_code": "src_pl_jogger_price_my26_20261102",
+    "report_path": "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
+    "result": "All nine pages were reviewed; catalogue prices match the 2026-10-01 edition. Pages 5-8 are unchanged; the technical table is dated 2026-10-01. Page-3 paint mappings remain source-scoped; the metallic pair has no exact named-colour/grade crosswalk.",
+    "configurator_used": false
+  },
+  "existing_evidence_reused": [
+    "data/reporting/verified_pdf_candidate_ledger_review.md",
+    "data/reporting/brochure_equipment_inheritance_and_colour_review.json",
+    "data/reporting/brochure_generic_dimensions_semantic_mapping_review.json",
+    "data/imports/configuration_cargo_values/jogger-brochure-cargo-20251217.json",
+    "data/imports/brochure_technical_values/generic-dimensions-20251020-20260202.json",
+    "data/imports/brochure_technical_values/jogger-chassis-20251217.json",
+    "data/imports/brochure_technical_values/jogger-hybrid-performance-completion-20251217.json",
+    "data/reporting/jogger_technical_page19_reviewed_fact_reconciliation.json",
+    "data/reporting/jogger_equipment_page20_current_main_reconciliation_20261102.json",
+    "data/reporting/jogger_equipment_page21_current_main_reconciliation_20261104.json"
+  ],
+  "master_snapshot": {
+    "jogger_configurations": 22,
+    "availability_rows": 2070,
+    "availability_attribute_groups": 67,
+    "configuration_value_rows": 2652,
+    "configuration_value_attribute_groups": 92
+  },
+  "outcome": {
+    "new_master_records": 0,
+    "duplicate_imports_avoided": 1,
+    "extraction_or_rendering_repeated": false
+  },
+  "remaining_work": [
+    "Complete fact-by-fact reconciliation of pages 14-17 against current Jogger configuration evidence and canonical attributes; record matched, duplicate, non-import or genuine-gap decisions.",
+    "Resolve page-18 accessory specifications only if an appropriate accessory-level data contract and exact applicability are evidenced.",
+    "Import only exact confirmed missing values, then publish final report and receipts."
+  ]
+}
