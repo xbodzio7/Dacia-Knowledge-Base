@@ -2574,3 +2574,12 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - The 189 candidate records on pages 14–17 are not fully exhausted. This batch resolves only the explicitly listed facts. YouClip mounting-point count and exact YouClip phone-holder mapping remain unresolved and were not imported.
 - Updated canonical baseline: 2,122 tests, 24,412 master rows, 9,098 configuration values, 11,164 availability records and 419 attributes.
 - No PDF rerender or re-extraction; all existing candidate ledger and page receipts reused.
+
+
+## 2026-12-18 — Jogger spare-wheel option batch
+
+- Added 22 optional `spare_wheel_type` availability observations (IDs 11165–11186), covering all 22 configurations and reusing the existing canonical string attribute.
+- The four trim pages explicitly list spare wheel + jack as optional; the footnote states it replaces the tyre repair kit. No exact spare-wheel type was stated, so no type value was inferred.
+- The Jogger residual importer/spec/test now cover 66 availability rows plus 11 third-row technical values. The 189-candidate page 14–17 ledger remains partially reconciled; do not mark it complete.
+- Current PR total: 99 new observation rows (22 wireless, 66 availability, 11 technical values) plus one new canonical attribute. Cumulative page reconciliation: 121 observations, 106 source-confirmed facts and 15 reviewed unknown states, including the 22 USB-C rows already on main.
+- Canonical baseline: 2,122 tests, 24,434 master rows, 9,098 configuration values, 11,186 availability records and 419 attributes.
