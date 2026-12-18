@@ -17,12 +17,12 @@
   "baseline": {
     "tests": 2122,
     "csv_files": 49,
-    "rows": 24412,
+    "rows": 24434,
     "configuration_values": 9098,
     "configuration_import_specs": 263,
     "configuration_value_ranges": 472,
     "configuration_range_import_specs": 28,
-    "availability_records": 11164,
+    "availability_records": 11186,
     "attributes": 419,
     "attribute_categories": 30
   },
@@ -154,16 +154,17 @@
         "Refreshed baseline counters for 2,118 tests, 24,334 master rows and 9,087 configuration values; generated documentation baseline blocks synchronized.",
         "Imported 22 source-backed wireless_charging availability observations: 14 standard for Extreme/Journey and 8 explicitly unknown for Essential/Expression; no absence-to-not_available inference. IDs 11099-11120.",
         "Imported 44 additional Jogger page 14–17 availability rows: 22 front_12v_socket standard, 22 cargo_cover (11 standard, 3 optional, 1 not_available by explicit five-seat restriction, 7 unknown). Added canonical front_12v_socket attribute ID 426.",
-        "Imported 11 third_row_folding scalar values for all seven-seat Jogger configurations; marked the 11 five-seat configurations not_applicable in all four current and historical completeness scopes."
+        "Imported 11 third_row_folding scalar values for all seven-seat Jogger configurations; marked the 11 five-seat configurations not_applicable in all four current and historical completeness scopes.",
+        "Imported 22 optional spare-wheel availability observations for all 22 Jogger configurations, reusing spare_wheel_type; footnote confirms the spare wheel replaces the tyre repair kit. No wheel type value inferred."
       ],
       "outstanding_steps": [
         "Continue the remaining candidate-level reconciliation across the 189 retained page 14–17 candidates; this batch resolves only the explicitly recorded facts and leaves the rest open.",
-        "Resolve YouClip phone-holder mapping only if source evidence explicitly links the removable holder to the canonical YouClip-compatible attribute; do not infer a numeric YouClip mounting-point count.",
+        "Resolve YouClip mounting-point count and exact YouClip phone-holder mapping only if new source evidence supplies the missing numeric or semantic link.",
         "Resolve page-18 accessory specifications only if an appropriate accessory-level data contract and exact applicability are evidenced.",
         "Import only exact, source-backed gaps with canonical attribute mapping and duplicate checks.",
         "Publish final report/receipts and update project state."
       ],
-      "next_action": "Continue bulk candidate-to-attribute reconciliation on pages 14–17 from the residual 189-candidate ledger; reuse the current 99-row cumulative reconciliation and prior reviews, and process only unresolved candidates."
+      "next_action": "Continue bulk candidate-to-attribute reconciliation on pages 14–17 from the residual 189-candidate ledger; reuse the current 121-row cumulative reconciliation and prior reviews, and process only unresolved candidates."
     }
   },
   "autonomy": {
