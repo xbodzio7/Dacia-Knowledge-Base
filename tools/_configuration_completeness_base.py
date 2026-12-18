@@ -15,6 +15,7 @@ from configuration_value_range_reporting import (
     combine_latest_observations,
     read_optional_ranges,
 )
+from validators.attribute_aliases import load_attribute_aliases
 from reporting.cargo_context import (
     CargoContextError,
     annotate_scalar_values,
@@ -355,10 +356,20 @@ def collect_report(
         }
         for configuration in active_configurations
     }
+    aliases, alias_errors = load_attribute_aliases(repository)
+    if alias_errors:
+        raise CompletenessError(
+            'attribute-alias registry is invalid: ' + '; '.join(alias_errors)
+        )
     extra_slots = sorted(
         (configuration, attribute, fuel)
         for configuration, attribute, fuel, *_ in current_values
         if (attribute, fuel) not in allowed_slots_by_configuration[configuration]
+        and not (
+            attribute in aliases
+            and (aliases[attribute], fuel)
+            in allowed_slots_by_configuration[configuration]
+        )
     )
     if extra_slots:
         raise CompletenessError(
