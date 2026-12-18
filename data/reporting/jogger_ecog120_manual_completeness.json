@@ -313,6 +313,7 @@
     "side_mirrors_electric_adjustment",
     "side_mirrors_folding",
     "side_mirrors_heated",
+    "spare_wheel_type",
     "speed_limiter",
     "steering_wheel_height_adjustment",
     "steering_wheel_reach_adjustment",
