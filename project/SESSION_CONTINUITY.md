@@ -2570,7 +2570,7 @@ The changed master CSV files were compared by stable IDs against main. Net addit
 
 The 395 observation rows comprise 289 availability records and 106 scalar values. The availability delta distribution is 194 standard, 37 optional, 37 not_available and 21 unknown. The 21 unknown states remain explicit and are never treated as negative facts.
 
-Recorded branch baseline: 2,122 tests; 49 CSV files; 24,757 master rows; 9,193 scalar configuration values; 490 value ranges; 11,387 availability records; 420 attributes; 30 attribute categories. These are reconciled repository counters, not a claim that the final required CI has passed.
+Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 scalar configuration values; 490 value ranges; 11,387 availability records; 420 attributes; 30 attribute categories. These are reconciled repository counters, not a claim that the final required CI has passed.
 
 ### Source-specific batch
 
