@@ -61,3 +61,12 @@ The front socket required a new canonical boolean attribute, `front_12v_socket`,
 - The 189 candidate records across pages 14–17 have not all been exhausted. This package resolves only the listed facts; remaining candidates stay open for bulk reconciliation.
 
 Cumulative retained page-14–18/22–23 reconciliation: 99 master observation rows (84 source-confirmed facts and 15 reviewed unknown states), including the earlier 22 USB-C values. The current PR adds 77 observation rows plus one new canonical attribute. No PDF rerender or re-extraction.
+
+
+## Spare wheel and jack — pages 14–17
+
+The optional-equipment lists on all four grade pages state **spare wheel + jack**. The footnote states that the spare wheel replaces the tyre repair kit. Added 22 `spare_wheel_type` availability observations with status `optional`, one for every active Jogger configuration. The source does not identify the spare-wheel type, so no scalar type value was inferred.
+
+Candidate anchors: page 14 `75ddd3fbd9973a84002e5a079f5596cfeb89067669e98f1de533eea52d50a9cd`; page 15 `9b96f908d12f14405b988cb0898dbcc28f7317f8f64f2540dfedd7c801dfadb5`; page 16 `b47a5b67180d17f74e201690bf0de2b4d4fffe12c24e4b4434864e80f1106857`; page 17 `69c57cf7f149f9ab5ecaf9a0fe007276da4893acbcb1e9249c0cf29d97bb95f5`.
+
+The cumulative retained reconciliation now contains 121 observation rows: 106 source-confirmed facts and 15 reviewed unknown states. The current PR adds 99 observation rows plus one canonical attribute. The 189-candidate page 14–17 ledger remains partially reconciled; do not mark it complete.
