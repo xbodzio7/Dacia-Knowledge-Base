@@ -276,7 +276,7 @@ class ConfigurationCompletenessTests(unittest.TestCase):
                 else item
                 for item in payload['technical_slots']
             ]
-            spec.write_text(json.dumps(payload, indent=2) + '\\n', encoding='utf-8')
+            spec.write_text(json.dumps(payload, indent=2) + '\n', encoding='utf-8')
             report = completeness.collect_report(repository, spec)
 
         # The old code is recognized as a registered legacy alias, so it
