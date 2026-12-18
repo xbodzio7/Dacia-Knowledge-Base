@@ -16,9 +16,6 @@
   "page_count": 9,
   "pages_used": [
     1,
-    3,
-    4,
-    5,
     9
   ],
   "page_1_catalogue_price_matrix": {
@@ -292,7 +289,6 @@
   ],
   "raw_pdf_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf",
   "capture_manifest_path": "data/source_intake/jogger_my26_20261208_capture.json",
-  "capture_manifest_sha256_verified": true,
   "changed_pages_vs_20261102": [
     1,
     9
@@ -305,5 +301,6 @@
     6,
     7,
     8
-  ]
+  ],
+  "notes": "Supplementary structured summary only. The canonical source is the archived nine-page PDF at raw_pdf_path; its raw SHA-256 is raw_pdf_sha256 and the capture manifest preserves page-level text hashes and render receipts."
 }
