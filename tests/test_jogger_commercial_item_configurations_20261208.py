@@ -69,13 +69,26 @@ class JoggerCurrentCennikCommercialMappingTests(unittest.TestCase):
             ("jogger_winter_package", "not_available", ""),
             ("jogger_drive_package", "not_available", ""),
         }
-        self.assertEqual(len(spec), 10)
+        self.assertEqual(len(spec), 16)
         for configuration in CONFIGURATIONS:
             subset = [row for row in spec if row["configuration_code"] == configuration]
             self.assertEqual({(row["commercial_item_code"], row["availability_status"], row["amount"]) for row in subset}, expected)
+        extreme_configurations = {
+            "jogger_extreme_5seat_ecog120_manual",
+            "jogger_extreme_7seat_ecog120_manual",
+            "jogger_extreme_5seat_ecog120_automatic",
+            "jogger_extreme_7seat_ecog120_automatic",
+            "jogger_extreme_5seat_hybrid155_automatic",
+            "jogger_extreme_7seat_hybrid155_automatic",
+        }
+        package_rows = [row for row in spec if row["configuration_code"] in extreme_configurations]
+        self.assertEqual(len(package_rows), 6)
+        self.assertEqual({row["commercial_item_code"] for row in package_rows}, {"jogger_heated_front_seats_option"})
+        self.assertEqual({row["availability_status"] for row in package_rows}, {"package"})
+
         spec_codes = {row["code"] for row in spec}
         master_rows = [row for row in master if row["code"] in spec_codes]
-        self.assertEqual(len(master_rows), 10)
+        self.assertEqual(len(master_rows), 16)
         self.assertEqual({row["source_code"] for row in master_rows}, {SOURCE_CODE})
         self.assertEqual({row["price_date"] for row in master_rows}, {"2026-12-08"})
 
