@@ -1,6 +1,6 @@
 {
   "report_id": "jogger_current_cennik_20261208_reconciliation_20261218_001",
-  "status": "reviewed_with_imports_and_residuals",
+  "status": "reviewed_with_bulk_imports_and_residuals",
   "reviewed_on": "2026-12-18",
   "source_code": "src_pl_jogger_price_my26_20261102",
   "source_sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da",
@@ -149,14 +149,31 @@
     "source_configuration_links": 4,
     "catalogue_prices": 2,
     "seat_count_values": 2,
-    "availability_observations": 57,
+    "technical_values": 52,
+    "value_ranges": 18,
+    "availability_observations": 151,
     "canonical_attributes": 1
   },
   "residuals": [
-    "Complete technical slots for the two new Expression Eco-G 120 automatic configurations; reuse current page-5 values and use configurator only for genuine remaining gaps.",
-    "Complete remaining equipment-attribute coverage for the two new configurations using current cennik grade-level evidence; do not infer unavailable from omissions.",
-    "Reconcile all current cennik page-2/3 equipment and option rows against Jogger master; do not repeat already reviewed page-5 technical table.",
-    "Retain TCe 110, Journey and Essential seven-seat records as historical; exclude them from current Polish completeness scopes."
+    "Finish candidate-level reconciliation of the remaining current cennik page-2/3 equipment and option rows for the 13 active priced configurations; reuse the 151 already imported availability rows and all existing current-main observations.",
+    "Retain TCe 110, Journey and Essential seven-seat records as historical; exclude them from current Polish catalogue completeness."
   ],
-  "next_action": "Finish current-cennik bulk reconciliation for the 13 active priced configurations, then complete the two new Expression Eco-G 120 automatic configurations' remaining technical and equipment coverage."
+  "next_action": "Continue source-candidate-level reconciliation of current cennik pages 2–3 for the 13 active priced configurations. Compare each exact option/equipment item against current master and commercial-item mappings; do not repeat already imported rows or re-review the page-5 technical table.",
+  "completed_current_configuration_coverage": {
+    "configurations": [
+      "jogger_expression_5seat_ecog120_automatic",
+      "jogger_expression_7seat_ecog120_automatic"
+    ],
+    "technical_slots_per_configuration": 57,
+    "technical_slots_total": 114,
+    "technical_present": 113,
+    "technical_not_applicable": 1,
+    "equipment_attributes_per_configuration": 60,
+    "equipment_slots_total": 120,
+    "equipment_present": 119,
+    "equipment_not_applicable": 1,
+    "missing": 0,
+    "completeness_spec": "data/reporting/jogger_expression_ecog120_automatic_completeness.json",
+    "test": "tests/test_jogger_expression_ecog120_automatic_reporting_scope.py"
+  }
 }
