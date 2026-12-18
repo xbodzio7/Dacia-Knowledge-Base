@@ -240,13 +240,34 @@
       "availability_status": "optional",
       "configurations": "all 22 active Jogger configurations",
       "source_text": "Koło zapasowe + podnośnik; zamiast zestawu naprawczego do kół"
+    },
+    {
+      "page": 14,
+      "summary": "Roof rails are standard in Essential and inherited by all higher grades.",
+      "new_master_records": 22,
+      "attribute_code": "roof_rails",
+      "availability_status": "standard",
+      "configurations": "all 22 active Jogger configurations",
+      "source_text": "Relingi dachowe"
+    },
+    {
+      "page": 15,
+      "summary": "Modular roof rails are standard in Expression and inherited by Extreme and Journey. Essential lists generic roof rails only, so modular status remains unknown there.",
+      "new_master_records": 22,
+      "attribute_code": "modular_roof_rails",
+      "availability_status_distribution": {
+        "standard": 20,
+        "unknown": 2
+      },
+      "configurations": "20 Expression/Extreme/Journey configurations standard; 2 Essential configurations unknown",
+      "source_text": "Modułowe relingi dachowe"
     }
   ],
-  "confirmed_new_master_records": 106,
+  "confirmed_new_master_records": 148,
   "duplicate_imports": 0,
   "pdf_rerendered": false,
   "pdf_reextracted": false,
-  "next_step": "Continue candidate-level reconciliation for the remaining items on pages 14–17, reusing all current and historical findings. Do not repeat wireless charging, front 12 V socket, cargo cover, third-row folding, spare-wheel optionality, USB-C counts, steering_type, or the two YouClip unresolved decisions unless new evidence changes their status.",
+  "next_step": "Continue candidate-level reconciliation for the remaining items on pages 14–17, reusing all current and historical findings. Do not repeat wireless charging, front 12 V socket, cargo cover, third-row folding, spare-wheel optionality, roof rails, modular roof rails, USB-C counts, steering_type, or the two YouClip unresolved decisions unless new evidence changes their status.",
   "wireless_charging_disposition": {
     "confirmed_standard": 14,
     "reviewed_unknown": 8,
@@ -255,9 +276,9 @@
     "duplicate_imports": 0,
     "ids": "11099-11120"
   },
-  "total_new_master_rows": 121,
-  "new_master_rows_in_current_pr": 99,
-  "reviewed_unknown_records": 15,
+  "total_new_master_rows": 165,
+  "new_master_rows_in_current_pr": 143,
+  "reviewed_unknown_records": 17,
   "new_attribute_records": 1,
   "front_12v_socket_disposition": {
     "standard": 22,
@@ -310,5 +331,12 @@
     "attribute_code": "spare_wheel_type",
     "type_value_inferred": false,
     "replaces_tyre_repair_kit": true
+  },
+  "roof_rails_disposition": {
+    "standard": 22
+  },
+  "modular_roof_rails_disposition": {
+    "standard": 20,
+    "unknown": 2
   }
 }
