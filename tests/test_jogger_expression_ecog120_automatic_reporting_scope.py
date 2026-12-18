@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import sys
 import unittest
 from pathlib import Path
@@ -63,6 +64,44 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 13)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 2)
         self.assertEqual(self.coverage["gaps"], [])
+
+
+    def test_current_catalogue_rows_and_equipment_states_are_exact(self) -> None:
+        with (REPOSITORY / "data/master/configurations.csv").open(encoding="utf-8", newline="") as stream:
+            configurations = {row["code"]: row for row in csv.DictReader(stream)}
+        self.assertEqual(configurations["jogger_expression_5seat_ecog120_automatic"]["status"], "active")
+        self.assertEqual(configurations["jogger_expression_7seat_ecog120_automatic"]["status"], "active")
+        self.assertEqual(configurations["jogger_essential_7seat_ecog120_manual"]["status"], "inactive")
+        self.assertEqual(configurations["jogger_journey_5seat_ecog120_automatic"]["status"], "inactive")
+        self.assertEqual(configurations["jogger_expression_5seat_tce110_manual"]["status"], "inactive")
+
+        with (REPOSITORY / "data/master/configuration_prices.csv").open(encoding="utf-8", newline="") as stream:
+            prices = {row["configuration_code"]: row for row in csv.DictReader(stream) if row["source_code"] == "src_pl_jogger_price_my26_20261102"}
+        self.assertEqual(prices["jogger_expression_5seat_ecog120_automatic"]["amount"], "88950")
+        self.assertEqual(prices["jogger_expression_7seat_ecog120_automatic"]["amount"], "93450")
+        self.assertEqual(prices["jogger_expression_5seat_ecog120_automatic"]["price_date"], "2026-12-08")
+        self.assertEqual(prices["jogger_expression_7seat_ecog120_automatic"]["price_date"], "2026-12-08")
+
+        with (REPOSITORY / "data/master/configuration_attribute_availability.csv").open(encoding="utf-8", newline="") as stream:
+            availability = list(csv.DictReader(stream))
+        for code in CONFIGURATIONS:
+            latest = {}
+            for row in availability:
+                if row["configuration_code"] == code and row["attribute_code"] in {
+                    "roof_rails", "modular_roof_rails", "cargo_cover", "front_12v_socket",
+                    "spare_wheel_type", "wireless_charging",
+                }:
+                    if row["attribute_code"] not in latest or row["observation_date"] > latest[row["attribute_code"]]["observation_date"]:
+                        latest[row["attribute_code"]] = row
+            self.assertEqual(latest["roof_rails"]["availability_status"], "not_available")
+            self.assertEqual(latest["modular_roof_rails"]["availability_status"], "standard")
+            self.assertEqual(latest["cargo_cover"]["availability_status"], "standard")
+        with_window = [
+            row for row in availability
+            if row["configuration_code"] == "jogger_expression_7seat_ecog120_automatic"
+            and row["attribute_code"] == "third_row_opening_window"
+        ]
+        self.assertEqual(with_window[-1]["availability_status"], "not_available")
 
     def test_five_and_seven_seat_configurations_compare_without_price_gaps(self) -> None:
         self.assertEqual(len(self.comparison["pairs"]), 1)
