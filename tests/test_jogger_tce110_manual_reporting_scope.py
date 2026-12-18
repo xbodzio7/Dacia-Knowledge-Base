@@ -47,7 +47,7 @@ class JoggerTce110ManualReportingScopeTests(unittest.TestCase):
     def test_source_coverage_is_complete_for_technical_equipment_and_prices(self) -> None:
         self.assertEqual(self.coverage["source_registration"], {"expected": 1, "future": 0, "inactive": 0, "metadata_complete": 1, "missing": 0, "registered": 1})
         self.assertEqual(self.coverage["areas"], {"covered": 24, "denominator": 24, "missing": 0, "partial": 0, "source_missing": 0})
-        self.assertEqual(self.coverage["sections"], {"covered": 186, "denominator": 186, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0})
+        self.assertEqual(self.coverage["sections"], {"covered": 192, "denominator": 192, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0})
         self.assertEqual(self.coverage["records"]["technical"]["present"], 294)
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 318)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 6)
