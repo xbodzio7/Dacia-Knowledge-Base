@@ -1302,7 +1302,7 @@ Zweryfikowany model obejmuje 2122 testów, 49 pliki CSV, 24757 rekordów
 danych, 51 relacje między tabelami, 9193 wartości konfiguracji, 263 skalarnych specyfikacji importu, 490 zakresów konfiguracji i 28
 specyfikacji zakresów oraz 11387 rekordów dostępności wyposażenia.
 Katalog zawiera 420 kanonicznych atrybutów i 30 kategorii atrybutów. Baza
-SQLite obejmuje 49 tabele i 24412 rekordów, pozostaje zgodna z CSV, a wszystkie
+SQLite obejmuje 49 tabele i 24757 rekordów, pozostaje zgodna z CSV, a wszystkie
 źródłowe pliki CSV są zapisane jako UTF-8.
 <!-- dkb:documentation-baseline:readme:end -->
 
