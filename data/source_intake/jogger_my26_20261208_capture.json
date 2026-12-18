@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "source_code": "src_pl_jogger_price_my26_20261208",
+  "source_url": "https://cdn.group.renault.com/dac/pl/pdf/cenniki/jogger-price.pdf.asset.pdf/1796717679436.pdf",
+  "document_date": "2026-12-08",
+  "effective_date": "2026-12-08",
+  "market": "PL",
+  "publisher": "Dacia",
+  "file_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf",
+  "sha256": "80ec9c34596011521d115ce32345615fdd19902fb3b0541c88e7f7fef48824da",
+  "file_size_bytes": 2119765,
+  "page_count": 9,
+  "expected_page_count": 9,
+  "verification_status": "verified",
+  "required_markers": {
+    "page_1": [
+      "08.12.2026",
+      "88 950",
+      "93 450",
+      "96 800",
+      "101 300"
+    ],
+    "whole_document": [
+      "klimatyzacja automatyczna",
+      "hamulec postojowy",
+      "keyless entry",
+      "fotele przednie podgrzewane",
+      "media nav",
+      "pakiet zimowy",
+      "pakiet drive",
+      "uchylane okno w 3 rzędzie"
+    ]
+  },
+  "page_text_sha256": {
+    "1": "23c69b98054f43e8297c40da21885a86f14945260bf0eb41167e393b6473ad9e",
+    "2": "d5291f8e4aad9c66b37588cf82f87fbad4d32f5674fe77dbd94b74d780edec92",
+    "3": "f509228f66f79d0366f952aaca7bdd40e00c0a9c58467f30e464cd41c251374b",
+    "4": "ef1722244bcc44b17639c37750d6a94f0b923b37b83bc26ab191306ca616deb1",
+    "5": "c3f8e24bd4fa376ff1fa089a2edac412a09e0a26e2fd92a316caab7900683f4d",
+    "6": "e765819b590472492af20d96114766a4eecfcedbd56b4bb8d9da0d29e2a1552f",
+    "7": "223dd5e01b026d72c97c4b00432000c3e692d676585146cf8183413a3c93a5aa",
+    "8": "223dd5e01b026d72c97c4b00432000c3e692d676585146cf8183413a3c93a5aa",
+    "9": "273571f0e94b976411fd68c4bd0574c74fc6250467a7ab895238a2a53638b6ab"
+  },
+  "previous_source_code": "src_pl_jogger_price_my26_20261102",
+  "previous_page_text_sha256": {
+    "1": "16ab06fbdf8dcd482e578847f61e82d9c3aee15a6f56e85c95032993ed39534f",
+    "2": "d5291f8e4aad9c66b37588cf82f87fbad4d32f5674fe77dbd94b74d780edec92",
+    "3": "f509228f66f79d0366f952aaca7bdd40e00c0a9c58467f30e464cd41c251374b",
+    "4": "ef1722244bcc44b17639c37750d6a94f0b923b37b83bc26ab191306ca616deb1",
+    "5": "c3f8e24bd4fa376ff1fa089a2edac412a09e0a26e2fd92a316caab7900683f4d",
+    "6": "e765819b590472492af20d96114766a4eecfcedbd56b4bb8d9da0d29e2a1552f",
+    "7": "223dd5e01b026d72c97c4b00432000c3e692d676585146cf8183413a3c93a5aa",
+    "8": "223dd5e01b026d72c97c4b00432000c3e692d676585146cf8183413a3c93a5aa",
+    "9": "1c13a5ecd71f452f32ba86d98817461d3f2313f7b7a5fcad3b6906d23bd60a52"
+  },
+  "changed_pages_vs_20261102": [
+    1,
+    9
+  ],
+  "notes": "Official current Polish MY26 Jogger cennik effective 2026-12-08. Page 1 includes the new Expression Eco-G 120 automatic 5-seat and 7-seat catalogue prices. Page text and renders were captured for all nine pages; the previous 2026-11-02 source remains historical."
+}
