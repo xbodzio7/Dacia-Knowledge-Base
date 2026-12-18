@@ -121,7 +121,12 @@
         "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json",
         "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.md",
         "data/reporting/jogger_expression_ecog120_automatic_completeness.json",
-        "tests/test_jogger_expression_ecog120_automatic_reporting_scope.py"
+        "tests/test_jogger_expression_ecog120_automatic_reporting_scope.py",
+        "project/packages/CHANGE_IMPACT_MATRIX_jogger_current_cennik_20261208_001.md",
+        "project/packages/CHANGE_IMPACT_MATRIX_historical_reporting_scope_lifecycle_compatibility_20261218_001.md",
+        "tools/reporting/configuration_scope.py",
+        "tools/reporting/configuration_scope_runtime.py",
+        "tests/test_reporting_configuration_scope.py"
       ],
       "excluded_scope": "Reuse all page 19-21 existing reviews, reports, receipts and imports. Do not rerender, re-extract or re-review those pages.",
       "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values.",
