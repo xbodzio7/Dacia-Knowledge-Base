@@ -108,7 +108,8 @@
         "project/packages/CHANGE_IMPACT_MATRIX_jogger_brochure_residual_reconciliation_20261218_001.md",
         "data/imports/brochure_technical_values/jogger-journey-usb-ports-20251217.json",
         "data/reporting/jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.json",
-        "data/reporting/jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.md"
+        "data/reporting/jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.md",
+        "project/packages/CHANGE_IMPACT_MATRIX_jogger_usb_port_counts_20261218_001.md"
       ],
       "excluded_scope": "Reuse all page 19-21 existing reviews, reports, receipts and imports. Do not rerender, re-extract or re-review those pages.",
       "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values.",
