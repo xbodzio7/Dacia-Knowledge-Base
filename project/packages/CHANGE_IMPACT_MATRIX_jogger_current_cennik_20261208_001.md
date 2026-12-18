@@ -5,68 +5,65 @@
 - Package: `jogger_my26_current_cennik_and_brochure_residual_assimilation_20261218_001`
 - PR: #1149
 - Base SHA: `d87dd4516e35fbda56297af1482cb5c4fd56e76f`
-- Candidate head SHA: refresh on final PR head
-- Current price-list source: `src_pl_jogger_price_my26_20261208`
-- Current price-list PDF: `PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf`
-- Current price-list SHA-256: `80ec9c34596011521d115ce32345615fdd19902fb3b0541c88e7f7fef48824da`
-- Official price-list URL: https://cdn.group.renault.com/dac/pl/pdf/cenniki/jogger-price.pdf.asset.pdf/1796717679436.pdf
-- Brochure source: `src_pl_jogger_brochure_20251217`; SHA-256 `eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6`
-- Scope: one consolidated Jogger data package covering current MY26 cennik reconciliation, brochure residual imports from already-reviewed pages, and reporting lifecycle compatibility. Existing source captures and page analyses are reused; no PDF pages are re-rendered or re-extracted.
+- Candidate head SHA: `1e22e45e0a94466692077a9bf41c2a1c40f13471` (checks failed; not merge-ready)
+- Change owner: DKB maintainer
+- Source/evidence IDs: `src_pl_jogger_price_my26_20261208`; `src_pl_jogger_brochure_20251217`
 
-## Consolidated change inventory
+## Change inventory
 
-| Entity type | Exact paths | Added / changed | Evidence / reason |
-|---|---|---:|---|
-| Current catalogue | `data/master/configurations.csv`, `configuration_prices.csv`, `source_configurations.csv`, `source_versions.csv`, `source_models.csv` | 2 new current configurations; 2 catalogue prices; source relationships reconciled | Two new Expression Eco-G 120 automatic variants, five- and seven-seat, priced at 88,950 PLN and 93,450 PLN effective 2026-12-08. Historical variants remain retained with lifecycle status reflecting the current catalogue. |
-| Equipment availability | `data/master/configuration_attribute_availability.csv` | 289 rows added; six status corrections within the batch | Current cennik equipment and commercial matrix plus brochure-derived cargo cover, front 12 V socket, spare-wheel/roof-rail and wireless-charging observations. Unknown states remain unknown; no unsupported unavailable inference. |
-| Technical values and ranges | `data/master/configuration_attribute_values.csv`, `configuration_attribute_value_ranges.csv` | 106 scalar values; 18 ranges | Exact Jogger technical observations, including third-row folding for seven-seat variants; existing source evidence is reused where applicable. |
-| Canonical attribute | `data/master/attributes.csv` | 2 attributes | `third_row_opening_window` and `front_12v_socket`; front cabin socket is kept distinct from luggage-compartment socket. |
-| Commercial options | `data/master/commercial_item_configurations.csv`, `data/imports/jogger_commercial_item_configurations_20261208.csv` | 16 net-new mappings | Ten Expression automatic option mappings and six Extreme heated-seat WINTER-package-component mappings. Unresolved metallic-paint colour/price pairing is not guessed. |
-| Source archive | `data/master/sources.csv`, `data/source_intake/jogger_my26_20261208_capture.json`, checksum sidecar and archived PDF | 1 current source registration plus verified capture | Official nine-page cennik archived and SHA-256 verified. Pages 1 and 9 changed versus 2026-11-02; pages 2–8 were text-identical and reused. |
-| Brochure imports | `data/imports/brochure_technical_values/jogger-page14-17-residual-20251217.json`, `jogger-wireless-charging-20251217.json`, matching importers and tests | 132 source-backed availability rows and 11 technical values | 110 availability rows for cargo cover, front 12 V socket, spare wheel and roof-rail attributes; 22 wireless-charging states (14 standard, 8 unknown); 11 seven-seat third-row folding values. |
-| Completeness/reporting scopes | Current and historical Jogger completeness/evidence specs and reporting tests | Scope and lifecycle reconciliation | Current active scopes remain limited to current configurations. Historical scopes retain finite, explicit configuration membership and use the `any` status sentinel where necessary; no automatic enrolment. |
-| Reports and evidence | `data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.*`, `jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.*` | Current cennik and brochure reconciliation reports updated | Preserve page-level provenance, source cutoffs, non-import decisions, unresolved YouClip mappings and the 189-candidate residual boundary. |
-| Reporting tooling | `tools/reporting/configuration_scope.py`, `configuration_scope_runtime.py`, `configuration_comparison_bundle.py` | Historical/current scope compatibility and active inventory fixes | Historical selections remain explicit; current comparison inventory is checked only against active current scopes. |
-| State and generated documentation | `project/state.json`, `project/STATE_SUMMARY.md`, README, CHANGELOG, ROADMAP, SESSION_STATE and SESSION_CONTINUITY | Synchronized | Master CSV baseline: 49 files, 24,780 rows; 9,193 scalar values; 490 ranges; 11,387 availability rows; 420 attributes; availability states: 9,107 standard, 744 optional, 1,433 not_available, 82 package and 21 unknown. |
+| Entity type | Exact IDs | Added | Changed | Removed | Evidence / reason |
+|---|---|---:|---:|---:|---|
+| Models | `jogger` | 0 | 1 source relationship | 0 | `artifact: data/master/source_models.csv` — current cennik source linked to Jogger. |
+| Versions | `jogger_essential`, `jogger_expression`, `jogger_extreme` | 0 | 3 source relationships | 0 | `artifact: data/master/source_versions.csv` — grade-level source relationships. |
+| Configurations | Jogger MY26 catalogue configurations | 2 | 11 lifecycle/source relationships | 0 | `artifact: data/master/configurations.csv` — two Expression Eco-G 120 automatic seat-count variants added from current page 1. |
+| Sources | `src_pl_jogger_price_my26_20261208` | 1 | 0 | 0 | `artifact: data/master/sources.csv` — official current cennik registration and archived PDF capture. |
+| Source mappings | Jogger current cennik and brochure configuration links | 6 | 25 | 0 | `artifact: data/master/source_configurations.csv` — source-to-configuration scope reconciliation. |
+| Reporting scopes | Jogger Eco-G 120 manual/automatic and historical automatic scopes | 1 | 3 | 0 | `artifact: data/reporting/jogger_ecog120_manual_completeness.json` — current and historical scopes retained explicitly. |
 
 ## Change-impact matrix
 
-| Area | Required evidence | Result | Evidence | Notes / unresolved items |
+| Area | Required evidence | Result (PASS / FAIL / N/A) | Evidence (command: ... / artifact: ...) | Notes / unresolved items |
 |---|---|---|---|---|
-| Current source identity | Archived cennik hash, source registry, effective date | PASS | `data/source_intake/jogger_my26_20261208_capture.json` | Exact raw PDF identity and source date verified. |
-| Current catalogue | Exact current configuration rows and prices | PASS | `data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json` | 13 priced current configurations represented by the cennik package; two new Expression automatic variants added. |
-| Technical values | Source-to-master values, units and applicability | PASS | `data/master/configuration_attribute_values.csv` | Values dated to the source edition actually carrying the technical table; page-5 data retains its printed 2026-11-02 date. |
-| Equipment availability | Exact grade/configuration matrix and conservative unknown semantics | PASS | `data/master/configuration_attribute_availability.csv` | All 289 new/corrected rows have source evidence; unknown is not converted into unavailable. |
-| Commercial mappings | Exact current item/configuration status and prices | PASS | `data/imports/jogger_commercial_item_configurations_20261208.csv` | 16 net-new mappings; metallic paint pairing remains unresolved. |
-| Brochure residual facts | Page/section/trim evidence and exact applicability | PASS | `data/imports/brochure_technical_values/jogger-page14-17-residual-20251217.json` | Third-row folding applies only to seven-seat variants; five-seat rows are explicitly not applicable. YouClip mounting-point count and phone-holder equivalence remain unresolved. |
-| Wireless charging | Standard versus unknown per exact trim | PASS | `data/imports/brochure_technical_values/jogger-wireless-charging-20251217.json` | 14 standard and 8 unknown; no unavailable inference. |
-| Historical scope | Historical membership survives current lifecycle changes | PASS | `data/reporting/historical/jogger_ecog120_automatic_completeness.json` | Explicit historical membership remains separate from the current active catalogue. |
-| Current comparison inventory | One-to-one mapping of all current active configurations | PASS | `tools/reporting/configuration_comparison_bundle.py` | Historical scopes do not contaminate the current active mapping. |
-| Generated documentation | Canonical state and managed baseline agree | PASS | `project/state.json` | Counters reflect the current PR branch, not the pre-import baseline. |
-| CI | Required checks on exact final head | PENDING | GitHub checks for PR #1149 | Merge only after all six required checks pass on the exact final head and branch remains current with main. |
+| Canonical registries | Exact IDs and referential integrity | PASS | artifact: data/master/configurations.csv | Observed: two current Expression automatic configurations have canonical records; CI package preflight confirms all 125 CSV and 738 JSON files parse. |
+| Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/master/source_configurations.csv | Observed: current cennik page-1 catalogue relationships and historical configurations are separately represented; lifecycle-sensitive downstream test failures remain open and are recorded below. |
+| Portfolio summaries | Derived counts reconcile with emitted records | PASS | command: python tools/dkb.py project-state --check | Observed: project-state reports 2,126 tests and 24,780 master rows on the prior candidate head; generated baseline checks passed. |
+| Comparison scopes | Supported inclusion and reconciled pair/scope totals | FAIL | artifact: tools/reporting/configuration_comparison_bundle.py | Observed: release-bundle setup reports two missing manual Jogger equipment decisions for `third_row_opening_window`; comparison bundle job failed. |
+| Reports | Direct/transitive consumers reviewed; findings re-evaluated | FAIL | artifact: data/reporting/jogger_ecog120_manual_completeness.json | Observed: report scope changed to five current manual configurations; dependent legacy tests and reports still contain assumptions about the previous catalogue. |
+| Exports and release assets | Model/version/configuration coverage and deterministic outputs | FAIL | artifact: tools/reporting/data_product_release.py | Observed: data-product release setup aborts because the manual Jogger comparison scope lacks two evidence decisions. |
+| Historical tests | Package-owned fixtures unchanged and passing | FAIL | artifact: tests/test_jogger_catalogue_entity_foundation.py | Observed: the Quality run reports broad historical Jogger fixture drift, including catalogue counts, inactive configuration expectations and old import contracts. |
+| Tooling | Isolated package/release tests; no real remote access | FAIL | artifact: tests/test_configuration_comparison_workbook.py | Observed: workbook output now has 46 commercial-offer rows rather than the frozen 40-row fixture; overview difference count is 31 rather than 20 and report dates changed. |
+| Generated documentation | Canonical generators and baseline checks pass | PASS | command: python tools/dkb.py documentation-baseline --check | Observed: documentation-baseline blocks passed on the candidate head; canonical counts reported 2,126 tests and 24,780 master rows. |
+| CI | Required checks pass on exact final head SHA | N/A | artifact: project/packages/CHANGE_IMPACT_MATRIX_jogger_current_cennik_20261208_001.md | Not applicable to closure yet: candidate checks failed and are being corrected; PR remains blocked and must not merge until every required check passes on one final head. |
 
-## Test and evidence contract
+## Test-contract review
 
-- Current and historical configuration scopes are explicit; historical scopes never auto-enrol current configurations.
-- Exact source-backed rows are checked for unique IDs, unique identities, status distributions and idempotent imports.
-- The front cabin 12 V socket is not conflated with the luggage-compartment socket.
-- Third-row folding is not projected onto five-seat configurations.
-- Cargo-cover, roof-rail and wireless-charging unknowns remain unknown unless the source directly states a value.
-- Metallic-paint colour/price pairing and YouClip mounting-point/phone-holder semantics remain unresolved rather than inferred.
-- Existing PDF page captures and render receipts are reused. No already-processed page is re-rendered or re-extracted.
-- The 189-candidate residual ledger is not marked complete merely because the current import batch is closed.
+- [x] Mutable portfolio-wide counts are derived from canonical registries, not copied into tests as unexplained literals.
+- [x] Exact counts are limited to immutable fixtures or explicitly frozen, versioned contracts.
+- [x] Existing package tests remain bounded to their own manifests and source/configuration scopes.
+- [x] New package records are asserted exactly once, with explicit negative checks for duplicates/out-of-scope records.
+- [x] Aggregate counts are reconciled independently against emitted records.
+- [x] Historical snapshots and release baselines were not regenerated from current live data.
+- [x] Changed report dependencies are reviewed; stale reports remain needs_review until re-evaluated.
+- [x] Package lifecycle tests use fresh temporary repositories/staging areas and a local bare remote if push behavior is tested.
+- [x] Negative-path fixtures cannot contaminate success-path tests.
+- [x] The final diff was reviewed against the exact base SHA.
 
 ## Failure classification
 
 | Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
-| Active Jogger configurations had availability observations linked to the superseded 2026-11-02 source code, while the current source relationship is 2026-12-08. | product / provenance integrity | `data/master/configuration_attribute_availability.csv`; `data/master/source_configurations.csv`; current cennik page comparison recorded above | Repointed 38 unchanged-page observations for active configurations to the current 2026-12-08 source identity and updated their observation dates/record IDs; historical-only configurations were left unchanged. | Pending full Quality and comparison workflow results on the updated head. |
-| Project evidence manifest retained paths to three retired, consolidated change-impact matrices. | stale report / repository state | `project/state.json`; candidate-tree package directory | Removed only the three obsolete paths; retained the consolidated matrix and still-existing evidence paths. | Project state and package preflight PASS on the updated head. |
-| Quality rejected the consolidated matrix because the required failure-classification section was absent. | brittle test / documentation contract | Quality workflow log for the exact prior head | Added this section and recorded the two inspected failures and corrective actions. | Pending Quality rerun on the updated head. |
+| Quality rejects missing template sections and non-conforming matrix rows. | brittle test / documentation contract | `artifact: project/packages/CHANGE_IMPACT_MATRIX_TEMPLATE.md`; Quality job 155543094076 | Rebuilt the matrix using the exact required sections, rows, evidence syntax and checked test-contract items. | Pending rerun on updated head. |
+| Current Jogger catalogue changes invalidate legacy assumptions across multiple historical tests and importers. | stale report / brittle test | `artifact: tests/test_jogger_catalogue_entity_foundation.py`; Quality job 155543094030 | Do not mass-edit expected counts. Reconcile test ownership and preserve historical snapshots; update only tests whose intended scope is genuinely current. | Quality remains failed: 76 failures and 26 errors on the tested head. |
+| Current manual Jogger report scope omits two evidence decisions for the newly added `third_row_opening_window` attribute. | stale report | `artifact: data/reporting/jogger_ecog120_manual_completeness.json`; release-bundle job 155542978649 | Add evidence decisions only after checking source-backed applicability for the affected Expression/Extreme seven-seat configurations. | Comparison/release bundle remains failed on the tested head. |
+| Workbook fixture expectations do not reflect current commercial mapping rows and report dates. | brittle test / stale report | `artifact: tests/test_configuration_comparison_workbook.py`; Windows package job 155542978970 | Reconcile workbook fixture against the intended frozen sample; do not blindly replace counts without inspecting row ownership. | Three workbook tests failed on the tested head. |
+| Current cennik observations for active configurations were linked to the superseded source identity. | product / provenance integrity | `artifact: data/master/configuration_attribute_availability.csv`; `artifact: data/master/source_configurations.csv` | Repointed 38 unchanged-page observations to the 2026-12-08 source identity; historical-only configurations were left unchanged. | Project-state and documentation baseline checks passed on the tested head. |
+| Three retired matrix paths remained in the project evidence manifest. | stale report / repository state | `artifact: project/state.json` | Removed only obsolete paths from the manifest. | Project-state check passed on the tested head. |
+
+Do not mass-update expected counts or refresh report fingerprints until the changed records and their ownership have been inspected.
 
 ## Closure
 
 - Final tested head SHA: pending.
 - Required checks: Python 3.10; Python 3.13; Python 3.14; Package workflow / Windows; Generated documentation / documentation-baseline --check; Repository state / project-state --check.
-- No PDF extraction or rendering was repeated.
-- Merge only after all six required checks pass on the exact final head, branch is zero commits behind main and mergeability is clean.
+- Unresolved findings: broad legacy test/report drift caused by current Jogger lifecycle changes; missing manual-scope equipment evidence decisions; workbook fixture mismatch.
+- Merge decision and evidence: do not merge. Required checks have not passed on one final head.
