@@ -33,25 +33,25 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
         self.assertEqual(scope["reporting_configurations"], 2)
         self.assertEqual(scope["technical_slots"], 57)
-        self.assertEqual(scope["equipment_attributes"], 7)
+        self.assertEqual(scope["equipment_attributes"], 60)
         self.assertEqual(scope["sources"], 1)
 
     def test_technical_and_equipment_coverage_has_only_declared_not_applicable_slots(self) -> None:
         self.assertEqual(
             self.completeness["technical"],
             {
-                "applicable": 95,
+                "applicable": 113,
                 "coverage_percent": "100.00",
-                "denominator": 96,
+                "denominator": 114,
                 "missing": 0,
                 "not_applicable": 1,
-                "present": 95,
+                "present": 113,
             },
         )
         self.assertEqual(
-            self.completeness["equipment"]["denominator"], 14
+            self.completeness["equipment"]["denominator"], 120
         )
-        self.assertEqual(self.completeness["equipment"]["applicable"], 13)
+        self.assertEqual(self.completeness["equipment"]["applicable"], 119)
         self.assertEqual(self.completeness["equipment"]["not_applicable"], 1)
         self.assertEqual(self.completeness["equipment"]["missing"], 0)
         self.assertEqual(self.completeness["gaps"], {"equipment": [], "technical": []})
