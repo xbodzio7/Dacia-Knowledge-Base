@@ -35,7 +35,7 @@ SELECTED = (
     "sandero_stepway_iii_expression_ecog120_automatic",
     "sandero_stepway_iii_extreme_ecog120_automatic",
     "jogger_extreme_5seat_ecog120_automatic",
-    "jogger_journey_5seat_ecog120_automatic",
+    "jogger_extreme_7seat_ecog120_automatic",
     "duster_iii_expression_ecog100_4x2_manual",
 )
 SHEET_NAMES = (
