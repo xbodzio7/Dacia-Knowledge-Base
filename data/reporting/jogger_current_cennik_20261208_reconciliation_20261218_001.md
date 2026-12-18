@@ -32,7 +32,9 @@ The other 11 catalogue price cells are reused; no duplicate price rows were crea
 
 Additional current option mappings: Media Nav 10-inch / six speakers is optional on Expression and Extreme (1,600 PLN); heated front seats are optional on Expression (700 PLN) and included in the Extreme WINTER package (1,200 PLN); DRIVE package is optional on Extreme (1,400 PLN). A removable smartphone holder is standard on Extreme. The 7-inch digital instrument cluster is standard on Hybrid 155 Expression and Extreme.
 
-The three equipment attributes `roof_rails`, `modular_roof_rails` and `cargo_cover` receive 2026-11-02 observations for all 13 active configurations. Six seven-seat observations record third-row opening-window status. The two new Expression automatic configurations also receive existing Expression trim evidence for front 12 V socket, optional spare wheel and unknown wireless charging.
+The three equipment attributes `roof_rails`, `modular_roof_rails` and `cargo_cover` receive current-source observations across the 13 active configurations. Six seven-seat observations record third-row opening-window status. The two new Expression automatic configurations have now been completed against the current cennik source scope: 57 technical slots and 60 equipment attributes per configuration, with 113/114 technical slots and 119/120 equipment slots present; the remaining two slots are explicitly `not_applicable`. No gaps remain in that two-configuration completeness scope.
+
+The bulk reconciliation added 151 current-cennik availability observations, 52 scalar technical values, two seat-count values, 18 value ranges and two catalogue price rows. It also registered two configurations, four source/configuration links and one canonical attribute (`third_row_opening_window`). The 151 availability observations include 94 records for the two newly introduced Expression automatic configurations and 57 further observations in the 13-configuration equipment reconciliation.
 
 ## Current configuration scope
 
@@ -44,7 +46,7 @@ TCe 110, Journey and Essential 7-seat configurations are retained for historical
 
 ## Remaining work
 
-- Complete the two new Expression Eco-G 120 automatic configurations' technical slots and equipment attributes.
-- Reconcile remaining page-2/3 cennik equipment and option rows in one batch.
+- Finish candidate-level reconciliation of the remaining current cennik page-2/3 equipment and option rows for the 13 active priced configurations. Reuse the 151 already imported availability rows and existing current-main observations; import only exact remaining gaps.
+- The two new Expression Eco-G 120 automatic configurations are complete in their declared technical/equipment scope; do not repeat that work.
 - Reuse the already reviewed page-5 technical table; do not repeat extraction.
 - Use configurator evidence only for genuine gaps that the current cennik does not resolve; do not infer unavailability from omission.
