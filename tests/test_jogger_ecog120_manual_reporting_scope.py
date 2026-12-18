@@ -61,10 +61,10 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
                 "missing": 0,
                 "not_applicable": 0,
                 "not_available": 67,
-                "optional": 24,
+                "optional": 25,
                 "recorded": 336,
-                "standard": 241,
-                "unknown": 4,
+                "standard": 239,
+                "unknown": 5,
             },
         )
         self.assertEqual(self.completeness["gaps"], {"equipment": [], "technical": []})
@@ -77,7 +77,7 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.coverage["areas"], {"covered": 24, "denominator": 24, "missing": 0, "partial": 0, "source_missing": 0})
         self.assertEqual(self.coverage["sections"], {"covered": 204, "denominator": 204, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0})
         self.assertEqual(self.coverage["records"]["technical"]["present"], 333)
-        self.assertEqual(self.coverage["records"]["equipment"]["present"], 330)
+        self.assertEqual(self.coverage["records"]["equipment"]["present"], 336)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 6)
         self.assertEqual(self.coverage["gaps"], [])
 
@@ -98,8 +98,8 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
             {
                 "prices": {"comparisons": 15, "equal": 0, "different": 15, "not_comparable": 0},
                 "technical": {"comparisons": 960, "equal": 763, "different": 98, "not_comparable": 99},
-                "equipment": {"comparisons": 840, "equal": 639, "different": 201, "not_comparable": 0},
-                "total_differences": 314,
+                "equipment": {"comparisons": 840, "equal": 632, "different": 208, "not_comparable": 0},
+                "total_differences": 321,
             },
         )
 
