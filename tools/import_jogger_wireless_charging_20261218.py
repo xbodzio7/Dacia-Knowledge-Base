@@ -106,7 +106,8 @@ def plan(expected: Sequence[Mapping[str,str]]) -> tuple[list[dict[str,str]],list
     identities={(r["configuration_code"],r["attribute_code"],r["observation_date"]) for r in current}
     missing=[]; existing=[]
     for item in expected:
-        row=dict(item); match=by_code.get(row["code"])
+        row=dict(item)
+        match=by_code.get(row["code"])
         if match is not None:
             ensure(match==row,f'existing row differs: {row["code"]}'); existing.append(row); continue
         ensure(row["id"] not in by_id,f'ID already used: {row["id"]}')
