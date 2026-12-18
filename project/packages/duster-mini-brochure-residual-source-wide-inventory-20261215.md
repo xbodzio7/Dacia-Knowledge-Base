@@ -2,7 +2,7 @@
 
 - Package ID: `duster_mini_brochure_residual_source_wide_inventory_20261215_001`
 - Kind: source brochure assimilation
-- Status: in progress (activated after the canonical Sandero closeout on 2026-12-17)
+- Status: complete (closed after final source-to-master reconciliation on 2026-12-17)
 - Selected: 2026-12-15
 - Source code: `src_pl_duster_mini_brochure_20251020`
 - PDF: `PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf`
@@ -141,7 +141,7 @@ This manifest is preparatory only. Do not activate it in `project/state.json` un
 - The 4x4 dimensions on pages 7 and 24 remain explicitly deferred because the brochure has no accepted technical source/configuration links for those exact technical observations. In particular, do not create an inferred 4x4 projection from equipment-only links.
 - Page 8's Essential 4-speaker statement is already covered by exact configuration observation ID 6100. Page 18's three-trim speaker-count group was closed by PR #1137.
 - Accessory-specific values on page 11 (including 80 kg for the roof carrier) are not vehicle roof-load facts. Page 9 YouClip point counts remain accessory/system context without an existing attribute contract.
-- No new master observations were justified by this review. Page 12 ADAS descriptions and the non-speaker equipment rows on page 18 remain for exact availability reconciliation; source-wide package remains in progress.
+- No new master observations were justified by the residual visual reconciliation. Page 12 ADAS descriptions and page 18 Extreme equipment reconcile to existing exact master evidence; all 460 candidates have durable dispositions and explicit technical/accessory deferrals remain recorded.
 
 
 ## Final source-to-master reconciliation — 2026-12-17
