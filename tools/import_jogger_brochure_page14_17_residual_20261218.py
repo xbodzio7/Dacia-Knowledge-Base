@@ -115,7 +115,8 @@ def plan(path: Path,fields: Sequence[str],expected: Sequence[Mapping[str,str]])-
     identities={tuple(r.get(k,"") for k in identity_keys) for r in current}
     missing=[]; existing=[]
     for item in expected:
-        row=dict(item); match=by_code.get(row["code"])
+        row=dict(item)
+        match=by_code.get(row["code"])
         if match is not None: ensure(match==row,f'existing row differs: {row["code"]}'); existing.append(row); continue
         ensure(row["id"] not in by_id,f'ID already used: {row["id"]}')
         identity=tuple(row.get(k,"") for k in identity_keys); ensure(identity not in identities,f"duplicate observation identity: {identity}")
