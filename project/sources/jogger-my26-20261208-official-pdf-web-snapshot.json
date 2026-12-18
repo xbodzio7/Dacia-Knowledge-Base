@@ -10,9 +10,9 @@
   "source_url": "https://cdn.group.renault.com/dac/pl/pdf/cenniki/jogger-price.pdf.asset.pdf/1796717679436.pdf",
   "source_reference": "turn937962view0",
   "source_reference_page9": "turn934032search26",
-  "raw_pdf_archived": false,
-  "raw_pdf_sha256": null,
-  "capture_method": "Official Dacia CDN PDF opened and text-extracted through web PDF reader; this is a structured evidence snapshot, not the raw PDF binary.",
+  "raw_pdf_archived": true,
+  "raw_pdf_sha256": "80ec9c34596011521d115ce32345615fdd19902fb3b0541c88e7f7fef48824da",
+  "capture_method": "Supplementary structured summary of the already archived official 9-page PDF; original page text hashes and render receipts are retained in the source-intake capture manifest. No PDF rerender or re-extraction was repeated.",
   "page_count": 9,
   "pages_used": [
     1,
@@ -286,8 +286,24 @@
     "notes": "Confirms this is the current edition effective 2026-12-08."
   },
   "limitations": [
-    "Raw PDF binary was not downloaded into the repository because direct binary download was unavailable in the current execution environment.",
-    "The registered SHA-256 is the hash of this structured web-text evidence snapshot, not the raw PDF.",
-    "Page 7 accessory catalogue and page 8 winter-wheel list are not treated as factory equipment or imported into configuration availability."
+    "The raw PDF is archived at the recorded repository path and its SHA-256 is verified in the source registry and sidecar.",
+    "This JSON is a supplementary structured evidence summary; its contents/hash are not represented as the raw PDF binary hash.",
+    "Pages 2–8 are text-identical to the already archived 2026-11-02 edition and were reused without rerendering or re-extraction."
+  ],
+  "raw_pdf_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf",
+  "capture_manifest_path": "data/source_intake/jogger_my26_20261208_capture.json",
+  "capture_manifest_sha256_verified": true,
+  "changed_pages_vs_20261102": [
+    1,
+    9
+  ],
+  "reused_identical_pages_vs_20261102": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
   ]
 }
