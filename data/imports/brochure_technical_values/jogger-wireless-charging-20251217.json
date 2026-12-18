@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "kind": "jogger_wireless_charging_availability",
+  "reviewed_on": "2026-12-18",
+  "observation_date": "2025-12-17",
+  "source_code": "src_pl_jogger_brochure_20251217",
+  "source_sha256": "eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6",
+  "attribute_code": "wireless_charging",
+  "id_start": 11099,
+  "configurations": [
+    {
+      "code": "jogger_essential_5seat_ecog120_manual",
+      "grade": "essential",
+      "page": 14,
+      "status": "unknown"
+    },
+    {
+      "code": "jogger_essential_7seat_ecog120_manual",
+      "grade": "essential",
+      "page": 14,
+      "status": "unknown"
+    },
+    {
+      "code": "jogger_expression_5seat_ecog120_manual",
+      "grade": "expression",
+      "page": 15,
+      "status": "unknown"
+    },
+    {
+      "code": "jogger_expression_7seat_ecog120_manual",
+      "grade": "expression",
+      "page": 15,
+      "status": "unknown"
+    },
+    {
+      "code": "jogger_expression_5seat_tce110_manual",
+      "grade": "expression",
+      "page": 15,
+      "status": "unknown"
+    },
+    {
+      "code": "jogger_expression_7seat_tce110_manual",
+      "grade": "expression",
+      "page": 15,
+      "status": "unknown"
+    },
+    {
+      "code": "jogger_expression_5seat_hybrid155_automatic",
+      "grade": "expression",
+      "page": 15,
+      "status": "unknown"
+    },
+    {
+      "code": "jogger_expression_7seat_hybrid155_automatic",
+      "grade": "expression",
+      "page": 15,
+      "status": "unknown"
+    },
+    {
+      "code": "jogger_extreme_5seat_ecog120_manual",
+      "grade": "extreme",
+      "page": 16,
+      "status": "standard"
+    },
+    {
+      "code": "jogger_extreme_7seat_ecog120_manual",
+      "grade": "extreme",
+      "page": 16,
+      "status": "standard"
+    },
+    {
+      "code": "jogger_extreme_5seat_ecog120_automatic",
+      "grade": "extreme",
+      "page": 16,
+      "status": "standard"
+    },
+    {
+      "code": "jogger_extreme_7seat_ecog120_automatic",
+      "grade": "extreme",
+      "page": 16,
+      "status": "standard"
+    },
+    {
+      "code": "jogger_extreme_5seat_tce110_manual",
+      "grade": "extreme",
+      "page": 16,
+      "status": "standard"
+    },
+    {
+      "code": "jogger_extreme_7seat_tce110_manual",
+      "grade": "extreme",
+      "page": 16,
+      "status": "standard"
+    },
+    {
+      "code": "jogger_extreme_5seat_hybrid155_automatic",
+      "grade": "extreme",
+      "page": 16,
+      "status": "standard"
+    },
+    {
+      "code": "jogger_extreme_7seat_hybrid155_automatic",
+      "grade": "extreme",
+      "page": 16,
+      "status": "standard"
+    },
+    {
+      "code": "jogger_journey_5seat_ecog120_automatic",
+      "grade": "journey",
+      "page": 17,
+      "status": "standard"
+    },
+    {
+      "code": "jogger_journey_7seat_ecog120_automatic",
+      "grade": "journey",
+      "page": 17,
+      "status": "standard"
+    },
+    {
+      "code": "jogger_journey_5seat_tce110_manual",
+      "grade": "journey",
+      "page": 17,
+      "status": "standard"
+    },
+    {
+      "code": "jogger_journey_7seat_tce110_manual",
+      "grade": "journey",
+      "page": 17,
+      "status": "standard"
+    },
+    {
+      "code": "jogger_journey_5seat_hybrid155_automatic",
+      "grade": "journey",
+      "page": 17,
+      "status": "standard"
+    },
+    {
+      "code": "jogger_journey_7seat_hybrid155_automatic",
+      "grade": "journey",
+      "page": 17,
+      "status": "standard"
+    }
+  ],
+  "evidence_candidates": [
+    {
+      "candidate_id": "afc700112fd56420d40f1d1d6b02a149e312a4c4e5253e445bf376efb402f61f",
+      "page": 16,
+      "exact_text": "– Ładowarka bezprzewodowa"
+    },
+    {
+      "candidate_id": "ff842135e08ddba1bbc2e6a2bcfc999de9a740955cc0c2cef553d098ae2f6aa1",
+      "page": 17,
+      "exact_text": "– Bezprzewodowa ładowarka do"
+    }
+  ],
+  "rationale": "The official brochure explicitly lists wireless charging as standard equipment for Extreme (page 16) and Journey (page 17), covering 14 exact active configurations. The reviewed Essential (page 14) and Expression (page 15) grade lists do not state wireless charging for 8 configurations. Omission is not treated as unavailability; those 8 observations are recorded as unknown pending explicit evidence."
+}
