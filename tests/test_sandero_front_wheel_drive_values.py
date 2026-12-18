@@ -80,6 +80,11 @@ class SanderoFrontWheelDriveValueTests(unittest.TestCase):
             "Front-wheel drive",
         )
         self.assertEqual(
+            drive_types["4x2"]["name"],
+            "Two-wheel drive (4x2)",
+        )
+        self.assertIn("does not identify the axle", drive_types["4x2"]["description"])
+        self.assertEqual(
             drive_types["fwd"]["description"],
             "Front axle driven",
         )
