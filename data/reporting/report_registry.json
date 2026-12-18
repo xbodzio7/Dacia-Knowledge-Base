@@ -408,10 +408,24 @@
       "markdown_path": "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.md",
       "depends_on": [
         "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
+        "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
+        "jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001",
         "official_dacia_brochure_portfolio_readiness_refresh_20261214_001"
       ],
       "depends_on_paths": [
-        "data/reporting/official_dacia_pdf_candidate_ledger.json"
+        "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json",
+        "data/reporting/official_dacia_pdf_candidate_ledger.json",
+        "data/master/sources.csv",
+        "data/master/source_configurations.csv",
+        "data/master/configurations.csv",
+        "data/master/attributes.csv",
+        "data/master/attribute_aliases.csv",
+        "data/master/configuration_attribute_availability.csv",
+        "data/master/configuration_attribute_values.csv",
+        "data/source_intake/jogger_my26_20261102_page_operation_receipt.json",
+        "data/source_intake/jogger_my26_20261102_capture.json",
+        "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
+        "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json"
       ]
     }
   ]
