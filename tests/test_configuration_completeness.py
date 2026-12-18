@@ -50,6 +50,11 @@ class ConfigurationCompletenessTests(unittest.TestCase):
                 ['5', 'heated_seat', 'Comfort', 'active'],
             ],
         )
+        self.write_csv(
+            master / 'attribute_aliases.csv',
+            ['alias_code', 'canonical_code', 'status', 'rationale'],
+            [],
+        )
         value_header = [
             'id', 'code', 'configuration_code', 'attribute_code',
             'fuel_type_code', 'value', 'observation_date', 'source_code', 'notes',
@@ -242,6 +247,51 @@ class ConfigurationCompletenessTests(unittest.TestCase):
                 )
             with self.assertRaisesRegex(completeness.CompletenessError, 'not_applicable slot has a record'):
                 completeness.collect_report(repository, spec)
+
+    def test_registered_legacy_alias_is_ignored_for_scope_validation_not_counted_as_canonical(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repository, spec = self.fixture(Path(directory))
+            master = repository / 'data' / 'master'
+            attributes = master / 'attributes.csv'
+            with attributes.open('a', encoding='utf-8', newline='') as handle:
+                csv.writer(handle).writerow(['6', 'overall_height', 'Dimensions', 'active'])
+            self.write_csv(
+                master / 'attribute_aliases.csv',
+                ['alias_code', 'canonical_code', 'status', 'rationale'],
+                [['vehicle_height', 'overall_height', 'read_legacy_only', 'legacy label']],
+            )
+            values = master / 'configuration_attribute_values.csv'
+            with values.open('a', encoding='utf-8', newline='') as handle:
+                csv.writer(handle).writerow(
+                    ['5', 'a_legacy_height', 'cfg_a', 'vehicle_height', '', '1640',
+                     '2026-06-01', 'src_a', '']
+                )
+            payload = json.loads(spec.read_text(encoding='utf-8'))
+            payload['technical_slots'] = [
+                {
+                    'attribute_code': 'overall_height',
+                    'fuel_type_code': '',
+                }
+                if item.get('attribute_code') == 'vehicle_height'
+                else item
+                for item in payload['technical_slots']
+            ]
+            spec.write_text(json.dumps(payload, indent=2) + '\\n', encoding='utf-8')
+            report = completeness.collect_report(repository, spec)
+
+        # The old code is recognized as a registered legacy alias, so it
+        # does not invalidate the report. It is not credited as an
+        # observation of the canonical attribute; both canonical slots
+        # remain visible as missing until a source-backed migration occurs.
+        self.assertEqual(report['technical']['denominator'], 6)
+        self.assertEqual(report['technical']['present'], 3)
+        self.assertEqual(report['technical']['missing'], 2)
+        self.assertTrue(
+            any(
+                gap['attribute_code'] == 'overall_height'
+                for gap in report['technical_gaps']
+            )
+        )
 
     def test_range_observations_satisfy_technical_slots(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
