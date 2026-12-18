@@ -39,7 +39,7 @@
       "scope": "pages 14-17",
       "candidates": 189,
       "disposition": "row_level_crosswalk_still_required",
-      "detail": "These pages contain grade equipment tables and inheritance statements. Current master contains 22 Jogger configurations, 2,070 availability rows across 67 attribute groups, and 2,652 configuration-value rows across 92 attributes. These totals are a baseline, not proof every brochure line is mapped. No duplicate rows are imported from candidate text alone."
+      "detail": "A confirmed gap was found and imported: steering_type='Elektryczne wspomaganie układu kierowniczego' for all 22 exact source-linked Jogger configurations, using page 14 Essential equipment and the explicit inheritance chain on pages 15-17. The remaining feature rows still require a fact-by-fact crosswalk. Current master coverage totals remain a baseline, not proof every brochure line is mapped."
     },
     {
       "scope": "page 18",
@@ -92,12 +92,12 @@
     "configuration_value_attribute_groups": 92
   },
   "outcome": {
-    "new_master_records": 0,
+    "new_master_records": 22,
     "duplicate_imports_avoided": 1,
     "extraction_or_rendering_repeated": false
   },
   "remaining_work": [
-    "Complete fact-by-fact reconciliation of pages 14-17 against current Jogger configuration evidence and canonical attributes; record matched, duplicate, non-import or genuine-gap decisions.",
+    "Complete fact-by-fact reconciliation of the remaining equipment lines on pages 14-17 against current Jogger configuration evidence and canonical attributes; record matched, duplicate, non-import or genuine-gap decisions.",
     "Resolve page-18 accessory specifications only if an appropriate accessory-level data contract and exact applicability are evidenced.",
     "Import only exact confirmed missing values, then publish final report and receipts."
   ],
@@ -117,5 +117,28 @@
     ],
     "scope": "Checkpoint reconciliation of the retained 2025-12-17 Jogger brochure candidate ledger against existing page reviews, current Jogger MY26 cennik evidence and current master coverage; no PDF extraction or rendering.",
     "status": "needs_review"
-  }
+  },
+  "import_artifacts": {
+    "spec": "data/imports/brochure_technical_values/jogger-steering-type-20251217.json",
+    "importer": "tools/import_jogger_brochure_steering_type_20261218.py",
+    "regression_test": "tests/test_jogger_brochure_steering_type_20261218.py",
+    "master_file": "data/master/configuration_attribute_values.csv",
+    "id_range": "9075-9096",
+    "attribute_code": "steering_type",
+    "configurations": 22
+  },
+  "findings": [
+    {
+      "finding_id": "jogger_20251217_electric_power_steering",
+      "status": "resolved",
+      "detail": "The 2025-12-17 Jogger brochure page 14 states electric power steering in Essential. Pages 15-17 explicitly inherit Essential equipment through Expression, Extreme and Journey. All 22 active Jogger configurations have exact source relationships; the Jogger master previously contained zero steering_type observations. Added one dated observation per exact configuration.",
+      "evidence_refs": [
+        "data/reporting/official_dacia_pdf_candidate_ledger.json#2404d9582fc1d8f88b170140d4d7e4a9aa00402c667d0dce10fa12c79d069d62",
+        "data/reporting/official_dacia_pdf_candidate_ledger.json#d7f86285c2af9f5bb7c3cf57ac8d5f6ebf52658298eda11288e0207e21b05446",
+        "data/imports/brochure_technical_values/jogger-steering-type-20251217.json",
+        "data/master/configuration_attribute_values.csv#9075-9096"
+      ],
+      "last_verified_at": "2026-12-18T14:24:00+01:00"
+    }
+  ]
 }
