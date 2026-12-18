@@ -20,7 +20,6 @@ EXPECTED_NEW_TECHNICAL_SLOTS = tuple(
         "body_style_source_stated",
         "cargo_floor_width",
         "centre_console_variant",
-        "drive_type",
         "factory_speed_limit",
         "fuel_type",
         "gearbox_source_description",
