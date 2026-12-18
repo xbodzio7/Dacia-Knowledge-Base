@@ -35,7 +35,7 @@ class JoggerEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
         self.assertEqual(scope["reporting_configurations"], 4)
         self.assertEqual(scope["technical_slots"], 57)
-        self.assertEqual(scope["equipment_attributes"], 56)
+        self.assertEqual(scope["equipment_attributes"], 57)
         self.assertEqual(scope["sources"], 1)
 
     def test_completeness_is_exact_and_gap_free(self) -> None:
@@ -53,14 +53,14 @@ class JoggerEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(
             self.completeness["equipment"],
             {
-                "applicable": 224,
+                "applicable": 228,
                 "coverage_percent": "100.00",
-                "denominator": 224,
+                "denominator": 228,
                 "missing": 0,
                 "not_applicable": 0,
                 "not_available": 20,
                 "optional": 14,
-                "recorded": 224,
+                "recorded": 228,
                 "standard": 188,
                 "unknown": 2,
             },
@@ -75,7 +75,7 @@ class JoggerEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.coverage["areas"], {"covered": 16, "denominator": 16, "missing": 0, "partial": 0, "source_missing": 0})
         self.assertEqual(self.coverage["sections"], {"covered": 136, "denominator": 136, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0})
         self.assertEqual(self.coverage["records"]["technical"]["present"], 222)
-        self.assertEqual(self.coverage["records"]["equipment"]["present"], 224)
+        self.assertEqual(self.coverage["records"]["equipment"]["present"], 228)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 4)
         self.assertEqual(self.coverage["gaps"], [])
 
@@ -96,7 +96,7 @@ class JoggerEcoG120AutomaticReportingScopeTests(unittest.TestCase):
             {
                 "prices": {"comparisons": 6, "equal": 0, "different": 6, "not_comparable": 0},
                 "technical": {"comparisons": 386, "equal": 302, "different": 40, "not_comparable": 44},
-                "equipment": {"comparisons": 336, "equal": 296, "different": 40, "not_comparable": 0},
+                "equipment": {"comparisons": 342, "equal": 302, "different": 40, "not_comparable": 0},
                 "total_differences": 86,
             },
         )
