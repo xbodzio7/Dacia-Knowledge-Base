@@ -411,32 +411,7 @@
         "official_dacia_brochure_portfolio_readiness_refresh_20261214_001"
       ],
       "depends_on_paths": [
-        "data/reporting/verified_pdf_candidate_ledger_review.md",
-        "data/reporting/brochure_equipment_inheritance_and_colour_review.json",
-        "data/reporting/brochure_generic_dimensions_semantic_mapping_review.json",
-        "data/imports/configuration_cargo_values/jogger-brochure-cargo-20251217.json",
-        "data/imports/brochure_technical_values/generic-dimensions-20251020-20260202.json",
-        "data/imports/brochure_technical_values/jogger-chassis-20251217.json",
-        "data/imports/brochure_technical_values/jogger-hybrid-performance-completion-20251217.json",
-        "data/reporting/jogger_technical_page19_reviewed_fact_reconciliation.json",
-        "data/reporting/jogger_equipment_page20_current_main_reconciliation_20261102.json",
-        "data/reporting/jogger_equipment_page21_current_main_reconciliation_20261104.json",
-        "data/imports/brochure_technical_values/jogger-steering-type-20251217.json",
-        "tools/import_jogger_brochure_steering_type_20261218.py",
-        "tests/test_jogger_brochure_steering_type_20261218.py",
-        "data/master/configuration_attribute_values.csv",
-        "data/reporting/historical/jogger_ecog120_manual_completeness.json",
-        "data/reporting/historical/jogger_ecog120_automatic_completeness.json",
-        "data/reporting/historical/jogger_hybrid155_automatic_completeness.json",
-        "data/reporting/historical/jogger_tce110_manual_completeness.json",
-        "data/reporting/jogger_ecog120_manual_completeness.json",
-        "data/reporting/jogger_ecog120_automatic_completeness.json",
-        "data/reporting/jogger_hybrid155_automatic_completeness.json",
-        "data/reporting/jogger_tce110_manual_completeness.json",
-        "tests/test_jogger_ecog120_automatic_reporting_scope.py",
-        "tests/test_jogger_ecog120_manual_reporting_scope.py",
-        "tests/test_jogger_hybrid155_automatic_reporting_scope.py",
-        "tests/test_jogger_tce110_manual_reporting_scope.py"
+        "data/reporting/official_dacia_pdf_candidate_ledger.json"
       ]
     }
   ]
