@@ -420,7 +420,11 @@
         "data/imports/brochure_technical_values/jogger-hybrid-performance-completion-20251217.json",
         "data/reporting/jogger_technical_page19_reviewed_fact_reconciliation.json",
         "data/reporting/jogger_equipment_page20_current_main_reconciliation_20261102.json",
-        "data/reporting/jogger_equipment_page21_current_main_reconciliation_20261104.json"
+        "data/reporting/jogger_equipment_page21_current_main_reconciliation_20261104.json",
+        "data/imports/brochure_technical_values/jogger-steering-type-20251217.json",
+        "tools/import_jogger_brochure_steering_type_20261218.py",
+        "tests/test_jogger_brochure_steering_type_20261218.py",
+        "data/master/configuration_attribute_values.csv"
       ]
     }
   ]
