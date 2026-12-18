@@ -39,7 +39,7 @@
       "scope": "pages 14-17",
       "candidates": 189,
       "disposition": "row_level_crosswalk_still_required",
-      "detail": "A confirmed gap was found and imported: steering_type='Elektryczne wspomaganie układu kierowniczego' for all 22 exact source-linked Jogger configurations, using page 14 Essential equipment and the explicit inheritance chain on pages 15-17. The remaining feature rows still require a fact-by-fact crosswalk. Current master coverage totals remain a baseline, not proof every brochure line is mapped."
+      "detail": "Two confirmed gaps are now imported: steering_type for all 22 configurations (22 scalar values, page 14 plus pages 15-17 grade inheritance) and emergency_brake_assist for all 22 configurations (22 standard availability records from current configurator PDF page 4; AFU is distinct from AEBS07). The 2026-11-02 cennik page 4 independently corroborates electric power steering for Essential, Expression and Extreme and contains no AFU/EBA. The remaining feature rows still require a fact-by-fact crosswalk. Multimedia USB-port totals and wireless smartphone replication remain deferred because of source/attribute semantic mismatch."
     },
     {
       "scope": "page 18",
@@ -70,7 +70,31 @@
     "source_code": "src_pl_jogger_price_my26_20261102",
     "report_path": "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
     "result": "All nine pages were reviewed; catalogue prices match the 2026-10-01 edition. Pages 5-8 are unchanged; the technical table is dated 2026-10-01. Page-3 paint mappings remain source-scoped; the metallic pair has no exact named-colour/grade crosswalk.",
-    "configurator_used": false
+    "configurator_used": false,
+    "page4_crosscheck": {
+      "source_code": "src_pl_jogger_price_my26_20261102",
+      "source_date": "2026-11-02",
+      "source_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
+      "source_sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da",
+      "page": 4,
+      "workflow_run_id": 44948446147,
+      "artifact_id": 14725010364,
+      "artifact_name": "jogger-my26-20261102-source-capture",
+      "recovered_page_text": "page-text/new-04.txt",
+      "page_text_sha256": "ef1722244bcc44b17639c37750d6a94f0b923b37b83bc26ab191306ca616deb1",
+      "page_render_sha256": "820732a1720b2fbbf7df8d7818cc56b25d0656ae03e7b1e4fa9b1cce8ae83a7a",
+      "page_text_bytes": 6090,
+      "findings": {
+        "steering_type": "The cennik states 'Elektryczne wspomaganie układu kierowniczego' as standard for Essential, Expression and Extreme; this corroborates the existing 2025-12-17 source-dated observations for those grades. No duplicate or second observation was added. Journey is not a grade column in this cennik.",
+        "emergency_brake_assist": "AFU/EBA and 'wspomaganie nagłego hamowania' are not stated on cennik page 4; use the retained current configurator PDF page-4 evidence for this missing safety feature.",
+        "multimedia_usb": "Media Control lists 1 USB socket, Media Display 1 USB socket, Media Nav 2 USB sockets; these are multimedia-system counts, not confirmed total vehicle USB-port counts.",
+        "smartphone_replication": "The cennik states smartphone screen replication via USB only; it does not state wireless/Wi-Fi replication."
+      },
+      "disposition": {
+        "usb_ports_count": "deferred: the canonical attribute describes total vehicle USB charging/data ports; cennik page 4 counts multimedia-system sockets and rear USB-C availability is tracked separately. Do not conflate.",
+        "wireless_smartphone_replication": "deferred: current cennik says USB-only, while the older brochure says USB and Wi-Fi. Preserve the conflict; do not import wireless capability."
+      }
+    }
   },
   "existing_evidence_reused": [
     "data/reporting/verified_pdf_candidate_ledger_review.md",
@@ -83,19 +107,32 @@
     "data/reporting/jogger_technical_page19_reviewed_fact_reconciliation.json",
     "data/reporting/jogger_equipment_page20_current_main_reconciliation_20261102.json",
     "data/reporting/jogger_equipment_page21_current_main_reconciliation_20261104.json",
-    "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json"
+    "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json",
+    "data/source_intake/jogger_my26_20261102_page_operation_receipt.json",
+    "data/source_intake/jogger_my26_20261102_capture.json",
+    "project/packages/jogger-my26-20261102-source-capture.md",
+    "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json",
+    "data/reporting/dacia_configurator_pdf_completion_import_20260809.json",
+    "data/reporting/dacia_configurator_pdf_canonical_import_20260809.json",
+    "data/reporting/configurator_pdf_unhandled_technical_label_residual_audit_20261014.json",
+    "data/reporting/configurator_pdf_source_stated_technical_field_deferral_reconciliation_20261013.json",
+    "GitHub Actions workflow run 44948446147 artifact 14725010364 (recovered page-text/new-04.txt)"
   ],
   "master_snapshot": {
     "jogger_configurations": 22,
-    "availability_rows": 2070,
-    "availability_attribute_groups": 67,
+    "availability_rows": 2092,
+    "availability_attribute_groups": 68,
     "configuration_value_rows": 2674,
     "configuration_value_attribute_groups": 93
   },
   "outcome": {
-    "new_master_records": 22,
+    "new_master_records": 45,
     "duplicate_imports_avoided": 1,
-    "extraction_or_rendering_repeated": false
+    "extraction_or_rendering_repeated": false,
+    "new_configuration_values": 22,
+    "new_availability_records": 22,
+    "new_attributes": 1,
+    "new_attribute_aliases": 3
   },
   "remaining_work": [
     "Complete fact-by-fact reconciliation of the remaining equipment lines on pages 14-17 against current Jogger configuration evidence and canonical attributes; record matched, duplicate, non-import or genuine-gap decisions.",
@@ -105,18 +142,78 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "jogger_brochure_residual_reconciliation_20261218_001",
-    "generated_at": "2026-12-18T14:15:00+01:00",
+    "generated_at": "2026-12-18T14:21:33.601Z",
     "reviewed_on": "2026-12-18",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
-    "base_commit_sha": "46ddb0e18c63042f0e24369ea2003b70df8b97d8",
+    "base_commit_sha": "6dee85bfb9fba31c39cf5123cbe1649a54ebb14d",
     "input_files": [
+      {
+        "path": "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json",
+        "git_blob_sha": "1b858cb654616c54d530f9663f40664ae284934d",
+        "sha256": "511fb733a3e5b200426372319be44c45111d9704de40a0b9dcbdd3217a387806"
+      },
       {
         "path": "data/reporting/official_dacia_pdf_candidate_ledger.json",
         "git_blob_sha": "5214f1323e2d3be2a2acde949145e13b9b8bb552",
         "sha256": "d87a656dbc8af9ba1b37fe85184d9463c631660659a7efcdc4dbf6753b452249"
+      },
+      {
+        "path": "data/master/sources.csv",
+        "git_blob_sha": "e0c5eb7bd2df5334c3cb25f8a0d2b55c4f298ea3",
+        "sha256": "b8485111d07c5fab419fc4e3528383f19c1d115c2587bb09d6611b448b3d9024"
+      },
+      {
+        "path": "data/master/source_configurations.csv",
+        "git_blob_sha": "fea092ac568c4adf2a4c1c0f2488d9651265195f",
+        "sha256": "98ca7a5dd1547672868de615d20044fd38e7f9030e62869ca68913bbb17f3081"
+      },
+      {
+        "path": "data/master/configurations.csv",
+        "git_blob_sha": "7d3831694be0de775db21a9fe3f3a88826cf1d26",
+        "sha256": "7075724773cbbb284bc1a071a0e51c2fa92b094a9c60a2e39535fa5f9c08afb3"
+      },
+      {
+        "path": "data/master/attributes.csv",
+        "git_blob_sha": "c93c9bf3571f01474069902c1f88c54eddadc28e",
+        "sha256": "6c84af0967fbe158a87570ffb9d1a58a0409a87b07377534b50171de6b0da412"
+      },
+      {
+        "path": "data/master/attribute_aliases.csv",
+        "git_blob_sha": "145dcd24a526516fbbabfee734e31796c3abcefc",
+        "sha256": "f68008e516a07c725d2e1416d82828c8e768d220ed02af969f968f680c8dc587"
+      },
+      {
+        "path": "data/master/configuration_attribute_availability.csv",
+        "git_blob_sha": "2b676ec485f5b2fa1c57015e2aca043a8f035c22",
+        "sha256": "c93e6beeb8a91ba69a2fc3e6975f90999c0cf2b50b05baa6a26ca1c241dfd50b"
+      },
+      {
+        "path": "data/master/configuration_attribute_values.csv",
+        "git_blob_sha": "bd2d5376fa7117a4772b23652c4c934504a6939f",
+        "sha256": "a5af6eb62dc76b99ecaefc735c1a856fca5491c704bffaaf1fd4f991c510f342"
+      },
+      {
+        "path": "data/source_intake/jogger_my26_20261102_page_operation_receipt.json",
+        "git_blob_sha": "4bcdf072cca118408835e128e1f3333be93137a9",
+        "sha256": "8621c0e5122727fa6859a1f49a61ca791192b0e0bb1866e21c0f6e677331af0e"
+      },
+      {
+        "path": "data/source_intake/jogger_my26_20261102_capture.json",
+        "git_blob_sha": "9a1094c192f275180fa1060e7a77423cbc4fb0d4",
+        "sha256": "bfa430aae78f160eb6d48229d653ee97c287247aba29e72d6d2203fc7849ddbc"
+      },
+      {
+        "path": "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
+        "git_blob_sha": "105e57f65ed0bcdbd29a7441c5e143e5b08f314a",
+        "sha256": "670a79d2c2e70840217be47d334499aae7604eebb7c6c81be7a11a60003005c3"
+      },
+      {
+        "path": "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json",
+        "git_blob_sha": "01b4bb68a1b3c1d7627a094190f3a30d9678b725",
+        "sha256": "aa55bc6f0ce09723fdf67439c03e0e6ce70bf96667941051af68ffc9e7eb5794"
       }
     ],
-    "scope": "Jogger brochure residual reconciliation checkpoint",
+    "scope": "Jogger brochure and configurator residual reconciliation checkpoint",
     "status": "needs_review"
   },
   "import_artifacts": {
@@ -126,7 +223,15 @@
     "master_file": "data/master/configuration_attribute_values.csv",
     "id_range": "9075-9096",
     "attribute_code": "steering_type",
-    "configurations": 22
+    "configurations": 22,
+    "emergency_brake_assist_spec": "data/imports/configuration_attribute_availability/jogger-emergency-brake-assist-20260809.json",
+    "emergency_brake_assist_importer": "tools/import_jogger_emergency_brake_assist_20260809.py",
+    "emergency_brake_assist_regression_test": "tests/test_jogger_emergency_brake_assist_20260809.py",
+    "emergency_brake_assist_master_attribute": "data/master/attributes.csv#426",
+    "emergency_brake_assist_aliases": "data/master/attribute_aliases.csv#afu,eba,brake_assist",
+    "emergency_brake_assist_availability_master": "data/master/configuration_attribute_availability.csv",
+    "emergency_brake_assist_availability_id_range": "11099-11120",
+    "emergency_brake_assist_configurations": 22
   },
   "findings": [
     {
@@ -140,6 +245,42 @@
         "data/master/configuration_attribute_values.csv#9075-9096"
       ],
       "last_verified_at": "2026-12-18T14:24:00+01:00"
+    },
+    {
+      "finding_id": "jogger_20260809_emergency_brake_assist_afu_eba",
+      "status": "resolved",
+      "detail": "All 22 retained Jogger configurator PDFs explicitly state 'wspomaganie nagłego hamowania (AFU)' on page 4 and separately list AEBS07. Added the canonical boolean attribute emergency_brake_assist (attribute ID 426), three read-legacy-only aliases (afu, eba, brake_assist), and 22 standard availability observations (IDs 11099-11120) dated 2026-08-09. The existing automatic_emergency_braking attribute and its 22 standard observations remain separate and unchanged.",
+      "evidence_refs": [
+        "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json",
+        "data/imports/configuration_attribute_availability/jogger-emergency-brake-assist-20260809.json",
+        "data/master/attributes.csv#426",
+        "data/master/attribute_aliases.csv#afu,eba,brake_assist",
+        "data/master/configuration_attribute_availability.csv#11099-11120"
+      ],
+      "last_verified_at": "2026-12-18T14:21:33.603Z"
+    },
+    {
+      "finding_id": "jogger_current_cennik_page4_recovered_crosscheck",
+      "status": "resolved",
+      "detail": "Recovered the already-generated page-4 text from workflow run 44948446147 / artifact 14725010364; no PDF extraction or rendering was repeated. The 2026-11-02 cennik corroborates electric power steering for Essential, Expression and Extreme, but contains no AFU/EBA statement. It also states USB-only screen replication, which conflicts with the older brochure's Wi-Fi wording; this is retained as a deferral.",
+      "evidence_refs": [
+        "data/source_intake/jogger_my26_20261102_page_operation_receipt.json#page4",
+        "data/source_intake/jogger_my26_20261102_capture.json",
+        "project/packages/jogger-my26-20261102-source-capture.md",
+        "GitHub Actions workflow run 44948446147 artifact 14725010364"
+      ],
+      "last_verified_at": "2026-12-18T14:21:33.603Z"
+    },
+    {
+      "finding_id": "jogger_multimedia_usb_count_and_wireless_replication_semantics",
+      "status": "needs_review",
+      "detail": "Do not import usb_ports_count from the cennik's multimedia-system USB socket counts (1 for Media Control, 1 for Media Display, 2 for Media Nav): the canonical usb_ports_count describes total vehicle ports and rear USB-C availability is represented separately. Do not import wireless_smartphone_replication: the current cennik states USB-only screen replication, while the older brochure states USB and Wi-Fi. Reuse existing speaker_count and infotainment_screen_size observations; do not repeat them.",
+      "evidence_refs": [
+        "data/source_intake/jogger_my26_20261102_page_operation_receipt.json#page4",
+        "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json#current_cennik_priority.page4_crosscheck",
+        "data/master/attributes.csv#usb_ports_count,wireless_smartphone_replication,speaker_count,infotainment_screen_size"
+      ],
+      "last_verified_at": "2026-12-18T14:21:33.603Z"
     }
   ],
   "dependent_specs_updated": [
