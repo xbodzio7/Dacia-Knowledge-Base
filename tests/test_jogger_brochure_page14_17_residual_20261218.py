@@ -7,9 +7,9 @@ class JoggerBrochureResidualBulkImportTests(unittest.TestCase):
     def test_exact_availability_and_technical_scope(self)->None:
         spec=importer.load_spec(); importer.verify_source(); importer.verify_references(spec)
         availability=importer.expected_availability(spec); values=importer.expected_values(spec)
-        self.assertEqual(len(availability),44); self.assertEqual(len(values),11)
+        self.assertEqual(len(availability),66); self.assertEqual(len(values),11)
         self.assertEqual(dict(Counter((r["attribute_code"],r["availability_status"]) for r in availability)),{
-            ("cargo_cover","standard"):11,("cargo_cover","optional"):3,("cargo_cover","not_available"):1,("cargo_cover","unknown"):7,("front_12v_socket","standard"):22})
+            ("cargo_cover","standard"):11,("cargo_cover","optional"):3,("cargo_cover","not_available"):1,("cargo_cover","unknown"):7,("front_12v_socket","standard"):22,("spare_wheel_type","optional"):22})
         self.assertEqual({r["configuration_code"] for r in values},set(spec["technical_values"][0]["configurations"]))
         importer.verify_package(spec)
 
