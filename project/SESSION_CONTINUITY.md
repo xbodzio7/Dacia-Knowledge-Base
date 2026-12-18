@@ -2552,3 +2552,14 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - This is a standing owner instruction and must be applied automatically on every continuation. Do not ask the owner to restate or reconfirm it.
 - Current data continuation remains Jogger brochure source src_pl_jogger_brochure_20251217. Reuse the 817-candidate ledger and existing page reviews/imports. The next residual task is the fact-by-fact equipment crosswalk on pages 14–17; page 18 accessories remain deferred, and pages 1–13 and 19–23 must not be repeated.
 - The current wireless_charging candidate is a bounded sub-scope: 14 exact standard configurations (Extreme/Journey) and 8 configurations unresolved (Essential/Expression). Existing Jogger availability rows contain no wireless_charging observations. Do not record omission as not_available; resolve whether the unknown state should be explicitly represented under the current reporting contract before import.
+
+
+## 2026-12-18 — Jogger wireless charging bulk import checkpoint
+
+- Reused the retained official brochure candidate ledger; no PDF rendering or re-extraction.
+- Confirmed two Jogger brochure candidate anchors: page 16 (Extreme) and page 17 (Journey). Wireless charging is explicitly standard for all 8 Extreme and 6 Journey configurations.
+- Reviewed the grade equipment lists on pages 14–15. Wireless charging is not stated for 2 Essential and 6 Expression configurations; recorded these as `unknown`, never `not_available`.
+- Imported 22 canonical availability observations in one batch: 14 `standard`, 8 `unknown`, IDs 11099–11120, source `src_pl_jogger_brochure_20251217`, observation date 2025-12-17. No existing Jogger wireless-charging rows or duplicate observation identities were present.
+- Canonical baseline: 2,120 tests (two new regression tests), 24,356 master rows, 9,087 configuration values, 11,120 availability records.
+- Four current and four historical Jogger completeness scopes now include canonical `wireless_charging`; four current reporting tests have updated denominators, coverage and comparison expectations.
+- Remaining work: continue the residual equipment-line crosswalk on pages 14–17; do not repeat the wireless charging review, previous steering_type/usb_ports_count imports, page 18 accessory exclusions, or closed pages.
