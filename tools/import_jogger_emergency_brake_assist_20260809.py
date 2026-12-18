@@ -278,7 +278,12 @@ def verify_package(spec: Mapping[str, Any], expected: Sequence[Mapping[str, str]
         if row["attribute_code"] == AUTO_BRAKING_CODE
         and row["configuration_code"] in {item["configuration_code"] for item in spec["source_documents"]}
     ]
-    ensure(len(auto_rows) == 22 and all(row["availability_status"] == "standard" for row in auto_rows), "existing AEBS07 automatic-emergency-braking coverage must remain distinct and intact")
+    auto_by_config = {row["configuration_code"]: row for row in auto_rows}
+    ensure(len(auto_by_config) == 22, "existing AEBS07 automatic-emergency-braking coverage must remain distinct and intact")
+    for item in spec["source_documents"]:
+        auto = auto_by_config.get(item["configuration_code"])
+        ensure(auto is not None and auto["availability_status"] == "standard", f"AEBS07 standard availability missing: {item['configuration_code']}")
+        ensure(auto["source_code"] == item["source_code"] and auto["observation_date"] == SOURCE_DATE, f"AEBS07 source provenance differs: {item['configuration_code']}")
 
 
 def main() -> int:
