@@ -2520,3 +2520,5 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - Page 18 accessory facts are deliberately not projected into vehicle configurations: 310 L Cargo Box is accessory capacity; 1,200 kg is not universal (Hybrid 155 has 1,000 kg current source-linked observations); 80 kg vertical load is hitch-accessory-specific with no exact configuration applicability. No import.
 - Pages 1–12 and 23 are closed as non-import except the repeated 1819 dm³ cargo fact, already covered by the existing import. No PDF extraction/rendering repeated.
 - No new master records in this checkpoint; one duplicate import avoided.
+
+- PR #1146 first validation identified two contract issues in the checkpoint PR: the new partial report needed embedded `report_metadata`, and adding report_id/report_path to next_package changed its identity without a new package selection. Corrected the report provenance metadata and kept the checkpoint linked through `selection_evidence.reviewed_evidence_paths` instead, preserving the existing Jogger package identity. The 3.13/3.14 failures were the same project-state transition guard, not Python compatibility failures.
