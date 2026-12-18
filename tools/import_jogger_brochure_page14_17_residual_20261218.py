@@ -43,13 +43,13 @@ def load_spec()->dict[str,Any]:
     ensure(s.get("version")==1 and s.get("kind")=="jogger_page14_17_residual_master_import","spec identity differs")
     ensure(s.get("source_code")==SOURCE_CODE and s.get("source_sha256")==SOURCE_SHA,"source identity differs")
     ensure(s.get("observation_date")=="2025-12-17" and s.get("reviewed_on")=="2026-12-18","spec dates differ")
-    ensure(len(s.get("availability",[]))==3 and len(s.get("technical_values",[]))==1,"expected two availability attributes and one technical attribute")
-    expected={"cargo_cover":22,"front_12v_socket":22,"spare_wheel_type":22}
+    ensure(len(s.get("availability",[]))==5 and len(s.get("technical_values",[]))==1,"expected two availability attributes and one technical attribute")
+    expected={"cargo_cover":22,"front_12v_socket":22,"spare_wheel_type":22,"roof_rails":22,"modular_roof_rails":22}
     for item in s["availability"]:
         ensure(len(item["configurations"])==expected.get(item["attribute_code"]),f'wrong scope for {item["attribute_code"]}')
     t=s["technical_values"][0]
     ensure(t["attribute_code"]=="third_row_folding" and len(t["configurations"])==11 and len(t["not_applicable_configurations"])==11,"third-row scope differs")
-    ensure(len(s.get("evidence_candidates",[]))==9,"source evidence anchors missing")
+    ensure(len(s.get("evidence_candidates",[]))==11,"source evidence anchors missing")
     return s
 def verify_source()->None:
     source={r["code"]:r for r in read_rows(MASTER/"sources.csv")}.get(SOURCE_CODE)
@@ -59,7 +59,7 @@ def verify_source()->None:
     ensure(SOURCE_PATH.is_file() and sha256(SOURCE_PATH)==SOURCE_SHA,"archived brochure SHA differs")
 def verify_references(s: Mapping[str,Any])->None:
     attrs={r["code"]:r for r in read_rows(MASTER/"attributes.csv")}
-    for code,kind in (("cargo_cover","boolean"),("front_12v_socket","boolean"),("spare_wheel_type","string"),("third_row_folding","string")):
+    for code,kind in (("cargo_cover","boolean"),("front_12v_socket","boolean"),("spare_wheel_type","string"),("roof_rails","boolean"),("modular_roof_rails","boolean"),("third_row_folding","string")):
         ensure(code in attrs and attrs[code].get("status")=="active" and attrs[code].get("data_type")==kind,f"active canonical attribute missing or wrong type: {code}")
     ensure(attrs["front_12v_socket"].get("category")=="Electric System","front 12 V socket must remain separate from boot socket")
     configs={r["code"]:r for r in read_rows(MASTER/"configurations.csv")}
@@ -80,6 +80,10 @@ def expected_availability(s: Mapping[str,Any])->list[dict[str,str]]:
             code=item["code"]; status=item["status"]; page=int(item["page"]); grade=code.split("_")[1]
             if attr=="front_12v_socket":
                 note="Official Dacia Jogger brochure, printed page 14, Essential equipment list: one 12 V socket is stated at the front; the Essential base equipment is inherited by Expression (page 15), Extreme (page 16) and Journey (page 17). This is distinct from a luggage-compartment 12 V socket."
+            elif attr=="roof_rails":
+                note="Official Dacia Jogger brochure, printed page 14, Essential equipment list: roof rails are standard; inherited by Expression, Extreme and Journey."
+            elif attr=="modular_roof_rails":
+                note=("Official Dacia Jogger brochure, printed page 15, Expression equipment list: modular roof rails are standard; inherited by Extreme and Journey." if status=="standard" else "Official Dacia Jogger brochure, printed page 14, Essential equipment list names roof rails but does not state that they are modular; status remains unknown for the distinct modular_roof_rails attribute.")
             elif attr=="spare_wheel_type":
                 note=f"Official Dacia Jogger brochure, printed page {page}, optional equipment list: spare wheel and jack are offered; the footnote states that the spare wheel replaces the tyre repair kit. Exact spare-wheel type is not stated, so no type value is inferred."
             elif status=="standard":
@@ -92,10 +96,10 @@ def expected_availability(s: Mapping[str,Any])->list[dict[str,str]]:
                 note=f"Official Dacia Jogger brochure, printed page {page}, {grade} seven-seat equipment list: cargo-cover availability is not stated; no unavailable state is inferred, so status remains unknown pending explicit evidence."
             start=int(group["id_start"])
             out.append({"id":str(start+offset),"code":f"{code}_{attr}_20251217","configuration_code":code,"attribute_code":attr,"availability_status":status,"observation_date":s["observation_date"],"source_code":SOURCE_CODE,"notes":note})
-    ensure(len(out)==66,"expected 66 availability rows")
+    ensure(len(out)==110,"expected 110 availability rows")
     counts=Counter((r["attribute_code"],r["availability_status"]) for r in out)
-    ensure(counts==Counter({("cargo_cover","standard"):11,("cargo_cover","optional"):3,("cargo_cover","not_available"):1,("cargo_cover","unknown"):7,("front_12v_socket","standard"):22,("spare_wheel_type","optional"):22}),f"availability distribution differs: {counts}")
-    ensure([int(r["id"]) for r in out]==list(range(11121,11187)),"availability IDs differ")
+    ensure(counts==Counter({("cargo_cover","standard"):11,("cargo_cover","optional"):3,("cargo_cover","not_available"):1,("cargo_cover","unknown"):7,("front_12v_socket","standard"):22,("spare_wheel_type","optional"):22,("roof_rails","standard"):22,("modular_roof_rails","standard"):20,("modular_roof_rails","unknown"):2}),f"availability distribution differs: {counts}")
+    ensure([int(r["id"]) for r in out]==list(range(11121,11231)),"availability IDs differ")
     return out
 def expected_values(s: Mapping[str,Any])->list[dict[str,str]]:
     t=s["technical_values"][0]; out=[]
@@ -130,14 +134,14 @@ def apply(s: Mapping[str,Any])->None:
 def verify_package(s: Mapping[str,Any])->None:
     av_missing,av_existing=plan(AVAIL,AVAIL_FIELDS,expected_availability(s))
     val_missing,val_existing=plan(VALUES,VALUE_FIELDS,expected_values(s))
-    ensure(not av_missing and len(av_existing)==66,"66 availability observations not fully present")
+    ensure(not av_missing and len(av_existing)==110,"110 availability observations not fully present")
     ensure(not val_missing and len(val_existing)==11,"11 third-row technical values not fully present")
 def main()->int:
     parser=argparse.ArgumentParser(); group=parser.add_mutually_exclusive_group(required=True); group.add_argument("--apply",action="store_true"); group.add_argument("--check",action="store_true"); args=parser.parse_args()
     try:
         s=load_spec(); verify_source(); verify_references(s)
         if args.apply: apply(s)
-        verify_package(s); print("Jogger pages 14–17 residual import: PASS (66 availability + 11 technical rows)"); return 0
+        verify_package(s); print("Jogger pages 14–17 residual import: PASS (110 availability + 11 technical rows)"); return 0
     except (ContractError,OSError,ValueError) as exc:
         print(f"ERROR: {exc}",file=sys.stderr); return 1
 if __name__=="__main__": raise SystemExit(main())
