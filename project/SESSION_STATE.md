@@ -52,7 +52,7 @@ The Project Owner explicitly requires completion of all portfolio-wide, historic
 
 The Bigster MY26 Polish price-list binary effective 2026-11-02 is now archived in `main` through PR #825. The source PDF was downloaded from the official Dacia/Renault Group CDN by the post-merge GitHub Actions workflow and passed exact identity checks:
 
-- SHA-256: `592f28852120b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b`
+- SHA-256: `592f28852122b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b`
 - Size: 1,995,398 bytes; PDF page count: 8.
 - First-page markers include model year 2026, effective date 02.11.2026 and all 13 catalogue-price cells.
 - Manifest: `data/source_intake/bigster_my26_20261102_capture.json`.
@@ -154,15 +154,15 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 <!-- dkb:documentation-baseline:session:start -->
 - 2118 testów automatycznych zakończonych powodzeniem,
 - 49 pliki CSV w `data/master`,
-- 24356 rekordów danych,
+- 24412 rekordów danych,
 - 51 relacje między tabelami,
 - 27 reguł statusów,
 - walidator repozytorium w wersji 0.10,
-- 9087 obserwacji w `configuration_attribute_values.csv`,
+- 9098 obserwacji w `configuration_attribute_values.csv`,
 - 263 wersjonowanych specyfikacji w `data/imports/configuration_values`,
 - 472 obserwacji w `configuration_attribute_value_ranges.csv`,
 - 28 wersjonowanych specyfikacji w `data/imports/configuration_value_ranges`,
-- 11120 rekordów w `configuration_attribute_availability.csv`,
+- 11164 rekordów w `configuration_attribute_availability.csv`,
 - 8907 rekordów `standard`, 713 `optional`, 1396 `not_available`, 82 `package` i 0 `unknown`,
 - 418 kanonicznych atrybutów w 30 kategoriach,
 - baza SQLite obejmująca 49 tabele i 24334 rekordów,
@@ -451,7 +451,7 @@ PR #832 was merged into `main` with squash commit `d48a22262d5127108bd139474a890
 
 The importer verifies the archived PDF SHA-256, exact configuration/grade scope, uniqueness and master/specification consistency. The six mandatory exact-head CI checks passed on PR head `01788e61bd104232e77001af901f938712ac00bc`; source-fidelity review also passed. No independent approval was available or required under D-026. PR #832 is closed and merged.
 
-Post-merge master baseline: 48 CSV files, 22,791 master rows, 8,492 configuration values, 189 configuration import specifications, 451 value ranges, 25 range import specifications, 10,399 availability records, 418 attributes and 30 attribute categories; test baseline 1,988. The canonical state and generated summary are synchronized in the follow-up state-closure package.
+Post-merge master baseline: 48 CSV files, 22,791 master rows, 8,492 configuration values, 189 configuration import specifications, 451 value ranges, 25 range import specifications, 10,399 availability records, 419 attributes and 30 attribute categories; test baseline 1,988. The canonical state and generated summary are synchronized in the follow-up state-closure package.
 
 Next: audit current registered Polish MY26 price lists against master price and commercial mappings, keeping the owner's cennik-first priority. Brochures remain deferred; do not use configurator inference to fill price-list gaps.
 
