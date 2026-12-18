@@ -41,7 +41,7 @@ class JoggerTce110ManualReportingScopeTests(unittest.TestCase):
 
     def test_completeness_is_exact_and_gap_free(self) -> None:
         self.assertEqual(self.completeness["technical"], {"applicable": 303, "coverage_percent": "100.00", "denominator": 306, "missing": 0, "not_applicable": 3, "present": 303})
-        self.assertEqual(self.completeness["equipment"], {"applicable": 336, "coverage_percent": "100.00", "denominator": 336, "missing": 0, "not_applicable": 0, "not_available": 42, "optional": 24, "recorded": 336, "standard": 268, "unknown": 2})
+        self.assertEqual(self.completeness["equipment"], {"applicable": 336, "coverage_percent": "100.00", "denominator": 336, "missing": 0, "not_applicable": 0, "not_available": 42, "optional": 25, "recorded": 336, "standard": 265, "unknown": 4})
         self.assertEqual(self.completeness["gaps"], {"equipment": [], "technical": []})
 
     def test_source_coverage_is_complete_for_technical_equipment_and_prices(self) -> None:
@@ -49,7 +49,7 @@ class JoggerTce110ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.coverage["areas"], {"covered": 24, "denominator": 24, "missing": 0, "partial": 0, "source_missing": 0})
         self.assertEqual(self.coverage["sections"], {"covered": 204, "denominator": 204, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0})
         self.assertEqual(self.coverage["records"]["technical"]["present"], 297)
-        self.assertEqual(self.coverage["records"]["equipment"]["present"], 330)
+        self.assertEqual(self.coverage["records"]["equipment"]["present"], 336)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 6)
         self.assertEqual(self.coverage["gaps"], [])
 
@@ -62,7 +62,7 @@ class JoggerTce110ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual({pair["summary"]["prices"]["not_comparable"] for pair in pairs}, {0})
 
     def test_comparison_summary_is_stable(self) -> None:
-        self.assertEqual(self.comparison["summary"], {"prices": {"comparisons": 15, "equal": 0, "different": 15, "not_comparable": 0}, "technical": {"comparisons": 870, "equal": 690, "different": 81, "not_comparable": 99}, "equipment": {"comparisons": 840, "equal": 692, "different": 148, "not_comparable": 0}, "total_differences": 244})
+        self.assertEqual(self.comparison["summary"], {"prices": {"comparisons": 15, "equal": 0, "different": 15, "not_comparable": 0}, "technical": {"comparisons": 870, "equal": 690, "different": 81, "not_comparable": 99}, "equipment": {"comparisons": 840, "equal": 681, "different": 159, "not_comparable": 0}, "total_differences": 255})
 
     def test_all_seventy_five_range_comparisons_preserve_interval_semantics(self) -> None:
         ranged = [item for pair in self.comparison["pairs"] for item in pair["technical"] if "minimum_value" in item["left"] or "minimum_value" in item["right"]]
