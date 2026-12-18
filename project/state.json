@@ -15,15 +15,15 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2118,
+    "tests": 2120,
     "csv_files": 49,
-    "rows": 24312,
+    "rows": 24338,
     "configuration_values": 9065,
     "configuration_import_specs": 263,
     "configuration_value_ranges": 472,
     "configuration_range_import_specs": 28,
-    "availability_records": 11098,
-    "attributes": 418,
+    "availability_records": 11120,
+    "attributes": 419,
     "attribute_categories": 30
   },
   "current_package": {
@@ -120,7 +120,15 @@
         "tools/review_brochure_chassis_modeling_closure_20260726.py",
         "tests/test_brochure_chassis_modeling_closure_review.py",
         "tests/test_verified_pdf_candidate_coverage_reconciliation.py",
-        "project/packages/CHANGE_IMPACT_MATRIX_jogger_brochure_residual_reconciliation_20261218_001.md"
+        "project/packages/CHANGE_IMPACT_MATRIX_jogger_brochure_residual_reconciliation_20261218_001.md",
+        "data/imports/configuration_attribute_availability/jogger-emergency-brake-assist-20260809.json",
+        "tools/import_jogger_emergency_brake_assist_20260809.py",
+        "tests/test_jogger_emergency_brake_assist_20260809.py",
+        "data/master/attribute_aliases.csv",
+        "data/source_intake/jogger_my26_20261102_page_operation_receipt.json",
+        "data/source_intake/jogger_my26_20261102_capture.json",
+        "project/packages/jogger-my26-20261102-source-capture.md",
+        "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json"
       ],
       "excluded_scope": "Reuse all page 19-21 existing reviews, reports, receipts and imports. Do not rerender, re-extract or re-review those pages.",
       "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values.",
@@ -151,7 +159,10 @@
         "Updated all four Jogger historical completeness specifications to include the new steering_type slot; this prevents false out-of-spec failures in the existing model reporting workflows.",
         "Synchronized all four current and four historical Jogger completeness scopes with the new steering_type observations, and updated their regression expectations.",
         "Refreshed verified repository baseline and generated documentation to 2,118 tests, 24,312 master rows and 9,065 configuration values.",
-        "Preserved historical 2026-07 brochure review boundaries by excluding the new IDs 9075-9096 from those dated verifiers; synchronized live Jogger source-coverage section counts."
+        "Preserved historical 2026-07 brochure review boundaries by excluding the new IDs 9075-9096 from those dated verifiers; synchronized live Jogger source-coverage section counts.",
+        "Recovered the existing 2026-11-02 Jogger cennik page-4 text from workflow artifact #14725010364; documented steering corroboration, absence of AFU/EBA, USB-count semantics and the USB-only screen-mirroring conflict without repeating extraction.",
+        "Added canonical emergency_brake_assist attribute ID 426, read-legacy-only aliases AFU/EBA/brake_assist, and 22 standard availability observations IDs 11099-11120 from the retained current Jogger configurator PDF page-4 evidence.",
+        "Preserved the distinction between AFU emergency brake assist and AEBS07 automatic emergency braking; existing automatic_emergency_braking observations remain unchanged."
       ],
       "outstanding_steps": [
         "Complete fact-by-fact reconciliation of pages 14-17 against current Jogger configuration evidence and canonical attributes.",
@@ -160,7 +171,8 @@
         "Publish final report/receipts and update project state."
       ],
       "next_action": "Continue the row-level equipment crosswalk for the remaining items on pages 14-17; reuse current cennik and configuration evidence and do not repeat extraction."
-    }
+    },
+    "next_action": "Continue the row-level crosswalk for the remaining Jogger brochure pages 14-17 using the current cennik and retained configurator ledger; preserve the USB-count and wireless-replication deferrals until semantics and source conflicts are resolved."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
