@@ -796,3 +796,23 @@ GitHub remains the canonical publication and review surface. Codex work is not c
 - Reuse committed source files, page extractions, evidence reports, and validated artifacts. Do not reprocess PDF pages or repeat source review when a reusable output already exists; verify its provenance and freshness first.
 - Keep source preparation read-only and separate from write-back. Import only allowlisted, source-verified outputs after exact PR, base, artifact, checksum, and validation checks pass.
 - Update canonical state and session continuity documentation in the same change package as applicable.
+
+
+## 26. Standing Project Owner instruction — bulk data completion first (2026-12-18)
+
+The Project Owner has explicitly directed the AI to use the most effective, bulk-oriented method for missing-data completion without requiring repeated reminders. This is a standing operating instruction, not a suggestion to revisit at each session.
+
+For every continuation and every data-completion package, the AI shall:
+
+1. Make actual canonical master-data growth the primary objective. Analysis, candidate counts, reports, documentation and tests are supporting work, not substitutes for valid master records.
+2. Process the largest coherent batch supported by one source edition, model family, exact configuration scope and compatible evidence rules. Group multiple attributes and configurations into one logical package; do not create one-row or one-page PRs.
+3. Reconcile all retained candidates in the selected batch against current master data and existing imports in one pass. Classify each candidate as already present, importable, unresolved, explicitly excluded or out of scope.
+4. Import every source-verified missing fact in the same package in which it is established. Do not stop after producing a report when an approved, unambiguous import can be completed.
+5. Keep unresolved facts out of factual master states. Use unknown only when the data contract explicitly represents a reviewed but unresolved state; never use it to imply unavailable or to fill an omission mechanically.
+6. Prefer an import-bearing package. A report-only package is an exception and must state why no safe master-data rows can be added, with exact candidate counts by disposition.
+7. Run focused checks during development, batch deterministic repairs, and run the complete six-check PR gate once on the final exact head. Do not repeat successful checks after unrelated edits.
+8. Preserve all reusable outputs and resume from the exact residual subset. Reopen completed work only when source identity, configuration scope, master state, contract or user requirement has materially changed.
+9. Report actual new master rows separately from candidates reviewed, duplicates removed, unresolved items and documentation/CI work. Track rolling 24-hour master-row growth.
+10. Continue autonomously within the already approved model/source/package scope. Ask the Project Owner only for a genuine evidence, domain, permission or irreversible-action decision; do not ask for routine confirmation of the standing bulk-import method.
+
+This standing instruction supersedes any earlier default that treated a generic continuation as insufficient authorization for source-verified bulk imports within the current approved project scope. It does not authorize guessed values, unsupported configuration projection, changes to main protection, bypassing required checks, or work outside the approved scope.
