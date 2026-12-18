@@ -27,30 +27,6 @@
     "attribute_categories": 30
   },
   "current_package": {
-    "package_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
-    "kind": "source_brochure_assimilation",
-    "name": "Sandero Brochure Remaining Rendered-Page Inventory and Source-to-Master Closure",
-    "status": "complete",
-    "goal": "Complete remaining rendered-page evidence and source-to-master classification for the archived 21-page Sandero hatchback brochure; reuse every valid existing page artifact and review only pages lacking valid evidence, without repeating the 12 completed imports.",
-    "source_paths": [
-      "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf"
-    ],
-    "source_code": "src_pl_sandero_brochure_20260202",
-    "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
-    "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
-    "page_count": 21,
-    "report_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
-    "report_path": "data/reporting/sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001.json",
-    "completion": {
-      "completed_on": "2026-12-15",
-      "report_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
-      "report_path": "data/reporting/sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001.json",
-      "pull_request": 1103,
-      "package_commit_sha": "862cc212c9ea592a77e0cd9ff8d99818d0175ee0",
-      "result": "All 21 physical pages have documented visual-review coverage; pages 1-15 and 20-21 use independently verified retained render receipts, pages 16-19 reuse historical visual-review evidence, and pages 8-10 have explicit source-to-master reconciliation. No new master-data mutation or duplicate import. Named source-context and attribute-contract deferrals remain explicit."
-    }
-  },
-  "next_package": {
     "package_id": "duster_mini_brochure_residual_source_wide_inventory_20261215_001",
     "kind": "source_brochure_assimilation",
     "name": "Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation",
@@ -128,13 +104,79 @@
         "Reconciled page 18's 49 Extreme equipment candidates: all 75 exact Extreme stock equipment observations already exist, and the nine speaker_count observations were closed in PR #1137 (IDs 9066-9074); no new rows required."
       ],
       "outstanding_steps": [],
-      "next_action": "Duster Mini residual source-wide review is complete. Select and activate the next source package; Jogger 2025-12-17 is the next brochure candidate, reusing all existing page 19-21 evidence and imports.",
+      "next_action": "Completed; retain all receipts and reports. Do not dispatch another render or repeat page review.",
       "review_report_path": "data/reporting/duster_mini_residual_visual_page_review_20261217_001.json"
     },
     "completion": {
       "completed_on": "2026-12-17",
       "report_path": "data/reporting/duster_mini_residual_visual_page_review_20261217_001.json",
-      "result": "All 460 residual candidates across 18 pages have durable dispositions. No duplicate master rows were added by the visual reconciliation; prior pages 15-17 and 20-23 were reused. The nine source-backed speaker_count observations were imported separately in PR #1137 (IDs 9066-9074)."
+      "result": "All 460 residual candidates across 18 pages have durable dispositions. Page 12 ADAS and page 18 Extreme equipment reconcile to existing exact master evidence; no duplicate rows added. Prior pages 15-17 and 20-23 reused. Nine speaker_count observations were imported separately in PR #1137 (IDs 9066-9074)."
+    }
+  },
+  "next_package": {
+    "package_id": "jogger_brochure_20251217_source_wide_residual_inventory_20261218_001",
+    "kind": "source_brochure_assimilation",
+    "name": "Jogger 2025-12-17 Brochure Residual Source-Wide Inventory and Reconciliation",
+    "status": "planned",
+    "goal": "Reconcile retained candidates from the archived Polish Jogger brochure against current source-linked master data and import only exact verified missing facts. Reuse all existing page-specific reports, receipts and imports; do not repeat completed pages or extraction.",
+    "source_paths": [
+      "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf"
+    ],
+    "source_code": "src_pl_jogger_brochure_20251217",
+    "source_path": "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf",
+    "source_sha256": "eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6",
+    "page_count": 23,
+    "candidate_ledger_path": "data/reporting/official_dacia_pdf_candidate_ledger.json",
+    "residual_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      22,
+      23
+    ],
+    "selection_evidence": {
+      "reviewed_evidence_paths": [
+        "data/reporting/official_dacia_pdf_candidate_ledger.json",
+        "data/reporting/jogger_technical_page19_reviewed_fact_reconciliation.json",
+        "data/reporting/jogger_equipment_page20_current_main_reconciliation_20261102.json",
+        "data/reporting/jogger_equipment_page21_current_main_reconciliation_20261104.json",
+        "data/imports/brochure_technical_values/jogger-chassis-20251217.json",
+        "data/imports/brochure_technical_values/jogger-hybrid-performance-completion-20251217.json",
+        "data/imports/configuration_cargo_values/jogger-brochure-cargo-20251217.json"
+      ],
+      "excluded_scope": "Reuse all page 19-21 existing reviews, reports, receipts and imports. Do not rerender, re-extract or re-review those pages.",
+      "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values."
+    },
+    "progress": {
+      "updated_on": "2026-12-18",
+      "status": "planned",
+      "completed_steps": [
+        "Verified the archived Jogger brochure source identity and existing 817-candidate ledger.",
+        "Identified 279 candidates on pages 19-21 as previously reviewed; excluded these pages from repeat work.",
+        "Identified 538 retained candidates on pages 1-18 and 22-23 for source-to-master reconciliation."
+      ],
+      "outstanding_steps": [
+        "Locate and reuse existing page-level extraction/render receipts for pages 1-18 and 22-23; do not repeat extraction or rendering if durable outputs exist.",
+        "Classify material candidates against current Jogger technical, configuration, cargo and equipment master data and current dated official Polish cenniki.",
+        "Import only exact, source-backed gaps with canonical attribute mapping and duplicate checks.",
+        "Publish durable report/receipts and update project state."
+      ],
+      "next_action": "Reuse all existing artifacts and reconcile the 538 candidates; import verified missing data rather than repeat PDF extraction."
     }
   },
   "autonomy": {
@@ -206,12 +248,12 @@
     "rationale": "All remaining Bigster current-cennik pages now have page-specific evidence; proceed to current-main six-family residual reconciliation. Page-7 paired dimension semantics remain deferred and non-blocking."
   },
   "next_package_selection": "Jogger 2025-12-17 brochure source-wide residual inventory; reuse existing page 19-21 reviews, imports and receipts.",
-  "rationale": "Duster Mini's 460 residual candidates across 18 pages have durable dispositions and no additional missing facts were found in the residual visual reconciliation. The nine speaker_count observations were already imported separately. The next actionable brochure backlog is Jogger, with 538 retained candidates outside previously reviewed pages 19-21; preserve all existing page-specific evidence and avoid repeat extraction.",
+  "rationale": "Duster Mini's 460 residual candidates are fully reconciled and closed. Jogger's retained ledger contains 817 candidates; 279 on pages 19-21 have prior review evidence, leaving 538 candidates on pages 1-18 and 22-23 for reconciliation. These are candidates, not 538 confirmed missing facts.",
   "package_replanning": {
     "from_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "to_package_id": "duster_mini_brochure_residual_source_wide_inventory_20261215_001",
     "reason": "The retained current-cennik import facts checked against current master showed no additional missing rows in the completed comparisons; remaining cennik semantic/source deferrals are retained. The next source with a concrete unreviewed candidate backlog is Duster Mini, with 460 candidates across 18 residual pages.",
     "decision_ref": "Project Owner instruction to prioritize genuinely missing data; data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json; project/packages/duster-mini-brochure-residual-source-wide-inventory-20261215.md."
   },
-  "next_action": "Duster Mini residual review is complete. Start the Jogger brochure source-wide inventory for pages 1-18 and 22-23 (538 retained candidates), reusing pages 19-21 and all existing imports; import only exact verified gaps."
+  "next_action": "Start the Jogger 2025-12-17 brochure source-wide reconciliation. Reuse page 19-21 evidence and all existing imports; process only residual pages 1-18 and 22-23 and import exact verified gaps."
 }
