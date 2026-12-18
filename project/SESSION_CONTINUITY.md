@@ -2583,3 +2583,12 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - The Jogger residual importer/spec/test now cover 66 availability rows plus 11 third-row technical values. The 189-candidate page 14–17 ledger remains partially reconciled; do not mark it complete.
 - Current PR total: 99 new observation rows (22 wireless, 66 availability, 11 technical values) plus one new canonical attribute. Cumulative page reconciliation: 121 observations, 106 source-confirmed facts and 15 reviewed unknown states, including the 22 USB-C rows already on main.
 - Canonical baseline: 2,122 tests, 24,434 master rows, 9,098 configuration values, 11,186 availability records and 419 attributes.
+
+
+## 2026-12-18 — Jogger roof-rail batch
+
+- Added 44 availability observations: `roof_rails` standard for all 22 configurations; `modular_roof_rails` standard for 20 Expression/Extreme/Journey configurations and unknown for 2 Essential configurations because Essential lists only generic rails.
+- Both canonical boolean attributes already existed; no new attribute was created for these facts.
+- The current PR now adds 143 observation rows (22 wireless charging, 110 availability for cargo cover/front socket/spare wheel/roof rails/modular roof rails, and 11 third-row technical values) plus one new `front_12v_socket` attribute.
+- Cumulative page reconciliation: 165 observation rows, 148 source-confirmed facts and 17 reviewed unknown states, including 22 USB-C values already on main. The 189-candidate page 14–17 ledger remains partially reconciled.
+- Canonical baseline: 2,122 tests, 24,478 master rows, 9,098 configuration values, 11,230 availability records and 419 attributes.
