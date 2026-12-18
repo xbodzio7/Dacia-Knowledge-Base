@@ -15,15 +15,15 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2120,
+    "tests": 2122,
     "csv_files": 49,
-    "rows": 24356,
-    "configuration_values": 9087,
+    "rows": 24412,
+    "configuration_values": 9098,
     "configuration_import_specs": 263,
     "configuration_value_ranges": 472,
     "configuration_range_import_specs": 28,
-    "availability_records": 11120,
-    "attributes": 418,
+    "availability_records": 11164,
+    "attributes": 419,
     "attribute_categories": 30
   },
   "current_package": {
@@ -113,7 +113,11 @@
         "data/imports/brochure_technical_values/jogger-wireless-charging-20251217.json",
         "tools/import_jogger_wireless_charging_20261218.py",
         "tests/test_jogger_wireless_charging_20261218.py",
-        "project/packages/CHANGE_IMPACT_MATRIX_jogger_wireless_charging_20261218_001.md"
+        "project/packages/CHANGE_IMPACT_MATRIX_jogger_wireless_charging_20261218_001.md",
+        "data/imports/brochure_technical_values/jogger-page14-17-residual-20251217.json",
+        "tools/import_jogger_brochure_page14_17_residual_20261218.py",
+        "tests/test_jogger_brochure_page14_17_residual_20261218.py",
+        "project/packages/CHANGE_IMPACT_MATRIX_jogger_page14_17_bulk_20261218_001.md"
       ],
       "excluded_scope": "Reuse all page 19-21 existing reviews, reports, receipts and imports. Do not rerender, re-extract or re-review those pages.",
       "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values.",
@@ -148,15 +152,18 @@
         "Imported 22 source-backed usb_ports_count observations (IDs 9097-9118): Essential=1 USB-C socket; Expression, Extreme and Journey=3 USB-C sockets, mapped to all 22 exact Jogger configurations from brochure pages 14-17.",
         "Synchronized all four current and four historical Jogger completeness specifications with the brochure-sourced usb_ports_count slot; updated four current reporting regression expectations. Reused the retained candidate ledger; no PDF rendering or extraction repeated.",
         "Refreshed baseline counters for 2,118 tests, 24,334 master rows and 9,087 configuration values; generated documentation baseline blocks synchronized.",
-        "Imported 22 source-backed wireless_charging availability observations: 14 standard for Extreme/Journey and 8 explicitly unknown for Essential/Expression; no absence-to-not_available inference. IDs 11099-11120."
+        "Imported 22 source-backed wireless_charging availability observations: 14 standard for Extreme/Journey and 8 explicitly unknown for Essential/Expression; no absence-to-not_available inference. IDs 11099-11120.",
+        "Imported 44 additional Jogger page 14–17 availability rows: 22 front_12v_socket standard, 22 cargo_cover (11 standard, 3 optional, 1 not_available by explicit five-seat restriction, 7 unknown). Added canonical front_12v_socket attribute ID 426.",
+        "Imported 11 third_row_folding scalar values for all seven-seat Jogger configurations; marked the 11 five-seat configurations not_applicable in all four current and historical completeness scopes."
       ],
       "outstanding_steps": [
-        "Complete the remaining fact-by-fact equipment-line crosswalk on pages 14-17 against current Jogger configuration evidence and canonical attributes; retain matched, duplicate, non-import and genuine-gap dispositions.",
+        "Continue the remaining candidate-level reconciliation across the 189 retained page 14–17 candidates; this batch resolves only the explicitly recorded facts and leaves the rest open.",
+        "Resolve YouClip phone-holder mapping only if source evidence explicitly links the removable holder to the canonical YouClip-compatible attribute; do not infer a numeric YouClip mounting-point count.",
         "Resolve page-18 accessory specifications only if an appropriate accessory-level data contract and exact applicability are evidenced.",
         "Import only exact, source-backed gaps with canonical attribute mapping and duplicate checks.",
         "Publish final report/receipts and update project state."
       ],
-      "next_action": "Continue the residual equipment-line crosswalk on pages 14-17, reusing all prior page reviews and the new wireless_charging import; do not repeat completed pages or PDF extraction."
+      "next_action": "Continue bulk candidate-to-attribute reconciliation on pages 14–17 from the residual 189-candidate ledger; reuse the current 99-row cumulative reconciliation and prior reviews, and process only unresolved candidates."
     }
   },
   "autonomy": {
