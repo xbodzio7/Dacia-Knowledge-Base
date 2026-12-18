@@ -52,7 +52,7 @@ The Project Owner explicitly requires completion of all portfolio-wide, historic
 
 The Bigster MY26 Polish price-list binary effective 2026-11-02 is now archived in `main` through PR #825. The source PDF was downloaded from the official Dacia/Renault Group CDN by the post-merge GitHub Actions workflow and passed exact identity checks:
 
-- SHA-256: `592f28852120b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b`
+- SHA-256: `592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b`
 - Size: 1,995,398 bytes; PDF page count: 8.
 - First-page markers include model year 2026, effective date 02.11.2026 and all 13 catalogue-price cells.
 - Manifest: `data/source_intake/bigster_my26_20261102_capture.json`.
