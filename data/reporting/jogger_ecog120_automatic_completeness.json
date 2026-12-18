@@ -3,14 +3,6 @@
   "configuration_status": "active",
   "configurations": [
     {
-      "configuration_code": "jogger_expression_5seat_ecog120_automatic",
-      "source_code": "src_pl_jogger_price_my26_20261102"
-    },
-    {
-      "configuration_code": "jogger_expression_7seat_ecog120_automatic",
-      "source_code": "src_pl_jogger_price_my26_20261102"
-    },
-    {
       "configuration_code": "jogger_extreme_5seat_ecog120_automatic",
       "source_code": "src_pl_jogger_price_my26_20261102"
     },
@@ -320,21 +312,12 @@
   "not_applicable": {
     "technical": [
       {
-        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
-        "attribute_code": "third_row_folding",
-        "fuel_type_code": ""
-      },
-      {
         "configuration_code": "jogger_extreme_5seat_ecog120_automatic",
         "attribute_code": "third_row_folding",
         "fuel_type_code": ""
       }
     ],
     "equipment": [
-      {
-        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
-        "attribute_code": "third_row_opening_window"
-      },
       {
         "configuration_code": "jogger_extreme_5seat_ecog120_automatic",
         "attribute_code": "third_row_opening_window"
