@@ -126,7 +126,7 @@
     "configuration_value_attribute_groups": 93
   },
   "outcome": {
-    "new_master_records": 45,
+    "new_master_records": 48,
     "duplicate_imports_avoided": 1,
     "extraction_or_rendering_repeated": false,
     "new_configuration_values": 22,
