@@ -168,7 +168,7 @@
       "source_text": "No wireless-charging statement in the reviewed Expression list."
     }
   ],
-  "confirmed_new_master_records": 44,
+  "confirmed_new_master_records": 36,
   "duplicate_imports": 0,
   "pdf_rerendered": false,
   "pdf_reextracted": false,
@@ -176,8 +176,10 @@
   "wireless_charging_disposition": {
     "confirmed_standard": 14,
     "reviewed_unknown": 8,
+    "total_new_master_rows": 22,
     "not_available_inferred": 0,
     "duplicate_imports": 0,
     "ids": "11099-11120"
-  }
+  },
+  "total_new_master_rows": 44
 }
