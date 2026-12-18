@@ -151,8 +151,7 @@
         "Publish final report/receipts and update project state."
       ],
       "next_action": "Continue the unresolved equipment-line crosswalk on pages 14-17. Do not repeat pages 1-13, 18, 19-23 or any existing extraction; reuse current cennik and configuration evidence."
-    },
-    "residual_scope": "Only pages 14-18 remain: continue fact-by-fact equipment crosswalk on pages 14-17; page 18 accessory facts remain deferred unless exact applicability and a suitable accessory-level data contract are established. Pages 1-12 are closed as non-import, page 13 reuses the existing colour review, pages 19-21 reuse completed reviews/imports, page 22 dimensions/cargo are already reconciled, and page 23 is legal/navigation."
+    }
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
