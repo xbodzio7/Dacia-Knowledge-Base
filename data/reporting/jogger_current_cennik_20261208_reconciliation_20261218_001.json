@@ -1,0 +1,162 @@
+{
+  "report_id": "jogger_current_cennik_20261208_reconciliation_20261218_001",
+  "status": "reviewed_with_imports_and_residuals",
+  "reviewed_on": "2026-12-18",
+  "source_code": "src_pl_jogger_price_my26_20261102",
+  "source_sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da",
+  "source_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
+  "source_url": "https://cdn.group.renault.com/dac/pl/pdf/cenniki/jogger-price.pdf.asset.pdf/d0a86dff46.pdf",
+  "document_data_as_of": "2026-11-02",
+  "effective_from": "2026-12-08",
+  "page_count": 9,
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "catalogue": {
+    "priced_configuration_cells": 13,
+    "linked_configurations_after_update": 14,
+    "active_priced_configurations": 13,
+    "unpriced_configuration": "jogger_essential_7seat_ecog120_manual",
+    "new_configurations": [
+      "jogger_expression_5seat_ecog120_automatic",
+      "jogger_expression_7seat_ecog120_automatic"
+    ],
+    "new_price_rows": [
+      {
+        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
+        "amount": 88950,
+        "currency": "PLN",
+        "price_date": "2026-12-08"
+      },
+      {
+        "configuration_code": "jogger_expression_7seat_ecog120_automatic",
+        "amount": 93450,
+        "currency": "PLN",
+        "price_date": "2026-12-08"
+      }
+    ],
+    "reused_previous_price_cells": 11,
+    "active_lineup": {
+      "Eco-G 120 manual": [
+        "Essential 5-seat",
+        "Expression 5-seat",
+        "Expression 7-seat",
+        "Extreme 5-seat",
+        "Extreme 7-seat"
+      ],
+      "Eco-G 120 automatic": [
+        "Expression 5-seat",
+        "Expression 7-seat",
+        "Extreme 5-seat",
+        "Extreme 7-seat"
+      ],
+      "Hybrid 155 automatic": [
+        "Expression 5-seat",
+        "Expression 7-seat",
+        "Extreme 5-seat",
+        "Extreme 7-seat"
+      ]
+    },
+    "inactive_historical_configurations": [
+      "jogger_essential_7seat_ecog120_manual",
+      "jogger_journey_5seat_ecog120_automatic",
+      "jogger_journey_7seat_ecog120_automatic",
+      "jogger_expression_5seat_tce110_manual",
+      "jogger_expression_7seat_tce110_manual",
+      "jogger_extreme_5seat_tce110_manual",
+      "jogger_extreme_7seat_tce110_manual",
+      "jogger_journey_5seat_tce110_manual",
+      "jogger_journey_7seat_tce110_manual",
+      "jogger_journey_5seat_hybrid155_automatic",
+      "jogger_journey_7seat_hybrid155_automatic"
+    ]
+  },
+  "equipment_reconciliation": {
+    "roof_rails": {
+      "essential": "standard",
+      "expression": "not_available",
+      "extreme": "not_available"
+    },
+    "modular_roof_rails": {
+      "essential": "not_available",
+      "expression": "standard",
+      "extreme": "standard"
+    },
+    "cargo_cover": {
+      "essential_5seat": "standard",
+      "essential_7seat": "not_priced",
+      "expression_5_and_7": "standard",
+      "extreme_5_and_7": "standard"
+    },
+    "third_row_opening_window": {
+      "expression_7seat": "not_available",
+      "extreme_7seat": "standard",
+      "five_seat": "not_applicable"
+    },
+    "fog_lights": {
+      "essential": "not_available",
+      "expression": "not_available",
+      "extreme": "standard",
+      "status_matches_existing_master": true
+    },
+    "side_mirrors_folding": {
+      "essential": "not_available",
+      "expression": "not_available",
+      "extreme": "optional_via_drive_package",
+      "status_matches_existing_master": true
+    },
+    "high_beam_assist": {
+      "essential": "not_available",
+      "expression": "not_available",
+      "extreme": "optional_via_drive_package",
+      "status_matches_existing_master": true
+    },
+    "heated_steering_wheel": {
+      "essential": "not_available",
+      "expression": "not_available",
+      "extreme": "optional_via_winter_package",
+      "status_matches_existing_master": true
+    },
+    "media_nav": {
+      "expression_and_extreme": "optional",
+      "price_pln": 1600
+    },
+    "heated_front_seats": {
+      "expression": "optional",
+      "price_pln": 700,
+      "extreme": "included_in_winter_package"
+    },
+    "winter_package": {
+      "extreme": "optional",
+      "price_pln": 1200
+    },
+    "drive_package": {
+      "extreme": "optional",
+      "price_pln": 1400
+    },
+    "removable_smartphone_holder": {
+      "extreme": "standard"
+    },
+    "digital_instrument_cluster_7_inch": {
+      "hybrid_155_expression_and_extreme": "standard"
+    }
+  },
+  "new_master_rows": {
+    "configurations": 2,
+    "source_configuration_links": 4,
+    "catalogue_prices": 2,
+    "seat_count_values": 2,
+    "availability_observations": 57,
+    "canonical_attributes": 1
+  },
+  "residuals": [
+    "Complete technical slots for the two new Expression Eco-G 120 automatic configurations; reuse current page-5 values and use configurator only for genuine remaining gaps.",
+    "Complete remaining equipment-attribute coverage for the two new configurations using current cennik grade-level evidence; do not infer unavailable from omissions.",
+    "Reconcile all current cennik page-2/3 equipment and option rows against Jogger master; do not repeat already reviewed page-5 technical table.",
+    "Retain TCe 110, Journey and Essential seven-seat records as historical; exclude them from current Polish completeness scopes."
+  ],
+  "next_action": "Finish current-cennik bulk reconciliation for the 13 active priced configurations, then complete the two new Expression Eco-G 120 automatic configurations' remaining technical and equipment coverage."
+}
