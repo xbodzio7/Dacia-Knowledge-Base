@@ -16,7 +16,7 @@ The review compares code/name/description, data type and unit, same-configuratio
 
 ## Findings
 
-The machine-readable candidate register is `data/master/attribute_alias_candidates.csv`. It distinguishes strong alias candidates, unresolved semantic overlaps, conflicting values, definition errors and intentionally distinct measurement concepts.
+The machine-readable candidate register is `data/reporting/attribute_alias_candidates_20261218.csv`. It distinguishes strong alias candidates, unresolved semantic overlaps, conflicting values, definition errors and intentionally distinct measurement concepts.
 
 ### Highest-confidence duplicate candidates
 
