@@ -353,6 +353,238 @@
           "page": 17
         }
       ]
+    },
+    {
+      "attribute_code": "roof_rails",
+      "id_start": 11187,
+      "configurations": [
+        {
+          "code": "jogger_essential_5seat_ecog120_manual",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_essential_7seat_ecog120_manual",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_expression_5seat_ecog120_manual",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_expression_7seat_ecog120_manual",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_extreme_5seat_ecog120_manual",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_extreme_7seat_ecog120_manual",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_extreme_5seat_ecog120_automatic",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_extreme_7seat_ecog120_automatic",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_journey_5seat_ecog120_automatic",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_journey_7seat_ecog120_automatic",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_expression_5seat_tce110_manual",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_expression_7seat_tce110_manual",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_extreme_5seat_tce110_manual",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_extreme_7seat_tce110_manual",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_journey_5seat_tce110_manual",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_journey_7seat_tce110_manual",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_expression_5seat_hybrid155_automatic",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_expression_7seat_hybrid155_automatic",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_extreme_5seat_hybrid155_automatic",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_extreme_7seat_hybrid155_automatic",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_journey_5seat_hybrid155_automatic",
+          "status": "standard",
+          "page": 14
+        },
+        {
+          "code": "jogger_journey_7seat_hybrid155_automatic",
+          "status": "standard",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "attribute_code": "modular_roof_rails",
+      "id_start": 11209,
+      "configurations": [
+        {
+          "code": "jogger_essential_5seat_ecog120_manual",
+          "status": "unknown",
+          "page": 14
+        },
+        {
+          "code": "jogger_essential_7seat_ecog120_manual",
+          "status": "unknown",
+          "page": 14
+        },
+        {
+          "code": "jogger_expression_5seat_ecog120_manual",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_expression_7seat_ecog120_manual",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_extreme_5seat_ecog120_manual",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_extreme_7seat_ecog120_manual",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_extreme_5seat_ecog120_automatic",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_extreme_7seat_ecog120_automatic",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_journey_5seat_ecog120_automatic",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_journey_7seat_ecog120_automatic",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_expression_5seat_tce110_manual",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_expression_7seat_tce110_manual",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_extreme_5seat_tce110_manual",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_extreme_7seat_tce110_manual",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_journey_5seat_tce110_manual",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_journey_7seat_tce110_manual",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_expression_5seat_hybrid155_automatic",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_expression_7seat_hybrid155_automatic",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_extreme_5seat_hybrid155_automatic",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_extreme_7seat_hybrid155_automatic",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_journey_5seat_hybrid155_automatic",
+          "status": "standard",
+          "page": 15
+        },
+        {
+          "code": "jogger_journey_7seat_hybrid155_automatic",
+          "status": "standard",
+          "page": 15
+        }
+      ]
     }
   ],
   "technical_values": [
@@ -434,6 +666,16 @@
       "candidate_id": "69c57cf7f149f9ab5ecaf9a0fe007276da4893acbcb1e9249c0cf29d97bb95f5",
       "page": 17,
       "meaning": "Spare wheel and jack optional; footnote (1) replaces tyre repair kit."
+    },
+    {
+      "candidate_id": "b035eced5cd2f5f79473ecaf0a58004b8d53ba42e3f4eb67880093abaf8fcc56",
+      "page": 14,
+      "meaning": "Roof rails listed as standard in Essential; inherited by higher grades."
+    },
+    {
+      "candidate_id": "ab9757a043a65c047df31a681d206a00843c8537fce51dfdbe17d2cadb077069",
+      "page": 15,
+      "meaning": "Modular roof rails listed as standard in Expression; inherited by Extreme/Journey."
     }
   ],
   "rationale": "Adds three distinct source-backed data points without conflating the front 12 V socket with boot_12v_socket, and without treating third-row seats as applicable to five-seat configurations. Cargo cover is standard on five-seat configurations, explicitly not available on Essential seven-seat, optional on Expression seven-seat, and unknown on Extreme/Journey seven-seat because the reviewed grade lists do not state it."
