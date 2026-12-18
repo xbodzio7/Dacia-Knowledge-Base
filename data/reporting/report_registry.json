@@ -428,7 +428,15 @@
         "data/reporting/historical/jogger_ecog120_manual_completeness.json",
         "data/reporting/historical/jogger_ecog120_automatic_completeness.json",
         "data/reporting/historical/jogger_hybrid155_automatic_completeness.json",
-        "data/reporting/historical/jogger_tce110_manual_completeness.json"
+        "data/reporting/historical/jogger_tce110_manual_completeness.json",
+        "data/reporting/jogger_ecog120_manual_completeness.json",
+        "data/reporting/jogger_ecog120_automatic_completeness.json",
+        "data/reporting/jogger_hybrid155_automatic_completeness.json",
+        "data/reporting/jogger_tce110_manual_completeness.json",
+        "tests/test_jogger_ecog120_automatic_reporting_scope.py",
+        "tests/test_jogger_ecog120_manual_reporting_scope.py",
+        "tests/test_jogger_hybrid155_automatic_reporting_scope.py",
+        "tests/test_jogger_tce110_manual_reporting_scope.py"
       ]
     }
   ]
