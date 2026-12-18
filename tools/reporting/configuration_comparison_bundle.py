@@ -105,12 +105,10 @@ def discover_scopes(repository: Path) -> tuple[ScopeDefinition, ...]:
             completeness_path,
             "completeness specification",
         )
-        # Historical configuration scopes remain available for dated reports,
-        # but must not participate in the current active-portfolio mapping.
-        # In particular, retired Jogger TCe 110 scopes are intentionally kept
-        # with configuration_status="inactive".
-        if completeness.get("configuration_status") == "inactive":
-            continue
+        # Keep explicitly declared historical scopes available for dated
+        # comparisons. Only active scopes participate in the current portfolio
+        # one-to-one mapping checked below.
+        is_current_scope = completeness.get("configuration_status") == "active"
         raw_configurations = completeness.get("configurations")
         if not isinstance(raw_configurations, list) or not raw_configurations:
             raise BundleError(
@@ -131,7 +129,8 @@ def discover_scopes(repository: Path) -> tuple[ScopeDefinition, ...]:
                     f"{completeness_path}"
                 )
             codes.append(code)
-            mapping.setdefault(code, []).append(completeness_path.name)
+            if is_current_scope:
+                mapping.setdefault(code, []).append(completeness_path.name)
         if len(codes) != len(set(codes)):
             raise BundleError(
                 "duplicate configuration code in completeness specification: "
