@@ -163,7 +163,7 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 - 490 obserwacji w `configuration_attribute_value_ranges.csv`,
 - 28 wersjonowanych specyfikacji w `data/imports/configuration_value_ranges`,
 - 11387 rekordów w `configuration_attribute_availability.csv`,
-- 9101 rekordów `standard`, 750 `optional`, 1433 `not_available`, 82 `package` i 21 `unknown`,
+- 9107 rekordów `standard`, 744 `optional`, 1433 `not_available`, 82 `package` i 21 `unknown`,
 - 420 kanonicznych atrybutów w 30 kategoriach,
 - baza SQLite obejmująca 49 tabele i 24780 rekordów,
 - zgodność schematu i zawartości SQLite z plikami CSV,
