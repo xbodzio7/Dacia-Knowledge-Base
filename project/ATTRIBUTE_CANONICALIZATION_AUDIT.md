@@ -50,6 +50,20 @@ These are strong semantic candidates, not authorization for immediate destructiv
 5. Migrate only when the target key is unambiguous. Preserve observation IDs where possible, source code, dates, notes and source links; if records collide, retain both source observations and resolve by evidence rather than dropping one.
 6. Reconcile all reports, filters, generated products and SQLite exports; then mark legacy aliases deprecated only after zero live references remain.
 
+
+## Implemented safeguards (PR #1144)
+
+The first non-destructive implementation is prepared on the follow-up branch:
+
+- `data/master/attribute_aliases.csv` registers five high-confidence legacy aliases as `read_legacy_only`.
+- `tools/validators/attribute_aliases.py` validates direct alias-to-canonical relationships and rejects new writes under aliases.
+- Declarative scalar and range importers enforce the alias registry before building import rows.
+- The active configurator PDF importer and the retained Sandero Stepway full-modal reconciliation/materializer use canonical `drive_type`, not `drive_layout`.
+- The controlled `drive_type` enum now includes a neutral `4x2` value. Only explicit `przedni` is normalized to `fwd`; `4x2` is not inferred to identify an axle.
+- The active completeness scope no longer contains a second `drive_layout` slot.
+
+The 70 historical `drive_layout` observations remain unchanged. The follow-up migration must reconcile each source/configuration pair against any existing `drive_type` observation, preserve the original source lineage and defer any disagreement. No historical observation is deleted as part of the guardrail change.
+
 ## Explicit non-actions
 
 - No master observations were changed or deleted.
