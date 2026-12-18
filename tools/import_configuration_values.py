@@ -23,8 +23,10 @@ from typing import Any, Iterable, Mapping, Sequence
 
 try:
     from validators.enum_domains import load_enum_domain_values
+    from validators.attribute_aliases import reject_legacy_attribute_write
 except ModuleNotFoundError:  # package import in unit tests
     from tools.validators.enum_domains import load_enum_domain_values
+    from tools.validators.attribute_aliases import reject_legacy_attribute_write
 
 SPEC_VERSION = 1
 SPEC_KIND = "configuration_attribute_values"
@@ -362,6 +364,10 @@ def _row_code(
 def build_expected_rows(repository: Path, spec: ImportSpec) -> tuple[dict[str, str], ...]:
     """Build exact target CSV rows after validating all repository references."""
     master = repository / "data" / "master"
+    try:
+        reject_legacy_attribute_write(repository, spec.attribute_code)
+    except ValueError as exc:
+        raise ImportSpecError(str(exc)) from exc
     _, attributes = read_csv(master / "attributes.csv")
     _, configurations = read_csv(master / "configurations.csv")
     _, sources = read_csv(master / "sources.csv")
