@@ -2542,3 +2542,13 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - Report-freshness CI then clarified the registry contract: `depends_on_paths` must contain exactly the direct `report_metadata.input_files` paths, not every referenced artifact; broader reuse paths stay in the report body. Reduced this checkpoint's direct dependency list to the retained candidate ledger and synchronized the Markdown `Scope` label to a concise exact metadata value.
 
 - CI exposed historical-scope coupling after the 22-row import: July 2026 brochure closure tests counted later IDs 9075–9096 as if they belonged to the July snapshot. Corrected the dated verifiers/tests to exclude those later IDs, preserving the original historical totals. Updated the four live Jogger source-coverage section denominators to 128/192/198/192 and the repository's current master-growth assertion to 4,761. These are scope/baseline corrections; no additional data rows were added.
+
+
+# Standing bulk-data execution instruction — 2026-12-18
+
+- Project Owner explicitly directed that DKB missing-data work must run bulk-import-first by default, without repeated reminders.
+- Durable rules added to Section 26 of project/AI_WORKING_AGREEMENT.md and Section 9 of project/DATA_COMPLETION_ACCELERATION.md on branch docs/dkb-bulk-data-default-20261218.
+- Required behavior: largest coherent batch; reconcile all retained candidates against current master and prior imports; import all exact source-backed missing facts in the same logical package; report-only work is exceptional and must quantify why no safe rows exist; preserve unresolved states without converting omission to not_available; one logical package/PR; focused development checks and full six-check matrix once on the final exact head; report actual master-row growth and rolling 24-hour total separately.
+- This is a standing owner instruction and must be applied automatically on every continuation. Do not ask the owner to restate or reconfirm it.
+- Current data continuation remains Jogger brochure source src_pl_jogger_brochure_20251217. Reuse the 817-candidate ledger and existing page reviews/imports. The next residual task is the fact-by-fact equipment crosswalk on pages 14–17; page 18 accessories remain deferred, and pages 1–13 and 19–23 must not be repeated.
+- The current wireless_charging candidate is a bounded sub-scope: 14 exact standard configurations (Extreme/Journey) and 8 configurations unresolved (Essential/Expression). Existing Jogger availability rows contain no wireless_charging observations. Do not record omission as not_available; resolve whether the unknown state should be explicitly represented under the current reporting contract before import.
