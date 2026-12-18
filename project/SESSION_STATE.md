@@ -52,7 +52,7 @@ The Project Owner explicitly requires completion of all portfolio-wide, historic
 
 The Bigster MY26 Polish price-list binary effective 2026-11-02 is now archived in `main` through PR #825. The source PDF was downloaded from the official Dacia/Renault Group CDN by the post-merge GitHub Actions workflow and passed exact identity checks:
 
-- SHA-256: `592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b`
+- SHA-256: `592f28852120b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b`
 - Size: 1,995,398 bytes; PDF page count: 8.
 - First-page markers include model year 2026, effective date 02.11.2026 and all 13 catalogue-price cells.
 - Manifest: `data/source_intake/bigster_my26_20261102_capture.json`.
@@ -152,9 +152,9 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 ## Verified Quality Baseline
 
 <!-- dkb:documentation-baseline:session:start -->
-- 2118 testów automatycznych zakończonych powodzeniem,
+- 2120 testów automatycznych zakończonych powodzeniem,
 - 49 pliki CSV w `data/master`,
-- 24312 rekordów danych,
+- 24338 rekordów danych,
 - 51 relacje między tabelami,
 - 27 reguł statusów,
 - walidator repozytorium w wersji 0.10,
@@ -162,10 +162,10 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 - 263 wersjonowanych specyfikacji w `data/imports/configuration_values`,
 - 472 obserwacji w `configuration_attribute_value_ranges.csv`,
 - 28 wersjonowanych specyfikacji w `data/imports/configuration_value_ranges`,
-- 11098 rekordów w `configuration_attribute_availability.csv`,
-- 8907 rekordów `standard`, 713 `optional`, 1396 `not_available`, 82 `package` i 0 `unknown`,
-- 418 kanonicznych atrybutów w 30 kategoriach,
-- baza SQLite obejmująca 49 tabele i 24312 rekordów,
+- 11120 rekordów w `configuration_attribute_availability.csv`,
+- 8929 rekordów `standard`, 713 `optional`, 1396 `not_available`, 82 `package` i 0 `unknown`,
+- 419 kanonicznych atrybutów w 30 kategoriach,
+- baza SQLite obejmująca 49 tabele i 24338 rekordów,
 - zgodność schematu i zawartości SQLite z plikami CSV,
 - wszystkie źródłowe pliki CSV zapisane jako UTF-8.
 <!-- dkb:documentation-baseline:session:end -->
