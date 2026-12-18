@@ -131,7 +131,7 @@
     {
       "finding_id": "jogger_20251217_electric_power_steering",
       "status": "resolved",
-      "detail": "The 2025-12-17 Jogger brochure page 14 states electric power steering in Essential. Pages 15-17 explicitly inherit Essential equipment through Expression, Extreme and Journey. All 22 active Jogger configurations have exact source relationships; the Jogger master previously contained zero steering_type observations. Added one dated observation per exact configuration.",
+      "detail": "The 2025-12-17 Jogger brochure page 14 states electric power steering in Essential. Pages 15-17 explicitly inherit Essential equipment through Expression, Extreme and Journey. All 22 active Jogger configurations have exact source relationships; the Jogger master previously contained zero steering_type observations. Added one dated observation per exact configuration. The four historical Jogger completeness scopes were updated to include the new steering_type slot, so the existing reporting workflow does not mistake the legitimate new brochure observations for out-of-spec data.",
       "evidence_refs": [
         "data/reporting/official_dacia_pdf_candidate_ledger.json#2404d9582fc1d8f88b170140d4d7e4a9aa00402c667d0dce10fa12c79d069d62",
         "data/reporting/official_dacia_pdf_candidate_ledger.json#d7f86285c2af9f5bb7c3cf57ac8d5f6ebf52658298eda11288e0207e21b05446",
@@ -140,5 +140,11 @@
       ],
       "last_verified_at": "2026-12-18T14:24:00+01:00"
     }
+  ],
+  "dependent_specs_updated": [
+    "data/reporting/historical/jogger_ecog120_manual_completeness.json",
+    "data/reporting/historical/jogger_ecog120_automatic_completeness.json",
+    "data/reporting/historical/jogger_hybrid155_automatic_completeness.json",
+    "data/reporting/historical/jogger_tce110_manual_completeness.json"
   ]
 }
