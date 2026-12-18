@@ -1,4 +1,5 @@
 code,name,description,status
+4x2,Two-wheel drive (4x2),Two of four wheels are driven; source does not identify the axle,active
 fwd,Front-wheel drive,Front axle driven,active
 rwd,Rear-wheel drive,Rear axle driven,active
 awd,All-wheel drive,All wheels permanently or automatically driven,active
