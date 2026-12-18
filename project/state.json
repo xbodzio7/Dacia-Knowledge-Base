@@ -102,7 +102,11 @@
         "data/reporting/verified_pdf_candidate_ledger_review.md",
         "data/imports/brochure_technical_values/jogger-steering-type-20251217.json",
         "tools/import_jogger_brochure_steering_type_20261218.py",
-        "tests/test_jogger_brochure_steering_type_20261218.py"
+        "tests/test_jogger_brochure_steering_type_20261218.py",
+        "data/reporting/historical/jogger_ecog120_manual_completeness.json",
+        "data/reporting/historical/jogger_ecog120_automatic_completeness.json",
+        "data/reporting/historical/jogger_hybrid155_automatic_completeness.json",
+        "data/reporting/historical/jogger_tce110_manual_completeness.json"
       ],
       "excluded_scope": "Reuse all page 19-21 existing reviews, reports, receipts and imports. Do not rerender, re-extract or re-review those pages.",
       "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values.",
@@ -129,7 +133,8 @@
         "Reduced the 538 residual candidates: page-13 colour and page-22 dimension reviews reused; pages 1-12 and 23 classified as non-import except one already-covered cargo duplicate.",
         "Recorded page-18 accessory boundaries: 310 L cargo box is not vehicle boot capacity; 1,200 kg is not universal across powertrains; 80 kg tow-hitch vertical load lacks exact configuration applicability.",
         "Confirmed repeated 1819 dm3 boot-capacity mentions are already covered by the existing cargo import.",
-        "Imported 22 source-backed steering_type observations (IDs 9075-9096) for all 22 Jogger configurations; page 14 Essential equipment and pages 15-17 grade inheritance provide exact scope."
+        "Imported 22 source-backed steering_type observations (IDs 9075-9096) for all 22 Jogger configurations; page 14 Essential equipment and pages 15-17 grade inheritance provide exact scope.",
+        "Updated all four Jogger historical completeness specifications to include the new steering_type slot; this prevents false out-of-spec failures in the existing model reporting workflows."
       ],
       "outstanding_steps": [
         "Complete fact-by-fact reconciliation of pages 14-17 against current Jogger configuration evidence and canonical attributes.",
