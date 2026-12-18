@@ -97,7 +97,18 @@
         "data/imports/configuration_cargo_values/jogger-brochure-cargo-20251217.json"
       ],
       "excluded_scope": "Reuse all page 19-21 existing reviews, reports, receipts and imports. Do not rerender, re-extract or re-review those pages.",
-      "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values."
+      "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values.",
+      "reviewed_report_ids": [
+        "official_dacia_brochure_portfolio_readiness_refresh_20261214_001"
+      ],
+      "scope_resolutions": [
+        {
+          "report_id": "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
+          "overlap_basis": "Jogger is included in the official Dacia brochure portfolio readiness report; that report was consulted to establish the existing page-review boundary and select the remaining Jogger source scope.",
+          "excluded_scope": "Jogger brochure pages 19-21 are excluded because their technical and equipment reviews, imports and receipts already exist and are listed in reviewed_evidence_paths.",
+          "residual_scope": "Only Jogger brochure pages 1-18 and 22-23 remain for candidate reconciliation; compare their retained ledger candidates with current master records and current cenniki, importing only exact uncovered facts."
+        }
+      ]
     },
     "progress": {
       "updated_on": "2026-12-18",
