@@ -17,8 +17,8 @@
   "baseline": {
     "tests": 2118,
     "csv_files": 49,
-    "rows": 24312,
-    "configuration_values": 9065,
+    "rows": 24334,
+    "configuration_values": 9087,
     "configuration_import_specs": 263,
     "configuration_value_ranges": 472,
     "configuration_range_import_specs": 28,
@@ -65,26 +65,11 @@
     "page_count": 23,
     "candidate_ledger_path": "data/reporting/official_dacia_pdf_candidate_ledger.json",
     "residual_pages": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
       14,
       15,
       16,
       17,
-      18,
-      22,
-      23
+      18
     ],
     "selection_evidence": {
       "reviewed_evidence_paths": [
@@ -120,7 +105,10 @@
         "tools/review_brochure_chassis_modeling_closure_20260726.py",
         "tests/test_brochure_chassis_modeling_closure_review.py",
         "tests/test_verified_pdf_candidate_coverage_reconciliation.py",
-        "project/packages/CHANGE_IMPACT_MATRIX_jogger_brochure_residual_reconciliation_20261218_001.md"
+        "project/packages/CHANGE_IMPACT_MATRIX_jogger_brochure_residual_reconciliation_20261218_001.md",
+        "data/imports/brochure_technical_values/jogger-journey-usb-ports-20251217.json",
+        "data/reporting/jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.json",
+        "data/reporting/jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.md"
       ],
       "excluded_scope": "Reuse all page 19-21 existing reviews, reports, receipts and imports. Do not rerender, re-extract or re-review those pages.",
       "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values.",
@@ -132,7 +120,7 @@
           "report_id": "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
           "overlap_basis": "Jogger is included in the official Dacia brochure portfolio readiness report; that report was consulted to establish the existing page-review boundary and select the remaining Jogger source scope.",
           "excluded_scope": "Jogger brochure pages 19-21 are excluded because their technical and equipment reviews, imports and receipts already exist and are listed in reviewed_evidence_paths.",
-          "residual_scope": "Only Jogger brochure pages 1-18 and 22-23 remain for candidate reconciliation; compare their retained ledger candidates with current master records and current cenniki, importing only exact uncovered facts."
+          "residual_scope": "Only pages 14-18 remain: continue fact-by-fact equipment crosswalk on pages 14-17; page 18 accessory facts remain deferred unless exact applicability and a suitable accessory-level data contract are established. Pages 1-12 are closed as non-import, page 13 reuses the existing colour review, pages 19-21 reuse completed reviews/imports, page 22 dimensions/cargo are already reconciled, and page 23 is legal/navigation."
         }
       ]
     },
@@ -151,16 +139,20 @@
         "Updated all four Jogger historical completeness specifications to include the new steering_type slot; this prevents false out-of-spec failures in the existing model reporting workflows.",
         "Synchronized all four current and four historical Jogger completeness scopes with the new steering_type observations, and updated their regression expectations.",
         "Refreshed verified repository baseline and generated documentation to 2,118 tests, 24,312 master rows and 9,065 configuration values.",
-        "Preserved historical 2026-07 brochure review boundaries by excluding the new IDs 9075-9096 from those dated verifiers; synchronized live Jogger source-coverage section counts."
+        "Preserved historical 2026-07 brochure review boundaries by excluding the new IDs 9075-9096 from those dated verifiers; synchronized live Jogger source-coverage section counts.",
+        "Imported 22 source-backed usb_ports_count observations (IDs 9097-9118): Essential=1 USB-C socket; Expression, Extreme and Journey=3 USB-C sockets, mapped to all 22 exact Jogger configurations from brochure pages 14-17.",
+        "Synchronized all four current and four historical Jogger completeness specifications with the brochure-sourced usb_ports_count slot; updated four current reporting regression expectations. Reused the retained candidate ledger; no PDF rendering or extraction repeated.",
+        "Refreshed baseline counters for 2,118 tests, 24,334 master rows and 9,087 configuration values; generated documentation baseline blocks synchronized."
       ],
       "outstanding_steps": [
-        "Complete fact-by-fact reconciliation of pages 14-17 against current Jogger configuration evidence and canonical attributes.",
-        "Resolve page-18 accessory specifications only if a suitable accessory-level data contract and exact applicability are evidenced.",
+        "Complete fact-by-fact reconciliation of the remaining equipment lines on pages 14-17 against current Jogger configuration evidence and canonical attributes; record matched, duplicate, non-import or genuine-gap decisions.",
+        "Resolve page-18 accessory specifications only if an appropriate accessory-level data contract and exact applicability are evidenced.",
         "Import only exact, source-backed gaps with canonical attribute mapping and duplicate checks.",
         "Publish final report/receipts and update project state."
       ],
-      "next_action": "Continue the row-level equipment crosswalk for the remaining items on pages 14-17; reuse current cennik and configuration evidence and do not repeat extraction."
-    }
+      "next_action": "Continue the unresolved equipment-line crosswalk on pages 14-17. Do not repeat pages 1-13, 18, 19-23 or any existing extraction; reuse current cennik and configuration evidence."
+    },
+    "residual_scope": "Only pages 14-18 remain: continue fact-by-fact equipment crosswalk on pages 14-17; page 18 accessory facts remain deferred unless exact applicability and a suitable accessory-level data contract are established. Pages 1-12 are closed as non-import, page 13 reuses the existing colour review, pages 19-21 reuse completed reviews/imports, page 22 dimensions/cargo are already reconciled, and page 23 is legal/navigation."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
