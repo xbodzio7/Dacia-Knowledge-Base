@@ -1,3 +1,15 @@
+# Latest durable checkpoint — 2026-12-18 (Jogger source selection and Duster Mini lifecycle correction)
+
+- PR #1144 was merged after all six required checks passed; it adds read-legacy-only aliases and write protection against new duplicate attribute observations.
+- Duster Mini residual visual reconciliation is complete: all 460 candidates across 18 residual pages have durable dispositions; no new master rows were justified by that final visual reconciliation. The nine speaker_count observations (IDs 9066–9074) were imported separately in PR #1137. Final package closure/report is recorded in PR #1140.
+- Do not set next_package.status=complete: the canonical lifecycle contract keeps the completed package's progress.status=complete in the active package slot until the next package is selected. PR #1145 replaces that slot with the planned Jogger package while preserving the completed Sandero current-package record.
+- PR #1145: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1145. It updates canonical state, generated summary and Duster Mini manifest closure. Recheck exact-head CI before merge; prior attempt failed because the package promotion was incorrectly represented as a newly completed current package. The state was corrected to preserve lifecycle semantics.
+- Jogger 2025-12-17 brochure identity: src_pl_jogger_brochure_20251217, SHA-256 eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6, 23 pages, 817 ledger candidates. Pages 19–21 contain 279 candidates with existing reviews/imports and must not be repeated. Residual pages 1–18 and 22–23 contain 538 candidates; this is a candidate count, not a missing-data count.
+- First high-signal duplicate found: page 2's 1819 dm3 maximum 5-seat luggage figure is already covered by data/imports/configuration_cargo_values/jogger-brochure-cargo-20251217.json and the registered cargo report (110 configuration values plus 110 context rows). Do not re-import it.
+- Existing Jogger evidence already includes page-19 chassis imports and extensive current cennik/equipment availability. Reconcile all candidates against the current master and latest official Polish cenniki before considering imports. Preserve exact trim/configuration scope and canonical attribute names; do not infer equipment or applicability from brochure layout.
+- Next: finish PR #1145 exact-head validation; then review only the Jogger residual candidate set against existing imports and master records, prioritizing genuinely uncovered technical/equipment facts. Reuse existing PDF text ledger and receipts; never re-extract or re-render pages with retained evidence.
+
+---
 # Latest durable checkpoint — 2026-12-18 (canonical attribute alias write protection)
 
 - PR #1143 merged after all six required checks passed on its exact head; main merge commit: `07f88c59afd725d98108bddd373b541623dfd405`.
