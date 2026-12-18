@@ -267,22 +267,23 @@
   "duplicate_imports": 0,
   "pdf_rerendered": false,
   "pdf_reextracted": false,
-  "next_step": "Continue candidate-level reconciliation for the remaining items on pages 14–17, reusing all current and historical findings. Do not repeat wireless charging, front 12 V socket, cargo cover, third-row folding, spare-wheel optionality, roof rails, modular roof rails, USB-C counts, steering_type, or the two YouClip unresolved decisions unless new evidence changes their status.",
+  "next_step": "Continue candidate-level reconciliation for the remaining 134 candidate fragments on pages 14–17 and 221 total candidates across pages 14–18,22–23, reusing current and historical findings. Do not repeat wireless charging, front 12 V socket, cargo cover, third-row folding, spare-wheel optionality, roof rails, modular roof rails, USB-C counts, steering_type, or the two YouClip unresolved decisions unless new evidence changes their status.",
   "wireless_charging_disposition": {
     "confirmed_standard": 14,
-    "reviewed_unknown": 8,
-    "total_new_master_rows": 22,
+    "reviewed_unknown": 10,
+    "total_new_master_rows": 24,
     "not_available_inferred": 0,
     "duplicate_imports": 0,
-    "ids": "11099-11120"
+    "ids": "11099-11120 plus the two current Expression Eco-G 120 automatic observations"
   },
   "total_new_master_rows": 165,
   "new_master_rows_in_current_pr": 143,
   "reviewed_unknown_records": 17,
   "new_attribute_records": 1,
   "front_12v_socket_disposition": {
-    "standard": 22,
-    "distinct_from_boot_12v_socket": true
+    "standard": 24,
+    "distinct_from_boot_12v_socket": true,
+    "configurations": "all 24 brochure-linked configurations including the two current Expression Eco-G 120 automatic configurations"
   },
   "cargo_cover_disposition": {
     "standard": 11,
@@ -291,9 +292,10 @@
     "unknown": 7
   },
   "third_row_folding_disposition": {
-    "technical_values": 11,
-    "not_applicable_five_seat": 11,
-    "value": "2 niezależnie składane i wyjmowane siedzenia"
+    "technical_values": 12,
+    "not_applicable_five_seat": 12,
+    "value": "2 niezależnie składane i wyjmowane siedzenia",
+    "configurations": "12 seven-seat brochure-linked configurations; 12 five-seat configurations are not applicable"
   },
   "unresolved_candidate_mapping": [
     {
@@ -322,15 +324,14 @@
       16,
       17
     ],
-    "candidate_ledger_total": 189,
+    "candidate_ledger_total": 134,
     "scope_status": "partially_reconciled",
-    "note": "This package resolves only the explicitly listed candidates and imports. The 189-candidate page 14–17 ledger has not been fully exhausted; remaining candidates must be reconciled in bulk without repeating the closed items."
+    "note": "Pages 14–17 contain 134 candidate fragments (42 + 28 + 26 + 38). They have not all been individually dispositioned. The wider reviewed-page set 14–18,22–23 contains 221 candidate fragments. Candidate counts are not counts of missing master values.",
+    "wider_reviewed_pages_candidate_total": 221
   },
   "spare_wheel_option_disposition": {
-    "optional": 22,
-    "attribute_code": "spare_wheel_type",
-    "type_value_inferred": false,
-    "replaces_tyre_repair_kit": true
+    "optional": 24,
+    "configurations": "all 24 brochure-linked configurations"
   },
   "roof_rails_disposition": {
     "standard": 22
