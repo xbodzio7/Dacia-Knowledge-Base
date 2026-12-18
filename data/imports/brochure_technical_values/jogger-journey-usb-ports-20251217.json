@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "kind": "jogger_journey_usb_port_count_observations",
+  "kind": "jogger_usb_port_count_observations",
   "reviewed_on": "2026-12-18",
   "observation_date": "2025-12-17",
   "source_code": "src_pl_jogger_brochure_20251217",
@@ -8,6 +8,22 @@
   "source_section": "06. WERSJE WYPOSAŻENIA — JOURNEY",
   "value_id_start": 9097,
   "configurations": [
+    "jogger_essential_5seat_ecog120_manual",
+    "jogger_essential_7seat_ecog120_manual",
+    "jogger_expression_5seat_ecog120_manual",
+    "jogger_expression_7seat_ecog120_manual",
+    "jogger_extreme_5seat_ecog120_manual",
+    "jogger_extreme_7seat_ecog120_manual",
+    "jogger_extreme_5seat_ecog120_automatic",
+    "jogger_extreme_7seat_ecog120_automatic",
+    "jogger_expression_5seat_tce110_manual",
+    "jogger_expression_7seat_tce110_manual",
+    "jogger_extreme_5seat_tce110_manual",
+    "jogger_extreme_7seat_tce110_manual",
+    "jogger_expression_5seat_hybrid155_automatic",
+    "jogger_expression_7seat_hybrid155_automatic",
+    "jogger_extreme_5seat_hybrid155_automatic",
+    "jogger_extreme_7seat_hybrid155_automatic",
     "jogger_journey_5seat_ecog120_automatic",
     "jogger_journey_5seat_tce110_manual",
     "jogger_journey_5seat_hybrid155_automatic",
@@ -18,14 +34,63 @@
   "observations": [
     {
       "attribute_code": "usb_ports_count",
+      "value": "1",
+      "source_page": 14,
+      "source_text": "1 gniazdo USB-C",
+      "configurations": [
+        "jogger_essential_5seat_ecog120_manual",
+        "jogger_essential_7seat_ecog120_manual"
+      ]
+    },
+    {
+      "attribute_code": "usb_ports_count",
       "value": "3",
-      "source_text": "trzy gniazda USB-C"
+      "source_page": 15,
+      "source_text": "3 gniazdami USB-C (Media Display)",
+      "configurations": [
+        "jogger_expression_5seat_ecog120_manual",
+        "jogger_expression_7seat_ecog120_manual",
+        "jogger_expression_5seat_tce110_manual",
+        "jogger_expression_7seat_tce110_manual",
+        "jogger_expression_5seat_hybrid155_automatic",
+        "jogger_expression_7seat_hybrid155_automatic"
+      ]
+    },
+    {
+      "attribute_code": "usb_ports_count",
+      "value": "3",
+      "source_page": 16,
+      "source_text": "trzy gniazda USB-C",
+      "configurations": [
+        "jogger_extreme_5seat_ecog120_manual",
+        "jogger_extreme_7seat_ecog120_manual",
+        "jogger_extreme_5seat_ecog120_automatic",
+        "jogger_extreme_7seat_ecog120_automatic",
+        "jogger_extreme_5seat_tce110_manual",
+        "jogger_extreme_7seat_tce110_manual",
+        "jogger_extreme_5seat_hybrid155_automatic",
+        "jogger_extreme_7seat_hybrid155_automatic"
+      ]
+    },
+    {
+      "attribute_code": "usb_ports_count",
+      "value": "3",
+      "source_page": 17,
+      "source_text": "3 gniazdami USB-C (Media Nav Live)",
+      "configurations": [
+        "jogger_journey_5seat_ecog120_automatic",
+        "jogger_journey_5seat_tce110_manual",
+        "jogger_journey_5seat_hybrid155_automatic",
+        "jogger_journey_7seat_ecog120_automatic",
+        "jogger_journey_7seat_tce110_manual",
+        "jogger_journey_7seat_hybrid155_automatic"
+      ]
     }
   ],
-  "rationale": "The Journey trim is explicitly identified on brochure page 17. The six active Journey configurations in the configuration master cover the three listed powertrains in both five- and seven-seat variants. The master has no existing Jogger observations for usb_ports_count; current price-list-derived equipment availability does not encode this numeric count. The attribute code is the canonical existing usb_ports_count (not a newly invented alias).",
+  "rationale": "The brochure's standard multimedia descriptions state one USB-C socket for Essential (page 14) and three USB-C sockets for Expression (page 15), Extreme (page 16) and Journey (page 17). Exact trim inheritance and all 22 source-linked configurations are used; optional multimedia packages are not counted as additional sockets. The canonical usb_ports_count attribute was reused. No inference from missing cells.",
   "excluded_evidence": [
+    "Optional Media Nav Live descriptions repeat the three-port count and do not add another three ports.",
     "Page 18 accessory descriptions are not vehicle configuration specifications.",
-    "Page 22 dimensions and cargo values are already represented by dedicated dimension/cargo observations; no repeated imports were made.",
-    "Page 23 is legal/disclaimer text."
+    "Pages 22 dimensions/cargo are already covered; page 23 is legal text."
   ]
 }
