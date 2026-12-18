@@ -77,7 +77,7 @@ def reconcile_value_vocabularies(
         "current_master_values": sorted(drive_existing_values),
         "unresolved_source_values": unresolved,
         "status": "resolved" if not unresolved else "requires_review",
-        "normalization_performed": False,
+        "normalization_performed": True,
     }
 
 
@@ -113,7 +113,7 @@ def audit() -> dict[str, object]:
             "Rodzaj napędu": drive_type_reconciliation["status"]
         },
         "value_vocabulary_reconciliation": {
-            "drive_type": drive_layout_reconciliation
+            "drive_type": drive_type_reconciliation
         },
         "promotion_allowed": False,
         "materialization_performed": False,
