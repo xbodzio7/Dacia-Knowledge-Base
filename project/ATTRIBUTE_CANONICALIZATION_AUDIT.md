@@ -24,7 +24,7 @@ The machine-readable candidate register is `data/reporting/attribute_alias_candi
 2. **`vehicle_length` → `overall_length`** — same overall-length meaning and unit; the former has no scalar observations, while the latter has 99.
 3. **`vehicle_height` → `overall_height`** — same overall-height meaning and unit; the former has no scalar observations, while the latter has 108.
 4. **`cylinder_count` → `number_of_cylinders`** — same meaning; 156 observations use the former and none use the latter.
-5. **`gear_count` → `number_of_gears`** — same forward-gear count meaning; 135 observations use the latter and none use the former.
+5. **`number_of_gears` → `gear_count`** — same forward-gear count meaning; 135 observations use `gear_count` and none use `number_of_gears`.
 
 These are strong semantic candidates, not authorization for immediate destructive migration. Before changing the master, inspect every import specification, enum-domain mapping, source-mapping file, report, filter, export and historical observation that references either code.
 
