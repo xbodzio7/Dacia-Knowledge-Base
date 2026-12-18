@@ -79,15 +79,15 @@ def expected_availability(s: Mapping[str,Any])->list[dict[str,str]]:
         for offset,item in enumerate(group["configurations"]):
             code=item["code"]; status=item["status"]; page=int(item["page"])
             if attr=="front_12v_socket":
-                note="Official Dacia Jogger brochure, printed page 14, Essential equipment list: one 12 V socket is stated at the front; base equipment is inherited by Expression (page 15), Extreme (page 16) and Journey (page 17). Distinct from a luggage-compartment socket."
+                note="Official Dacia Jogger brochure, printed page 14, Essential equipment list: one 12 V socket is stated at the front; the Essential base equipment is inherited by Expression (page 15), Extreme (page 16) and Journey (page 17). This is distinct from a luggage-compartment 12 V socket."
             elif status=="standard":
-                note=f"Official Dacia Jogger brochure, printed page {page}, grade/seat-count equipment mapping: cargo cover is standard for this five-seat configuration."
+                note=f"Official Dacia Jogger brochure, printed page {page}, {grade} equipment list and grade inheritance: luggage-compartment cover is standard for this five-seat configuration."
             elif status=="not_available":
-                note="Official Dacia Jogger brochure, printed page 14, Essential equipment list: luggage-compartment cover is explicitly restricted to the five-seat version; seven-seat Essential is excluded."
+                note="Official Dacia Jogger brochure, printed page 14, Essential equipment list: luggage-compartment cover is explicitly restricted to the five-seat version; the seven-seat Essential configuration is excluded."
             elif status=="optional":
                 note="Official Dacia Jogger brochure, printed page 15, Expression optional-equipment list: luggage-compartment cover is offered for the seven-seat version; recorded as optional."
             else:
-                note=f"Official Dacia Jogger brochure, printed page {page}, seven-seat {code.split('_')[1]} list: cargo-cover availability is not stated; no unavailable state is inferred, so status remains unknown."
+                note=f"Official Dacia Jogger brochure, printed page {page}, {grade} seven-seat equipment list: cargo-cover availability is not stated; no unavailable state is inferred, so status remains unknown pending explicit evidence."
             start=int(group["id_start"])
             out.append({"id":str(start+offset),"code":f"{code}_{attr}_20251217","configuration_code":code,"attribute_code":attr,"availability_status":status,"observation_date":s["observation_date"],"source_code":SOURCE_CODE,"notes":note})
     ensure(len(out)==44,"expected 44 availability rows")
@@ -98,7 +98,7 @@ def expected_availability(s: Mapping[str,Any])->list[dict[str,str]]:
 def expected_values(s: Mapping[str,Any])->list[dict[str,str]]:
     t=s["technical_values"][0]; out=[]
     for offset,code in enumerate(t["configurations"]):
-        out.append({"id":str(int(t["id_start"])+offset),"code":f'{code}_third_row_folding_20251217',"configuration_code":code,"attribute_code":"third_row_folding","fuel_type_code":"","gear_number":"","value":t["value"],"observation_date":s["observation_date"],"source_code":SOURCE_CODE,"notes":"Official Dacia Jogger brochure, printed page 14: two independently folding and removable seats in the third row, applicable to seven-seat configurations only."})
+        out.append({"id":str(int(t["id_start"])+offset),"code":f'{code}_third_row_folding_20251217',"configuration_code":code,"attribute_code":"third_row_folding","fuel_type_code":"","gear_number":"","value":t["value"],"observation_date":s["observation_date"],"source_code":SOURCE_CODE,"notes":"Official Dacia Jogger brochure, printed page 14: two independently folding and removable seats in the third row for seven-seat configurations; inherited by Expression, Extreme and Journey."})
     ensure(len(out)==11 and [int(r["id"]) for r in out]==list(range(9119,9130)),"technical value IDs/scope differ")
     return out
 def plan(path: Path,fields: Sequence[str],expected: Sequence[Mapping[str,str]])->tuple[list[dict[str,str]],list[dict[str,str]]]:
