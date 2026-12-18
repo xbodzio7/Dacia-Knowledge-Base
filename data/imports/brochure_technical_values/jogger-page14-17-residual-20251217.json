@@ -237,6 +237,122 @@
           "page": 14
         }
       ]
+    },
+    {
+      "attribute_code": "spare_wheel_type",
+      "id_start": 11165,
+      "configurations": [
+        {
+          "code": "jogger_essential_5seat_ecog120_manual",
+          "status": "optional",
+          "page": 14
+        },
+        {
+          "code": "jogger_essential_7seat_ecog120_manual",
+          "status": "optional",
+          "page": 14
+        },
+        {
+          "code": "jogger_expression_5seat_ecog120_manual",
+          "status": "optional",
+          "page": 15
+        },
+        {
+          "code": "jogger_expression_7seat_ecog120_manual",
+          "status": "optional",
+          "page": 15
+        },
+        {
+          "code": "jogger_extreme_5seat_ecog120_manual",
+          "status": "optional",
+          "page": 16
+        },
+        {
+          "code": "jogger_extreme_7seat_ecog120_manual",
+          "status": "optional",
+          "page": 16
+        },
+        {
+          "code": "jogger_extreme_5seat_ecog120_automatic",
+          "status": "optional",
+          "page": 16
+        },
+        {
+          "code": "jogger_extreme_7seat_ecog120_automatic",
+          "status": "optional",
+          "page": 16
+        },
+        {
+          "code": "jogger_journey_5seat_ecog120_automatic",
+          "status": "optional",
+          "page": 17
+        },
+        {
+          "code": "jogger_journey_7seat_ecog120_automatic",
+          "status": "optional",
+          "page": 17
+        },
+        {
+          "code": "jogger_expression_5seat_tce110_manual",
+          "status": "optional",
+          "page": 15
+        },
+        {
+          "code": "jogger_expression_7seat_tce110_manual",
+          "status": "optional",
+          "page": 15
+        },
+        {
+          "code": "jogger_extreme_5seat_tce110_manual",
+          "status": "optional",
+          "page": 16
+        },
+        {
+          "code": "jogger_extreme_7seat_tce110_manual",
+          "status": "optional",
+          "page": 16
+        },
+        {
+          "code": "jogger_journey_5seat_tce110_manual",
+          "status": "optional",
+          "page": 17
+        },
+        {
+          "code": "jogger_journey_7seat_tce110_manual",
+          "status": "optional",
+          "page": 17
+        },
+        {
+          "code": "jogger_expression_5seat_hybrid155_automatic",
+          "status": "optional",
+          "page": 15
+        },
+        {
+          "code": "jogger_expression_7seat_hybrid155_automatic",
+          "status": "optional",
+          "page": 15
+        },
+        {
+          "code": "jogger_extreme_5seat_hybrid155_automatic",
+          "status": "optional",
+          "page": 16
+        },
+        {
+          "code": "jogger_extreme_7seat_hybrid155_automatic",
+          "status": "optional",
+          "page": 16
+        },
+        {
+          "code": "jogger_journey_5seat_hybrid155_automatic",
+          "status": "optional",
+          "page": 17
+        },
+        {
+          "code": "jogger_journey_7seat_hybrid155_automatic",
+          "status": "optional",
+          "page": 17
+        }
+      ]
     }
   ],
   "technical_values": [
@@ -298,6 +414,26 @@
       "candidate_id": "d7f86285c2af9f5bb7c3cf57ac8d5f6ebf52658298eda11288e0207e21b05446",
       "page": 14,
       "meaning": "Third-row statement applies to seven-seat version."
+    },
+    {
+      "candidate_id": "75ddd3fbd9973a84002e5a079f5596cfeb89067669e98f1de533eea52d50a9cd",
+      "page": 14,
+      "meaning": "Spare wheel and jack optional; footnote (2) replaces tyre repair kit."
+    },
+    {
+      "candidate_id": "9b96f908d12f14405b988cb0898dbcc28f7317f8f64f2540dfedd7c801dfadb5",
+      "page": 15,
+      "meaning": "Spare wheel and jack optional; footnote (1) replaces tyre repair kit."
+    },
+    {
+      "candidate_id": "b47a5b67180d17f74e201690bf0de2b4d4fffe12c24e4b4434864e80f1106857",
+      "page": 16,
+      "meaning": "Spare wheel and jack optional; footnote (1) replaces tyre repair kit."
+    },
+    {
+      "candidate_id": "69c57cf7f149f9ab5ecaf9a0fe007276da4893acbcb1e9249c0cf29d97bb95f5",
+      "page": 17,
+      "meaning": "Spare wheel and jack optional; footnote (1) replaces tyre repair kit."
     }
   ],
   "rationale": "Adds three distinct source-backed data points without conflating the front 12 V socket with boot_12v_socket, and without treating third-row seats as applicable to five-seat configurations. Cargo cover is standard on five-seat configurations, explicitly not available on Essential seven-seat, optional on Expression seven-seat, and unknown on Extreme/Journey seven-seat because the reviewed grade lists do not state it."
