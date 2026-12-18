@@ -31,14 +31,14 @@ class JoggerEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         scope = self.completeness["scope"]
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
         self.assertEqual(scope["reporting_configurations"], 2)
-        self.assertEqual(scope["technical_slots"], 57)
+        self.assertEqual(scope["technical_slots"], 91)
         self.assertEqual(scope["equipment_attributes"], 60)
         self.assertEqual(scope["sources"], 1)
 
     def test_completeness_is_gap_free(self) -> None:
         self.assertEqual(self.completeness["technical"], {
-            "applicable": 113, "coverage_percent": "100.00", "denominator": 114,
-            "missing": 0, "not_applicable": 1, "present": 113,
+            "applicable": 181, "coverage_percent": "100.00", "denominator": 182,
+            "missing": 0, "not_applicable": 1, "present": 181,
         })
         self.assertEqual(self.completeness["equipment"], {
             "applicable": 119, "coverage_percent": "100.00", "denominator": 120,
