@@ -1,0 +1,6 @@
+alias_code,canonical_code,status,rationale
+drive_layout,drive_type,read_legacy_only,"Duplicate drivetrain-layout attribute; 70 legacy scalar observations remain under this code. New observations must use the controlled drive_type enum. Preserve historical values until a source-backed value normalization and conflict review is completed."
+vehicle_length,overall_length,read_legacy_only,"Duplicate overall vehicle length definition; no scalar observations under vehicle_length. Keep historical references readable."
+vehicle_height,overall_height,read_legacy_only,"Duplicate overall vehicle height definition; no scalar observations under vehicle_height. Keep historical references readable."
+number_of_cylinders,cylinder_count,read_legacy_only,"Duplicate engine cylinder-count definition; no scalar observations under number_of_cylinders. Keep historical references readable."
+number_of_gears,gear_count,read_legacy_only,"Duplicate gear-count definition; no scalar observations under number_of_gears. Keep historical references readable."
