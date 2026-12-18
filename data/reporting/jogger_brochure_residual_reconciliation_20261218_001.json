@@ -82,14 +82,15 @@
     "data/imports/brochure_technical_values/jogger-hybrid-performance-completion-20251217.json",
     "data/reporting/jogger_technical_page19_reviewed_fact_reconciliation.json",
     "data/reporting/jogger_equipment_page20_current_main_reconciliation_20261102.json",
-    "data/reporting/jogger_equipment_page21_current_main_reconciliation_20261104.json"
+    "data/reporting/jogger_equipment_page21_current_main_reconciliation_20261104.json",
+    "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json"
   ],
   "master_snapshot": {
     "jogger_configurations": 22,
     "availability_rows": 2070,
     "availability_attribute_groups": 67,
-    "configuration_value_rows": 2652,
-    "configuration_value_attribute_groups": 92
+    "configuration_value_rows": 2674,
+    "configuration_value_attribute_groups": 93
   },
   "outcome": {
     "new_master_records": 22,
