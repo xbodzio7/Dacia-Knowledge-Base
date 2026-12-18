@@ -70,3 +70,13 @@ The optional-equipment lists on all four grade pages state **spare wheel + jack*
 Candidate anchors: page 14 `75ddd3fbd9973a84002e5a079f5596cfeb89067669e98f1de533eea52d50a9cd`; page 15 `9b96f908d12f14405b988cb0898dbcc28f7317f8f64f2540dfedd7c801dfadb5`; page 16 `b47a5b67180d17f74e201690bf0de2b4d4fffe12c24e4b4434864e80f1106857`; page 17 `69c57cf7f149f9ab5ecaf9a0fe007276da4893acbcb1e9249c0cf29d97bb95f5`.
 
 The cumulative retained reconciliation now contains 121 observation rows: 106 source-confirmed facts and 15 reviewed unknown states. The current PR adds 99 observation rows plus one canonical attribute. The 189-candidate page 14–17 ledger remains partially reconciled; do not mark it complete.
+
+
+## Roof rails — pages 14–15
+
+- `roof_rails`: 22 standard availability observations. Page 14 lists roof rails in Essential; the base feature carries forward to Expression, Extreme and Journey.
+- `modular_roof_rails`: 20 standard observations for Expression, Extreme and Journey. Page 15 explicitly lists modular roof rails in Expression; Extreme and Journey inherit the grade equipment. The two Essential configurations are `unknown`, because page 14 says only generic roof rails and does not establish that they are modular.
+
+No unsupported `not_available` status was inferred for Essential. Candidate anchors: page 14 `b035eced5cd2f5f79473ecaf0a58004b8d53ba42e3f4eb67880093abaf8fcc56`; page 15 `ab9757a043a65c047df31a681d206a00843c8537fce51dfdbe17d2cadb077069`.
+
+The cumulative page reconciliation now contains 165 observation rows: 148 source-confirmed facts and 17 reviewed unknown states. The current PR adds 143 observation rows plus one canonical attribute. The 189-candidate page 14–17 ledger remains partially reconciled.
