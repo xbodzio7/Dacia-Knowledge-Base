@@ -15,14 +15,14 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2118,
+    "tests": 2120,
     "csv_files": 49,
-    "rows": 24334,
+    "rows": 24356,
     "configuration_values": 9087,
     "configuration_import_specs": 263,
     "configuration_value_ranges": 472,
     "configuration_range_import_specs": 28,
-    "availability_records": 11098,
+    "availability_records": 11120,
     "attributes": 418,
     "attribute_categories": 30
   },
@@ -109,7 +109,11 @@
         "data/imports/brochure_technical_values/jogger-journey-usb-ports-20251217.json",
         "data/reporting/jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.json",
         "data/reporting/jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.md",
-        "project/packages/CHANGE_IMPACT_MATRIX_jogger_usb_port_counts_20261218_001.md"
+        "project/packages/CHANGE_IMPACT_MATRIX_jogger_usb_port_counts_20261218_001.md",
+        "data/imports/brochure_technical_values/jogger-wireless-charging-20251217.json",
+        "tools/import_jogger_wireless_charging_20261218.py",
+        "tests/test_jogger_wireless_charging_20261218.py",
+        "project/packages/CHANGE_IMPACT_MATRIX_jogger_wireless_charging_20261218_001.md"
       ],
       "excluded_scope": "Reuse all page 19-21 existing reviews, reports, receipts and imports. Do not rerender, re-extract or re-review those pages.",
       "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values.",
@@ -143,15 +147,16 @@
         "Preserved historical 2026-07 brochure review boundaries by excluding the new IDs 9075-9096 from those dated verifiers; synchronized live Jogger source-coverage section counts.",
         "Imported 22 source-backed usb_ports_count observations (IDs 9097-9118): Essential=1 USB-C socket; Expression, Extreme and Journey=3 USB-C sockets, mapped to all 22 exact Jogger configurations from brochure pages 14-17.",
         "Synchronized all four current and four historical Jogger completeness specifications with the brochure-sourced usb_ports_count slot; updated four current reporting regression expectations. Reused the retained candidate ledger; no PDF rendering or extraction repeated.",
-        "Refreshed baseline counters for 2,118 tests, 24,334 master rows and 9,087 configuration values; generated documentation baseline blocks synchronized."
+        "Refreshed baseline counters for 2,118 tests, 24,334 master rows and 9,087 configuration values; generated documentation baseline blocks synchronized.",
+        "Imported 22 source-backed wireless_charging availability observations: 14 standard for Extreme/Journey and 8 explicitly unknown for Essential/Expression; no absence-to-not_available inference. IDs 11099-11120."
       ],
       "outstanding_steps": [
-        "Complete fact-by-fact reconciliation of the remaining equipment lines on pages 14-17 against current Jogger configuration evidence and canonical attributes; record matched, duplicate, non-import or genuine-gap decisions.",
+        "Complete the remaining fact-by-fact equipment-line crosswalk on pages 14-17 against current Jogger configuration evidence and canonical attributes; retain matched, duplicate, non-import and genuine-gap dispositions.",
         "Resolve page-18 accessory specifications only if an appropriate accessory-level data contract and exact applicability are evidenced.",
         "Import only exact, source-backed gaps with canonical attribute mapping and duplicate checks.",
         "Publish final report/receipts and update project state."
       ],
-      "next_action": "Continue the unresolved equipment-line crosswalk on pages 14-17. Do not repeat pages 1-13, 18, 19-23 or any existing extraction; reuse current cennik and configuration evidence."
+      "next_action": "Continue the residual equipment-line crosswalk on pages 14-17, reusing all prior page reviews and the new wireless_charging import; do not repeat completed pages or PDF extraction."
     }
   },
   "autonomy": {
