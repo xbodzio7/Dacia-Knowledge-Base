@@ -42,9 +42,7 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 ## Next package
 
-**Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation** — `complete`
-
-All 460 residual candidates across 18 pages have durable dispositions. No duplicate master rows were added by the residual visual reconciliation; the nine source-backed speaker-count observations were imported separately. All prior page reviews and imports were reused.
+**Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation — completendidates across 18 pages have durable dispositions. No duplicate master rows were added by the residual visual reconciliation; the nine source-backed speaker-count observations were imported separately. All prior page reviews and imports were reused.
 
 ## Autonomy
 
