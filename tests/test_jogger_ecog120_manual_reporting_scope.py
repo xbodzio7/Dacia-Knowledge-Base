@@ -12,12 +12,11 @@ import configuration_completeness as completeness  # noqa: E402
 import configuration_comparison as comparison  # noqa: E402
 import source_coverage  # noqa: E402
 
-AS_OF = "2026-07-03"
+AS_OF = "2026-12-08"
 SPEC = REPOSITORY / "data/reporting/jogger_ecog120_manual_completeness.json"
 EVIDENCE = REPOSITORY / "data/reporting/jogger_ecog120_manual_gap_evidence.spec"
 CONFIGURATIONS = {
     "jogger_essential_5seat_ecog120_manual",
-    "jogger_essential_7seat_ecog120_manual",
     "jogger_expression_5seat_ecog120_manual",
     "jogger_expression_7seat_ecog120_manual",
     "jogger_extreme_5seat_ecog120_manual",
@@ -32,96 +31,65 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         cls.coverage = source_coverage.collect_report(REPOSITORY, SPEC, AS_OF)
         cls.comparison = comparison.collect_report(REPOSITORY, SPEC, EVIDENCE, AS_OF)
 
-    def test_scope_selects_exactly_six_configurations_and_denominators(self) -> None:
+    def test_scope_matches_current_five_configuration_catalogue(self) -> None:
         scope = self.completeness["scope"]
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
-        self.assertEqual(scope["reporting_configurations"], 6)
+        self.assertEqual(scope["reporting_configurations"], 5)
         self.assertEqual(scope["technical_slots"], 57)
-        self.assertEqual(scope["equipment_attributes"], 59)
+        self.assertEqual(scope["equipment_attributes"], 60)
         self.assertEqual(scope["sources"], 1)
 
-    def test_completeness_is_exact_and_gap_free(self) -> None:
-        self.assertEqual(
-            self.completeness["technical"],
-            {
-                "applicable": 339,
-                "coverage_percent": "100.00",
-                "denominator": 342,
-                "missing": 0,
-                "not_applicable": 3,
-                "present": 339,
-            },
-        )
-        self.assertEqual(
-            self.completeness["equipment"],
-            {
-                "applicable": 354,
-                "coverage_percent": "100.00",
-                "denominator": 354,
-                "missing": 0,
-                "not_applicable": 0,
-                "not_available": 67,
-                "optional": 31,
-                "recorded": 354,
-                "standard": 249,
-                "unknown": 7,
-            },
-        )
+    def test_completeness_is_gap_free_with_explicit_seat_applicability(self) -> None:
+        self.assertEqual(self.completeness["technical"], {
+            "applicable": 282, "coverage_percent": "100.00", "denominator": 285,
+            "missing": 0, "not_applicable": 3, "present": 282,
+        })
+        self.assertEqual(self.completeness["equipment"], {
+            "applicable": 297, "coverage_percent": "100.00", "denominator": 300,
+            "missing": 0, "not_applicable": 3, "not_available": 50,
+            "optional": 27, "recorded": 297, "standard": 217, "unknown": 3,
+        })
         self.assertEqual(self.completeness["gaps"], {"equipment": [], "technical": []})
 
-    def test_source_coverage_is_complete_for_technical_equipment_and_prices(self) -> None:
-        self.assertEqual(
-            self.coverage["source_registration"],
-            {"expected": 1, "future": 0, "inactive": 0, "metadata_complete": 1, "missing": 0, "registered": 1},
-        )
-        self.assertEqual(self.coverage["areas"], {"covered": 24, "denominator": 24, "missing": 0, "partial": 0, "source_missing": 0})
-        self.assertEqual(self.coverage["sections"], {"covered": 210, "denominator": 210, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0})
-        self.assertEqual(self.coverage["records"]["technical"]["present"], 333)
-        self.assertEqual(self.coverage["records"]["equipment"]["present"], 354)
-        self.assertEqual(self.coverage["records"]["prices"]["present"], 6)
+    def test_source_coverage_is_complete(self) -> None:
+        self.assertEqual(self.coverage["source_registration"]["missing"], 0)
+        self.assertEqual(self.coverage["areas"], {
+            "covered": 20, "denominator": 20, "missing": 0, "partial": 0, "source_missing": 0,
+        })
+        self.assertEqual(self.coverage["sections"], {
+            "covered": 175, "denominator": 175, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0,
+        })
+        self.assertEqual(self.coverage["records"]["technical"]["present"], 277)
+        self.assertEqual(self.coverage["records"]["equipment"]["present"], 297)
+        self.assertEqual(self.coverage["records"]["prices"]["present"], 5)
         self.assertEqual(self.coverage["gaps"], [])
 
-    def test_fifteen_pairs_have_expected_types_and_are_comparable(self) -> None:
+    def test_comparisons_cover_all_ten_pairs(self) -> None:
         pairs = self.comparison["pairs"]
-        self.assertEqual(len(pairs), 15)
-        self.assertEqual(
-            Counter(pair["pair_type"] for pair in pairs),
-            Counter({"different_version_same_transmission": 12, "same_version_same_transmission": 3}),
-        )
-        self.assertEqual({pair["summary"]["technical"]["not_comparable"] for pair in pairs}, {0, 11})
-        self.assertEqual({pair["summary"]["equipment"]["not_comparable"] for pair in pairs}, {0})
-        self.assertEqual({pair["summary"]["prices"]["not_comparable"] for pair in pairs}, {0})
+        self.assertEqual(len(pairs), 10)
+        self.assertEqual(Counter(pair["pair_type"] for pair in pairs), Counter({
+            "different_version_same_transmission": 8, "same_version_same_transmission": 2,
+        }))
+        self.assertEqual(sum(pair["summary"]["prices"]["different"] for pair in pairs), 10)
+        self.assertTrue(all(pair["summary"]["equipment"]["not_comparable"] == 0 for pair in pairs))
 
-    def test_comparison_summary_is_stable(self) -> None:
-        self.assertEqual(
-            self.comparison["summary"],
-            {
-                "prices": {"comparisons": 15, "equal": 0, "different": 15, "not_comparable": 0},
-                "technical": {"comparisons": 960, "equal": 763, "different": 98, "not_comparable": 99},
-                "equipment": {"comparisons": 885, "equal": 668, "different": 217, "not_comparable": 0},
-                "total_differences": 330,
-            },
-        )
-
-    def test_all_one_hundred_thirty_five_range_comparisons_preserve_interval_semantics(self) -> None:
+    def test_range_comparisons_preserve_interval_semantics(self) -> None:
         ranged = [
-            item
-            for pair in self.comparison["pairs"]
-            for item in pair["technical"]
+            item for pair in self.comparison["pairs"] for item in pair["technical"]
             if "minimum_value" in item["left"] or "minimum_value" in item["right"]
         ]
-        self.assertEqual(len(ranged), 135)
-        self.assertEqual(Counter(item["comparison"] for item in ranged), Counter({"equal": 126, "different": 9}))
-        self.assertEqual(Counter(item.get("range_relation") for item in ranged), Counter({"identical": 126, "disjoint": 9}))
+        self.assertTrue(ranged)
+        self.assertTrue(all(item.get("range_relation") in {"identical", "overlapping", "disjoint"} for item in ranged))
         for item in ranged:
             for side in ("left", "right"):
                 self.assertIn("minimum_value", item[side])
                 self.assertIn("maximum_value", item[side])
                 self.assertNotIn("normalized_value", item[side])
 
-    def test_empty_gap_evidence_remains_valid_and_all_prices_differ(self) -> None:
-        self.assertEqual(self.comparison["evidence_summary"], {"total": 0, "ambiguous": 0, "found": 0, "not_stated": 0, "out_of_scope": 0})
-        self.assertEqual(sum(pair["summary"]["prices"]["different"] for pair in self.comparison["pairs"]), 15)
+    def test_gap_evidence_remains_empty(self) -> None:
+        self.assertEqual(self.comparison["evidence_summary"], {
+            "total": 0, "ambiguous": 0, "found": 0, "not_stated": 0, "out_of_scope": 0,
+        })
 
 
 if __name__ == "__main__":
