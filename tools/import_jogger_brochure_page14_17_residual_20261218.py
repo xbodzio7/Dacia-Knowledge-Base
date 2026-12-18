@@ -77,7 +77,7 @@ def expected_availability(s: Mapping[str,Any])->list[dict[str,str]]:
     for group in s["availability"]:
         attr=group["attribute_code"]
         for offset,item in enumerate(group["configurations"]):
-            code=item["code"]; status=item["status"]; page=int(item["page"])
+            code=item["code"]; status=item["status"]; page=int(item["page"]); grade=code.split("_")[1]
             if attr=="front_12v_socket":
                 note="Official Dacia Jogger brochure, printed page 14, Essential equipment list: one 12 V socket is stated at the front; the Essential base equipment is inherited by Expression (page 15), Extreme (page 16) and Journey (page 17). This is distinct from a luggage-compartment 12 V socket."
             elif status=="standard":
