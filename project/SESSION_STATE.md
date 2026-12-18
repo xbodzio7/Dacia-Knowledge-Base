@@ -154,15 +154,15 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 <!-- dkb:documentation-baseline:session:start -->
 - 2118 testów automatycznych zakończonych powodzeniem,
 - 49 pliki CSV w `data/master`,
-- 24478 rekordów danych,
+- 24757 rekordów danych,
 - 51 relacje między tabelami,
 - 27 reguł statusów,
 - walidator repozytorium w wersji 0.10,
-- 9098 obserwacji w `configuration_attribute_values.csv`,
+- 9193 obserwacji w `configuration_attribute_values.csv`,
 - 263 wersjonowanych specyfikacji w `data/imports/configuration_values`,
-- 472 obserwacji w `configuration_attribute_value_ranges.csv`,
+- 490 obserwacji w `configuration_attribute_value_ranges.csv`,
 - 28 wersjonowanych specyfikacji w `data/imports/configuration_value_ranges`,
-- 11230 rekordów w `configuration_attribute_availability.csv`,
+- 11387 rekordów w `configuration_attribute_availability.csv`,
 - 8954 rekordów `standard`, 738 `optional`, 1397 `not_available`, 82 `package` i 15 `unknown`,
 - 418 kanonicznych atrybutów w 30 kategoriach,
 - baza SQLite obejmująca 49 tabele i 24412 rekordów,
@@ -321,7 +321,7 @@ Exact selected-evidence checks found no missing or duplicate codes in the review
 
 The next package is **Official Bigster Brochure Full Assimilation**. It will inventory all 24 pages, reuse existing page 20–22 reviews, reconcile against the 2026-10-01 official price list, preserve conflicts and import only exact unsuperseded gaps.
 
-PR #775 corrected the generated state summary and merged as `d457774820839acf58c0b87920587a710e8e4ace`; its PR Quality run passed all four jobs. The post-merge main Quality run #41937756472 was still in progress at this handoff.
+PR #775 corrected the generated state summary and merged as `d457774820839acf58c0b87920587a710e8e4ace`; its PR Quality run passed all four jobs. The post-merge main Quality run #41937756490 was still in progress at this handoff.
 
 
 ## Bigster page 21 — YouClip mount points import (2026-11-05)
@@ -494,7 +494,7 @@ PR #870 was merged into `main` as `285cf33151a489dafdce53b45434b22ad76717e1` fro
 
 The Spring MY26 2026-02-06 cennik review resolved the Extreme DC 40 kW P marker as part of the POWER package, not a standalone option. It added exactly two source-specific 155 mm ground-clearance observations for Expression Electric 70 and Extreme Electric 100. Essential remains explicitly `not_stated` because its 14-inch wheels do not meet the source's 15-inch qualifier. Other dimension callouts remain excluded where applicability or measurement semantics are not explicit. The source-scoped technical comparison logic ensures that a slot bound to one source is not treated as a missing observation for unrelated source editions.
 
-Final baseline: 2,018 tests, 48 master CSV files, 22,857 master rows, 8,530 configuration values, 193 configuration import specifications, 451 value ranges, 25 range import specifications, 10,399 availability records, 418 attributes and 30 attribute categories.
+Final baseline: 2,018 tests, 48 master CSV files, 22,857 master rows, 8,530 configuration values, 193 configuration import specifications, 451 value ranges, 25 range import specifications, 10,399 availability records, 420 attributes and 30 attribute categories.
 
 ## PR portfolio cleanup — 2026-11-21
 
@@ -513,7 +513,7 @@ Striker remains deferred until price-list reconciliation is complete for all mod
 
 ## Jogger MY26 2026-11-02 — source registration and paint reconciliation closed
 
-PR #874 was merged into `main` as `6e6a73882c7e46d6993f177532b3c3e099ccbf30` from the exact reviewed head `f56a9b63279bdfaf270e11f0d472d12b10814ed4`. All six required checks passed on that head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, generated documentation baseline and repository state.
+PR #874 was merged into `main` as `6e6a73882c7e46d6993f177532b3c3e099ccbf30` from the exact reviewed head `f56a9b63279bdfaf270e11f0d490d12b10814ed4`. All six required checks passed on that head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, generated documentation baseline and repository state.
 
 The official nine-page Jogger MY26 cennik effective 2026-11-02 is archived and registered as `src_pl_jogger_price_my26_20261102`. Twelve exact configuration links and three grade links were added. The 12 special non-metallic paint mappings at 2,800 PLN were added using the existing commercial item. All 11 catalogue vehicle-price cells match the previous edition, so no duplicate catalogue price rows were created. No technical or equipment rows were added.
 
@@ -712,7 +712,7 @@ Canonical `project/state.json` still names `sandero_stepway_full_brochure_source
 
 ## Verified PR #1033 post-merge state — 2026-12-10
 
-PR #1033 is merged as `5aab5ddb4e9ac1b117e526620961e5109ccd9d08` after all six required checks passed on exact head `7738e81c6ace3e3d0d3fdbb7f310837ba8cf0ad2`. The current canonical package is Striker MY26 equipment pages 3–5 complete; the planned next package is the six-family official Polish MY26 cennik residual coverage refresh. Recorded counters on main are 24,227 master rows, 8,998 configuration values, 472 ranges and 11,091 availability records.
+PR #1033 is merged as `5aab5ddb4e9ac1b117e526620961e5109ccd9d08` after all six required checks passed on exact head `7738e81c6ace3e3d0d3fdbb7f310837ba8cf0ad2`. The current canonical package is Striker MY26 equipment pages 3–5 complete; the planned next package is the six-family official Polish MY26 cennik residual coverage refresh. Recorded counters on main are 24,227 master rows, 8,998 configuration values, 490 ranges and 11,091 availability records.
 
 A read-only source/master reuse check confirms that current cennik price, commercial, scalar, range and equipment records are already present across Sandero/Stepway, Duster, Jogger, Bigster, Spring and Striker. No additional safely importable cennik row was identified in this pass. The older five-family report has stale Jogger paint and Bigster archive findings; Jogger page-19 brochure reconciliation is also already complete. Do not repeat those tasks.
 
