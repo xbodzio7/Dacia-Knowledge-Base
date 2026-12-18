@@ -1,3 +1,4 @@
+- PR #1145 exact-head validation found one transition-contract defect: Jogger `selection_evidence.reviewed_report_ids` was missing. Added the registered brochure portfolio readiness report ID and an explicit Jogger overlap resolution; rerun the six required checks on the new exact head. The failed Python 3.14 run had no code/runtime compatibility issue; it stopped at the project-state transition guard.
 # Latest durable checkpoint — 2026-12-18 (Jogger source selection and Duster Mini lifecycle correction)
 
 - PR #1144 was merged after all six required checks passed; it adds read-legacy-only aliases and write protection against new duplicate attribute observations.
