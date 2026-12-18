@@ -23,14 +23,14 @@
 
 ## Verified baseline
 
-- Tests: 2120
+- Tests: 2122
 - Master CSV files: 49
-- Master rows: 24356
-- Configuration values: 9087
+- Master rows: 24412
+- Configuration values: 9098
 - Configuration import specifications: 263
 - Configuration value ranges: 472
 - Configuration range import specifications: 28
-- Availability records: 11120
+- Availability records: 11164
 - Canonical attributes: 418
 - Attribute categories: 30
 
