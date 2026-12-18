@@ -81,7 +81,7 @@ def expected_availability(s: Mapping[str,Any])->list[dict[str,str]]:
             if attr=="front_12v_socket":
                 note="Official Dacia Jogger brochure, printed page 14, Essential equipment list: one 12 V socket is stated at the front; the Essential base equipment is inherited by Expression (page 15), Extreme (page 16) and Journey (page 17). This is distinct from a luggage-compartment 12 V socket."
             elif status=="standard":
-                note=f"Official Dacia Jogger brochure, printed page {page}, {grade} equipment list and grade inheritance: luggage-compartment cover is standard for this five-seat configuration."
+                note="Official Dacia Jogger brochure, printed page 14, Essential equipment list: luggage-compartment cover is listed for five-seat versions; carried forward to Expression, Extreme and Journey through trim inheritance."
             elif status=="not_available":
                 note="Official Dacia Jogger brochure, printed page 14, Essential equipment list: luggage-compartment cover is explicitly restricted to the five-seat version; the seven-seat Essential configuration is excluded."
             elif status=="optional":
