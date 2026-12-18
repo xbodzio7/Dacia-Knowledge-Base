@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2122,
+    "tests": 2125,
     "csv_files": 49,
     "rows": 24757,
     "configuration_values": 9193,
@@ -168,7 +168,8 @@
         "Reconciled the combined branch delta against main by stable IDs: 289 availability + 106 scalar values + 18 ranges + 2 prices + 2 configurations + 4 source links + 2 attributes = 423 new master rows. The 21 added unknown availability states remain explicit unresolved states.",
         "Brochure observations in the branch now total 138 availability rows and 52 scalar values; the two new Expression automatic configurations add the additional brochure-linked front-socket, spare-wheel, wireless-charging and technical observations. Wireless charging totals 24 observations (14 standard, 10 unknown); third-row folding totals 12 seven-seat values and 12 five-seat not_applicable configurations.",
         "Corrected the retained candidate count: pages 14–17 contain 134 candidate fragments (42+28+26+38), while pages 14–18,22–23 contain 221. Candidate counts are not counts of missing master values. Preserve unresolved YouClip count and phone-holder mapping without inference.",
-        "Updated baseline counters to 2,122 tests, 24,757 master rows, 9,193 scalar configuration values, 490 value ranges, 11,387 availability records and 420 canonical attributes; the final exact-head CI run remains required."
+        "Updated baseline counters to 2,122 tests, 24,757 master rows, 9,193 scalar configuration values, 490 value ranges, 11,387 availability records and 420 canonical attributes; the final exact-head CI run remains required.",
+        "Added historical reporting-scope support for explicitly selected mixed active/inactive configurations after lifecycle retirement; historical reports now retain their dated configuration membership without falsely requiring current active status. Added three regression tests; current active scopes remain fail-closed."
       ],
       "outstanding_steps": [
         "Finish candidate-level reconciliation of the remaining current-cennik pages 2–3 equipment and commercial option rows for the 13 active priced configurations; reuse the 151 current-cennik availability rows and existing current-main observations.",
