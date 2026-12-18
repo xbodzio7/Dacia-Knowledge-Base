@@ -13,10 +13,6 @@ from tools.validators.attribute_aliases import (
     load_attribute_aliases,
     reject_legacy_attribute_write,
 )
-from tools.validators.attribute_aliases import (
-    load_attribute_aliases,
-    reject_legacy_attribute_write,
-)
 from tools.validators.statuses import configured_status_rules
 
 ROOT = Path(__file__).resolve().parents[1]
