@@ -104,11 +104,80 @@
       "page": 23,
       "summary": "Publication disclaimer/legal text; no vehicle specification observations.",
       "new_master_records": 0
+    },
+    {
+      "page": 16,
+      "summary": "Extreme standard equipment includes wireless charging; exact applicability mapped to all eight active Extreme configurations.",
+      "new_master_records": 8,
+      "attribute_code": "wireless_charging",
+      "availability_status": "standard",
+      "configurations": [
+        "jogger_extreme_5seat_ecog120_manual",
+        "jogger_extreme_7seat_ecog120_manual",
+        "jogger_extreme_5seat_ecog120_automatic",
+        "jogger_extreme_7seat_ecog120_automatic",
+        "jogger_extreme_5seat_tce110_manual",
+        "jogger_extreme_7seat_tce110_manual",
+        "jogger_extreme_5seat_hybrid155_automatic",
+        "jogger_extreme_7seat_hybrid155_automatic"
+      ],
+      "source_text": "Ładowarka bezprzewodowa"
+    },
+    {
+      "page": 17,
+      "summary": "Journey standard equipment includes wireless charging; exact applicability mapped to all six active Journey configurations.",
+      "new_master_records": 6,
+      "attribute_code": "wireless_charging",
+      "availability_status": "standard",
+      "configurations": [
+        "jogger_journey_5seat_ecog120_automatic",
+        "jogger_journey_7seat_ecog120_automatic",
+        "jogger_journey_5seat_tce110_manual",
+        "jogger_journey_7seat_tce110_manual",
+        "jogger_journey_5seat_hybrid155_automatic",
+        "jogger_journey_7seat_hybrid155_automatic"
+      ],
+      "source_text": "Bezprzewodowa ładowarka"
+    },
+    {
+      "page": 14,
+      "summary": "Wireless charging is not stated in the reviewed Essential equipment list; omission is retained as unknown, not unavailable.",
+      "new_master_records": 2,
+      "attribute_code": "wireless_charging",
+      "availability_status": "unknown",
+      "configurations": [
+        "jogger_essential_5seat_ecog120_manual",
+        "jogger_essential_7seat_ecog120_manual"
+      ],
+      "source_text": "No wireless-charging statement in the reviewed Essential list."
+    },
+    {
+      "page": 15,
+      "summary": "Wireless charging is not stated in the reviewed Expression equipment list; omission is retained as unknown, not unavailable.",
+      "new_master_records": 6,
+      "attribute_code": "wireless_charging",
+      "availability_status": "unknown",
+      "configurations": [
+        "jogger_expression_5seat_ecog120_manual",
+        "jogger_expression_7seat_ecog120_manual",
+        "jogger_expression_5seat_tce110_manual",
+        "jogger_expression_7seat_tce110_manual",
+        "jogger_expression_5seat_hybrid155_automatic",
+        "jogger_expression_7seat_hybrid155_automatic"
+      ],
+      "source_text": "No wireless-charging statement in the reviewed Expression list."
     }
   ],
-  "confirmed_new_master_records": 22,
+  "confirmed_new_master_records": 44,
   "duplicate_imports": 0,
   "pdf_rerendered": false,
   "pdf_reextracted": false,
-  "next_step": "Continue exact row-level reconciliation of the remaining equipment candidates on pages 14–17. Pages 1–12 are already closed as non-import (except previously covered duplicate cargo mentions), page 13 reuses the existing colour review, pages 18 and 23 remain excluded, page 22 is already reconciled, and pages 19–21 are previously reviewed. Do not repeat any of those completed scopes."
+  "next_step": "Continue exact row-level reconciliation of the remaining equipment candidates on pages 14-17. Wireless charging is now resolved as 14 standard and 8 unknown observations; do not repeat this review or the earlier steering_type/usb_ports_count imports. Pages 18, 22, 23 and 19-21 remain closed/excluded as documented.",
+  "wireless_charging_disposition": {
+    "confirmed_standard": 14,
+    "reviewed_unknown": 8,
+    "not_available_inferred": 0,
+    "duplicate_imports": 0,
+    "ids": "11099-11120"
+  }
 }
