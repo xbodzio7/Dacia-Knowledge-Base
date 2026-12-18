@@ -1,42 +1,51 @@
-# Change-impact matrix — Jogger brochure residual reconciliation checkpoint
+# Change-impact matrix — Jogger brochure and configurator residual reconciliation checkpoint
 
 ## Package identity
 
 - Package: `jogger_brochure_residual_reconciliation_20261218_001`
-- PR: #1146
-- Base SHA: `46ddb0e18c63042f0e24369ea2003b70df8b97d8`
-- Candidate head SHA: updated after final matrix/CI commits
-- Change owner: DKB autonomous maintainer
-- Source: `src_pl_jogger_brochure_20251217`; archived Polish Jogger brochure dated 2025-12-17; SHA-256 `eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6`
-- Scope: exact electric power-steering observation for 22 source-linked Jogger configurations, plus durable reconciliation checkpoint and dependent completeness/reporting contracts.
+- Previously merged PR: #1146 (main commit `6dee85bfb9fba31c39cf5123cbe1649a54ebb14d`; exact tested head `9162b0f2eb320f944b18d666f00d864fad3e18ef`; all six required checks passed).
+- Current PR: #1147 (branch `data/jogger-emergency-brake-assist-20261218`; pending creation).
+- Base SHA: `6dee85bfb9fba31c39cf5123cbe1649a54ebb14d`
+- Candidate head SHA: pending exact-head CI.
+- Change owner: DKB autonomous maintainer.
+- Sources: archived Polish Jogger brochure `src_pl_jogger_brochure_20251217` (SHA-256 `eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6`); 22 retained 2026-08-09 Jogger configurator PDFs; current Jogger MY26 cennik `src_pl_jogger_price_my26_20261102`.
+- Scope: preserve the 22 merged `steering_type` observations; add the distinct AFU/EBA emergency-brake-assist attribute and 22 standard availability records; reconcile current cennik evidence, alias mapping, completeness scopes and durable reports.
 
-## Change inventory
+## Previously merged checkpoint — PR #1146
+
+- Added 22 `steering_type` observations, IDs 9075–9096, for all 22 exact Jogger configurations.
+- Updated four current and four historical Jogger completeness specifications and four reporting-scope tests; preserved July 2026 historical report cutoffs.
+- PR #1146 merged after all six required checks passed on its exact head. Post-merge Quality and Repository Baselines also passed.
+
+## Current PR #1147 change inventory
 
 | Entity type | Exact IDs / paths | Added | Changed | Removed | Evidence / reason |
 |---|---|---:|---:|---:|---|
-| Configuration values | `data/master/configuration_attribute_values.csv` | 22 | 0 | 0 | One `steering_type` observation per exact Jogger configuration; IDs 9075–9096; dated 2025-12-17. |
-| Import specification | `data/imports/brochure_technical_values/jogger-steering-type-20251217.json` | 1 | 0 | 0 | Source page 14 and grade inheritance pages 15–17; exact 22-configuration applicability. |
-| Importer and regression test | `tools/import_jogger_brochure_steering_type_20261218.py`; `tests/test_jogger_brochure_steering_type_20261218.py` | 2 | 0 | 0 | SHA-256/source/configuration/attribute/duplicate/idempotency guards and two focused test cases. |
-| Completeness specifications | Four current and four historical Jogger `*_completeness.json` files | 0 | 8 | 0 | Add the newly evidenced canonical technical slot so reporting does not classify valid observations as out-of-spec. |
-| Regression tests | Four Jogger reporting-scope tests plus three dated closure/boundary tests | 0 | 7 | 0 | Synchronize Jogger source-coverage section counts and preserve the July 2026 historical review cutoffs. |
-| Reports and registry | Jogger reconciliation JSON/Markdown; `data/reporting/report_registry.json` | 2 | 1 | 0 | Durable findings, provenance and direct-input dependency; preserve existing page reviews/imports. |
-| Project state and documentation | `project/state.json`, `project/STATE_SUMMARY.md`, README, CHANGELOG, ROADMAP, SESSION_STATE, SESSION_CONTINUITY | 0 | 7 | 0 | Record package progress and refresh baseline counters to 2,118 tests, 24,312 master rows and 9,065 configuration values. |
-| Change-impact documentation | This matrix | 1 | 0 | 0 | Required source/master-data impact review for the PR. |
+| Canonical attribute | `data/master/attributes.csv#426` | 1 | 0 | 0 | New boolean `emergency_brake_assist`; distinct from `automatic_emergency_braking` (AEBS07). |
+| Attribute aliases | `data/master/attribute_aliases.csv#afu,eba,brake_assist` | 3 | 0 | 0 | Read-legacy-only aliases prevent separate AFU/EBA/English duplicate attributes; new observations use the canonical code. |
+| Availability records | `data/master/configuration_attribute_availability.csv#11099-11120` | 22 | 0 | 0 | One standard AFU observation per exact active Jogger configuration, source-linked to its 2026-08-09 configurator PDF page 4. |
+| Import specification | `data/imports/configuration_attribute_availability/jogger-emergency-brake-assist-20260809.json` | 1 | 0 | 0 | Pins all 22 source PDFs, PDF SHA-256 values, retained page-4 text/render receipts, source links and canonical contract. |
+| Importer and regression test | `tools/import_jogger_emergency_brake_assist_20260809.py`; `tests/test_jogger_emergency_brake_assist_20260809.py` | 2 | 0 | 0 | Guarded, idempotent importer and two focused tests; `--check` is read-only. |
+| Completeness specifications | Four current and four historical Jogger `*_completeness.json` files | 0 | 8 | 0 | Add the new canonical equipment attribute to all eight exact reporting scopes. |
+| Regression tests | Four current Jogger reporting-scope test files | 0 | 4 | 0 | Update equipment denominators, section coverage and pairwise comparison counts for one standard attribute per configuration. |
+| Reports and registry | Jogger reconciliation JSON/Markdown; `data/reporting/report_registry.json` | 0 | 3 | 0 | Record AFU/EBA, cennik page-4 cross-check, recovered artifact identity, multimedia deferrals and exact input fingerprints. |
+| Project state and documentation | `project/state.json`, `project/STATE_SUMMARY.md`, README, CHANGELOG, ROADMAP, SESSION_STATE, SESSION_CONTINUITY | 0 | 7 | 0 | Refresh baseline to 2,120 tests, 24,338 master rows, 11,120 availability records and 419 attributes. |
+| Change-impact documentation | This matrix | 0 | 1 | 0 | Update the existing package matrix to cover the current PR and retain PR #1146 merge evidence. |
 
 ## Change-impact matrix
 
 | Area | Required evidence | Result (PASS / FAIL / N/A) | Evidence (command: ... / artifact: ...) | Notes / unresolved items |
 |---|---|---|---|---|
-| Canonical registries | Exact source, attribute, configuration and source/configuration references | PASS | artifact: data/master/configuration_attribute_values.csv | Observed: 22 new rows use existing active `steering_type`, 22 active Jogger configurations and existing source-configuration links; no new attribute, configuration or source registry identity was invented. |
-| Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/imports/brochure_technical_values/jogger-steering-type-20251217.json | Observed: the import specification fixes all 22 active Jogger configurations and page-14 Essential equipment inheritance through Expression, Extreme and Journey on pages 15–17. |
-| Portfolio summaries | Derived counts reconcile with emitted records | PASS | artifact: data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json | Observed: exactly 22 scalar observations were added; Jogger configuration-value coverage rises from 2,652/92 attribute groups to 2,674/93; no duplicate 1819 dm³ cargo import was repeated. |
-| Comparison scopes | Supported inclusion and reconciled pair/scope totals | PASS | artifact: data/reporting/jogger_ecog120_automatic_completeness.json | Observed: all four current and four historical Jogger completeness scopes include the new slot; the four regression tests update exact denominators and pairwise comparisons. |
-| Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | artifact: data/reporting/jogger_brochure_residual_reconciliation_20261218_001.md | Observed: JSON/Markdown checkpoint records the resolved steering gap, page dispositions, remaining row-level scope, current cennik boundary and reuse paths; registry direct dependencies match the report's input fingerprints. |
-| Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: project/state.json | No public release asset, export schema, SQLite schema or versioned product snapshot is changed by this data-only import. |
-| Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: tests/test_jogger_brochure_steering_type_20261218.py | Observed: two focused tests verify all 22 exact observations, source identity, source links, canonical attribute, idempotency and absence of duplicate rows; four existing reporting-scope tests are synchronized. |
-| Tooling | Isolated package/release tests; no real remote access | PASS | artifact: tools/import_jogger_brochure_steering_type_20261218.py | Observed: guarded importer verifies archived PDF SHA-256, source metadata, exact configuration links, active attribute contract, unique IDs/codes and observation identities; dated closure verifiers now exclude later IDs 9075–9096 from their 2026-07 snapshots. `--check` is read-only. |
-| Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: project/STATE_SUMMARY.md | Observed: canonical state, generated summary and four managed documentation baseline blocks were synchronized to 2,118 tests, 24,312 rows and 9,065 configuration values. Exact CI check remains authoritative. |
-| CI | Required checks pass on exact final head SHA | N/A | artifact: project/SESSION_CONTINUITY.md | Final-head CI is pending after the matrix and report-contract corrections. Do not merge until all six required checks pass on the same head, the branch is current and mergeability is clean. |
+| Canonical registries | Exact source, attribute, configuration and source/configuration references | PASS | artifact: `data/master/attributes.csv`, `data/master/attribute_aliases.csv`, `data/master/configuration_attribute_availability.csv` | Observed: 22 active source-linked Jogger configurations; new canonical attribute ID 426; three read-only aliases; no duplicate source/configuration or attribute identities. |
+| Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: `data/imports/configuration_attribute_availability/jogger-emergency-brake-assist-20260809.json` | Observed: all 22 configurator PDF page-4 ledger entries state AFU and separately list AEBS07; each maps to one active Jogger configuration and one active source. |
+| Portfolio summaries | Derived counts reconcile with emitted records | PASS | artifact: `data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json` | Observed: this PR adds 1 attribute, 3 aliases and 22 availability rows (26 master rows); combined Jogger checkpoint adds 48 master rows; Jogger availability rises to 2,092 rows across 68 attribute groups. |
+| Comparison scopes | Supported inclusion and reconciled pair/scope totals | PASS | artifact: four current and four historical Jogger completeness specifications | Observed: all eight specs include `emergency_brake_assist`; four current reporting tests update equipment and section denominators plus pairwise equal counts. |
+| Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | artifact: `data/reporting/jogger_brochure_residual_reconciliation_20261218_001.md` | Observed: report records AFU/EBA as distinct from AEBS07, current cennik page-4 findings, multimedia deferrals, source artifact reuse and direct input fingerprints; registry dependencies match the report input paths. |
+| Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: `project/state.json` | No public release asset, export schema, SQLite schema or versioned product snapshot is changed by this data-only import. |
+| Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: `tests/test_jogger_emergency_brake_assist_20260809.py` | Observed: two focused tests verify all 22 source/page receipts, canonical/alias contract, distinction from AEBS07, exact standard rows and idempotency; prior July closure tests remain bounded to their historical IDs. |
+| Tooling | Isolated package/release tests; no real remote access | PASS | artifact: `tools/import_jogger_emergency_brake_assist_20260809.py` | Observed: guarded importer pins the retained ledger SHA, verifies PDF SHA-256, page-4 text/render hashes, source metadata, configuration links, attribute aliases, exact IDs and duplicate identities. No PDF render/extraction step is invoked. |
+| Generated documentation | Canonical generators and baseline checks pass | N/A | artifact: `project/STATE_SUMMARY.md` | State and four managed documentation baseline blocks are refreshed; the final documentation-baseline check must pass on the exact PR head. |
+| CI | Required checks pass on exact final head SHA | N/A | artifact: `project/SESSION_CONTINUITY.md` | PR #1147 exact-head CI is pending. Do not merge until all six required checks pass on the same head, the branch is current and mergeability is clean. |
 
 ## Test-contract review
 
@@ -51,19 +60,24 @@
 - [x] Negative-path fixtures cannot contaminate success-path tests.
 - [x] The final diff was reviewed against the exact base SHA.
 
+## Current cennik evidence and explicit deferrals
+
+- Recovered the already-generated Jogger MY26 cennik page-4 text from workflow run #44948446147, artifact #14725010364; page-text SHA-256 `ef1722244bcc44b17639c37750d6a94f0b923b37b83bc26ab191306ca616deb1`, render SHA-256 `820732a1720b2fbbf7df8d7818cc56b25d0656ae03e7b1e4fa9b1cce8ae83a7a`. No extraction or rendering was repeated.
+- The cennik page corroborates electric power steering for Essential, Expression and Extreme, but does not state AFU/EBA. The current configurator PDF page-4 evidence is therefore used for the missing AFU feature.
+- Do not map the cennik's 1/1/2 multimedia-system USB socket counts to the generic total-vehicle `usb_ports_count` attribute; rear USB-C availability is tracked separately.
+- Do not import wireless smartphone replication: the current cennik states USB-only screen mirroring, while the older brochure mentions USB and Wi-Fi.
+- Existing `speaker_count` and `infotainment_screen_size` observations remain reused; no duplicate import.
+
 ## Failure classification
 
 | Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
-| First validation rejected the new steering observations as unlisted technical slots in four current and four historical Jogger scopes | stale report / brittle test contract | Python 3.10/3.13/3.14 logs; current and historical Jogger completeness specifications | Add the source-backed `steering_type` slot to all eight specs and synchronize the four exact regression expectations; do not alter or remove historical observations | Reporting jobs passed on the next tested candidate; final exact-head CI pending |
-| Report freshness rejected the first checkpoint metadata because its dependency list mixed direct inputs with referenced artifacts and its Markdown Scope parity was not exact | report metadata contract | `tools/report_freshness.py`; Python Quality logs | Restrict `depends_on_paths` to the sole direct fingerprinted input (candidate ledger) and use one exact Scope string in JSON and Markdown; keep other reuse references in report body | Corrected candidate; final exact-head CI pending |
-| Change-impact guard required one package matrix for source/master-data and completeness-scope changes | repository policy guard | `tools/change_impact_matrix.py`; Python 3.14 Quality log | Add this complete matrix with all ten required areas and the exact test-contract checklist | Matrix added; final exact-head CI pending |
-| Later Jogger steering observations were incorrectly counted inside 2026-07 historical brochure closure tests, and live Jogger source-coverage section denominators increased by one per affected configuration | stale historical scope / brittle test contract | Python 3.10/3.13 logs; July closure verifier filters; four Jogger source-coverage outputs | Exclude IDs 9075–9096 from July-dated closure verifiers/tests, retain the original 277/1,606 historical counts, update the live source-coverage section expectations to 128/192/198/192, and refresh the live master growth assertion from 4,739 to 4,761 | Corrected candidate; final exact-head CI pending |
-| Documentation baseline initially lagged the new rows and test cases | generated documentation drift | `tools/documentation_baseline.py`; baseline check output | Refresh state counters and all four managed documentation blocks | Generated documentation check passed on the tested candidate; final exact-head CI pending |
+| PR #1146 initially treated later steering IDs as part of the July 2026 historical closure scope and had stale Jogger section denominators | stale historical scope / brittle test contract | PR #1146 Python 3.10/3.13 logs; July closure verifier; four Jogger source-coverage reports | Excluded IDs 9075–9096 from the July-dated verifiers/tests and synchronized live section counts; PR #1146 subsequently passed all six required checks and post-merge Quality/Baselines. | Resolved in merged PR #1146. |
+| Current PR #1147 | not yet observed | exact-head CI pending | Diagnose only failures reported by the current exact-head run; do not repeat PDF analysis. | Pending. |
 
 ## Closure
 
 - Final tested head SHA: pending exact-head CI.
 - Required checks: Python 3.10; Python 3.13; Python 3.14; Package workflow / Windows; Generated documentation / documentation-baseline --check; Repository state / project-state --check.
-- No PDF extraction or rendering was repeated; prior Jogger page reviews, candidate ledger, imports and receipts remain the source of continuity.
+- No PDF extraction or rendering was repeated. Existing brochure page reviews, configurator page ledger and cennik workflow artifact were reused.
 - Merge only after all six required checks pass on the exact final head, the branch is zero commits behind main and mergeability is clean.
