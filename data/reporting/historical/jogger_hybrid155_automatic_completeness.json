@@ -194,6 +194,12 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "third_row_folding",
+      "fuel_type_code": "",
+      "source_code": "src_pl_jogger_brochure_20251217",
+      "effective_from": "2025-12-17"
+    },
+    {
       "attribute_code": "top_speed",
       "fuel_type_code": ""
     },
@@ -231,6 +237,7 @@
     "automatic_emergency_braking",
     "automatic_headlights",
     "blind_spot_monitoring",
+    "cargo_cover",
     "central_locking",
     "cruise_control",
     "curtain_airbags",
@@ -242,6 +249,7 @@
     "emergency_call_ecall",
     "extended_grip",
     "fog_lights",
+    "front_12v_socket",
     "front_centre_armrest",
     "front_parking_sensors",
     "front_seat_belt_pretensioners",
@@ -281,7 +289,23 @@
     "wireless_charging"
   ],
   "not_applicable": {
-    "technical": [],
+    "technical": [
+      {
+        "configuration_code": "jogger_expression_5seat_hybrid155_automatic",
+        "attribute_code": "third_row_folding",
+        "fuel_type_code": ""
+      },
+      {
+        "configuration_code": "jogger_extreme_5seat_hybrid155_automatic",
+        "attribute_code": "third_row_folding",
+        "fuel_type_code": ""
+      },
+      {
+        "configuration_code": "jogger_journey_5seat_hybrid155_automatic",
+        "attribute_code": "third_row_folding",
+        "fuel_type_code": ""
+      }
+    ],
     "equipment": []
   }
 }
