@@ -417,3 +417,4 @@ id,code,category,name,data_type,unit,description,status
 423,interface_language_source_stated,Infotainment,Source-stated interface language,string,,Vehicle interface or message language explicitly stated by the source.,active
 424,youclip_mount_points,Infotainment,YouClip mounting points,integer,,Number of YouClip mounting points explicitly stated for a configuration.,active
 425,overall_width_with_mirrors_folded,Dimensions,Overall width with mirrors folded,integer,mm,Overall vehicle width including exterior mirrors in the folded position.,active
+426,front_12v_socket,Electric System,Front 12 V socket,boolean,,12-volt power socket located in the front cabin; distinct from the luggage-compartment socket.,active
