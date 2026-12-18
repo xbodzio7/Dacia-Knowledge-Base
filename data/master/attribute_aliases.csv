@@ -4,3 +4,6 @@ vehicle_length,overall_length,read_legacy_only,"Duplicate overall vehicle length
 vehicle_height,overall_height,read_legacy_only,"Duplicate overall vehicle height definition; no scalar observations under vehicle_height. Keep historical references readable."
 number_of_cylinders,cylinder_count,read_legacy_only,"Duplicate engine cylinder-count definition; no scalar observations under number_of_cylinders. Keep historical references readable."
 number_of_gears,gear_count,read_legacy_only,"Duplicate gear-count definition; no scalar observations under number_of_gears. Keep historical references readable."
+afu,emergency_brake_assist,read_legacy_only,Official Polish configurator abbreviation AFU (wspomaganie nagłego hamowania) denotes emergency brake assist; keep read-only to prevent a duplicate attribute.
+eba,emergency_brake_assist,read_legacy_only,Official brochure abbreviation EBA denotes the same emergency brake-assist function; keep read-only to prevent a duplicate attribute.
+brake_assist,emergency_brake_assist,read_legacy_only,English legacy synonym for emergency brake assist; keep read-only so new observations use the canonical code.
