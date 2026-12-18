@@ -231,13 +231,22 @@
       "attribute_code": "youclip_phone_holder",
       "status": "unresolved_exact_attribute_mapping",
       "source_text": "odłączanym uchwytem na telefon"
+    },
+    {
+      "page": 14,
+      "summary": "Spare wheel and jack are listed as optional equipment; the footnote states the spare wheel replaces the tyre repair kit. Exact spare-wheel type is not stated.",
+      "new_master_records": 22,
+      "attribute_code": "spare_wheel_type",
+      "availability_status": "optional",
+      "configurations": "all 22 active Jogger configurations",
+      "source_text": "Koło zapasowe + podnośnik; zamiast zestawu naprawczego do kół"
     }
   ],
-  "confirmed_new_master_records": 84,
+  "confirmed_new_master_records": 106,
   "duplicate_imports": 0,
   "pdf_rerendered": false,
   "pdf_reextracted": false,
-  "next_step": "Continue candidate-level reconciliation for the remaining items on pages 14–17, reusing all current and historical findings. Do not repeat wireless charging, front 12 V socket, cargo cover, third-row folding, USB-C counts, steering_type, or the two YouClip unresolved decisions unless new evidence changes their status.",
+  "next_step": "Continue candidate-level reconciliation for the remaining items on pages 14–17, reusing all current and historical findings. Do not repeat wireless charging, front 12 V socket, cargo cover, third-row folding, spare-wheel optionality, USB-C counts, steering_type, or the two YouClip unresolved decisions unless new evidence changes their status.",
   "wireless_charging_disposition": {
     "confirmed_standard": 14,
     "reviewed_unknown": 8,
@@ -246,8 +255,8 @@
     "duplicate_imports": 0,
     "ids": "11099-11120"
   },
-  "total_new_master_rows": 99,
-  "new_master_rows_in_current_pr": 77,
+  "total_new_master_rows": 121,
+  "new_master_rows_in_current_pr": 99,
   "reviewed_unknown_records": 15,
   "new_attribute_records": 1,
   "front_12v_socket_disposition": {
@@ -295,5 +304,11 @@
     "candidate_ledger_total": 189,
     "scope_status": "partially_reconciled",
     "note": "This package resolves only the explicitly listed candidates and imports. The 189-candidate page 14–17 ledger has not been fully exhausted; remaining candidates must be reconciled in bulk without repeating the closed items."
+  },
+  "spare_wheel_option_disposition": {
+    "optional": 22,
+    "attribute_code": "spare_wheel_type",
+    "type_value_inferred": false,
+    "replaces_tyre_repair_kit": true
   }
 }
