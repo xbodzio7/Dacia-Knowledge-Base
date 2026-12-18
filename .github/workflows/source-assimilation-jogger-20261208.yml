@@ -1,0 +1,194 @@
+name: Jogger MY26 2026-12-08 source capture
+
+on:
+  push:
+    branches:
+      - docs/dkb-bulk-data-default-20261218
+    paths:
+      - .github/workflows/source-assimilation-jogger-20261208.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Install PDF utilities
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+
+      - name: Download, verify and archive official current cennik
+        shell: bash
+        env:
+          SOURCE_URL: https://cdn.group.renault.com/dac/pl/pdf/cenniki/jogger-price.pdf.asset.pdf/1796717679436.pdf
+        run: |
+          set -euo pipefail
+          test "${GITHUB_REF_NAME}" = "docs/dkb-bulk-data-default-20261218"
+          mkdir -p PDF/Cenniki data/source_intake project/packages /tmp/jogger-current
+          PDF="PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf"
+          curl --fail --location --retry 3 --retry-delay 2 "$SOURCE_URL" -o "$PDF"
+          pdfinfo "$PDF" > /tmp/jogger-current/pdfinfo.txt
+          PAGES="$(awk '/^Pages:/ {print $2}' /tmp/jogger-current/pdfinfo.txt)"
+          test "$PAGES" = "9"
+          pdftotext -layout "$PDF" /tmp/jogger-current/current.txt
+          for page in $(seq 1 "$PAGES"); do
+            pdftotext -layout -f "$page" -l "$page" "$PDF" "/tmp/jogger-current/page-$page.txt"
+            sha256sum "/tmp/jogger-current/page-$page.txt" | awk '{print $1}' > "/tmp/jogger-current/page-$page.txt.sha256"
+            pdftoppm -f "$page" -l "$page" -png -r 120 "$PDF" "/tmp/jogger-current/page-$page" >/dev/null 2>&1
+          done
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, json, re, subprocess
+          pdf=Path("PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf")
+          work=Path("/tmp/jogger-current")
+          full=(work/"current.txt").read_text(encoding="utf-8",errors="replace")
+          pages={i:(work/f"page-{i}.txt").read_text(encoding="utf-8",errors="replace") for i in range(1,10)}
+          def norm(s): return re.sub(r"\s+"," ",s).casefold()
+          all_text=norm(full)
+          page1=norm(pages[1])
+          required_page1=["08.12.2026","88 950","93 450","96 800","101 300"]
+          required_all=["klimatyzacja automatyczna","hamulec postojowy","keyless entry","fotele przednie podgrzewane","media nav","pakiet zimowy","pakiet drive","uchylane okno w 3 rzędzie"]
+          missing=[x for x in required_page1 if x not in page1]+[x for x in required_all if x not in all_text]
+          if missing:
+              raise SystemExit("Required official cennik markers missing: "+", ".join(missing))
+          old=Path("PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf")
+          old_page_hashes={}
+          if old.is_file():
+              for i in range(1,10):
+                  result=subprocess.run(["pdftotext","-layout","-f",str(i),"-l",str(i),str(old),"-"],check=True,capture_output=True,text=True)
+                  old_page_hashes[str(i)]=hashlib.sha256(result.stdout.encode("utf-8")).hexdigest()
+          page_hashes={str(i):hashlib.sha256(pages[i].encode("utf-8")).hexdigest() for i in pages}
+          changed=[int(i) for i,h in page_hashes.items() if old_page_hashes.get(i)!=h]
+          digest=hashlib.sha256(pdf.read_bytes()).hexdigest()
+          size=pdf.stat().st_size
+          manifest={
+              "schema_version":1,
+              "source_code":"src_pl_jogger_price_my26_20261208",
+              "source_url":"https://cdn.group.renault.com/dac/pl/pdf/cenniki/jogger-price.pdf.asset.pdf/1796717679436.pdf",
+              "document_date":"2026-12-08",
+              "effective_date":"2026-12-08",
+              "market":"PL",
+              "publisher":"Dacia",
+              "file_path":"PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf",
+              "sha256":digest,
+              "file_size_bytes":size,
+              "page_count":len(pages),
+              "expected_page_count":9,
+              "verification_status":"verified",
+              "required_markers":{"page_1":required_page1,"whole_document":required_all},
+              "page_text_sha256":page_hashes,
+              "previous_source_code":"src_pl_jogger_price_my26_20261102",
+              "previous_page_text_sha256":old_page_hashes,
+              "changed_pages_vs_20261102":changed,
+              "notes":"Official current Polish MY26 Jogger cennik effective 2026-12-08. Page 1 includes the new Expression Eco-G 120 automatic 5-seat and 7-seat catalogue prices. Page text and renders were captured for all nine pages; the previous 2026-11-02 source remains historical."
+          }
+          Path("data/source_intake/jogger_my26_20261208_capture.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          Path("data/source_intake/jogger_my26_20261208.sha256").write_text(f"{digest}  {pdf.name}\n",encoding="utf-8")
+          lines=[
+              "# Jogger MY26 cennik — 2026-12-08 source capture",
+              "",
+              f"- Source code: `{manifest['source_code']}`",
+              f"- Official URL: {manifest['source_url']}",
+              f"- SHA-256: `{digest}`",
+              f"- File size: {size:,} bytes",
+              f"- Pages: {len(pages)}",
+              f"- Changed pages vs 2026-11-02 extracted text: {', '.join(map(str,changed)) or 'none'}",
+              "- Page 1: verified effective date 2026-12-08 and Expression Eco-G 120 automatic prices 88,950 PLN (5-seat) and 93,450 PLN (7-seat).",
+              "- Page 3/4: current equipment and commercial option matrices captured; exact status corrections and new-config mappings are reconciled in the current cennik report.",
+              "- Page 5: technical table captured; do not re-extract if the existing page-5 evidence remains identical.",
+              "",
+              "All nine page text files and PNG renders are retained in the workflow artifact `jogger-my26-20261208-capture`."
+          ]
+          Path("project/packages/JOGGER_MY26_20261208_SOURCE_CAPTURE.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+          print(json.dumps(manifest,ensure_ascii=False,indent=2))
+          PY
+
+      - name: Register immutable source and current configuration links
+        shell: bash
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+          from collections import OrderedDict
+          root=Path(".")
+          manifest=__import__("json").loads((root/"data/source_intake/jogger_my26_20261208_capture.json").read_text(encoding="utf-8"))
+          code=manifest["source_code"]
+          def load(path):
+              with path.open(encoding="utf-8-sig",newline="") as h:
+                  reader=csv.DictReader(h); fields=reader.fieldnames; rows=list(reader)
+              return fields,rows
+          def save(path,fields,rows):
+              with path.open("w",encoding="utf-8",newline="") as h:
+                  w=csv.DictWriter(h,fieldnames=fields,lineterminator="\n"); w.writeheader(); w.writerows(rows)
+          # Correct the prior edition's effective-date description; retain its identity and hash.
+          path=root/"data/master/sources.csv"; fields,rows=load(path)
+          for row in rows:
+              if row["code"]=="src_pl_jogger_price_my26_20261102":
+                  row["notes"]="Historical prior official Polish Jogger MY26 cennik effective 2026-11-02; retained for historical comparison. Superseded for the current lineup by the official 2026-12-08 edition."
+          if not any(row["code"]==code for row in rows):
+              new={"id":str(max(int(x["id"]) for x in rows)+1),"code":code,"source_type":"configuration_pdf","title":"DACIA JOGGER cennik MY26 2026-12-08","publisher":"Dacia","market":"PL","document_date":"2026-12-08","external_reference":manifest["source_url"],"file_path":manifest["file_path"],"sha256":manifest["sha256"],"status":"active","notes":"Official Polish Jogger MY26 nine-page cennik effective 2026-12-08; archived and SHA-256 verified. Current catalogue price matrix, grade equipment/options matrices and technical table."}
+              rows.append(new)
+          save(path,fields,rows)
+          # Add model and grade links.
+          path=root/"data/master/source_models.csv"; fields,rows=load(path)
+          if not any(x["source_code"]==code and x["model_code"]=="jogger" for x in rows):
+              rows.append({"id":str(max(int(x["id"]) for x in rows)+1),"source_code":code,"model_code":"jogger","relationship":"price_list_for","notes":"Official Polish MY26 Jogger cennik effective 2026-12-08."})
+          save(path,fields,rows)
+          path=root/"data/master/source_versions.csv"; fields,rows=load(path)
+          for version in ["jogger_essential","jogger_expression","jogger_extreme"]:
+              if not any(x["source_code"]==code and x["version_code"]==version for x in rows):
+                  rows.append({"id":str(max(int(x["id"]) for x in rows)+1),"source_code":code,"version_code":version,"relationship":"documents","notes":"Grade column in official Polish Jogger MY26 price matrix page 1 and equipment matrix pages 3–4; effective 2026-12-08."})
+          save(path,fields,rows)
+          # The 13 current priced configurations are explicitly linked to this edition.
+          current=[
+              "jogger_essential_5seat_ecog120_manual",
+              "jogger_expression_5seat_ecog120_manual",
+              "jogger_expression_7seat_ecog120_manual",
+              "jogger_expression_5seat_ecog120_automatic",
+              "jogger_expression_7seat_ecog120_automatic",
+              "jogger_expression_5seat_hybrid155_automatic",
+              "jogger_expression_7seat_hybrid155_automatic",
+              "jogger_extreme_5seat_ecog120_manual",
+              "jogger_extreme_7seat_ecog120_manual",
+              "jogger_extreme_5seat_ecog120_automatic",
+              "jogger_extreme_7seat_ecog120_automatic",
+              "jogger_extreme_5seat_hybrid155_automatic",
+              "jogger_extreme_7seat_hybrid155_automatic"
+          ]
+          path=root/"data/master/source_configurations.csv"; fields,rows=load(path)
+          for row in rows:
+              if row["source_code"]=="src_pl_jogger_price_my26_20261102" and row["configuration_code"] in current:
+                  row["source_code"]=code
+                  row["notes"]="Page-1 current catalogue matrix and grade equipment/options matrices pages 3–4; effective 2026-12-08."
+          for config in current:
+              if not any(x["source_code"]==code and x["configuration_code"]==config for x in rows):
+                  rows.append({"id":str(max(int(x["id"]) for x in rows)+1),"source_code":code,"configuration_code":config,"relationship":"documents","notes":"Page-1 current catalogue matrix and grade equipment/options matrices pages 3–4; effective 2026-12-08."})
+          save(path,fields,rows)
+          PY
+
+      - name: Commit archived source and verified capture manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf" data/source_intake/jogger_my26_20261208_capture.json data/source_intake/jogger_my26_20261208.sha256 project/packages/JOGGER_MY26_20261208_SOURCE_CAPTURE.md data/master/sources.csv data/master/source_models.csv data/master/source_versions.csv data/master/source_configurations.csv
+          git commit -m "source: archive verified Jogger MY26 cennik 2026-12-08"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+
+      - name: Upload full nine-page text and render evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: jogger-my26-20261208-capture
+          path: /tmp/jogger-current/
+          if-no-files-found: error
+          retention-days: 30
