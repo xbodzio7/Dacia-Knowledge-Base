@@ -1,3 +1,15 @@
+# Latest durable checkpoint — 2026-12-18 (canonical attribute alias write protection)
+
+- PR #1143 merged after all six required checks passed on its exact head; main merge commit: `07f88c59afd725d98108bddd373b541623dfd405`.
+- Duplicate audit is recorded in `project/ATTRIBUTE_CANONICALIZATION_AUDIT.md`; machine-readable candidates are in `data/reporting/attribute_alias_candidates_20261218.csv`.
+- Added `data/master/attribute_aliases.csv` with five high-confidence legacy aliases: `drive_layout → drive_type`, `vehicle_length → overall_length`, `vehicle_height → overall_height`, `number_of_cylinders → cylinder_count`, `number_of_gears → gear_count`. All are `read_legacy_only`; no historical master observations were rewritten.
+- Added `tools/validators/attribute_aliases.py`; both declarative scalar and range importers now reject new observations under registered legacy alias codes. Tests cover registry validity and both import paths.
+- Current branch: `feature/attribute-alias-write-guard-20261218`. No data values were added; this change prevents future duplicate attribute creation. Master baseline expected after this branch: 49 CSV files, 24,289 rows, 2,115 tests; configuration values 9,043; availability 11,098; ranges 472.
+- Important limitation: historical 70 `drive_layout` observations remain unchanged. The source values include `4x2`, `4x4` and `przedni`; only a source-backed controlled mapping may migrate them. Do not equate `4x2` with FWD by inference. The older configurator/materializer scripts still contain legacy mappings and must be audited before reuse.
+- Next: validate exact-head CI, repair any failures, then update historical importers to canonical codes with explicit value mapping/defer rules; only then plan non-destructive observation migration and remove obsolete definitions after all references are reconciled.
+
+---
+
 # Latest durable checkpoint — 2026-12-17 (Duster Mini speaker-count 4x2 coverage; PR #1137)
 
 - **Verified main/base:** `79be65421181816f034177a76a70e17f17a79012`.
