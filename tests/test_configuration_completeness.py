@@ -289,7 +289,7 @@ class ConfigurationCompletenessTests(unittest.TestCase):
         self.assertTrue(
             any(
                 gap['attribute_code'] == 'overall_height'
-                for gap in report['technical_gaps']
+                for gap in report['gaps']['technical']
             )
         )
 
