@@ -42,9 +42,9 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 ## Next package
 
-**Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation** — `active`
+**Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation** — `complete`
 
-Review the 18 outstanding physical pages of the archived 25-page Polish Duster Mini brochure, classify all 460 retained text candidates against current source-linked master data and import only exact verified missing facts. Reuse all prior page reviews and imports.
+All 460 residual candidates across 18 pages have durable dispositions. No duplicate master rows were added by the residual visual reconciliation; the nine source-backed speaker-count observations were imported separately. All prior page reviews and imports were reused.
 
 ## Autonomy
 
