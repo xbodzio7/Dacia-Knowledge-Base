@@ -4,27 +4,23 @@
   "configurations": [
     {
       "configuration_code": "jogger_essential_5seat_ecog120_manual",
-      "source_code": "src_pl_jogger_price_my26_20260703"
-    },
-    {
-      "configuration_code": "jogger_essential_7seat_ecog120_manual",
-      "source_code": "src_pl_jogger_price_my26_20260703"
+      "source_code": "src_pl_jogger_price_my26_20261102"
     },
     {
       "configuration_code": "jogger_expression_5seat_ecog120_manual",
-      "source_code": "src_pl_jogger_price_my26_20260703"
+      "source_code": "src_pl_jogger_price_my26_20261102"
     },
     {
       "configuration_code": "jogger_expression_7seat_ecog120_manual",
-      "source_code": "src_pl_jogger_price_my26_20260703"
+      "source_code": "src_pl_jogger_price_my26_20261102"
     },
     {
       "configuration_code": "jogger_extreme_5seat_ecog120_manual",
-      "source_code": "src_pl_jogger_price_my26_20260703"
+      "source_code": "src_pl_jogger_price_my26_20261102"
     },
     {
       "configuration_code": "jogger_extreme_7seat_ecog120_manual",
-      "source_code": "src_pl_jogger_price_my26_20260703"
+      "source_code": "src_pl_jogger_price_my26_20261102"
     }
   ],
   "technical_slots": [
@@ -319,6 +315,7 @@
     "speed_limiter",
     "steering_wheel_height_adjustment",
     "steering_wheel_reach_adjustment",
+    "third_row_opening_window",
     "traffic_sign_recognition",
     "tyre_pressure_monitoring_system",
     "tyre_repair_kit",
@@ -342,6 +339,19 @@
         "fuel_type_code": ""
       }
     ],
-    "equipment": []
+    "equipment": [
+      {
+        "configuration_code": "jogger_essential_5seat_ecog120_manual",
+        "attribute_code": "third_row_opening_window"
+      },
+      {
+        "configuration_code": "jogger_expression_5seat_ecog120_manual",
+        "attribute_code": "third_row_opening_window"
+      },
+      {
+        "configuration_code": "jogger_extreme_5seat_ecog120_manual",
+        "attribute_code": "third_row_opening_window"
+      }
+    ]
   }
 }
