@@ -31,7 +31,7 @@
 - Configuration value ranges: 472
 - Configuration range import specifications: 28
 - Availability records: 11120
-- Canonical attributes: 418
+- Canonical attributes: 419
 - Attribute categories: 30
 
 ## Current package
