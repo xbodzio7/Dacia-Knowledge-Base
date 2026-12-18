@@ -36,9 +36,9 @@
 
 ## Current package
 
-**Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation** — `complete`
+**Sandero Brochure Remaining Rendered-Page Inventory and Source-to-Master Closure** — `complete`
 
-Review the 18 outstanding physical pages of the archived 25-page Polish Duster Mini brochure, classify all 460 retained text candidates against current source-linked master data and import only exact verified missing facts. Reuse all prior page reviews and imports.
+Complete remaining rendered-page evidence and source-to-master classification for the archived 21-page Sandero hatchback brochure; reuse every valid existing page artifact and review only pages lacking valid evidence, without repeating the 12 completed imports.
 
 ## Next package
 
