@@ -28,7 +28,7 @@ The retained ledger contains 817 candidates. Pages 19–21 account for 279 candi
 
 - Repeated **1819 dm³** maximum-boot-capacity statements on pages 2 and 8 are already covered by the existing cargo import. No duplicate import.
 - Page 13's seven named colours, finish notes and Essential restrictions are documented in the existing colour review. The current 2026-11-02 cennik does not provide an exact named-colour/grade mapping for the metallic price pair.
-- Pages 14–17 contain 189 equipment candidates. Current Jogger master coverage includes 22 configurations, 2,070 availability rows across 67 attribute groups, and 2,652 configuration-value rows across 92 attributes. These totals are a coverage baseline, not proof every brochure line is mapped. Row-level reconciliation remains necessary.
+- Pages 14–17 contain 189 equipment candidates. A source-backed gap was confirmed and imported: **electric power steering** (`steering_type`) for all 22 exact Jogger configurations, using the Essential base list on page 14 and the explicit grade inheritance on pages 15–17. The import is 22 dated observations (IDs 9075–9096). Current Jogger master coverage includes 2,070 availability rows across 67 attribute groups and 2,652 configuration-value rows across 92 attributes. These totals are a coverage baseline, not proof every remaining brochure line is mapped; row-level reconciliation continues.
 - Page 18's 310 L Aero Cargo Box is accessory capacity, not boot capacity. Its 1,200 kg trailer statement cannot be generalized: current configuration-linked observations distinguish 1,000 kg for Hybrid 155 from 1,200 kg for other powertrains. The 80 kg vertical load describes the tow-hitch accessory; exact vehicle-configuration applicability is not established. Neither value is projected across all Jogger configurations.
 - Page 22's 11 dimension attributes across 22 configurations and 242 scalar observations already have a visual semantic review and import. No rerender or re-extraction.
 - Pages 19–21 remain excluded because their earlier reviews, receipts and imports are retained.
@@ -39,9 +39,9 @@ The 2026-11-02 Jogger MY26 cennik has an existing nine-page review. Catalogue pr
 
 ## Result and next action
 
-- New master records in this checkpoint: **0**.
+- New master records in this checkpoint: **22** (electric power steering).
 - Duplicate import avoided: **1** (1819 dm³).
 - PDF extraction/rendering repeated: **no**.
-- Next: complete a fact-by-fact crosswalk of pages 14–17 against current configuration evidence and canonical attributes; import only exact confirmed gaps. Keep page-18 accessory specifications out of vehicle-level configuration data unless exact applicability and a suitable data contract are established.
+- Next: continue the fact-by-fact crosswalk of the remaining equipment lines on pages 14–17 against current configuration evidence and canonical attributes; import only exact confirmed gaps. Keep page-18 accessory specifications out of vehicle-level configuration data unless exact applicability and a suitable data contract are established.
 
 All input report and import paths are retained in the JSON checkpoint so the same comparisons can resume without repeating extraction or prior page reviews.
