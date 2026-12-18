@@ -2510,3 +2510,13 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - Activated package duster_mini_brochure_residual_source_wide_inventory_20261215_001. Added a fixed render-only runner/workflow and an idempotent AE dispatch gate. It verifies source SHA-256 84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e463e4632dd6ce85e8, page count 25, renders only the 18 residual pages at 120 DPI, and records per-image hashes. No text extraction, OCR, PDF repeat work, import or master mutation in this render phase.
 - Test baseline advanced 2108 -> 2112; project state summary and managed documentation baseline blocks synchronized.
 - Next: inspect the render artifact, classify the 460 existing candidates, and append only exact verified missing facts. Preserve manual-only Eco-G, exact configuration boundaries, and all prior page review/import receipts.
+
+## Jogger brochure reconciliation checkpoint — 2026-12-18
+
+- PR #1145 merged as `46ddb0e18c63042f0e24369ea2003b70df8b97d8` after all six required checks passed on exact head `cf63971ce834754f7ce133756d86c14df928ecaa`.
+- Durable checkpoint: `data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json` and `data/reporting/jogger_brochure_residual_reconciliation_20261218_001.md`; registered in `data/reporting/report_registry.json` and linked from `project/state.json`.
+- Reused the existing 817-candidate ledger. The 279 candidates on pages 19–21 remain excluded from repeat work. Page 13 reuses the existing colour review; page 22 reuses the visual dimension review and 242 imported scalar observations; page 23 is legal/navigation non-import.
+- Remaining fact-level scope is primarily 189 candidates on pages 14–17; current Jogger master baseline is 22 configurations, 2,070 availability rows/67 attribute groups, and 2,652 value rows/92 attribute groups. These totals are a baseline, not proof every candidate is covered. Continue row-level reconciliation.
+- Page 18 accessory facts are deliberately not projected into vehicle configurations: 310 L Cargo Box is accessory capacity; 1,200 kg is not universal (Hybrid 155 has 1,000 kg current source-linked observations); 80 kg vertical load is hitch-accessory-specific with no exact configuration applicability. No import.
+- Pages 1–12 and 23 are closed as non-import except the repeated 1819 dm³ cargo fact, already covered by the existing import. No PDF extraction/rendering repeated.
+- No new master records in this checkpoint; one duplicate import avoided.
