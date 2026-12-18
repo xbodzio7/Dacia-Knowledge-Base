@@ -1,0 +1,83 @@
+{
+  "report_id": "jogger_brochure_pages14_16_reconciliation_20261218_001",
+  "created_at": "2026-12-18",
+  "status": "reviewed_no_new_import",
+  "source": {
+    "source_code": "src_pl_jogger_brochure_20251217",
+    "path": "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf",
+    "sha256": "eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6",
+    "page_count": 23
+  },
+  "scope": {
+    "pages": [
+      14,
+      15,
+      16
+    ],
+    "candidate_count": 96,
+    "focus": "trim equipment reconciliation"
+  },
+  "method": [
+    "Reuse official_dacia_pdf_candidate_ledger.json; no PDF rerender or re-extraction.",
+    "Compare brochure statements with current master attribute vocabulary and Jogger configuration availability/value records.",
+    "Do not convert brochure marketing/appearance descriptions into technical attributes without an exact canonical mapping.",
+    "Do not duplicate facts already represented by current source-backed master observations."
+  ],
+  "findings": [
+    {
+      "id": "essential-standard-equipment",
+      "page": 14,
+      "status": "already_covered_or_not_canonical",
+      "detail": "Equipment statements on page 14 substantially overlap existing Jogger trim-level availability coverage. Rows must be mapped individually to canonical attributes before any future import; the page-level list itself is not a set of new records."
+    },
+    {
+      "id": "expression-standard-equipment",
+      "page": 15,
+      "status": "already_covered_or_not_canonical",
+      "detail": "Page 15 describes expression as essential plus and lists equipment, multimedia and options. Existing Jogger availability records already cover the principal canonical equipment categories; no safe additional configuration mapping was established in this pass."
+    },
+    {
+      "id": "multimedia-speaker-count",
+      "pages": [
+        14,
+        15,
+        16
+      ],
+      "status": "existing_values_reused",
+      "detail": "Canonical attribute speaker_count exists. Master already contains 22 Jogger observations from saved configurator PDFs, including 2 speakers for essential, 4 for expression/extreme and 6 for journey configurations. Brochure descriptions (2 speakers for Media Control; 4 speakers for Media Display; optional Media Nav Live with 6 speakers) do not justify a second import without an exact configuration/option crosswalk."
+    },
+    {
+      "id": "screen-size",
+      "pages": [
+        15,
+        16
+      ],
+      "status": "existing_values_reused",
+      "detail": "Canonical infotainment_screen_size observations already exist for Jogger configurations, including 10-inch displays. Do not duplicate the general 10-inch statements."
+    },
+    {
+      "id": "heated-front-seats",
+      "page": 15,
+      "status": "existing_coverage",
+      "detail": "The heated_front_seats attribute already has Jogger availability observations. The brochure's option statement requires exact trim/package mapping before any additional availability rows."
+    },
+    {
+      "id": "camera-and-mirrors",
+      "page": 15,
+      "status": "existing_coverage",
+      "detail": "Rear-view camera and folding-mirror availability already have Jogger observations. No additional mapping imported."
+    }
+  ],
+  "counts": {
+    "candidate_count": 96,
+    "confirmed_new_master_records": 0,
+    "duplicate_or_existing_coverage_items": 0,
+    "unmapped_or_ambiguous_items": "not individually exhausted; continue with page 16 then 17-18 and 22-23"
+  },
+  "exclusions": [
+    "No claims that all 96 candidates were individually reconciled.",
+    "No inference from omitted cells or page layout.",
+    "No changes to master data in this review."
+  ],
+  "next_step": "Continue exact attribute/configuration reconciliation on page 16 and then pages 17-18,22-23; compare current price lists first and preserve existing page reviews/receipts."
+}
