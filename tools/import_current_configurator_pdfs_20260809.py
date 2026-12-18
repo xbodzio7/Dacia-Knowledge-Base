@@ -159,7 +159,13 @@ def build(apply=False):
             record_defer("value", raw, f"attribute_missing:{attr}"); return False
         value=str(value)
         same = [r for r in values if r["configuration_code"]==config and r["attribute_code"]==attr and r.get("fuel_type_code","")==fuel and r.get("gear_number","")==gear]
-        if not force_distinct and any(r["value"]==value for r in same): counters["values_already_covered"]+=1; return False
+        if not force_distinct and same:
+            if any(r["value"] == value for r in same):
+                counters["values_already_covered"] += 1
+            else:
+                counters["value_conflicts"] += 1
+                record_defer("value", raw, f"conflicting_existing_value:{attr}")
+            return False
         code=f"{config}_{attr}_{fuel or 'all'}_20260809_cfgpdf"
         if any(r["code"]==code for r in values): counters["values_code_existing"]+=1; return False
         values.append({"id":str(value_id),"code":code,"configuration_code":config,"attribute_code":attr,"fuel_type_code":fuel,"gear_number":gear,"value":value,"observation_date":DATE,"source_code":source,"notes":f"Exact saved configurator PDF, page {page}: {raw}"})
@@ -385,7 +391,16 @@ def build(apply=False):
                     else: record_defer("technical",raw,"fuel_enum_unmapped")
                     continue
                 if label=="Rodzaj napędu":
-                    add_value(config,"drive_layout",norm(val),source,page,raw); continue
+                    drive_value = {
+                        "przedni": "fwd",
+                        "4x2": "4x2",
+                        "4x4": "4x4",
+                    }.get(ncase(val))
+                    if drive_value:
+                        add_value(config, "drive_type", drive_value, source, page, raw)
+                    else:
+                        record_defer("technical", raw, "drive_type_enum_unmapped")
+                    continue
                 if label=="Szerokość całkowita":
                     v=norm(val)
                     if re.fullmatch(r"\d+",v): add_value(config,"overall_width",v,source,page,raw)
