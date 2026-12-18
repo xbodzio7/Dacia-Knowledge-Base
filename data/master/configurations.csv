@@ -41,7 +41,7 @@ id,code,version_code,powertrain_label,transmission_type,status,notes
 40,jogger_expression_5seat_hybrid155_automatic,jogger_expression,hybrid 155,automatic,active,Page-1 catalogue combination; 5 seats are also stored as number_of_seats.
 41,jogger_extreme_5seat_hybrid155_automatic,jogger_extreme,hybrid 155,automatic,active,Page-1 catalogue combination; 5 seats are also stored as number_of_seats.
 42,jogger_journey_5seat_hybrid155_automatic,jogger_journey,hybrid 155,automatic,inactive,Not listed in the current Polish Jogger MY26 cennik effective 2026-12-08; retained as a historical configuration because earlier official source editions included it.
-43,jogger_essential_7seat_ecog120_manual,jogger_essential,Eco-G 120,manual,active,Page-1 catalogue combination; 7 seats are also stored as number_of_seats.
+43,jogger_essential_7seat_ecog120_manual,jogger_essential,Eco-G 120,manual,inactive,Not listed with a Polish catalogue price in the current MY26 cennik effective 2026-12-08; retained as historical configuration because the 2025 brochure included it.
 44,jogger_expression_7seat_ecog120_manual,jogger_expression,Eco-G 120,manual,active,Page-1 catalogue combination; 7 seats are also stored as number_of_seats.
 45,jogger_extreme_7seat_ecog120_manual,jogger_extreme,Eco-G 120,manual,active,Page-1 catalogue combination; 7 seats are also stored as number_of_seats.
 46,jogger_extreme_7seat_ecog120_automatic,jogger_extreme,Eco-G 120,automatic,active,Page-1 catalogue combination; 7 seats are also stored as number_of_seats.
