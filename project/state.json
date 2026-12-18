@@ -27,90 +27,27 @@
     "attribute_categories": 30
   },
   "current_package": {
-    "package_id": "duster_mini_brochure_residual_source_wide_inventory_20261215_001",
+    "package_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
     "kind": "source_brochure_assimilation",
-    "name": "Duster Mini Brochure Residual Source-Wide Visual Inventory and Reconciliation",
+    "name": "Sandero Brochure Remaining Rendered-Page Inventory and Source-to-Master Closure",
     "status": "complete",
-    "goal": "Review the 18 outstanding physical pages of the archived 25-page Polish Duster Mini brochure, classify all 460 retained text candidates against current source-linked master data and import only exact verified missing facts. Reuse all prior page reviews and imports.",
+    "goal": "Complete remaining rendered-page evidence and source-to-master classification for the archived 21-page Sandero hatchback brochure; reuse every valid existing page artifact and review only pages lacking valid evidence, without repeating the 12 completed imports.",
     "source_paths": [
-      "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf"
+      "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf"
     ],
-    "manifest_path": "project/packages/duster-mini-brochure-residual-source-wide-inventory-20261215.md",
-    "source_code": "src_pl_duster_mini_brochure_20251020",
-    "source_path": "PDF/Broszury/DACIA DUSTER mini broszura 20251020.pdf",
-    "source_sha256": "84040b64bd67391cce4a99ada3021b0ad1a493f9430a666783e4632dd6ce85e8",
-    "page_count": 25,
-    "candidate_ledger_path": "data/reporting/official_dacia_pdf_candidate_ledger.json",
-    "residual_pages": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      18,
-      19,
-      24,
-      25
-    ],
-    "selection_evidence": {
-      "reviewed_report_ids": [
-        "official_dacia_brochure_portfolio_readiness_refresh_20261214_001"
-      ],
-      "reviewed_evidence_paths": [
-        "data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json",
-        "data/reporting/official_dacia_pdf_candidate_ledger.json",
-        "data/reporting/duster_mini_technical_page20_reviewed_fact_reconciliation.json",
-        "data/reporting/duster_mini_page20_exact_scalar_import_closure.json",
-        "data/reporting/duster_mini_equipment_page21_22_gap_import_20261104.json",
-        "data/reporting/duster_mini_equipment_page22_ambiguity_review.json",
-        "data/reporting/duster_mini_equipment_page23_ambiguity_review.json",
-        "data/reporting/duster_mini_speaker_count_import_20261211_001.json",
-        "data/master/sources.csv",
-        "data/master/source_configurations.csv",
-        "data/master/configurations.csv",
-        "project/packages/duster-mini-brochure-residual-source-wide-inventory-20261215.md"
-      ],
-      "residual_scope": "Only physical pages 1-14, 18-19 and 24-25 (460 existing candidate rows) remain in scope. Pages 15-17 and 20-23 have prior visual reviews/imports and must be reused. Render only those 18 pages; do not repeat pdftotext, OCR, existing imports or completed page reviews.",
-      "scope_resolutions": [
-        {
-          "report_id": "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
-          "overlap_basis": "The portfolio readiness report explicitly identifies Duster Mini as a later source-wide candidate and records the seven already-reviewed Duster Mini pages; this package addresses only its remaining page scope.",
-          "excluded_scope": "Reuse Duster Mini pages 15-17 and 20-23 with their registered reports, receipts and completed imports; do not re-render or re-review those pages.",
-          "residual_scope": "Render and inspect only physical pages 1-14, 18-19 and 24-25, classify their 460 retained candidates, and import only exact gaps supported by source layout and active configuration identity."
-        }
-      ]
-    },
-    "progress": {
-      "updated_on": "2026-12-17",
-      "status": "complete",
-      "completed_steps": [
-        "Revalidated the retained 25-page text candidate ledger against the exact Duster Mini source SHA-256; 1,047 candidates are already recorded, so no text extraction is needed.",
-        "Confirmed the existing page-review/import boundary: pages 15-17 and 20-23 are excluded from repeat work; the residual scope is exactly 18 pages and 460 candidates.",
-        "Rendered only physical pages 1-14, 18-19 and 24-25 at 120 DPI; verified the source SHA-256, 25-page count and per-image hashes from the render-only receipt (GitHub run 50032777826).",
-        "Reviewed and reconciled the retained page-15 Expression, page-16 Journey and newly rendered page-18 Extreme speaker-count evidence; imported nine exact Expression/Extreme/Journey 4x2 observations (IDs 9066-9074).",
-        "Updated the Duster Eco-G 120 manual active and historical completeness scopes to include speaker_count; the historical 2026-02-06 scope exposes the one unsupported Essential slot instead of silently omitting the new fact.",
-        "Downloaded and visually reviewed the retained render artifact for all 18 residual pages (1-14, 18-19, 24-25); recorded all 460 candidate IDs in a durable page-group review without repeating extraction, OCR or rendering.",
-        "Confirmed page-24 4x2 dimensions are already covered by 100 exact observations (10 attributes × 10 source-linked 4x2 configurations; IDs 2850-2949); confirmed Essential 4-speaker coverage already exists (ID 6100) and page-18 Extreme speaker-count closure is in PR #1137.",
-        "Reconciled page 12's 46 ADAS/safety candidates against the current master and exact-stock source: the three exact Eco-G 120 automatic cards already contain 203 source-backed availability observations; no new applicability projection or duplicate import.",
-        "Reconciled page 18's 49 Extreme equipment candidates: all 75 exact Extreme stock equipment observations already exist, and the nine speaker_count observations were closed in PR #1137 (IDs 9066-9074); no new rows required."
-      ],
-      "outstanding_steps": [],
-      "next_action": "Completed; retain all receipts and reports. Do not dispatch another render or repeat page review.",
-      "review_report_path": "data/reporting/duster_mini_residual_visual_page_review_20261217_001.json"
-    },
+    "source_code": "src_pl_sandero_brochure_20260202",
+    "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
+    "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
+    "page_count": 21,
+    "report_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
+    "report_path": "data/reporting/sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001.json",
     "completion": {
-      "completed_on": "2026-12-17",
-      "report_path": "data/reporting/duster_mini_residual_visual_page_review_20261217_001.json",
-      "result": "All 460 residual candidates across 18 pages have durable dispositions. Page 12 ADAS and page 18 Extreme equipment reconcile to existing exact master evidence; no duplicate rows added. Prior pages 15-17 and 20-23 reused. Nine speaker_count observations were imported separately in PR #1137 (IDs 9066-9074)."
+      "completed_on": "2026-12-15",
+      "report_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
+      "report_path": "data/reporting/sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001.json",
+      "pull_request": 1103,
+      "package_commit_sha": "862cc212c9ea592a77e0cd9ff8d99818d0175ee0",
+      "result": "All 21 physical pages have documented visual-review coverage; pages 1-15 and 20-21 use independently verified retained render receipts, pages 16-19 reuse historical visual-review evidence, and pages 8-10 have explicit source-to-master reconciliation. No new master-data mutation or duplicate import. Named source-context and attribute-contract deferrals remain explicit."
     }
   },
   "next_package": {
@@ -247,8 +184,8 @@
     "next_package_selection": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "rationale": "All remaining Bigster current-cennik pages now have page-specific evidence; proceed to current-main six-family residual reconciliation. Page-7 paired dimension semantics remain deferred and non-blocking."
   },
-  "next_package_selection": "Jogger 2025-12-17 brochure source-wide residual inventory; reuse existing page 19-21 reviews, imports and receipts.",
-  "rationale": "Duster Mini's 460 residual candidates are fully reconciled and closed. Jogger's retained ledger contains 817 candidates; 279 on pages 19-21 have prior review evidence, leaving 538 candidates on pages 1-18 and 22-23 for reconciliation. These are candidates, not 538 confirmed missing facts.",
+  "next_package_selection": "Jogger 2025-12-17 brochure residual source-wide inventory; reuse existing page 19-21 reviews, imports and receipts, process pages 1-18 and 22-23 only.",
+  "rationale": "The Duster Mini package is already durably closed in its progress/completion evidence from PR #1140; preserve that historical package record and do not reactivate its render workflow. The next actionable brochure source is Jogger 2025-12-17: 817 ledger candidates total, with 279 on pages 19-21 already reviewed and 538 on pages 1-18 and 22-23 awaiting reconciliation. Candidate counts are not missing-data counts.",
   "package_replanning": {
     "from_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "to_package_id": "duster_mini_brochure_residual_source_wide_inventory_20261215_001",
