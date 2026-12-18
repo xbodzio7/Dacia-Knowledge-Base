@@ -84,11 +84,14 @@ def collect() -> tuple[list[dict[str, str]], list[dict[str, str]], int]:
     next_id = max((int(r["id"]) for r in existing if r.get("id", "").isdigit()), default=0) + 1
 
     source_drive_values = set()
-    current_drive_values = {
-        r.get("value", "").strip()
-        for r in existing
-        if r.get("attribute_code") == "drive_type" and r.get("value", "").strip()
-    }
+    with (ROOT / "data/master/enums/drive_types.csv").open(
+        encoding="utf-8-sig", newline=""
+    ) as handle:
+        current_drive_values = {
+            row.get("code", "").strip()
+            for row in csv.DictReader(handle)
+            if row.get("status") == "active"
+        }
     rows: list[dict[str, str]] = []
     deferred: list[dict[str, str]] = []
     occupied = 0
