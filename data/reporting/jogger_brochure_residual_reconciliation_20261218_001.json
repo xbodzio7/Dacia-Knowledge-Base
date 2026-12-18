@@ -115,7 +115,7 @@
         "sha256": "d87a656dbc8af9ba1b37fe85184d9463c631660659a7efcdc4dbf6753b452249"
       }
     ],
-    "scope": "Checkpoint reconciliation of the retained 2025-12-17 Jogger brochure candidate ledger against existing page reviews, current Jogger MY26 cennik evidence and current master coverage; no PDF extraction or rendering.",
+    "scope": "Jogger brochure residual reconciliation checkpoint",
     "status": "needs_review"
   },
   "import_artifacts": {
