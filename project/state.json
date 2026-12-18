@@ -117,7 +117,11 @@
         "data/imports/brochure_technical_values/jogger-page14-17-residual-20251217.json",
         "tools/import_jogger_brochure_page14_17_residual_20261218.py",
         "tests/test_jogger_brochure_page14_17_residual_20261218.py",
-        "project/packages/CHANGE_IMPACT_MATRIX_jogger_page14_17_bulk_20261218_001.md"
+        "project/packages/CHANGE_IMPACT_MATRIX_jogger_page14_17_bulk_20261218_001.md",
+        "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json",
+        "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.md",
+        "data/reporting/jogger_expression_ecog120_automatic_completeness.json",
+        "tests/test_jogger_expression_ecog120_automatic_reporting_scope.py"
       ],
       "excluded_scope": "Reuse all page 19-21 existing reviews, reports, receipts and imports. Do not rerender, re-extract or re-review those pages.",
       "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values.",
@@ -156,16 +160,24 @@
         "Imported 44 additional Jogger page 14–17 availability rows: 22 front_12v_socket standard, 22 cargo_cover (11 standard, 3 optional, 1 not_available by explicit five-seat restriction, 7 unknown). Added canonical front_12v_socket attribute ID 426.",
         "Imported 11 third_row_folding scalar values for all seven-seat Jogger configurations; marked the 11 five-seat configurations not_applicable in all four current and historical completeness scopes.",
         "Imported 22 optional spare-wheel availability observations for all 22 Jogger configurations, reusing spare_wheel_type; footnote confirms the spare wheel replaces the tyre repair kit. No wheel type value inferred.",
-        "Imported 44 Jogger roof-rail availability observations: 22 roof_rails standard; 20 modular_roof_rails standard for Expression/Extreme/Journey and 2 unknown for Essential, which only states generic roof rails."
+        "Imported 44 Jogger roof-rail availability observations: 22 roof_rails standard; 20 modular_roof_rails standard for Expression/Extreme/Journey and 2 unknown for Essential, which only states generic roof rails.",
+        "Completed the 2025-12-17 brochure bulk reconciliation on pages 14–17: added 110 availability observations across cargo_cover, front_12v_socket, spare_wheel_type, roof_rails and modular_roof_rails, plus 11 third_row_folding values for the original 22 brochure configurations; the two Essential configurations remain unknown for modular roof rails, not unavailable.",
+        "Extended the source-linked Jogger brochure and current-cennik scope to the two new active Expression Eco-G 120 automatic configurations. The complete declared scope is 57 technical slots and 60 equipment attributes per configuration; 113/114 technical and 119/120 equipment slots are present, with one not_applicable slot in each domain and no missing slots.",
+        "Completed the current Jogger MY26 cennik bulk batch effective 2026-12-08: 151 availability observations, 54 scalar values (including two seat counts), 18 value ranges, two prices, two configurations, four source/configuration links and canonical attribute third_row_opening_window.",
+        "Added the two current Expression Eco-G 120 automatic configurations: five-seat 88,950 PLN and seven-seat 93,450 PLN. Both are active; historical Essential seven-seat, TCe 110 and Journey configurations remain outside current Polish catalogue completeness.",
+        "Reconciled the combined branch delta against main by stable IDs: 289 availability + 106 scalar values + 18 ranges + 2 prices + 2 configurations + 4 source links + 2 attributes = 423 new master rows. The 21 added unknown availability states remain explicit unresolved states.",
+        "Brochure observations in the branch now total 138 availability rows and 52 scalar values; the two new Expression automatic configurations add the additional brochure-linked front-socket, spare-wheel, wireless-charging and technical observations. Wireless charging totals 24 observations (14 standard, 10 unknown); third-row folding totals 12 seven-seat values and 12 five-seat not_applicable configurations.",
+        "Corrected the retained candidate count: pages 14–17 contain 134 candidate fragments (42+28+26+38), while pages 14–18,22–23 contain 221. Candidate counts are not counts of missing master values. Preserve unresolved YouClip count and phone-holder mapping without inference.",
+        "Updated baseline counters to 2,122 tests, 24,757 master rows, 9,193 scalar configuration values, 490 value ranges, 11,387 availability records and 420 canonical attributes; the final exact-head CI run remains required."
       ],
       "outstanding_steps": [
-        "Continue the remaining candidate-level reconciliation across the 189 retained page 14–17 candidates; this batch resolves only the explicitly recorded facts and leaves the rest open.",
+        "Finish candidate-level reconciliation of the remaining current-cennik pages 2–3 equipment and commercial option rows for the 13 active priced configurations; reuse the 151 current-cennik availability rows and existing current-main observations.",
+        "Continue candidate-level reconciliation for the remaining 134 brochure candidate fragments on pages 14–17; reuse all completed imports and prior page reviews.",
         "Resolve YouClip mounting-point count and exact YouClip phone-holder mapping only if new source evidence supplies the missing numeric or semantic link.",
-        "Resolve page-18 accessory specifications only if an appropriate accessory-level data contract and exact applicability are evidenced.",
-        "Import only exact, source-backed gaps with canonical attribute mapping and duplicate checks.",
-        "Publish final report/receipts and update project state."
+        "Keep page-18 accessory specifications deferred unless exact applicability and a suitable accessory-level data contract are evidenced.",
+        "Run all six required checks on the final PR head, publish final receipts and merge only after exact-head checks pass."
       ],
-      "next_action": "Continue bulk candidate-to-attribute reconciliation on pages 14–17 from the residual 189-candidate ledger; reuse the current 165-row cumulative reconciliation and prior reviews, and process only unresolved candidates."
+      "next_action": "Continue exact candidate-level reconciliation of current-cennik pages 2–3 for the 13 active priced configurations, especially commercial options/packages not already represented. Reuse all 151 imported availability rows and existing option mappings; do not re-extract the already reviewed page-5 technical table."
     }
   },
   "autonomy": {
