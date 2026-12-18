@@ -233,6 +233,7 @@
     "driver_seat_height_adjustment",
     "electronic_parking_brake",
     "electronic_stability_control",
+    "emergency_brake_assist",
     "emergency_call_ecall",
     "extended_grip",
     "fog_lights",
