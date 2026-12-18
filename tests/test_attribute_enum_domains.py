@@ -13,6 +13,10 @@ from tools.validators.attribute_aliases import (
     load_attribute_aliases,
     reject_legacy_attribute_write,
 )
+from tools.validators.attribute_aliases import (
+    load_attribute_aliases,
+    reject_legacy_attribute_write,
+)
 from tools.validators.statuses import configured_status_rules
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,6 +88,25 @@ class AttributeEnumDomainTests(unittest.TestCase):
                 },
             ],
         )
+
+    def test_legacy_attribute_aliases_are_valid_and_read_only(self) -> None:
+        aliases, errors = load_attribute_aliases(ROOT)
+        self.assertEqual(errors, [])
+        self.assertEqual(
+            aliases,
+            {
+                "drive_layout": "drive_type",
+                "vehicle_length": "overall_length",
+                "vehicle_height": "overall_height",
+                "number_of_cylinders": "cylinder_count",
+                "number_of_gears": "gear_count",
+            },
+        )
+        for alias, canonical in aliases.items():
+            with self.subTest(alias=alias):
+                with self.assertRaisesRegex(ValueError, canonical):
+                    reject_legacy_attribute_write(ROOT, alias)
+        reject_legacy_attribute_write(ROOT, "drive_type")
 
     def test_legacy_attribute_aliases_are_valid_and_read_only(self) -> None:
         aliases, errors = load_attribute_aliases(ROOT)
