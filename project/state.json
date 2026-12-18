@@ -106,7 +106,15 @@
         "data/reporting/historical/jogger_ecog120_manual_completeness.json",
         "data/reporting/historical/jogger_ecog120_automatic_completeness.json",
         "data/reporting/historical/jogger_hybrid155_automatic_completeness.json",
-        "data/reporting/historical/jogger_tce110_manual_completeness.json"
+        "data/reporting/historical/jogger_tce110_manual_completeness.json",
+        "data/reporting/jogger_ecog120_manual_completeness.json",
+        "data/reporting/jogger_ecog120_automatic_completeness.json",
+        "data/reporting/jogger_hybrid155_automatic_completeness.json",
+        "data/reporting/jogger_tce110_manual_completeness.json",
+        "tests/test_jogger_ecog120_automatic_reporting_scope.py",
+        "tests/test_jogger_ecog120_manual_reporting_scope.py",
+        "tests/test_jogger_hybrid155_automatic_reporting_scope.py",
+        "tests/test_jogger_tce110_manual_reporting_scope.py"
       ],
       "excluded_scope": "Reuse all page 19-21 existing reviews, reports, receipts and imports. Do not rerender, re-extract or re-review those pages.",
       "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values.",
@@ -134,7 +142,9 @@
         "Recorded page-18 accessory boundaries: 310 L cargo box is not vehicle boot capacity; 1,200 kg is not universal across powertrains; 80 kg tow-hitch vertical load lacks exact configuration applicability.",
         "Confirmed repeated 1819 dm3 boot-capacity mentions are already covered by the existing cargo import.",
         "Imported 22 source-backed steering_type observations (IDs 9075-9096) for all 22 Jogger configurations; page 14 Essential equipment and pages 15-17 grade inheritance provide exact scope.",
-        "Updated all four Jogger historical completeness specifications to include the new steering_type slot; this prevents false out-of-spec failures in the existing model reporting workflows."
+        "Updated all four Jogger historical completeness specifications to include the new steering_type slot; this prevents false out-of-spec failures in the existing model reporting workflows.",
+        "Synchronized all four current and four historical Jogger completeness scopes with the new steering_type observations, and updated their regression expectations.",
+        "Refreshed verified repository baseline and generated documentation to 2,118 tests, 24,312 master rows and 9,065 configuration values."
       ],
       "outstanding_steps": [
         "Complete fact-by-fact reconciliation of pages 14-17 against current Jogger configuration evidence and canonical attributes.",
