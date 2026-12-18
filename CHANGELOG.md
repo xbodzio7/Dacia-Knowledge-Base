@@ -157,7 +157,7 @@ All notable changes to this project will be documented in this file.
 * Published and independently re-verified patch release `data-products-v1.1.2` from exact main commit `8b08dbd8d846610577437c150a0d39aeb3d868f4`, replacing the two browser equipment filters with one buyer-oriented selector and moving standard/package/option status into each matched price breakdown.
 * Published and independently re-verified minor release `data-products-v1.2.0` from exact main commit `2982ff68b8e1f3097403d96afd1754ae473c2aa3`, adding dynamic equipment facets, direct multi-configuration comparison and deterministic offline model illustrations.
 * Published and independently re-verified minor release `data-products-v1.3.0` from exact main commit `beb2151853b2d3de8837ff7c5e8d2b55b78af76e`, adding vertical filters, model-and-trim silhouettes, full equipment comparison, a differences-only view and dated official configurator source intake.
-* Published and independently re-verified minor release `data-products-v1.4.0` from exact main commit `85fff3f69cae97de900bf9422f2418de9f8335ee`, adding exact official Sandero Stepway Eco-G 120 prices and configuration-level standard-equipment observations with explicit non-inference boundaries.
+* Published and independently re-verified minor release `data-products-v1.4.0` from exact main commit `85fff3f69cae97de900bf9422f2419de9f8335ee`, adding exact official Sandero Stepway Eco-G 120 prices and configuration-level standard-equipment observations with explicit non-inference boundaries.
 * Published and independently re-verified minor release `data-products-v1.5.0` from exact main commit `7f325d254b68eb495204c01c075727ee34893e1f`, adding four exact Sandero Eco-G 120 Expression/Journey manual and automatic states, four dated catalogue prices, 16 configuration-level standard-equipment observations and a dedicated automatic comparison scope with explicit non-inference boundaries.
 * Published and independently re-verified minor release `data-products-v1.6.0` from exact main commit `539fba58d1ee2ef538c782b20e049be482d72988`, adding official Dacia Polska model images with offline fallbacks, configurator-style controls, source-complete differentiating equipment facets and full technical/equipment comparison.
 * Fixed equipment-facet interaction: list search now visibly filters entries, selected equipment is never removed automatically, and only source-complete compatible additions remain selectable.
@@ -398,14 +398,14 @@ All notable changes to this project will be documented in this file.
 * Cross-file validation now covers 34 declared relationships.
 * Lifecycle and catalogue status validation now covers 19 declared rules.
 <!-- dkb:documentation-baseline:changelog:start -->
-* The automated test suite now contains 2118 tests.
-* The verified master-data baseline now contains 49 CSV files and 24312 rows.
-* SQLite verification now covers 49 tables and 24312 rows.
+* The automated test suite now contains 2120 tests.
+* The verified master-data baseline now contains 49 CSV files and 24338 rows.
+* SQLite verification now covers 49 tables and 24338 rows.
 * Configuration attribute values now contain 9065 dated records.
 * Declarative scalar configuration-value imports now contain 263 versioned JSON specifications.
 * Configuration value ranges now contain 472 dated records from 28 range specifications.
-* The canonical catalogue now contains 418 attributes in 30 categories.
-* Equipment availability now contains 11098 records: 8907 `standard`, 713 `optional`, 1396 `not_available`, 82 `package` and 0 `unknown`.
+* The canonical catalogue now contains 419 attributes in 30 categories.
+* Equipment availability now contains 11120 records: 8929 `standard`, 713 `optional`, 1396 `not_available`, 82 `package` and 0 `unknown`.
 <!-- dkb:documentation-baseline:changelog:end -->
 
 ### Fixed
