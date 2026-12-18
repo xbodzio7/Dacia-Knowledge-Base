@@ -404,7 +404,7 @@ All notable changes to this project will be documented in this file.
 * Configuration attribute values now contain 9193 dated records.
 * Declarative scalar configuration-value imports now contain 263 versioned JSON specifications.
 * Configuration value ranges now contain 490 dated records from 28 range specifications.
-* The canonical catalogue now contains 419 attributes in 30 categories.
+* The canonical catalogue now contains 420 attributes in 30 categories.
 * Equipment availability now contains 11387 records: 9101 `standard`, 750 `optional`, 1433 `not_available`, 82 `package` and 21 `unknown`.
 <!-- dkb:documentation-baseline:changelog:end -->
 
