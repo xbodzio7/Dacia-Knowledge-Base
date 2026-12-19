@@ -180,7 +180,7 @@ class JoggerPage19FuelLpgCapacitySourceObservationTests(unittest.TestCase):
                 for code in targets
             )
         )
-        self.assertTrue(targets <= linked)
+        self.assertTrue(set(targets) <= linked)
 
     def test_capacity_semantics_are_not_collapsed(self) -> None:
         selected = [row for row in self.values if 3384 <= int(row["id"]) <= 3425]
