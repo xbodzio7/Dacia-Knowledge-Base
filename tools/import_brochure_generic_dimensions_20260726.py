@@ -13,6 +13,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
+from configuration_lifecycle import is_available_on_source_date
+
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
 SPEC_PATH = ROOT / "data" / "imports" / "brochure_technical_values" / "generic-dimensions-20251020-20260202.json"
@@ -222,6 +224,10 @@ def verify_references(spec: Mapping[str, Any], review: Mapping[str, Any]) -> Non
         ensure((row.get("data_type"), row.get("unit")) == ("integer", "mm"), f"attribute contract differs: {code}")
 
     configurations = {row["code"]: row for row in read_rows(MASTER / "configurations.csv")}
+    source_dates = {
+        source: contract["date"]
+        for source, contract in SOURCE_CONTRACTS.items()
+    }
     relationships = {
         (row.get("source_code", ""), row.get("configuration_code", ""), row.get("relationship", ""))
         for row in read_rows(MASTER / "source_configurations.csv")
@@ -233,7 +239,10 @@ def verify_references(spec: Mapping[str, Any], review: Mapping[str, Any]) -> Non
             ensure(code not in seen, f"configuration appears in multiple groups: {code}")
             seen.add(code)
             row = configurations.get(str(code))
-            ensure(row is not None and row.get("status") == "active", f"active configuration missing: {code}")
+            ensure(
+                row is not None and is_available_on_source_date(row, source_dates[source]),
+                f"configuration was not available on source date: {code}",
+            )
             ensure((source, str(code), "brochure_technical_data_for") in relationships, f"source relationship missing: {code}")
         if source == "src_pl_duster_mini_brochure_20251020":
             ensure(all("4x2" in configurations[str(code)].get("powertrain_label", "") for code in group["configurations"]), "Duster target is not 4x2")
