@@ -1,3 +1,15 @@
+# Latest durable checkpoint — 2026-12-20 (AE trusted equipment-availability importer)
+
+- Base `main` SHA: `f6016a2922809ab59357d19916190553ec2e83b8`; work branch: `ae/trusted-availability-importer-20261220`.
+- Added `tools/import_configuration_attribute_availability.py`, a strict source-backed plan/apply/verify importer for canonical equipment-availability observations. It validates active configurations, active canonical attributes/statuses, source/configuration links, exact page text, source SHA-256, append-only IDs and idempotent natural keys.
+- Critical source boundary: accepted source codes must be one of the six `current_sources` in `data/source_intake/official_cennik_source_priority_20261215.json`, with exact registry date/path/SHA identity. Historical cenniks, brochures, configurator snapshots and standalone configuration PDFs are rejected. Current cennik source registry type is `configuration_pdf`; this is constrained by the temporal-priority registry, not by the type label alone.
+- Extended `tools/dkb_ae_import_manifest.py`, `tools/dkb_ae_import_executor.py`, `.github/workflows/dkb-ae-approved-import.yml` and `.github/workflows/dkb-ae-approved-import-writeback.yml` to support the new fixed importer and include `configuration_attribute_availability.csv` in the exact artifact/provenance/write-back allowlist.
+- Added six focused tests across importer, manifest and executor. Canonical baseline updated to 2,154 tests. Existing master data remains unchanged: 49 CSV files, 24,819 rows, 11,387 availability observations. No data import has been performed by this infrastructure PR.
+- PR validation is pending. Recheck exact final head, all six required checks, docs/state baseline, and write-back workflow static contracts. Merge only if all required checks pass on the exact head and branch is current/mergeable.
+- Next: repair any observed CI failures, then use a genuinely missing current-cennik availability fact for the first real end-to-end plan → approved apply → verify → immutable artifact → protected write-back PR. Do not invent a manifest or duplicate existing rows. Keep the six-family cennik reconciliation as the active data-completion package; no PDF extraction/rendering is repeated.
+
+---
+
 # Latest durable checkpoint — 2026-12-19 (AE trusted catalogue-price importer)
 
 - Verified base/main at start: `98e14f0d1c8cdbb58af8fb40b74885a38b91e3c5`; PR #1162 is merged and all six required PR checks plus post-merge Quality and Repository Baselines runs passed.
