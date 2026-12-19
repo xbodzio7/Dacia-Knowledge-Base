@@ -4,19 +4,23 @@
   "configurations": [
     {
       "configuration_code": "jogger_expression_5seat_hybrid155_automatic",
-      "source_code": "src_pl_jogger_price_my26_20261208"
+      "source_code": "src_pl_jogger_price_my26_20261208",
+      "effective_from": "2026-12-08"
     },
     {
       "configuration_code": "jogger_extreme_5seat_hybrid155_automatic",
-      "source_code": "src_pl_jogger_price_my26_20261208"
+      "source_code": "src_pl_jogger_price_my26_20261208",
+      "effective_from": "2026-12-08"
     },
     {
       "configuration_code": "jogger_expression_7seat_hybrid155_automatic",
-      "source_code": "src_pl_jogger_price_my26_20261208"
+      "source_code": "src_pl_jogger_price_my26_20261208",
+      "effective_from": "2026-12-08"
     },
     {
       "configuration_code": "jogger_extreme_7seat_hybrid155_automatic",
-      "source_code": "src_pl_jogger_price_my26_20261208"
+      "source_code": "src_pl_jogger_price_my26_20261208",
+      "effective_from": "2026-12-08"
     }
   ],
   "technical_slots": [
