@@ -90,7 +90,7 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
         )
         comparison = compare_retained_catalogue_prices(ROOT)
         self.assertEqual(comparison["facts_compared"], 75)
-        self.assertEqual(comparison["disposition_counts"], {"already_correct": 73})
+        self.assertEqual(comparison["disposition_counts"], {"already_correct": 75})
         self.assertEqual(comparison["master_mutations"], 0)
         self.assertEqual(comparison["pdf_operations"], 0)
         spring = [item for item in comparison["dispositions"] if item["model"] == "Spring"]
