@@ -60,9 +60,10 @@ The 151 current-cennik availability observations split into 113 observations for
 
 Both new Expression automatic configurations have complete declared scope:
 - 57 technical slots and 60 equipment attributes per configuration.
-- 113/114 technical slots present; one is explicitly not applicable.
-- 119/120 equipment slots present; one is explicitly not applicable.
-- Zero missing slots.
+- 109/114 technical slots present (96.46% of 113 applicable slots); one slot is explicitly not applicable.
+- Four technical slots remain unresolved: 80–120 km/h elasticity for LPG and petrol on both five- and seven-seat Expression Eco-G 120 automatic configurations.
+- 119/120 equipment slots present; one is explicitly not applicable; zero equipment gaps remain.
+- The 2026-12-08 cennik does not state the four elasticity values. Values from the earlier Eco-G 100/manual brochure are not transferable to the Eco-G 120 automatic powertrain and must not be inherited.
 
 The 2026-12-08 price matrix adds the two configurations and their exact prices. The unchanged grade-level equipment matrix supplies their equipment statuses; observations are dated 2026-12-08 and linked to the current source.
 
@@ -99,4 +100,4 @@ TCe 110, Journey and Essential 7-seat configurations are retained for historical
 - Pages 7–8: accessory catalogue and winter-wheel offers are not factory equipment and remain deferred to an accessory-level data contract.
 - No configurator inference is used; omissions are not converted to unavailable states.
 
-The current cennik page-1 catalogue update is complete for the 13 active priced configurations. Existing page-3/4 matrices, page-5 technical data and page-6 dimensions are reused from the previous edition where page hashes match. Continue with the remaining brochure candidate reconciliation on pages 14–17; do not repeat this cennik work or re-extract unchanged pages.
+The current cennik page-1 catalogue update is complete for the 13 active priced configurations. Existing page-3/4 matrices, page-5 technical data and page-6 dimensions are reused from the previous edition where page hashes match. The four automatic-elasticity gaps remain explicit and unresolved. Continue only with the owner-directed current-cennik reconciliation across the six model families; do not process brochure or configurator candidates while the cennik-only scope remains active.
