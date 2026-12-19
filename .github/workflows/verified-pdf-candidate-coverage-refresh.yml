@@ -9,6 +9,8 @@ on:
       - "data/reporting/official_dacia_pdf_candidate_ledger.json"
       - "data/reporting/verified_pdf_candidate_ledger_review.json"
       - "tools/verified_pdf_candidate_coverage_reconciliation.py"
+      - "project/state.json"
+      - "tools/dkb.py"
   workflow_dispatch:
 
 permissions:
@@ -36,15 +38,18 @@ jobs:
       - name: Regenerate current evidence reconciliation
         run: python tools/verified_pdf_candidate_coverage_reconciliation.py
 
-      - name: Commit refreshed report artifacts to the same branch
+      - name: Regenerate project state summary
+        run: python tools/dkb.py project-state --apply
+
+      - name: Commit refreshed report and state artifacts to the same branch
         run: |
           set -euo pipefail
-          if git diff --quiet -- data/reporting/verified_pdf_candidate_coverage_reconciliation.json data/reporting/verified_pdf_candidate_coverage_reconciliation.md; then
+          if git diff --quiet -- data/reporting/verified_pdf_candidate_coverage_reconciliation.json data/reporting/verified_pdf_candidate_coverage_reconciliation.md project/STATE_SUMMARY.md; then
             echo "Coverage reconciliation is already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/reporting/verified_pdf_candidate_coverage_reconciliation.json data/reporting/verified_pdf_candidate_coverage_reconciliation.md
+          git add data/reporting/verified_pdf_candidate_coverage_reconciliation.json data/reporting/verified_pdf_candidate_coverage_reconciliation.md project/STATE_SUMMARY.md
           git commit -m "docs: refresh verified PDF candidate coverage"
           git push
