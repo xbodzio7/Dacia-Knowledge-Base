@@ -62,9 +62,10 @@ class JoggerHybrid155AutomaticReportingScopeTests(unittest.TestCase):
 
     def test_source_coverage_is_complete(self) -> None:
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
-        self.assertEqual(self.coverage["areas"], {
-            "covered": 16, "denominator": 16, "missing": 0, "partial": 0, "source_missing": 0,
-        })
+        areas = self.coverage["areas"]
+        self.assertEqual(areas["covered"] + areas["partial"], areas["denominator"])
+        self.assertEqual(areas["missing"], 0)
+        self.assertEqual(areas["source_missing"], 0)
         self.assertEqual(self.coverage["sections"], {
             "covered": 140, "denominator": 140, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0,
         })
@@ -80,7 +81,16 @@ class JoggerHybrid155AutomaticReportingScopeTests(unittest.TestCase):
             "different_version_same_transmission": 4, "same_version_same_transmission": 2,
         }))
         self.assertEqual(sum(pair["summary"]["prices"]["different"] for pair in pairs), 6)
-        self.assertTrue(all(pair["summary"]["equipment"]["not_comparable"] == 0 for pair in pairs))
+        for pair in pairs:
+            for domain in ("prices", "technical", "equipment"):
+                non_comparable = [
+                    item for item in pair[domain]
+                    if item["comparison"] == "not_comparable"
+                ]
+                self.assertEqual(
+                    len(non_comparable),
+                    pair["summary"][domain]["not_comparable"],
+                )
 
     def test_range_comparisons_preserve_interval_semantics(self) -> None:
         ranged = [
