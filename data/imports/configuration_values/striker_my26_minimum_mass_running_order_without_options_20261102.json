@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "kind": "configuration_attribute_values",
+  "id_start": 9233,
+  "attribute_code": "minimum_mass_running_order_without_options",
+  "attribute_contract": {
+    "data_type": "integer",
+    "unit": "kg",
+    "status": "active"
+  },
+  "observation_date": "2026-11-02",
+  "fuel_type_code": "",
+  "source_page": 6,
+  "source_section": "MASY / POJEMNOŚĆ BAGAŻNIKA",
+  "notes_template": "Source page {page}, section {section}: {source_text}; exact powertrain column.",
+  "rows": [
+    {
+      "configuration_code": "striker_essential_mildhybridg140_4x2_manual",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "value": "1475",
+      "source_text": "1475"
+    },
+    {
+      "configuration_code": "striker_expression_mildhybridg140_4x2_manual",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "value": "1475",
+      "source_text": "1475"
+    },
+    {
+      "configuration_code": "striker_expression_mildhybridg140_4x2_automatic",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "value": "1502",
+      "source_text": "1502"
+    },
+    {
+      "configuration_code": "striker_extreme_mildhybridg140_4x2_automatic",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "value": "1502",
+      "source_text": "1502"
+    },
+    {
+      "configuration_code": "striker_journey_mildhybridg140_4x2_automatic",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "value": "1502",
+      "source_text": "1502"
+    },
+    {
+      "configuration_code": "striker_expression_hybrid150_4x4_automatic",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "value": "1523",
+      "source_text": "1523"
+    },
+    {
+      "configuration_code": "striker_extreme_hybrid150_4x4_automatic",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "value": "1523",
+      "source_text": "1523"
+    },
+    {
+      "configuration_code": "striker_journey_hybrid150_4x4_automatic",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "value": "1523",
+      "source_text": "1523"
+    },
+    {
+      "configuration_code": "striker_expression_hybrid155_4x2_automatic",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "value": "1479",
+      "source_text": "1479"
+    },
+    {
+      "configuration_code": "striker_extreme_hybrid155_4x2_automatic",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "value": "1479",
+      "source_text": "1479"
+    },
+    {
+      "configuration_code": "striker_journey_hybrid155_4x2_automatic",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "value": "1479",
+      "source_text": "1479"
+    }
+  ]
+}
