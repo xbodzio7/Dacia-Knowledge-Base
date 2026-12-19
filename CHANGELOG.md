@@ -1,3 +1,6 @@
+## 2026-12-19
+- Added explicit package-and-manifest-hash-bound staged apply mode to the AE trusted importer executor, with fixed allowlisted apply/verify commands and regression tests. Canonical automated test baseline: 2,141.
+
 ## 2026-12-18 — Jogger current MY26 cennik and brochure bulk completion
 
 - Registered the archived official Jogger MY26 cennik effective 2026-12-08 (raw PDF SHA-256 verified); only pages 1 and 9 differ from the 2026-11-02 edition, so pages 2–8 were reused without rerendering.
@@ -413,7 +416,7 @@ All notable changes to this project will be documented in this file.
 * Cross-file validation now covers 34 declared relationships.
 * Lifecycle and catalogue status validation now covers 19 declared rules.
 <!-- dkb:documentation-baseline:changelog:start -->
-* The automated test suite now contains 2138 tests.
+* The automated test suite now contains 2141 tests.
 * The verified master-data baseline now contains 49 CSV files and 24819 rows.
 * SQLite verification now covers 49 tables and 24819 rows.
 * Configuration attribute values now contain 9219 dated records.
