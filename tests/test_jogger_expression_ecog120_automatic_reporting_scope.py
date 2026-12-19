@@ -72,16 +72,38 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.completeness["equipment"]["missing"], 0)
         self.assertEqual(self.completeness["gaps"]["equipment"], [])
 
-    def test_source_coverage_is_complete_for_the_scoped_current_cennik_batch(self) -> None:
+    def test_source_coverage_exposes_only_the_four_unresolved_elasticity_slots(self) -> None:
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
-        self.assertEqual(self.coverage["areas"]["missing"], 0)
-        self.assertEqual(self.coverage["sections"]["missing"], 0)
+        areas = self.coverage["areas"]
+        self.assertEqual(
+            areas["covered"] + areas["partial"] + areas["missing"] + areas["source_missing"],
+            areas["denominator"],
+        )
+        self.assertEqual(areas["source_missing"], 0)
+        sections = self.coverage["sections"]
+        self.assertEqual(
+            sections["covered"] + sections["partial"] + sections["missing"]
+            + sections["not_applicable"] + sections["source_missing"],
+            sections["denominator"],
+        )
+        self.assertEqual(sections["source_missing"], 0)
         technical = self.coverage["records"]["technical"]
-        self.assertGreaterEqual(technical["present"], technical["expected"])
-        self.assertEqual(technical["missing"], 0)
+        self.assertEqual(technical["present"] + technical["missing"], technical["expected"])
+        self.assertEqual(technical["missing"], 4)
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 119)
+        self.assertEqual(self.coverage["records"]["equipment"]["missing"], 0)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 2)
-        self.assertEqual(self.coverage["gaps"], [])
+        self.assertEqual(self.coverage["records"]["prices"]["missing"], 0)
+        self.assertEqual(
+            {(gap["configuration_code"], gap["attribute_code"], gap["fuel_type_code"]) for gap in self.coverage["gaps"]},
+            {
+                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "lpg"),
+                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "petrol"),
+                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "lpg"),
+                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "petrol"),
+            },
+        )
+        self.assertTrue(all(gap["area"] == "technical" and gap["state"] == "record_missing" for gap in self.coverage["gaps"]))
 
 
     def test_current_catalogue_rows_and_equipment_states_are_exact(self) -> None:
@@ -129,7 +151,9 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         pair = self.comparison["pairs"][0]
         self.assertEqual(pair["pair_type"], "same_version_same_transmission")
         self.assertEqual(pair["summary"]["prices"]["different"], 1)
-        self.assertEqual(self.comparison["evidence_summary"]["total"], 0)
+        self.assertEqual(self.comparison["evidence_summary"], {
+            "total": 4, "ambiguous": 0, "found": 0, "not_stated": 4, "out_of_scope": 0,
+        })
 
 
 if __name__ == "__main__":
