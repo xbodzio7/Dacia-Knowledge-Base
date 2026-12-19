@@ -101,7 +101,14 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
         self.assertIn("Sandero / Sandero Stepway", comparison["machine_comparable_models"])
         self.assertIn("Duster", comparison["machine_comparable_models"])
         self.assertIn("Jogger", comparison["machine_comparable_models"])
-        unchanged = [item for item in comparison["dispositions"] if item["model"] in ("Duster", "Jogger")]
+        unchanged = [
+            item for item in comparison["dispositions"]
+            if item["model"] in ("Duster", "Jogger")
+            and item["prior_disposition"] in (
+                "current_page_1_prices_confirmed_unchanged_vs_prior_source",
+                "current_page_1_prices_confirmed_unchanged_vs_prior_edition",
+            )
+        ]
         self.assertEqual(len(unchanged), 27)
         duster_confirmations = [item for item in unchanged if item["model"] == "Duster"]
         jogger_confirmations = [item for item in unchanged if item["model"] == "Jogger"]
