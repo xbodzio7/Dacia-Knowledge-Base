@@ -120,6 +120,34 @@ class ImportManifestContractTests(unittest.TestCase):
             self.assertEqual(result["status"], "manifest_validated_no_import")
             self.assertEqual(result["operations"][0]["importer_type"], "configuration_value_ranges")
 
+
+    def test_price_importer_manifest_uses_canonical_price_spec(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root, manifest, payload = self._fixture(temporary)
+            operation = payload["operations"][0]
+            spec_path = root / operation["spec_path"]
+            spec_path.write_text(json.dumps({
+                "version": 1, "kind": "configuration_prices", "id_start": 1,
+                "observation_date": "2026-12-19", "source_page": 7,
+                "source_section": "Sample catalogue prices",
+                "notes_template": "Page {page}; source: {source_text}",
+                "rows": [{
+                    "configuration_code": "CFG_A", "source_code": "SRC_SAMPLE",
+                    "amount": "65000", "price_date": "2026-12-19",
+                    "source_text": "CFG_A 65 000 PLN"
+                }]
+            }), encoding="utf-8")
+            operation["importer_type"] = "configuration_prices"
+            operation["configuration_codes"] = ["CFG_A"]
+            operation["natural_key_fields"] = [
+                "configuration_code", "market", "price_type", "price_date", "source_code"
+            ]
+            operation["target_tables"] = ["data/master/configuration_prices.csv"]
+            manifest.write_text(json.dumps(payload), encoding="utf-8")
+            result = validate_manifest(root, manifest)
+            self.assertEqual(result["status"], "manifest_validated_no_import")
+            self.assertEqual(result["operations"][0]["importer_type"], "configuration_prices")
+
     def test_source_hash_mismatch_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root, manifest, payload = self._fixture(temporary)

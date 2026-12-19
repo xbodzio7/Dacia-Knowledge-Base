@@ -152,7 +152,7 @@ increment adds `.github/workflows/dkb-ae-approved-import.yml`:
   package/hash-bound marker, invokes only the fixed trusted executor, then
   requires successful apply and per-operation verification.
 - It uploads the execution receipt, provenance and resulting configuration
-  values CSV as a 90-day artifact. It does not write to main, push a branch,
+  values, value-ranges and catalogue-prices CSVs as a 90-day artifact. It does not write to main, push a branch,
   or publish a PR. Publication remains a separate protected step and must
   independently validate the artifact and current main SHA.
 - Any failed run must be treated as disposable; no artifact is uploaded unless
@@ -199,3 +199,16 @@ and quality receipt are produced.
 The end-to-end import/publish path is not yet production-proven: no reviewed
 source-backed import manifest has been applied. The write-back workflow itself
 must pass exact-head required checks before use.
+
+
+## Trusted catalogue-price adapter — 2026-12-19
+
+The AE source-backed manifest now supports the `configuration_prices` importer type. Its fixed adapter is `tools/import_configuration_prices.py` and its only target is `data/master/configuration_prices.csv`.
+
+- The importer accepts strict JSON specifications for Polish PLN `catalog_gross` catalogue-price observations only. It validates canonical positive integer amounts, ISO dates, exact existing configuration identities, registered Polish source identity, archived-source SHA-256 and exact printed-page text evidence.
+- It provides read-only plan, explicit apply and exact verify modes. New rows are appended atomically; conflicting natural keys and duplicate/unsupported facts fail closed. Review date, printed page and source text are retained in row notes.
+- Manifest validation uses the canonical price-spec parser; the executor maps only the fixed importer and target table. No arbitrary commands or target paths are accepted.
+- Approved-import artifacts now contain five exact files: receipt, provenance, configuration values, configuration value ranges and configuration prices. Protected write-back verifies hashes for all three master tables and opens a PR; it does not write directly to main.
+- Focused regression tests cover price plan/apply/evidence, manifest validation and fixed executor routing. Canonical automated test baseline is 2,148.
+
+This is a new trusted adapter, not proof of a production import. No real catalogue-price manifest has yet been applied through the full AE chain. The first production proof remains apply → verify → artifact → protected write-back PR, using a genuinely missing source-exact current-cennik fact; do not duplicate any of the 75 already reconciled catalogue-price facts.
