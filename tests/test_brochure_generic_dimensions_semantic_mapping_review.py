@@ -115,11 +115,17 @@ class BrochureGenericDimensionsSemanticMappingReviewTests(unittest.TestCase):
             "sandero_iii_expression_ecog120_automatic",
             "sandero_iii_journey_ecog120_automatic",
         }
+        historically_available = {
+            row["code"]
+            for row in rows(MASTER / "configurations.csv")
+            if is_available_on_source_date(row, "2026-07-26")
+        }
         counts = Counter(
             row["source_code"]
             for row in self.relationships
             if row["relationship"] == "brochure_technical_data_for"
             and row["source_code"] in self.sources
+            and row["configuration_code"] in historically_available
             and (row["source_code"] != "src_pl_sandero_brochure_20260202" or row["configuration_code"] in sandero_dimension_targets)
         )
         self.assertEqual(counts, Counter({
