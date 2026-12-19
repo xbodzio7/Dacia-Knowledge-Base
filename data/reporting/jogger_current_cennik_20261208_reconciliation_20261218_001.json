@@ -293,5 +293,77 @@
     6,
     7,
     8
-  ]
+  ],
+  "report_metadata": {
+    "schema_version": 1,
+    "report_id": "jogger_current_cennik_20261208_reconciliation_20261218_001",
+    "generated_at": "2026-12-19T09:25:54.648Z",
+    "reviewed_on": "2026-12-19",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "base_commit_sha": "d87dd4516e35fbda56297af1482cb5c4fd56e76f",
+    "input_files": [
+      {
+        "path": "data/source_intake/official_cennik_source_priority_20261215.json",
+        "git_blob_sha": "272b783f5873ddbedc750a9d5df8aed2a12d0a36",
+        "sha256": "72f8afa0ac04c887bed8eae3ba21cc55e8d888fc2f187ccdbd27db5262b1b0d6"
+      },
+      {
+        "path": "data/source_intake/jogger_my26_20261208_capture.json",
+        "git_blob_sha": "bbbca695c5a1b0558427d65a1574465fbcce6338",
+        "sha256": "98df631333d148d884be8bd8d7de648a49d12d8bc662575553cf636165f29dab"
+      },
+      {
+        "path": "data/master/sources.csv",
+        "git_blob_sha": "67c37eaf1a264af0eb491bbfb43d9ac3580777d6",
+        "sha256": "8c1dc3298b88f4a7bc7f2dd96804952d9ef2473186620ec1a49a57a79ad966df"
+      },
+      {
+        "path": "data/master/source_configurations.csv",
+        "git_blob_sha": "4ba909ae8ea65b12b358384dd92016da43808c9b",
+        "sha256": "290b88bceb4c833a5565083eff31fb181eedf19c1abd6c3cb4fbf7364963ec45"
+      },
+      {
+        "path": "data/master/configurations.csv",
+        "git_blob_sha": "f7362aa32557479efca155079eeb07d7610df9cb",
+        "sha256": "f0a7989bd5ee9927753bcda8e2483f33b820d820d75368cdc91be5606bb4d8b7"
+      },
+      {
+        "path": "data/master/configuration_prices.csv",
+        "git_blob_sha": "ef0b91beae0028db54a870301525087788c18d73",
+        "sha256": "5f387b9c5b61fa8e8c5deec723c76f61e74c8e93c690bbe2835b8ce8b1ee74de"
+      },
+      {
+        "path": "data/master/commercial_item_configurations.csv",
+        "git_blob_sha": "68add729d861bb96aa62f00a3b9d4618d2e7e0ba",
+        "sha256": "e2ff6602ce341796b8457ce05eedf11c968d1339ec932888abf9eb0c9052e0ee"
+      },
+      {
+        "path": "data/master/configuration_attribute_values.csv",
+        "git_blob_sha": "7ae7312fa8d77ea1fc3605a63ccc7c33a1b842d7",
+        "sha256": "54e7e954949c7c06d79020e8adbb484588adaaa097e242a047a5e3bb20c4145a"
+      },
+      {
+        "path": "data/master/configuration_attribute_availability.csv",
+        "git_blob_sha": "0ab7d73354da2825c47c75d77d1f80decf760f40",
+        "sha256": "0858841c289df4d47b2f7137ce0b677923963a1fbb91cc7f5a5cb8b23b2c71c2"
+      },
+      {
+        "path": "data/master/configuration_attribute_value_ranges.csv",
+        "git_blob_sha": "584d5f509db656568acab53dfcecdbe41622fd56",
+        "sha256": "b24b8840514092b78d50d313fb17131aed97acbb2c5c7ee1cf64c687f2d95f74"
+      },
+      {
+        "path": "data/reporting/jogger_expression_ecog120_automatic_completeness.json",
+        "git_blob_sha": "3c9d306ee1bcc08917e53556cc2011b292cd3420",
+        "sha256": "e9a996525b93e31ec98a2ef34e26fc3eae0affe0bb19c9e74aec8867eb05fd41"
+      },
+      {
+        "path": "data/reporting/jogger_expression_ecog120_automatic_gap_evidence.spec",
+        "git_blob_sha": "300c67db11d46296bf0042d2e6dd206870894345",
+        "sha256": "93e62e546852ef051b19776c9b35e0309ed2505676c700aa92f1592672852a4c"
+      }
+    ],
+    "scope": "Jogger MY26 current Polish cennik effective 2026-12-08: source identity, all nine page dispositions, exact catalogue prices, current grade equipment/commercial mappings, and technical/equipment completeness for the two new Expression Eco-G 120 automatic configurations. Pages 2–8 reuse text-identical 2026-11-02 evidence; four elasticity fuel slots remain explicitly unresolved.",
+    "status": "current"
+  }
 }
