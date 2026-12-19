@@ -2,9 +2,9 @@
   "as_of": "2026-12-08",
   "decisions": [
     {
-      "domain": "equipment",
-      "configuration_code": "jogger_expression_7seat_hybrid155_automatic",
-      "attribute_code": "third_row_opening_window",
+      "domain": "technical",
+      "configuration_code": "jogger_extreme_5seat_hybrid155_automatic",
+      "attribute_code": "key_count",
       "fuel_type_code": "",
       "classification": "ambiguous",
       "reason_code": "manual_source_review_required",
@@ -13,9 +13,9 @@
       "basis": null
     },
     {
-      "domain": "equipment",
+      "domain": "technical",
       "configuration_code": "jogger_extreme_7seat_hybrid155_automatic",
-      "attribute_code": "third_row_opening_window",
+      "attribute_code": "key_count",
       "fuel_type_code": "",
       "classification": "ambiguous",
       "reason_code": "manual_source_review_required",
