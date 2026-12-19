@@ -173,6 +173,17 @@ class ImportManifestContractTests(unittest.TestCase):
             self.assertEqual(result["status"], "manifest_validated_no_import")
             self.assertEqual(result["operations"][0]["importer_type"], "configuration_attribute_availability")
 
+    def test_current_cennik_archive_path_is_an_approved_source_root(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root, manifest, payload = self._fixture(temporary)
+            source = root / "PDF/Cenniki/sample.pdf"
+            source.parent.mkdir(parents=True)
+            source.write_bytes((root / "sources/source.pdf").read_bytes())
+            payload["operations"][0]["source_path"] = "PDF/Cenniki/sample.pdf"
+            manifest.write_text(json.dumps(payload), encoding="utf-8")
+            result = validate_manifest(root, manifest)
+            self.assertEqual(result["status"], "manifest_validated_no_import")
+
     def test_source_hash_mismatch_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root, manifest, payload = self._fixture(temporary)
