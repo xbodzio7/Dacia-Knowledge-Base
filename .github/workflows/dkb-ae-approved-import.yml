@@ -73,7 +73,7 @@ jobs:
               "manifest_sha256": digest,
               "created_by_workflow": "dkb-ae-approved-import",
           }
-          pathlib.Path(path).write_text(json.dumps(marker, indent=2) + "\\n", encoding="utf-8")
+          pathlib.Path(path).write_text(json.dumps(marker, indent=2) + "\n", encoding="utf-8")
           PY
           echo "staging=$staging" >> "$GITHUB_OUTPUT"
           echo "manifest_sha256=$actual" >> "$GITHUB_OUTPUT"
@@ -130,7 +130,7 @@ jobs:
               "writes_performed": receipt["writes_performed"],
               "publication_performed": False
           }
-          pathlib.Path(out).write_text(json.dumps(provenance, indent=2) + "\\n", encoding="utf-8")
+          pathlib.Path(out).write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
           PY
 
       - name: Upload verified staged result for separate protected publication
