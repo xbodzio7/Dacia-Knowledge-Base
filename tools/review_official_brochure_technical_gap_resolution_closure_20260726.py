@@ -250,6 +250,35 @@ def verify_current_coverage() -> None:
         # Preserve the separately counted Stepway brochure rows when the generic-dimensions receipt resets the baseline.
         # The baseline also includes the 12 Duster Mini multimedia observations added in this package.
         expected_total = 1130 + len(stepway_brochure_import)
+    third_row_folding_receipt = [
+        row for row in scalar
+        if row.get("source_code") == "src_pl_jogger_brochure_20251217"
+        and 9119 <= int(row.get("id", "0")) <= 9129
+    ]
+    if third_row_folding_receipt:
+        ensure(len(third_row_folding_receipt) == 11, "Jogger third-row folding receipt count differs")
+        ensure(
+            [int(row["id"]) for row in sorted(third_row_folding_receipt, key=lambda row: int(row["id"]))]
+            == list(range(9119, 9130)),
+            "Jogger third-row folding receipt IDs differ",
+        )
+        ensure(
+            {row.get("attribute_code", "") for row in third_row_folding_receipt}
+            == {"third_row_folding"},
+            "Jogger third-row folding receipt attribute differs",
+        )
+        ensure(
+            {row.get("value", "") for row in third_row_folding_receipt}
+            == {"2 niezależnie składane i wyjmowane siedzenia"},
+            "Jogger third-row folding receipt value differs",
+        )
+        ensure(
+            {row.get("observation_date", "") for row in third_row_folding_receipt}
+            == {"2025-12-17"},
+            "Jogger third-row folding receipt date differs",
+        )
+        expected_scalar.update({"src_pl_jogger_brochure_20251217": 11})
+        expected_total += 11
     stepway_page17_import = [
         row for row in scalar
         if row.get("source_code") == "src_pl_sandero_stepway_brochure_20260202"
