@@ -19,7 +19,7 @@ class JoggerCommercialMatrix20261001Tests(unittest.TestCase):
         self.assertEqual(source["external_reference"],importer.SOURCE_URL)
         self.assertEqual(source["file_path"],importer.SOURCE_PATH)
         self.assertEqual(source["sha256"],importer.SOURCE_SHA256)
-        links=[r for r in rows("source_configurations.csv") if r["source_code"]==SOURCE]
+        links=[r for r in rows("source_configurations.csv") if r["source_code"]==SOURCE and r["relationship"]=="documents"]
         self.assertEqual(len(links),12)
         self.assertEqual({r["configuration_code"] for r in links},set(importer.EXPECTED_CONFIGS))
         prices=[r for r in rows("configuration_prices.csv") if r["source_code"]==SOURCE]

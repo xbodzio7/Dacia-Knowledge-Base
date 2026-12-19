@@ -684,8 +684,14 @@ def collect_report(
     )
 
     allowed_slots = set(scope["technical_slots"])
+    equipment_attribute_codes = set(scope["equipment_attributes"])
     extra_slots = sorted(
-        {(key[1], key[2]) for key in current_values} - allowed_slots
+        {
+            (key[1], key[2])
+            for key in current_values
+            if key[1] not in equipment_attribute_codes
+        }
+        - allowed_slots
     )
     if allowed_slots and extra_slots:
         raise ComparisonError(

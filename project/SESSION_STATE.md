@@ -152,20 +152,20 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 ## Verified Quality Baseline
 
 <!-- dkb:documentation-baseline:session:start -->
-- 2118 testów automatycznych zakończonych powodzeniem,
+- 2131 testów automatycznych zakończonych powodzeniem,
 - 49 pliki CSV w `data/master`,
-- 24334 rekordów danych,
+- 24787 rekordów danych,
 - 51 relacje między tabelami,
 - 27 reguł statusów,
 - walidator repozytorium w wersji 0.10,
-- 9087 obserwacji w `configuration_attribute_values.csv`,
+- 9189 obserwacji w `configuration_attribute_values.csv`,
 - 263 wersjonowanych specyfikacji w `data/imports/configuration_values`,
-- 472 obserwacji w `configuration_attribute_value_ranges.csv`,
+- 490 obserwacji w `configuration_attribute_value_ranges.csv`,
 - 28 wersjonowanych specyfikacji w `data/imports/configuration_value_ranges`,
-- 11098 rekordów w `configuration_attribute_availability.csv`,
-- 8907 rekordów `standard`, 713 `optional`, 1396 `not_available`, 82 `package` i 0 `unknown`,
-- 418 kanonicznych atrybutów w 30 kategoriach,
-- baza SQLite obejmująca 49 tabele i 24334 rekordów,
+- 11387 rekordów w `configuration_attribute_availability.csv`,
+- 9107 rekordów `standard`, 744 `optional`, 1433 `not_available`, 82 `package` i 21 `unknown`,
+- 420 kanonicznych atrybutów w 30 kategoriach,
+- baza SQLite obejmująca 49 tabele i 24787 rekordów,
 - zgodność schematu i zawartości SQLite z plikami CSV,
 - wszystkie źródłowe pliki CSV zapisane jako UTF-8.
 <!-- dkb:documentation-baseline:session:end -->
@@ -788,3 +788,52 @@ The Project Owner clarified that the latest Polish cenniks are the primary sourc
 Current sources: Sandero/Sandero Stepway 2026-11-02; Duster 2026-11-02; Jogger 2026-11-02; Bigster 2026-11-02; Spring 2026-02-06 (Dacia-branded PGD distribution copy); Striker 2026-11-02. All six source binaries are already archived. The Duster 2026-10-01 missing SHA is historical and non-blocking because the 2026-11-02 source is hash-verified.
 
 PR #1104 is open at this checkpoint; always re-fetch its exact current head and required-check status before baseline repair or merge. The next package refreshes the prior six-family cennik report against current main and imports only exact remaining current-source gaps. Reuse all existing extraction, review and import evidence. Duster Mini is deferred, not cancelled.
+
+
+## Jogger current MY26 cennik and brochure bulk completion — 2026-12-18
+
+PR #1149 batches the current Polish Jogger MY26 cennik effective 2026-12-08 with the retained 2025-12-17 brochure evidence. Exact stable-ID comparison against main confirms 423 new master rows: 289 availability, 106 scalar values, 18 ranges, two prices, two configurations, four source/configuration links and two canonical attributes. The 395 observation rows comprise 138 brochure availability +52 brochure scalar values and 151 current-cennik availability +54 current-cennik scalar values. The 21 added availability states marked `unknown` remain unresolved, not unavailable.
+
+The two new active Expression Eco-G 120 automatic configurations (5-seat 88,950 PLN; 7-seat 93,450 PLN) have complete declared coverage: 57 technical slots and 60 equipment attributes each, with 113/114 technical and 119/120 equipment slots present; the remaining two slots are explicitly not applicable. New canonical attributes: `front_12v_socket` (ID 426) and `third_row_opening_window` (ID 427).
+
+The brochure candidate ledger contains 134 candidate fragments on pages 14–17 and 221 across pages 14–18, 22–23. Candidate totals are not missing-value totals. Preserve unresolved YouClip mounting-point count and exact phone-holder mapping. Reuse prior page reviews and imports; no PDF rerender or re-extraction.
+
+The current PR head still requires a fresh complete six-check validation after all final corrections. Do not merge from cancelled or stale CI evidence. The immediate next data task is exact candidate-level reconciliation of remaining current-cennik pages 2–3 for the 13 active priced configurations, reusing all existing rows and the completed page-5 technical table.
+
+
+## 2026-12-19 — Jogger current-cennik scope and coverage refresh
+
+- PR #1149 remains open; only merge after all six required checks pass on the exact latest head and the base remains current. Main and branch protection are unchanged.
+- The current Jogger MY26 cennik reconciliation effective 2026-12-08 is retained as the active source; pages 2–8 were reused from the identical 2026-11-02 edition, with no repeat PDF rendering or extraction.
+- Historical Jogger configurations remain inactive in the current catalogue. The status validator now permits inactive configuration records, while dated completeness scopes use explicit `effective_from` dates.
+- Jogger Eco-G 120 manual scope now declares 93 technical slots after removing the equipment-domain duplicates `rear_windows_power` and `side_mirrors_electric_adjustment`; 11 technical gaps remain ambiguous pending cennik evidence.
+- Jogger Hybrid 155 automatic scope now declares 92 technical slots; two Extreme key-count gaps remain ambiguous. Third-row folding remains not applicable for five-seat versions.
+- Comparison logic ignores scalar records for attributes already declared in the equipment domain, preventing duplicate technical counting while retaining equipment availability as canonical.
+- Verified PDF candidate coverage was refreshed to 2026-12-19: 1,583 candidates (128 covered, 122 ambiguous, 1,138 unresolved, 195 explicit non-import). Active evidence inventory: 7,823 scalar values, 365 ranges and 10,292 availability rows.
+- Added a GitHub Actions refresh/writeback workflow for the candidate coverage JSON/Markdown and generated project state summary. Its first report refresh and state-summary regeneration completed successfully.
+- Baseline synchronized to 2,127 tests and 24,780 master rows. Reuse existing analysis artifacts; do not re-render or re-extract unchanged PDF pages.
+
+## 2026-12-19 — test stability and source-date lifecycle hardening
+
+- Historical source tests and import verifiers now distinguish source-date applicability from the configuration's current active/inactive status.
+- Historical completeness analysis excludes future-effective scopes when an earlier cutoff is requested; source-scoped receipts remain tied to their exact configuration/date context.
+- Added explicit regression protection for Jogger MY26 lifecycle changes and source-specific configuration scopes.
+- Removed four unsupported Eco-G100 elasticity observations that had been assigned to the later Eco-G120 automatic Expression configurations. Their four technical slots now remain explicitly unresolved until a source for the automatic powertrain confirms them.
+- Preserved the 22 Jogger page-22 body-dimension observations as a separate, exact follow-up receipt because the source diagram explicitly identifies both five- and seven-seat versions. The old brochure's engine-specific elasticity is explicitly excluded from that mapping.
+- Reworked historical closure checks to account for the 11-row Jogger third-row-folding follow-up rather than silently dropping it, and separated current active scopes from historical source portfolios.
+- Canonical repository baseline after these data corrections: 2131 discovered tests and 24787 master rows. Full required CI validation is pending on the current PR head; do not treat partial checks as a pass.
+
+## 2026-12-19 — cennik-only scope restored; Jogger 2026-12-08 promoted
+
+- The next-package pointer is restored to the owner's current cennik-only instruction. The planned Jogger brochure backlog is paused; no brochure or configurator work is in the active package.
+- Updated `data/source_intake/official_cennik_source_priority_20261215.json`: Jogger 2026-12-08 is the current MY26 Polish cennik; Jogger 2026-11-02 is historical for price/commercial selection and remains the retained source for identical pages 2–8.
+- Updated the read-only six-family cennik reconciliation runner and tests to cover the 2026-12-08 Jogger source, all nine pages, 11 reused catalogue prices with 2026-12-08 confirmation, and two new prices (88,950 PLN five-seat; 93,450 PLN seven-seat).
+- The price comparison now checks 75 exact catalogue-price facts across six model families; it must report 75 `already_correct` matches and zero master mutations.
+- Registered the completed Jogger current-cennik reconciliation report in `data/reporting/report_registry.json`.
+- No PDF was re-extracted or rerendered. Jogger pages 2–8 reuse the retained identical-page evidence; pages 1 and 9 are the only new-edition scope.
+- Four Eco-G 120 automatic elasticity fuel slots remain unresolved because the current cennik does not state them and the earlier Eco-G 100/manual values are not transferable.
+- Current canonical baseline remains 2,131 discovered tests and 24,787 master rows until the exact-head CI and generated-baseline checks complete.
+- Next: run focused source preflight/page-evidence checks, repair any actual failures, then complete the six required CI checks on the final PR head. Older cenniks remain historical/non-blocking; no brochure backlog until the owner changes scope.
+
+- A Duster product-page download link appeared in a cached web snapshot, but its freshness could not be established; it was excluded from source selection and from regression assertions. The archived/hash-verified 2026-11-02 cennik remains the current Duster source.
+- Corrected the Jogger 2026-12-08 reconciliation report: the two new automatic configurations have 109/113 applicable technical slots (96.46%), four explicit unresolved elasticity slots, and 119/119 applicable equipment slots. The report no longer claims zero missing technical slots or points back to brochure processing.

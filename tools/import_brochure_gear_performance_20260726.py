@@ -10,6 +10,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Iterable, Sequence
 
+from configuration_lifecycle import is_available_on_source_date
+
 try:
     from import_configuration_values import (
         ImportSpec,
@@ -173,7 +175,10 @@ def verify_configurations(rows: Iterable[dict[str, str]]) -> None:
     configurations = {
         row.get("code", ""): row
         for row in read_rows(MASTER / "configurations.csv")
-        if row.get("status") == "active"
+    }
+    source_dates = {
+        row.get("code", ""): row.get("document_date", "")
+        for row in read_rows(MASTER / "sources.csv")
     }
     target_codes = {row["configuration_code"] for row in rows}
     ensure(len(target_codes) == 31, "expected 31 exact configurations")
@@ -181,7 +186,14 @@ def verify_configurations(rows: Iterable[dict[str, str]]) -> None:
 
     for code in target_codes:
         configuration = configurations.get(code)
-        ensure(configuration is not None, f"active configuration missing: {code}")
+        source_codes = {
+            row["source_code"] for row in rows if row["configuration_code"] == code
+        }
+        ensure(
+            configuration is not None
+            and all(is_available_on_source_date(configuration, source_dates.get(source, "")) for source in source_codes),
+            f"configuration was not available on its source date: {code}",
+        )
         if "_ecog120_" in code:
             ensure(configuration.get("powertrain_label") == "Eco-G 120", f"Eco-G powertrain differs: {code}")
         elif "_tce110_" in code:
@@ -240,6 +252,10 @@ def check(specs: Iterable[ImportSpec]) -> None:
         row for row in read_rows(VALUE_PATH)
         if row.get("attribute_code") == "elasticity_80_120"
         and row.get("source_code") in SOURCE_CONTRACTS
+        and row.get("configuration_code") not in {
+            "jogger_expression_5seat_ecog120_automatic",
+            "jogger_expression_7seat_ecog120_automatic",
+        }
     ]
     ensure(len(actual) == 70, "master data does not contain exactly 70 reviewed observations")
     expected_by_code = {row["code"]: row for row in rows}

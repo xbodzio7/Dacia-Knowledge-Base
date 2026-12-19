@@ -35,7 +35,11 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
             + summary["eligible_candidate_count"],
         )
         self.assertGreaterEqual(summary["exhausted_source_candidate_count"], 1)
-        self.assertEqual(summary["eligible_candidate_count"], 0)
+        self.assertGreaterEqual(summary["eligible_candidate_count"], 1)
+        self.assertEqual(
+            self.payload["selected_next_package"]["source_code"],
+            "src_pl_jogger_price_my26_20261208",
+        )
         self.assertEqual(summary["separately_assessed_configuration_count"], 10)
         self.assertEqual(summary["portfolio_scope_assessment_count"], 2)
 
@@ -141,8 +145,12 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
             "sandero_official_web_source_gap_review.json",
         )
         selected = self.payload["selected_next_package"]
-        self.assertIsNone(selected)
-        self.assertEqual(self.payload["summary"]["eligible_candidate_count"], 0)
+        self.assertIsNotNone(selected)
+        self.assertEqual(
+            selected["source_code"],
+            "src_pl_jogger_price_my26_20261208",
+        )
+        self.assertEqual(self.payload["summary"]["eligible_candidate_count"], 1)
 
     def test_technical_slots_already_present_in_availability_are_not_missing(self) -> None:
         with (ROOT / "data/master/configuration_attribute_availability.csv").open(
@@ -231,8 +239,8 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
             current_summary["unique_scoped_configuration_count"],
         )
 
-        # Missing temporal metadata must not silently pull a future source
-        # into an earlier snapshot. The collector fails closed instead.
+        # Missing report-level temporal metadata must not pull future
+        # source-linked configurations into an earlier historical snapshot.
         with tempfile.TemporaryDirectory() as temporary:
             temporary_root = Path(temporary)
             shutil.copytree(ROOT / "data" / "master", temporary_root / "data" / "master")
@@ -249,11 +257,16 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
                 json.dumps(copied_payload, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
-            with self.assertRaisesRegex(ValueError, "effective_from is required"):
-                analysis.collect(
-                    temporary_root,
-                    scope_as_of_value="2026-08-01",
+            historical_without_report_date = analysis.collect(
+                temporary_root,
+                scope_as_of_value="2026-08-01",
+            )
+            self.assertFalse(
+                any(
+                    item["configuration_code"].startswith("striker_")
+                    for item in historical_without_report_date["configurations"]
                 )
+            )
 
     def test_reports_only_regeneration_preserves_project_state_and_package(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -340,7 +353,10 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
         )
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
         self.assertEqual(metadata["report_id"], analysis.REPORT_ID)
-        self.assertEqual(len(metadata["input_files"]), 45)
+        self.assertEqual(
+            {item["path"] for item in metadata["input_files"]},
+            set(analysis.report_input_paths(ROOT)),
+        )
         self.assertEqual(metadata["status"], "needs_review")
         self.assertIn("active configurations", metadata["review_note"])
         self.assertIn("HDC applicability interpretation remains Do sprawdzenia", metadata["deferral"])

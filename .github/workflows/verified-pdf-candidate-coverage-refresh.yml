@@ -1,0 +1,55 @@
+name: Verified PDF Candidate Coverage Refresh
+
+on:
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - "data/master/*.csv"
+      - "data/reporting/official_dacia_pdf_candidate_ledger.json"
+      - "data/reporting/verified_pdf_candidate_ledger_review.json"
+      - "tools/verified_pdf_candidate_coverage_reconciliation.py"
+      - "project/state.json"
+      - "tools/dkb.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verified-pdf-candidate-coverage-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the exact pushed commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.13"
+
+      - name: Regenerate current evidence reconciliation
+        run: python tools/verified_pdf_candidate_coverage_reconciliation.py
+
+      - name: Regenerate project state summary
+        run: python tools/dkb.py project-state --apply
+
+      - name: Commit refreshed report and state artifacts to the same branch
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/reporting/verified_pdf_candidate_coverage_reconciliation.json data/reporting/verified_pdf_candidate_coverage_reconciliation.md project/STATE_SUMMARY.md; then
+            echo "Coverage reconciliation is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/reporting/verified_pdf_candidate_coverage_reconciliation.json data/reporting/verified_pdf_candidate_coverage_reconciliation.md project/STATE_SUMMARY.md
+          git commit -m "docs: refresh verified PDF candidate coverage"
+          git push

@@ -11,6 +11,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from tools.import_configuration_values import _compact_text, extract_page_candidates
+from tools.configuration_lifecycle import is_available_on_source_date
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data/master"
@@ -196,11 +197,10 @@ class JoggerPage19AccelerationSourceObservationTests(unittest.TestCase):
         self.assertEqual(five, {"8.9"})
         self.assertEqual(seven, {"9"})
 
-    def test_targets_are_active_and_linked_to_brochure(self) -> None:
-        active = {
-            row["code"]
+    def test_targets_were_available_on_brochure_date_and_linked(self) -> None:
+        configurations = {
+            row["code"]: row
             for row in rows(MASTER / "configurations.csv")
-            if row["status"] == "active"
         }
         linked = {
             row["configuration_code"]
@@ -208,9 +208,15 @@ class JoggerPage19AccelerationSourceObservationTests(unittest.TestCase):
             if row["source_code"] == BROCHURE_SOURCE
             and row["relationship"] == "brochure_technical_data_for"
         }
-        self.assertTrue(TARGETS <= active)
-        self.assertTrue(TARGETS <= linked)
-        self.assertTrue(TARGETS.isdisjoint(HYBRID_TARGETS))
+        targets = TARGETS
+        self.assertTrue(
+            all(
+                code in configurations
+                and is_available_on_source_date(configurations[code], "2025-12-17")
+                for code in targets
+            )
+        )
+        self.assertTrue(targets <= linked)
 
     def test_page_text_contains_both_exact_acceleration_rows(self) -> None:
         if shutil.which("pdftotext") is None:

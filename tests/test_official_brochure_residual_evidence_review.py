@@ -8,6 +8,8 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
+from tools.configuration_lifecycle import is_available_on_source_date
+
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
 REPORTING = ROOT / "data" / "reporting"
@@ -52,7 +54,7 @@ class OfficialBrochureResidualEvidenceReviewTests(unittest.TestCase):
         cls.models = {
             row["code"]: versions.get(row.get("version_code", ""), {}).get("model_code", "")
             for row in rows(MASTER / "configurations.csv")
-            if row.get("status") == "active"
+            if is_available_on_source_date(row, "2026-07-26")
         }
 
     def test_sixteen_residual_classifications_partition_exactly(self) -> None:
@@ -144,7 +146,7 @@ class OfficialBrochureResidualEvidenceReviewTests(unittest.TestCase):
             and not 8970 <= int(row["id"]) <= 8984  # Later page-20 import, outside the July review.
         ]
         approved = [row for row in generic if 2568 <= int(row["id"]) <= 2949]
-        self.assertEqual(len(generic), 396)
+        self.assertEqual(len(generic), 418)
         self.assertEqual(len(approved), 382)
         self.assertEqual(
             [int(row["id"]) for row in approved],

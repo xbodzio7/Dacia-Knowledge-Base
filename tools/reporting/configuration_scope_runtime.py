@@ -41,6 +41,15 @@ def selected_configuration_reader(
         rows = original(path)
         if path.resolve() != configuration_path:
             return rows
+        if scope.status == "any":
+            # The legacy collector selects rows by one status value. Return
+            # only the explicitly selected historical rows under the sentinel
+            # status so current lifecycle changes cannot erase historical scope.
+            return [
+                {**row, "status": "any"}
+                for row in rows
+                if row.get("code") in selected
+            ]
         return [
             row
             for row in rows

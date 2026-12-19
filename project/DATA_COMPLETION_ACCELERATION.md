@@ -154,3 +154,35 @@ Operating rules:
 9. **One coherent package:** group the current six-model reconciliation into one logical current-source closure package; do not create one PR per model or a new duplicate gap ledger.
 
 The 2026-12-10 cennik residual report is a useful prior baseline, but its conclusions must be refreshed against current main (including the 2026-12-12 Bigster Hybrid 155 voltage import). Its prior "no further safe import" conclusion must not be copied without this refresh.
+
+
+## 9. Standing default: bulk-import-first execution
+
+Effective 2026-12-18, the Project Owner has explicitly instructed that DKB data completion must operate in bulk by default, without repeated reminders.
+
+### Required execution pattern
+
+- Select the largest coherent source/model/configuration batch already supported by the current package and retained evidence.
+- Reconcile all candidates in that batch against canonical master data, prior imports and source/configuration links before creating any rows.
+- Group multiple attributes and configurations in one logical PR. Do not split work into one-attribute, one-page or one-row packages when the evidence and validity scope are shared.
+- Import all missing_importable facts in the same package. A report-only result is exceptional and must explain, with counts, why no safe master-data rows were available.
+- Preserve unresolved candidates as unresolved. unknown is a controlled data state, not a substitute for missing evidence or a negative fact.
+- Reuse existing page renders, extraction, OCR, reports, receipts and prior dispositions. Process only changed or residual candidates.
+- Batch deterministic dependent updates (import spec, importer, tests, completeness scopes, reports, registry, state and generated documentation) before opening one PR.
+- Run focused checks while developing and the complete required six-check matrix once on the final PR head. Repair in-scope CI failures without asking the owner to relay technical details already available in GitHub.
+- Merge automatically only after all six required checks pass on the exact final head, the branch is current with main, and GitHub reports clean mergeability.
+
+### Mandatory throughput report
+
+Every material work period must report:
+- canonical master rows actually added in the period and rolling 24 hours;
+- candidates reviewed and disposition counts;
+- duplicates/no-op candidates avoided;
+- unresolved or blocked candidates and the exact reason;
+- PR/merge/check status.
+
+Do not count reports, tests, documentation, source registrations or candidate dispositions as new master data. Do not present candidate totals as missing-data totals.
+
+### No-reminder rule
+
+The AI must apply this procedure automatically on every kontynuuj and every continuation of a data-completion task. It must not wait for the Project Owner to request bulk processing, import of already verified facts, duplicate detection, progress measurement or checkpoint updates.

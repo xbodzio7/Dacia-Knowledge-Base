@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "configuration_status": "active",
+  "configuration_status": "inactive",
   "configurations": [
     {
       "configuration_code": "jogger_expression_5seat_tce110_manual",
@@ -210,6 +210,12 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "third_row_folding",
+      "fuel_type_code": "",
+      "source_code": "src_pl_jogger_brochure_20251217",
+      "effective_from": "2025-12-17"
+    },
+    {
       "attribute_code": "top_speed",
       "fuel_type_code": ""
     },
@@ -239,6 +245,7 @@
     "automatic_emergency_braking",
     "automatic_headlights",
     "blind_spot_monitoring",
+    "cargo_cover",
     "central_locking",
     "cruise_control",
     "curtain_airbags",
@@ -250,6 +257,7 @@
     "emergency_call_ecall",
     "extended_grip",
     "fog_lights",
+    "front_12v_socket",
     "front_centre_armrest",
     "front_parking_sensors",
     "front_seat_belt_pretensioners",
@@ -270,6 +278,7 @@
     "manual_air_conditioning",
     "media_control_system",
     "media_display_system",
+    "modular_roof_rails",
     "navigation_system",
     "onboard_computer",
     "passenger_front_airbag",
@@ -277,18 +286,37 @@
     "rear_seat_belt_pretensioners",
     "rear_view_camera",
     "rear_windows_power",
+    "roof_rails",
     "side_mirrors_electric_adjustment",
     "side_mirrors_folding",
     "side_mirrors_heated",
+    "spare_wheel_type",
     "speed_limiter",
     "steering_wheel_height_adjustment",
     "steering_wheel_reach_adjustment",
     "traffic_sign_recognition",
     "tyre_pressure_monitoring_system",
-    "tyre_repair_kit"
+    "tyre_repair_kit",
+    "wireless_charging"
   ],
   "not_applicable": {
-    "technical": [],
+    "technical": [
+      {
+        "configuration_code": "jogger_expression_5seat_tce110_manual",
+        "attribute_code": "third_row_folding",
+        "fuel_type_code": ""
+      },
+      {
+        "configuration_code": "jogger_extreme_5seat_tce110_manual",
+        "attribute_code": "third_row_folding",
+        "fuel_type_code": ""
+      },
+      {
+        "configuration_code": "jogger_journey_5seat_tce110_manual",
+        "attribute_code": "third_row_folding",
+        "fuel_type_code": ""
+      }
+    ],
     "equipment": []
   }
 }

@@ -326,9 +326,10 @@
     "C-004_brochure_vs_saved_my2026_range_evolution"
   ],
   "source_candidate_closure": {
+    "model_code": "spring",
     "eligible_candidate_count": 0,
     "selected_next_source_package": null,
-    "source_exhausted_candidate_count": 7
+    "source_exhausted_candidate_count": 0
   },
   "closure_checks": {
     "both_source_hashes_verified": true,
@@ -345,7 +346,7 @@
     "last_public_release": "data-products-v1.10.0",
     "source_backed_repository_delta_after_release": true,
     "selected_next_package": "data_products_v1_11_0_accelerated_release_preparation_001",
-    "selection_reason": "The legacy-PDF source milestone is closed with new source-backed Spring data and zero eligible source candidates; the existing immutable-release architecture can publish the verified current dataset without expanding source scope or changing product semantics."
+    "selection_reason": "The Spring legacy-PDF milestone is closed. Later source candidates in other model families remain independently queued and are outside this historical closure; the immutable-release architecture can publish verified data without expanding Spring source scope or changing product semantics."
   },
   "next_package": {
     "package_id": "data_products_v1_11_0_accelerated_release_preparation_001",

@@ -21,6 +21,10 @@ SOURCES = {
     "src_pl_duster_mini_brochure_20251020",
     "src_pl_jogger_brochure_20251217",
 }
+LATER_JOGGER_CONFIGURATIONS = {
+    "jogger_expression_5seat_ecog120_automatic",
+    "jogger_expression_7seat_ecog120_automatic",
+}
 ATTRIBUTES = {
     "turning_circle_between_kerbs",
     "turning_circle_wheel_track",
@@ -60,6 +64,7 @@ class BrochureChassisModelingClosureReviewTests(unittest.TestCase):
             row
             for row in rows(MASTER / "configuration_attribute_values.csv")
             if row["source_code"] in SOURCES and row["attribute_code"] in ATTRIBUTES
+            and row["configuration_code"] not in LATER_JOGGER_CONFIGURATIONS
             and not 9075 <= int(row["id"]) <= 9096  # Later Jogger steering observations are outside this dated chassis closure.
         ]
         cls.ranges = [

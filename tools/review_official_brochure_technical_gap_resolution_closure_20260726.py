@@ -25,6 +25,11 @@ SOURCES = {
     "src_pl_bigster_brochure_20251210",
     "src_pl_duster_mini_brochure_20251020",
 }
+LATER_JOGGER_CONFIGURATIONS = {
+    "jogger_expression_5seat_ecog120_automatic",
+    "jogger_expression_7seat_ecog120_automatic",
+}
+
 EXPECTED_SCALAR_BY_SOURCE = Counter(
     {
         "src_pl_sandero_brochure_20260202": 92,
@@ -212,7 +217,8 @@ def verify_current_coverage() -> None:
         and not 8970 <= int(row.get("id", "0")) <= 8984  # Added after the 2026-07-26 review cutoff.
         and not 9054 <= int(row.get("id", "0")) <= 9065  # Sandero brochure observations added after the 2026-07-26 review cutoff.
         and not 9066 <= int(row.get("id", "0")) <= 9074  # Duster Mini speaker-count observations added after the 2026-07-26 review cutoff.
-        and not 9075 <= int(row.get("id", "0")) <= 9118  # Jogger steering-type and USB-port observations added after the 2026-07-26 review cutoff.
+        and row.get("configuration_code") not in LATER_JOGGER_CONFIGURATIONS
+        and not 9075 <= int(row.get("id", "0")) <= 9118  # Later Jogger steering-type and USB-port observations are outside the 2026-07-26 review cutoff.
     ]
     ranges = [
         row
@@ -244,6 +250,35 @@ def verify_current_coverage() -> None:
         # Preserve the separately counted Stepway brochure rows when the generic-dimensions receipt resets the baseline.
         # The baseline also includes the 12 Duster Mini multimedia observations added in this package.
         expected_total = 1130 + len(stepway_brochure_import)
+    third_row_folding_receipt = [
+        row for row in scalar
+        if row.get("source_code") == "src_pl_jogger_brochure_20251217"
+        and 9119 <= int(row.get("id", "0")) <= 9129
+    ]
+    if third_row_folding_receipt:
+        ensure(len(third_row_folding_receipt) == 11, "Jogger third-row folding receipt count differs")
+        ensure(
+            [int(row["id"]) for row in sorted(third_row_folding_receipt, key=lambda row: int(row["id"]))]
+            == list(range(9119, 9130)),
+            "Jogger third-row folding receipt IDs differ",
+        )
+        ensure(
+            {row.get("attribute_code", "") for row in third_row_folding_receipt}
+            == {"third_row_folding"},
+            "Jogger third-row folding receipt attribute differs",
+        )
+        ensure(
+            {row.get("value", "") for row in third_row_folding_receipt}
+            == {"2 niezależnie składane i wyjmowane siedzenia"},
+            "Jogger third-row folding receipt value differs",
+        )
+        ensure(
+            {row.get("observation_date", "") for row in third_row_folding_receipt}
+            == {"2025-12-17"},
+            "Jogger third-row folding receipt date differs",
+        )
+        expected_scalar.update({"src_pl_jogger_brochure_20251217": 11})
+        expected_total += 11
     stepway_page17_import = [
         row for row in scalar
         if row.get("source_code") == "src_pl_sandero_stepway_brochure_20260202"
@@ -724,7 +759,67 @@ def verify_non_import_boundaries() -> None:
         ]
     if dimensions:
         approved = [row for row in dimensions if 2568 <= int(row["id"]) <= 2949]
-        ensure(len(dimensions) == 522 and len(approved) == 382, "unreviewed generic brochure dimension was imported")
+        later_jogger_configs = {
+            "jogger_expression_5seat_ecog120_automatic",
+            "jogger_expression_7seat_ecog120_automatic",
+        }
+        later_jogger_dimension_receipt = [
+            row for row in dimensions
+            if row.get("configuration_code") in later_jogger_configs
+        ]
+        ensure(
+            len(dimensions) == 544
+            and len(approved) == 382
+            and len(later_jogger_dimension_receipt) == 22,
+            "generic dimension baseline or dated Jogger follow-up receipt differs",
+        )
+        ensure(
+            [int(row["id"]) for row in sorted(later_jogger_dimension_receipt, key=lambda row: int(row["id"]))]
+            == list(range(9163, 9174)) + list(range(9209, 9220)),
+            "Jogger page-22 dimension follow-up IDs differ",
+        )
+        ensure(
+            {row.get("source_code", "") for row in later_jogger_dimension_receipt}
+            == {"src_pl_jogger_brochure_20251217"}
+            and {row.get("observation_date", "") for row in later_jogger_dimension_receipt}
+            == {"2025-12-17"}
+            and {row.get("attribute_code", "") for row in later_jogger_dimension_receipt}
+            == approved_attributes
+            and all(
+                "Source page 22" in row.get("notes", "")
+                for row in later_jogger_dimension_receipt
+            ),
+            "Jogger page-22 dimension follow-up lacks exact source-page evidence",
+        )
+        front_rear_view_rows = [
+            row for row in later_jogger_dimension_receipt
+            if int(row["id"]) in set(range(9163, 9169)) | set(range(9209, 9215))
+        ]
+        side_view_rows = [
+            row for row in later_jogger_dimension_receipt
+            if int(row["id"]) in set(range(9169, 9174)) | set(range(9215, 9220))
+        ]
+        ensure(
+            len(front_rear_view_rows) == 12
+            and all("wersji 5- i 7-miejscowej" in row.get("notes", "") for row in front_rear_view_rows),
+            "Jogger front/rear dimensions lack the explicit five-/seven-seat source label",
+        )
+        ensure(
+            len(side_view_rows) == 10
+            and all("WIDOK Z BOKU" in row.get("notes", "") for row in side_view_rows),
+            "Jogger side-view dimensions lack the exact diagram-view label",
+        )
+        mapping_review = json.loads(
+            (REPORTING / "brochure_generic_dimensions_semantic_mapping_review.json").read_text(encoding="utf-8")
+        )
+        jogger_mapping = next(
+            item for item in mapping_review["sources"]
+            if item.get("source_code") == "src_pl_jogger_brochure_20251217"
+        )
+        ensure(
+            "both side diagrams repeat the same exterior dimensions" in jogger_mapping.get("projection_basis", ""),
+            "Jogger side-view cross-seat mapping is not supported by the retained visual review",
+        )
         ensure(
             Counter(row.get("source_code", "") for row in approved)
             == Counter(

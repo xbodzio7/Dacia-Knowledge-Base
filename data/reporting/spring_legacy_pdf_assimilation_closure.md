@@ -26,7 +26,7 @@ The closure does not import the MY2025-only 204 kg or 354 V values, the unqualif
 
 ## Source-backed queue
 
-The repository-wide missing-data analysis now reports **0 eligible source candidate** and no selected next source package. The seven exhausted candidates remain audit evidence rather than guessed negative data.
+The missing-data analysis is checked here only for the **spring** source family. It reports **0 eligible Spring source candidates** and no selected Spring source package. Other model families may have new eligible work without reopening this historical Spring closure.
 
 ## Handoff
 

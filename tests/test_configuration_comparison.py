@@ -253,6 +253,18 @@ class ConfigurationComparisonTests(unittest.TestCase):
                     "src_a",
                     "",
                 ],
+                [
+                    "5",
+                    "a_fog_scalar",
+                    "cfg_a",
+                    "fog_lights",
+                    "",
+                    "",
+                    "true",
+                    "2026-06-01",
+                    "src_a",
+                    "Duplicate equipment-domain scalar representation; availability is canonical.",
+                ],
             ],
         )
         self.write_csv(

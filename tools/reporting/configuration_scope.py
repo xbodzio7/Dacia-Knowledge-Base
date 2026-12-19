@@ -44,6 +44,9 @@ def resolve_configuration_scope(
     status = spec.get("configuration_status")
     if not isinstance(status, str) or not status:
         raise ConfigurationScopeError("configuration_status must be non-empty")
+    # Historical reporting scopes may intentionally retain configurations that
+    # are now inactive. Their explicit membership is authoritative; "any"
+    # disables the current-status equality check without auto-enrolling rows.
 
     rows_by_code: dict[str, dict[str, str]] = {}
     for row in configurations:
@@ -83,7 +86,7 @@ def resolve_configuration_scope(
                 f"reporting configuration is missing: {code}"
             )
         actual_status = row.get("status", "")
-        if actual_status != status:
+        if status != "any" and actual_status != status:
             raise ConfigurationScopeError(
                 "reporting configuration status differs from declared scope: "
                 f"{code} ({actual_status!r} != {status!r})"
@@ -96,7 +99,8 @@ def resolve_configuration_scope(
         sorted(
             row.get("code", "")
             for row in configurations
-            if row.get("status") == status and row.get("code")
+            if row.get("code")
+            and (status == "any" or row.get("status") == status)
         )
     )
     excluded_codes = tuple(

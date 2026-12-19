@@ -7,6 +7,7 @@ from pathlib import Path
 
 from tools.validators.statuses import (
     ACTIVE_STATUSES,
+    CONFIGURATION_STATUSES,
     LIFECYCLE_STATUSES,
     STATUS_RULES,
     configured_status_rules,
@@ -53,6 +54,21 @@ class StatusValidationTests(unittest.TestCase):
         checked, errors = validate_status_file(
             path,
             ACTIVE_STATUSES,
+        )
+
+        self.assertEqual(checked, 1)
+        self.assertEqual(errors, [])
+
+    def test_accepts_inactive_historical_configuration_status(self) -> None:
+        path = self.write_csv(
+            "configurations.csv",
+            ["id", "status"],
+            [["1", "inactive"]],
+        )
+
+        checked, errors = validate_status_file(
+            path,
+            CONFIGURATION_STATUSES,
         )
 
         self.assertEqual(checked, 1)

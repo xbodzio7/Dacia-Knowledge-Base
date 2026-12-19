@@ -8,6 +8,8 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
+from tools.configuration_lifecycle import is_available_on_source_date
+
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
 REPORTING = ROOT / "data" / "reporting"
@@ -113,11 +115,17 @@ class BrochureGenericDimensionsSemanticMappingReviewTests(unittest.TestCase):
             "sandero_iii_expression_ecog120_automatic",
             "sandero_iii_journey_ecog120_automatic",
         }
+        historically_available = {
+            row["code"]
+            for row in rows(MASTER / "configurations.csv")
+            if is_available_on_source_date(row, "2026-07-26")
+        }
         counts = Counter(
             row["source_code"]
             for row in self.relationships
             if row["relationship"] == "brochure_technical_data_for"
             and row["source_code"] in self.sources
+            and row["configuration_code"] in historically_available
             and (row["source_code"] != "src_pl_sandero_brochure_20260202" or row["configuration_code"] in sandero_dimension_targets)
         )
         self.assertEqual(counts, Counter({
@@ -146,6 +154,7 @@ class BrochureGenericDimensionsSemanticMappingReviewTests(unittest.TestCase):
                 for row in self.values
                 if row["source_code"] in self.sources
                 and row["attribute_code"] in ATTRIBUTE_CODES
+                and 2568 <= int(row["id"]) <= 2949
             ),
             2949,
         )

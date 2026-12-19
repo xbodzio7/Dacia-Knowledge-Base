@@ -105,6 +105,10 @@ def discover_scopes(repository: Path) -> tuple[ScopeDefinition, ...]:
             completeness_path,
             "completeness specification",
         )
+        # Historical configuration scopes remain outside the current
+        # comparison inventory; dated historical reports live separately.
+        if completeness.get("configuration_status") == "inactive":
+            continue
         raw_configurations = completeness.get("configurations")
         if not isinstance(raw_configurations, list) or not raw_configurations:
             raise BundleError(

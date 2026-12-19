@@ -7,10 +7,8 @@ import sys
 import unittest
 from pathlib import Path
 
-from tools.catalog_completion_history import (
-    ADDED_CONFIGURATION_CODES,
-    LATER_CONFIGURATION_CODES,
-)
+from tools.catalog_completion_history import pre_completion_rows
+from tools.configuration_lifecycle import is_available_on_source_date
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
@@ -145,12 +143,13 @@ class PostBrochurePrioritySelectionReviewTests(unittest.TestCase):
         )
 
     def test_repository_readiness_covers_72_configurations_and_19_scopes(self) -> None:
-        excluded = ADDED_CONFIGURATION_CODES | LATER_CONFIGURATION_CODES
-        active = [
-            row
-            for row in rows(MASTER / "configurations.csv")
-            if row["status"] == "active" and row["code"] not in excluded
-        ]
+        active = pre_completion_rows(
+            ROOT,
+            [
+                row for row in rows(MASTER / "configurations.csv")
+                if is_available_on_source_date(row, "2026-07-26")
+            ],
+        )
         self.assertEqual(len(active), 72)
         self.assertEqual(
             self.report["repository_readiness"]["active_configurations"],

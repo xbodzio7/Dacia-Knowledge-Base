@@ -10,6 +10,8 @@ import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+
+from configuration_lifecycle import is_available_on_source_date
 from typing import Any, Mapping, Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -256,6 +258,10 @@ def reviewed_scalar_values() -> list[dict[str, str]]:
         for row in rows(MASTER / "configuration_attribute_values.csv")
         if row.get("source_code") in source_attributes
         and row.get("attribute_code") in source_attributes[row["source_code"]]
+        and row.get("configuration_code") not in {
+            "jogger_expression_5seat_ecog120_automatic",
+            "jogger_expression_7seat_ecog120_automatic",
+        }
         and not 9075 <= int(row.get("id", "0")) <= 9096  # Later Jogger steering observations are outside this dated chassis closure.
     ]
 
@@ -325,9 +331,20 @@ def verify_scalar_values(values: Sequence[dict[str, str]]) -> None:
     ensure(len({row.get("configuration_code", "") for row in values}) == 55, "expected 55 exact chassis configurations")
 
     configurations = {row["code"]: row for row in rows(MASTER / "configurations.csv")}
+    source_dates = {
+        row["code"]: row.get("document_date", "")
+        for row in rows(MASTER / "sources.csv")
+    }
     ensure(
-        all(configurations.get(row.get("configuration_code", ""), {}).get("status") == "active" for row in values),
-        "chassis scalar targets an inactive or unknown configuration",
+        all(
+            row.get("configuration_code", "") in configurations
+            and is_available_on_source_date(
+                configurations[row["configuration_code"]],
+                source_dates.get(row.get("source_code", ""), ""),
+            )
+            for row in values
+        ),
+        "chassis scalar targets a configuration unavailable on its source date",
     )
 
     for source_code, contract in SOURCE_CONTRACTS.items():

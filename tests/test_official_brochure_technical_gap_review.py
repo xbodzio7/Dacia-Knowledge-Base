@@ -59,9 +59,14 @@ class OfficialBrochureTechnicalGapReviewTests(unittest.TestCase):
             item["source_code"]
             for item in self.report["scope"]["technical_table_pages"]
         }
+        later_jogger_configurations = {
+            "jogger_expression_5seat_ecog120_automatic",
+            "jogger_expression_7seat_ecog120_automatic",
+        }
         values = [
             row for row in rows(MASTER / "configuration_attribute_values.csv")
             if row.get("source_code") in brochure_sources
+            and row.get("configuration_code") not in later_jogger_configurations
         ]
         counts = Counter(row["attribute_code"] for row in values)
         self.assertEqual(counts["boot_capacity"], 287)

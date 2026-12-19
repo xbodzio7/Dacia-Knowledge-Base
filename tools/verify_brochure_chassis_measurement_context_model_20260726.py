@@ -64,6 +64,13 @@ HISTORICAL_SCALAR_SOURCES = {
     "src_pl_sandero_brochure_20260202",
     "src_pl_sandero_stepway_brochure_20260202",
 }
+# These two configurations were introduced by the 2026-12-08 cennik.
+# Their later model-level observations must not mutate the frozen 2026-07-26
+# chassis closure receipt for the original 22-configuration Jogger brochure.
+LATER_JOGGER_CONFIGURATIONS = {
+    "jogger_expression_5seat_ecog120_automatic",
+    "jogger_expression_7seat_ecog120_automatic",
+}
 
 EXPECTED_CLASSIFICATIONS = {
     "bigster_chassis_measurement_modeling",
@@ -184,6 +191,7 @@ def verify_model_only_boundary() -> None:
         for row in rows(MASTER / "configuration_attribute_values.csv")
         if row.get("attribute_code") in new_codes
         and row.get("source_code") in HISTORICAL_SCALAR_SOURCES
+        and row.get("configuration_code") not in LATER_JOGGER_CONFIGURATIONS
     ]
     ranges = [row for row in rows(MASTER / "configuration_attribute_value_ranges.csv") if row.get("attribute_code") in new_codes]
     ensure(len(scalar) == 88, "expected eighty-eight modeled scalar chassis observations")

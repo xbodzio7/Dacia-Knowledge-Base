@@ -50,10 +50,12 @@ class JoggerCargoMeasurementTests(unittest.TestCase):
         cls.attributes = {
             row["code"]: row for row in csv_rows(MASTER / "attributes.csv")
         }
+        # The April price-list test is a historical source receipt; current
+        # active/inactive status must not rewrite its 22-configuration scope.
         cls.configurations = {
-            row["code"]
-            for row in csv_rows(MASTER / "configurations.csv")
-            if row["code"].startswith("jogger_") and row["status"] == "active"
+            row["configuration_code"]
+            for row in csv_rows(MASTER / "source_configurations.csv")
+            if row["source_code"] == SOURCE_CODE
         }
         cls.values = [
             row

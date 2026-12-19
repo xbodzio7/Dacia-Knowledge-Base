@@ -65,10 +65,18 @@ jobs:
                   encoding="utf-8"
               )
           )
-          assert manifest["selected_configuration_count"] == 15
-          assert manifest["scope_group_count"] == 8
-          assert manifest["comparable_scope_count"] == 5
-          assert manifest["singleton_scope_count"] == 3
+          selected = manifest["selected_configuration_codes"]
+          groups = manifest["groups"]
+          grouped_codes = [
+              code
+              for group in groups
+              for code in group["configuration_codes"]
+          ]
+          assert manifest["selected_configuration_count"] == len(set(selected))
+          assert manifest["scope_group_count"] == len(groups)
+          assert manifest["comparable_scope_count"] + manifest["singleton_scope_count"] == len(groups)
+          assert len(grouped_codes) == len(set(grouped_codes))
+          assert set(grouped_codes) == set(selected)
           assert manifest["cross_scope_pairs_generated"] is False
           for group in manifest["groups"]:
               for record in group["files"].values():

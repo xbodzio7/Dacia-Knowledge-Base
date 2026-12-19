@@ -8,7 +8,7 @@
 - Default branch: `main`
 - Source of truth: repository
 - Main SHA tracking: dynamic
-- State updated: 2026-12-18
+- State updated: 2026-12-19
 
 ## Phase
 
@@ -23,15 +23,15 @@
 
 ## Verified baseline
 
-- Tests: 2118
+- Tests: 2131
 - Master CSV files: 49
-- Master rows: 24334
-- Configuration values: 9087
+- Master rows: 24787
+- Configuration values: 9189
 - Configuration import specifications: 263
-- Configuration value ranges: 472
+- Configuration value ranges: 490
 - Configuration range import specifications: 28
-- Availability records: 11098
-- Canonical attributes: 418
+- Availability records: 11387
+- Canonical attributes: 420
 - Attribute categories: 30
 
 ## Current package
@@ -42,9 +42,9 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 ## Next package
 
-**Jogger 2025-12-17 Brochure Residual Source-Wide Inventory and Reconciliation** — `planned`
+**Latest Official Polish Cennik Current-State Reconciliation** — `active`
 
-Reconcile retained candidates from the archived Polish Jogger brochure against current source-linked master data and import only exact verified missing facts. Reuse all existing page-specific reports, receipts and imports; do not repeat completed pages or extraction.
+Complete the current-source-to-master reconciliation for the six Polish Dacia model families using only the latest official MY26 cenniks. Reuse all existing page reviews and imports; do not repeat PDF extraction or rendering. Treat earlier editions as historical and non-blocking.
 
 ## Autonomy
 

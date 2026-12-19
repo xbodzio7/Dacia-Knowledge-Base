@@ -7,7 +7,11 @@ import sys
 import unittest
 from pathlib import Path
 
+
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from configuration_lifecycle import is_available_on_source_date  # noqa: E402
 SCOPE_PATHS = (
     "data/reporting/jogger_ecog120_manual_completeness.json",
     "data/reporting/jogger_ecog120_automatic_completeness.json",
@@ -40,40 +44,58 @@ class JoggerElasticityCompletenessContextTest(unittest.TestCase):
             slot_count += len(slots)
         self.assertEqual(slot_count, 6)
 
-    def test_all_32_jogger_observations_match_a_declared_slot(self) -> None:
-        declared: set[tuple[str, str, str, str]] = set()
-        for relative in SCOPE_PATHS:
-            payload = json.loads((ROOT / relative).read_text(encoding="utf-8"))
-            for configuration in payload["configurations"]:
-                for slot in payload["technical_slots"]:
-                    if slot["attribute_code"] == "elasticity_80_120":
-                        declared.add((
-                            configuration["configuration_code"],
-                            slot["attribute_code"],
-                            slot.get("fuel_type_code", ""),
-                            slot.get("gear_number", ""),
-                        ))
-
+    def test_all_32_jogger_observations_are_historically_source_scoped(self) -> None:
+        later_configurations = {
+            "jogger_expression_5seat_ecog120_automatic",
+            "jogger_expression_7seat_ecog120_automatic",
+        }
+        source_code = "src_pl_jogger_brochure_20251217"
+        source_date = "2025-12-17"
         with (ROOT / "data/master/configuration_attribute_values.csv").open(
             encoding="utf-8-sig", newline=""
         ) as handle:
-            observations = [
-                row for row in csv.DictReader(handle)
-                if row["attribute_code"] == "elasticity_80_120"
-                and row["configuration_code"].startswith("jogger_")
-            ]
-
+            all_rows = list(csv.DictReader(handle))
+        unsupported_later_variants = [
+            row for row in all_rows
+            if row["source_code"] == source_code
+            and row["attribute_code"] == "elasticity_80_120"
+            and row["configuration_code"] in later_configurations
+        ]
+        self.assertEqual(unsupported_later_variants, [])
+        observations = [
+            row for row in all_rows
+            if row["source_code"] == source_code
+            and row["attribute_code"] == "elasticity_80_120"
+        ]
         self.assertEqual(len(observations), 32)
-        observed = {
-            (
-                row["configuration_code"],
-                row["attribute_code"],
-                row["fuel_type_code"],
-                row["gear_number"],
-            )
-            for row in observations
+
+        with (ROOT / "data/master/configurations.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as handle:
+            configurations = {row["code"]: row for row in csv.DictReader(handle)}
+        with (ROOT / "data/master/source_configurations.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as handle:
+            linked_configurations = {
+                row["configuration_code"]
+                for row in csv.DictReader(handle)
+                if row["source_code"] == source_code
+            }
+        historically_available = {
+            code
+            for code in linked_configurations
+            if code in configurations
+            and is_available_on_source_date(configurations[code], source_date)
         }
-        self.assertEqual(observed, declared)
+        observed_configurations = {row["configuration_code"] for row in observations}
+        self.assertEqual(len(observed_configurations), 22)
+        self.assertTrue(observed_configurations <= historically_available)
+        self.assertTrue(
+            all(row["gear_number"] == "4" for row in observations)
+        )
+        self.assertTrue(
+            all(row["fuel_type_code"] in {"lpg", "petrol"} for row in observations)
+        )
 
 
 if __name__ == "__main__":

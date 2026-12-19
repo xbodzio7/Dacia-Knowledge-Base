@@ -238,11 +238,21 @@ def build(root: Path = ROOT) -> dict[str, Any]:
         }
 
     analysis = obj(root / ANALYSIS.relative_to(ROOT))
-    summary = analysis.get("summary", {})
-    if summary.get("eligible_candidate_count") != 0 or analysis.get("selected_next_package") is not None:
-        raise RuntimeError("eligible source-backed configuration candidates remain")
-    if int(summary.get("exhausted_source_candidate_count", 0)) < 7:
-        raise RuntimeError("exhausted source candidate count regressed below historical closure boundary 7")
+    ranked = analysis.get("ranked_candidates", [])
+    spring_candidates = [
+        item for item in ranked
+        if isinstance(item, dict) and item.get("model_code") == "spring"
+    ]
+    spring_eligible = [
+        item for item in spring_candidates
+        if item.get("selection_status") != "source_exhausted_not_stated"
+    ]
+    selected = analysis.get("selected_next_package")
+    if spring_eligible or (
+        isinstance(selected, dict) and selected.get("model_code") == "spring"
+    ):
+        raise RuntimeError("eligible Spring source-backed configuration candidates remain")
+    spring_exhausted_count = len(spring_candidates) - len(spring_eligible)
 
     deferrals = list(migration.get("preserved_deferrals", []))
     expected_deferrals = {
@@ -314,9 +324,12 @@ def build(root: Path = ROOT) -> dict[str, Any]:
             "C-004_brochure_vs_saved_my2026_range_evolution",
         ],
         "source_candidate_closure": {
-            "eligible_candidate_count": 0,
-            "selected_next_source_package": None,
-            "source_exhausted_candidate_count": 7,
+            "model_code": "spring",
+            "eligible_candidate_count": len(spring_eligible),
+            "selected_next_source_package": (
+                selected if isinstance(selected, dict) and selected.get("model_code") == "spring" else None
+            ),
+            "source_exhausted_candidate_count": spring_exhausted_count,
         },
         "closure_checks": {
             "both_source_hashes_verified": True,
@@ -333,7 +346,7 @@ def build(root: Path = ROOT) -> dict[str, Any]:
             "last_public_release": "data-products-v1.10.0",
             "source_backed_repository_delta_after_release": True,
             "selected_next_package": "data_products_v1_11_0_accelerated_release_preparation_001",
-            "selection_reason": "The legacy-PDF source milestone is closed with new source-backed Spring data and zero eligible source candidates; the existing immutable-release architecture can publish the verified current dataset without expanding source scope or changing product semantics.",
+            "selection_reason": "The Spring legacy-PDF milestone is closed. Later source candidates in other model families remain independently queued and are outside this historical closure; the immutable-release architecture can publish verified data without expanding Spring source scope or changing product semantics.",
         },
         "next_package": {
             "package_id": "data_products_v1_11_0_accelerated_release_preparation_001",
@@ -382,7 +395,7 @@ The closure does not import the MY2025-only 204 kg or 354 V values, the unqualif
 
 ## Source-backed queue
 
-The repository-wide missing-data analysis now reports **{candidates['eligible_candidate_count']} eligible source candidate** and no selected next source package. The seven exhausted candidates remain audit evidence rather than guessed negative data.
+The missing-data analysis is checked here only for the **{candidates['model_code']}** source family. It reports **{candidates['eligible_candidate_count']} eligible Spring source candidates** and no selected Spring source package. Other model families may have new eligible work without reopening this historical Spring closure.
 
 ## Handoff
 

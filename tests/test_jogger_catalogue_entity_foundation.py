@@ -18,10 +18,18 @@ def rows(name: str) -> list[dict[str, str]]:
 class JoggerCatalogueEntityFoundationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        # This is a historical 2026-04-01 catalogue receipt. Its scope is
+        # the exact configuration set linked to that price-list source, not
+        # the mutable set of configurations active in today's catalogue.
+        source_configuration_codes = {
+            row["configuration_code"]
+            for row in rows("source_configurations.csv")
+            if row["source_code"] == SOURCE
+        }
         cls.configurations = {
             row["code"]: row
             for row in rows("configurations.csv")
-            if row["code"].startswith("jogger_")
+            if row["code"] in source_configuration_codes
         }
 
     def test_source_is_registered_with_exact_provenance_boundary(self) -> None:

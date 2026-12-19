@@ -2542,3 +2542,57 @@ PR #1057's first CI pass correctly rejected an attempted historical package prom
 - Report-freshness CI then clarified the registry contract: `depends_on_paths` must contain exactly the direct `report_metadata.input_files` paths, not every referenced artifact; broader reuse paths stay in the report body. Reduced this checkpoint's direct dependency list to the retained candidate ledger and synchronized the Markdown `Scope` label to a concise exact metadata value.
 
 - CI exposed historical-scope coupling after the 22-row import: July 2026 brochure closure tests counted later IDs 9075–9096 as if they belonged to the July snapshot. Corrected the dated verifiers/tests to exclude those later IDs, preserving the original historical totals. Updated the four live Jogger source-coverage section denominators to 128/192/198/192 and the repository's current master-growth assertion to 4,761. These are scope/baseline corrections; no additional data rows were added.
+
+
+## 2026-12-18 — Jogger current MY26 cennik and brochure bulk completion checkpoint
+
+### Branch and PR
+
+- PR: #1149 — bulk Jogger current cennik and brochure residual completion.
+- Branch: `docs/dkb-bulk-data-default-20261218`, base `main` at `d87dd4516e35fbda56297af1482cb5c4fd56e76f`.
+- The PR branch contains the coordinated current-cennik and brochure changes below. Do not rely on the older PR body counters; they were corrected after reconciling all master CSV diffs.
+- Required checks on an earlier head were cancelled while the branch was still receiving commits. They do not validate the current head. All six required checks must pass on the final exact head before merge.
+
+### Verified master-data delta against main
+
+The changed master CSV files were compared by stable IDs against main. Net additions:
+
+| Master file | Added rows |
+|---|---:|
+| `configuration_attribute_availability.csv` | 289 |
+| `configuration_attribute_values.csv` | 106 |
+| `configuration_attribute_value_ranges.csv` | 18 |
+| `configuration_prices.csv` | 2 |
+| `configurations.csv` | 2 |
+| `attributes.csv` | 2 |
+| `source_configurations.csv` | 4 |
+| **Total** | **423** |
+
+The 395 observation rows comprise 289 availability records and 106 scalar values. The availability delta distribution is 194 standard, 37 optional, 37 not_available and 21 unknown. The 21 unknown states remain explicit and are never treated as negative facts.
+
+Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 scalar configuration values; 490 value ranges; 11,387 availability records; 420 attributes; 30 attribute categories. These are reconciled repository counters, not a claim that the final required CI has passed.
+
+### Source-specific batch
+
+- Jogger brochure dated 2025-12-17 (`src_pl_jogger_brochure_20251217`): 138 availability rows and 52 scalar values; one new attribute `front_12v_socket` (ID 426). The source is SHA-256 `eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6`.
+- Current Polish Jogger MY26 cennik, data as of 2026-11-02 and effective 2026-12-08 (`src_pl_jogger_price_my26_20261102`): 151 availability rows, 54 scalar values (including two seat counts), 18 ranges, two prices, two configurations, four source/configuration links and one new attribute `third_row_opening_window` (ID 427). Source SHA-256 `94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da`.
+- The two new active configurations are Expression Eco-G 120 automatic, 5-seat (88,950 PLN) and 7-seat (93,450 PLN), both effective 2026-12-08.
+- Both new Expression automatic configurations have complete declared scope: 57 technical slots and 60 equipment attributes each; 113/114 technical and 119/120 equipment slots are present, with one technical and one equipment slot explicitly not_applicable. No missing slots remain in this scope.
+- Across the two source editions: 395 observation rows + 18 ranges + 2 prices + 2 configurations + 4 source links + 2 attributes = 423 new master rows.
+
+### Brochure reconciliation and no-repeat boundary
+
+- The retained candidate ledger has 42 page-14, 28 page-15, 26 page-16 and 38 page-17 candidate fragments: 134 total for pages 14–17. The wider reviewed-page set 14–18,22–23 contains 221 candidate fragments. Candidate counts are not counts of missing master values.
+- Brochure availability imports include wireless charging, cargo cover, front 12 V socket, optional spare wheel, roof rails and modular roof rails. The brochure batch also includes 12 third-row folding scalar values for 12 seven-seat configurations; 12 five-seat configurations are not applicable.
+- Wireless charging now has 24 brochure-linked observations: 14 standard and 10 unknown. The two current Expression automatic configurations are included as unknown; no unavailability is inferred.
+- Front 12 V socket and optional spare-wheel observations each cover 24 brochure-linked configurations. The front socket is distinct from `boot_12v_socket`.
+- Preserve the unresolved YouClip mounting-point count (no numeric count in source) and the unresolved exact mapping of removable phone-holder wording to `youclip_phone_holder`. Do not guess either.
+- Existing USB-C counts, steering type, chassis/performance/cargo values, page 19–21 reviews and PDF receipts are reused. No PDF rerender or re-extraction occurred.
+- Do not repeat imports for `usb_ports_count`, `wireless_charging`, `front_12v_socket`, `cargo_cover`, `spare_wheel_type`, `roof_rails`, `modular_roof_rails`, `third_row_folding` or `steering_type` unless a changed source or exact-scope discrepancy is documented.
+
+### Remaining work and next action
+
+1. Continue current-cennik page-2/3 candidate-level equipment and option reconciliation for the 13 active priced configurations, reusing the 151 already imported availability rows and all existing current-main observations. Do not revisit the already reviewed page-5 technical table.
+2. Continue candidate-level reconciliation for the remaining 134 page-14–17 fragments only after reusing the above closed facts and prior page reviews.
+3. Preserve the current-cennik historical boundary: TCe 110, Journey and Essential seven-seat configurations remain historical and are excluded from current Polish catalogue completeness.
+4. Run focused tests during edits, then the full six required checks once on the final PR head. Merge only after all six pass on that exact head, the branch is current with main and mergeability is clean.

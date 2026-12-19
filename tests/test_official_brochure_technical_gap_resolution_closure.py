@@ -21,6 +21,11 @@ SOURCES = {
     "src_pl_bigster_brochure_20251210",
     "src_pl_duster_mini_brochure_20251020",
 }
+LATER_JOGGER_CONFIGURATIONS = {
+    "jogger_expression_5seat_ecog120_automatic",
+    "jogger_expression_7seat_ecog120_automatic",
+}
+
 EXPECTED_SCALAR = Counter(
     {
         "src_pl_sandero_brochure_20260202": 92,
@@ -34,7 +39,7 @@ EXPECTED_CURRENT_SCALAR = Counter(
     {
         "src_pl_sandero_brochure_20260202": 132,
         "src_pl_sandero_stepway_brochure_20260202": 107,
-        "src_pl_jogger_brochure_20251217": 618,
+        "src_pl_jogger_brochure_20251217": 629,
         "src_pl_bigster_brochure_20251210": 458,
         "src_pl_duster_mini_brochure_20251020": 291,
     }
@@ -71,6 +76,7 @@ class OfficialBrochureTechnicalGapResolutionClosureTests(unittest.TestCase):
             and not 8970 <= int(row["id"]) <= 8984  # Later page-20 import, outside the July review.
             and not 9054 <= int(row["id"]) <= 9065  # Later Sandero brochure import, outside the July review.
             and not 9066 <= int(row["id"]) <= 9074  # Later Duster Mini speaker-count imports, outside the July review.
+            and row["configuration_code"] not in LATER_JOGGER_CONFIGURATIONS
             and not 9075 <= int(row["id"]) <= 9118  # Later Jogger steering-type and USB-port imports, outside the July review.
         ]
         cls.ranges = [
@@ -103,7 +109,7 @@ class OfficialBrochureTechnicalGapResolutionClosureTests(unittest.TestCase):
         self.assertEqual(sum(item["new_attributes"] for item in packages), 4)
 
     def test_current_brochure_scalar_and_range_coverage_is_exact(self) -> None:
-        self.assertEqual(len(self.scalar), 1606)
+        self.assertEqual(len(self.scalar), 1617)
         self.assertEqual(len(self.ranges), 132)
         self.assertEqual(
             Counter(row["source_code"] for row in self.scalar),

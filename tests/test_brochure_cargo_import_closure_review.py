@@ -18,6 +18,11 @@ SOURCES = {
     "src_pl_bigster_brochure_20251210": (11, 68),
     "src_pl_duster_mini_brochure_20251020": (10, 64),
 }
+LATER_JOGGER_CONFIGURATIONS = {
+    "jogger_expression_5seat_ecog120_automatic",
+    "jogger_expression_7seat_ecog120_automatic",
+}
+
 IMPORTERS = (
     "tools/import_sandero_stepway_brochure_cargo_20260725.py",
     "tools/import_jogger_brochure_cargo_20260726.py",
@@ -51,12 +56,14 @@ class BrochureCargoImportClosureReviewTests(unittest.TestCase):
             row for row in rows(MASTER / "configuration_attribute_values.csv")
             if row.get("source_code") in SOURCES
             and row.get("attribute_code") == "boot_capacity"
+            and row.get("configuration_code") not in LATER_JOGGER_CONFIGURATIONS
         ]
         cls.contexts = rows(MASTER / "configuration_cargo_volume_contexts.csv")
         cls.relationships = [
             row for row in rows(MASTER / "source_configurations.csv")
             if row.get("source_code") in SOURCES
             and row.get("relationship") == "brochure_technical_data_for"
+            and row.get("configuration_code") not in LATER_JOGGER_CONFIGURATIONS
         ]
 
     def test_closure_receipt_matches_master_totals_by_source(self) -> None:

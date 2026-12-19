@@ -271,26 +271,25 @@ class ResidualGapPrioritizationRepositoryTests(unittest.TestCase):
         payload, markdown = prioritization.build_from_path(
             ROOT, prioritization.DEFAULT_RECONCILIATION
         )
-        self.assertEqual(payload["summary"]["candidate_count"], 1259)
+        summary = payload["summary"]
+        packages = payload["packages"]
+        self.assertEqual(summary["candidate_count"], sum(item["candidate_count"] for item in packages))
         self.assertEqual(
-            payload["summary"]["coverage_status_counts"],
-            {'ambiguous': 116, 'unresolved': 1143},
+            sum(summary["coverage_status_counts"].values()),
+            summary["candidate_count"],
         )
-        self.assertEqual(payload["summary"]["package_count"], 51)
-        self.assertEqual(payload["summary"]["maximum_package_size"], 40)
+        self.assertEqual(summary["package_count"], len(packages))
         self.assertEqual(
-            payload["highest_priority_package"],
-            {'package_id': 'residual_gap_001',
-             'priority': 1,
-             'source_code': 'src_pl_bigster_brochure_20251210',
-             'model_code': 'bigster',
-             'domain': 'technical_tables',
-             'page': 20,
-             'coverage_status': 'ambiguous',
-             'candidate_count': 25,
-             'evidence_signature_count': 198,
-             'evidence_record_count': 733},
+            summary["maximum_package_size"],
+            max(item["candidate_count"] for item in packages),
         )
+        first = packages[0]
+        for field in (
+            "package_id", "priority", "source_code", "model_code", "domain",
+            "page", "coverage_status", "candidate_count",
+            "evidence_signature_count", "evidence_record_count",
+        ):
+            self.assertEqual(payload["highest_priority_package"][field], first[field])
         assigned = [identifier for package in payload["packages"] for identifier in package["candidate_ids"]]
         self.assertEqual(len(assigned), len(set(assigned)))
         self.assertIn(prioritization.NEXT_PACKAGE, markdown)

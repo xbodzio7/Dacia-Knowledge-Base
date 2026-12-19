@@ -38,9 +38,9 @@ class JoggerMinimumKerbWeightTests(unittest.TestCase):
             row["code"]: row for row in csv_rows(MASTER / "attributes.csv")
         }
         cls.configurations = {
-            row["code"]
-            for row in csv_rows(MASTER / "configurations.csv")
-            if row["code"].startswith("jogger_") and row["status"] == "active"
+            row["configuration_code"]
+            for row in csv_rows(MASTER / "source_configurations.csv")
+            if row["source_code"] == SOURCE_CODE
         }
         cls.values = [
             row

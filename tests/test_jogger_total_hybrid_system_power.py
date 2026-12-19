@@ -36,12 +36,16 @@ class JoggerTotalHybridSystemPowerTests(unittest.TestCase):
         cls.attributes = {
             row["code"]: row for row in csv_rows(MASTER / "attributes.csv")
         }
+        source_configuration_codes = {
+            row["configuration_code"]
+            for row in csv_rows(MASTER / "source_configurations.csv")
+            if row["source_code"] == SOURCE_CODE
+        }
         cls.hybrid_configurations = {
             row["code"]
             for row in csv_rows(MASTER / "configurations.csv")
-            if row["code"].startswith("jogger_")
+            if row["code"] in source_configuration_codes
             and "_hybrid155_" in row["code"]
-            and row["status"] == "active"
         }
         cls.all_values = csv_rows(MASTER / "configuration_attribute_values.csv")
         cls.values = [

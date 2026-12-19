@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from catalog_completion_history import DUSTER_HYBRIDG150_CONFIGURATION_CODES
+from configuration_lifecycle import is_available_on_source_date
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
@@ -248,7 +249,16 @@ def active_configuration_models() -> tuple[dict[str, dict[str, str]], dict[str, 
     configurations = {
         row["code"]: row
         for row in rows(MASTER / "configurations.csv")
-        if row.get("status") == "active"
+        if (
+            (
+                row.get("version_code", "").startswith("jogger_")
+                and is_available_on_source_date(row, "2026-07-26")
+            )
+            or (
+                not row.get("version_code", "").startswith("jogger_")
+                and row.get("status") == "active"
+            )
+        )
     }
     versions = {row["code"]: row for row in rows(MASTER / "versions.csv")}
     models = {
@@ -264,7 +274,9 @@ def source_relationship_targets() -> dict[str, set[str]]:
         source: {
             row.get("configuration_code", "")
             for row in relationships
-            if row.get("source_code") == source and row.get("relationship") == "brochure_technical_data_for"
+            if row.get("source_code") == source
+            and row.get("relationship") == "brochure_technical_data_for"
+            and row.get("configuration_code") in active_configuration_models()[0]
         }
         for source in SOURCE_CODES
     }

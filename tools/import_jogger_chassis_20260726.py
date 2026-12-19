@@ -15,6 +15,11 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
+try:
+    from configuration_lifecycle import is_available_on_source_date
+except ModuleNotFoundError:  # package import in tests
+    from tools.configuration_lifecycle import is_available_on_source_date
+
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
 SPEC_PATH = ROOT / "data" / "imports" / "brochure_technical_values" / "jogger-chassis-20251217.json"
@@ -199,7 +204,10 @@ def verify_references(spec: Mapping[str, Any]) -> None:
 
     configurations = {row["code"]: row for row in read_rows(MASTER / "configurations.csv")}
     selected = [configurations.get(str(code)) for code in spec["configurations"]]
-    ensure(all(row is not None and row.get("status") == "active" for row in selected), "active target configuration missing")
+    ensure(
+        all(row is not None and is_available_on_source_date(row, "2025-12-17") for row in selected),
+        "target configuration was not available on the brochure date",
+    )
     ensure(Counter(row["powertrain_label"] for row in selected if row is not None) == EXPECTED_POWERTRAINS, "powertrain distribution differs")
     ensure(Counter(row["transmission_type"] for row in selected if row is not None) == EXPECTED_TRANSMISSIONS, "transmission distribution differs")
 

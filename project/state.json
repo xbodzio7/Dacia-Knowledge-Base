@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-18",
+  "updated_on": "2026-12-19",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -15,15 +15,15 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2118,
+    "tests": 2131,
     "csv_files": 49,
-    "rows": 24334,
-    "configuration_values": 9087,
+    "rows": 24787,
+    "configuration_values": 9189,
     "configuration_import_specs": 263,
-    "configuration_value_ranges": 472,
+    "configuration_value_ranges": 490,
     "configuration_range_import_specs": 28,
-    "availability_records": 11098,
-    "attributes": 418,
+    "availability_records": 11387,
+    "attributes": 420,
     "attribute_categories": 30
   },
   "current_package": {
@@ -51,107 +51,73 @@
     }
   },
   "next_package": {
-    "package_id": "jogger_brochure_20251217_source_wide_residual_inventory_20261218_001",
-    "kind": "source_brochure_assimilation",
-    "name": "Jogger 2025-12-17 Brochure Residual Source-Wide Inventory and Reconciliation",
-    "status": "planned",
-    "goal": "Reconcile retained candidates from the archived Polish Jogger brochure against current source-linked master data and import only exact verified missing facts. Reuse all existing page-specific reports, receipts and imports; do not repeat completed pages or extraction.",
+    "package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
+    "kind": "current_cennik_reconciliation",
+    "name": "Latest Official Polish Cennik Current-State Reconciliation",
+    "status": "active",
+    "goal": "Complete the current-source-to-master reconciliation for the six Polish Dacia model families using only the latest official MY26 cenniks. Reuse all existing page reviews and imports; do not repeat PDF extraction or rendering. Treat earlier editions as historical and non-blocking.",
     "source_paths": [
-      "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf"
+      "owner_supplied/2026-11-02/3b4618d7da.pdf",
+      "PDF/Cenniki/DACIA DUSTER cennik MY26 20261102.pdf",
+      "PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf",
+      "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
+      "PDF/Cenniki/DACIA SPRING cennik MY26 20260206.pdf",
+      "PDF/Cenniki/striker-price.pdf"
     ],
-    "source_code": "src_pl_jogger_brochure_20251217",
-    "source_path": "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf",
-    "source_sha256": "eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6",
-    "page_count": 23,
-    "candidate_ledger_path": "data/reporting/official_dacia_pdf_candidate_ledger.json",
+    "source_code": "src_pl_jogger_price_my26_20261208",
+    "source_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf",
+    "source_sha256": "80ec9c34596011521d115ce32345615fdd19902fb3b0541c88e7f7fef48824da",
+    "page_count": 9,
     "residual_pages": [
-      14,
-      15,
-      16,
-      17,
-      18
+      1,
+      9
     ],
     "selection_evidence": {
-      "reviewed_evidence_paths": [
-        "data/reporting/official_dacia_pdf_candidate_ledger.json",
-        "data/reporting/jogger_technical_page19_reviewed_fact_reconciliation.json",
-        "data/reporting/jogger_equipment_page20_current_main_reconciliation_20261102.json",
-        "data/reporting/jogger_equipment_page21_current_main_reconciliation_20261104.json",
-        "data/imports/brochure_technical_values/jogger-chassis-20251217.json",
-        "data/imports/brochure_technical_values/jogger-hybrid-performance-completion-20251217.json",
-        "data/imports/configuration_cargo_values/jogger-brochure-cargo-20251217.json",
-        "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json",
-        "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.md",
-        "data/reporting/brochure_equipment_inheritance_and_colour_review.json",
-        "data/reporting/brochure_generic_dimensions_semantic_mapping_review.json",
-        "data/reporting/verified_pdf_candidate_ledger_review.md",
-        "data/imports/brochure_technical_values/jogger-steering-type-20251217.json",
-        "tools/import_jogger_brochure_steering_type_20261218.py",
-        "tests/test_jogger_brochure_steering_type_20261218.py",
-        "data/reporting/historical/jogger_ecog120_manual_completeness.json",
-        "data/reporting/historical/jogger_ecog120_automatic_completeness.json",
-        "data/reporting/historical/jogger_hybrid155_automatic_completeness.json",
-        "data/reporting/historical/jogger_tce110_manual_completeness.json",
-        "data/reporting/jogger_ecog120_manual_completeness.json",
-        "data/reporting/jogger_ecog120_automatic_completeness.json",
-        "data/reporting/jogger_hybrid155_automatic_completeness.json",
-        "data/reporting/jogger_tce110_manual_completeness.json",
-        "tests/test_jogger_ecog120_automatic_reporting_scope.py",
-        "tests/test_jogger_ecog120_manual_reporting_scope.py",
-        "tests/test_jogger_hybrid155_automatic_reporting_scope.py",
-        "tests/test_jogger_tce110_manual_reporting_scope.py",
-        "tools/review_official_brochure_technical_gap_resolution_closure_20260726.py",
-        "tests/test_official_brochure_technical_gap_resolution_closure.py",
-        "tools/review_brochure_chassis_modeling_closure_20260726.py",
-        "tests/test_brochure_chassis_modeling_closure_review.py",
-        "tests/test_verified_pdf_candidate_coverage_reconciliation.py",
-        "project/packages/CHANGE_IMPACT_MATRIX_jogger_brochure_residual_reconciliation_20261218_001.md",
-        "data/imports/brochure_technical_values/jogger-journey-usb-ports-20251217.json",
-        "data/reporting/jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.json",
-        "data/reporting/jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.md",
-        "project/packages/CHANGE_IMPACT_MATRIX_jogger_usb_port_counts_20261218_001.md"
-      ],
-      "excluded_scope": "Reuse all page 19-21 existing reviews, reports, receipts and imports. Do not rerender, re-extract or re-review those pages.",
-      "residual_scope": "Review only pages 1-18 and 22-23 from the existing 817-candidate ledger. The 538 retained candidates on these pages are candidates for disposition, not confirmed missing values.",
       "reviewed_report_ids": [
-        "official_dacia_brochure_portfolio_readiness_refresh_20261214_001"
+        "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
+        "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
+        "official_polish_cennik_cross_model_residual_review_20261114_001",
+        "jogger_current_cennik_20261208_reconciliation_20261218_001"
       ],
-      "scope_resolutions": [
-        {
-          "report_id": "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
-          "overlap_basis": "Jogger is included in the official Dacia brochure portfolio readiness report; that report was consulted to establish the existing page-review boundary and select the remaining Jogger source scope.",
-          "excluded_scope": "Jogger brochure pages 19-21 are excluded because their technical and equipment reviews, imports and receipts already exist and are listed in reviewed_evidence_paths.",
-          "residual_scope": "Only pages 14-18 remain: continue fact-by-fact equipment crosswalk on pages 14-17; page 18 accessory facts remain deferred unless exact applicability and a suitable accessory-level data contract are established. Pages 1-12 are closed as non-import, page 13 reuses the existing colour review, pages 19-21 reuse completed reviews/imports, page 22 dimensions/cargo are already reconciled, and page 23 is legal/navigation."
-        }
-      ]
+      "reviewed_evidence_paths": [
+        "data/source_intake/official_cennik_source_priority_20261215.json",
+        "data/reporting/dacia_my26_cennik_post_20261210_delta_review_20261215_001.json",
+        "data/reporting/dacia_my26_cennik_post_20261210_delta_review_20261215_001.md",
+        "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json",
+        "data/source_intake/jogger_my26_20261208_capture.json",
+        "data/source_intake/jogger_my26_20261208.sha256",
+        "tools/official_cennik_current_source_preflight.py",
+        "tools/official_cennik_current_state_reconciliation.py",
+        "tools/official_cennik_current_master_contract_audit.py",
+        "tests/test_official_cennik_current_state_reconciliation.py",
+        "project/packages/latest-official-cennik-current-state-reconciliation-20261215.md",
+        "data/master/sources.csv",
+        "data/master/source_configurations.csv",
+        "data/master/configuration_prices.csv",
+        "data/master/commercial_item_configurations.csv",
+        "data/master/configuration_attribute_values.csv",
+        "data/master/configuration_attribute_availability.csv",
+        "data/master/configuration_attribute_value_ranges.csv"
+      ],
+      "residual_scope": "Revalidate the six latest cennik source identities and retained page evidence, update Jogger's temporal priority to the 2026-12-08 edition, verify its two changed pages and reuse identical pages 2–8, and complete current-source price/equipment/technical reconciliation from retained records. Keep only source/semantic gaps unresolved; no brochure or configurator work in this package."
     },
     "progress": {
-      "updated_on": "2026-12-18",
-      "status": "planned",
+      "updated_on": "2026-12-19",
+      "status": "in_progress",
       "completed_steps": [
-        "Verified the archived Jogger brochure source identity and existing 817-candidate ledger.",
-        "Identified 279 candidates on pages 19-21 as previously reviewed; excluded these pages from repeat work.",
-        "Identified 538 retained candidates on pages 1-18 and 22-23 for source-to-master reconciliation.",
-        "Reused the retained candidate ledger and prior page 19-21 reviews; no PDF extraction or rendering was repeated.",
-        "Reduced the 538 residual candidates: page-13 colour and page-22 dimension reviews reused; pages 1-12 and 23 classified as non-import except one already-covered cargo duplicate.",
-        "Recorded page-18 accessory boundaries: 310 L cargo box is not vehicle boot capacity; 1,200 kg is not universal across powertrains; 80 kg tow-hitch vertical load lacks exact configuration applicability.",
-        "Confirmed repeated 1819 dm3 boot-capacity mentions are already covered by the existing cargo import.",
-        "Imported 22 source-backed steering_type observations (IDs 9075-9096) for all 22 Jogger configurations; page 14 Essential equipment and pages 15-17 grade inheritance provide exact scope.",
-        "Updated all four Jogger historical completeness specifications to include the new steering_type slot; this prevents false out-of-spec failures in the existing model reporting workflows.",
-        "Synchronized all four current and four historical Jogger completeness scopes with the new steering_type observations, and updated their regression expectations.",
-        "Refreshed verified repository baseline and generated documentation to 2,118 tests, 24,312 master rows and 9,065 configuration values.",
-        "Preserved historical 2026-07 brochure review boundaries by excluding the new IDs 9075-9096 from those dated verifiers; synchronized live Jogger source-coverage section counts.",
-        "Imported 22 source-backed usb_ports_count observations (IDs 9097-9118): Essential=1 USB-C socket; Expression, Extreme and Journey=3 USB-C sockets, mapped to all 22 exact Jogger configurations from brochure pages 14-17.",
-        "Synchronized all four current and four historical Jogger completeness specifications with the brochure-sourced usb_ports_count slot; updated four current reporting regression expectations. Reused the retained candidate ledger; no PDF rendering or extraction repeated.",
-        "Refreshed baseline counters for 2,118 tests, 24,334 master rows and 9,087 configuration values; generated documentation baseline blocks synchronized."
+        "Reused the 2026-12-10 six-family residual assessment and the 2026-12-15 post-report delta review; did not repeat extraction or rendering.",
+        "Promoted the archived and hash-verified Jogger 2026-12-08 cennik to the current temporal source; moved the 2026-11-02 Jogger edition to historical reuse status.",
+        "Recorded that Jogger pages 2–8 are text-identical to the 2026-11-02 edition and reused the retained evidence; only pages 1 and 9 are new-source scope.",
+        "Updated the read-only cennik evidence runner and regression test to verify the December Jogger price confirmation, two new prices and page evidence.",
+        "Registered the completed Jogger 2026-12-08 source-to-master reconciliation report."
       ],
       "outstanding_steps": [
-        "Complete fact-by-fact reconciliation of the remaining equipment lines on pages 14-17 against current Jogger configuration evidence and canonical attributes; record matched, duplicate, non-import or genuine-gap decisions.",
-        "Resolve page-18 accessory specifications only if an appropriate accessory-level data contract and exact applicability are evidenced.",
-        "Import only exact, source-backed gaps with canonical attribute mapping and duplicate checks.",
-        "Publish final report/receipts and update project state."
+        "Run the focused current-cennik evidence reconciliation and resolve any source preflight, page-evidence or importer-contract failures.",
+        "Complete the remaining price, commercial-mapping, equipment and technical evidence checks using retained source-specific reports; import only exact confirmed missing facts.",
+        "Preserve explicit deferrals for Jogger metallic-paint applicability, four Eco-G 120 automatic elasticity fuel slots, Duster Hybrid 155 voltage conflict, Bigster HDC/dimension semantics, Sandero injection/LPG-capacity semantics and Spring power/battery conflict.",
+        "Run all six required checks on the final exact PR head and merge only after they pass."
       ],
-      "next_action": "Continue the unresolved equipment-line crosswalk on pages 14-17. Do not repeat pages 1-13, 18, 19-23 or any existing extraction; reuse current cennik and configuration evidence."
+      "next_action": "Validate the updated six-family cennik source manifest and read-only reconciliation runner on the current PR branch. Do not start the brochure backlog while the owner-directed cennik-only scope remains active."
     }
   },
   "autonomy": {
@@ -222,13 +188,13 @@
     "next_package_selection": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "rationale": "All remaining Bigster current-cennik pages now have page-specific evidence; proceed to current-main six-family residual reconciliation. Page-7 paired dimension semantics remain deferred and non-blocking."
   },
-  "next_package_selection": "Jogger 2025-12-17 brochure residual source-wide inventory; reuse existing page 19-21 reviews, imports and receipts, process pages 1-18 and 22-23 only.",
-  "rationale": "The Duster Mini package is already durably closed in its progress/completion evidence from PR #1140; preserve that historical package record and do not reactivate its render workflow. The next actionable brochure source is Jogger 2025-12-17: 817 ledger candidates total, with 279 on pages 19-21 already reviewed and 538 on pages 1-18 and 22-23 awaiting reconciliation. Candidate counts are not missing-data counts.",
+  "next_package_selection": "Current official Polish MY26 cennik reconciliation for six model families; Jogger 2026-12-08 is the latest current source. No brochure/configurator scope.",
+  "rationale": "Current cennik coverage is the owner's explicit priority. Jogger 2026-12-08 is the newest registered cennik; the 2026-11-02 edition is retained only for unchanged page evidence and historical comparison. Remaining cennik gaps are semantic/source-bound and must not be filled by inference.",
   "package_replanning": {
-    "from_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
-    "to_package_id": "duster_mini_brochure_residual_source_wide_inventory_20261215_001",
-    "reason": "The retained current-cennik import facts checked against current master showed no additional missing rows in the completed comparisons; remaining cennik semantic/source deferrals are retained. The next source with a concrete unreviewed candidate backlog is Duster Mini, with 460 candidates across 18 residual pages.",
-    "decision_ref": "Project Owner instruction to prioritize genuinely missing data; data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json; project/packages/duster-mini-brochure-residual-source-wide-inventory-20261215.md."
+    "from_package_id": "jogger_brochure_20251217_source_wide_residual_inventory_20261218_001",
+    "to_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
+    "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
+    "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Start the Jogger 2025-12-17 brochure source-wide reconciliation. Reuse page 19-21 evidence and all existing imports; process only residual pages 1-18 and 22-23 and import exact verified gaps."
+  "next_action": "Run the focused six-family current-cennik reconciliation on the current branch; reuse existing page reviews and imports, and do not process brochure candidates until the owner changes the source scope."
 }

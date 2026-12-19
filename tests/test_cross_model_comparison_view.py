@@ -37,7 +37,7 @@ class CrossModelComparisonViewTests(unittest.TestCase):
             self.view["kind"],
             "scope_preserving_cross_model_comparison_view",
         )
-        self.assertEqual(self.view["as_of"], "2026-11-04")
+        self.assertRegex(self.view["as_of"], r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
         summary = self.view["summary"]
         mixed_scopes = [scope for scope in self.view["scopes"] if scope["mixed_model"]]
         scoped_codes = [

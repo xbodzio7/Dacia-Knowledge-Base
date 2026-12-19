@@ -14,7 +14,9 @@ from official_cennik_current_state_reconciliation import (  # noqa: E402
     PAGE_EVIDENCE,
     _evidence_fingerprints,
     compare_retained_catalogue_prices,
+    validate_page_evidence,
 )
+from official_cennik_current_source_preflight import validate as validate_source_preflight  # noqa: E402
 
 
 class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
@@ -38,6 +40,22 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
                 list(range(1, expected + 1)),
                 code,
             )
+        preflight = validate_source_preflight(ROOT)
+        self.assertEqual(preflight["status"], "pass", preflight["errors"])
+        self.assertEqual(preflight["current_source_count"], 6)
+        page_evidence = validate_page_evidence(ROOT, self.manifest)
+        self.assertEqual(page_evidence["status"], "pass", page_evidence["errors"])
+        self.assertEqual(page_evidence["sources_checked"], 6)
+        self.assertEqual(page_evidence["physical_pages_covered"], 51)
+        jogger = next(
+            item for item in page_evidence["sources"]
+            if item["source_code"] == "src_pl_jogger_price_my26_20261208"
+        )
+        self.assertEqual(jogger["actual_page_count"], 9)
+        self.assertEqual(
+            [page["page"] for page in jogger["pages"] if page["disposition"] != "reused_text_identical_page_from_20261102_source"],
+            [1, 9],
+        )
 
     def test_every_page_points_to_existing_retained_evidence(self) -> None:
         for code, pages in PAGE_EVIDENCE.items():
@@ -62,9 +80,17 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
         self.assertTrue(
             any(item["model"] == "Bigster" and item.get("page") == 7 for item in NAMED_DEFERRALS)
         )
+        self.assertTrue(
+            any(
+                item["model"] == "Jogger"
+                and "elasticity" in item["item"]
+                and item.get("page") == 9
+                for item in NAMED_DEFERRALS
+            )
+        )
         comparison = compare_retained_catalogue_prices(ROOT)
-        self.assertEqual(comparison["facts_compared"], 73)
-        self.assertEqual(comparison["disposition_counts"], {"already_correct": 73})
+        self.assertEqual(comparison["facts_compared"], 75)
+        self.assertEqual(comparison["disposition_counts"], {"already_correct": 75})
         self.assertEqual(comparison["master_mutations"], 0)
         self.assertEqual(comparison["pdf_operations"], 0)
         spring = [item for item in comparison["dispositions"] if item["model"] == "Spring"]
@@ -75,9 +101,32 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
         self.assertIn("Sandero / Sandero Stepway", comparison["machine_comparable_models"])
         self.assertIn("Duster", comparison["machine_comparable_models"])
         self.assertIn("Jogger", comparison["machine_comparable_models"])
-        unchanged = [item for item in comparison["dispositions"] if item["model"] in ("Duster", "Jogger")]
+        unchanged = [
+            item for item in comparison["dispositions"]
+            if item["model"] in ("Duster", "Jogger")
+            and item["prior_disposition"] in (
+                "current_page_1_prices_confirmed_unchanged_vs_prior_source",
+                "current_page_1_prices_confirmed_unchanged_vs_prior_edition",
+            )
+        ]
         self.assertEqual(len(unchanged), 27)
-        self.assertTrue(all(item.get("source_confirmation_date") == "2026-11-02" for item in unchanged))
+        duster_confirmations = [item for item in unchanged if item["model"] == "Duster"]
+        jogger_confirmations = [item for item in unchanged if item["model"] == "Jogger"]
+        self.assertEqual(len(duster_confirmations), 16)
+        self.assertEqual(len(jogger_confirmations), 11)
+        self.assertTrue(all(item.get("source_confirmation_date") == "2026-11-02" for item in duster_confirmations))
+        self.assertTrue(all(item.get("source_confirmation_date") == "2026-12-08" for item in jogger_confirmations))
+        new_jogger_prices = [
+            item for item in comparison["dispositions"]
+            if item["model"] == "Jogger" and item["prior_disposition"] == "new_current_configuration_price_imported"
+        ]
+        self.assertEqual(
+            {(item["configuration_code"], item["amount"]) for item in new_jogger_prices},
+            {
+                ("jogger_expression_5seat_ecog120_automatic", 88950),
+                ("jogger_expression_7seat_ecog120_automatic", 93450),
+            },
+        )
 
 
 if __name__ == "__main__":

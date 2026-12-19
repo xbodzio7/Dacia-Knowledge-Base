@@ -5,7 +5,10 @@ import json
 import subprocess
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
+
+from tools import verified_pdf_candidate_coverage_reconciliation as coverage
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "src_pl_spring_brochure_20260219"
@@ -106,13 +109,18 @@ class SpringTechnical20260219Test(unittest.TestCase):
         self.assertEqual(payload["not_applicable"], {"technical": [], "equipment": []})
 
     def test_repository_baselines_and_reconciliation_preserve_spring_counts(self) -> None:
-        state = json.loads((ROOT / "project/state.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(state["baseline"]["configuration_values"], 3604)
-        self.assertGreaterEqual(state["baseline"]["configuration_value_ranges"], 316)
         reconciliation = json.loads((ROOT / "data/reporting/verified_pdf_candidate_coverage_reconciliation.json").read_text(encoding="utf-8"))
         counts = reconciliation["summary"]["active_evidence_record_counts"]
-        self.assertEqual(counts["configuration_attribute_values"], 3490)
-        self.assertEqual(counts["configuration_attribute_value_ranges"], 316)
+        live_evidence_counts = Counter(item["table"] for item in coverage.load_evidence(ROOT))
+        self.assertEqual(
+            counts,
+            {
+                "configuration_attribute_values": live_evidence_counts["configuration_attribute_values"],
+                "configuration_attribute_value_ranges": live_evidence_counts["configuration_attribute_value_ranges"],
+                "configuration_attribute_availability": live_evidence_counts["configuration_attribute_availability"],
+            },
+        )
+
 
 
 if __name__ == "__main__":

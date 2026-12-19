@@ -24,7 +24,8 @@
     "18": 34,
     "22": 36,
     "23": 17,
-    "total": 221
+    "total": 221,
+    "pages_14_17": 134
   },
   "method": "Reused the existing verified candidate ledger and current master CSVs; no PDF rendering or re-extraction.",
   "findings": [
@@ -104,11 +105,240 @@
       "page": 23,
       "summary": "Publication disclaimer/legal text; no vehicle specification observations.",
       "new_master_records": 0
+    },
+    {
+      "page": 16,
+      "summary": "Extreme standard equipment includes wireless charging; exact applicability mapped to all eight active Extreme configurations.",
+      "new_master_records": 8,
+      "attribute_code": "wireless_charging",
+      "availability_status": "standard",
+      "configurations": [
+        "jogger_extreme_5seat_ecog120_manual",
+        "jogger_extreme_7seat_ecog120_manual",
+        "jogger_extreme_5seat_ecog120_automatic",
+        "jogger_extreme_7seat_ecog120_automatic",
+        "jogger_extreme_5seat_tce110_manual",
+        "jogger_extreme_7seat_tce110_manual",
+        "jogger_extreme_5seat_hybrid155_automatic",
+        "jogger_extreme_7seat_hybrid155_automatic"
+      ],
+      "source_text": "Ładowarka bezprzewodowa"
+    },
+    {
+      "page": 17,
+      "summary": "Journey standard equipment includes wireless charging; exact applicability mapped to all six active Journey configurations.",
+      "new_master_records": 6,
+      "attribute_code": "wireless_charging",
+      "availability_status": "standard",
+      "configurations": [
+        "jogger_journey_5seat_ecog120_automatic",
+        "jogger_journey_7seat_ecog120_automatic",
+        "jogger_journey_5seat_tce110_manual",
+        "jogger_journey_7seat_tce110_manual",
+        "jogger_journey_5seat_hybrid155_automatic",
+        "jogger_journey_7seat_hybrid155_automatic"
+      ],
+      "source_text": "Bezprzewodowa ładowarka"
+    },
+    {
+      "page": 14,
+      "summary": "Wireless charging is not stated in the reviewed Essential equipment list; omission is retained as unknown, not unavailable.",
+      "new_master_records": 2,
+      "attribute_code": "wireless_charging",
+      "availability_status": "unknown",
+      "configurations": [
+        "jogger_essential_5seat_ecog120_manual",
+        "jogger_essential_7seat_ecog120_manual"
+      ],
+      "source_text": "No wireless-charging statement in the reviewed Essential list."
+    },
+    {
+      "page": 15,
+      "summary": "Wireless charging is not stated in the reviewed Expression equipment list; omission is retained as unknown, not unavailable.",
+      "new_master_records": 6,
+      "attribute_code": "wireless_charging",
+      "availability_status": "unknown",
+      "configurations": [
+        "jogger_expression_5seat_ecog120_manual",
+        "jogger_expression_7seat_ecog120_manual",
+        "jogger_expression_5seat_tce110_manual",
+        "jogger_expression_7seat_tce110_manual",
+        "jogger_expression_5seat_hybrid155_automatic",
+        "jogger_expression_7seat_hybrid155_automatic"
+      ],
+      "source_text": "No wireless-charging statement in the reviewed Expression list."
+    },
+    {
+      "page": 14,
+      "summary": "One front-cabin 12 V socket is standard equipment; a new canonical attribute distinguishes it from the luggage-compartment 12 V socket.",
+      "new_master_records": 22,
+      "attribute_code": "front_12v_socket",
+      "availability_status": "standard",
+      "configurations": "all 22 brochure-listed Jogger configurations",
+      "source_text": "1 gniazdo 12 V z przodu"
+    },
+    {
+      "page": 14,
+      "summary": "Two independently folding and removable third-row seats are stated for seven-seat configurations; five-seat configurations are explicitly not applicable.",
+      "new_master_records": 11,
+      "attribute_code": "third_row_folding",
+      "value": "2 niezależnie składane i wyjmowane siedzenia",
+      "configurations": "all 11 brochure-listed seven-seat Jogger configurations",
+      "not_applicable_configurations": "all 11 brochure-listed five-seat Jogger configurations",
+      "source_text": "2 niezależnie składane i wyjmowane siedzenia w 3. rzędzie (w wersji 7-miejscowej)"
+    },
+    {
+      "page": 14,
+      "summary": "Cargo cover is standard for five-seat versions through trim inheritance; Essential seven-seat is explicitly excluded.",
+      "new_master_records": 12,
+      "attribute_code": "cargo_cover",
+      "availability_status_distribution": {
+        "standard": 11,
+        "not_available": 1
+      },
+      "source_text": "Osłona przestrzeni bagażowej (tylko w wersji 5-miejscowej)"
+    },
+    {
+      "page": 15,
+      "summary": "Cargo cover is optional for Expression seven-seat versions; Extreme/Journey seven-seat omissions remain unknown, not unavailable.",
+      "new_master_records": 10,
+      "attribute_code": "cargo_cover",
+      "availability_status_distribution": {
+        "optional": 3,
+        "unknown": 7
+      },
+      "source_text": "Przesłona przestrzeni bagażowej (w wersji 7-miejscowej)"
+    },
+    {
+      "page": 14,
+      "summary": "YouClip mounting points are named but no numeric count is stated; the integer attribute is not populated.",
+      "new_master_records": 0,
+      "attribute_code": "youclip_mount_points",
+      "status": "unresolved_no_numeric_count",
+      "source_text": "Zaczepy akcesoriów YouClip"
+    },
+    {
+      "page": 16,
+      "summary": "A removable phone holder is listed, but the reviewed text does not explicitly identify it as the YouClip-compatible holder; no speculative mapping to the canonical attribute was imported.",
+      "new_master_records": 0,
+      "attribute_code": "youclip_phone_holder",
+      "status": "unresolved_exact_attribute_mapping",
+      "source_text": "Wyjmowany uchwyt do telefonu"
+    },
+    {
+      "page": 17,
+      "summary": "Journey multimedia text also mentions a detachable phone holder; exact equivalence to the canonical YouClip-compatible holder remains unresolved.",
+      "new_master_records": 0,
+      "attribute_code": "youclip_phone_holder",
+      "status": "unresolved_exact_attribute_mapping",
+      "source_text": "odłączanym uchwytem na telefon"
+    },
+    {
+      "page": 14,
+      "summary": "Spare wheel and jack are listed as optional equipment; the footnote states the spare wheel replaces the tyre repair kit. Exact spare-wheel type is not stated.",
+      "new_master_records": 22,
+      "attribute_code": "spare_wheel_type",
+      "availability_status": "optional",
+      "configurations": "all 22 brochure-listed Jogger configurations",
+      "source_text": "Koło zapasowe + podnośnik; zamiast zestawu naprawczego do kół"
+    },
+    {
+      "page": 14,
+      "summary": "Roof rails are standard in Essential and inherited by all higher grades.",
+      "new_master_records": 22,
+      "attribute_code": "roof_rails",
+      "availability_status": "standard",
+      "configurations": "all 22 brochure-listed Jogger configurations",
+      "source_text": "Relingi dachowe"
+    },
+    {
+      "page": 15,
+      "summary": "Modular roof rails are standard in Expression and inherited by Extreme and Journey. Essential lists generic roof rails only, so modular status remains unknown there.",
+      "new_master_records": 22,
+      "attribute_code": "modular_roof_rails",
+      "availability_status_distribution": {
+        "standard": 20,
+        "unknown": 2
+      },
+      "configurations": "20 Expression/Extreme/Journey configurations standard; 2 Essential configurations unknown",
+      "source_text": "Modułowe relingi dachowe"
     }
   ],
-  "confirmed_new_master_records": 22,
+  "confirmed_new_master_records": 193,
   "duplicate_imports": 0,
   "pdf_rerendered": false,
   "pdf_reextracted": false,
-  "next_step": "Continue exact row-level reconciliation of the remaining equipment candidates on pages 14–17. Pages 1–12 are already closed as non-import (except previously covered duplicate cargo mentions), page 13 reuses the existing colour review, pages 18 and 23 remain excluded, page 22 is already reconciled, and pages 19–21 are previously reviewed. Do not repeat any of those completed scopes."
+  "next_step": "Continue candidate-level reconciliation for the remaining 134 candidate fragments on pages 14–17 and 221 total candidates across pages 14–18,22–23, reusing current and historical findings. Do not repeat wireless charging, front 12 V socket, cargo cover, third-row folding, spare-wheel optionality, roof rails, modular roof rails, USB-C counts, steering_type, or the two YouClip unresolved decisions unless new evidence changes their status.",
+  "wireless_charging_disposition": {
+    "confirmed_standard": 14,
+    "reviewed_unknown": 10,
+    "total_new_master_rows": 24,
+    "not_available_inferred": 0,
+    "duplicate_imports": 0,
+    "ids": "11099-11120 plus the two current Expression Eco-G 120 automatic observations"
+  },
+  "total_new_master_rows": 212,
+  "new_master_rows_in_current_pr": 190,
+  "reviewed_unknown_records": 19,
+  "new_attribute_records": 1,
+  "front_12v_socket_disposition": {
+    "standard": 24,
+    "distinct_from_boot_12v_socket": true,
+    "configurations": "all 24 brochure-linked configurations including the two current Expression Eco-G 120 automatic configurations"
+  },
+  "cargo_cover_disposition": {
+    "standard": 11,
+    "optional": 3,
+    "not_available": 1,
+    "unknown": 7
+  },
+  "third_row_folding_disposition": {
+    "technical_values": 12,
+    "not_applicable_five_seat": 12,
+    "value": "2 niezależnie składane i wyjmowane siedzenia",
+    "configurations": "12 seven-seat brochure-linked configurations; 12 five-seat configurations are not applicable"
+  },
+  "unresolved_candidate_mapping": [
+    {
+      "candidate_id": "1de41744e1bc8ad6924bf17798c688e679f7d83daf5b0194908d4f2b4636eefe",
+      "page": 14,
+      "attribute_code": "youclip_mount_points",
+      "reason": "The brochure names YouClip mounting points but states no integer count; no numeric value inferred."
+    },
+    {
+      "candidate_id": "84ebec84b5a65008ac43f32c63141e419c8d888b8c0c0bcad8066be2eee5731a",
+      "page": 16,
+      "attribute_code": "youclip_phone_holder",
+      "reason": "The brochure says removable phone holder but does not explicitly identify it as the YouClip-compatible canonical feature."
+    },
+    {
+      "candidate_id": "f400c4d9ac730fae284aca6905cb513cd19b8c0efc7853da151d85718ecd4d48",
+      "page": 17,
+      "attribute_code": "youclip_phone_holder",
+      "reason": "The Journey text says detachable phone holder; exact equivalence to YouClip remains unproven."
+    }
+  ],
+  "residual_candidate_scope": {
+    "pages": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "candidate_ledger_total": 134,
+    "scope_status": "partially_reconciled",
+    "note": "Pages 14–17 contain 134 candidate fragments (42 + 28 + 26 + 38). They have not all been individually dispositioned. The wider reviewed-page set 14–18,22–23 contains 221 candidate fragments. Candidate counts are not counts of missing master values.",
+    "wider_reviewed_pages_candidate_total": 221
+  },
+  "spare_wheel_option_disposition": {
+    "optional": 24,
+    "configurations": "all 24 brochure-linked configurations"
+  },
+  "roof_rails_disposition": {
+    "standard": 22
+  },
+  "modular_roof_rails_disposition": {
+    "standard": 20,
+    "unknown": 2
+  }
 }

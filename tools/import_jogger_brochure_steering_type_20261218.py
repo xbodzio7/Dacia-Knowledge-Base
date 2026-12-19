@@ -12,6 +12,11 @@ import tempfile
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
+try:
+    from configuration_lifecycle import is_available_on_source_date
+except ModuleNotFoundError:  # package import in tests
+    from tools.configuration_lifecycle import is_available_on_source_date
+
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
 SPEC_PATH = ROOT / "data/imports/brochure_technical_values/jogger-steering-type-20251217.json"
@@ -137,7 +142,10 @@ def verify_references(spec: Mapping[str, Any]) -> None:
     configurations = {row["code"]: row for row in read_rows(MASTER / "configurations.csv")}
     for code in spec["configurations"]:
         row = configurations.get(code)
-        ensure(row is not None and row.get("status") == "active", f"active configuration missing: {code}")
+        ensure(
+            row is not None and is_available_on_source_date(row, "2025-12-17"),
+            f"configuration was not available on the brochure date: {code}",
+        )
     links = {
         (row.get("source_code", ""), row.get("configuration_code", ""), row.get("relationship", ""))
         for row in read_rows(MASTER / "source_configurations.csv")
@@ -202,8 +210,15 @@ def apply(expected: Sequence[Mapping[str, str]]) -> None:
 def verify_package(expected: Sequence[Mapping[str, str]]) -> None:
     missing, existing = plan(expected)
     ensure(not missing and len(existing) == 22, f"package incomplete: missing={len(missing)}, existing={len(existing)}")
-    imported = [row for row in read_rows(VALUE_PATH) if row["source_code"] == SOURCE_CODE and row["attribute_code"] == "steering_type" and row["observation_date"] == "2025-12-17"]
-    ensure(imported == [dict(row) for row in expected], "Jogger steering_type source/date slice differs")
+    expected_configurations = {row["configuration_code"] for row in expected}
+    imported = [
+        row for row in read_rows(VALUE_PATH)
+        if row["source_code"] == SOURCE_CODE
+        and row["attribute_code"] == "steering_type"
+        and row["observation_date"] == "2025-12-17"
+        and row["configuration_code"] in expected_configurations
+    ]
+    ensure(imported == [dict(row) for row in expected], "Jogger steering_type source/date/configuration slice differs")
 
 
 def main() -> int:

@@ -11,6 +11,9 @@ from pathlib import Path
 from typing import Iterable, Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from configuration_lifecycle import is_available_on_source_date  # noqa: E402
+
 MASTER = ROOT / "data" / "master"
 SNAPSHOT = ROOT / "project" / "sources" / "dacia-pl-cross-model-option-coverage-20260724.json"
 SOURCE_CODE = "src_pl_cross_model_option_coverage_20260724"
@@ -104,7 +107,6 @@ def normalized_contract() -> dict[str, list[dict[str, str]]]:
     configurations = {
         row["code"]: row
         for row in read_rows(MASTER / "configurations.csv")
-        if row.get("status") == "active"
     }
     attributes = {
         row["code"]: row
@@ -174,8 +176,12 @@ def normalized_contract() -> dict[str, list[dict[str, str]]]:
             raise ContractError(f"missing exact configurations: {version_code}")
         for configuration_code in version_configurations:
             configuration = configurations.get(configuration_code)
-            if not configuration or configuration.get("version_code") != version_code:
-                raise ContractError(f"inactive or mismatched configuration: {configuration_code}")
+            if (
+                not configuration
+                or configuration.get("version_code") != version_code
+                or not is_available_on_source_date(configuration, DATE)
+            ):
+                raise ContractError(f"configuration unavailable on source date or mismatched: {configuration_code}")
             if configuration_code in seen_configurations:
                 raise ContractError(f"configuration appears under multiple versions: {configuration_code}")
             seen_configurations.add(configuration_code)

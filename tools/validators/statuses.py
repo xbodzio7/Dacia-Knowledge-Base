@@ -24,6 +24,7 @@ class StatusRule:
 
 
 ACTIVE_STATUSES = frozenset({"active"})
+CONFIGURATION_STATUSES = frozenset({"active", "inactive"})
 LIFECYCLE_STATUSES = frozenset({"current", "archived"})
 
 # Static rules cover entity tables and the equipment-availability status domain,
@@ -52,7 +53,7 @@ STATUS_RULES: tuple[StatusRule, ...] = (
     ),
     StatusRule(
         "data/master/configurations.csv",
-        ACTIVE_STATUSES,
+        CONFIGURATION_STATUSES,
     ),
     StatusRule(
         "data/master/versions.csv",

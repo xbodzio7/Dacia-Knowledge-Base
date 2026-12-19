@@ -1,4 +1,19 @@
+## 2026-12-18 — Jogger current MY26 cennik and brochure bulk completion
+
+- Registered the archived official Jogger MY26 cennik effective 2026-12-08 (raw PDF SHA-256 verified); only pages 1 and 9 differ from the 2026-11-02 edition, so pages 2–8 were reused without rerendering.
+- Added 16 current commercial mappings, corrected six Expression equipment statuses, and retained exact historical source attribution for the technical table.
+- Current cennik scope is reconciled for all 13 active priced configurations. The complete branch adds 444 master rows against main.
+- Canonical baseline: 2,131 tests and 24,787 master rows.
+
 # Changelog
+
+## 2026-12-19 — current cennik source and regression coverage update
+
+- Promoted the archived Jogger MY26 cennik effective 2026-12-08 to the current temporal source; the 2026-11-02 edition is retained as historical evidence for text-identical pages 2–8.
+- Updated the six-family cennik source manifest, read-only page-evidence runner and regression tests. The runner now checks the two changed Jogger pages, reuses pages 2–8, and compares 75 exact current catalogue-price facts including two new December prices and 11 unchanged-price confirmations.
+- Paused the planned Jogger brochure residual backlog in favour of the owner's current cennik-only scope. No PDF extraction/rendering was repeated and no master rows were changed by this source-priority/reporting update.
+- Four Eco-G 120 automatic elasticity fuel slots remain unresolved rather than inheriting Eco-G 100/manual brochure values.
+
 
 All notable changes to this project will be documented in this file.
 
@@ -398,14 +413,14 @@ All notable changes to this project will be documented in this file.
 * Cross-file validation now covers 34 declared relationships.
 * Lifecycle and catalogue status validation now covers 19 declared rules.
 <!-- dkb:documentation-baseline:changelog:start -->
-* The automated test suite now contains 2118 tests.
-* The verified master-data baseline now contains 49 CSV files and 24334 rows.
-* SQLite verification now covers 49 tables and 24334 rows.
-* Configuration attribute values now contain 9087 dated records.
+* The automated test suite now contains 2131 tests.
+* The verified master-data baseline now contains 49 CSV files and 24787 rows.
+* SQLite verification now covers 49 tables and 24787 rows.
+* Configuration attribute values now contain 9189 dated records.
 * Declarative scalar configuration-value imports now contain 263 versioned JSON specifications.
-* Configuration value ranges now contain 472 dated records from 28 range specifications.
-* The canonical catalogue now contains 418 attributes in 30 categories.
-* Equipment availability now contains 11098 records: 8907 `standard`, 713 `optional`, 1396 `not_available`, 82 `package` and 0 `unknown`.
+* Configuration value ranges now contain 490 dated records from 28 range specifications.
+* The canonical catalogue now contains 420 attributes in 30 categories.
+* Equipment availability now contains 11387 records: 9107 `standard`, 744 `optional`, 1433 `not_available`, 82 `package` and 21 `unknown`.
 <!-- dkb:documentation-baseline:changelog:end -->
 
 ### Fixed

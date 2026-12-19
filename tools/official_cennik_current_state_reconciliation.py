@@ -27,7 +27,7 @@ MANIFEST = Path("data/source_intake/official_cennik_source_priority_20261215.jso
 EXPECTED_PAGE_COUNTS = {
     "src_pl_sandero_stepway_price_my26_20261102": 9,
     "src_pl_duster_price_my26_20261102": 10,
-    "src_pl_jogger_price_my26_20261102": 9,
+    "src_pl_jogger_price_my26_20261208": 9,
     "src_pl_bigster_price_my26_20261102": 8,
     "src_pl_spring_price_my26_20260206": 7,
     "src_pl_striker_price_my26_20261102": 8,
@@ -55,9 +55,22 @@ PAGE_EVIDENCE: dict[str, dict[int, tuple[str, tuple[str, ...]]]] = {
         page: ("reviewed_source_to_master_or_out_of_scope_legal", ("data/reporting/duster_price_list_20261102_commercial_reconciliation.json",))
         for page in range(1, 11)
     },
-    "src_pl_jogger_price_my26_20261102": {
-        page: ("reviewed_source_to_master", ("data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",))
-        for page in range(1, 10)
+    "src_pl_jogger_price_my26_20261208": {
+        1: ("current_catalogue_price_matrix_and_configuration_changes_reconciled", (
+            "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json",
+        )),
+        **{
+            page: ("reused_text_identical_page_from_20261102_source", (
+                "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json",
+                "data/source_intake/jogger_my26_20261208_capture.json",
+                "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
+            ))
+            for page in range(2, 9)
+        },
+        9: ("current_technical_table_date_and_residuals_reconciled", (
+            "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json",
+            "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
+        )),
     },
     "src_pl_bigster_price_my26_20261102": {
         1: ("catalogue_price_matrix_reconciled", ("data/reporting/bigster_price_list_20261102_price_import.json",)),
@@ -111,6 +124,13 @@ NAMED_DEFERRALS = [
         "page": 3,
         "item": "historical October special-paint text-layer delta",
         "reason": "The November source and current master are retained; historical extracted-text discrepancy remains separate and non-blocking.",
+        "blocking": False,
+    },
+    {
+        "model": "Jogger",
+        "page": 9,
+        "item": "Eco-G 120 automatic 80–120 km/h elasticity for LPG and petrol",
+        "reason": "The 2026-12-08 cennik does not state these four fuel/configuration slots; earlier Eco-G 100/manual brochure values are not transferable across powertrain/transmission variants.",
         "blocking": False,
     },
     {
@@ -246,7 +266,7 @@ PRICE_FACT_REPORTS = {
     "Spring": "data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.json",
     "Sandero / Sandero Stepway": "project/sources/sandero_stepway_price_my26_20261102_import_spec.json",
     "Duster": "data/reporting/duster_price_list_20261102_commercial_reconciliation.json",
-    "Jogger": "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json",
+    "Jogger": "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json",
     "Striker": "data/reporting/striker_my26_catalogue_price_import_20261122_001.json",
     "Bigster": "data/reporting/bigster_price_list_20261102_price_import.json",
 }
@@ -292,24 +312,32 @@ def compare_retained_catalogue_prices(root: Path = ROOT) -> dict[str, Any]:
                     "prior_disposition": "current_page_1_prices_confirmed_unchanged_vs_prior_source",
                 })
         elif model == "Jogger":
-            source_code = report["source"]["source_code"]
-            prior_source = report["comparison"]["previous_source_code"]
+            source_code = report["source_code"]
+            document_date = report["effective_from"]
+            prior_source = report["catalogue"]["reused_price_master_source_code"]
             prior_rows = [
                 row for row in master_rows
                 if row.get("source_code") == prior_source
                 and row.get("configuration_code", "").startswith("jogger_")
                 and row.get("market") == "PL" and row.get("price_type") == "catalog_gross"
             ]
-            if len(prior_rows) != report["comparison"]["catalogue_price_cells"]:
-                raise ValueError("Jogger prior-source rows do not match reviewed catalogue cell count")
+            if len(prior_rows) != report["catalogue"]["reused_previous_price_cells"]:
+                raise ValueError("Jogger prior-source rows do not match reused December catalogue cell count")
             for row in prior_rows:
                 facts.append({
                     "model": model, "page": 1, "configuration_code": row["configuration_code"],
                     "amount": int(row["amount"]), "source_code": source_code,
                     "master_source_code": prior_source, "price_date": row["price_date"],
-                    "source_confirmation_date": "2026-11-02",
+                    "source_confirmation_date": document_date,
                     "evidence_report": relative,
                     "prior_disposition": "current_page_1_prices_confirmed_unchanged_vs_prior_edition",
+                })
+            for item in report["catalogue"]["new_price_rows"]:
+                facts.append({
+                    "model": model, "page": 1, "configuration_code": item["configuration_code"],
+                    "amount": int(item["amount"]), "source_code": source_code,
+                    "price_date": item["price_date"], "evidence_report": relative,
+                    "prior_disposition": "new_current_configuration_price_imported",
                 })
         elif model == "Sandero / Sandero Stepway":
             source_code = report["source"]["code"]
@@ -489,7 +517,7 @@ def run(root: Path = ROOT) -> dict[str, Any]:
         "scope_boundary": [
             "Read-only: no master-data writes, import/apply operations, package activation, PDF extraction or rendering.",
             "Uses retained source-specific page reviews and existing import specifications; it does not re-extract or independently OCR/parse printed cells.",
-            "The importer audit checks current master/import contracts. The row-level price comparison consumes retained exact Spring/Striker price facts; four other families remain explicitly not machine-comparable until exact structured evidence is available.",
+            "The importer audit checks existing model master/import contracts. The row-level price comparison consumes retained exact price facts for all six families, including December Jogger additions and reused November prices; it remains a price-only check, not a full equipment/technical cell audit.",
             "The price comparison is partial and must not be represented as full six-family source-to-master reconciliation.",
             "A PASS means archive identity, page coverage, retained evidence references and all six importer contracts are valid; it does not claim that every semantic deferral is resolved.",
         ],

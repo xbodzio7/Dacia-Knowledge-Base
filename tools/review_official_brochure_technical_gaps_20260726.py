@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Iterable, Sequence
 
 from catalog_completion_history import DUSTER_HYBRIDG150_CONFIGURATION_CODES
+from configuration_lifecycle import is_available_on_source_date
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
@@ -215,9 +216,25 @@ def verify_current_coverage() -> None:
     values = read_rows(MASTER / "configuration_attribute_values.csv")
     ranges = read_rows(MASTER / "configuration_attribute_value_ranges.csv")
     relationships = read_rows(MASTER / "source_configurations.csv")
-    brochure_values = [row for row in values if row.get("source_code") in SOURCE_CONTRACTS]
-    brochure_ranges = [row for row in ranges if row.get("source_code") in SOURCE_CONTRACTS]
-    brochure_relationships = [row for row in relationships if row.get("source_code") in SOURCE_CONTRACTS]
+    later_jogger_configurations = {
+        "jogger_expression_5seat_ecog120_automatic",
+        "jogger_expression_7seat_ecog120_automatic",
+    }
+    brochure_values = [
+        row for row in values
+        if row.get("source_code") in SOURCE_CONTRACTS
+        and row.get("configuration_code") not in later_jogger_configurations
+    ]
+    brochure_ranges = [
+        row for row in ranges
+        if row.get("source_code") in SOURCE_CONTRACTS
+        and row.get("configuration_code") not in later_jogger_configurations
+    ]
+    brochure_relationships = [
+        row for row in relationships
+        if row.get("source_code") in SOURCE_CONTRACTS
+        and row.get("configuration_code") not in later_jogger_configurations
+    ]
     baseline_counts = Counter(row.get("attribute_code", "") for row in brochure_values)
     ensure(baseline_counts["boot_capacity"] == 287, "brochure cargo baseline differs")
     ensure(baseline_counts["elasticity_80_120"] == 70, "brochure selected-gear baseline differs")
@@ -276,7 +293,15 @@ def verify_priority_candidates(by_code: dict[str, dict[str, Any]]) -> None:
         for code, row in configurations.items()
         if code.startswith("jogger_") and row.get("powertrain_label") == "hybrid 155"
     }
-    ensure(len(jogger_hybrid) == 6, "Jogger hybrid 155 scope differs")
+    historical_jogger_hybrid = {
+        row["code"]
+        for row in read_rows(MASTER / "configurations.csv")
+        if row.get("code", "").startswith("jogger_")
+        and row.get("powertrain_label") == "hybrid 155"
+        and is_available_on_source_date(row, "2026-07-26")
+    }
+    ensure(len(jogger_hybrid) == 4, "current Jogger hybrid 155 scope differs")
+    ensure(len(historical_jogger_hybrid) == 6, "historical Jogger hybrid 155 scope differs")
 
     duster_exact = {
         code

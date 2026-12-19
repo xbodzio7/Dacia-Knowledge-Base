@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 
 from tools.import_configuration_values import _compact_text, extract_page_candidates
+from tools.configuration_lifecycle import is_available_on_source_date
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data/master"
@@ -112,14 +113,26 @@ class JoggerPage19BrakedTrailerWeightNonHybridSourceObservationTests(unittest.Te
         self.assertEqual({row["value"] for row in later}, {"1000"})
         self.assertEqual(brochure, [])
 
-    def test_targets_are_active_and_linked_to_brochure(self) -> None:
-        active = {row["code"] for row in rows(MASTER / "configurations.csv") if row["status"] == "active"}
-        linked = {
-            row["configuration_code"] for row in rows(MASTER / "source_configurations.csv")
-            if row["source_code"] == SOURCE and row["relationship"] == "brochure_technical_data_for"
+    def test_targets_were_available_on_brochure_date_and_linked(self) -> None:
+        configurations = {
+            row["code"]: row
+            for row in rows(MASTER / "configurations.csv")
         }
-        self.assertTrue(set(EXPECTED) <= active)
-        self.assertTrue(set(EXPECTED) <= linked)
+        linked = {
+            row["configuration_code"]
+            for row in rows(MASTER / "source_configurations.csv")
+            if row["source_code"] == SOURCE
+            and row["relationship"] == "brochure_technical_data_for"
+        }
+        targets = set(EXPECTED)
+        self.assertTrue(
+            all(
+                code in configurations
+                and is_available_on_source_date(configurations[code], "2025-12-17")
+                for code in targets
+            )
+        )
+        self.assertTrue(targets <= linked)
 
     def test_page_text_contains_exact_label_and_rows(self) -> None:
         if shutil.which("pdftotext") is None:

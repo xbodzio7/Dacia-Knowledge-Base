@@ -1,0 +1,371 @@
+{
+  "report_id": "jogger_current_cennik_20261208_reconciliation_20261218_001",
+  "status": "complete_with_explicit_nonimports",
+  "reviewed_on": "2026-12-18",
+  "source_code": "src_pl_jogger_price_my26_20261208",
+  "source_sha256": "80ec9c34596011521d115ce32345615fdd19902fb3b0541c88e7f7fef48824da",
+  "source_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf",
+  "source_url": "https://cdn.group.renault.com/dac/pl/pdf/cenniki/jogger-price.pdf.asset.pdf/1796717679436.pdf",
+  "document_data_as_of": "2026-12-08",
+  "effective_from": "2026-12-08",
+  "page_count": 9,
+  "reviewed_pages": [
+    1,
+    9
+  ],
+  "catalogue": {
+    "priced_configuration_cells": 13,
+    "linked_configurations_after_update": 14,
+    "active_priced_configurations": 13,
+    "unpriced_configuration": "jogger_essential_7seat_ecog120_manual",
+    "new_configurations": [
+      "jogger_expression_5seat_ecog120_automatic",
+      "jogger_expression_7seat_ecog120_automatic"
+    ],
+    "new_price_rows": [
+      {
+        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
+        "amount": 88950,
+        "currency": "PLN",
+        "price_date": "2026-12-08"
+      },
+      {
+        "configuration_code": "jogger_expression_7seat_ecog120_automatic",
+        "amount": 93450,
+        "currency": "PLN",
+        "price_date": "2026-12-08"
+      }
+    ],
+    "reused_previous_price_cells": 11,
+    "active_lineup": {
+      "Eco-G 120 manual": [
+        "Essential 5-seat",
+        "Expression 5-seat",
+        "Expression 7-seat",
+        "Extreme 5-seat",
+        "Extreme 7-seat"
+      ],
+      "Eco-G 120 automatic": [
+        "Expression 5-seat",
+        "Expression 7-seat",
+        "Extreme 5-seat",
+        "Extreme 7-seat"
+      ],
+      "Hybrid 155 automatic": [
+        "Expression 5-seat",
+        "Expression 7-seat",
+        "Extreme 5-seat",
+        "Extreme 7-seat"
+      ]
+    },
+    "inactive_historical_configurations": [
+      "jogger_essential_7seat_ecog120_manual",
+      "jogger_journey_5seat_ecog120_automatic",
+      "jogger_journey_7seat_ecog120_automatic",
+      "jogger_expression_5seat_tce110_manual",
+      "jogger_expression_7seat_tce110_manual",
+      "jogger_extreme_5seat_tce110_manual",
+      "jogger_extreme_7seat_tce110_manual",
+      "jogger_journey_5seat_tce110_manual",
+      "jogger_journey_7seat_tce110_manual",
+      "jogger_journey_5seat_hybrid155_automatic",
+      "jogger_journey_7seat_hybrid155_automatic"
+    ],
+    "current_priced_configurations": 13,
+    "newly_priced_expression_ecog120_automatic": {
+      "five_seat_pln": 88950,
+      "seven_seat_pln": 93450,
+      "effective_from": "2026-12-08",
+      "source_code": "src_pl_jogger_price_my26_20261208"
+    },
+    "reused_price_master_source_code": "src_pl_jogger_price_my26_20261001",
+    "reused_price_master_source_document_date": "2026-10-01"
+  },
+  "equipment_reconciliation": {
+    "roof_rails": {
+      "essential": "standard",
+      "expression": "not_available",
+      "extreme": "not_available"
+    },
+    "modular_roof_rails": {
+      "essential": "not_available",
+      "expression": "standard",
+      "extreme": "standard"
+    },
+    "cargo_cover": {
+      "essential_5seat": "standard",
+      "essential_7seat": "not_priced",
+      "expression_5_and_7": "standard",
+      "extreme_5_and_7": "standard"
+    },
+    "third_row_opening_window": {
+      "expression_7seat": "not_available",
+      "extreme_7seat": "standard",
+      "five_seat": "not_applicable"
+    },
+    "fog_lights": {
+      "essential": "not_available",
+      "expression": "not_available",
+      "extreme": "standard",
+      "status_matches_existing_master": true
+    },
+    "side_mirrors_folding": {
+      "essential": "not_available",
+      "expression": "not_available",
+      "extreme": "optional_via_drive_package",
+      "status_matches_existing_master": true
+    },
+    "high_beam_assist": {
+      "essential": "not_available",
+      "expression": "not_available",
+      "extreme": "optional_via_drive_package",
+      "status_matches_existing_master": true
+    },
+    "heated_steering_wheel": {
+      "essential": "not_available",
+      "expression": "not_available",
+      "extreme": "optional_via_winter_package",
+      "status_matches_existing_master": true
+    },
+    "media_nav": {
+      "expression_and_extreme": "optional",
+      "price_pln": 1600
+    },
+    "heated_front_seats": {
+      "essential": "not_available",
+      "expression": "optional",
+      "expression_price_pln": 700,
+      "extreme": "package_component",
+      "extreme_package": "jogger_winter_package",
+      "extreme_package_component_mappings": 6
+    },
+    "winter_package": {
+      "extreme": "optional",
+      "price_pln": 1200
+    },
+    "drive_package": {
+      "extreme": "optional",
+      "price_pln": 1400
+    },
+    "removable_smartphone_holder": {
+      "extreme": "standard"
+    },
+    "digital_instrument_cluster_7_inch": {
+      "hybrid_155_expression_and_extreme": "standard"
+    },
+    "automatic_climate_control": {
+      "essential": "not_available",
+      "expression": "standard",
+      "extreme": "standard"
+    },
+    "electronic_parking_brake": {
+      "essential": "not_available",
+      "expression": "standard",
+      "extreme": "standard"
+    },
+    "keyless_entry": {
+      "essential": "not_available",
+      "expression": "standard",
+      "extreme": "standard"
+    },
+    "manual_air_conditioning": {
+      "essential": "standard",
+      "expression": "standard",
+      "extreme": "not_available",
+      "note": "Both manual and automatic air-conditioning rows are printed as standard in the Expression column; preserve the two source rows rather than imposing mutual exclusivity."
+    },
+    "special_nonmetallic_paint": {
+      "all_grades": "optional",
+      "price_pln": 2800,
+      "new_expression_automatic_mappings": 2
+    }
+  },
+  "new_master_rows": {
+    "configurations": 2,
+    "source_configuration_links": 4,
+    "catalogue_prices": 2,
+    "seat_count_values": 2,
+    "technical_values": 52,
+    "value_ranges": 18,
+    "availability_observations": 151,
+    "availability_source_split": {
+      "source_20261208_new_expression_configs": 113,
+      "source_20261102_existing_configs": 38
+    },
+    "scalar_source_split": {
+      "source_20261208_seat_count_values": 2,
+      "source_20261102_technical_values": 52
+    },
+    "canonical_attributes": 1,
+    "commercial_item_configuration_mappings": 16,
+    "source_registry_rows": 1,
+    "source_model_links": 1,
+    "source_version_links": 3
+  },
+  "residuals": [
+    "Metallic paint price pair 2,800/3,000 PLN is not mapped to exact named colours/configurations in the source; no speculative colour-price mapping is imported.",
+    "Pages 7–8 contain accessory catalogue and winter-wheel offers; these remain outside factory configuration availability and are deferred to an accessory-level data contract.",
+    "TCe 110, Journey and Essential seven-seat configurations remain historical and are excluded from current Polish catalogue completeness.",
+    "Four Eco-G 120 automatic elasticity_80_120 fuel slots (LPG and petrol for 5- and 7-seat Expression) remain unresolved: the 2026-12-08 cennik does not state these values, and the 2025 Eco-G 100/manual brochure values are not transferable across powertrain/transmission variants."
+  ],
+  "next_action": "Continue the owner-directed current-cennik reconciliation across the six model families. Reuse all retained source reviews and import specifications; import only exact current-cennik facts. Keep the four Eco-G 120 automatic elasticity slots and other named semantic/source conflicts unresolved. Do not process brochure or configurator candidates while the cennik-only scope remains active.",
+  "completed_current_configuration_coverage": {
+    "configurations": [
+      "jogger_expression_5seat_ecog120_automatic",
+      "jogger_expression_7seat_ecog120_automatic"
+    ],
+    "technical_slots_per_configuration": 57,
+    "technical_slots_total": 114,
+    "technical_present": 109,
+    "technical_not_applicable": 1,
+    "equipment_attributes_per_configuration": 60,
+    "equipment_slots_total": 120,
+    "equipment_present": 119,
+    "equipment_not_applicable": 1,
+    "missing": 4,
+    "completeness_spec": "data/reporting/jogger_expression_ecog120_automatic_completeness.json",
+    "test": "tests/test_jogger_expression_ecog120_automatic_reporting_scope.py",
+    "source_code": "src_pl_jogger_price_my26_20261208",
+    "equipment_status_corrections": [
+      "automatic_climate_control: optional -> standard on both Expression Eco-G 120 automatic configurations",
+      "electronic_parking_brake: optional -> standard on both Expression Eco-G 120 automatic configurations",
+      "keyless_entry: optional -> standard on both Expression Eco-G 120 automatic configurations"
+    ],
+    "technical_applicable": 113,
+    "technical_coverage_percent": "96.46",
+    "technical_missing": 4,
+    "equipment_applicable": 119,
+    "equipment_missing": 0,
+    "unresolved_technical_slots": [
+      {
+        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
+        "fuel_type_code": "lpg",
+        "attribute_code": "elasticity_80_120"
+      },
+      {
+        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
+        "fuel_type_code": "petrol",
+        "attribute_code": "elasticity_80_120"
+      },
+      {
+        "configuration_code": "jogger_expression_7seat_ecog120_automatic",
+        "fuel_type_code": "lpg",
+        "attribute_code": "elasticity_80_120"
+      },
+      {
+        "configuration_code": "jogger_expression_7seat_ecog120_automatic",
+        "fuel_type_code": "petrol",
+        "attribute_code": "elasticity_80_120"
+      }
+    ]
+  },
+  "source_type": "configuration_pdf",
+  "secondary_sources": [
+    {
+      "source_code": "src_pl_jogger_price_my26_20261102",
+      "source_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
+      "source_sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "reason": "The source-intake capture confirms pages 2–8 are text-identical between the 2026-11-02 and 2026-12-08 editions. The page-5 WLTP table explicitly states data as of 2026-11-02; existing equipment and dimension evidence is reused without rerendering or re-extraction."
+    }
+  ],
+  "source_archive_limitation": "None: the raw 2026-12-08 PDF is archived in the repository and SHA-256 verified. The supplementary structured web-text summary is not the raw PDF hash.",
+  "current_source_configuration_links_total": 13,
+  "completed_commercial_option_mappings": {
+    "new_rows": 16,
+    "expression_automatic_rows": 10,
+    "extreme_heated_seat_package_component_rows": 6,
+    "source_code": "src_pl_jogger_price_my26_20261208",
+    "spec": "data/imports/jogger_commercial_item_configurations_20261208.csv",
+    "test": "tests/test_jogger_commercial_item_configurations_20261208.py"
+  },
+  "source_capture_manifest": "data/source_intake/jogger_my26_20261208_capture.json",
+  "source_checksum_sidecar": "data/source_intake/jogger_my26_20261208.sha256",
+  "source_supporting_snapshot": "project/sources/jogger-my26-20261208-official-pdf-web-snapshot.json",
+  "reused_identical_pages_vs_20261102": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "report_metadata": {
+    "schema_version": 1,
+    "report_id": "jogger_current_cennik_20261208_reconciliation_20261218_001",
+    "generated_at": "2026-12-19T09:25:54.648Z",
+    "reviewed_on": "2026-12-19",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "base_commit_sha": "d87dd4516e35fbda56297af1482cb5c4fd56e76f",
+    "input_files": [
+      {
+        "path": "data/source_intake/official_cennik_source_priority_20261215.json",
+        "git_blob_sha": "4de8d36c19845798c00e5a7e86fc706577cf56c3",
+        "sha256": "d772344ed2ab8b911f1450dad64546486467e9eb8f212513fdc0833e2ccff6cb"
+      },
+      {
+        "path": "data/source_intake/jogger_my26_20261208_capture.json",
+        "git_blob_sha": "bbbca695c5a1b0558427d65a1574465fbcce6338",
+        "sha256": "98df631333d148d884be8bd8d7de648a49d12d8bc662575553cf636165f29dab"
+      },
+      {
+        "path": "data/master/sources.csv",
+        "git_blob_sha": "67c37eaf1a264af0eb491bbfb43d9ac3580777d6",
+        "sha256": "8c1dc3298b88f4a7bc7f2dd96804952d9ef2473186620ec1a49a57a79ad966df"
+      },
+      {
+        "path": "data/master/source_configurations.csv",
+        "git_blob_sha": "4ba909ae8ea65b12b358384dd92016da43808c9b",
+        "sha256": "290b88bceb4c833a5565083eff31fb181eedf19c1abd6c3cb4fbf7364963ec45"
+      },
+      {
+        "path": "data/master/configurations.csv",
+        "git_blob_sha": "f7362aa32557479efca155079eeb07d7610df9cb",
+        "sha256": "f0a7989bd5ee9927753bcda8e2483f33b820d820d75368cdc91be5606bb4d8b7"
+      },
+      {
+        "path": "data/master/configuration_prices.csv",
+        "git_blob_sha": "ef0b91beae0028db54a870301525087788c18d73",
+        "sha256": "5f387b9c5b61fa8e8c5deec723c76f61e74c8e93c690bbe2835b8ce8b1ee74de"
+      },
+      {
+        "path": "data/master/commercial_item_configurations.csv",
+        "git_blob_sha": "68add729d861bb96aa62f00a3b9d4618d2e7e0ba",
+        "sha256": "e2ff6602ce341796b8457ce05eedf11c968d1339ec932888abf9eb0c9052e0ee"
+      },
+      {
+        "path": "data/master/configuration_attribute_values.csv",
+        "git_blob_sha": "7ae7312fa8d77ea1fc3605a63ccc7c33a1b842d7",
+        "sha256": "54e7e954949c7c06d79020e8adbb484588adaaa097e242a047a5e3bb20c4145a"
+      },
+      {
+        "path": "data/master/configuration_attribute_availability.csv",
+        "git_blob_sha": "0ab7d73354da2825c47c75d77d1f80decf760f40",
+        "sha256": "0858841c289df4d47b2f7137ce0b677923963a1fbb91cc7f5a5cb8b23b2c71c2"
+      },
+      {
+        "path": "data/master/configuration_attribute_value_ranges.csv",
+        "git_blob_sha": "584d5f509db656568acab53dfcecdbe41622fd56",
+        "sha256": "b24b8840514092b78d50d313fb17131aed97acbb2c5c7ee1cf64c687f2d95f74"
+      },
+      {
+        "path": "data/reporting/jogger_expression_ecog120_automatic_completeness.json",
+        "git_blob_sha": "3c9d306ee1bcc08917e53556cc2011b292cd3420",
+        "sha256": "e9a996525b93e31ec98a2ef34e26fc3eae0affe0bb19c9e74aec8867eb05fd41"
+      },
+      {
+        "path": "data/reporting/jogger_expression_ecog120_automatic_gap_evidence.spec",
+        "git_blob_sha": "ba8d40a8aa7b45a1f28b8f85d43eb72f431ffaff",
+        "sha256": "a01bf5068196b012ecf2cdc1dd0640768bbb28299a8d45d031502bc1388f2de5"
+      }
+    ],
+    "scope": "Jogger MY26 current Polish cennik effective 2026-12-08: source identity, all nine page dispositions, exact catalogue prices, current grade equipment/commercial mappings, and technical/equipment completeness for the two new Expression Eco-G 120 automatic configurations. Pages 2–8 reuse text-identical 2026-11-02 evidence; four elasticity fuel slots remain explicitly unresolved.",
+    "status": "current"
+  }
+}

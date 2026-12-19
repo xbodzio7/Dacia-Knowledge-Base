@@ -32,6 +32,10 @@ class BrochureGearPerformanceImportClosureReviewTests(unittest.TestCase):
             row for row in rows(MASTER / "configuration_attribute_values.csv")
             if row.get("attribute_code") == "elasticity_80_120"
             and row.get("source_code") in SOURCES
+            and row.get("configuration_code") not in {
+                "jogger_expression_5seat_ecog120_automatic",
+                "jogger_expression_7seat_ecog120_automatic",
+            }
         ]
 
     def test_closure_receipt_matches_exact_source_and_context_totals(self) -> None:
