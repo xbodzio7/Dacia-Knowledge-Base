@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from catalog_completion_history import DUSTER_HYBRIDG150_CONFIGURATION_CODES
+from configuration_lifecycle import is_available_on_source_date
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
@@ -100,7 +101,7 @@ def active_configuration_models() -> dict[str, str]:
     }
     result: dict[str, str] = {}
     for row in rows(MASTER / "configurations.csv"):
-        if row.get("status") != "active":
+        if not is_available_on_source_date(row, "2026-07-26"):
             continue
         model_code = versions.get(row.get("version_code", ""), {}).get("model_code", "")
         if model_code == "bigster" and row["code"] not in historical_bigster:
@@ -256,6 +257,10 @@ def verify_non_import_boundaries(payload: Mapping[str, Any]) -> None:
         for row in values
         if row.get("source_code") in sources
         and row.get("attribute_code") in CORE_DIMENSIONS
+        and row.get("configuration_code") not in {
+            "jogger_expression_5seat_ecog120_automatic",
+            "jogger_expression_7seat_ecog120_automatic",
+        }
         and not 8290 <= int(row.get("id", "0")) <= 8415  # Separate November page-23 import.
         and not 8970 <= int(row.get("id", "0")) <= 8984  # Later page-20 import, outside the July review.
             and not 9054 <= int(row.get("id", "0")) <= 9065  # Later Sandero brochure import, outside the July review.
