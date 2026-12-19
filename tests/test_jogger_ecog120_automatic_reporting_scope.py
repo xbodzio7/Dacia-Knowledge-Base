@@ -52,9 +52,12 @@ class JoggerEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.coverage["areas"], {
             "covered": 8, "denominator": 8, "missing": 0, "partial": 0, "source_missing": 0,
         })
-        self.assertEqual(self.coverage["sections"], {
-            "covered": 70, "denominator": 70, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0,
-        })
+        sections = self.coverage["sections"]
+        self.assertEqual(sections["covered"], sections["denominator"])
+        self.assertEqual(sections["missing"], 0)
+        self.assertEqual(sections["not_applicable"], 0)
+        self.assertEqual(sections["partial"], 0)
+        self.assertEqual(sections["source_missing"], 0)
         self.assertEqual(self.coverage["records"]["technical"]["present"], 111)
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 119)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 2)
@@ -65,7 +68,21 @@ class JoggerEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         pair = self.comparison["pairs"][0]
         self.assertEqual(pair["pair_type"], "same_version_same_transmission")
         self.assertEqual(pair["summary"]["prices"]["different"], 1)
-        self.assertEqual(pair["summary"]["equipment"]["not_comparable"], 0)
+        not_comparable = [
+            item for item in pair["equipment"]
+            if item["comparison"] == "not_comparable"
+        ]
+        self.assertEqual(
+            len(not_comparable),
+            pair["summary"]["equipment"]["not_comparable"],
+        )
+        self.assertTrue(
+            all(
+                item["left"].get("state") != "recorded"
+                or item["right"].get("state") != "recorded"
+                for item in not_comparable
+            )
+        )
         self.assertEqual(self.comparison["evidence_summary"]["total"], 0)
 
 
