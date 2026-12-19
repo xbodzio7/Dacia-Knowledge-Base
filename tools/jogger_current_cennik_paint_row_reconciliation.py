@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "src_pl_jogger_price_my26_20261102"
 DATE = "2026-11-02"
 SOURCE_SHA256 = "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da"
+CURRENT_SOURCE = "src_pl_jogger_price_my26_20261208"
+CURRENT_DATE = "2026-12-08"
+CURRENT_SOURCE_SHA256 = "80ec9c34596011521d115ce32345615fdd19902fb3b0541c88e7f7fef48824da"
 ITEM = "jogger_special_nonmetallic_paint_option"
 IMPORT_PATH = "data/imports/jogger_commercial_item_configurations_20261102.csv"
 MASTER_PATH = "data/master/commercial_item_configurations.csv"
@@ -54,8 +57,12 @@ def reconcile(root: Path = ROOT) -> dict[str, Any]:
     registry = [row for row in read_csv(paths[2]) if row.get("code") == SOURCE]
     manifest = json.loads(paths[3].read_text(encoding="utf-8"))
     manifest_rows = [
-        row for row in manifest.get("current_sources", [])
+        row for row in manifest.get("historical_sources", [])
         if row.get("source_code") == SOURCE
+    ]
+    current_manifest_rows = [
+        row for row in manifest.get("current_sources", [])
+        if row.get("source_code") == CURRENT_SOURCE
     ]
     registry_valid = (
         len(registry) == 1
@@ -67,7 +74,12 @@ def reconcile(root: Path = ROOT) -> dict[str, Any]:
         len(manifest_rows) == 1
         and manifest_rows[0].get("document_date") == DATE
         and manifest_rows[0].get("sha256") == SOURCE_SHA256
-        and manifest_rows[0].get("temporal_role") == "current"
+        and manifest_rows[0].get("temporal_role") == "historical"
+        and manifest_rows[0].get("superseded_by") == CURRENT_SOURCE
+        and len(current_manifest_rows) == 1
+        and current_manifest_rows[0].get("document_date") == CURRENT_DATE
+        and current_manifest_rows[0].get("sha256") == CURRENT_SOURCE_SHA256
+        and current_manifest_rows[0].get("temporal_role") == "current"
     )
 
     norm = lambda value: "" if value is None else str(value).strip()
