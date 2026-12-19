@@ -42,9 +42,11 @@ class JoggerElasticityCompletenessContextTest(unittest.TestCase):
 
     def test_all_32_jogger_observations_match_a_declared_slot(self) -> None:
         declared: set[tuple[str, str, str, str]] = set()
+        scope_configurations: set[str] = set()
         for relative in SCOPE_PATHS:
             payload = json.loads((ROOT / relative).read_text(encoding="utf-8"))
             for configuration in payload["configurations"]:
+                scope_configurations.add(configuration["configuration_code"])
                 for slot in payload["technical_slots"]:
                     if slot["attribute_code"] == "elasticity_80_120":
                         declared.add((
@@ -60,7 +62,7 @@ class JoggerElasticityCompletenessContextTest(unittest.TestCase):
             observations = [
                 row for row in csv.DictReader(handle)
                 if row["attribute_code"] == "elasticity_80_120"
-                and row["configuration_code"].startswith("jogger_")
+                and row["configuration_code"] in scope_configurations
             ]
 
         self.assertEqual(len(observations), 32)
