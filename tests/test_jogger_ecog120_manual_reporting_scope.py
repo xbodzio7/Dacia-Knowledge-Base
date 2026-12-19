@@ -39,7 +39,7 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(scope["equipment_attributes"], 60)
         self.assertEqual(scope["sources"], 1)
 
-    def test_completeness_is_gap_free_with_explicit_seat_applicability(self) -> None:
+    def test_completeness_preserves_eleven_unresolved_technical_slots_with_explicit_seat_applicability(self) -> None:
         self.assertEqual(self.completeness["technical"], {
             "applicable": 462, "coverage_percent": "97.62", "denominator": 465,
             "missing": 11, "not_applicable": 3, "present": 451,
