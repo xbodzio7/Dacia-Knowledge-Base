@@ -52,23 +52,43 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.completeness["gaps"]["equipment"], [])
         self.assertEqual(len(self.completeness["gaps"]["technical"]), 11)
 
-    def test_source_coverage_reconciles_expected_technical_gaps(self) -> None:
+    def test_source_coverage_exposes_the_eleven_unresolved_manual_slots(self) -> None:
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
         areas = self.coverage["areas"]
-        self.assertEqual(areas["covered"] + areas["partial"], areas["denominator"])
-        self.assertEqual(areas["missing"], 0)
+        self.assertEqual(
+            areas["covered"] + areas["partial"] + areas["missing"] + areas["source_missing"],
+            areas["denominator"],
+        )
         self.assertEqual(areas["source_missing"], 0)
         sections = self.coverage["sections"]
-        self.assertEqual(sections["covered"] + sections["partial"], sections["denominator"])
-        self.assertEqual(sections["missing"], 0)
-        self.assertEqual(sections["not_applicable"], 0)
+        self.assertEqual(
+            sections["covered"] + sections["partial"] + sections["missing"]
+            + sections["not_applicable"] + sections["source_missing"],
+            sections["denominator"],
+        )
         self.assertEqual(sections["source_missing"], 0)
         for area in ("technical", "equipment", "prices"):
             records = self.coverage["records"][area]
             self.assertEqual(records["present"] + records["missing"], records["expected"])
-            expected_missing = len(self.completeness["gaps"]["technical"]) if area == "technical" else 0
-            self.assertEqual(records["missing"], expected_missing)
-        self.assertEqual(self.coverage["gaps"], [])
+            self.assertEqual(records["missing"], 11 if area == "technical" else 0)
+        expected = {
+            ("jogger_essential_5seat_ecog120_manual", "infotainment_screen_size"),
+            ("jogger_expression_5seat_ecog120_manual", "centre_console_variant"),
+            ("jogger_expression_5seat_ecog120_manual", "steering_wheel_material"),
+            ("jogger_expression_7seat_ecog120_manual", "centre_console_variant"),
+            ("jogger_expression_7seat_ecog120_manual", "steering_wheel_material"),
+            ("jogger_extreme_5seat_ecog120_manual", "centre_console_variant"),
+            ("jogger_extreme_5seat_ecog120_manual", "key_count"),
+            ("jogger_extreme_5seat_ecog120_manual", "steering_wheel_material"),
+            ("jogger_extreme_7seat_ecog120_manual", "centre_console_variant"),
+            ("jogger_extreme_7seat_ecog120_manual", "key_count"),
+            ("jogger_extreme_7seat_ecog120_manual", "steering_wheel_material"),
+        }
+        self.assertEqual(
+            {(gap["configuration_code"], gap["attribute_code"]) for gap in self.coverage["gaps"]},
+            expected,
+        )
+        self.assertTrue(all(gap["area"] == "technical" and gap["state"] == "record_missing" for gap in self.coverage["gaps"]))
 
     def test_comparisons_cover_all_ten_pairs(self) -> None:
         pairs = self.comparison["pairs"]
