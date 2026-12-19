@@ -125,6 +125,14 @@ def load_spec(path: Path) -> AvailabilitySpec:
 def _verify_source_evidence(repository: Path, spec: AvailabilitySpec) -> None:
     _, sources = read_csv(repository / "data/master/sources.csv")
     sources_by_code = {row["code"]: row for row in sources}
+    try:
+        priority = json.loads((repository / "data/source_intake/official_cennik_source_priority_20261215.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ImportSpecError(f"cannot read current cennik priority registry: {exc}") from exc
+    current_sources = {
+        row["source_code"]: row for row in priority.get("current_sources", [])
+        if isinstance(row, dict) and row.get("temporal_role") == "current"
+    }
     page_cache: dict[Path, list[tuple[str, str]]] = {}
     for row in spec.rows:
         source = sources_by_code.get(row.source_code)
