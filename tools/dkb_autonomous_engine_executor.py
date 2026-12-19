@@ -76,7 +76,7 @@ def _markdown(result: dict[str, Any]) -> str:
         "### Validator output",
         "",
         "```text",
-        (result.get("stdout") or result.get("stderr") or "No output.")[:4000],
+        (result.get("stdout") or result.get("stderr") or "No output."),
         "```",
         "",
     ]
@@ -144,8 +144,8 @@ def run(state_path: Path, root: Path) -> dict[str, Any]:
         "package_id": package_id,
         "executor": "official-cennik-current-state-reconciliation" if is_preflight else "pdf-source-documentary-evidence-ledger",
         "exit_code": completed.returncode,
-        "stdout": completed.stdout[-4000:],
-        "stderr": completed.stderr[-4000:],
+        "stdout": completed.stdout,
+        "stderr": completed.stderr,
         "execution_boundary": "read_only_prerequisite_check" if is_preflight else "allowlisted_read_only_validator",
     }
 
