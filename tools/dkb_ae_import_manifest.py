@@ -119,6 +119,12 @@ def validate_manifest(root: Path, manifest_path: Path) -> dict[str, Any]:
                 spec_configurations = {row.configuration_code for row in parsed_spec.rows}
                 spec_sources = {row.source_code for row in parsed_spec.rows}
                 spec_page = parsed_spec.source_page
+            elif importer_type == "configuration_attribute_availability":
+                from import_configuration_attribute_availability import load_spec
+                parsed_spec = load_spec(spec)
+                spec_configurations = {row.configuration_code for row in parsed_spec.rows}
+                spec_sources = {row.source_code for row in parsed_spec.rows}
+                spec_page = parsed_spec.source_page
             else:
                 raise ManifestError(f"operation {op_id}: no manifest validator for {importer_type!r}")
         except (ImportError, ValueError, RuntimeError) as exc:
