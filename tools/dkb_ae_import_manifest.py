@@ -106,7 +106,8 @@ def validate_manifest(root: Path, manifest_path: Path) -> dict[str, Any]:
         actual_configurations = sorted({row.configuration_code for row in parsed_spec.rows})
         if declared_configurations != actual_configurations:
             raise ManifestError(f"operation {op_id}: configuration_codes do not exactly match canonical spec rows")
-        if parsed_spec.source_code not in {operation["source_code"], ""}:
+        spec_sources = {row.source_code for row in parsed_spec.rows}
+        if spec_sources != {operation["source_code"]}:
             raise ManifestError(f"operation {op_id}: spec source_code differs from manifest source")
         if parsed_spec.source_page not in operation["page_numbers"]:
             raise ManifestError(f"operation {op_id}: canonical spec source_page is absent from reviewed page_numbers")
