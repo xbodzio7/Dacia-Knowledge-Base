@@ -143,7 +143,12 @@ SCRIPT_COMMANDS = {
         "Validate a package-scoped declarative AE import manifest without applying imports.",
         "--manifest FILE [--root DIR]",
     ),
-    "ae-import-execute-plan": (\n        "dkb_ae_import_executor.py",\n        "Execute trusted import adapters in read-only plan mode and write an execution receipt.",\n        "--manifest FILE --receipt FILE [--root DIR]",\n    ),\n    "autonomous-engine-plan": (
+    "ae-import-execute-plan": (
+        "dkb_ae_import_executor.py",
+        "Execute trusted import adapters in read-only plan mode and write an execution receipt.",
+        "--manifest FILE --receipt FILE [--root DIR]",
+    ),
+    "autonomous-engine-plan": (
         "dkb_autonomous_engine_planner.py",
         "Create a read-only next-task plan from canonical project state.",
         "[--state FILE] [--format json|markdown]",
