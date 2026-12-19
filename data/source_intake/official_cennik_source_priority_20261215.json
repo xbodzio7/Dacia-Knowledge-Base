@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "official_polish_cennik_temporal_priority",
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-19",
   "repository": "xbodzio7/Dacia-Knowledge-Base",
   "market": "PL",
   "policy": {
@@ -48,12 +48,12 @@
       "model": "Jogger",
       "model_year": "MY26",
       "market": "PL",
-      "source_code": "src_pl_jogger_price_my26_20261102",
-      "document_date": "2026-11-02",
-      "repository_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261102.pdf",
-      "sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da",
-      "scope": "Latest MY26 price list; 11 catalogue price cells, commercial matrix and technical table.",
-      "reconciliation": "All 11 prices match the 2026-10-01 edition and are reused without duplicate price rows; 12 dated special non-metallic paint mappings added. Technical table is unchanged and reused. Metallic-paint 2,800/3,000 PLN applicability remains unresolved.",
+      "source_code": "src_pl_jogger_price_my26_20261208",
+      "document_date": "2026-12-08",
+      "repository_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf",
+      "sha256": "80ec9c34596011521d115ce32345615fdd19902fb3b0541c88e7f7fef48824da",
+      "scope": "Latest official Polish Jogger MY26 cennik effective 2026-12-08; 13 active priced configurations, 2 new Expression Eco-G 120 automatic prices, 151 equipment availability observations, 16 commercial mappings, and 2 seat-count values. Pages 2–8 reuse the verified 2026-11-02 source because the retained capture confirms identical text.",
+      "reconciliation": "Current 2026-12-08 price matrix and Expression Eco-G 120 automatic configuration additions are represented. The 11 unchanged previous catalogue prices are reused and confirmed against the new source; two new prices are 88,950 PLN (5-seat) and 93,450 PLN (7-seat). 113 equipment observations for the two new configurations, 16 commercial mappings and 2 seat-count values are represented. Technical values and ranges are reused from the prior source where the 2026-12-08 cennik retains the same technical table; four Eco-G 120 automatic elasticity fuel slots remain unresolved because the cennik does not state them and Eco-G 100/manual brochure values are not transferable. Metallic-paint applicability remains unresolved.",
       "temporal_role": "current"
     },
     {
@@ -282,20 +282,31 @@
       "superseded_by": "src_pl_spring_price_my26_20260206",
       "non_blocking": true,
       "reason": "Historical MY25 dealer-stock offer; never generalize to MY26."
+    },
+    {
+      "source_code": "src_pl_jogger_price_my26_20261102",
+      "model": "Jogger",
+      "document_date": "2026-11-02",
+      "temporal_role": "historical",
+      "superseded_by": "src_pl_jogger_price_my26_20261208",
+      "non_blocking": true,
+      "reason": "Superseded as the current price/commercial edition by the archived 2026-12-08 cennik. Retain as historical evidence and as the source for pages 2–8/technical content reused where the December edition is text-identical."
     }
   ],
   "current_coverage_summary": {
     "model_families": 6,
     "source_date_entries": 6,
     "latest_source_dates": [
+      "2026-12-08",
       "2026-11-02",
       "2026-02-06"
     ],
     "notes": [
-      "Five model families have a registered 2026-11-02 MY26 cennik: Sandero/Sandero Stepway, Duster, Jogger, Bigster and Striker.",
       "Spring's latest registered MY26 cennik is the 2026-02-06 Dacia-branded PGD distribution copy; its provenance caveat is explicit.",
       "Duster 2026-10-01 missing SHA is historical and non-blocking because the 2026-11-02 source is archived and hash-verified.",
-      "The 2026-12-10 residual report is a prior assessment, not a live truth: refresh its conclusions against current main and preserve the post-2026-12-10 Bigster voltage import."
+      "The 2026-12-10 residual report is a prior assessment, not a live truth: refresh its conclusions against current main and preserve the post-2026-12-10 Bigster voltage import.",
+      "Jogger's latest current MY26 cennik is now the archived 2026-12-08 edition; its 2026-11-02 edition is historical and remains the verified source for text-identical pages 2–8 and the technical table where reused.",
+      "The 2026-12-08 Jogger package added two Expression Eco-G 120 automatic configurations and prices; 11 unchanged catalogue prices are reused with a new source-confirmation date."
     ]
   }
 }
