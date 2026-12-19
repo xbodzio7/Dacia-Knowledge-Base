@@ -24,10 +24,15 @@ def csv_rows(name: str) -> list[dict[str, str]]:
 class JoggerTechnicalSpecificationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        source_configuration_codes = {
+            row["configuration_code"]
+            for row in csv_rows("source_configurations.csv")
+            if row["source_code"] == SOURCE
+        }
         cls.configurations = {
             row["code"]: row
             for row in csv_rows("configurations.csv")
-            if row["code"].startswith("jogger_")
+            if row["code"] in source_configuration_codes
         }
         cls.values = [
             row
