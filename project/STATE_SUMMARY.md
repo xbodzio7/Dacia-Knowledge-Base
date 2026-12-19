@@ -23,9 +23,9 @@
 
 ## Verified baseline
 
-- Tests: 2127
+- Tests: 2131
 - Master CSV files: 49
-- Master rows: 24780
+- Master rows: 24791
 - Configuration values: 9193
 - Configuration import specifications: 263
 - Configuration value ranges: 490
