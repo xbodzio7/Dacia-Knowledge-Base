@@ -14,7 +14,9 @@ from official_cennik_current_state_reconciliation import (  # noqa: E402
     PAGE_EVIDENCE,
     _evidence_fingerprints,
     compare_retained_catalogue_prices,
+    validate_page_evidence,
 )
+from official_cennik_current_source_preflight import validate as validate_source_preflight  # noqa: E402
 
 
 class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
@@ -38,6 +40,24 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
                 list(range(1, expected + 1)),
                 code,
             )
+
+    def test_current_source_manifest_and_archived_page_evidence_are_valid(self) -> None:
+        preflight = validate_source_preflight(ROOT)
+        self.assertEqual(preflight["status"], "pass", preflight["errors"])
+        self.assertEqual(preflight["current_source_count"], 6)
+        page_evidence = validate_page_evidence(ROOT, self.manifest)
+        self.assertEqual(page_evidence["status"], "pass", page_evidence["errors"])
+        self.assertEqual(page_evidence["sources_checked"], 6)
+        self.assertEqual(page_evidence["physical_pages_covered"], 51)
+        jogger = next(
+            item for item in page_evidence["sources"]
+            if item["source_code"] == "src_pl_jogger_price_my26_20261208"
+        )
+        self.assertEqual(jogger["actual_page_count"], 9)
+        self.assertEqual(
+            [page["page"] for page in jogger["pages"] if page["disposition"] != "reused_text_identical_page_from_20261102_source"],
+            [1, 9],
+        )
 
     def test_every_page_points_to_existing_retained_evidence(self) -> None:
         for code, pages in PAGE_EVIDENCE.items():
