@@ -74,6 +74,11 @@ class OfficialCennikSourcePriorityTests(unittest.TestCase):
         )
         self.assertEqual(current_duster["document_date"], "2026-11-02")
         self.assertTrue(current_duster["sha256"])
+        stale_links = self.manifest["official_page_link_observations"]
+        duster_link = next(item for item in stale_links if item["model"] == "Duster")
+        self.assertEqual(duster_link["disposition"], "stale_official_page_download_link_non_blocking")
+        self.assertLess(duster_link["download_pdf_effective_date"], current_duster["document_date"])
+        self.assertEqual(duster_link["retained_current_source_code"], current_duster["source_code"])
 
     def test_registry_active_status_is_not_temporal_role(self) -> None:
         policy = self.manifest["policy"]
