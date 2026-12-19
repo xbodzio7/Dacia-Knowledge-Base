@@ -812,3 +812,13 @@ The current PR head still requires a fresh complete six-check validation after a
 - Verified PDF candidate coverage was refreshed to 2026-12-19: 1,583 candidates (128 covered, 122 ambiguous, 1,138 unresolved, 195 explicit non-import). Active evidence inventory: 7,823 scalar values, 365 ranges and 10,292 availability rows.
 - Added a GitHub Actions refresh/writeback workflow for the candidate coverage JSON/Markdown and generated project state summary. Its first report refresh and state-summary regeneration completed successfully.
 - Baseline synchronized to 2,127 tests and 24,780 master rows. Reuse existing analysis artifacts; do not re-render or re-extract unchanged PDF pages.
+
+## 2026-12-19 — test stability and source-date lifecycle hardening
+
+- Historical source tests and import verifiers now distinguish source-date applicability from the configuration's current active/inactive status.
+- Historical completeness analysis excludes future-effective scopes when an earlier cutoff is requested; source-scoped receipts remain tied to their exact configuration/date context.
+- Added explicit regression protection for Jogger MY26 lifecycle changes and source-specific configuration scopes.
+- Removed four unsupported Eco-G100 elasticity observations that had been assigned to the later Eco-G120 automatic Expression configurations. Their four technical slots now remain explicitly unresolved until a source for the automatic powertrain confirms them.
+- Preserved the 22 Jogger page-22 body-dimension observations as a separate, exact follow-up receipt because the source diagram explicitly identifies both five- and seven-seat versions. The old brochure's engine-specific elasticity is explicitly excluded from that mapping.
+- Reworked historical closure checks to account for the 11-row Jogger third-row-folding follow-up rather than silently dropping it, and separated current active scopes from historical source portfolios.
+- Canonical repository baseline after these data corrections: 2131 discovered tests and 24787 master rows. Full required CI validation is pending on the current PR head; do not treat partial checks as a pass.
