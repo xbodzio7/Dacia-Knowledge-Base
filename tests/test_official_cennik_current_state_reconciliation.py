@@ -80,6 +80,14 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
         self.assertTrue(
             any(item["model"] == "Bigster" and item.get("page") == 7 for item in NAMED_DEFERRALS)
         )
+        self.assertTrue(
+            any(
+                item["model"] == "Jogger"
+                and "elasticity" in item["item"]
+                and item.get("page") == 9
+                for item in NAMED_DEFERRALS
+            )
+        )
         comparison = compare_retained_catalogue_prices(ROOT)
         self.assertEqual(comparison["facts_compared"], 75)
         self.assertEqual(comparison["disposition_counts"], {"already_correct": 73})
