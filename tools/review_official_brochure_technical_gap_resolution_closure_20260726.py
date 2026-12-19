@@ -759,7 +759,39 @@ def verify_non_import_boundaries() -> None:
         ]
     if dimensions:
         approved = [row for row in dimensions if 2568 <= int(row["id"]) <= 2949]
-        ensure(len(dimensions) == 522 and len(approved) == 382, "unreviewed generic brochure dimension was imported")
+        later_jogger_configs = {
+            "jogger_expression_5seat_ecog120_automatic",
+            "jogger_expression_7seat_ecog120_automatic",
+        }
+        later_jogger_dimension_receipt = [
+            row for row in dimensions
+            if row.get("configuration_code") in later_jogger_configs
+        ]
+        ensure(
+            len(dimensions) == 544
+            and len(approved) == 382
+            and len(later_jogger_dimension_receipt) == 22,
+            "generic dimension baseline or dated Jogger follow-up receipt differs",
+        )
+        ensure(
+            [int(row["id"]) for row in sorted(later_jogger_dimension_receipt, key=lambda row: int(row["id"]))]
+            == list(range(9163, 9174)) + list(range(9209, 9220)),
+            "Jogger page-22 dimension follow-up IDs differ",
+        )
+        ensure(
+            {row.get("source_code", "") for row in later_jogger_dimension_receipt}
+            == {"src_pl_jogger_brochure_20251217"}
+            and {row.get("observation_date", "") for row in later_jogger_dimension_receipt}
+            == {"2025-12-17"}
+            and {row.get("attribute_code", "") for row in later_jogger_dimension_receipt}
+            == approved_attributes
+            and all(
+                "Source page 22" in row.get("notes", "")
+                and "wersji 5- i 7-miejscowej" in row.get("notes", "")
+                for row in later_jogger_dimension_receipt
+            ),
+            "Jogger page-22 dimension follow-up lacks exact source/seat-layout evidence",
+        )
         ensure(
             Counter(row.get("source_code", "") for row in approved)
             == Counter(
