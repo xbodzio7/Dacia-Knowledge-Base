@@ -54,7 +54,7 @@
     "package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "kind": "current_cennik_reconciliation",
     "name": "Latest Official Polish Cennik Current-State Reconciliation",
-    "status": "in_progress",
+    "status": "active",
     "goal": "Complete the current-source-to-master reconciliation for the six Polish Dacia model families using only the latest official MY26 cenniks. Reuse all existing page reviews and imports; do not repeat PDF extraction or rendering. Treat earlier editions as historical and non-blocking.",
     "source_paths": [
       "PDF/Cenniki/DACIA SANDERO I SANDERO STEPWAY cennik MY26 20261102.pdf",
