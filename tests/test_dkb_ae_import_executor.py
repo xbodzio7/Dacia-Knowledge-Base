@@ -82,6 +82,26 @@ class TrustedImporterExecutionTests(unittest.TestCase):
             self.assertTrue(result["master_data"]["unchanged"])
             self.assertIn("data/master/configuration_attribute_value_ranges.csv", result["master_data"]["tables"])
 
+
+    def test_price_adapter_uses_fixed_price_importer_and_master_table(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest, _, validated = self._fixture(root)
+            price_master = root / "data/master/configuration_prices.csv"
+            price_master.write_text("id\\n1\\n", encoding="utf-8")
+            validated["operations"][0]["importer_type"] = "configuration_prices"
+            completed = Mock(returncode=0, stdout="Missing: 1\\nPASS\\n", stderr="")
+            with patch.object(executor, "validate_manifest", return_value=validated), patch.object(
+                executor.subprocess, "run", return_value=completed
+            ) as run:
+                result = executor.execute_plan(root, manifest)
+            command = run.call_args.args[0]
+            self.assertIn("import_configuration_prices.py", command[1])
+            self.assertNotIn("--apply", command)
+            self.assertNotIn("--verify", command)
+            self.assertTrue(result["master_data"]["unchanged"])
+            self.assertIn("data/master/configuration_prices.csv", result["master_data"]["tables"])
+
     def test_failed_importer_plan_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
