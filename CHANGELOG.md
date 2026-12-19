@@ -7,6 +7,14 @@
 
 # Changelog
 
+## 2026-12-19 — current cennik source and regression coverage update
+
+- Promoted the archived Jogger MY26 cennik effective 2026-12-08 to the current temporal source; the 2026-11-02 edition is retained as historical evidence for text-identical pages 2–8.
+- Updated the six-family cennik source manifest, read-only page-evidence runner and regression tests. The runner now checks the two changed Jogger pages, reuses pages 2–8, and compares 75 exact current catalogue-price facts including two new December prices and 11 unchanged-price confirmations.
+- Paused the planned Jogger brochure residual backlog in favour of the owner's current cennik-only scope. No PDF extraction/rendering was repeated and no master rows were changed by this source-priority/reporting update.
+- Four Eco-G 120 automatic elasticity fuel slots remain unresolved rather than inheriting Eco-G 100/manual brochure values.
+
+
 All notable changes to this project will be documented in this file.
 
 ## Unreleased
