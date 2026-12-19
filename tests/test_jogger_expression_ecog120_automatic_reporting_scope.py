@@ -36,16 +36,33 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(scope["equipment_attributes"], 60)
         self.assertEqual(scope["sources"], 1)
 
-    def test_technical_and_equipment_coverage_has_only_declared_not_applicable_slots(self) -> None:
+    def test_technical_coverage_keeps_unverified_automatic_elasticity_unresolved(self) -> None:
         self.assertEqual(
             self.completeness["technical"],
             {
                 "applicable": 113,
-                "coverage_percent": "100.00",
+                "coverage_percent": "96.46",
                 "denominator": 114,
-                "missing": 0,
+                "missing": 4,
                 "not_applicable": 1,
-                "present": 113,
+                "present": 109,
+            },
+        )
+        unresolved = {
+            (
+                item["configuration_code"],
+                item["fuel_type_code"],
+                item["gear_number"],
+            )
+            for item in self.completeness["gaps"]["technical"]
+        }
+        self.assertEqual(
+            unresolved,
+            {
+                ("jogger_expression_5seat_ecog120_automatic", "lpg", "4"),
+                ("jogger_expression_5seat_ecog120_automatic", "petrol", "4"),
+                ("jogger_expression_7seat_ecog120_automatic", "lpg", "4"),
+                ("jogger_expression_7seat_ecog120_automatic", "petrol", "4"),
             },
         )
         self.assertEqual(
@@ -54,7 +71,7 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.completeness["equipment"]["applicable"], 119)
         self.assertEqual(self.completeness["equipment"]["not_applicable"], 1)
         self.assertEqual(self.completeness["equipment"]["missing"], 0)
-        self.assertEqual(self.completeness["gaps"], {"equipment": [], "technical": []})
+        self.assertEqual(self.completeness["gaps"]["equipment"], [])
 
     def test_source_coverage_is_complete_for_the_scoped_current_cennik_batch(self) -> None:
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
