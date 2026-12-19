@@ -59,6 +59,9 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Install pinned PDF page-count backend
+        run: python -m pip install --disable-pip-version-check pypdf==6.4.1
+
       - name: Validate canonical package-state transition
         if: ((github.event_name == 'pull_request') || github.event_name == 'workflow_dispatch') && matrix.python-version == '3.14'
         env:
