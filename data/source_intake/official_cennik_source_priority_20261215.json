@@ -309,18 +309,5 @@
       "Jogger's latest current MY26 cennik is now the archived 2026-12-08 edition; its 2026-11-02 edition is historical and remains the verified source for text-identical pages 2–8 and the technical table where reused.",
       "The 2026-12-08 Jogger package added two Expression Eco-G 120 automatic configurations and prices; 11 unchanged catalogue prices are reused with a new source-confirmation date."
     ]
-  },
-  "official_page_link_observations": [
-    {
-      "model": "Duster",
-      "checked_on": "2026-12-19",
-      "official_model_page": "https://www.dacia.pl/hybrydy-i-elektryczne/duster-suv.html",
-      "current_page_download_url": "https://cdn.group.renault.com/dac/pl/pdf/cenniki/duster-price.pdf.asset.pdf/73baf27ec0.pdf",
-      "download_pdf_effective_date": "2026-07-03",
-      "retained_current_source_code": "src_pl_duster_price_my26_20261102",
-      "retained_current_document_date": "2026-11-02",
-      "disposition": "stale_official_page_download_link_non_blocking",
-      "reason": "The live Dacia Duster product page still links to the older 2026-07-03 cennik. The archived official 2026-11-02 cennik is later, SHA-256 verified and remains the current source. Do not downgrade the temporal selector to the older page link."
-    }
-  ]
+  }
 }
