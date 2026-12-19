@@ -74,3 +74,16 @@ The `sources.csv.status` value `active` is a record-lifecycle status, not a temp
 - No configurator-derived replacement of dated cennik values.
 - No inferred values from blank cells, P markers, ambiguous qualifiers or unlabelled diagrams.
 - No duplicate master rows solely to repeat an unchanged value from a newer edition.
+
+## Verified progress — 2026-12-19
+
+- PR #1149 merged as main commit `2bbaccb7f961bdca53646bc14c54bdedc719b89d` after all six required checks passed on its exact head. The December 8 Jogger cennik is the current edition; the November 2 edition remains historical/reuse evidence for identical pages 2–8.
+- The six-family read-only evidence runner passed its retained-source preflight, 51-page evidence coverage and six-model importer-contract audit. Its retained exact catalogue-price comparison matched all 75 facts to current master, including 16 Duster and 11 Jogger unchanged-price confirmations with separate source-confirmation dates. This is a price-only comparison, not a claim that every semantic residual is resolved.
+- A targeted review of Striker MY26 cennik page 6 found that three facts previously labelled non-importable had exact canonical mappings:
+  - 8 `standing_km` observations for mild hybrid-G 140 manual/automatic and hybrid 150 4x4; Hybrid 155 is explicitly `NC` and remains without a numeric value.
+  - 11 `minimum_mass_running_order_without_options` observations, kept distinct from kerb weight.
+  - 11 `maximum_cargo_volume_rear_seats_folded` observations, kept distinct from VDA luggage-cover/seat-back measurements.
+- Total Striker scalar observations are now 453 (up from 423), across 45 import specifications; 30 new exact master observations were added. The existing 21 ranges are unchanged. The two new canonical attributes are `minimum_mass_running_order_without_options` and `maximum_cargo_volume_rear_seats_folded`.
+- No PDF extraction or rendering was repeated. The prior Striker review's three incorrect residual classifications were corrected in the report and regression tests.
+- Remaining semantic deferrals are unchanged: Jogger metallic-paint applicability and four Eco-G 120 automatic elasticity slots; Duster Hybrid 155 voltage conflict; Bigster HDC/dimension semantics; Sandero injection/LPG-capacity semantics; Spring power/battery conflict; Striker Hybrid 155 CO2 applicability, tyre fitment and unexplained interior dimensions.
+
