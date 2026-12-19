@@ -2634,3 +2634,13 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 2. Continue candidate-level reconciliation for the remaining 134 page-14–17 fragments only after reusing the above closed facts and prior page reviews.
 3. Preserve the current-cennik historical boundary: TCe 110, Journey and Essential seven-seat configurations remain historical and are excluded from current Polish catalogue completeness.
 4. Run focused tests during edits, then the full six required checks once on the final PR head. Merge only after all six pass on that exact head, the branch is current with main and mergeability is clean.
+
+
+# Latest durable checkpoint — 2026-12-20 (approved availability apply correction)
+
+- PR #1164 merged as `31092589a4cf401963b1cc87423bc9f6f789b91f` after all six required checks passed on exact head `901c4902bc8430b83e7d652e2b66a8d118c7332f`.
+- Post-merge documentation and repository-state checks passed; Python 3.10/3.13/3.14 and Windows package checks were still running at checkpoint time.
+- Follow-up code inspection found a real executor defect: `execute_approved_apply` omitted `configuration_attribute_availability` from its master-table tracking map. Plan-only routing existed, but approved apply would raise a key error before running that adapter.
+- Fix is isolated in branch `ae-fix-approved-availability-apply-20261220`: include availability master CSV in approved-apply hash tracking and add a regression test that checks fixed apply/verify routing and receipt table coverage.
+- Test baseline increased from 2,155 to 2,156; canonical state and generated baseline text refreshed.
+- No master data changed; no new observations imported. Continue with exact-head checks and then generalize manifest/evidence generation. Do not claim AE production-ready until a genuine current-cennik import completes through protected write-back.
