@@ -17,7 +17,8 @@
     "unchanged_price_rule": "If the latest cennik reprints an unchanged catalogue price, reuse the existing price fact without duplicate master rows, but preserve an explicit latest-source confirmation and date in the source-to-master reconciliation. The product UI must distinguish latest confirmation date from the original price-change/effective date.",
     "technical_date_rule": "A technical table printed in a newer cennik may explicitly carry an older technical-data date. Use the date printed for that table and reuse the exact prior technical evidence when content and applicability match; do not force the cennik cover date onto every fact.",
     "mutable_url_rule": "A mutable CDN URL is a locator, not immutable source identity. Historical sources with missing SHA-256 remain historical evidence and do not block a newer archived/hash-verified source.",
-    "no_repeat_rule": "Reuse existing extraction, page review, import specs and master observations. Reprocess only exact changed or unverified scope; do not re-extract unchanged pages."
+    "no_repeat_rule": "Reuse existing extraction, page review, import specs and master observations. Reprocess only exact changed or unverified scope; do not re-extract unchanged pages.",
+    "official_page_link_rule": "The download button on a model page is a locator, not proof that its PDF is the newest edition. Read the PDF's printed effective date and compare it with archived official editions before selecting the current source; a stale page link must not supersede a later verified cennik."
   },
   "current_sources": [
     {
@@ -308,5 +309,18 @@
       "Jogger's latest current MY26 cennik is now the archived 2026-12-08 edition; its 2026-11-02 edition is historical and remains the verified source for text-identical pages 2–8 and the technical table where reused.",
       "The 2026-12-08 Jogger package added two Expression Eco-G 120 automatic configurations and prices; 11 unchanged catalogue prices are reused with a new source-confirmation date."
     ]
-  }
+  },
+  "official_page_link_observations": [
+    {
+      "model": "Duster",
+      "checked_on": "2026-12-19",
+      "official_model_page": "https://www.dacia.pl/hybrydy-i-elektryczne/duster-suv.html",
+      "current_page_download_url": "https://cdn.group.renault.com/dac/pl/pdf/cenniki/duster-price.pdf.asset.pdf/73baf27ec0.pdf",
+      "download_pdf_effective_date": "2026-07-03",
+      "retained_current_source_code": "src_pl_duster_price_my26_20261102",
+      "retained_current_document_date": "2026-11-02",
+      "disposition": "stale_official_page_download_link_non_blocking",
+      "reason": "The live Dacia Duster product page still links to the older 2026-07-03 cennik. The archived official 2026-11-02 cennik is later, SHA-256 verified and remains the current source. Do not downgrade the temporal selector to the older page link."
+    }
+  ]
 }
