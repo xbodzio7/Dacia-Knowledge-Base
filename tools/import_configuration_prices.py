@@ -164,7 +164,6 @@ def plan_import(repository: Path, spec: PriceSpec) -> PricePlan:
     ids = [int(row["id"]) for row in current]
     _require(len(ids) == len(set(ids)) and all(value > 0 for value in ids),
              "existing price IDs must be unique positive integers")
-    _require(spec.id_start > max(ids, default=0), "id_start must exceed current maximum price ID")
     expected: list[dict[str, str]] = []
     natural_keys: set[tuple[str, str, str, str, str]] = set()
     for index, row in enumerate(spec.rows):
@@ -204,6 +203,10 @@ def plan_import(repository: Path, spec: PriceSpec) -> PricePlan:
         else:
             _require(actual == row, f"conflicting existing catalogue price row: {row['code']}")
             existing.append(actual)
+    if missing:
+        max_id = max(ids, default=0)
+        for row in missing:
+            _require(int(row["id"]) > max_id, "missing price IDs must exceed the current maximum ID")
     return PricePlan(tuple(expected), tuple(existing), tuple(missing))
 
 
