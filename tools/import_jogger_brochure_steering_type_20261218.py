@@ -12,6 +12,8 @@ import tempfile
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
+from tools.configuration_lifecycle import is_available_on_source_date
+
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
 SPEC_PATH = ROOT / "data/imports/brochure_technical_values/jogger-steering-type-20251217.json"
@@ -137,7 +139,10 @@ def verify_references(spec: Mapping[str, Any]) -> None:
     configurations = {row["code"]: row for row in read_rows(MASTER / "configurations.csv")}
     for code in spec["configurations"]:
         row = configurations.get(code)
-        ensure(row is not None and row.get("status") == "active", f"active configuration missing: {code}")
+        ensure(
+            row is not None and is_available_on_source_date(row, "2025-12-17"),
+            f"configuration was not available on the brochure date: {code}",
+        )
     links = {
         (row.get("source_code", ""), row.get("configuration_code", ""), row.get("relationship", ""))
         for row in read_rows(MASTER / "source_configurations.csv")
