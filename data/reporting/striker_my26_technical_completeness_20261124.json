@@ -263,6 +263,16 @@
       "attribute_code": "standing_km",
       "source_code": "src_pl_striker_price_my26_20261102",
       "observation_date": "2026-11-02"
+    },
+    {
+      "attribute_code": "minimum_mass_running_order_without_options",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "observation_date": "2026-11-02"
+    },
+    {
+      "attribute_code": "maximum_cargo_volume_rear_seats_folded",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "observation_date": "2026-11-02"
     }
   ],
   "equipment_attributes": [],
@@ -271,5 +281,5 @@
     "equipment": []
   },
   "effective_from": "2026-11-02",
-  "notes": "Technical scope for pages 6–7. Exact 1000 m standing-start times are covered by standing_km for mild hybrid-G 140 manual/automatic and hybrid 150 4x4; hybrid 155 is explicitly NC. Ambiguous hybrid 155 CO2, mass terminology, maximum folded-seat luggage volume, trim-level tyre fitment and unexplained interior dimensions remain excluded."
+  "notes": "Technical scope for pages 6–7. Exact 1000 m standing-start times, minimum mass in running order without options and maximum luggage volume with rear seats folded are represented by distinct canonical attributes. Hybrid 155 standing-kilometre remains explicitly NC. Ambiguous Hybrid 155 CO2, trim-level tyre fitment and unexplained interior dimensions remain excluded."
 }
