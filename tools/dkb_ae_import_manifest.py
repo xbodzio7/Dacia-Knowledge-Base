@@ -18,6 +18,7 @@ IMPORTER_REGISTRY: dict[str, frozenset[str]] = {
     "configuration_values": frozenset({"data/master/configuration_attribute_values.csv"}),
     "configuration_value_ranges": frozenset({"data/master/configuration_attribute_value_ranges.csv"}),
     "configuration_prices": frozenset({"data/master/configuration_prices.csv"}),
+    "configuration_attribute_availability": frozenset({"data/master/configuration_attribute_availability.csv"}),
 }
 
 SOURCE_ROOTS = ("sources/", "project/sources/", "data/source_intake/")
