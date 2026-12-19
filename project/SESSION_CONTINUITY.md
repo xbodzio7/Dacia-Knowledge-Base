@@ -1,3 +1,16 @@
+# Latest durable checkpoint — 2026-12-19 (Striker current-cennik technical residual import)
+
+- Main/base at package start: `2bbaccb7f961bdca53646bc14c54bdedc719b89d`; PR #1149 has been merged after all six required checks passed on exact head `96d7fe9cf99a2c213559c204565348d3b4180481`.
+- Current work: PR #1150, branch `data/striker-standing-km-import-20261219`. Initial head before this checkpoint update: `6cdac6769d048dc81f50966ebad33a11f489241a`. It adds 30 source-exact Striker MY26 cennik observations from already reviewed page 6; no PDF extraction or rendering.
+- Added 8 `standing_km` observations for the two mild hybrid-G 140 manual, three mild hybrid-G 140 automatic and three hybrid 150 4x4 configurations. Hybrid 155 is printed as NC and remains without a numeric value.
+- Added 11 `minimum_mass_running_order_without_options` observations as a distinct attribute (not kerb weight), and 11 `maximum_cargo_volume_rear_seats_folded` observations as a distinct attribute (not VDA luggage-cover/seat-back volume).
+- Striker technical scalar coverage is now 453 observations across 45 import specs; 21 range observations remain unchanged. Two new canonical attributes are IDs 428–429. Master baseline on this branch: 24,817 rows, 9,219 configuration values, 266 scalar import specs and 422 attributes; tests remain 2,131.
+- Updated the Striker technical review, completeness scope, regression test, canonical state, generated state summary and documentation baseline. CI for PR #1150 must pass on its final exact head before merge; do not merge on a stale head.
+- Remaining cennik residuals are semantic/source-bound and must stay deferred absent exact evidence: Striker Hybrid 155 CO2, tyre fitment and interior dimensions; plus named residuals in Jogger, Duster, Bigster, Sandero and Spring.
+- Next: inspect Quality/importer test logs and repository-state/documentation checks on PR #1150, repair any failures, then merge only after all six required checks pass and main is current.
+
+---
+
 # Jogger USB-port import and CI contract checkpoint — 2026-12-18
 
 - PR #1148 branch `data/jogger-journey-usb-ports-page17-20261218` now contains 22 verified Jogger `usb_ports_count` observations (IDs 9097–9118), not just the initial six Journey rows. Exact source mapping: Essential=1 USB-C socket (page 14); Expression=3 (page 15); Extreme=3 (page 16); Journey=3 (page 17). All 22 configurations are covered. Optional Media Nav Live text repeats the three-port count and was not counted as additional sockets.
