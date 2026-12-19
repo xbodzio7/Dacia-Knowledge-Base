@@ -21,7 +21,7 @@ IMPORTER_REGISTRY: dict[str, frozenset[str]] = {
     "configuration_attribute_availability": frozenset({"data/master/configuration_attribute_availability.csv"}),
 }
 
-SOURCE_ROOTS = ("sources/", "project/sources/", "data/source_intake/")
+SOURCE_ROOTS = ("sources/", "project/sources/", "data/source_intake/", "PDF/Cenniki/", "owner_supplied/")
 
 
 class ManifestError(ValueError):
