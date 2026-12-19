@@ -226,7 +226,7 @@
       "model": "Jogger",
       "document_date": "2026-04-01",
       "temporal_role": "historical",
-      "superseded_by": "src_pl_jogger_price_my26_20261102",
+      "superseded_by": "src_pl_jogger_price_my26_20261208",
       "non_blocking": true,
       "reason": "Superseded MY26 edition; historical only."
     },
@@ -235,7 +235,7 @@
       "model": "Jogger",
       "document_date": "2026-07-03",
       "temporal_role": "historical",
-      "superseded_by": "src_pl_jogger_price_my26_20261102",
+      "superseded_by": "src_pl_jogger_price_my26_20261208",
       "non_blocking": true,
       "reason": "Superseded MY26 edition; historical only."
     },
@@ -244,7 +244,7 @@
       "model": "Jogger",
       "document_date": "2026-10-01",
       "temporal_role": "historical",
-      "superseded_by": "src_pl_jogger_price_my26_20261102",
+      "superseded_by": "src_pl_jogger_price_my26_20261208",
       "non_blocking": true,
       "reason": "Historical price/commercial edition; page-5 technical content is reused because the 2026-11-02 edition is unchanged."
     },
