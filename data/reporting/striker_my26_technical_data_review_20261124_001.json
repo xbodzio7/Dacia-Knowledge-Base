@@ -37,9 +37,9 @@
     7
   ],
   "migration": {
-    "scalar_values": 423,
+    "scalar_values": 431,
     "range_values": 21,
-    "scalar_import_specs": 42,
+    "scalar_import_specs": 43,
     "range_import_specs": 3,
     "attributes": [
       "engine_type",
@@ -83,7 +83,8 @@
       "front_overhang",
       "rear_overhang",
       "ground_clearance",
-      "seasonal_tyre_type"
+      "seasonal_tyre_type",
+      "standing_km"
     ],
     "range_attributes": [
       "max_power_rpm",
@@ -170,7 +171,13 @@
         "hybrid150": 1750,
         "hybrid155": 3000
       },
-      "electric_motor_torque_rpm": 1630
+      "electric_motor_torque_rpm": 1630,
+      "standing_km": {
+        "mild_manual": 32,
+        "mild_auto": 32,
+        "hybrid150": 32,
+        "hybrid155": "NC (not stated)"
+      }
     },
     "fuel": {
       "tank_l": {
@@ -324,12 +331,6 @@
       "reason": "The list is not a trim-specific standard/optional fitment crosswalk."
     },
     {
-      "item": "1000 m standing-start time",
-      "source_text": "32 / 32 / 32 / NC",
-      "classification": "not_imported_no_exact_attribute",
-      "reason": "No matching attribute exists; NC is not converted to a number."
-    },
-    {
       "item": "interior/seat dimensions",
       "source_text": "892*, 907**, 848*, 844**, 1458, 1439, 1010",
       "classification": "unresolved_source_semantics",
@@ -358,8 +359,9 @@
         "sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35"
       }
     ],
-    "scope": "Official Polish Striker MY26 cennik effective 2026-11-02; technical and performance evidence from page 6 and exterior-dimension evidence from page 7, across 11 exact source-linked configurations. 423 scalar observations and 21 bounded ranges are imported; unresolved source semantics remain excluded.",
-    "status": "current"
+    "scope": "Official Polish Striker MY26 cennik effective 2026-11-02; technical and performance evidence from page 6 and exterior-dimension evidence from page 7, across 11 exact source-linked configurations. 431 scalar observations and 21 bounded ranges are imported; eight exact standing-kilometre observations were added after identifying the existing canonical attribute. Remaining source semantics stay excluded.",
+    "status": "current",
+    "reviewed_on": "2026-12-19"
   },
   "findings": [
     {
@@ -396,11 +398,12 @@
     },
     {
       "finding_id": "striker-my26-1000m-standing-start-time",
-      "status": "out_of_scope",
+      "status": "resolved",
       "evidence_refs": [
         "PDF/Cenniki/striker-price.pdf#page=6"
       ],
-      "last_verified_at": "2026-11-24T23:14:37.388Z"
+      "last_verified_at": "2026-11-24T23:14:37.388Z",
+      "detail": "The source's exact 1000 m standing-start time is represented by the existing canonical standing_km attribute. Eight observations were imported for the two mild-hybrid-G 140 manual, three mild-hybrid-G 140 automatic and three hybrid 150 4x4 configurations. Hybrid 155 is explicitly NC and remains without a numeric observation."
     },
     {
       "finding_id": "striker-my26-interior-dimension-asterisks",
