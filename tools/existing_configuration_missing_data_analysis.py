@@ -13,6 +13,11 @@ from datetime import datetime, timezone
 from collections import Counter, defaultdict
 from pathlib import Path
 
+try:
+    from configuration_lifecycle import is_available_on_source_date
+except ModuleNotFoundError:  # package import in tests
+    from tools.configuration_lifecycle import is_available_on_source_date
+
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
 REPORTING = ROOT / "data" / "reporting"
@@ -472,12 +477,23 @@ def collect(
     }
     def scoped_configuration_refs(payload: dict[str, object]) -> list[object]:
         refs: list[object] = []
+        scope = payload.get("configuration_scope", {})
+        payload_sources = (
+            scope.get("source_codes", [])
+            if isinstance(scope, dict)
+            else []
+        )
+        if not payload_sources and isinstance(payload.get("source_code"), str):
+            payload_sources = [payload["source_code"]]
         for ref in payload.get("configurations", []):
             if isinstance(ref, str):
-                code, source, ref_effective_from = ref, "", ""
+                code = ref
+                ref_sources = payload_sources or [""]
+                ref_effective_from = ""
             elif isinstance(ref, dict):
                 code = str(ref.get("configuration_code", ""))
                 source = str(ref.get("source_code", ""))
+                ref_sources = [source] if source else (payload_sources or [""])
                 ref_effective_from = str(ref.get("effective_from", ""))
             else:
                 continue
@@ -489,26 +505,16 @@ def collect(
                 continue
             if code not in configurations:
                 continue
-            source_date = source_document_dates.get(source, "") if source else ""
-            if scope_as_of_value and source_date and source_date > scope_as_of_value:
-                continue
-            # A retired configuration remains eligible in a historical
-            # analysis only when its linked source predates the cutoff.
-            if all_configurations[code].get("status") != "active":
-                retirement = re.search(
-                    r"\beffective\s+(\d{4}-\d{2}-\d{2})",
-                    all_configurations[code].get("notes", ""),
-                    re.IGNORECASE,
-                )
-                if (
-                    not scope_as_of_value
-                    or retirement is None
-                    or scope_as_of_value >= retirement.group(1)
-                    or not source_date
-                    or source_date > scope_as_of_value
-                ):
+            for source in ref_sources:
+                source_date = source_document_dates.get(source, "") if source else ""
+                if scope_as_of_value and source_date and source_date > scope_as_of_value:
                     continue
-            refs.append(ref)
+                if source_date:
+                    if not is_available_on_source_date(all_configurations[code], source_date):
+                        continue
+                elif all_configurations[code].get("status") != "active":
+                    continue
+                refs.append({"configuration_code": code, "source_code": source})
         return refs
 
     scope_files: list[Path] = []
