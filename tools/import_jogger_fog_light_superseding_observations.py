@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 from typing import Iterable, Sequence
 
+from tools.configuration_lifecycle import is_available_on_source_date
+
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
 IMPORTS = ROOT / "data" / "imports"
@@ -117,7 +119,7 @@ def verify_repository_contract() -> None:
         row = configurations.get(code)
         if (
             row is None
-            or row.get("status") != "active"
+            or not is_available_on_source_date(row, JULY_DATE)
             or row.get("version_code") != "jogger_expression"
         ):
             raise ContractError(f"missing or incompatible active configuration: {code}")
