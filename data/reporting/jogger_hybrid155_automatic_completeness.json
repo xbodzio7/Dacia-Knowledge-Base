@@ -33,11 +33,19 @@
       "fuel_type_code": "petrol"
     },
     {
+      "attribute_code": "body_style_source_stated",
+      "fuel_type_code": ""
+    },
+    {
       "attribute_code": "boot_capacity",
       "fuel_type_code": ""
     },
     {
       "attribute_code": "braked_trailer_weight",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "cargo_floor_width",
       "fuel_type_code": ""
     },
     {
@@ -50,10 +58,18 @@
     },
     {
       "attribute_code": "co2_emissions",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "co2_emissions",
       "fuel_type_code": "petrol"
     },
     {
       "attribute_code": "cylinder_count",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "drive_layout",
       "fuel_type_code": ""
     },
     {
@@ -64,6 +80,18 @@
       "attribute_code": "elasticity_80_120",
       "fuel_type_code": "petrol",
       "gear_number": "4"
+    },
+    {
+      "attribute_code": "electric_motor_power",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "electric_motor_torque",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "electric_motor_torque_rpm",
+      "fuel_type_code": ""
     },
     {
       "attribute_code": "emission_standard",
@@ -94,7 +122,15 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "exterior_color",
+      "fuel_type_code": ""
+    },
+    {
       "attribute_code": "front_overhang",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "front_seat_type",
       "fuel_type_code": ""
     },
     {
@@ -103,6 +139,10 @@
     },
     {
       "attribute_code": "front_track",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "fuel_consumption_combined",
       "fuel_type_code": ""
     },
     {
@@ -118,11 +158,23 @@
       "fuel_type_code": "petrol"
     },
     {
+      "attribute_code": "fuel_type",
+      "fuel_type_code": ""
+    },
+    {
       "attribute_code": "gear_count",
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "gearbox_source_description",
+      "fuel_type_code": ""
+    },
+    {
       "attribute_code": "gearbox_type",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "gross_train_weight",
       "fuel_type_code": ""
     },
     {
@@ -131,6 +183,26 @@
     },
     {
       "attribute_code": "ground_clearance",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "ground_clearance_laden",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "ground_clearance_unladen",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "height_with_tailgate_open",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "homologation_procedure_code",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "homologation_protocol",
       "fuel_type_code": ""
     },
     {
@@ -150,12 +222,24 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "infotainment_screen_size",
+      "fuel_type_code": ""
+    },
+    {
       "attribute_code": "injection_type",
       "fuel_type_code": ""
     },
     {
       "attribute_code": "injection_type",
       "fuel_type_code": "petrol"
+    },
+    {
+      "attribute_code": "interface_language_source_stated",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "key_count",
+      "fuel_type_code": ""
     },
     {
       "attribute_code": "max_power_rpm",
@@ -174,11 +258,23 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "noise_level_at_50_kmh",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "number_of_doors",
+      "fuel_type_code": ""
+    },
+    {
       "attribute_code": "number_of_seats",
       "fuel_type_code": ""
     },
     {
       "attribute_code": "overall_height",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "overall_height_source_stated",
       "fuel_type_code": ""
     },
     {
@@ -198,6 +294,10 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "rear_seat_folding",
+      "fuel_type_code": ""
+    },
+    {
       "attribute_code": "rear_suspension",
       "fuel_type_code": ""
     },
@@ -206,7 +306,19 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "reversing_lights_count",
+      "fuel_type_code": ""
+    },
+    {
       "attribute_code": "roof_height_with_rails",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "second_row_lighting",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "speaker_count",
       "fuel_type_code": ""
     },
     {
@@ -219,6 +331,10 @@
     },
     {
       "attribute_code": "steering_type",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "technical_type_code",
       "fuel_type_code": ""
     },
     {
@@ -244,7 +360,19 @@
       "fuel_type_code": ""
     },
     {
+      "attribute_code": "turning_circle",
+      "fuel_type_code": ""
+    },
+    {
       "attribute_code": "turning_circle_between_kerbs",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "unbraked_trailer_weight",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "upholstery_variant",
       "fuel_type_code": ""
     },
     {
@@ -252,6 +380,18 @@
       "fuel_type_code": "",
       "source_code": "src_pl_jogger_brochure_20251217",
       "effective_from": "2025-12-17"
+    },
+    {
+      "attribute_code": "wheel_design",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "wheel_material",
+      "fuel_type_code": ""
+    },
+    {
+      "attribute_code": "wheel_size",
+      "fuel_type_code": ""
     },
     {
       "attribute_code": "wheelbase",
