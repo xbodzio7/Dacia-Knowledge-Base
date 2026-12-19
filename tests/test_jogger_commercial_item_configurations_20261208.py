@@ -25,7 +25,7 @@ class JoggerCurrentCennikCommercialMappingTests(unittest.TestCase):
         snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
         self.assertEqual(snapshot["source_code"], SOURCE_CODE)
         self.assertEqual(snapshot["effective_date"], "2026-12-08")
-        self.assertFalse(snapshot["raw_pdf_archived"])
+        self.assertTrue(snapshot["raw_pdf_archived"])
 
         sources = read_csv(ROOT / "data" / "master" / "sources.csv")
         source = next(row for row in sources if row["code"] == SOURCE_CODE)
