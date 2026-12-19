@@ -73,6 +73,53 @@ class ImportManifestContractTests(unittest.TestCase):
             self.assertFalse(result["writes_performed"])
             self.assertEqual(result["operation_count"], 1)
 
+    def test_range_importer_manifest_uses_canonical_range_spec(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root, manifest, payload = self._fixture(temporary)
+            operation = payload["operations"][0]
+            range_spec = root / operation["spec_path"]
+            range_spec.write_text(json.dumps({
+                "version": 1,
+                "kind": "configuration_attribute_value_ranges",
+                "id_start": 1,
+                "attribute_code": "sample_numeric_attribute",
+                "attribute_contract": {"data_type": "decimal", "unit": "kg", "status": "active"},
+                "observation_date": "2026-12-19",
+                "fuel_type_code": "",
+                "source_page": 7,
+                "source_section": "Sample technical table",
+                "notes_template": "Page {page}; section {section}; source: {source_text}",
+                "rows": [
+                    {
+                        "configuration_code": "CFG_A",
+                        "source_code": "SRC_SAMPLE",
+                        "minimum_value": "1.2",
+                        "maximum_value": "2.4",
+                        "lower_inclusive": True,
+                        "upper_inclusive": True,
+                        "source_text": "1.2-2.4"
+                    },
+                    {
+                        "configuration_code": "CFG_B",
+                        "source_code": "SRC_SAMPLE",
+                        "minimum_value": "1.5",
+                        "maximum_value": "2.5",
+                        "lower_inclusive": True,
+                        "upper_inclusive": True,
+                        "source_text": "1.5-2.5"
+                    }
+                ]
+            }), encoding="utf-8")
+            operation["importer_type"] = "configuration_value_ranges"
+            operation["target_tables"] = ["data/master/configuration_attribute_value_ranges.csv"]
+            operation["natural_key_fields"] = [
+                "configuration_code", "attribute_code", "fuel_type_code", "observation_date"
+            ]
+            manifest.write_text(json.dumps(payload), encoding="utf-8")
+            result = validate_manifest(root, manifest)
+            self.assertEqual(result["status"], "manifest_validated_no_import")
+            self.assertEqual(result["operations"][0]["importer_type"], "configuration_value_ranges")
+
     def test_source_hash_mismatch_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root, manifest, payload = self._fixture(temporary)

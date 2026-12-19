@@ -16,6 +16,7 @@ PACKAGE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{2,119}$")
 # A later trusted adapter maps each class to fixed repository code.
 IMPORTER_REGISTRY: dict[str, frozenset[str]] = {
     "configuration_values": frozenset({"data/master/configuration_attribute_values.csv"}),
+    "configuration_value_ranges": frozenset({"data/master/configuration_attribute_value_ranges.csv"}),
 }
 
 SOURCE_ROOTS = ("sources/", "project/sources/", "data/source_intake/")
@@ -98,18 +99,29 @@ def validate_manifest(root: Path, manifest_path: Path) -> dict[str, Any]:
         # Reuse the canonical importer parser so a generic JSON document cannot
         # masquerade as an executable import specification.
         try:
-            from import_configuration_values import load_spec
-            parsed_spec = load_spec(spec)
+            if importer_type == "configuration_values":
+                from import_configuration_values import load_spec
+                parsed_spec = load_spec(spec)
+                spec_configurations = {row.configuration_code for row in parsed_spec.rows}
+                spec_sources = {row.source_code for row in parsed_spec.rows}
+                spec_page = parsed_spec.source_page
+            elif importer_type == "configuration_value_ranges":
+                from import_configuration_value_ranges import load_spec
+                parsed_spec = load_spec(spec)
+                spec_configurations = {row.configuration_code for row in parsed_spec.rows}
+                spec_sources = {row.source_code for row in parsed_spec.rows}
+                spec_page = parsed_spec.source_page
+            else:
+                raise ManifestError(f"operation {op_id}: no manifest validator for {importer_type!r}")
         except (ImportError, ValueError, RuntimeError) as exc:
-            raise ManifestError(f"operation {op_id}: canonical scalar importer rejected spec: {exc}") from exc
+            raise ManifestError(f"operation {op_id}: canonical {importer_type} importer rejected spec: {exc}") from exc
         declared_configurations = operation["configuration_codes"]
-        actual_configurations = sorted({row.configuration_code for row in parsed_spec.rows})
+        actual_configurations = sorted(spec_configurations)
         if declared_configurations != actual_configurations:
             raise ManifestError(f"operation {op_id}: configuration_codes do not exactly match canonical spec rows")
-        spec_sources = {row.source_code for row in parsed_spec.rows}
         if spec_sources != {operation["source_code"]}:
             raise ManifestError(f"operation {op_id}: spec source_code differs from manifest source")
-        if parsed_spec.source_page not in operation["page_numbers"]:
+        if spec_page not in operation["page_numbers"]:
             raise ManifestError(f"operation {op_id}: canonical spec source_page is absent from reviewed page_numbers")
 
         source = _safe_file(root, operation["source_path"], allowed_roots=SOURCE_ROOTS)

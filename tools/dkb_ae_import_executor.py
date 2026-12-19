@@ -28,11 +28,23 @@ def sha256(path: Path) -> str:
 
 
 def _trusted_command(root: Path, operation: dict[str, Any], mode: str) -> list[str]:
-    if operation["importer_type"] != "configuration_values":
+    adapters = {
+        "configuration_values": (
+            "tools/import_configuration_values.py",
+            "data/master/configuration_attribute_values.csv",
+        ),
+        "configuration_value_ranges": (
+            "tools/import_configuration_value_ranges.py",
+            "data/master/configuration_attribute_value_ranges.csv",
+        ),
+    }
+    adapter = adapters.get(operation["importer_type"])
+    if adapter is None:
         raise ExecutionError(f"no trusted execution adapter for {operation['importer_type']!r}")
+    importer_path, _ = adapter
     command = [
         sys.executable,
-        str(root / "tools/import_configuration_values.py"),
+        str(root / importer_path),
         "--spec", str((root / operation["spec_path"]).resolve()),
         "--repository", str(root),
     ]
@@ -57,7 +69,11 @@ def _run_operation(root: Path, operation: dict[str, Any], mode: str) -> dict[str
         "importer_type": operation["importer_type"],
         "mode": mode,
         "command": [
-            "python", "tools/import_configuration_values.py",
+            "python",
+            {
+                "configuration_values": "tools/import_configuration_values.py",
+                "configuration_value_ranges": "tools/import_configuration_value_ranges.py",
+            }[operation["importer_type"]],
             "--spec", operation["spec_path"], "--repository", ".",
             *([f"--{mode}"] if mode in {"apply", "verify"} else []),
         ],
@@ -78,12 +94,17 @@ def execute_plan(root: Path, manifest_path: Path) -> dict[str, Any]:
     root = root.resolve()
     manifest_path = manifest_path.resolve()
     validated = validate_manifest(root, manifest_path)
-    master = root / "data/master/configuration_attribute_values.csv"
-    if not master.is_file():
-        raise ExecutionError("configuration values master CSV is missing")
-    master_before = sha256(master)
+    master_paths = {
+        "configuration_values": root / "data/master/configuration_attribute_values.csv",
+        "configuration_value_ranges": root / "data/master/configuration_attribute_value_ranges.csv",
+    }
+    touched_paths = sorted({master_paths[op["importer_type"]] for op in validated["operations"]})
+    for master in touched_paths:
+        if not master.is_file():
+            raise ExecutionError(f"trusted importer master CSV is missing: {master.relative_to(root)}")
+    master_before = {str(path.relative_to(root)): sha256(path) for path in touched_paths}
     operations = [_run_operation(root, operation, "plan") for operation in validated["operations"]]
-    master_after = sha256(master)
+    master_after = {str(path.relative_to(root)): sha256(path) for path in touched_paths}
     if master_after != master_before:
         raise ExecutionError("master data changed during read-only plan execution")
     return {
@@ -95,10 +116,17 @@ def execute_plan(root: Path, manifest_path: Path) -> dict[str, Any]:
         "mode": "plan_only",
         "writes_performed": False,
         "master_data": {
-            "path": "data/master/configuration_attribute_values.csv",
-            "sha256_before": master_before,
-            "sha256_after": master_after,
-            "unchanged": True,
+            "tables": {
+                path: {
+                    "sha256_before": master_before[path],
+                    "sha256_after": master_after[path],
+                    "unchanged": master_before[path] == master_after[path],
+                }
+                for path in master_before
+            },
+            "unchanged": master_before == master_after,
+            "sha256_before": next(iter(master_before.values())),
+            "sha256_after": next(iter(master_after.values())),
         },
         "operations": operations,
     }
@@ -157,10 +185,15 @@ def execute_approved_apply(
         )
     _require_approved_staging(root, validated["package_id"], actual_manifest_sha256)
 
-    master = root / "data/master/configuration_attribute_values.csv"
-    if not master.is_file():
-        raise ExecutionError("configuration values master CSV is missing")
-    master_before = sha256(master)
+    master_paths = {
+        "configuration_values": root / "data/master/configuration_attribute_values.csv",
+        "configuration_value_ranges": root / "data/master/configuration_attribute_value_ranges.csv",
+    }
+    touched_paths = sorted({master_paths[op["importer_type"]] for op in validated["operations"]})
+    for master in touched_paths:
+        if not master.is_file():
+            raise ExecutionError(f"trusted importer master CSV is missing: {master.relative_to(root)}")
+    master_before = {str(path.relative_to(root)): sha256(path) for path in touched_paths}
     applied: list[dict[str, Any]] = []
     verified: list[dict[str, Any]] = []
 
@@ -169,7 +202,7 @@ def execute_approved_apply(
     for operation in validated["operations"]:
         verified.append(_run_operation(root, operation, "verify"))
 
-    master_after = sha256(master)
+    master_after = {str(path.relative_to(root)): sha256(path) for path in touched_paths}
     return {
         "schema_version": 1,
         "status": "trusted_import_apply_and_verify_passed",
@@ -185,10 +218,17 @@ def execute_approved_apply(
         },
         "writes_performed": master_after != master_before,
         "master_data": {
-            "path": "data/master/configuration_attribute_values.csv",
-            "sha256_before": master_before,
-            "sha256_after": master_after,
+            "tables": {
+                path: {
+                    "sha256_before": master_before[path],
+                    "sha256_after": master_after[path],
+                    "changed": master_after[path] != master_before[path],
+                }
+                for path in master_before
+            },
             "changed": master_after != master_before,
+            "sha256_before": next(iter(master_before.values())),
+            "sha256_after": next(iter(master_after.values())),
         },
         "apply_operations": applied,
         "verify_operations": verified,
