@@ -474,11 +474,18 @@ def collect(
         refs: list[object] = []
         for ref in payload.get("configurations", []):
             if isinstance(ref, str):
-                code, source = ref, ""
+                code, source, ref_effective_from = ref, "", ""
             elif isinstance(ref, dict):
                 code = str(ref.get("configuration_code", ""))
                 source = str(ref.get("source_code", ""))
+                ref_effective_from = str(ref.get("effective_from", ""))
             else:
+                continue
+            if (
+                scope_as_of_value
+                and ref_effective_from
+                and ref_effective_from > scope_as_of_value
+            ):
                 continue
             if code not in configurations:
                 continue
