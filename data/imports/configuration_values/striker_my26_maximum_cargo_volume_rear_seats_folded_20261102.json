@@ -12,7 +12,7 @@
   "fuel_type_code": "",
   "source_page": 6,
   "source_section": "POJEMNOŚĆ BAGAŻNIKA",
-  "notes_template": "Source page {page}, section {section}: {source_text}; exact powertrain column.",
+  "notes_template": "Source page {page}, section {section}: maximum luggage volume with rear seats folded; exact powertrain column {source_text} L.",
   "rows": [
     {
       "configuration_code": "striker_essential_mildhybridg140_4x2_manual",
