@@ -87,7 +87,6 @@ jobs:
           mkdir -p "$staging"
           cp -a "$GITHUB_WORKSPACE/." "$staging/"
           [[ -f "$staging/$MANIFEST_PATH" ]]
-          manifest_sha="$(sha256sum "$staging/$MANIFEST_PATH" | awk '{print $1}')"
           python "$staging/tools/dkb_ae_import_executor.py" \
             --root "$staging" \
             --manifest "$MANIFEST_PATH" \
@@ -116,7 +115,7 @@ jobs:
               "mode": "plan_only",
               "writes_performed": False
           }
-          provenance_path.write_text(json.dumps(provenance, indent=2) + "\\n", encoding="utf-8")
+          provenance_path.write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
           PY
       - name: Upload immutable plan and provenance receipts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
