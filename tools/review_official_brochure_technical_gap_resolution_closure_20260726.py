@@ -787,7 +787,7 @@ def verify_non_import_boundaries() -> None:
             == approved_attributes
             and all(
                 "Source page 22" in row.get("notes", "")
-                and "wersji 5- i 7-miejscowej" in row.get("notes", "")
+                and "5- and 7-seat versions" in row.get("notes", "")
                 for row in later_jogger_dimension_receipt
             ),
             "Jogger page-22 dimension follow-up lacks exact source/seat-layout evidence",
