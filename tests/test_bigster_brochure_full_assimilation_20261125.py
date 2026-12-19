@@ -211,7 +211,10 @@ class BigsterBrochureFullAssimilationTests(unittest.TestCase):
                 for _ in csv.DictReader(path.open(encoding="utf-8-sig", newline=""))
             ),
         )
-        ranges = rows(ROOT / "data/master/configuration_attribute_value_ranges.csv")
+        with (MASTER / "configuration_attribute_value_ranges.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as handle:
+            ranges = list(csv.DictReader(handle))
         self.assertEqual(state["baseline"]["configuration_value_ranges"], len(ranges))
         self.assertGreaterEqual(len(ranges), 472)
         # The next package may be planned or active as work progresses; unrelated historical Bigster reconciliation must not freeze project scheduling.
