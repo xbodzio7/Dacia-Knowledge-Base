@@ -6,6 +6,8 @@ import json
 import unittest
 from pathlib import Path
 
+from tools.configuration_lifecycle import is_available_on_source_date
+
 
 EXPECTED_FAMILY_COUNTS = {
     "sandero": 7,
@@ -34,10 +36,10 @@ class DaciaConfiguratorNativePdfArchiveTests(unittest.TestCase):
         with (cls.root / "data/master/configurations.csv").open(
             encoding="utf-8", newline=""
         ) as handle:
-            cls.active_configurations = {
+            cls.available_configurations = {
                 row["code"]
                 for row in csv.DictReader(handle)
-                if row.get("status") == "active"
+                if is_available_on_source_date(row, "2026-08-09")
             }
         with (cls.root / "data/master/sources.csv").open(
             encoding="utf-8", newline=""
@@ -69,7 +71,7 @@ class DaciaConfiguratorNativePdfArchiveTests(unittest.TestCase):
         self.assertEqual(len(set(configuration_codes)), EXPECTED_DOCUMENT_COUNT)
         self.assertEqual(len(set(dacia_codes)), EXPECTED_DOCUMENT_COUNT)
         self.assertEqual(len(set(hashes)), EXPECTED_DOCUMENT_COUNT)
-        self.assertTrue(set(configuration_codes) <= self.active_configurations)
+        self.assertTrue(set(configuration_codes) <= self.available_configurations)
         self.assertEqual(
             {family: sum(row["family"] == family for row in documents)
              for family in EXPECTED_FAMILY_COUNTS},
