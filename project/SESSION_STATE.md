@@ -822,3 +822,15 @@ The current PR head still requires a fresh complete six-check validation after a
 - Preserved the 22 Jogger page-22 body-dimension observations as a separate, exact follow-up receipt because the source diagram explicitly identifies both five- and seven-seat versions. The old brochure's engine-specific elasticity is explicitly excluded from that mapping.
 - Reworked historical closure checks to account for the 11-row Jogger third-row-folding follow-up rather than silently dropping it, and separated current active scopes from historical source portfolios.
 - Canonical repository baseline after these data corrections: 2131 discovered tests and 24787 master rows. Full required CI validation is pending on the current PR head; do not treat partial checks as a pass.
+
+## 2026-12-19 — cennik-only scope restored; Jogger 2026-12-08 promoted
+
+- The next-package pointer is restored to the owner's current cennik-only instruction. The planned Jogger brochure backlog is paused; no brochure or configurator work is in the active package.
+- Updated `data/source_intake/official_cennik_source_priority_20261215.json`: Jogger 2026-12-08 is the current MY26 Polish cennik; Jogger 2026-11-02 is historical for price/commercial selection and remains the retained source for identical pages 2–8.
+- Updated the read-only six-family cennik reconciliation runner and tests to cover the 2026-12-08 Jogger source, all nine pages, 11 reused catalogue prices with 2026-12-08 confirmation, and two new prices (88,950 PLN five-seat; 93,450 PLN seven-seat).
+- The price comparison now checks 75 exact catalogue-price facts across six model families; it must report 75 `already_correct` matches and zero master mutations.
+- Registered the completed Jogger current-cennik reconciliation report in `data/reporting/report_registry.json`.
+- No PDF was re-extracted or rerendered. Jogger pages 2–8 reuse the retained identical-page evidence; pages 1 and 9 are the only new-edition scope.
+- Four Eco-G 120 automatic elasticity fuel slots remain unresolved because the current cennik does not state them and the earlier Eco-G 100/manual values are not transferable.
+- Current canonical baseline remains 2,131 discovered tests and 24,787 master rows until the exact-head CI and generated-baseline checks complete.
+- Next: run focused source preflight/page-evidence checks, repair any actual failures, then complete the six required CI checks on the final PR head. Older cenniks remain historical/non-blocking; no brochure backlog until the owner changes scope.
