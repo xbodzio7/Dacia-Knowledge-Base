@@ -8,6 +8,7 @@ import sys
 import unittest
 from pathlib import Path
 
+from tools.catalog_completion_history import pre_completion_rows
 from tools.configuration_lifecycle import is_available_on_source_date
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,11 +61,13 @@ class DataProductsV170ReleasePreparationTests(unittest.TestCase):
             set(baseline["formats"]),
             {"JSON", "Markdown", "CSV", "HTML", "XLSX"},
         )
-        active = [
-            row
-            for row in rows(MASTER / "configurations.csv")
-            if is_available_on_source_date(row, "2026-07-26")
-        ]
+        active = pre_completion_rows(
+            ROOT,
+            [
+                row for row in rows(MASTER / "configurations.csv")
+                if is_available_on_source_date(row, "2026-07-26")
+            ],
+        )
         self.assertEqual(len(active), 72)
 
     def test_preparation_verification_includes_offline_and_previous_release(self) -> None:
