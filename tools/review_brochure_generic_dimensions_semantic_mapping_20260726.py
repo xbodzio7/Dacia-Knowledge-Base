@@ -250,11 +250,13 @@ def active_configuration_models() -> tuple[dict[str, dict[str, str]], dict[str, 
         row["code"]: row
         for row in rows(MASTER / "configurations.csv")
         if (
-            row.get("status") == "active"
-            and (
+            (
                 row.get("version_code", "").startswith("jogger_")
                 and is_available_on_source_date(row, "2026-07-26")
-                or not row.get("version_code", "").startswith("jogger_")
+            )
+            or (
+                not row.get("version_code", "").startswith("jogger_")
+                and row.get("status") == "active"
             )
         )
     }
