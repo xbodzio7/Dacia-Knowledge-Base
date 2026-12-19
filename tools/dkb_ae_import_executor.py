@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Execute trusted AE import adapters in read-only plan mode and emit a receipt."""
+"""Execute trusted AE import adapters in plan-only or explicitly approved staged mode."""
 from __future__ import annotations
 
 import argparse
@@ -15,7 +15,7 @@ from dkb_ae_import_manifest import validate_manifest
 
 
 class ExecutionError(RuntimeError):
-    """Raised when a trusted import operation cannot be planned safely."""
+    """Raised when a trusted import operation cannot be executed safely."""
 
 
 def sha256(path: Path) -> str:
@@ -24,6 +24,52 @@ def sha256(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _trusted_command(root: Path, operation: dict[str, Any], mode: str) -> list[str]:
+    if operation["importer_type"] != "configuration_values":
+        raise ExecutionError(f"no trusted execution adapter for {operation['importer_type']!r}")
+    command = [
+        sys.executable,
+        str(root / "tools/import_configuration_values.py"),
+        "--spec", str((root / operation["spec_path"]).resolve()),
+        "--repository", str(root),
+    ]
+    if mode in {"apply", "verify"}:
+        command.append(f"--{mode}")
+    return command
+
+
+def _run_operation(root: Path, operation: dict[str, Any], mode: str) -> dict[str, Any]:
+    command = _trusted_command(root, operation, mode)
+    completed = subprocess.run(
+        command,
+        cwd=root,
+        check=False,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    result = {
+        "operation_id": operation["id"],
+        "importer_type": operation["importer_type"],
+        "mode": mode,
+        "command": [
+            "python", "tools/import_configuration_values.py",
+            "--spec", operation["spec_path"], "--repository", ".",
+            *([f"--{mode}"] if mode in {"apply", "verify"} else []),
+        ],
+        "exit_code": completed.returncode,
+        "stdout": completed.stdout,
+        "stderr": completed.stderr,
+    }
+    if completed.returncode != 0:
+        raise ExecutionError(
+            f"operation {operation['id']} {mode} failed with exit code "
+            f"{completed.returncode}: {completed.stderr.strip() or completed.stdout.strip()}"
+        )
+    return result
 
 
 def execute_plan(root: Path, manifest_path: Path) -> dict[str, Any]:
@@ -35,41 +81,7 @@ def execute_plan(root: Path, manifest_path: Path) -> dict[str, Any]:
     if not master.is_file():
         raise ExecutionError("configuration values master CSV is missing")
     master_before = sha256(master)
-    operations: list[dict[str, Any]] = []
-
-    for operation in validated["operations"]:
-        if operation["importer_type"] != "configuration_values":
-            raise ExecutionError(f"no trusted execution adapter for {operation['importer_type']!r}")
-        spec = (root / operation["spec_path"]).resolve()
-        command = [
-            sys.executable,
-            str(root / "tools/import_configuration_values.py"),
-            "--spec", str(spec),
-            "--repository", str(root),
-        ]
-        completed = subprocess.run(
-            command,
-            cwd=root,
-            check=False,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-        )
-        operations.append({
-            "operation_id": operation["id"],
-            "importer_type": operation["importer_type"],
-            "command": ["python", "tools/import_configuration_values.py", "--spec", operation["spec_path"], "--repository", "."],
-            "exit_code": completed.returncode,
-            "stdout": completed.stdout,
-            "stderr": completed.stderr,
-        })
-        if completed.returncode != 0:
-            raise ExecutionError(
-                f"operation {operation['id']} plan failed with exit code {completed.returncode}: "
-                f"{completed.stderr.strip() or completed.stdout.strip()}"
-            )
-
+    operations = [_run_operation(root, operation, "plan") for operation in validated["operations"]]
     master_after = sha256(master)
     if master_after != master_before:
         raise ExecutionError("master data changed during read-only plan execution")
@@ -91,17 +103,101 @@ def execute_plan(root: Path, manifest_path: Path) -> dict[str, Any]:
     }
 
 
+def execute_approved_apply(
+    root: Path,
+    manifest_path: Path,
+    *,
+    approval: str,
+    expected_manifest_sha256: str,
+) -> dict[str, Any]:
+    """Apply only after an exact package/hash-bound explicit confirmation.
+
+    This function is intended exclusively for disposable staging worktrees. A
+    caller must discard the worktree on any failure and publish changes through
+    the separately protected package publisher; this function never pushes.
+    """
+    root = root.resolve()
+    manifest_path = manifest_path.resolve(strict=True)
+    actual_manifest_sha256 = sha256(manifest_path)
+    if actual_manifest_sha256 != expected_manifest_sha256:
+        raise ExecutionError("manifest SHA-256 differs from the explicitly approved digest")
+
+    validated = validate_manifest(root, manifest_path)
+    expected_approval = f"APPLY:{validated['package_id']}:{actual_manifest_sha256}"
+    if approval != expected_approval:
+        raise ExecutionError(
+            "explicit approval must exactly match APPLY:<package_id>:<manifest_sha256>"
+        )
+
+    master = root / "data/master/configuration_attribute_values.csv"
+    if not master.is_file():
+        raise ExecutionError("configuration values master CSV is missing")
+    master_before = sha256(master)
+    applied: list[dict[str, Any]] = []
+    verified: list[dict[str, Any]] = []
+
+    for operation in validated["operations"]:
+        applied.append(_run_operation(root, operation, "apply"))
+    for operation in validated["operations"]:
+        verified.append(_run_operation(root, operation, "verify"))
+
+    master_after = sha256(master)
+    return {
+        "schema_version": 1,
+        "status": "trusted_import_apply_and_verify_passed",
+        "package_id": validated["package_id"],
+        "manifest_path": validated["manifest_path"],
+        "manifest_sha256": actual_manifest_sha256,
+        "operation_count": len(applied),
+        "mode": "approved_staged_apply",
+        "approval": {
+            "confirmation": "package_and_manifest_hash_bound",
+            "value": expected_approval,
+            "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+        },
+        "writes_performed": master_after != master_before,
+        "master_data": {
+            "path": "data/master/configuration_attribute_values.csv",
+            "sha256_before": master_before,
+            "sha256_after": master_after,
+            "changed": master_after != master_before,
+        },
+        "apply_operations": applied,
+        "verify_operations": verified,
+        "publication_performed": False,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--receipt", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--apply-approved", action="store_true")
+    mode.add_argument("--plan-only", action="store_true")
+    parser.add_argument("--approval", default="")
+    parser.add_argument("--expected-manifest-sha256", default="")
     args = parser.parse_args()
     root = args.root.resolve()
     manifest = args.manifest if args.manifest.is_absolute() else root / args.manifest
     receipt = args.receipt.expanduser().resolve()
     try:
-        result = execute_plan(root, manifest)
+        if args.apply_approved:
+            if not args.approval or not args.expected_manifest_sha256:
+                raise ExecutionError(
+                    "--apply-approved requires --approval and --expected-manifest-sha256"
+                )
+            result = execute_approved_apply(
+                root,
+                manifest,
+                approval=args.approval,
+                expected_manifest_sha256=args.expected_manifest_sha256,
+            )
+        else:
+            if args.approval or args.expected_manifest_sha256:
+                raise ExecutionError("approval arguments are valid only with --apply-approved")
+            result = execute_plan(root, manifest)
         receipt.parent.mkdir(parents=True, exist_ok=True)
         receipt.write_text(
             json.dumps(result, ensure_ascii=False, indent=2) + "\n",
@@ -114,7 +210,7 @@ def main() -> int:
         "status": result["status"],
         "package_id": result["package_id"],
         "operation_count": result["operation_count"],
-        "writes_performed": False,
+        "writes_performed": result["writes_performed"],
         "receipt": str(receipt),
     }, ensure_ascii=False, indent=2))
     return 0
