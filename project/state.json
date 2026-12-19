@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-19",
+  "updated_on": "2026-12-20",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2148,
+    "tests": 2154,
     "csv_files": 49,
     "rows": 24819,
     "configuration_values": 9219,
@@ -149,7 +149,26 @@
       "required_action",
       "options_and_consequences",
       "resume_stage"
-    ]
+    ],
+    "trusted_importers": [
+      {
+        "importer_type": "configuration_values",
+        "target": "data/master/configuration_attribute_values.csv"
+      },
+      {
+        "importer_type": "configuration_value_ranges",
+        "target": "data/master/configuration_attribute_value_ranges.csv"
+      },
+      {
+        "importer_type": "configuration_prices",
+        "target": "data/master/configuration_prices.csv"
+      },
+      {
+        "importer_type": "configuration_attribute_availability",
+        "target": "data/master/configuration_attribute_availability.csv"
+      }
+    ],
+    "trusted_importer_scope": "configuration_attribute_availability is restricted to the six current Polish MY26 cennik sources in data/source_intake/official_cennik_source_priority_20261215.json; source registry path/date/SHA, exact page text, active configuration/attribute/status, and source-configuration links are mandatory."
   },
   "review_policy": {
     "review_only_pull_requests": "exception_only",
