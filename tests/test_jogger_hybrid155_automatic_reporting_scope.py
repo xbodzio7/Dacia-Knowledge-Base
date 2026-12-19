@@ -38,7 +38,7 @@ class JoggerHybrid155AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(scope["equipment_attributes"], 60)
         self.assertEqual(scope["sources"], 1)
 
-    def test_completeness_is_gap_free(self) -> None:
+    def test_completeness_exposes_two_unresolved_key_count_gaps(self) -> None:
         self.assertEqual(self.completeness["technical"], {
             "applicable": 366, "coverage_percent": "98.91", "denominator": 368,
             "missing": 2, "not_applicable": 2, "present": 362,
@@ -48,7 +48,17 @@ class JoggerHybrid155AutomaticReportingScopeTests(unittest.TestCase):
             "missing": 0, "not_applicable": 2, "not_available": 27,
             "optional": 24, "recorded": 238, "standard": 185, "unknown": 2,
         })
-        self.assertEqual(self.completeness["gaps"], {"equipment": [], "technical": []})
+        self.assertEqual(self.completeness["gaps"]["equipment"], [])
+        self.assertEqual(
+            {
+                (row["configuration_code"], row["attribute_code"])
+                for row in self.completeness["gaps"]["technical"]
+            },
+            {
+                ("jogger_extreme_5seat_hybrid155_automatic", "key_count"),
+                ("jogger_extreme_7seat_hybrid155_automatic", "key_count"),
+            },
+        )
 
     def test_source_coverage_is_complete(self) -> None:
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
@@ -85,7 +95,7 @@ class JoggerHybrid155AutomaticReportingScopeTests(unittest.TestCase):
                 self.assertIn("maximum_value", item[side])
                 self.assertNotIn("normalized_value", item[side])
 
-    def test_unresolved_third_row_window_evidence_is_explicit(self) -> None:
+    def test_unresolved_key_count_evidence_is_explicit(self) -> None:
         self.assertEqual(self.comparison["evidence_summary"], {
             "total": 2, "ambiguous": 2, "found": 0, "not_stated": 0, "out_of_scope": 0,
         })
