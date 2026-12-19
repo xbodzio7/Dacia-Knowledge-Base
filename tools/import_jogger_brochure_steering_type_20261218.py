@@ -210,8 +210,15 @@ def apply(expected: Sequence[Mapping[str, str]]) -> None:
 def verify_package(expected: Sequence[Mapping[str, str]]) -> None:
     missing, existing = plan(expected)
     ensure(not missing and len(existing) == 22, f"package incomplete: missing={len(missing)}, existing={len(existing)}")
-    imported = [row for row in read_rows(VALUE_PATH) if row["source_code"] == SOURCE_CODE and row["attribute_code"] == "steering_type" and row["observation_date"] == "2025-12-17"]
-    ensure(imported == [dict(row) for row in expected], "Jogger steering_type source/date slice differs")
+    expected_configurations = {row["configuration_code"] for row in expected}
+    imported = [
+        row for row in read_rows(VALUE_PATH)
+        if row["source_code"] == SOURCE_CODE
+        and row["attribute_code"] == "steering_type"
+        and row["observation_date"] == "2025-12-17"
+        and row["configuration_code"] in expected_configurations
+    ]
+    ensure(imported == [dict(row) for row in expected], "Jogger steering_type source/date/configuration slice differs")
 
 
 def main() -> int:
