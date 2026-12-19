@@ -24,6 +24,17 @@ PR #1151 merged to main as `9b6cc370959b767a15c5d1780e73d3e681fe79f7`. Post-merg
 4. Keep the workflow's `contents: read` and `pull-requests: read` permissions unchanged.
 5. Keep the cennik runner read-only: it verifies archived source identities, retained physical-page dispositions, master fingerprints and six model importer contracts. It does not import data or resolve semantic deferrals.
 
+## Follow-up verification — 2026-12-19
+
+PR #1153 merged as d1689fde67e78a4ef19421ff204dab439a377dae after all six required checks passed on exact head 385053055922adad56c262eb6c112e8a291417ba. The AE workflow now writes the executor's single Markdown output to a runner-local file while preserving the job summary, then uploads that exact report as a 90-day Actions artifact. This gives durable retrieval for the retention window without rerunning the audit; it is not yet a permanent repository receipt.
+
+The detailed code review found two existing mechanisms that should be composed, not duplicated:
+
+- tools/package_workflow.py validates version-1 package manifests (branch, exact base SHA, one commit, commit subject and exact changed paths), and tools/package_publish.py validates a quality receipt, stages exactly the manifest paths, commits once and can push only when explicitly requested. These are useful package-publication primitives, but they operate on an already-prepared Git worktree; they do not themselves create an isolated importer staging checkout or verify a source-evidence receipt.
+- The Stepway read-only runner and privileged write-back demonstrate the isolated staging + tar SHA-256 manifest + separate privilege boundary. However, the write-back is not generic: it hard-codes the Stepway artifact name, exact ten-file allowlist, importer commands, PR/run/artifact inputs and post-write checks.
+
+Therefore the next implementation slice must define a package-scoped declarative manifest and a trusted importer registry, then generalize the Stepway staging/receipt/write-back pattern while reusing package_publish.py where its contract fits. Do not execute arbitrary command strings from package JSON, and do not activate any cennik importer with --apply without a new, explicit source-backed import manifest.
+
 ## Target architecture
 
 AE is the control plane and execution supervisor; it should reuse existing DKB importers, validators, report generators and package workflows rather than duplicate them.
@@ -32,11 +43,13 @@ AE is the control plane and execution supervisor; it should reuse existing DKB i
 |---|---|---|
 | Canonical task selection | Read `project/state.json`, validate referenced artifacts and select one declared package | Implemented |
 | Exact package dispatch | Match package ID + kind + lifecycle status to a trusted executor | Implemented for the canonical active cennik read-only task; production verified in run #50517006829 |
-| Deterministic read-only audits | Execute fixed source/master/report validators and publish semantic result | Production verified for current-cennik preflight; durable report artifact/persistence still needed |
+| Deterministic read-only audits | Execute fixed source/master/report validators and publish semantic result | Production verified for current-cennik preflight; 90-day workflow-artifact retention implemented; permanent repository receipt still needed |
 | Declarative import execution | Read a versioned package manifest; validate source SHA, source/page evidence, exact configuration mapping, natural keys and import-spec paths; apply only in disposable staging | Not implemented |
 | Regression and report refresh | Run focused tests, report-impact/freshness, project-state and documentation-baseline generators in staging | Existing tools available; not yet orchestrated generically |
+| Execution report retention | Preserve the exact executor output as a downloadable Actions artifact for audit/recovery | Implemented in PR #1153; 90-day retention, not a permanent repository receipt |
 | Artifact receipt | Produce a manifest with exact file list, SHA-256, source identities, package ID, base SHA and staged result SHA | Not implemented generically |
-| Privileged publisher | Independently validate the immutable artifact and current main SHA, create a package branch, commit only allowlisted paths and open a PR | Existing Stepway-specific runner/write-back pattern found; not yet generalized for arbitrary DKB packages |
+| Package publication primitive | Validate a versioned package manifest, exact paths/base/commit and quality receipt; optionally push a package branch | Existing reusable package_workflow.py + package_publish.py already implement local manifest/receipt/commit/push safeguards |
+| Privileged publisher | Independently validate the immutable artifact and current main SHA, create a package branch, commit only allowlisted paths and open a PR | Existing Stepway-specific write-back still hard-codes importer sequence, artifact name, ten-file allowlist and PR identity inputs; generalization remains outstanding |
 | CI supervisor | Dispatch required checks for exact PR head, classify failures, retry only safe transient failures with bounded attempts | Missing-dispatch controller implemented; recovery classifier/retry not implemented |
 | Merge supervisor | Merge only after all six required checks pass on the exact current head, current base, zero-behind and clean mergeability | Owner policy exists; AE workflow does not yet perform this |
 | Evidence interpretation | Preserve source/page/configuration context and uncertainty; escalate ambiguous mappings | Human/assistant-assisted; no secured model endpoint in Actions |
