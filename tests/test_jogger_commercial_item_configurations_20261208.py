@@ -29,7 +29,9 @@ class JoggerCurrentCennikCommercialMappingTests(unittest.TestCase):
 
         sources = read_csv(ROOT / "data" / "master" / "sources.csv")
         source = next(row for row in sources if row["code"] == SOURCE_CODE)
-        self.assertEqual(source["sha256"], hashlib.sha256(snapshot_path.read_bytes()).hexdigest())
+        pdf_path = ROOT / "PDF" / "Cenniki" / "DACIA JOGGER cennik MY26 20261208.pdf"
+        self.assertTrue(pdf_path.is_file())
+        self.assertEqual(source["sha256"], hashlib.sha256(pdf_path.read_bytes()).hexdigest())
         self.assertEqual(source["file_path"], "project/sources/jogger-my26-20261208-official-pdf-web-snapshot.json")
 
         source_links = read_csv(ROOT / "data" / "master" / "source_configurations.csv")
