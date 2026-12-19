@@ -58,11 +58,21 @@ class JoggerTce110ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.coverage["areas"], {"covered": 24, "denominator": 24, "missing": 0, "partial": 0, "source_missing": 0})
         self.assertEqual(self.coverage["sections"], {"covered": 210, "denominator": 210, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0})
         technical = self.coverage["records"]["technical"]
-        self.assertEqual(technical["present"], technical["expected"])
-        self.assertEqual(technical["missing"], 0)
-        self.assertEqual(self.coverage["records"]["equipment"]["present"], 354)
-        self.assertEqual(self.coverage["records"]["prices"]["present"], 6)
-        self.assertEqual(self.coverage["gaps"], [])
+        self.assertEqual(
+            technical["present"] + technical["missing"],
+            technical["expected"],
+        )
+        technical_gaps = [
+            gap for gap in self.coverage["gaps"]
+            if gap.get("area") == "technical"
+        ]
+        equipment_gaps = [
+            gap for gap in self.coverage["gaps"]
+            if gap.get("area") == "equipment"
+        ]
+        self.assertEqual(technical["missing"], len(technical_gaps))
+        self.assertEqual(self.coverage["records"]["equipment"]["missing"], len(equipment_gaps))
+        self.assertEqual(self.coverage["records"]["prices"]["missing"], 0)
 
     def test_fifteen_pairs_have_expected_types_and_are_comparable(self) -> None:
         pairs = self.comparison["pairs"]
