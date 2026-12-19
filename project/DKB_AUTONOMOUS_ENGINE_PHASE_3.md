@@ -90,3 +90,12 @@ The current cennik package has unresolved semantic/source deferrals. The first e
 ## Current rollout
 
 The active-package routing correction is merged and production-verified (PR #1151; run #50517006829). The existing Stepway runner demonstrates a safe two-stage pattern: read-only PR validation and disposable staging, immutable tar/hash manifest, then a separate privileged write-back that rechecks PR/main/run/artifact identities. Phase 3 should generalize this proven pattern rather than create a parallel publisher. Do not describe AE as fully autonomous until the generic manifest-driven runner, publisher and exact-head supervisor acceptance criteria above have been demonstrated in production.
+
+
+## Trusted importer execution increment — 2026-12-19
+
+PR #1156 merged the strict package-scoped manifest validator (merge commit `b7a28fa5a65bb6d56eecdade94743ddd4edfae89`). The next increment adds `tools/dkb_ae_import_executor.py` and the `ae-import-execute-plan` CLI.
+
+The executor validates the manifest first, then invokes only the fixed trusted `import_configuration_values.py` adapter in its default plan-only mode. It never accepts a command from the manifest and never passes `--apply` or `--verify`. It records complete stdout/stderr, exit code, package and manifest identity, and before/after SHA-256 of the master configuration-values CSV. Any importer failure or master-file mutation fails the execution. Tests cover the fixed non-apply invocation and failure propagation.
+
+This is the first actual trusted importer execution path, but it is intentionally not an import publisher: it does not yet create a disposable Git staging checkout, apply approved changes, create an immutable artifact, or publish a PR. Those remain explicit Phase 3 acceptance criteria. No production data was imported by this increment.
