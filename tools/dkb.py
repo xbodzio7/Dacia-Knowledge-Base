@@ -138,6 +138,11 @@ SCRIPT_COMMANDS = {
         "Run the exact allowlisted read-only executor for the canonical next package.",
         "[--state FILE] [--format json|markdown]",
     ),
+    "ae-import-manifest-validate": (
+        "dkb_ae_import_manifest.py",
+        "Validate a package-scoped declarative AE import manifest without applying imports.",
+        "--manifest FILE [--root DIR]",
+    ),
     "autonomous-engine-plan": (
         "dkb_autonomous_engine_planner.py",
         "Create a read-only next-task plan from canonical project state.",

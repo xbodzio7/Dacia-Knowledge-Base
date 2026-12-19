@@ -1,0 +1,110 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from dkb_ae_import_manifest import ManifestError, validate_manifest
+
+
+class ImportManifestContractTests(unittest.TestCase):
+    def _fixture(self, temporary: str) -> tuple[Path, Path, dict]:
+        root = Path(temporary)
+        package = "sample_import_package"
+        package_root = root / "project" / "packages" / package
+        (package_root / "proposed_import_specs").mkdir(parents=True)
+        (package_root / "evidence").mkdir()
+        (root / "sources").mkdir()
+        source = root / "sources" / "source.pdf"
+        source.write_bytes(b"immutable source bytes")
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        spec_path = package_root / "proposed_import_specs" / "values.json"
+        spec_path.write_text(json.dumps({
+            "version": 1,
+            "kind": "configuration_attribute_values",
+            "id_start": 1,
+            "attribute_code": "sample_attribute",
+            "attribute_contract": {"data_type": "text", "unit": "", "status": "confirmed"},
+            "observation_date": "2026-12-19",
+            "fuel_type_code": "",
+            "source_page": 7,
+            "source_section": "Sample technical table",
+            "notes_template": "Page {page}; section {section}; source: {source_text}",
+            "rows": [
+                {"configuration_code": "CFG_A", "source_code": "SRC_SAMPLE", "value": "A", "source_text": "A"},
+                {"configuration_code": "CFG_B", "source_code": "SRC_SAMPLE", "value": "B", "source_text": "B"},
+            ],
+        }), encoding="utf-8")
+        evidence_path = package_root / "evidence" / "page-review.json"
+        evidence_path.write_text(json.dumps({
+            "source_code": "SRC_SAMPLE",
+            "source_sha256": digest,
+            "pages": [{"page": 7, "disposition": "reviewed"}],
+        }), encoding="utf-8")
+        operation = {
+            "id": "page7_values",
+            "importer_type": "configuration_values",
+            "spec_path": spec_path.relative_to(root).as_posix(),
+            "source_code": "SRC_SAMPLE",
+            "source_path": "sources/source.pdf",
+            "source_sha256": digest,
+            "evidence_receipt": evidence_path.relative_to(root).as_posix(),
+            "page_numbers": [7],
+            "configuration_codes": ["CFG_A", "CFG_B"],
+            "natural_key_fields": ["configuration_code", "attribute_code", "source_code"],
+            "target_tables": ["data/master/configuration_attribute_values.csv"],
+        }
+        manifest = package_root / "import-manifest.json"
+        payload = {"version": 1, "package_id": package, "operations": [operation]}
+        manifest.write_text(json.dumps(payload), encoding="utf-8")
+        return root, manifest, payload
+
+    def test_valid_manifest_is_only_validated_not_applied(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root, manifest, _ = self._fixture(temporary)
+            result = validate_manifest(root, manifest)
+            self.assertEqual(result["status"], "manifest_validated_no_import")
+            self.assertFalse(result["writes_performed"])
+            self.assertEqual(result["operation_count"], 1)
+
+    def test_source_hash_mismatch_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root, manifest, payload = self._fixture(temporary)
+            payload["operations"][0]["source_sha256"] = "0" * 64
+            manifest.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaisesRegex(ManifestError, "SHA-256 mismatch"):
+                validate_manifest(root, manifest)
+
+    def test_unregistered_importer_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root, manifest, payload = self._fixture(temporary)
+            payload["operations"][0]["importer_type"] = "arbitrary_shell"
+            manifest.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaisesRegex(ManifestError, "unregistered importer"):
+                validate_manifest(root, manifest)
+
+    def test_unreviewed_page_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root, manifest, payload = self._fixture(temporary)
+            payload["operations"][0]["page_numbers"] = [8]
+            manifest.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaisesRegex(ManifestError, "reviewed page_numbers"):
+                validate_manifest(root, manifest)
+
+    def test_spec_cannot_escape_package_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root, manifest, payload = self._fixture(temporary)
+            payload["operations"][0]["spec_path"] = "tools/dkb.py"
+            manifest.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaisesRegex(ManifestError, "stay inside its package"):
+                validate_manifest(root, manifest)
+
+
+if __name__ == "__main__":
+    unittest.main()

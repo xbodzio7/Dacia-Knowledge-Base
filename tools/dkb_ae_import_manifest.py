@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Validate a declarative, package-scoped AE import manifest (no writes)."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+PACKAGE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{2,119}$")
+
+# These are semantic importer classes, not executable command strings.
+# A later trusted adapter maps each class to fixed repository code.
+IMPORTER_REGISTRY: dict[str, frozenset[str]] = {
+    "configuration_values": frozenset({"data/master/configuration_attribute_values.csv"}),
+}
+
+SOURCE_ROOTS = ("sources/", "project/sources/", "data/source_intake/")
+
+
+class ManifestError(ValueError):
+    """Raised when an import manifest violates the trusted contract."""
+
+
+def _safe_file(root: Path, relative: str, *, allowed_roots: tuple[str, ...]) -> Path:
+    if not isinstance(relative, str) or not relative or relative.startswith("/") or "\\" in relative:
+        raise ManifestError(f"invalid repository-relative path: {relative!r}")
+    parts = relative.split("/")
+    if any(part in {"", ".", ".."} for part in parts):
+        raise ManifestError(f"path traversal or empty component: {relative!r}")
+    if not any(relative.startswith(prefix) for prefix in allowed_roots):
+        raise ManifestError(f"path is outside approved roots: {relative}")
+    candidate = root.joinpath(*parts)
+    cursor = root
+    for part in parts:
+        cursor = cursor / part
+        if cursor.is_symlink():
+            raise ManifestError(f"symlink paths are not permitted: {relative}")
+    resolved_root = root.resolve()
+    resolved = candidate.resolve(strict=True)
+    if resolved_root not in resolved.parents:
+        raise ManifestError(f"path escapes repository: {relative}")
+    if not resolved.is_file():
+        raise ManifestError(f"path is not a regular file: {relative}")
+    return resolved
+
+
+def validate_manifest(root: Path, manifest_path: Path) -> dict[str, Any]:
+    """Validate identities, evidence, hashes and exact mappings without importing."""
+    root = root.resolve()
+    manifest_path = manifest_path.resolve(strict=True)
+    try:
+        relative_manifest = manifest_path.relative_to(root).as_posix()
+    except ValueError as exc:
+        raise ManifestError("manifest must be inside the repository") from exc
+    payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or set(payload) != {"version", "package_id", "operations"}:
+        raise ManifestError("manifest must contain exactly version, package_id and operations")
+    package_id = payload["package_id"]
+    if payload["version"] != 1 or not isinstance(package_id, str) or not PACKAGE_ID_RE.fullmatch(package_id):
+        raise ManifestError("unsupported version or invalid package_id")
+    package_root = f"project/packages/{package_id}/"
+    if not relative_manifest.startswith(package_root):
+        raise ManifestError("manifest must be stored under its exact package directory")
+    operations = payload["operations"]
+    if not isinstance(operations, list) or not operations:
+        raise ManifestError("operations must be a non-empty list")
+
+    seen_ids: set[str] = set()
+    normalized: list[dict[str, Any]] = []
+    for index, operation in enumerate(operations):
+        required = {
+            "id", "importer_type", "spec_path", "source_code", "source_path",
+            "source_sha256", "evidence_receipt", "page_numbers",
+            "configuration_codes", "natural_key_fields", "target_tables",
+        }
+        if not isinstance(operation, dict) or set(operation) != required:
+            raise ManifestError(f"operation {index} has missing or unknown fields")
+        op_id = operation["id"]
+        if not isinstance(op_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]{1,79}", op_id) or op_id in seen_ids:
+            raise ManifestError(f"operation {index} has invalid or duplicate id")
+        seen_ids.add(op_id)
+        importer_type = operation["importer_type"]
+        if importer_type not in IMPORTER_REGISTRY:
+            raise ManifestError(f"unregistered importer type: {importer_type!r}")
+        if operation["target_tables"] != sorted(IMPORTER_REGISTRY[importer_type]):
+            raise ManifestError(f"operation {op_id}: target_tables do not match trusted importer registry")
+        for field in ("spec_path", "evidence_receipt"):
+            path = operation[field]
+            if not isinstance(path, str) or not path.startswith(package_root):
+                raise ManifestError(f"operation {op_id}: {field} must stay inside its package")
+        spec = _safe_file(root, operation["spec_path"], allowed_roots=(package_root,))
+        if spec.suffix.lower() != ".json":
+            raise ManifestError(f"operation {op_id}: import spec must be JSON")
+        # Reuse the canonical importer parser so a generic JSON document cannot
+        # masquerade as an executable import specification.
+        try:
+            from import_configuration_values import load_spec
+            parsed_spec = load_spec(spec)
+        except (ImportError, ValueError, RuntimeError) as exc:
+            raise ManifestError(f"operation {op_id}: canonical scalar importer rejected spec: {exc}") from exc
+        declared_configurations = operation["configuration_codes"]
+        actual_configurations = sorted({row.configuration_code for row in parsed_spec.rows})
+        if declared_configurations != actual_configurations:
+            raise ManifestError(f"operation {op_id}: configuration_codes do not exactly match canonical spec rows")
+        spec_sources = {row.source_code for row in parsed_spec.rows}
+        if spec_sources != {operation["source_code"]}:
+            raise ManifestError(f"operation {op_id}: spec source_code differs from manifest source")
+        if parsed_spec.source_page not in operation["page_numbers"]:
+            raise ManifestError(f"operation {op_id}: canonical spec source_page is absent from reviewed page_numbers")
+
+        source = _safe_file(root, operation["source_path"], allowed_roots=SOURCE_ROOTS)
+        source_hash = operation["source_sha256"]
+        if not isinstance(source_hash, str) or not SHA256_RE.fullmatch(source_hash):
+            raise ManifestError(f"operation {op_id}: invalid source SHA-256")
+        actual_hash = hashlib.sha256(source.read_bytes()).hexdigest()
+        if actual_hash != source_hash:
+            raise ManifestError(f"operation {op_id}: source SHA-256 mismatch")
+
+        evidence_path = _safe_file(root, operation["evidence_receipt"], allowed_roots=(package_root,))
+        evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+        if not isinstance(evidence, dict) or evidence.get("source_code") != operation["source_code"] or evidence.get("source_sha256") != source_hash:
+            raise ManifestError(f"operation {op_id}: evidence receipt source identity/hash mismatch")
+        pages = operation["page_numbers"]
+        if not isinstance(pages, list) or not pages or any(type(page) is not int or page < 1 for page in pages) or len(set(pages)) != len(pages):
+            raise ManifestError(f"operation {op_id}: page_numbers must be unique positive integers")
+        page_records = evidence.get("pages")
+        if not isinstance(page_records, list):
+            raise ManifestError(f"operation {op_id}: evidence receipt has no page records")
+        reviewed = {
+            record.get("page") for record in page_records
+            if isinstance(record, dict) and record.get("disposition") == "reviewed"
+        }
+        if not set(pages).issubset(reviewed):
+            raise ManifestError(f"operation {op_id}: requested pages lack reviewed evidence")
+        for field in ("configuration_codes", "natural_key_fields"):
+            values = operation[field]
+            if not isinstance(values, list) or not values or any(not isinstance(value, str) or not value.strip() for value in values) or len(set(values)) != len(values):
+                raise ManifestError(f"operation {op_id}: {field} must be unique non-empty strings")
+        if not isinstance(operation["source_code"], str) or not operation["source_code"].strip():
+            raise ManifestError(f"operation {op_id}: source_code is required")
+        normalized.append({**operation, "source_sha256": actual_hash})
+
+    return {
+        "status": "manifest_validated_no_import",
+        "package_id": package_id,
+        "manifest_path": relative_manifest,
+        "operation_count": len(normalized),
+        "operations": normalized,
+        "writes_performed": False,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    args = parser.parse_args()
+    try:
+        result = validate_manifest(args.root, args.manifest if args.manifest.is_absolute() else args.root / args.manifest)
+    except (OSError, json.JSONDecodeError, ManifestError) as exc:
+        print(json.dumps({"status": "invalid_manifest", "error": str(exc)}, indent=2))
+        return 2
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
