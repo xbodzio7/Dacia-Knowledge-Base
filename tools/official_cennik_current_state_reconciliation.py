@@ -314,7 +314,7 @@ def compare_retained_catalogue_prices(root: Path = ROOT) -> dict[str, Any]:
         elif model == "Jogger":
             source_code = report["source_code"]
             document_date = report["effective_from"]
-            prior_source = report["secondary_sources"][0]["source_code"]
+            prior_source = report["catalogue"]["reused_price_master_source_code"]
             prior_rows = [
                 row for row in master_rows
                 if row.get("source_code") == prior_source
