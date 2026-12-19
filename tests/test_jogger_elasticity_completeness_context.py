@@ -67,11 +67,19 @@ class JoggerElasticityCompletenessContextTest(unittest.TestCase):
         with (ROOT / "data/master/configuration_attribute_values.csv").open(
             encoding="utf-8-sig", newline=""
         ) as handle:
-            observations = [
-                row for row in csv.DictReader(handle)
-                if row["attribute_code"] == "elasticity_80_120"
-                and row["configuration_code"] in scope_configurations
-            ]
+            all_rows = list(csv.DictReader(handle))
+        unsupported_later_variants = [
+            row for row in all_rows
+            if row["source_code"] == "src_pl_jogger_brochure_20251217"
+            and row["attribute_code"] == "elasticity_80_120"
+            and row["configuration_code"] in later_configurations
+        ]
+        self.assertEqual(unsupported_later_variants, [])
+        observations = [
+            row for row in all_rows
+            if row["attribute_code"] == "elasticity_80_120"
+            and row["configuration_code"] in scope_configurations
+        ]
 
         self.assertEqual(len(observations), 32)
         observed = {
