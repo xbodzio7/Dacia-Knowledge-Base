@@ -341,8 +341,8 @@
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
-        "git_blob_sha": "7ae7312fa8d77ea1fc3605a63ccc7c33a1b842d7",
-        "sha256": "54e7e954949c7c06d79020e8adbb484588adaaa097e242a047a5e3bb20c4145a"
+        "git_blob_sha": "a151381b9263547fa950a17d83176e6d4f1ae9a8",
+        "sha256": "39f4504f4c888a7e3101700becaaa1dd84119078bb2bd1a29d7e0d920b85fdb8"
       },
       {
         "path": "data/master/configuration_attribute_availability.csv",
