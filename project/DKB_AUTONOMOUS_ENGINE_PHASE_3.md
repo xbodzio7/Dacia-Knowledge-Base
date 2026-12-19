@@ -105,3 +105,29 @@ PR #1156 merged the strict package-scoped manifest validator (merge commit `b7a2
 The executor validates the manifest first, then invokes only the fixed trusted `import_configuration_values.py` adapter in its default plan-only mode. It never accepts a command from the manifest and never passes `--apply` or `--verify`. It records complete stdout/stderr, exit code, package and manifest identity, and before/after SHA-256 of the master configuration-values CSV. Any importer failure or master-file mutation fails the execution. Tests cover the fixed non-apply invocation and failure propagation.
 
 This is the first actual trusted importer execution path, but it is intentionally not an import publisher: it does not yet create a disposable Git staging checkout, apply approved changes, create an immutable artifact, or publish a PR. Those remain explicit Phase 3 acceptance criteria. No production data was imported by this increment.
+
+## Approved staged apply adapter (2026-12-19)
+
+The trusted importer executor now has a separate `--apply-approved` mode. It is
+not the default: invocations without that flag remain read-only plan executions.
+The apply mode requires both an expected manifest SHA-256 and an exact
+package-bound confirmation value:
+
+`APPLY:<package_id>:<manifest_sha256>`
+
+Before any importer is called, the executor hashes the manifest, compares it
+with the explicitly supplied digest, validates the manifest and checks the
+confirmation value. It then invokes only the fixed registered
+`configuration_values` adapter with `--apply`, followed by a separate
+`--verify` pass for every operation. The receipt records the manifest digest,
+approval confirmation, master-data hashes, complete importer outputs and
+confirms that publication was not performed.
+
+This is an execution primitive, not yet an end-to-end privileged workflow.
+It must run only in a disposable staging worktree. A failed operation can leave
+that temporary worktree partially changed; the caller must discard it rather
+than publish it. The next increment must provide a main-trusted,
+approval-gated workflow that creates staging from trusted main code, runs the
+approved package there, and hands the resulting immutable artifact to the
+existing package publication safeguards. No package has been applied by this
+change, and no master CSV in main was modified.
