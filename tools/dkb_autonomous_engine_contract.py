@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 from dkb_autonomous_engine_planner import build_plan, planner_exit_code
-from dkb_autonomous_engine_executor import EXECUTOR_REGISTRY, execution_spec, preflight_spec
+from dkb_autonomous_engine_executor import EXECUTOR_REGISTRY, _markdown, execution_spec, preflight_spec
 from official_cennik_current_source_preflight import validate as validate_cennik_preflight
 from official_cennik_current_master_contract_audit import AUDIT_COMMANDS
 
@@ -140,6 +140,19 @@ def _check_executor_contract() -> None:
             "kind": "current_cennik_reconciliation",
         },
     }) is None
+
+
+def _check_executor_report_completeness() -> None:
+    payload = "x" * 5000 + "END-OF-FULL-REPORT"
+    rendered = _markdown({
+        "package_id": "report-contract",
+        "executor": "report-test",
+        "status": "success",
+        "exit_code": 0,
+        "stdout": payload,
+    })
+    assert payload in rendered
+    assert "END-OF-FULL-REPORT" in rendered
 
 
 def _check_cennik_master_audit_contract() -> None:
@@ -362,6 +375,7 @@ def check() -> None:
         raise SystemExit("DKB Autonomous Engine contract failed: " + "; ".join(details))
     _check_planner_contract()
     _check_executor_contract()
+    _check_executor_report_completeness()
     _check_cennik_preflight_contract()
     _check_cennik_master_audit_contract()
     _check_ci_efficiency_contract()
