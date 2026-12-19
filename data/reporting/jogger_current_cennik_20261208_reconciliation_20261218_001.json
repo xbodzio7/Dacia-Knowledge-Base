@@ -203,9 +203,10 @@
   "residuals": [
     "Metallic paint price pair 2,800/3,000 PLN is not mapped to exact named colours/configurations in the source; no speculative colour-price mapping is imported.",
     "Pages 7–8 contain accessory catalogue and winter-wheel offers; these remain outside factory configuration availability and are deferred to an accessory-level data contract.",
-    "TCe 110, Journey and Essential seven-seat configurations remain historical and are excluded from current Polish catalogue completeness."
+    "TCe 110, Journey and Essential seven-seat configurations remain historical and are excluded from current Polish catalogue completeness.",
+    "Four Eco-G 120 automatic elasticity_80_120 fuel slots (LPG and petrol for 5- and 7-seat Expression) remain unresolved: the 2026-12-08 cennik does not state these values, and the 2025 Eco-G 100/manual brochure values are not transferable across powertrain/transmission variants."
   ],
-  "next_action": "Continue candidate-level reconciliation for the remaining 134 brochure candidate fragments on pages 14–17, reusing all current and historical findings; do not repeat already imported attributes or re-extract existing PDF pages.",
+  "next_action": "Continue the owner-directed current-cennik reconciliation across the six model families. Reuse all retained source reviews and import specifications; import only exact current-cennik facts. Keep the four Eco-G 120 automatic elasticity slots and other named semantic/source conflicts unresolved. Do not process brochure or configurator candidates while the cennik-only scope remains active.",
   "completed_current_configuration_coverage": {
     "configurations": [
       "jogger_expression_5seat_ecog120_automatic",
@@ -213,13 +214,13 @@
     ],
     "technical_slots_per_configuration": 57,
     "technical_slots_total": 114,
-    "technical_present": 113,
+    "technical_present": 109,
     "technical_not_applicable": 1,
     "equipment_attributes_per_configuration": 60,
     "equipment_slots_total": 120,
     "equipment_present": 119,
     "equipment_not_applicable": 1,
-    "missing": 0,
+    "missing": 4,
     "completeness_spec": "data/reporting/jogger_expression_ecog120_automatic_completeness.json",
     "test": "tests/test_jogger_expression_ecog120_automatic_reporting_scope.py",
     "source_code": "src_pl_jogger_price_my26_20261208",
@@ -227,6 +228,33 @@
       "automatic_climate_control: optional -> standard on both Expression Eco-G 120 automatic configurations",
       "electronic_parking_brake: optional -> standard on both Expression Eco-G 120 automatic configurations",
       "keyless_entry: optional -> standard on both Expression Eco-G 120 automatic configurations"
+    ],
+    "technical_applicable": 113,
+    "technical_coverage_percent": "96.46",
+    "technical_missing": 4,
+    "equipment_applicable": 119,
+    "equipment_missing": 0,
+    "unresolved_technical_slots": [
+      {
+        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
+        "fuel_type_code": "lpg",
+        "attribute_code": "elasticity_80_120"
+      },
+      {
+        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
+        "fuel_type_code": "petrol",
+        "attribute_code": "elasticity_80_120"
+      },
+      {
+        "configuration_code": "jogger_expression_7seat_ecog120_automatic",
+        "fuel_type_code": "lpg",
+        "attribute_code": "elasticity_80_120"
+      },
+      {
+        "configuration_code": "jogger_expression_7seat_ecog120_automatic",
+        "fuel_type_code": "petrol",
+        "attribute_code": "elasticity_80_120"
+      }
     ]
   },
   "source_type": "configuration_pdf",
