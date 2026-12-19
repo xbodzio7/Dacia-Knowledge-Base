@@ -529,6 +529,8 @@ def collect(
             "sandero_hybrid155_automatic_completeness.json",
         }:
             continue
+        if not scoped_configuration_refs(payload):
+            continue
         scope_files.append(path)
 
     # Scope the active-configuration count to the configurations covered by
