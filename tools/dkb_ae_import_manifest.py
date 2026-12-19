@@ -16,7 +16,6 @@ PACKAGE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{2,119}$")
 # A later trusted adapter maps each class to fixed repository code.
 IMPORTER_REGISTRY: dict[str, frozenset[str]] = {
     "configuration_values": frozenset({"data/master/configuration_attribute_values.csv"}),
-    "availability": frozenset({"data/master/configuration_attribute_availability.csv"}),
 }
 
 SOURCE_ROOTS = ("sources/", "project/sources/", "data/source_intake/")
@@ -96,7 +95,21 @@ def validate_manifest(root: Path, manifest_path: Path) -> dict[str, Any]:
         spec = _safe_file(root, operation["spec_path"], allowed_roots=(package_root,))
         if spec.suffix.lower() != ".json":
             raise ManifestError(f"operation {op_id}: import spec must be JSON")
-        json.loads(spec.read_text(encoding="utf-8"))
+        # Reuse the canonical importer parser so a generic JSON document cannot
+        # masquerade as an executable import specification.
+        try:
+            from import_configuration_values import load_spec
+            parsed_spec = load_spec(spec)
+        except (ImportError, ValueError, RuntimeError) as exc:
+            raise ManifestError(f"operation {op_id}: canonical scalar importer rejected spec: {exc}") from exc
+        declared_configurations = operation["configuration_codes"]
+        actual_configurations = sorted({row.configuration_code for row in parsed_spec.rows})
+        if declared_configurations != actual_configurations:
+            raise ManifestError(f"operation {op_id}: configuration_codes do not exactly match canonical spec rows")
+        if parsed_spec.source_code not in {operation["source_code"], ""}:
+            raise ManifestError(f"operation {op_id}: spec source_code differs from manifest source")
+        if parsed_spec.source_page not in operation["page_numbers"]:
+            raise ManifestError(f"operation {op_id}: canonical spec source_page is absent from reviewed page_numbers")
 
         source = _safe_file(root, operation["source_path"], allowed_roots=SOURCE_ROOTS)
         source_hash = operation["source_sha256"]
