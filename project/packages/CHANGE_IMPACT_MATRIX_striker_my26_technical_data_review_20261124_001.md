@@ -15,7 +15,8 @@
 | Entity type | Exact IDs | Added | Changed | Removed | Evidence / reason |
 |---|---|---:|---:|---:|---|
 | Scalar configuration observations | 45 scalar import specifications / 453 observations | 30 | 0 | 0 | Three declarative specs add 8 standing-kilometre, 11 minimum running-order mass and 11 maximum folded-seat cargo-volume observations; 423 earlier observations retained |
-| Canonical attributes | IDs 428–429 | 2 | 0 | 0 | Distinct minimum running-order mass and maximum folded-seat cargo-volume semantics; no kerb-weight or VDA conflation |\n| Bounded configuration ranges | CO2, combined consumption, maximum-power RPM | 21 | 0 | 0 | 3 range specifications; existing printed intervals remain ranges |
+| Canonical attributes | IDs 428–429 | 2 | 0 | 0 | Distinct minimum running-order mass and maximum folded-seat cargo-volume semantics; no kerb-weight or VDA conflation |
+| Bounded configuration ranges | CO2, combined consumption, maximum-power RPM | 21 | 0 | 0 | 3 range specifications; existing printed intervals remain ranges |
 | Configurations / versions / sources | Existing 11 Striker configurations and registered cennik | 0 | 0 | 0 | Exact source links reused |
 | Commercial items / packages / availability | Existing page-5 commercial matrix | 0 | 0 | 0 | No commercial or availability records changed |
 | Reports / completeness scopes | Striker technical review and completeness JSON | 0 | 2 | 0 | Review and completeness scope updated; three previously deferred exact facts are now covered and their findings resolved |
