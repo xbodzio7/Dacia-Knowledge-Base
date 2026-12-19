@@ -37,7 +37,7 @@ jobs:
             const number = Number(process.env.PR_NUMBER);
             const manifest = process.env.MANIFEST_PATH || "";
             if (!Number.isSafeInteger(number) || number < 1 ||
-                !/^project\\/packages\\/[a-z0-9][a-z0-9_-]{2,119}\\/[^\\s]+\\.json$/.test(manifest) ||
+                !/^project\/packages\/[a-z0-9][a-z0-9_-]{2,119}\/[^\s]+\.json$/.test(manifest) ||
                 manifest.includes("..") || manifest.includes("\\\\") ) {
               throw new Error("Invalid PR number or package-scoped manifest path.");
             }
@@ -73,6 +73,7 @@ jobs:
         id: plan
         shell: bash
         env:
+          PR_NUMBER: ${{ steps.verify.outputs.pr_number }}
           EXPECTED_HEAD_SHA: ${{ steps.verify.outputs.head_sha }}
           EXPECTED_BASE_SHA: ${{ steps.verify.outputs.base_sha }}
           MANIFEST_PATH: ${{ steps.verify.outputs.manifest_path }}
@@ -117,12 +118,6 @@ jobs:
           }
           provenance_path.write_text(json.dumps(provenance, indent=2) + "\\n", encoding="utf-8")
           PY
-        env:
-          PR_NUMBER: ${{ steps.verify.outputs.pr_number }}
-          EXPECTED_HEAD_SHA: ${{ steps.verify.outputs.head_sha }}
-          EXPECTED_BASE_SHA: ${{ steps.verify.outputs.base_sha }}
-          MANIFEST_PATH: ${{ steps.verify.outputs.manifest_path }}
-
       - name: Upload immutable plan and provenance receipts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
