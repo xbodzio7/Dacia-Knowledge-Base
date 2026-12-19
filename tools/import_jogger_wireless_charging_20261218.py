@@ -6,6 +6,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
+from tools.configuration_lifecycle import is_available_on_source_date
+
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
 SOURCE_CODE = "src_pl_jogger_brochure_20251217"
@@ -81,7 +83,10 @@ def verify_references(spec: Mapping[str, Any]) -> None:
     links = {(r.get("source_code",""),r.get("configuration_code",""),r.get("relationship","")) for r in read_rows(MASTER / "source_configurations.csv")}
     for item in spec["configurations"]:
         code=item["code"]
-        ensure(code in configurations and configurations[code].get("status")=="active", f"active configuration missing: {code}")
+        ensure(
+            code in configurations and is_available_on_source_date(configurations[code], "2025-12-17"),
+            f"configuration was not available on the brochure date: {code}",
+        )
         ensure((SOURCE_CODE,code,"brochure_technical_data_for") in links, f"source relationship missing: {code}")
     active_statuses={r["code"] for r in read_rows(MASTER / "enums" / "equipment_availability_statuses.csv") if r.get("status")=="active"}
     ensure({"standard","unknown"} <= active_statuses, "standard/unknown statuses are not active")
