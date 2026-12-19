@@ -92,6 +92,12 @@ The current cennik package has unresolved semantic/source deferrals. The first e
 The active-package routing correction is merged and production-verified (PR #1151; run #50517006829). The existing Stepway runner demonstrates a safe two-stage pattern: read-only PR validation and disposable staging, immutable tar/hash manifest, then a separate privileged write-back that rechecks PR/main/run/artifact identities. Phase 3 should generalize this proven pattern rather than create a parallel publisher. Do not describe AE as fully autonomous until the generic manifest-driven runner, publisher and exact-head supervisor acceptance criteria above have been demonstrated in production.
 
 
+## Disposable manifest staging increment — 2026-12-19
+
+The new `.github/workflows/dkb-ae-manifest-staging.yml` workflow adds a generic, manually dispatched, read-only staging boundary. It accepts an open same-repository PR number and a package-scoped manifest path, requires the PR to target the exact current main SHA, checks out the immutable PR head without write credentials, copies it into runner-temporary staging, and invokes only the trusted plan-mode executor. It then emits a JSON execution receipt plus provenance containing PR/head/base identities, manifest SHA-256, receipt SHA-256, package ID and operation count. The two receipts are uploaded as a 90-day artifact.
+
+This workflow deliberately does not apply data, mutate the PR branch, create a commit, or publish a PR. It is the generic staging/provenance foundation; approval-gated apply and privileged artifact write-back remain separate increments. The manifest must already exist in the PR and pass the strict source/evidence validator.
+
 ## Trusted importer execution increment — 2026-12-19
 
 PR #1156 merged the strict package-scoped manifest validator (merge commit `b7a28fa5a65bb6d56eecdade94743ddd4edfae89`). The next increment adds `tools/dkb_ae_import_executor.py` and the `ae-import-execute-plan` CLI.
