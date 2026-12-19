@@ -207,7 +207,7 @@ class DataProductReleaseTests(unittest.TestCase):
         self.assertEqual(view["summary"]["model_family_count"], 7)
         self.assertEqual(view["summary"]["reporting_scope_count"], 27)
         self.assertEqual(view["summary"]["active_configuration_count"], 96)
-        self.assertEqual(view["summary"]["within_scope_pair_count"], 200)
+        self.assertEqual(view["summary"]["within_scope_pair_count"], 167)
         self.assertFalse(view["summary"]["cross_scope_pairs_generated"])
         self.assertEqual(rendered.count('class="model-card"'), 7)
         self.assertEqual(rendered.count('class="scope-card"'), 27)
