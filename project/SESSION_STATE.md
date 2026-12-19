@@ -834,3 +834,6 @@ The current PR head still requires a fresh complete six-check validation after a
 - Four Eco-G 120 automatic elasticity fuel slots remain unresolved because the current cennik does not state them and the earlier Eco-G 100/manual values are not transferable.
 - Current canonical baseline remains 2,131 discovered tests and 24,787 master rows until the exact-head CI and generated-baseline checks complete.
 - Next: run focused source preflight/page-evidence checks, repair any actual failures, then complete the six required CI checks on the final PR head. Older cenniks remain historical/non-blocking; no brochure backlog until the owner changes scope.
+
+- A fresh official Duster product-page check found that its live “Pobierz cennik” button still points to a 2026-07-03 PDF. This is older than the archived/hash-verified 2026-11-02 Duster cennik, so the current source was not downgraded. The stale link and its date comparison are now recorded and regression-tested.
+- Corrected the Jogger 2026-12-08 reconciliation report: the two new automatic configurations have 109/113 applicable technical slots (96.46%), four explicit unresolved elasticity slots, and 119/119 applicable equipment slots. The report no longer claims zero missing technical slots or points back to brochure processing.
