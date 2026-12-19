@@ -1,3 +1,6 @@
+## 2026-12-19
+- Added explicit package-and-manifest-hash-bound staged apply mode to the AE trusted importer executor, with fixed allowlisted apply/verify commands and regression tests. Canonical automated test baseline: 2,141.
+
 ## 2026-12-18 — Jogger current MY26 cennik and brochure bulk completion
 
 - Registered the archived official Jogger MY26 cennik effective 2026-12-08 (raw PDF SHA-256 verified); only pages 1 and 9 differ from the 2026-11-02 edition, so pages 2–8 were reused without rerendering.
