@@ -1,6 +1,6 @@
 # DKB Autonomous Engine — Phase 3: Controlled package execution
 
-**Status:** in progress  
+**Status:** in progress — active-package routing and production preflight verified; controlled import/publish still outstanding  
 **Owner objective:** make AE perform bounded DKB work end-to-end where deterministic repository automation is sufficient, while retaining source/evidence safeguards and the existing six-check merge policy.
 
 ## Production defect found — 2026-12-19
@@ -14,7 +14,7 @@ After PR #1150 merged as `e1bfbbe20db7eb680e5ea23bd894aa23a97fecfc`, post-merge 
 
 The executor still returned `skipped_no_allowlisted_executor`. The registry gate was stale in two ways: it accepted only the obsolete package kind `source_cennik_reconciliation`, and the preflight function accepted only `queued_for_activation`, not the active plan status. The job was green despite doing no package work.
 
-The current branch corrects both conditions and adds regression assertions for the exact active canonical package, queued packages, unknown IDs, wrong kinds and blocked plans.
+PR #1151 merged to main as `9b6cc370959b767a15c5d1780e73d3e681fe79f7`. Post-merge run #50517006829 completed successfully. Its logs confirm `ready_for_maintainer`, the exact canonical package ID, executor `official-cennik-current-state-reconciliation`, result `preflight_success`, exit code 0, and a real invocation of `official_cennik_current_state_reconciliation.py --json`. The report verified six current source identities, all retained physical-page evidence, current master fingerprints and six importer contracts with no errors. It explicitly states that this is a partial price-only comparison and does not resolve semantic deferrals. No PDF pages were re-extracted or rendered, and no master data was imported.
 
 ## Implemented in this increment
 
@@ -31,12 +31,12 @@ AE is the control plane and execution supervisor; it should reuse existing DKB i
 | Capability | Required behavior | State |
 |---|---|---|
 | Canonical task selection | Read `project/state.json`, validate referenced artifacts and select one declared package | Implemented |
-| Exact package dispatch | Match package ID + kind + lifecycle status to a trusted executor | First active-package correction in progress |
-| Deterministic read-only audits | Execute fixed source/master/report validators and publish semantic result | First PDF ledger and current-cennik audit registered |
+| Exact package dispatch | Match package ID + kind + lifecycle status to a trusted executor | Implemented for the canonical active cennik read-only task; production verified in run #50517006829 |
+| Deterministic read-only audits | Execute fixed source/master/report validators and publish semantic result | Production verified for current-cennik preflight; durable report artifact/persistence still needed |
 | Declarative import execution | Read a versioned package manifest; validate source SHA, source/page evidence, exact configuration mapping, natural keys and import-spec paths; apply only in disposable staging | Not implemented |
 | Regression and report refresh | Run focused tests, report-impact/freshness, project-state and documentation-baseline generators in staging | Existing tools available; not yet orchestrated generically |
 | Artifact receipt | Produce a manifest with exact file list, SHA-256, source identities, package ID, base SHA and staged result SHA | Not implemented generically |
-| Privileged publisher | Independently validate the immutable artifact and current main SHA, create a package branch, commit only allowlisted paths and open a PR | Existing Stepway-specific pattern only |
+| Privileged publisher | Independently validate the immutable artifact and current main SHA, create a package branch, commit only allowlisted paths and open a PR | Existing Stepway-specific runner/write-back pattern found; not yet generalized for arbitrary DKB packages |
 | CI supervisor | Dispatch required checks for exact PR head, classify failures, retry only safe transient failures with bounded attempts | Missing-dispatch controller implemented; recovery classifier/retry not implemented |
 | Merge supervisor | Merge only after all six required checks pass on the exact current head, current base, zero-behind and clean mergeability | Owner policy exists; AE workflow does not yet perform this |
 | Evidence interpretation | Preserve source/page/configuration context and uncertainty; escalate ambiguous mappings | Human/assistant-assisted; no secured model endpoint in Actions |
@@ -76,4 +76,4 @@ The current cennik package has unresolved semantic/source deferrals. The first e
 
 ## Current rollout
 
-The active-package routing correction is proposed in PR `ae/phase-3-controlled-execution-20261219`. Do not describe AE as fully autonomous until the staging runner, publisher and exact-head supervisor acceptance criteria above have been demonstrated in production.
+The active-package routing correction is merged and production-verified (PR #1151; run #50517006829). The existing Stepway runner demonstrates a safe two-stage pattern: read-only PR validation and disposable staging, immutable tar/hash manifest, then a separate privileged write-back that rechecks PR/main/run/artifact identities. Phase 3 should generalize this proven pattern rather than create a parallel publisher. Do not describe AE as fully autonomous until the generic manifest-driven runner, publisher and exact-head supervisor acceptance criteria above have been demonstrated in production.
