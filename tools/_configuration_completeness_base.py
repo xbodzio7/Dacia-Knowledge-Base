@@ -356,6 +356,18 @@ def collect_report(
         }
         for configuration in active_configurations
     }
+    # The completeness contract is source-scoped. Historical observations
+    # from unrelated registered sources must not be treated as unexpected
+    # additions to the selected source's technical schema.
+    scope_sources_by_configuration: dict[str, set[str]] = {
+        configuration: {source}
+        for configuration, source in configuration_sources.items()
+    }
+    for _, _, source_code in slots:
+        if source_code:
+            for configuration in active_configurations:
+                if source_code in registered_sources[configuration]:
+                    scope_sources_by_configuration[configuration].add(source_code)
     aliases, alias_errors = load_attribute_aliases(repository)
     if alias_errors:
         raise CompletenessError(
@@ -363,8 +375,12 @@ def collect_report(
         )
     extra_slots = sorted(
         (configuration, attribute, fuel)
-        for configuration, attribute, fuel, *_ in current_values
-        if (attribute, fuel) not in allowed_slots_by_configuration[configuration]
+        for current_key, current_row in current_values.items()
+        for configuration, attribute, fuel in [
+            (current_key[0], current_key[1], current_key[2])
+        ]
+        if current_row.get('source_code', '') in scope_sources_by_configuration[configuration]
+        and (attribute, fuel) not in allowed_slots_by_configuration[configuration]
         and not (
             attribute in aliases
             and (aliases[attribute], fuel)
