@@ -44,10 +44,12 @@ class JoggerElasticityCompletenessContextTest(unittest.TestCase):
 
     def test_all_32_jogger_observations_match_a_declared_slot(self) -> None:
         declared: set[tuple[str, str, str, str]] = set()
-        configuration_rows = {
-            row["code"]: row
-            for row in rows(MASTER / "configurations.csv")
-        }
+        with (ROOT / "data/master/configurations.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as handle:
+            configuration_rows = {
+                row["code"]: row for row in csv.DictReader(handle)
+            }
         scope_configurations: set[str] = set()
         for relative in SCOPE_PATHS:
             payload = json.loads((ROOT / relative).read_text(encoding="utf-8"))
