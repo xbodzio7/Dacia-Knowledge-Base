@@ -40,8 +40,6 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
                 list(range(1, expected + 1)),
                 code,
             )
-
-    def test_current_source_manifest_and_archived_page_evidence_are_valid(self) -> None:
         preflight = validate_source_preflight(ROOT)
         self.assertEqual(preflight["status"], "pass", preflight["errors"])
         self.assertEqual(preflight["current_source_count"], 6)
