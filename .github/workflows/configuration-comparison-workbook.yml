@@ -55,7 +55,7 @@ jobs:
           --configuration-code sandero_stepway_iii_expression_ecog120_automatic
           --configuration-code sandero_stepway_iii_extreme_ecog120_automatic
           --configuration-code jogger_extreme_5seat_ecog120_automatic
-          --configuration-code jogger_journey_5seat_ecog120_automatic
+          --configuration-code jogger_extreme_7seat_ecog120_automatic
           --configuration-code duster_iii_expression_ecog100_4x2_manual
           --output-directory "${BUNDLE_DIR}"
       - name: Record workbook SHA-256
