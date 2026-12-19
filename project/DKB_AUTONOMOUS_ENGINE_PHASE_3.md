@@ -222,6 +222,6 @@ The AE source-backed manifest now supports `configuration_attribute_availability
 - The importer verifies that each source belongs to the six-entry `current_sources` list in `data/source_intake/official_cennik_source_priority_20261215.json`, and that its registry date, path and SHA-256 match. Historical cenniks, brochures, configurator snapshots and standalone configuration PDFs are rejected.
 - Exact source-page text, active configuration/attribute/status, source-to-configuration relationship, duplicate/natural-key conflict and append-only ID checks are mandatory. Plan is read-only; apply appends atomically; verify is idempotent.
 - Approved-import artifact and protected write-back now include the availability CSV as a sixth exact artifact member, with provenance SHA-256 validation and a fixed master-table install path. No direct write to `main` is introduced.
-- Six regression tests were added across importer, manifest and executor. Canonical automated test baseline: 2,154.
+- Seven regression tests were added across importer, manifest and executor, including approved canonical cennik archive paths. Canonical automated test baseline: 2,155.
 
 This expands the trusted adapter set but does not prove a production import. No real current-cennik availability manifest has yet been applied end-to-end. Use only a genuinely missing, exact current-source observation; do not duplicate the 11,387 existing availability rows.
