@@ -138,8 +138,18 @@ def _verify_source_evidence(repository: Path, spec: AvailabilitySpec) -> None:
         source = sources_by_code.get(row.source_code)
         _require(source is not None, f"unknown source {row.source_code!r}")
         _require(source.get("market") == "PL", "availability importer accepts Polish cennik sources only")
-        _require(source.get("source_type") in {"price_list", "catalogue_price_list"},
-                 "availability importer accepts current cennik source types only")
+        _require(source.get("source_type") == "configuration_pdf",
+                 "availability importer accepts registered configuration_pdf cennik sources only")
+        current = current_sources.get(row.source_code)
+        _require(current is not None, f"source {row.source_code} is not in the current cennik priority registry")
+        _require(source.get("document_date") == current.get("document_date"),
+                 f"source date differs from current cennik priority registry: {row.source_code}")
+        _require(source.get("file_path") == current.get("repository_path"),
+                 f"source path differs from current cennik priority registry: {row.source_code}")
+        _require(source.get("sha256") == current.get("sha256"),
+                 f"source SHA-256 differs from current cennik priority registry: {row.source_code}")
+        _require(source.get("market") == current.get("market", "PL") == "PL",
+                 f"source market differs from current cennik priority registry: {row.source_code}")
         _require(source.get("status") == "active", "registered cennik source is not active")
         source_path = _registered_source_path(repository, source)
         expected_hash = source.get("sha256", "")
