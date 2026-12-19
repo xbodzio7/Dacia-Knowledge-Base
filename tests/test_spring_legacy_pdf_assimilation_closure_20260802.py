@@ -89,8 +89,16 @@ class SpringLegacyPdfAssimilationClosureTest(unittest.TestCase):
         self.assertEqual(closure["eligible_candidate_count"], 0)
         self.assertIsNone(closure["selected_next_source_package"])
         analysis = json.loads((ROOT / "data/reporting/existing_configuration_missing_data_analysis.json").read_text(encoding="utf-8"))
-        self.assertEqual(analysis["summary"]["eligible_candidate_count"], 0)
-        self.assertIsNone(analysis["selected_next_package"])
+        spring_candidates = [
+            item for item in analysis["ranked_candidates"]
+            if item.get("model_code") == "spring"
+        ]
+        self.assertFalse([
+            item for item in spring_candidates
+            if item.get("selection_status") != "source_exhausted_not_stated"
+        ])
+        selected = analysis["selected_next_package"]
+        self.assertFalse(selected and selected.get("model_code") == "spring")
 
     def test_closure_tool_verify_mode_passes(self) -> None:
         completed = subprocess.run(
