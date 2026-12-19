@@ -60,23 +60,33 @@ class JoggerHybrid155AutomaticReportingScopeTests(unittest.TestCase):
             },
         )
 
-    def test_source_coverage_reconciles_expected_technical_gaps(self) -> None:
+    def test_source_coverage_exposes_the_two_unresolved_key_count_slots(self) -> None:
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
         areas = self.coverage["areas"]
-        self.assertEqual(areas["covered"] + areas["partial"], areas["denominator"])
-        self.assertEqual(areas["missing"], 0)
+        self.assertEqual(
+            areas["covered"] + areas["partial"] + areas["missing"] + areas["source_missing"],
+            areas["denominator"],
+        )
         self.assertEqual(areas["source_missing"], 0)
         sections = self.coverage["sections"]
-        self.assertEqual(sections["covered"] + sections["partial"], sections["denominator"])
-        self.assertEqual(sections["missing"], 0)
-        self.assertEqual(sections["not_applicable"], 0)
+        self.assertEqual(
+            sections["covered"] + sections["partial"] + sections["missing"]
+            + sections["not_applicable"] + sections["source_missing"],
+            sections["denominator"],
+        )
         self.assertEqual(sections["source_missing"], 0)
         for area in ("technical", "equipment", "prices"):
             records = self.coverage["records"][area]
             self.assertEqual(records["present"] + records["missing"], records["expected"])
-            expected_missing = len(self.completeness["gaps"]["technical"]) if area == "technical" else 0
-            self.assertEqual(records["missing"], expected_missing)
-        self.assertEqual(self.coverage["gaps"], [])
+            self.assertEqual(records["missing"], 2 if area == "technical" else 0)
+        self.assertEqual(
+            {(gap["configuration_code"], gap["attribute_code"]) for gap in self.coverage["gaps"]},
+            {
+                ("jogger_extreme_5seat_hybrid155_automatic", "key_count"),
+                ("jogger_extreme_7seat_hybrid155_automatic", "key_count"),
+            },
+        )
+        self.assertTrue(all(gap["area"] == "technical" and gap["state"] == "record_missing" for gap in self.coverage["gaps"]))
 
     def test_six_pairs_have_expected_types(self) -> None:
         pairs = self.comparison["pairs"]
