@@ -10,6 +10,8 @@
 
 # Changelog
 
+- Added a trusted DKB AE catalogue-price importer for exact Polish PLN cennik facts, including manifest validation, fixed plan/apply/verify execution, source-page and SHA-256 checks, and protected artifact write-back. Five focused tests added; canonical test baseline: 2,148.
+
 ## 2026-12-19 — current cennik source and regression coverage update
 
 - Promoted the archived Jogger MY26 cennik effective 2026-12-08 to the current temporal source; the 2026-11-02 edition is retained as historical evidence for text-identical pages 2–8.
@@ -416,7 +418,7 @@ All notable changes to this project will be documented in this file.
 * Cross-file validation now covers 34 declared relationships.
 * Lifecycle and catalogue status validation now covers 19 declared rules.
 <!-- dkb:documentation-baseline:changelog:start -->
-* The automated test suite now contains 2146 tests.
+* The automated test suite now contains 2148 tests.
 * The verified master-data baseline now contains 49 CSV files and 24819 rows.
 * SQLite verification now covers 49 tables and 24819 rows.
 * Configuration attribute values now contain 9219 dated records.
