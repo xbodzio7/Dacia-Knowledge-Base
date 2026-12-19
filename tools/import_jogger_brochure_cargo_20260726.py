@@ -12,6 +12,8 @@ import tempfile
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
+from tools.configuration_lifecycle import is_available_on_source_date
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
@@ -245,7 +247,6 @@ def _verify_configurations(spec: Mapping[str, Any]) -> None:
     configurations = {
         row.get("code", ""): row
         for row in _read_rows(MASTER / "configurations.csv")
-        if row.get("status") == "active"
     }
     seat_values = {
         row.get("configuration_code", ""): row.get("value", "")
@@ -259,7 +260,10 @@ def _verify_configurations(spec: Mapping[str, Any]) -> None:
         marker = f"_{seat_count}seat_"
         for configuration_code in layout["configurations"]:
             row = configurations.get(configuration_code)
-            _ensure(row is not None, f"active configuration missing: {configuration_code}")
+            _ensure(
+                row is not None and is_available_on_source_date(row, "2025-12-17"),
+                f"configuration was not available on the brochure date: {configuration_code}",
+            )
             _ensure(str(configuration_code).startswith("jogger_"), f"not a Jogger: {configuration_code}")
             _ensure(marker in str(configuration_code), f"seat marker mismatch: {configuration_code}")
             _ensure(
