@@ -5,7 +5,7 @@
 - Added `tools/import_configuration_prices.py`: strict JSON spec parser, Polish PLN catalogue-price-only contract, registered-source SHA-256 verification, exact source-page text evidence, configuration existence check, positive canonical amount/date validation, idempotent natural-key reconciliation, atomic append, plan/apply/verify CLI.
 - Extended AE manifest validation and fixed trusted execution adapter with importer type `configuration_prices`, target `data/master/configuration_prices.csv`.
 - Extended approved-import artifact and protected write-back allowlists to carry and verify the catalogue-price CSV alongside values and ranges. Write-back remains PR-only; no direct main write.
-- Added three focused tests: price importer plan/apply/evidence, price manifest validation, fixed price executor adapter. Test baseline synchronized to 2,146; master data is unchanged.
+- Added three focused tests: price importer plan/apply/evidence, price manifest validation, fixed price executor adapter. Test baseline synchronized to 2,148; master data is unchanged.
 - No real price import manifest has been applied; this PR establishes a new trusted adapter only. It must not be described as a completed end-to-end live import until a real cennik package passes apply → verify → artifact → protected write-back PR.
 - Next: inspect exact branch diff and CI; repair any contract failures; merge only after all six required checks pass on the final exact head. Then prepare the first real current-cennik price package only if an exact missing price fact exists; do not duplicate any of the 75 already reconciled price facts.
 
