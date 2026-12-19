@@ -106,7 +106,8 @@ class SpringCommonTechnicalMigrationTest(unittest.TestCase):
             ROOT,
             scope_as_of_value="2026-08-02",
         )
-        self.assertEqual(historical_analysis["summary"]["completeness_scope_count"], 24)
+        # Three Jogger configurations have effective dates after this historical cutoff.
+        self.assertEqual(historical_analysis["summary"]["completeness_scope_count"], 21)
         self.assertLessEqual(historical_analysis["summary"]["missing_technical_count"], 97)
 
     def test_importer_verify_mode_passes(self) -> None:
