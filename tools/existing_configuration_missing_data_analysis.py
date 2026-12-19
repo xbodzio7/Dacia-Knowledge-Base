@@ -509,10 +509,9 @@ def collect(
                 source_date = source_document_dates.get(source, "") if source else ""
                 if scope_as_of_value and source_date and source_date > scope_as_of_value:
                     continue
-                if source_date:
-                    if not is_available_on_source_date(all_configurations[code], source_date):
-                        continue
-                elif all_configurations[code].get("status") != "active":
+                if source_date and not is_available_on_source_date(
+                    all_configurations[code], source_date
+                ):
                     continue
                 refs.append({"configuration_code": code, "source_code": source})
         return refs
