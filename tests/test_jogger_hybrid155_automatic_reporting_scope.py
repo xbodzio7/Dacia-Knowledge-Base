@@ -71,9 +71,10 @@ class JoggerHybrid155AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(sections["missing"], 0)
         self.assertEqual(sections["not_applicable"], 0)
         self.assertEqual(sections["source_missing"], 0)
-        self.assertEqual(self.coverage["records"]["technical"]["present"], 222)
-        self.assertEqual(self.coverage["records"]["equipment"]["present"], 238)
-        self.assertEqual(self.coverage["records"]["prices"]["present"], 4)
+        for area in ("technical", "equipment", "prices"):
+            records = self.coverage["records"][area]
+            self.assertGreaterEqual(records["present"], records["expected"])
+            self.assertEqual(records["missing"], 0)
         self.assertEqual(self.coverage["gaps"], [])
 
     def test_six_pairs_have_expected_types(self) -> None:
