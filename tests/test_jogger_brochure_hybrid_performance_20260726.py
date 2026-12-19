@@ -135,10 +135,14 @@ class JoggerBrochureHybridPerformanceTests(unittest.TestCase):
         self.assertEqual({(row["minimum_value"], row["maximum_value"]) for row in newer_hybrid_acceleration}, {("8.9", "9")})
 
     def test_all_twenty_two_configurations_have_exact_source_relationships(self) -> None:
+        expected_configurations = {
+            item["configuration_code"]
+            for item in self.spec["configurations"]
+        }
         relationships = [
             row for row in rows(MASTER / "source_configurations.csv")
             if row["source_code"] == SOURCE
-            and row["configuration_code"].startswith("jogger_")
+            and row["configuration_code"] in expected_configurations
         ]
         self.assertEqual(len(relationships), 22)
         self.assertEqual(len({row["configuration_code"] for row in relationships}), 22)
