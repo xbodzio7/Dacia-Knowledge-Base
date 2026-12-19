@@ -94,7 +94,7 @@ class ImportManifestContractTests(unittest.TestCase):
             root, manifest, payload = self._fixture(temporary)
             payload["operations"][0]["page_numbers"] = [8]
             manifest.write_text(json.dumps(payload), encoding="utf-8")
-            with self.assertRaisesRegex(ManifestError, "lack reviewed evidence"):
+            with self.assertRaisesRegex(ManifestError, "reviewed page_numbers"):
                 validate_manifest(root, manifest)
 
     def test_spec_cannot_escape_package_directory(self) -> None:
