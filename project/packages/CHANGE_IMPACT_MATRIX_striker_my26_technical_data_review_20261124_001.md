@@ -54,6 +54,7 @@
 | Initial failure | Category | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
 | Change-impact matrix absent for source/master-data changes | CI / change-impact contract | Quality run 50498287587, Python 3.14 job 155815687262 | Updated this existing Striker package matrix with the current PR identity, 30-row inventory, all ten impact areas, exact evidence and current closure boundary | Pending exact-head rerun |
+| Analytical report freshness failed after the technical JSON and master CSV changed | report provenance / dependency contract | Quality run 50498572529, Python 3.13 job 155816645163 | Synchronized the Striker Markdown companion to the JSON report metadata and refreshed the Jogger report's exact `configuration_attribute_values.csv` Git blob/SHA-256 fingerprints after confirming the Striker additions are outside Jogger's scoped facts | Pending exact-head report-freshness rerun |
 | New report lacked required report_metadata | stale report / provenance contract | Quality run 45507091941, jobs 138844983534 and 138844983870 | Add report ID, timestamp, repository, base SHA, PDF Git/SHA-256 fingerprints, scope, status and finding provenance; align Markdown parity and dependencies | Passed on data/code head `c01969f814e3670c41d3f86ce06b672ff810a953`; final-head checks rerun after this matrix-only update |
 | New regression test attempted PDF text extraction without the pinned backend in the general Quality runner | test-environment / source-extraction contract | Quality run 45507548488, Python 3.10 job 138846548229 and Python 3.13 job 138846548278 | Verify PDF binary identity in the general test suite and reference the independently successful pinned source-audit artifact for page-6 extracted text | Pending exact-head rerun |
 | Change-impact matrix omitted mandatory sections and area rows | tooling / CI contract | Quality run 45507091941, Python 3.14 job 138844983842 | Replace package matrix with the enforced template, all ten areas and exact checked test-contract items | Passed on data/code head `c01969f814e3670c41d3f86ce06b672ff810a953` |
@@ -61,8 +62,9 @@
 ## Closure
 
 - Validated data/code head SHA before this matrix update: `9cc127e71677cec4a132de477050ffe6972ad81b`.
-- Quality run #50498287587: Python 3.14 stopped at the missing-matrix gate before the test suite; the matrix has now been updated and exact-head checks must rerun.
-- Repository Baselines and remaining required checks are pending on the updated PR head.
+- Quality run #50498287587: Python 3.14 stopped at the missing-matrix gate before the test suite; the matrix was added.
+- Quality run #50498572529: report freshness stopped before tests because the Striker Markdown companion and Jogger master-values fingerprint were stale; both were corrected without re-extracting source pages.
+- Repository Baselines and all remaining required checks are pending on the final updated PR head.
 - The 30 new observations are already present in branch master CSVs and three declarative specs; no PDF extraction or rendering was repeated.
 - Resolved: 1000 m standing-start time for three powertrain columns, minimum mass in running order without options and maximum luggage volume with rear seats folded.
 - Unresolved source findings: Hybrid 155 CO2 `95/96`, trim-level tyre fitment and unexplained interior dimensions remain explicitly deferred.
