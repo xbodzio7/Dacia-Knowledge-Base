@@ -17,6 +17,7 @@ PACKAGE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{2,119}$")
 IMPORTER_REGISTRY: dict[str, frozenset[str]] = {
     "configuration_values": frozenset({"data/master/configuration_attribute_values.csv"}),
     "configuration_value_ranges": frozenset({"data/master/configuration_attribute_value_ranges.csv"}),
+    "configuration_prices": frozenset({"data/master/configuration_prices.csv"}),
 }
 
 SOURCE_ROOTS = ("sources/", "project/sources/", "data/source_intake/")
@@ -107,6 +108,12 @@ def validate_manifest(root: Path, manifest_path: Path) -> dict[str, Any]:
                 spec_page = parsed_spec.source_page
             elif importer_type == "configuration_value_ranges":
                 from import_configuration_value_ranges import load_spec
+                parsed_spec = load_spec(spec)
+                spec_configurations = {row.configuration_code for row in parsed_spec.rows}
+                spec_sources = {row.source_code for row in parsed_spec.rows}
+                spec_page = parsed_spec.source_page
+            elif importer_type == "configuration_prices":
+                from import_configuration_prices import load_spec
                 parsed_spec = load_spec(spec)
                 spec_configurations = {row.configuration_code for row in parsed_spec.rows}
                 spec_sources = {row.source_code for row in parsed_spec.rows}
