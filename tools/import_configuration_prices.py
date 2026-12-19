@@ -95,8 +95,11 @@ def load_spec(path: Path) -> PriceSpec:
     section = payload["source_section"]
     template = payload["notes_template"]
     _require(isinstance(section, str) and section.strip(), "source_section is required")
+    allowed_placeholders = {"page", "source_text", "configuration_code", "amount", "price_date", "observation_date"}
+    placeholders = set(re.findall(r"{([a-z_]+)}", template)) if isinstance(template, str) else set()
     _require(isinstance(template, str) and "{page}" in template and "{source_text}" in template,
              "notes_template must contain {page} and {source_text}")
+    _require(placeholders <= allowed_placeholders, "notes_template contains unsupported placeholders")
     rows_payload = payload["rows"]
     _require(isinstance(rows_payload, list) and rows_payload, "rows must be non-empty")
     rows: list[PriceRow] = []
@@ -175,7 +178,11 @@ def plan_import(repository: Path, spec: PriceSpec) -> PricePlan:
         natural_keys.add(key)
         code = f"{row.configuration_code}_pl_catalog_gross_{row.price_date.replace('-', '')}"
         _require(PRICE_CODE_RE.fullmatch(code) is not None, f"generated price code is invalid: {code}")
-        notes = spec.notes_template.format(page=spec.source_page, source_text=row.source_text)
+        notes = "Reviewed {0}; ".format(spec.observation_date) + spec.notes_template.format(
+            page=spec.source_page, source_text=row.source_text,
+            configuration_code=row.configuration_code, amount=row.amount,
+            price_date=row.price_date, observation_date=spec.observation_date,
+        )
         if row.notes:
             notes = f"{notes} {row.notes}".strip()
         expected.append({
