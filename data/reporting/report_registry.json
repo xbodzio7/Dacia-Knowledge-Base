@@ -413,6 +413,18 @@
       "depends_on_paths": [
         "data/reporting/official_dacia_pdf_candidate_ledger.json"
       ]
+    },
+    {
+      "report_id": "jogger_current_cennik_20261208_reconciliation_20261218_001",
+      "json_path": "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json",
+      "markdown_path": "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.md",
+      "depends_on": [
+        "official_polish_cennik_cross_model_residual_review_20261114_001"
+      ],
+      "depends_on_paths": [
+        "data/source_intake/jogger_my26_20261208_capture.json",
+        "data/source_intake/jogger_my26_20261208.sha256"
+      ]
     }
   ]
 }
