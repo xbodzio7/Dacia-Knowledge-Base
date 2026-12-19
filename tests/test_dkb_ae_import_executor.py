@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 import unittest
@@ -27,6 +28,14 @@ class TrustedImporterExecutionTests(unittest.TestCase):
         spec.write_text("{}", encoding="utf-8")
         manifest = root / "project/packages/demo/import-manifest.json"
         manifest.write_text('{"package_id":"demo"}', encoding="utf-8")
+        digest = executor.sha256(manifest)
+        (root / ".dkb-ae-staging.json").write_text(json.dumps({
+            "schema_version": 1,
+            "purpose": "dkb_ae_approved_import_staging",
+            "package_id": "demo",
+            "manifest_sha256": digest,
+            "created_by_workflow": "dkb-ae-approved-import",
+        }), encoding="utf-8")
         validated = {
             "package_id": "demo",
             "manifest_path": "project/packages/demo/import-manifest.json",
@@ -70,7 +79,11 @@ class TrustedImporterExecutionTests(unittest.TestCase):
             root = Path(temporary)
             manifest, _, validated = self._fixture(root)
             digest = executor.sha256(manifest)
-            with patch.object(executor, "validate_manifest", return_value=validated):
+            with patch.dict("os.environ", {
+                "GITHUB_ACTIONS": "true",
+                "GITHUB_REF": "refs/heads/main",
+                "DKB_AE_APPROVED_STAGING_ROOT": str(root.resolve()),
+            }), patch.object(executor, "validate_manifest", return_value=validated):
                 with self.assertRaisesRegex(executor.ExecutionError, "SHA-256"):
                     executor.execute_approved_apply(
                         root, manifest, approval=f"APPLY:demo:{digest}",
@@ -89,7 +102,11 @@ class TrustedImporterExecutionTests(unittest.TestCase):
             digest = executor.sha256(manifest)
             completed_apply = Mock(returncode=0, stdout="Missing: 1\nPASS\n", stderr="")
             completed_verify = Mock(returncode=0, stdout="Missing: 0\nPASS\n", stderr="")
-            with patch.object(executor, "validate_manifest", return_value=validated), patch.object(
+            with patch.dict("os.environ", {
+                "GITHUB_ACTIONS": "true",
+                "GITHUB_REF": "refs/heads/main",
+                "DKB_AE_APPROVED_STAGING_ROOT": str(root.resolve()),
+            }), patch.object(executor, "validate_manifest", return_value=validated), patch.object(
                 executor.subprocess, "run", side_effect=[completed_apply, completed_verify]
             ) as run:
                 result = executor.execute_approved_apply(
@@ -113,7 +130,11 @@ class TrustedImporterExecutionTests(unittest.TestCase):
             manifest, _, validated = self._fixture(root)
             digest = executor.sha256(manifest)
             failed = Mock(returncode=1, stdout="", stderr="apply rejected")
-            with patch.object(executor, "validate_manifest", return_value=validated), patch.object(
+            with patch.dict("os.environ", {
+                "GITHUB_ACTIONS": "true",
+                "GITHUB_REF": "refs/heads/main",
+                "DKB_AE_APPROVED_STAGING_ROOT": str(root.resolve()),
+            }), patch.object(executor, "validate_manifest", return_value=validated), patch.object(
                 executor.subprocess, "run", return_value=failed
             ) as run:
                 with self.assertRaisesRegex(executor.ExecutionError, "apply rejected"):
