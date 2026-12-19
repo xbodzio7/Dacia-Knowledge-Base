@@ -2,7 +2,10 @@
 from __future__ import annotations
 from collections import Counter
 
-from tools.configuration_lifecycle import is_available_on_source_date
+try:
+    from configuration_lifecycle import is_available_on_source_date
+except ModuleNotFoundError:  # package import in tests
+    from tools.configuration_lifecycle import is_available_on_source_date
 from .constants import (
     DATE, MASTER, MATRICES, MATRIX_FIELDS, SOURCE, SOURCE_CODE, SOURCE_SHA256,
     STATUSES, STATUS_COUNTS, ContractError, file_sha256, read_rows, require_header,
