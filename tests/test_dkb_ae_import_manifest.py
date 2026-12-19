@@ -25,7 +25,22 @@ class ImportManifestContractTests(unittest.TestCase):
         source.write_bytes(b"immutable source bytes")
         digest = hashlib.sha256(source.read_bytes()).hexdigest()
         spec_path = package_root / "proposed_import_specs" / "values.json"
-        spec_path.write_text(json.dumps({"version": 1, "values": []}), encoding="utf-8")
+        spec_path.write_text(json.dumps({
+            "version": 1,
+            "kind": "configuration_attribute_values",
+            "id_start": 1,
+            "attribute_code": "sample_attribute",
+            "attribute_contract": {"data_type": "text", "unit": "", "status": "confirmed"},
+            "observation_date": "2026-12-19",
+            "fuel_type_code": "",
+            "source_page": 7,
+            "source_section": "Sample technical table",
+            "notes_template": "Page {page}; section {section}; source: {source_text}",
+            "rows": [
+                {"configuration_code": "CFG_A", "source_code": "SRC_SAMPLE", "value": "A", "source_text": "A"},
+                {"configuration_code": "CFG_B", "source_code": "SRC_SAMPLE", "value": "B", "source_text": "B"},
+            ],
+        }), encoding="utf-8")
         evidence_path = package_root / "evidence" / "page-review.json"
         evidence_path.write_text(json.dumps({
             "source_code": "SRC_SAMPLE",
