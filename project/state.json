@@ -57,7 +57,7 @@
     "status": "active",
     "goal": "Complete the current-source-to-master reconciliation for the six Polish Dacia model families using only the latest official MY26 cenniks. Reuse all existing page reviews and imports; do not repeat PDF extraction or rendering. Treat earlier editions as historical and non-blocking.",
     "source_paths": [
-      "PDF/Cenniki/DACIA SANDERO I SANDERO STEPWAY cennik MY26 20261102.pdf",
+      "owner_supplied/2026-11-02/3b4618d7da.pdf",
       "PDF/Cenniki/DACIA DUSTER cennik MY26 20261102.pdf",
       "PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf",
       "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
