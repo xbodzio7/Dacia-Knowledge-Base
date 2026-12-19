@@ -35,8 +35,11 @@ def _safe_file(root: Path, relative: str, *, allowed_roots: tuple[str, ...]) -> 
     if not any(relative.startswith(prefix) for prefix in allowed_roots):
         raise ManifestError(f"path is outside approved roots: {relative}")
     candidate = root.joinpath(*parts)
-    if candidate.is_symlink():
-        raise ManifestError(f"symlink paths are not permitted: {relative}")
+    cursor = root
+    for part in parts:
+        cursor = cursor / part
+        if cursor.is_symlink():
+            raise ManifestError(f"symlink paths are not permitted: {relative}")
     resolved_root = root.resolve()
     resolved = candidate.resolve(strict=True)
     if resolved_root not in resolved.parents:
