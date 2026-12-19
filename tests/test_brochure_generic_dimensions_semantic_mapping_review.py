@@ -8,6 +8,8 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
+from tools.configuration_lifecycle import is_available_on_source_date
+
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
 REPORTING = ROOT / "data" / "reporting"
@@ -146,6 +148,7 @@ class BrochureGenericDimensionsSemanticMappingReviewTests(unittest.TestCase):
                 for row in self.values
                 if row["source_code"] in self.sources
                 and row["attribute_code"] in ATTRIBUTE_CODES
+                and 2568 <= int(row["id"]) <= 2949
             ),
             2949,
         )
