@@ -1,3 +1,7 @@
+## 2026-12-20
+- Added a trusted source-backed equipment-availability importer to AE. It accepts only the six current Polish MY26 cennik sources from the temporal-priority registry, validates exact page text, active configuration/attribute/status contracts and source links, and supports plan/apply/verify with atomic idempotent append.
+- Extended the fixed manifest adapter, approved-import artifact and protected write-back allowlist to include `configuration_attribute_availability.csv`. Six focused tests added; canonical automated test baseline: 2,154. No master data imported by this infrastructure change.
+
 ## 2026-12-19
 - Added explicit package-and-manifest-hash-bound staged apply mode to the AE trusted importer executor, with fixed allowlisted apply/verify commands and regression tests. Canonical automated test baseline: 2,141.
 
