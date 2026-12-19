@@ -16,7 +16,7 @@ from typing import Any, Iterable, Mapping, Sequence
 
 RECONCILIATION_VERSION = 1
 RECONCILIATION_KIND = "verified_pdf_candidate_coverage_reconciliation"
-RECONCILED_ON = "2026-07-28"
+RECONCILED_ON = "2026-12-19"
 DEFAULT_LEDGER = Path("data/reporting/official_dacia_pdf_candidate_ledger.json")
 DEFAULT_REVIEW = Path("data/reporting/verified_pdf_candidate_ledger_review.json")
 DEFAULT_JSON = Path("data/reporting/verified_pdf_candidate_coverage_reconciliation.json")
