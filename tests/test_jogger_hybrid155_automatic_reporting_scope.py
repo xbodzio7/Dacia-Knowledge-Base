@@ -85,9 +85,9 @@ class JoggerHybrid155AutomaticReportingScopeTests(unittest.TestCase):
                 self.assertIn("maximum_value", item[side])
                 self.assertNotIn("normalized_value", item[side])
 
-    def test_gap_evidence_remains_empty(self) -> None:
+    def test_unresolved_third_row_window_evidence_is_explicit(self) -> None:
         self.assertEqual(self.comparison["evidence_summary"], {
-            "total": 0, "ambiguous": 0, "found": 0, "not_stated": 0, "out_of_scope": 0,
+            "total": 2, "ambiguous": 2, "found": 0, "not_stated": 0, "out_of_scope": 0,
         })
 
 
