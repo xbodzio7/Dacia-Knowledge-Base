@@ -3,9 +3,9 @@
 ## Package identity
 
 - Package: `striker_my26_technical_data_review_20261124_001`
-- PR: #898
-- Base SHA: `db0aa2b006faa8fb7abe7a64bdc915fd6ea96107`
-- Validated data/code head SHA: `c01969f814e3670c41d3f86ce06b672ff810a953`; this closure update changes only the matrix document
+- PR: #1150
+- Base SHA: `2bbaccb7f961bdca53646bc14c54bdedc719b89d`
+- Validated data/code head SHA before this matrix update: `9cc127e71677cec4a132de477050ffe6972ad81b`; this closure update changes only the matrix document
 - Source: `src_pl_striker_price_my26_20261102`; archived `PDF/Cenniki/striker-price.pdf`
 - Source SHA-256: `d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35`
 - Scope: 11 exact source-linked configurations; pages 6–7
@@ -14,11 +14,11 @@
 
 | Entity type | Exact IDs | Added | Changed | Removed | Evidence / reason |
 |---|---|---:|---:|---:|---|
-| Scalar configuration observations | 42 source-backed attributes | 423 | 0 | 0 | 42 declarative specifications; existing attributes reused |
-| Bounded configuration ranges | CO2, combined consumption, maximum-power RPM | 21 | 0 | 0 | 3 range specifications; printed intervals remain ranges |
+| Scalar configuration observations | 45 scalar import specifications / 453 observations | 30 | 0 | 0 | Three declarative specs add 8 standing-kilometre, 11 minimum running-order mass and 11 maximum folded-seat cargo-volume observations; 423 earlier observations retained |
+| Canonical attributes | IDs 428–429 | 2 | 0 | 0 | Distinct minimum running-order mass and maximum folded-seat cargo-volume semantics; no kerb-weight or VDA conflation |\n| Bounded configuration ranges | CO2, combined consumption, maximum-power RPM | 21 | 0 | 0 | 3 range specifications; existing printed intervals remain ranges |
 | Configurations / versions / sources | Existing 11 Striker configurations and registered cennik | 0 | 0 | 0 | Exact source links reused |
 | Commercial items / packages / availability | Existing page-5 commercial matrix | 0 | 0 | 0 | No commercial or availability records changed |
-| Reports / completeness scopes | `striker_my26_technical_data_review_20261124_001` | 1 | 0 | 0 | Report, metadata, findings and 11-configuration scope added |
+| Reports / completeness scopes | Striker technical review and completeness JSON | 0 | 2 | 0 | Review and completeness scope updated; three previously deferred exact facts are now covered and their findings resolved |
 
 ## Change-impact matrix
 
@@ -28,11 +28,11 @@
 | Configuration inventory | Configuration scope and applicability are explicit | PASS | artifact: data/reporting/striker_my26_technical_completeness_20261124.json | Observed: the technical scope contains exactly 11 source-linked configuration codes and no new configuration identities |
 | Portfolio summaries | Derived totals and scopes reconcile | N/A | artifact: data/reporting/striker_my26_technical_completeness_20261124.json | No portfolio-wide summary or cross-model aggregate is changed; only the Striker package-specific technical scope is recorded |
 | Comparison scopes | Comparison inputs and pairings remain valid | N/A | artifact: project/state.json | No comparison scope, pairing registry or comparison output is changed |
-| Reports | Provenance, findings and direct dependencies are registered | PASS | artifact: data/reporting/striker_my26_technical_data_review_20261124_001.json | Observed: the report has matching JSON/Markdown metadata, a registered PDF Git blob SHA and SHA-256, timezone-aware generation/finding timestamps, six explicit findings, a page-6 text-audit artifact reference and declared report dependencies |
+| Reports | Provenance, findings and direct dependencies are registered | PASS | artifact: data/reporting/striker_my26_technical_data_review_20261124_001.json | Observed: the report retains the official PDF SHA-256 and exact 11-configuration scope; three resolved findings document the 30 additional observations, while CO2 95/96, tyre fitment and interior dimensions remain deferred |
 | Exports and release assets | Export schemas and release artifacts remain compatible | N/A | artifact: project/state.json | No export schema, release asset or published data product is changed |
-| Historical tests | Historical fixtures and frozen baselines remain isolated | N/A | artifact: tests/test_striker_my26_technical_data_review_20261124.py | No historical snapshot or release-baseline fixture is modified; 12 new regression tests are scoped to this source and its 11 configurations |
+| Historical tests | Historical fixtures and frozen baselines remain isolated | N/A | artifact: tests/test_striker_my26_technical_data_review_20261124.py | No historical snapshot or release-baseline fixture is modified; the existing Striker regression suite now asserts the 30 exact additions and explicit NC/semantic boundaries; overall test count remains 2131 |
 | Tooling | Importer and package tooling contracts are preserved | N/A | artifact: tools/import_configuration_values.py | No importer implementation or shared tooling is changed; existing declarative importers are reused |
-| Generated documentation | Canonical state and managed documentation are synchronized | PASS | command: python tools/dkb.py project-state --check | Observed: Repository Baselines run 45508316155 passed both project-state and documentation-baseline checks on data/code head `c01969f814e3670c41d3f86ce06b672ff810a953`; this closure update changes only the matrix document and final-head CI will rerun the checks |
+| Generated documentation | Canonical state and managed documentation are synchronized | PASS | command: python tools/dkb.py project-state --check | Observed: state.json, STATE_SUMMARY.md and all four managed documentation baseline blocks were synchronized to 24,817 master rows, 9,219 configuration values, 266 scalar import specs and 422 attributes; final-head CI must verify the generated-documentation contract |
 | CI | Workflow definitions and exact-head required checks are reviewed | N/A | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | No workflow definition is changed by this package; exact-head Quality and Repository Baselines checks remain mandatory merge gates and closure stays open until they pass |
 
 ## Test-contract review
@@ -52,16 +52,17 @@
 
 | Initial failure | Category | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
+| Change-impact matrix absent for source/master-data changes | CI / change-impact contract | Quality run 50498287587, Python 3.14 job 155815687262 | Updated this existing Striker package matrix with the current PR identity, 30-row inventory, all ten impact areas, exact evidence and current closure boundary | Pending exact-head rerun |
 | New report lacked required report_metadata | stale report / provenance contract | Quality run 45507091941, jobs 138844983534 and 138844983870 | Add report ID, timestamp, repository, base SHA, PDF Git/SHA-256 fingerprints, scope, status and finding provenance; align Markdown parity and dependencies | Passed on data/code head `c01969f814e3670c41d3f86ce06b672ff810a953`; final-head checks rerun after this matrix-only update |
 | New regression test attempted PDF text extraction without the pinned backend in the general Quality runner | test-environment / source-extraction contract | Quality run 45507548488, Python 3.10 job 138846548229 and Python 3.13 job 138846548278 | Verify PDF binary identity in the general test suite and reference the independently successful pinned source-audit artifact for page-6 extracted text | Pending exact-head rerun |
 | Change-impact matrix omitted mandatory sections and area rows | tooling / CI contract | Quality run 45507091941, Python 3.14 job 138844983842 | Replace package matrix with the enforced template, all ten areas and exact checked test-contract items | Passed on data/code head `c01969f814e3670c41d3f86ce06b672ff810a953` |
 
 ## Closure
 
-- Validated data/code head SHA: `c01969f814e3670c41d3f86ce06b672ff810a953`.
-- Quality run #45508315790: all four jobs passed, including 2054 tests on Python 3.10 and 3.13, the full Python 3.14 quality gate and the Windows package workflow.
-- Repository Baselines run #45508316155: project-state and documentation-baseline checks both passed.
-- All 17 source-triggered reporting, comparison, export and release workflows passed.
-- This closure commit changes only this matrix document; exact-head Quality and Repository Baselines checks must pass again before merge.
-- Unresolved source findings: hybrid 155 CO2 `95/96`, minimum running-order mass semantics, maximum folded-seat luggage-volume basis, trim-level tyre fitment, 1000 m standing-start time and unexplained interior dimensions remain explicitly recorded.
+- Validated data/code head SHA before this matrix update: `9cc127e71677cec4a132de477050ffe6972ad81b`.
+- Quality run #50498287587: Python 3.14 stopped at the missing-matrix gate before the test suite; the matrix has now been updated and exact-head checks must rerun.
+- Repository Baselines and remaining required checks are pending on the updated PR head.
+- The 30 new observations are already present in branch master CSVs and three declarative specs; no PDF extraction or rendering was repeated.
+- Resolved: 1000 m standing-start time for three powertrain columns, minimum mass in running order without options and maximum luggage volume with rear seats folded.
+- Unresolved source findings: Hybrid 155 CO2 `95/96`, trim-level tyre fitment and unexplained interior dimensions remain explicitly deferred.
 - Merge decision: do not merge until the complete exact-head CI matrix is green and no blocking review threads remain.
