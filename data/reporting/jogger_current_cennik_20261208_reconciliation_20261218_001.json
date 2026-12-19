@@ -306,8 +306,8 @@
     "input_files": [
       {
         "path": "data/source_intake/official_cennik_source_priority_20261215.json",
-        "git_blob_sha": "5e7cd1e79297d1fd099d82b1f254251291ce7941",
-        "sha256": "e750fc1bdac7f2affa0a3bdffcb351ae89ea85d49fcef64def4db1927d44155e"
+        "git_blob_sha": "4925e898d1b2dd54201dd35334d53f604244ce43",
+        "sha256": "b9fa3f269e41ced92037884d75f9d25d9250b6c219c98fba1eee1cfc3c37936b"
       },
       {
         "path": "data/source_intake/jogger_my26_20261208_capture.json",
@@ -361,8 +361,8 @@
       },
       {
         "path": "data/reporting/jogger_expression_ecog120_automatic_gap_evidence.spec",
-        "git_blob_sha": "300c67db11d46296bf0042d2e6dd206870894345",
-        "sha256": "93e62e546852ef051b19776c9b35e0309ed2505676c700aa92f1592672852a4c"
+        "git_blob_sha": "ba8d40a8aa7b45a1f28b8f85d43eb72f431ffaff",
+        "sha256": "a01bf5068196b012ecf2cdc1dd0640768bbb28299a8d45d031502bc1388f2de5"
       }
     ],
     "scope": "Jogger MY26 current Polish cennik effective 2026-12-08: source identity, all nine page dispositions, exact catalogue prices, current grade equipment/commercial mappings, and technical/equipment completeness for the two new Expression Eco-G 120 automatic configurations. Pages 2–8 reuse text-identical 2026-11-02 evidence; four elasticity fuel slots remain explicitly unresolved.",
