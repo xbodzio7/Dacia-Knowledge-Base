@@ -83,7 +83,7 @@ class SanderoStepwayExpressionAutomaticSourceGapTests(unittest.TestCase):
         self.assertEqual(reconciliation["remaining_unique_slots"], 6)
 
     def test_reanalysis_exhausts_source_and_advances_selection(self) -> None:
-        payload = package.analysis.collect(ROOT, scope_as_of="2026-08-01")
+        payload = package.analysis.collect(ROOT, scope_as_of_value="2026-08-01")
         current = next(item for item in payload["ranked_candidates"] if item["source_code"] == package.SOURCE_CODE)
         self.assertEqual(current["selection_status"], package.EXHAUSTED_CLASSIFICATION)
         selected = payload["selected_next_package"]
