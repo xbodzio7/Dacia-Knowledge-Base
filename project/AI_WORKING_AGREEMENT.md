@@ -655,6 +655,8 @@ The AI must apply the controls in `project/QUALITY_AND_SOURCE_VALIDATION_PROTOCO
 
 Every data package requires both technical-integrity validation and independent source-fidelity validation. Tests must primarily assert stable, scoped invariants rather than mutable global catalogue totals. A failing test must be diagnosed to its root cause before changing data, importer logic, validators or test expectations. A green CI result is valid only for the exact head SHA that was tested and does not, by itself, prove source accuracy.
 
+Historical source applicability is evaluated at the source document's effective date, not by today's configuration status. Keep historical receipts valid for configurations that existed when the source was issued, while excluding retired configurations from current-catalogue reports. Never inherit engine-, transmission-, fuel- or powertrain-specific values into a later variant without explicit source evidence; leave unsupported slots unresolved. Shared body/equipment data may be mapped only when the source explicitly identifies the applicable seat/trim scope and the mapping is recorded. Tests must protect both the accepted shared scope and the rejected cross-variant inheritance.
+
 These requirements apply across all models, sources, execution profiles, chats and sessions. They are repository governance, not conversational preferences.
 
 
