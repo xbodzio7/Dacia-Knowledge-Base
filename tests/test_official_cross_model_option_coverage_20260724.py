@@ -109,18 +109,21 @@ class OfficialCrossModelOptionCoverage20260724Tests(unittest.TestCase):
         self.assertEqual({row["availability_status"] for row in current}, {"standard"})
         self.assertEqual({row["configuration_code"] for row in current}, journey_codes)
 
-    def test_browser_catalog_uses_latest_journey_folding_mirror_observation(self) -> None:
+    def test_browser_catalog_excludes_retired_journey_but_preserves_history(self) -> None:
         catalog = collect_browser_catalog(REPOSITORY, ShortlistCriteria())
         journey = [
             item for item in catalog["configurations"]
             if item["version_code"] == "jogger_journey"
         ]
-        self.assertEqual(len(journey), 6)
-        for item in journey:
-            state = item["equipment"]["side_mirrors_folding"]
-            self.assertEqual(state["availability_status"], "standard")
-            self.assertEqual(state["observation_date"], "2026-07-24")
-            self.assertEqual(state["source_code"], SOURCE_CODE)
+        self.assertEqual(journey, [])
+        history = [
+            row for row in self.rows("configuration_attribute_availability.csv")
+            if row["configuration_code"].startswith("jogger_journey_")
+            and row["attribute_code"] == "side_mirrors_folding"
+            and row["source_code"] == SOURCE_CODE
+        ]
+        self.assertEqual(len(history), 6)
+        self.assertEqual({row["availability_status"] for row in history}, {"standard"})
 
     def test_existing_exact_package_mappings_are_not_broadened(self) -> None:
         mappings = self.rows("commercial_item_configurations.csv")
@@ -131,6 +134,12 @@ class OfficialCrossModelOptionCoverage20260724Tests(unittest.TestCase):
         jogger_drive = [
             row for row in mappings
             if row["commercial_item_code"] == "jogger_drive_package"
+            and row["source_code"] != "src_pl_jogger_price_my26_20261208"
+        ]
+        current_jogger_drive = [
+            row for row in mappings
+            if row["commercial_item_code"] == "jogger_drive_package"
+            and row["source_code"] == "src_pl_jogger_price_my26_20261208"
         ]
         historical_sandero_easy = [
             row for row in sandero_easy
@@ -171,6 +180,11 @@ class OfficialCrossModelOptionCoverage20260724Tests(unittest.TestCase):
             current_configurations,
         )
         self.assertEqual(len(jogger_drive), 20)
+        self.assertEqual(len(current_jogger_drive), 2)
+        self.assertEqual(
+            {row["availability_status"] for row in current_jogger_drive},
+            {"not_available"},
+        )
         self.assertEqual(
             [row for row in self.rows("commercial_items.csv") if row.get("source_code") == SOURCE_CODE],
             [],
