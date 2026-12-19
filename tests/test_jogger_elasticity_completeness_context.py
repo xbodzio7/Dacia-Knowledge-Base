@@ -7,7 +7,6 @@ import sys
 import unittest
 from pathlib import Path
 
-from tools.configuration_lifecycle import is_available_on_source_date
 
 ROOT = Path(__file__).resolve().parents[1]
 SCOPE_PATHS = (
@@ -44,19 +43,18 @@ class JoggerElasticityCompletenessContextTest(unittest.TestCase):
 
     def test_all_32_jogger_observations_match_a_declared_slot(self) -> None:
         declared: set[tuple[str, str, str, str]] = set()
-        with (ROOT / "data/master/configurations.csv").open(
-            encoding="utf-8-sig", newline=""
-        ) as handle:
-            configuration_rows = {
-                row["code"]: row for row in csv.DictReader(handle)
-            }
+        later_configurations = {
+            "jogger_expression_5seat_ecog120_automatic",
+            "jogger_expression_7seat_ecog120_automatic",
+        }
         scope_configurations: set[str] = set()
         for relative in SCOPE_PATHS:
             payload = json.loads((ROOT / relative).read_text(encoding="utf-8"))
             for configuration in payload["configurations"]:
                 code = configuration["configuration_code"]
-                if is_available_on_source_date(configuration_rows[code], "2025-12-17"):
-                    scope_configurations.add(code)
+                if code in later_configurations:
+                    continue
+                scope_configurations.add(code)
                 for slot in payload["technical_slots"]:
                     if slot["attribute_code"] == "elasticity_80_120":
                         declared.add((
