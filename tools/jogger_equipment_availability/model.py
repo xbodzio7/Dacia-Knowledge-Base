@@ -1,6 +1,8 @@
 """Source contract for Jogger equipment availability."""
 from __future__ import annotations
 from collections import Counter
+
+from tools.configuration_lifecycle import is_available_on_source_date
 from .constants import (
     DATE, MASTER, MATRICES, MATRIX_FIELDS, SOURCE, SOURCE_CODE, SOURCE_SHA256,
     STATUSES, STATUS_COUNTS, ContractError, file_sha256, read_rows, require_header,
@@ -30,9 +32,15 @@ def load_matrices() -> list[dict[str, str]]:
 
 
 def jogger_configurations() -> list[dict[str, str]]:
+    source_configuration_codes = {
+        row["configuration_code"]
+        for row in read_rows(MASTER / "source_configurations.csv")
+        if row.get("source_code") == SOURCE_CODE
+    }
     result = [
         row for row in read_rows(MASTER / "configurations.csv")
-        if row.get("status") == "active" and row.get("code", "").startswith("jogger_")
+        if row.get("code") in source_configuration_codes
+        and is_available_on_source_date(row, DATE)
     ]
     if len(result) != 22:
         raise ContractError(f"expected 22 Jogger configurations, found {len(result)}")
