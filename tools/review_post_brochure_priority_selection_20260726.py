@@ -172,7 +172,10 @@ def verify_repository_readiness(payload: Mapping[str, Any]) -> None:
 
     active = pre_completion_rows(
         ROOT,
-        [row for row in rows(MASTER / "configurations.csv") if row.get("status") == "active"],
+        [
+            row for row in rows(MASTER / "configurations.csv")
+            if is_available_on_source_date(row, "2026-07-26")
+        ],
     )
     ensure(len(active) == 72, "active configuration count differs")
     ensure(readiness.get("active_configurations") == 72, "reported active configuration count differs")
