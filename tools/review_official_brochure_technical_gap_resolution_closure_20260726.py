@@ -25,6 +25,11 @@ SOURCES = {
     "src_pl_bigster_brochure_20251210",
     "src_pl_duster_mini_brochure_20251020",
 }
+LATER_JOGGER_CONFIGURATIONS = {
+    "jogger_expression_5seat_ecog120_automatic",
+    "jogger_expression_7seat_ecog120_automatic",
+}
+
 EXPECTED_SCALAR_BY_SOURCE = Counter(
     {
         "src_pl_sandero_brochure_20260202": 92,
@@ -212,7 +217,8 @@ def verify_current_coverage() -> None:
         and not 8970 <= int(row.get("id", "0")) <= 8984  # Added after the 2026-07-26 review cutoff.
         and not 9054 <= int(row.get("id", "0")) <= 9065  # Sandero brochure observations added after the 2026-07-26 review cutoff.
         and not 9066 <= int(row.get("id", "0")) <= 9074  # Duster Mini speaker-count observations added after the 2026-07-26 review cutoff.
-        and not 9075 <= int(row.get("id", "0")) <= 9118  # Jogger steering-type and USB-port observations added after the 2026-07-26 review cutoff.
+        and row.get("configuration_code") not in LATER_JOGGER_CONFIGURATIONS
+        and not 9075 <= int(row.get("id", "0")) <= 9118  # Later Jogger steering-type and USB-port observations are outside the 2026-07-26 review cutoff.
     ]
     ranges = [
         row
