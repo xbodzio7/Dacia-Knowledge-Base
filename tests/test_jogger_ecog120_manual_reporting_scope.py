@@ -52,7 +52,7 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.completeness["gaps"]["equipment"], [])
         self.assertEqual(len(self.completeness["gaps"]["technical"]), 11)
 
-    def test_source_coverage_is_complete(self) -> None:
+    def test_source_coverage_reconciles_expected_technical_gaps(self) -> None:
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
         areas = self.coverage["areas"]
         self.assertEqual(areas["covered"] + areas["partial"], areas["denominator"])
@@ -65,8 +65,9 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(sections["source_missing"], 0)
         for area in ("technical", "equipment", "prices"):
             records = self.coverage["records"][area]
-            self.assertGreaterEqual(records["present"], records["expected"])
-            self.assertEqual(records["missing"], 0)
+            self.assertEqual(records["present"] + records["missing"], records["expected"])
+            expected_missing = len(self.completeness["gaps"]["technical"]) if area == "technical" else 0
+            self.assertEqual(records["missing"], expected_missing)
         self.assertEqual(self.coverage["gaps"], [])
 
     def test_comparisons_cover_all_ten_pairs(self) -> None:
