@@ -3,7 +3,7 @@
 - Registered the archived official Jogger MY26 cennik effective 2026-12-08 (raw PDF SHA-256 verified); only pages 1 and 9 differ from the 2026-11-02 edition, so pages 2–8 were reused without rerendering.
 - Added 16 current commercial mappings, corrected six Expression equipment statuses, and retained exact historical source attribution for the technical table.
 - Current cennik scope is reconciled for all 13 active priced configurations. The complete branch adds 444 master rows against main.
-- Canonical baseline: 2,127 tests and 24,780 master rows.
+- Canonical baseline: 2,131 tests and 24,787 master rows.
 
 # Changelog
 
@@ -406,8 +406,8 @@ All notable changes to this project will be documented in this file.
 * Lifecycle and catalogue status validation now covers 19 declared rules.
 <!-- dkb:documentation-baseline:changelog:start -->
 * The automated test suite now contains 2131 tests.
-* The verified master-data baseline now contains 49 CSV files and 24791 rows.
-* SQLite verification now covers 49 tables and 24791 rows.
+* The verified master-data baseline now contains 49 CSV files and 24787 rows.
+* SQLite verification now covers 49 tables and 24787 rows.
 * Configuration attribute values now contain 9193 dated records.
 * Declarative scalar configuration-value imports now contain 263 versioned JSON specifications.
 * Configuration value ranges now contain 490 dated records from 28 range specifications.
