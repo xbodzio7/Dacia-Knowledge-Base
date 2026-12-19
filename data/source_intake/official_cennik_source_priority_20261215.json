@@ -291,7 +291,8 @@
       "temporal_role": "historical",
       "superseded_by": "src_pl_jogger_price_my26_20261208",
       "non_blocking": true,
-      "reason": "Superseded as the current price/commercial edition by the archived 2026-12-08 cennik. Retain as historical evidence and as the source for pages 2–8/technical content reused where the December edition is text-identical."
+      "reason": "Superseded as the current price/commercial edition by the archived 2026-12-08 cennik. Retain as historical evidence and as the source for pages 2–8/technical content reused where the December edition is text-identical.",
+      "sha256": "94324e97d00e825ed537b525052dacfc436b57984880585e087852411b65a5da"
     }
   ],
   "current_coverage_summary": {
