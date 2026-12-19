@@ -311,10 +311,6 @@
       "fuel_type_code": ""
     },
     {
-      "attribute_code": "rear_windows_power",
-      "fuel_type_code": ""
-    },
-    {
       "attribute_code": "reversing_lights_count",
       "fuel_type_code": ""
     },
@@ -324,10 +320,6 @@
     },
     {
       "attribute_code": "second_row_lighting",
-      "fuel_type_code": ""
-    },
-    {
-      "attribute_code": "side_mirrors_electric_adjustment",
       "fuel_type_code": ""
     },
     {
