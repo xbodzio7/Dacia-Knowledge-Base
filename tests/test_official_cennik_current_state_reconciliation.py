@@ -63,7 +63,7 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
             any(item["model"] == "Bigster" and item.get("page") == 7 for item in NAMED_DEFERRALS)
         )
         comparison = compare_retained_catalogue_prices(ROOT)
-        self.assertEqual(comparison["facts_compared"], 73)
+        self.assertEqual(comparison["facts_compared"], 75)
         self.assertEqual(comparison["disposition_counts"], {"already_correct": 73})
         self.assertEqual(comparison["master_mutations"], 0)
         self.assertEqual(comparison["pdf_operations"], 0)
@@ -77,7 +77,23 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
         self.assertIn("Jogger", comparison["machine_comparable_models"])
         unchanged = [item for item in comparison["dispositions"] if item["model"] in ("Duster", "Jogger")]
         self.assertEqual(len(unchanged), 27)
-        self.assertTrue(all(item.get("source_confirmation_date") == "2026-11-02" for item in unchanged))
+        duster_confirmations = [item for item in unchanged if item["model"] == "Duster"]
+        jogger_confirmations = [item for item in unchanged if item["model"] == "Jogger"]
+        self.assertEqual(len(duster_confirmations), 16)
+        self.assertEqual(len(jogger_confirmations), 11)
+        self.assertTrue(all(item.get("source_confirmation_date") == "2026-11-02" for item in duster_confirmations))
+        self.assertTrue(all(item.get("source_confirmation_date") == "2026-12-08" for item in jogger_confirmations))
+        new_jogger_prices = [
+            item for item in comparison["dispositions"]
+            if item["model"] == "Jogger" and item["prior_disposition"] == "new_current_configuration_price_imported"
+        ]
+        self.assertEqual(
+            {(item["configuration_code"], item["amount"]) for item in new_jogger_prices},
+            {
+                ("jogger_expression_5seat_ecog120_automatic", 88950),
+                ("jogger_expression_7seat_ecog120_automatic", 93450),
+            },
+        )
 
 
 if __name__ == "__main__":
