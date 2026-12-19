@@ -276,6 +276,6 @@
   },
   "next_action": "Start the Jogger 2025-12-17 brochure source-wide reconciliation. Reuse page 19-21 evidence and all existing imports; process only residual pages 1-18 and 22-23 and import exact verified gaps.",
   "history": [
-    "Expanded Jogger Eco-G 120 manual completeness from 57 to 95 technical slots using existing source-backed observations; surfaced 19 genuine unfilled configuration/attribute slots as ambiguous pending current-cennik review. Historical configuration records remain inactive, and the status validator now explicitly accepts inactive configuration lifecycle status. Added a regression test; baseline is 2,127 tests, 24,780 master rows."
+    "Expanded Jogger Eco-G 120 manual completeness from 57 to 93 technical slots using existing source-backed observations; surfaced 11 genuine unfilled configuration/attribute slots as ambiguous pending current-cennik review. Two equipment-domain attributes were removed from the technical denominator to avoid double counting. Historical configuration records remain inactive, and the status validator explicitly accepts inactive configuration lifecycle status. Added a regression test; baseline is 2,127 tests, 24,780 master rows."
   ]
 }
