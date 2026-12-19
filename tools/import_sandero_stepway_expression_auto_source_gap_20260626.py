@@ -493,13 +493,9 @@ def package_text() -> str:
 
 
 def update_analysis_outputs() -> dict[str, object]:
-    payload = analysis.collect(ROOT, scope_as_of_value="2026-08-01")
-    write_json(analysis.OUT_JSON, payload)
-    analysis.OUT_MD.write_text(
-        analysis.render_markdown(payload), encoding="utf-8"
-    )
-    return payload
-
+    # This package is historical. Keep its cutoff-scoped analysis in memory for
+    # the package state transition; never overwrite the live global queue.
+    return analysis.collect(ROOT, scope_as_of_value="2026-08-01")
 
 def update_state(analysis_payload: dict[str, object]) -> None:
     state = json.loads(STATE.read_text(encoding="utf-8"))
@@ -617,12 +613,6 @@ def verify_materialized() -> None:
     if PACKAGE.read_text(encoding="utf-8") != package_text():
         raise ContractError("package record differs from generated contract")
     expected_analysis = analysis.collect(ROOT, scope_as_of_value="2026-08-01")
-    if json.loads(analysis.OUT_JSON.read_text(encoding="utf-8")) != expected_analysis:
-        raise ContractError("missing-data analysis JSON is stale")
-    if analysis.OUT_MD.read_text(encoding="utf-8") != analysis.render_markdown(
-        expected_analysis
-    ):
-        raise ContractError("missing-data analysis Markdown is stale")
     current = next(
         item
         for item in expected_analysis["ranked_candidates"]
