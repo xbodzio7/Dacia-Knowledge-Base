@@ -192,6 +192,32 @@ class TrustedImporterExecutionTests(unittest.TestCase):
             self.assertTrue(result["master_data"]["sha256_before"])
             self.assertTrue(result["master_data"]["sha256_after"])
 
+    def test_approved_availability_apply_tracks_availability_master_table(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest, _, validated = self._fixture(root)
+            availability_master = root / "data/master/configuration_attribute_availability.csv"
+            availability_master.write_text("id\\n1\\n", encoding="utf-8")
+            validated["operations"][0]["importer_type"] = "configuration_attribute_availability"
+            digest = executor.sha256(manifest)
+            completed_apply = Mock(returncode=0, stdout="Missing: 1\\nPASS\\n", stderr="")
+            completed_verify = Mock(returncode=0, stdout="Missing: 0\\nPASS\\n", stderr="")
+            with patch.dict("os.environ", {
+                "GITHUB_ACTIONS": "true",
+                "GITHUB_REF": "refs/heads/main",
+                "DKB_AE_APPROVED_STAGING_ROOT": str(root.resolve()),
+            }), patch.object(executor, "validate_manifest", return_value=validated), patch.object(
+                executor.subprocess, "run", side_effect=[completed_apply, completed_verify]
+            ) as run:
+                result = executor.execute_approved_apply(
+                    root, manifest, approval=f"APPLY:demo:{digest}",
+                    expected_manifest_sha256=digest,
+                )
+            self.assertIn("data/master/configuration_attribute_availability.csv", result["master_data"]["tables"])
+            self.assertIn("import_configuration_attribute_availability.py", run.call_args_list[0].args[0][1])
+            self.assertIn("--apply", run.call_args_list[0].args[0])
+            self.assertIn("--verify", run.call_args_list[1].args[0])
+
     def test_approved_apply_rejects_importer_failure_before_verify(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
