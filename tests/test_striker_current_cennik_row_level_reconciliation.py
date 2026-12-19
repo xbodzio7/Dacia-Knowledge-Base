@@ -17,8 +17,8 @@ class StrikerCurrentCennikRowLevelReconciliationTests(unittest.TestCase):
 
     def test_retained_non_price_facts_have_expected_scope(self) -> None:
         self.assertEqual(self.result["status"], "pass")
-        self.assertEqual(self.result["totals"]["facts_compared"], 1247)
-        self.assertEqual(self.result["totals"]["exact_matches"], 1247)
+        self.assertEqual(self.result["totals"]["facts_compared"], 1277)
+        self.assertEqual(self.result["totals"]["exact_matches"], 1277)
         self.assertEqual(self.result["totals"]["master_mutations"], 0)
         self.assertEqual(self.result["totals"]["pdf_operations"], 0)
 
@@ -26,7 +26,7 @@ class StrikerCurrentCennikRowLevelReconciliationTests(unittest.TestCase):
         expected = {
             "equipment_availability": 682,
             "priced_options_and_packages": 121,
-            "technical_scalars": 423,
+            "technical_scalars": 453,
             "technical_ranges": 21,
         }
         self.assertEqual(
