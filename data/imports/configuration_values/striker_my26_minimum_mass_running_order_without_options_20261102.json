@@ -12,7 +12,7 @@
   "fuel_type_code": "",
   "source_page": 6,
   "source_section": "MASY",
-  "notes_template": "Source page {page}, section {section}: {source_text}; exact powertrain column.",
+  "notes_template": "Source page {page}, section {section}: minimum mass in running order without options; exact powertrain column {source_text} kg.",
   "rows": [
     {
       "configuration_code": "striker_essential_mildhybridg140_4x2_manual",
