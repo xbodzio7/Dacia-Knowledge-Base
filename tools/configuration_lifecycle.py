@@ -14,14 +14,21 @@ def is_available_on_source_date(
 ) -> bool:
     """Return whether a configuration existed in the catalogue on a source date.
 
-    Current active configurations are always eligible. A currently inactive
-    configuration remains valid for older source evidence only when its
-    recorded retirement/effective date is later than the source document date.
-    Unknown lifecycle dates fail closed.
+    Current active configurations are eligible unless their notes identify a
+    later introduction date. A currently inactive configuration remains valid
+    for older source evidence only when its recorded retirement/effective date
+    is later than the source document date. Unknown inactive lifecycle dates
+    fail closed.
     """
-    if configuration.get("status") == "active":
-        return True
-    if configuration.get("status") != "inactive" or not source_document_date:
+    if not source_document_date:
         return False
-    match = _RETIREMENT_DATE.search(configuration.get("notes", ""))
-    return bool(match and source_document_date < match.group(1))
+    notes = configuration.get("notes", "")
+    match = _RETIREMENT_DATE.search(notes)
+    status = configuration.get("status")
+    if status == "active":
+        if match and ("current" in notes.casefold() or "introduced" in notes.casefold()):
+            return source_document_date >= match.group(1)
+        return True
+    if status == "inactive":
+        return bool(match and source_document_date < match.group(1))
+    return False
