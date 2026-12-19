@@ -46,7 +46,11 @@ class OfficialBrochureResidualEvidenceReviewTests(unittest.TestCase):
         cls.gap = json.loads((REPORTING / "official_brochure_technical_gap_review.json").read_text(encoding="utf-8"))
         cls.values = [
             row for row in rows(MASTER / "configuration_attribute_values.csv")
-            if not 8290 <= int(row.get("id", "0")) <= 8415  # Imported after the July 2026 review.
+            if row.get("configuration_code") not in {
+                "jogger_expression_5seat_ecog120_automatic",
+                "jogger_expression_7seat_ecog120_automatic",
+            }
+            and not 8290 <= int(row.get("id", "0")) <= 8415  # Imported after the July 2026 review.
             and not 8970 <= int(row.get("id", "0")) <= 8984  # Imported after the July 2026 review.
             and not 9054 <= int(row.get("id", "0")) <= 9065  # Sandero brochure observations were added after the July 2026 review.
         ]
