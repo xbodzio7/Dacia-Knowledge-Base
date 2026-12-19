@@ -135,3 +135,30 @@ approval-gated workflow that creates staging from trusted main code, runs the
 approved package there, and hands the resulting immutable artifact to the
 existing package publication safeguards. No package has been applied by this
 change, and no master CSV in main was modified.
+
+
+## Main-trusted approved import workflow — 2026-12-19
+
+PR #1159 merged the package/hash-bound apply-and-verify executor (merge
+commit `c99609bd1fa8f0b5c21c6424c6e5ef00da8add0b`). The next workflow
+increment adds `.github/workflows/dkb-ae-approved-import.yml`:
+
+- It can run only from `main`, checks out trusted main code with
+  `persist-credentials: false`, and grants only `contents: read`.
+- The manifest must already be committed to main. Dispatch inputs bind the
+  package ID, exact manifest SHA-256 and literal
+  `APPLY:<package_id>:<manifest_sha256>` confirmation.
+- It copies the repository to runner-temporary staging, creates the exact
+  package/hash-bound marker, invokes only the fixed trusted executor, then
+  requires successful apply and per-operation verification.
+- It uploads the execution receipt, provenance and resulting configuration
+  values CSV as a 90-day artifact. It does not write to main, push a branch,
+  or publish a PR. Publication remains a separate protected step and must
+  independently validate the artifact and current main SHA.
+- Any failed run must be treated as disposable; no artifact is uploaded unless
+  apply and verification both succeed.
+
+This workflow is an explicit manual approval gate, not autonomous approval.
+No production package has been run through it yet. The workflow must pass the
+repository's exact-head required checks before merge; its first real execution
+must use a reviewed source-backed manifest already merged to main.
