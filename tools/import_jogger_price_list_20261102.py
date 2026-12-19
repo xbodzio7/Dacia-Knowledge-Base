@@ -52,8 +52,8 @@ def verify_source()->None:
     m=json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     expected_m={"source_code":SOURCE,"document_date":SOURCE_DATE,"source_url":SOURCE_URL,"file_path":SOURCE_PATH,"sha256":SOURCE_SHA256,"expected_sha256":SOURCE_SHA256,"file_size_bytes":2119710,"expected_file_size_bytes":2119710,"page_count":9,"expected_page_count":9,"verification_status":"verified_my26"}
     if any(m.get(k)!=v for k,v in expected_m.items()) or m.get("missing_markers")!=[]:raise ContractError("capture manifest/source registry mismatch")
-    links=[r for r in read_csv(MASTER/"source_configurations.csv") if r["source_code"]==SOURCE]
-    if len(links)!=12 or {r["configuration_code"] for r in links}!=set(CONFIGURATIONS) or any(r["relationship"]!="documents" for r in links):raise ContractError("new source must link exactly 12 configurations")
+    links=[r for r in read_csv(MASTER/"source_configurations.csv") if r["source_code"]==SOURCE and r["relationship"]=="documents"]
+    if len(links)!=12 or {r["configuration_code"] for r in links}!=set(CONFIGURATIONS):raise ContractError("source must document exactly the 12 page-1 catalogue configurations")
     grades=[r for r in read_csv(MASTER/"source_versions.csv") if r["source_code"]==SOURCE]
     if len(grades)!=3 or {r["version_code"] for r in grades}!={"jogger_essential","jogger_expression","jogger_extreme"}:raise ContractError("new source must link exactly three grades")
     if [r for r in read_csv(MASTER/"configuration_prices.csv") if r["source_code"]==SOURCE]:raise ContractError("unchanged catalogue prices must not be duplicated")
