@@ -136,8 +136,9 @@ class JoggerBrochureHybridPerformanceTests(unittest.TestCase):
 
     def test_all_twenty_two_configurations_have_exact_source_relationships(self) -> None:
         expected_configurations = {
-            item["configuration_code"]
-            for item in self.spec["configurations"]
+            code
+            for group in self.spec["scalar_groups"] + self.spec["range_groups"]
+            for code in group["configurations"]
         }
         relationships = [
             row for row in rows(MASTER / "source_configurations.csv")
