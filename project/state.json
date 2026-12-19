@@ -150,7 +150,7 @@
       ]
     },
     "progress": {
-      "updated_on": "2026-12-18",
+      "updated_on": "2026-12-19",
       "status": "planned",
       "completed_steps": [
         "Verified the archived Jogger brochure source identity and existing 817-candidate ledger.",
@@ -187,7 +187,8 @@
         "Corrected six Expression automatic equipment observations from optional to standard for automatic climate control, electronic parking brake and Keyless Entry; manual air conditioning remains standard as printed in the source. Updated current completeness scopes and regression assertions.",
         "Added 16 current commercial mappings: ten for the two Expression automatic configurations (special non-metallic paint, Media Nav, heated seats, WINTER/DRIVE non-availability) and six Extreme heated-seat rows correctly marked as WINTER-package components.",
         "Closed the current-cennik reconciliation for all 13 active priced configurations. The current-cennik package adds 253 master rows; the complete branch delta against main is 444 master rows. Explicit non-imports remain for the unresolved metallic-paint colour/price pair and accessory-only pages 7–8.",
-        "Added one commercial-mapping regression test; updated the canonical baseline to 2,126 tests, 24,778 master rows, 9,193 scalar configuration values, 490 ranges, 11,387 availability records and 420 canonical attributes."
+        "Added one commercial-mapping regression test; updated the canonical baseline to 2,126 tests, 24,778 master rows, 9,193 scalar configuration values, 490 ranges, 11,387 availability records and 420 canonical attributes.",
+        "Expanded the current Jogger Eco-G 120 manual scope to 93 technical slots, excluding rear_windows_power and side_mirrors_electric_adjustment from technical counts because they are equipment-domain attributes. Eleven remaining technical gaps are explicitly ambiguous pending cennik review. Added current-source effective_from dates and a comparison safeguard so equipment-domain scalar duplicates do not create false technical slots."
       ],
       "outstanding_steps": [
         "Continue candidate-level reconciliation for the remaining 134 brochure candidate fragments on pages 14–17; reuse all completed imports and prior page reviews.",
