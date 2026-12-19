@@ -148,6 +148,31 @@ class ImportManifestContractTests(unittest.TestCase):
             self.assertEqual(result["status"], "manifest_validated_no_import")
             self.assertEqual(result["operations"][0]["importer_type"], "configuration_prices")
 
+    def test_availability_importer_manifest_uses_canonical_spec(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root, manifest, payload = self._fixture(temporary)
+            operation = payload["operations"][0]
+            spec_path = root / operation["spec_path"]
+            spec_path.write_text(json.dumps({
+                "version": 1, "kind": "configuration_attribute_availability",
+                "id_start": 1, "observation_date": "2026-12-19", "source_page": 7,
+                "source_section": "Sample equipment matrix",
+                "notes_template": "Page {page}; source: {source_text}",
+                "rows": [{
+                    "configuration_code": "CFG_A", "attribute_code": "heated_front_seats",
+                    "availability_status": "optional", "source_code": "SRC_SAMPLE",
+                    "source_text": "Heated front seats"
+                }]
+            }), encoding="utf-8")
+            operation["importer_type"] = "configuration_attribute_availability"
+            operation["configuration_codes"] = ["CFG_A"]
+            operation["natural_key_fields"] = ["configuration_code", "attribute_code", "observation_date", "source_code"]
+            operation["target_tables"] = ["data/master/configuration_attribute_availability.csv"]
+            manifest.write_text(json.dumps(payload), encoding="utf-8")
+            result = validate_manifest(root, manifest)
+            self.assertEqual(result["status"], "manifest_validated_no_import")
+            self.assertEqual(result["operations"][0]["importer_type"], "configuration_attribute_availability")
+
     def test_source_hash_mismatch_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root, manifest, payload = self._fixture(temporary)
