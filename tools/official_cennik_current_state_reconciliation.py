@@ -127,6 +127,13 @@ NAMED_DEFERRALS = [
         "blocking": False,
     },
     {
+        "model": "Jogger",
+        "page": 9,
+        "item": "Eco-G 120 automatic 80–120 km/h elasticity for LPG and petrol",
+        "reason": "The 2026-12-08 cennik does not state these four fuel/configuration slots; earlier Eco-G 100/manual brochure values are not transferable across powertrain/transmission variants.",
+        "blocking": False,
+    },
+    {
         "model": "Spring",
         "page": 4,
         "item": "P marker applicability",
