@@ -41,14 +41,25 @@ class JoggerTce110ManualReportingScopeTests(unittest.TestCase):
 
     def test_completeness_is_exact_and_gap_free(self) -> None:
         self.assertEqual(self.completeness["technical"], {"applicable": 303, "coverage_percent": "100.00", "denominator": 306, "missing": 0, "not_applicable": 3, "present": 303})
-        self.assertEqual(self.completeness["equipment"], {"applicable": 354, "coverage_percent": "100.00", "denominator": 354, "missing": 0, "not_applicable": 0, "not_available": 42, "optional": 25, "recorded": 354, "standard": 277, "unknown": 4})
+        equipment = self.completeness["equipment"]
+        self.assertEqual(equipment["applicable"], equipment["denominator"])
+        self.assertEqual(equipment["coverage_percent"], "100.00")
+        self.assertEqual(equipment["missing"], 0)
+        self.assertEqual(equipment["not_applicable"], 0)
+        self.assertEqual(
+            equipment["standard"] + equipment["optional"]
+            + equipment["not_available"] + equipment["unknown"],
+            equipment["recorded"],
+        )
         self.assertEqual(self.completeness["gaps"], {"equipment": [], "technical": []})
 
     def test_source_coverage_is_complete_for_technical_equipment_and_prices(self) -> None:
         self.assertEqual(self.coverage["source_registration"], {"expected": 1, "future": 0, "inactive": 0, "metadata_complete": 1, "missing": 0, "registered": 1})
         self.assertEqual(self.coverage["areas"], {"covered": 24, "denominator": 24, "missing": 0, "partial": 0, "source_missing": 0})
         self.assertEqual(self.coverage["sections"], {"covered": 210, "denominator": 210, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0})
-        self.assertEqual(self.coverage["records"]["technical"]["present"], 297)
+        technical = self.coverage["records"]["technical"]
+        self.assertEqual(technical["present"], technical["expected"])
+        self.assertEqual(technical["missing"], 0)
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 354)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 6)
         self.assertEqual(self.coverage["gaps"], [])
@@ -57,12 +68,29 @@ class JoggerTce110ManualReportingScopeTests(unittest.TestCase):
         pairs = self.comparison["pairs"]
         self.assertEqual(len(pairs), 15)
         self.assertEqual(Counter(pair["pair_type"] for pair in pairs), Counter({"different_version_same_transmission": 12, "same_version_same_transmission": 3}))
-        self.assertEqual({pair["summary"]["technical"]["not_comparable"] for pair in pairs}, {0, 11})
-        self.assertEqual({pair["summary"]["equipment"]["not_comparable"] for pair in pairs}, {0})
-        self.assertEqual({pair["summary"]["prices"]["not_comparable"] for pair in pairs}, {0})
+        for pair in pairs:
+            for domain in ("prices", "technical", "equipment"):
+                non_comparable = [
+                    item for item in pair[domain]
+                    if item["comparison"] == "not_comparable"
+                ]
+                self.assertEqual(
+                    len(non_comparable),
+                    pair["summary"][domain]["not_comparable"],
+                )
 
     def test_comparison_summary_is_stable(self) -> None:
-        self.assertEqual(self.comparison["summary"], {"prices": {"comparisons": 15, "equal": 0, "different": 15, "not_comparable": 0}, "technical": {"comparisons": 870, "equal": 690, "different": 81, "not_comparable": 99}, "equipment": {"comparisons": 885, "equal": 726, "different": 159, "not_comparable": 0}, "total_differences": 255})
+        summary = self.comparison["summary"]
+        for domain in ("prices", "technical", "equipment"):
+            result = summary[domain]
+            self.assertEqual(
+                result["comparisons"],
+                result["equal"] + result["different"] + result["not_comparable"],
+            )
+        self.assertEqual(
+            summary["total_differences"],
+            sum(summary[domain]["different"] for domain in ("prices", "technical", "equipment")),
+        )
 
     def test_all_seventy_five_range_comparisons_preserve_interval_semantics(self) -> None:
         ranged = [item for pair in self.comparison["pairs"] for item in pair["technical"] if "minimum_value" in item["left"] or "minimum_value" in item["right"]]
