@@ -1,0 +1,190 @@
+name: DKB AE Approved Import Write-back
+
+on:
+  workflow_dispatch:
+    inputs:
+      package_id:
+        description: "Exact approved package ID"
+        required: true
+        type: string
+      apply_run_id:
+        description: "Successful DKB AE Approved Import workflow run ID"
+        required: true
+        type: string
+      artifact_id:
+        description: "Artifact ID from that exact apply run"
+        required: true
+        type: string
+      expected_main_sha:
+        description: "Exact main SHA recorded by the apply run"
+        required: true
+        type: string
+      expected_manifest_sha256:
+        description: "Exact approved manifest SHA-256"
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dkb-ae-approved-writeback-${{ inputs.package_id }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Independently verify successful apply run and artifact identity
+        id: verify
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
+        env:
+          PACKAGE_ID: ${{ inputs.package_id }}
+          APPLY_RUN_ID: ${{ inputs.apply_run_id }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          EXPECTED_MAIN_SHA: ${{ inputs.expected_main_sha }}
+          EXPECTED_MANIFEST_SHA256: ${{ inputs.expected_manifest_sha256 }}
+        with:
+          script: |
+            const integer = v => /^\d+$/.test(v || "") && Number.isSafeInteger(Number(v)) && Number(v) > 0;
+            const sha = v => /^[0-9a-f]{40}$/.test(v || "");
+            const digest = v => /^[0-9a-f]{64}$/.test(v || "");
+            const pkg = process.env.PACKAGE_ID;
+            const runId = process.env.APPLY_RUN_ID;
+            const artifactId = process.env.ARTIFACT_ID;
+            const mainSha = process.env.EXPECTED_MAIN_SHA;
+            const manifestSha = process.env.EXPECTED_MANIFEST_SHA256;
+            if (!/^[a-z0-9][a-z0-9_-]{2,119}$/.test(pkg || "") ||
+                !integer(runId) || !integer(artifactId) || !sha(mainSha) || !digest(manifestSha)) {
+              throw new Error("Invalid package, run, artifact or digest input.");
+            }
+            const { data: run } = await github.rest.actions.getWorkflowRun({
+              owner: context.repo.owner, repo: context.repo.repo, run_id: Number(runId)
+            });
+            const { data: artifact } = await github.rest.actions.getArtifact({
+              owner: context.repo.owner, repo: context.repo.repo, artifact_id: Number(artifactId)
+            });
+            const { data: main } = await github.rest.git.getRef({
+              owner: context.repo.owner, repo: context.repo.repo, ref: "heads/main"
+            });
+            const expectedName = `dkb-ae-approved-import-${pkg}-${runId}`;
+            if (run.status !== "completed" || run.conclusion !== "success" ||
+                run.event !== "workflow_dispatch" || run.head_branch !== "main" ||
+                run.head_sha !== mainSha || !run.path.endsWith("dkb-ae-approved-import.yml") ||
+                artifact.name !== expectedName || artifact.expired ||
+                artifact.workflow_run.id !== Number(runId) ||
+                main.object.sha !== mainSha) {
+              throw new Error("Apply run, artifact or current main identity mismatch; refusing publication.");
+            }
+            core.setOutput("artifact_name", expectedName);
+            core.notice(`Verified apply run ${runId}, artifact ${artifactId}, package ${pkg}, main ${mainSha}.`);
+
+      - name: Check out the exact verified main revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Download and validate immutable artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          PACKAGE_ID: ${{ inputs.package_id }}
+          APPLY_RUN_ID: ${{ inputs.apply_run_id }}
+          EXPECTED_MAIN_SHA: ${{ inputs.expected_main_sha }}
+          EXPECTED_MANIFEST_SHA256: ${{ inputs.expected_manifest_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_MAIN_SHA" ]]
+          mkdir -p "$RUNNER_TEMP/dkb-ae-writeback"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/dkb-ae-writeback/artifact.zip"
+          python - "$RUNNER_TEMP/dkb-ae-writeback/artifact.zip" "$RUNNER_TEMP/dkb-ae-writeback/unpacked" "$PACKAGE_ID" "$APPLY_RUN_ID" "$EXPECTED_MAIN_SHA" "$EXPECTED_MANIFEST_SHA256" <<'PY'
+          import hashlib, json, pathlib, re, sys, zipfile
+          archive, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+          package_id, run_id, main_sha, manifest_sha = sys.argv[3:]
+          allowed = {"execution-receipt.json", "provenance.json", "configuration_attribute_values.csv"}
+          out.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(archive) as zf:
+              found = {}
+              for info in zf.infolist():
+                  name = pathlib.PurePosixPath(info.filename)
+                  if info.is_dir():
+                      continue
+                  if name.is_absolute() or ".." in name.parts or len(name.parts) != 1 or name.name not in allowed or name.name in found:
+                      raise SystemExit(f"Unexpected artifact member: {info.filename}")
+                  found[name.name] = zf.read(info)
+          if set(found) != allowed:
+              raise SystemExit(f"Artifact files mismatch: {sorted(found)}")
+          receipt = json.loads(found["execution-receipt.json"])
+          provenance = json.loads(found["provenance.json"])
+          if receipt.get("status") != "trusted_import_apply_and_verify_passed":
+              raise SystemExit("Apply receipt does not report successful apply and verify.")
+          if receipt.get("package_id") != package_id or receipt.get("manifest_sha256") != manifest_sha:
+              raise SystemExit("Receipt package or manifest identity mismatch.")
+          if receipt.get("writes_performed") is not True or receipt.get("publication_performed") is not False:
+              raise SystemExit("Receipt write/publication flags are inconsistent.")
+          expected = {
+              "repository": "xbodzio7/Dacia-Knowledge-Base",
+              "workflow_run_id": run_id,
+              "main_commit_sha": main_sha,
+              "package_id": package_id,
+              "manifest_sha256": manifest_sha,
+              "writes_performed": True,
+              "publication_performed": False,
+          }
+          for key, value in expected.items():
+              if provenance.get(key) != value:
+                  raise SystemExit(f"Provenance mismatch for {key}.")
+          if hashlib.sha256(found["execution-receipt.json"]).hexdigest() != provenance.get("receipt_sha256"):
+              raise SystemExit("Receipt SHA-256 mismatch.")
+          if hashlib.sha256(found["configuration_attribute_values.csv"]).hexdigest() != provenance.get("master_csv_sha256"):
+              raise SystemExit("Master CSV SHA-256 mismatch.")
+          for name, data in found.items():
+              (out / name).write_bytes(data)
+          print("PASS: exact three-file artifact, apply receipt, package, run, main and SHA-256 provenance verified.")
+          PY
+
+      - name: Apply only the verified master CSV and regenerate dependent state
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/dkb-ae-writeback/unpacked"
+          install -D "$src/configuration_attribute_values.csv" data/master/configuration_attribute_values.csv
+          python tools/dkb.py project-state --apply
+          python tools/dkb.py documentation-baseline --apply
+          python -m unittest -q tests.test_configuration_value_import_specs
+          python tools/dkb.py project-state --check
+          python tools/dkb.py documentation-baseline --check
+          python tools/dkb.py report-impact --base-ref origin/main --head-ref HEAD
+          python tools/dkb.py report-freshness
+          git diff --check
+
+      - name: Create a dedicated package branch and open a PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_ID: ${{ inputs.package_id }}
+          APPLY_RUN_ID: ${{ inputs.apply_run_id }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          EXPECTED_MAIN_SHA: ${{ inputs.expected_main_sha }}
+          EXPECTED_MANIFEST_SHA256: ${{ inputs.expected_manifest_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/master/configuration_attribute_values.csv README.md CHANGELOG.md project/state.json project/STATE_SUMMARY.md project/SESSION_STATE.md project/ROADMAP.md
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "Verified import produced no repository changes; refusing to create an empty PR."
+            exit 1
+          fi
+          branch="ae/import-${PACKAGE_ID}-${APPLY_RUN_ID}"
+          git checkout -b "$branch"
+          git -c user.name="DKB Autonomous Engine" -c user.email="dkb-ae@users.noreply.github.com" commit -m "data(ae): publish approved import package $PACKAGE_ID"
+          git push --set-upstream origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "data(ae): publish approved import package $PACKAGE_ID" \
+            --body "## Approved DKB AE import\n\n- Package: `$PACKAGE_ID`\n- Apply run: [$APPLY_RUN_ID](https://github.com/$GITHUB_REPOSITORY/actions/runs/$APPLY_RUN_ID)\n- Artifact: `$ARTIFACT_ID`\n- Main base: `$EXPECTED_MAIN_SHA`\n- Approved manifest SHA-256: `$EXPECTED_MANIFEST_SHA256`\n\nThe protected write-back workflow independently verified the apply receipt, exact artifact contents and provenance. Only the configuration-values master CSV and generated project state/documentation were committed. Required PR checks must pass before merge."
