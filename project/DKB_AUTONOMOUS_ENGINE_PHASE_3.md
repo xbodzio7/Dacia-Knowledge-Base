@@ -212,3 +212,16 @@ The AE source-backed manifest now supports the `configuration_prices` importer t
 - Focused regression tests cover price plan/apply/evidence, manifest validation and fixed executor routing. Canonical automated test baseline is 2,148.
 
 This is a new trusted adapter, not proof of a production import. No real catalogue-price manifest has yet been applied through the full AE chain. The first production proof remains apply → verify → artifact → protected write-back PR, using a genuinely missing source-exact current-cennik fact; do not duplicate any of the 75 already reconciled catalogue-price facts.
+
+
+## Trusted equipment-availability adapter — 2026-12-20
+
+The AE source-backed manifest now supports `configuration_attribute_availability`, routed only to `tools/import_configuration_attribute_availability.py` and `data/master/configuration_attribute_availability.csv`.
+
+- Specifications are strict JSON with exact configuration, canonical attribute, one of the active availability states (`standard`, `optional`, `not_available`, `unknown`, `package`), source code and source-text evidence per row.
+- The importer verifies that each source belongs to the six-entry `current_sources` list in `data/source_intake/official_cennik_source_priority_20261215.json`, and that its registry date, path and SHA-256 match. Historical cenniks, brochures, configurator snapshots and standalone configuration PDFs are rejected.
+- Exact source-page text, active configuration/attribute/status, source-to-configuration relationship, duplicate/natural-key conflict and append-only ID checks are mandatory. Plan is read-only; apply appends atomically; verify is idempotent.
+- Approved-import artifact and protected write-back now include the availability CSV as a sixth exact artifact member, with provenance SHA-256 validation and a fixed master-table install path. No direct write to `main` is introduced.
+- Six regression tests were added across importer, manifest and executor. Canonical automated test baseline: 2,154.
+
+This expands the trusted adapter set but does not prove a production import. No real current-cennik availability manifest has yet been applied end-to-end. Use only a genuinely missing, exact current-source observation; do not duplicate the 11,387 existing availability rows.
