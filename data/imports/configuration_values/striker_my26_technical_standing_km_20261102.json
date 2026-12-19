@@ -12,7 +12,7 @@
   "fuel_type_code": "",
   "source_page": 6,
   "source_section": "OSIĄGI",
-  "notes_template": "Source page {page}, section {section}: 1000 m ze startu zatrzymanego: {source_text}",
+  "notes_template": "Source page {page}, section {section}: 1000 m ze startu zatrzymanego (s) {source_text}; exact powertrain column.",
   "rows": [
     {
       "configuration_code": "striker_essential_mildhybridg140_4x2_manual",
