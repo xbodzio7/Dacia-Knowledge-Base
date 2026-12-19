@@ -116,12 +116,17 @@ def execute_plan(root: Path, manifest_path: Path) -> dict[str, Any]:
         "mode": "plan_only",
         "writes_performed": False,
         "master_data": {
-            path: {
-                "sha256_before": master_before[path],
-                "sha256_after": master_after[path],
-                "unchanged": master_before[path] == master_after[path],
-            }
-            for path in master_before
+            "tables": {
+                path: {
+                    "sha256_before": master_before[path],
+                    "sha256_after": master_after[path],
+                    "unchanged": master_before[path] == master_after[path],
+                }
+                for path in master_before
+            },
+            "unchanged": master_before == master_after,
+            "sha256_before": next(iter(master_before.values())),
+            "sha256_after": next(iter(master_after.values())),
         },
         "operations": operations,
     }
@@ -213,12 +218,17 @@ def execute_approved_apply(
         },
         "writes_performed": master_after != master_before,
         "master_data": {
-            path: {
-                "sha256_before": master_before[path],
-                "sha256_after": master_after[path],
-                "changed": master_after[path] != master_before[path],
-            }
-            for path in master_before
+            "tables": {
+                path: {
+                    "sha256_before": master_before[path],
+                    "sha256_after": master_after[path],
+                    "changed": master_after[path] != master_before[path],
+                }
+                for path in master_before
+            },
+            "changed": master_after != master_before,
+            "sha256_before": next(iter(master_before.values())),
+            "sha256_after": next(iter(master_after.values())),
         },
         "apply_operations": applied,
         "verify_operations": verified,
