@@ -7,6 +7,8 @@ import sys
 import unittest
 from pathlib import Path
 
+from tools.configuration_lifecycle import is_available_on_source_date
+
 ROOT = Path(__file__).resolve().parents[1]
 SCOPE_PATHS = (
     "data/reporting/jogger_ecog120_manual_completeness.json",
@@ -42,11 +44,17 @@ class JoggerElasticityCompletenessContextTest(unittest.TestCase):
 
     def test_all_32_jogger_observations_match_a_declared_slot(self) -> None:
         declared: set[tuple[str, str, str, str]] = set()
+        configuration_rows = {
+            row["code"]: row
+            for row in rows(MASTER / "configurations.csv")
+        }
         scope_configurations: set[str] = set()
         for relative in SCOPE_PATHS:
             payload = json.loads((ROOT / relative).read_text(encoding="utf-8"))
             for configuration in payload["configurations"]:
-                scope_configurations.add(configuration["configuration_code"])
+                code = configuration["configuration_code"]
+                if is_available_on_source_date(configuration_rows[code], "2025-12-17"):
+                    scope_configurations.add(code)
                 for slot in payload["technical_slots"]:
                     if slot["attribute_code"] == "elasticity_80_120":
                         declared.add((
