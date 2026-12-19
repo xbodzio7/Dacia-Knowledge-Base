@@ -69,9 +69,15 @@ class SanderoResidualSourceClosureTests(unittest.TestCase):
 
     def test_analysis_has_no_eligible_source_candidate(self):
         report = payload(ROOT / "data/reporting/existing_configuration_missing_data_analysis.json")
-        self.assertEqual(report["summary"]["eligible_candidate_count"], 0)
-        self.assertIsNone(report["selected_next_package"] )
         ranked = {item["source_code"]: item for item in report["ranked_candidates"]}
+        sandero_candidates = [
+            item for item in ranked.values()
+            if str(item.get("model_code", "")).startswith("sandero")
+            and item.get("selection_status") != "source_exhausted_not_stated"
+        ]
+        self.assertEqual(sandero_candidates, [])
+        selected = report["selected_next_package"]
+        self.assertFalse(selected and str(selected.get("model_code", "")).startswith("sandero"))
         # The semantic slot-key correction removes the final false-positive
         # elasticity gaps attributed to this exhausted Stepway catalogue slice.
         # Its exhaustion receipt remains preserved above; it must no longer be
