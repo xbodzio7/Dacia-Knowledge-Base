@@ -94,6 +94,16 @@ class TrustedImporterExecutionTests(unittest.TestCase):
                         root, manifest, approval="APPLY:demo",
                         expected_manifest_sha256=digest,
                     )
+                with patch.dict("os.environ", {
+                    "GITHUB_ACTIONS": "false",
+                    "GITHUB_REF": "refs/heads/main",
+                    "DKB_AE_APPROVED_STAGING_ROOT": str(root.resolve()),
+                }):
+                    with self.assertRaisesRegex(executor.ExecutionError, "GitHub Actions staging"):
+                        executor.execute_approved_apply(
+                            root, manifest, approval=f"APPLY:demo:{digest}",
+                            expected_manifest_sha256=digest,
+                        )
 
     def test_approved_apply_runs_fixed_apply_then_verify_and_records_hashes(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
