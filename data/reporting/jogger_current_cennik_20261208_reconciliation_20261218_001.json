@@ -77,7 +77,9 @@
       "seven_seat_pln": 93450,
       "effective_from": "2026-12-08",
       "source_code": "src_pl_jogger_price_my26_20261208"
-    }
+    },
+    "reused_price_master_source_code": "src_pl_jogger_price_my26_20261001",
+    "reused_price_master_source_document_date": "2026-10-01"
   },
   "equipment_reconciliation": {
     "roof_rails": {
