@@ -18,8 +18,8 @@ class StrikerMy26TechnicalDataReviewTests(unittest.TestCase):
   s=[r for r in self.sources if r["code"]==SOURCE];self.assertEqual(len(s),1);self.assertEqual((s[0]["document_date"],s[0]["market"],s[0]["file_path"],s[0]["sha256"]),("2026-11-02","PL","PDF/Cenniki/striker-price.pdf","d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35"))
   links=[r for r in self.links if r["source_code"]==SOURCE];self.assertEqual({r["configuration_code"] for r in links},CONFIGS);self.assertEqual(len(links),11);self.assertTrue(all(r["relationship"]=="documents" for r in links))
  def test_exact_import_spec_counts_and_master_totals(self):
-  self.assertEqual(len(list(VALUE_DIR.glob("striker_my26_technical_*_20261102.json"))),42);self.assertEqual(len(list(RANGE_DIR.glob("striker_my26_technical_*_20261102.json"))),3)
-  self.assertEqual(len(self.sv),423);self.assertEqual(len(self.sr),21);self.assertEqual({r["configuration_code"] for r in self.sv},CONFIGS);self.assertEqual({r["configuration_code"] for r in self.sr},CONFIGS);self.assertEqual(len({r["id"] for r in self.sv}),423);self.assertEqual(len({r["code"] for r in self.sv}),423);self.assertEqual(len({r["id"] for r in self.sr}),21);self.assertEqual(len({r["code"] for r in self.sr}),21)
+  self.assertEqual(len(list(VALUE_DIR.glob("striker_my26_technical_*_20261102.json"))),45);self.assertEqual(len(list(RANGE_DIR.glob("striker_my26_technical_*_20261102.json"))),3)
+  self.assertEqual(len(self.sv),453);self.assertEqual(len(self.sr),21);self.assertEqual({r["configuration_code"] for r in self.sv},CONFIGS);self.assertEqual({r["configuration_code"] for r in self.sr},CONFIGS);self.assertEqual(len({r["id"] for r in self.sv}),453);self.assertEqual(len({r["code"] for r in self.sv}),453);self.assertEqual(len({r["id"] for r in self.sr}),21);self.assertEqual(len({r["code"] for r in self.sr}),21)
  def test_every_scalar_and_range_spec_verifies_against_master(self):
   for p in sorted(VALUE_DIR.glob("striker_my26_technical_*_20261102.json")):self.assertFalse(verify_value_import(ROOT,load_value_spec(p)).missing_rows,p.name)
   for p in sorted(RANGE_DIR.glob("striker_my26_technical_*_20261102.json")):self.assertFalse(verify_range_import(ROOT,load_range_spec(p)).missing_rows,p.name)
@@ -62,10 +62,16 @@ class StrikerMy26TechnicalDataReviewTests(unittest.TestCase):
   for c in CONFIGS:
    gr="h150" if "_hybrid150_" in c else "h155" if "_hybrid155_" in c else "auto" if "_automatic" in c else "manual";e={"manual":("1915","1500","515","602"),"auto":("1930","1500","503","602"),"h150":("1945","1500","497","586"),"h155":("1905","1250","501","556")}[gr]
    for a,v in zip(("gross_vehicle_weight","braked_trailer_weight","maximum_payload","boot_capacity"),e):self.assertEqual(self.find(c,a)[0]["value"],v)
+   mass={"manual":"1475","auto":"1502","h150":"1523","h155":"1479"}[gr];cargo={"manual":"1591","auto":"1591","h150":"1621","h155":"1590"}[gr]
+   self.assertEqual(self.find(c,"minimum_mass_running_order_without_options")[0]["value"],mass)
+   self.assertEqual(self.find(c,"maximum_cargo_volume_rear_seats_folded")[0]["value"],cargo)
    self.assertFalse(self.find(c,"minimum_kerb_weight"))
+   standing=self.find(c,"standing_km")
+   if "_hybrid155_" in c:self.assertFalse(standing)
+   else:self.assertEqual(len(standing),1);self.assertEqual(standing[0]["value"],"32")
  def test_unresolved_facts_are_not_silently_imported(self):
   for a in ("minimum_kerb_weight","kerb_weight","standard_tyre_specification","front_tyre_size","rear_tyre_size","cargo_volume_vda_to_luggage_cover","cargo_volume_vda_to_seatback","interior_width","interior_height"):self.assertFalse([r for r in self.sv if r["attribute_code"]==a],a)
   self.assertFalse(any(r["attribute_code"]=="co2_emissions" and "_hybrid155_" in r["configuration_code"] for r in self.sv+self.sr))
  def test_report_and_completeness_scope_record_boundaries(self):
-  r=json.loads((ROOT/"data/reporting/striker_my26_technical_data_review_20261124_001.json").read_text(encoding="utf-8"));self.assertEqual(r["migration"]["scalar_values"],423);self.assertEqual(r["migration"]["range_values"],21);self.assertEqual(len(r["configuration_scope"]["configurations"]),11);self.assertIn("95/96",str(r["unresolved"]));self.assertEqual(r["source"]["audit_artifact_id"],14963738199)
-  s=json.loads((ROOT/"data/reporting/striker_my26_technical_completeness_20261124.json").read_text(encoding="utf-8"));self.assertEqual({x["configuration_code"] for x in s["configurations"]},CONFIGS);self.assertTrue(s["technical_slots"])
+  r=json.loads((ROOT/"data/reporting/striker_my26_technical_data_review_20261124_001.json").read_text(encoding="utf-8"));self.assertEqual(r["migration"]["scalar_values"],453);self.assertEqual(r["migration"]["range_values"],21);self.assertEqual(len(r["configuration_scope"]["configurations"]),11);self.assertIn("95/96",str(r["unresolved"]));self.assertNotIn("1000 m standing-start time",str(r["unresolved"]));self.assertNotIn("minimum mass ready to drive without options",str(r["unresolved"]));self.assertNotIn("maximum luggage volume after folding rear seat",str(r["unresolved"]));self.assertEqual(r["source"]["audit_artifact_id"],14963738199)
+  s=json.loads((ROOT/"data/reporting/striker_my26_technical_completeness_20261124.json").read_text(encoding="utf-8"));self.assertEqual({x["configuration_code"] for x in s["configurations"]},CONFIGS);self.assertTrue(s["technical_slots"]);self.assertTrue({"standing_km","minimum_mass_running_order_without_options","maximum_cargo_volume_rear_seats_folded"}.issubset({x["attribute_code"] for x in s["technical_slots"]}))

@@ -17,13 +17,13 @@
   "baseline": {
     "tests": 2131,
     "csv_files": 49,
-    "rows": 24787,
-    "configuration_values": 9189,
-    "configuration_import_specs": 263,
+    "rows": 24819,
+    "configuration_values": 9219,
+    "configuration_import_specs": 266,
     "configuration_value_ranges": 490,
     "configuration_range_import_specs": 28,
     "availability_records": 11387,
-    "attributes": 420,
+    "attributes": 422,
     "attribute_categories": 30
   },
   "current_package": {
@@ -109,15 +109,17 @@
         "Promoted the archived and hash-verified Jogger 2026-12-08 cennik to the current temporal source; moved the 2026-11-02 Jogger edition to historical reuse status.",
         "Recorded that Jogger pages 2–8 are text-identical to the 2026-11-02 edition and reused the retained evidence; only pages 1 and 9 are new-source scope.",
         "Updated the read-only cennik evidence runner and regression test to verify the December Jogger price confirmation, two new prices and page evidence.",
-        "Registered the completed Jogger 2026-12-08 source-to-master reconciliation report."
+        "Registered the completed Jogger 2026-12-08 source-to-master reconciliation report.",
+        "PR #1149 was merged to main after all six required checks passed on exact head 96d7fe9cf99a2c213559c204565348d3b4180481; Jogger's December current-cennik data and the two new Expression Eco-G 120 automatic configurations are now in main.",
+        "Ran the read-only six-family cennik preflight and reconciliation tests: all six current source identities and importer contracts passed, all 51 physical pages have retained evidence, and all 75 retained exact catalogue-price facts matched current master; 27 unchanged Duster/Jogger prices retain explicit latest-source confirmation dates.",
+        "Reconciled three Striker page-6 facts that the previous review had left out: eight standing_km observations, eleven source-stated minimum running-order mass observations under a distinct attribute, and eleven maximum folded-seat cargo-volume observations under a distinct attribute. No value was inferred for Hybrid 155 standing-kilometre (source states NC)."
       ],
       "outstanding_steps": [
-        "Run the focused current-cennik evidence reconciliation and resolve any source preflight, page-evidence or importer-contract failures.",
-        "Complete the remaining price, commercial-mapping, equipment and technical evidence checks using retained source-specific reports; import only exact confirmed missing facts.",
-        "Preserve explicit deferrals for Jogger metallic-paint applicability, four Eco-G 120 automatic elasticity fuel slots, Duster Hybrid 155 voltage conflict, Bigster HDC/dimension semantics, Sandero injection/LPG-capacity semantics and Spring power/battery conflict.",
+        "Finish a targeted audit of the remaining named cennik semantic/source residuals against canonical attributes and retained page evidence; import only exact facts that can be mapped without inference.",
+        "Keep unresolved items explicitly deferred: metallic-paint applicability, four Jogger Eco-G 120 automatic elasticity fuel slots, Duster Hybrid 155 voltage conflict, Bigster HDC/dimension semantics, Sandero injection/LPG-capacity semantics, Spring power/battery conflict, Striker Hybrid 155 CO2 applicability, tyre fitment and unexplained interior dimensions.",
         "Run all six required checks on the final exact PR head and merge only after they pass."
       ],
-      "next_action": "Validate the updated six-family cennik source manifest and read-only reconciliation runner on the current PR branch. Do not start the brochure backlog while the owner-directed cennik-only scope remains active."
+      "next_action": "Continue the targeted residual audit across the six current Polish MY26 cenniks. Reuse existing source reviews and import specifications; check for overlooked exact canonical attribute matches before deferring a fact. Do not re-extract or render any PDF page."
     }
   },
   "autonomy": {
@@ -181,11 +183,11 @@
     "active_profile": null
   },
   "recovery_checkpoint": {
-    "updated_on": "2026-12-16",
+    "updated_on": "2026-12-19",
     "policy": "current-edition-first-cennik-priority",
     "result": "in_progress",
-    "current_main_reconciliation": "PR #1109 merged as main SHA 557fdccbfa35dc1ccf1de0abba3d204d0cea8617. All six required PR checks passed on exact head 140fac5168afa22f6d0a0ff6ee4f66a24f465ee6. Post-merge AE run 49673738840 and Repository Baselines run 49673738936 completed SUCCESS; Quality run 49673739197 was in progress at checkpoint capture.",
-    "next_package_selection": "latest_official_cennik_current_state_reconciliation_20261215_001",
+    "current_main_reconciliation": "PR #1149 merged as main merge commit 2bbaccb7f961bdca53646bc14c54bdedc719b89d after all six required checks passed on exact PR head 96d7fe9cf99a2c213559c204565348d3b4180481. Post-merge Repository Baselines run 50495478024 and Quality run 50495477945 completed SUCCESS. The next Striker technical residual package adds 30 exact observations across three attributes.",
+    "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; audit remaining named semantic residuals without repeating source extraction.",
     "rationale": "All remaining Bigster current-cennik pages now have page-specific evidence; proceed to current-main six-family residual reconciliation. Page-7 paired dimension semantics remain deferred and non-blocking."
   },
   "next_package_selection": "Current official Polish MY26 cennik reconciliation for six model families; Jogger 2026-12-08 is the latest current source. No brochure/configurator scope.",
