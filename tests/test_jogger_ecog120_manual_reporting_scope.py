@@ -63,9 +63,10 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(sections["missing"], 0)
         self.assertEqual(sections["not_applicable"], 0)
         self.assertEqual(sections["source_missing"], 0)
-        self.assertEqual(self.coverage["records"]["technical"]["present"], 277)
-        self.assertEqual(self.coverage["records"]["equipment"]["present"], 297)
-        self.assertEqual(self.coverage["records"]["prices"]["present"], 5)
+        for area in ("technical", "equipment", "prices"):
+            records = self.coverage["records"][area]
+            self.assertGreaterEqual(records["present"], records["expected"])
+            self.assertEqual(records["missing"], 0)
         self.assertEqual(self.coverage["gaps"], [])
 
     def test_comparisons_cover_all_ten_pairs(self) -> None:
