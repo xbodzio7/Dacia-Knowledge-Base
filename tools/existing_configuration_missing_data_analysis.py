@@ -7,6 +7,7 @@ import csv
 import hashlib
 import json
 import os
+import re
 import subprocess
 from datetime import datetime, timezone
 from collections import Counter, defaultdict
@@ -487,7 +488,18 @@ def collect(
             # A retired configuration remains eligible in a historical
             # analysis only when its linked source predates the cutoff.
             if all_configurations[code].get("status") != "active":
-                if not scope_as_of_value or not source_date or source_date > scope_as_of_value:
+                retirement = re.search(
+                    r"\beffective\s+(\d{4}-\d{2}-\d{2})",
+                    all_configurations[code].get("notes", ""),
+                    re.IGNORECASE,
+                )
+                if (
+                    not scope_as_of_value
+                    or retirement is None
+                    or scope_as_of_value >= retirement.group(1)
+                    or not source_date
+                    or source_date > scope_as_of_value
+                ):
                     continue
             refs.append(ref)
         return refs
