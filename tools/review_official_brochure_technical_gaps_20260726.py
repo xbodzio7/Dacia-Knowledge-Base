@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Iterable, Sequence
 
 from catalog_completion_history import DUSTER_HYBRIDG150_CONFIGURATION_CODES
+from configuration_lifecycle import is_available_on_source_date
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
