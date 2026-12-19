@@ -37,10 +37,15 @@ def rows(path: Path) -> list[dict[str, str]]:
 class JoggerWltpEfficiencyRangeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        source_configuration_codes = {
+            row["configuration_code"]
+            for row in rows(MASTER / "source_configurations.csv")
+            if row["source_code"] == SOURCE
+        }
         cls.configurations = {
             row["code"]: row
             for row in rows(MASTER / "configurations.csv")
-            if row["code"].startswith("jogger_")
+            if row["code"] in source_configuration_codes
         }
         cls.range_rows = [
             row
