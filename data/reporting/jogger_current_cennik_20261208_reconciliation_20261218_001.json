@@ -306,8 +306,8 @@
     "input_files": [
       {
         "path": "data/source_intake/official_cennik_source_priority_20261215.json",
-        "git_blob_sha": "4925e898d1b2dd54201dd35334d53f604244ce43",
-        "sha256": "b9fa3f269e41ced92037884d75f9d25d9250b6c219c98fba1eee1cfc3c37936b"
+        "git_blob_sha": "4de8d36c19845798c00e5a7e86fc706577cf56c3",
+        "sha256": "d772344ed2ab8b911f1450dad64546486467e9eb8f212513fdc0833e2ccff6cb"
       },
       {
         "path": "data/source_intake/jogger_my26_20261208_capture.json",
