@@ -787,10 +787,38 @@ def verify_non_import_boundaries() -> None:
             == approved_attributes
             and all(
                 "Source page 22" in row.get("notes", "")
-                and "5- and 7-seat versions" in row.get("notes", "")
                 for row in later_jogger_dimension_receipt
             ),
-            "Jogger page-22 dimension follow-up lacks exact source/seat-layout evidence",
+            "Jogger page-22 dimension follow-up lacks exact source-page evidence",
+        )
+        front_rear_view_rows = [
+            row for row in later_jogger_dimension_receipt
+            if int(row["id"]) in set(range(9163, 9169)) | set(range(9209, 9215))
+        ]
+        side_view_rows = [
+            row for row in later_jogger_dimension_receipt
+            if int(row["id"]) in set(range(9169, 9174)) | set(range(9215, 9220))
+        ]
+        ensure(
+            len(front_rear_view_rows) == 12
+            and all("wersji 5- i 7-miejscowej" in row.get("notes", "") for row in front_rear_view_rows),
+            "Jogger front/rear dimensions lack the explicit five-/seven-seat source label",
+        )
+        ensure(
+            len(side_view_rows) == 10
+            and all("WIDOK Z BOKU" in row.get("notes", "") for row in side_view_rows),
+            "Jogger side-view dimensions lack the exact diagram-view label",
+        )
+        mapping_review = json.loads(
+            (REPORTING / "brochure_generic_dimensions_semantic_mapping_review.json").read_text(encoding="utf-8")
+        )
+        jogger_mapping = next(
+            item for item in mapping_review["sources"]
+            if item.get("source_code") == "src_pl_jogger_brochure_20251217"
+        )
+        ensure(
+            "both side diagrams repeat the same exterior dimensions" in jogger_mapping.get("projection_basis", ""),
+            "Jogger side-view cross-seat mapping is not supported by the retained visual review",
         )
         ensure(
             Counter(row.get("source_code", "") for row in approved)
