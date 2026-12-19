@@ -419,3 +419,5 @@ id,code,category,name,data_type,unit,description,status
 425,overall_width_with_mirrors_folded,Dimensions,Overall width with mirrors folded,integer,mm,Overall vehicle width including exterior mirrors in the folded position.,active
 426,front_12v_socket,Electric System,Front 12 V socket,boolean,,12-volt power socket located in the front cabin; distinct from the luggage-compartment socket.,active
 427,third_row_opening_window,Windows,Third-row opening window,boolean,,Tilt-opening side window beside the third row; listed for seven-seat Extreme only in the current Polish MY26 cennik.,active
+428,minimum_mass_running_order_without_options,Weights,Minimum mass in running order without options,integer,kg,Minimum mass in running order without optional equipment as explicitly stated by the source; distinct from kerb weight and gross vehicle weight.,active
+429,maximum_cargo_volume_rear_seats_folded,Capacities,Maximum cargo volume with rear seats folded,integer,L,Maximum luggage-compartment volume stated with rear seats folded; preserve the source measurement basis and do not equate to luggage-cover or seat-back VDA volume.,active
