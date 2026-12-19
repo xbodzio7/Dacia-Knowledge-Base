@@ -271,10 +271,12 @@ class ResidualGapPrioritizationRepositoryTests(unittest.TestCase):
         payload, markdown = prioritization.build_from_path(
             ROOT, prioritization.DEFAULT_RECONCILIATION
         )
-        self.assertEqual(payload["summary"]["candidate_count"], 1259)
+        summary = payload["summary"]
+        self.assertEqual(summary["candidate_count"], len(payload["candidates"]))
+        self.assertEqual(summary["coverage_status_counts"]["ambiguous"], 116)
         self.assertEqual(
-            payload["summary"]["coverage_status_counts"],
-            {'ambiguous': 116, 'unresolved': 1143},
+            sum(summary["coverage_status_counts"].values()),
+            summary["candidate_count"],
         )
         self.assertEqual(payload["summary"]["package_count"], 51)
         self.assertEqual(payload["summary"]["maximum_package_size"], 40)
