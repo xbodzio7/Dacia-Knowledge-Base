@@ -41,6 +41,10 @@ def _trusted_command(root: Path, operation: dict[str, Any], mode: str) -> list[s
             "tools/import_configuration_prices.py",
             "data/master/configuration_prices.csv",
         ),
+        "configuration_attribute_availability": (
+            "tools/import_configuration_attribute_availability.py",
+            "data/master/configuration_attribute_availability.csv",
+        ),
     }
     adapter = adapters.get(operation["importer_type"])
     if adapter is None:
@@ -78,6 +82,7 @@ def _run_operation(root: Path, operation: dict[str, Any], mode: str) -> dict[str
                 "configuration_values": "tools/import_configuration_values.py",
                 "configuration_value_ranges": "tools/import_configuration_value_ranges.py",
                 "configuration_prices": "tools/import_configuration_prices.py",
+                "configuration_attribute_availability": "tools/import_configuration_attribute_availability.py",
             }[operation["importer_type"]],
             "--spec", operation["spec_path"], "--repository", ".",
             *([f"--{mode}"] if mode in {"apply", "verify"} else []),
@@ -103,6 +108,7 @@ def execute_plan(root: Path, manifest_path: Path) -> dict[str, Any]:
         "configuration_values": root / "data/master/configuration_attribute_values.csv",
         "configuration_value_ranges": root / "data/master/configuration_attribute_value_ranges.csv",
         "configuration_prices": root / "data/master/configuration_prices.csv",
+        "configuration_attribute_availability": root / "data/master/configuration_attribute_availability.csv",
     }
     touched_paths = sorted({master_paths[op["importer_type"]] for op in validated["operations"]})
     for master in touched_paths:
