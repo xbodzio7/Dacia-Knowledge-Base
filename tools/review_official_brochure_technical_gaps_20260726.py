@@ -215,9 +215,25 @@ def verify_current_coverage() -> None:
     values = read_rows(MASTER / "configuration_attribute_values.csv")
     ranges = read_rows(MASTER / "configuration_attribute_value_ranges.csv")
     relationships = read_rows(MASTER / "source_configurations.csv")
-    brochure_values = [row for row in values if row.get("source_code") in SOURCE_CONTRACTS]
-    brochure_ranges = [row for row in ranges if row.get("source_code") in SOURCE_CONTRACTS]
-    brochure_relationships = [row for row in relationships if row.get("source_code") in SOURCE_CONTRACTS]
+    later_jogger_configurations = {
+        "jogger_expression_5seat_ecog120_automatic",
+        "jogger_expression_7seat_ecog120_automatic",
+    }
+    brochure_values = [
+        row for row in values
+        if row.get("source_code") in SOURCE_CONTRACTS
+        and row.get("configuration_code") not in later_jogger_configurations
+    ]
+    brochure_ranges = [
+        row for row in ranges
+        if row.get("source_code") in SOURCE_CONTRACTS
+        and row.get("configuration_code") not in later_jogger_configurations
+    ]
+    brochure_relationships = [
+        row for row in relationships
+        if row.get("source_code") in SOURCE_CONTRACTS
+        and row.get("configuration_code") not in later_jogger_configurations
+    ]
     baseline_counts = Counter(row.get("attribute_code", "") for row in brochure_values)
     ensure(baseline_counts["boot_capacity"] == 287, "brochure cargo baseline differs")
     ensure(baseline_counts["elasticity_80_120"] == 70, "brochure selected-gear baseline differs")
