@@ -23,6 +23,8 @@ TARGET_AUDIT = ROOT / "project" / "releases" / "data-products-v1.7.0-publication
 
 sys.path.insert(0, str(ROOT / "tools"))
 
+from catalog_completion_history import pre_completion_rows  # noqa: E402
+from configuration_lifecycle import is_available_on_source_date  # noqa: E402
 from reporting.configuration_comparison_bundle import discover_scopes  # noqa: E402
 
 EXPECTED_ASSETS = [
