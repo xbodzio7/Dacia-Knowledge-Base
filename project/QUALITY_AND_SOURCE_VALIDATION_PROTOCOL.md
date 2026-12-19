@@ -100,6 +100,10 @@ Tests must primarily verify durable contracts and business rules:
 
 Avoid hard-coding mutable global catalogue totals, current offer counts, minimum prices or unrelated cross-model totals in tests whose purpose is to validate a local importer or invariant.
 
+**Source-date lifecycle contract:** determine whether a configuration was covered by a source using the source document's effective/publication date, not its present-day active/inactive flag. Historical receipts must continue to validate configurations that were available when the source was issued, even if they have since been retired. Current-catalogue reports must still exclude retired configurations. A completeness scope whose effective date is later than the analysis cutoff must not leak into a historical report.
+
+**No cross-variant inheritance:** never assign engine-, transmission-, fuel- or powertrain-dependent observations from an earlier configuration to a later variant unless the source explicitly identifies that shared applicability. In particular, performance, fuel consumption, emissions, power and torque must not be copied across powertrain/transmission changes. A later configuration may use shared body/equipment evidence only when the source explicitly states the relevant seat/trim scope and the mapping is recorded. Unsupported slots remain visible as unresolved gaps. Add regression tests for both the accepted shared scope and the rejected cross-powertrain inheritance.
+
 A count assertion is appropriate only when the count is itself a stable, intentional contract for the exact scoped fixture/source inventory. Scope it explicitly by source ID, date, configuration set or fixture. Explain why the count is invariant.
 
 Do not weaken a test merely because it fails after new data arrives. First establish whether the failure is caused by:
