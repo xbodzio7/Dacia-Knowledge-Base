@@ -493,7 +493,7 @@ def package_text() -> str:
 
 
 def update_analysis_outputs() -> dict[str, object]:
-    payload = analysis.collect(ROOT)
+    payload = analysis.collect(ROOT, scope_as_of="2026-08-01")
     write_json(analysis.OUT_JSON, payload)
     analysis.OUT_MD.write_text(
         analysis.render_markdown(payload), encoding="utf-8"
