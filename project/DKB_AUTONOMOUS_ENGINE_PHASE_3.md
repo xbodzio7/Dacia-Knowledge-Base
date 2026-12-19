@@ -162,3 +162,40 @@ This workflow is an explicit manual approval gate, not autonomous approval.
 No production package has been run through it yet. The workflow must pass the
 repository's exact-head required checks before merge; its first real execution
 must use a reviewed source-backed manifest already merged to main.
+
+
+## Verified approved-import write-back — 2026-12-19
+
+PR #1160 merged the main-trusted, approval-gated apply workflow as
+`014789f764b94e01b1c615c14ef21cddc332b6e9`. This follow-up adds
+`.github/workflows/dkb-ae-approved-import-writeback.yml`, a separate
+privileged publication boundary:
+
+- It runs only from main and independently checks the exact successful
+  approved-import run, workflow path, artifact ID/name, package ID, recorded
+  main SHA and current main SHA.
+- It downloads the immutable artifact and accepts exactly three files:
+  execution receipt, provenance JSON and the configuration-values master CSV.
+  It rejects extra paths, traversal, missing files, duplicate names and
+  mismatched receipt/provenance/master SHA-256 values.
+- It requires the receipt to report successful apply-and-verify, actual master
+  writes and no publication; the provenance must bind the same repository,
+  run, main commit, package and manifest digest.
+- It checks out that exact main revision, transfers only the verified master
+  CSV, regenerates canonical project state/documentation, runs focused
+  importer-spec tests and repository freshness/impact checks, then creates a
+  dedicated branch and PR. It never writes directly to main.
+- The six required PR checks and existing branch protection remain the final
+  merge gate. No automatic merge is introduced by this workflow.
+
+This composes the proven Stepway two-stage trust boundary with the new AE
+executor, while keeping the artifact data-only. The existing
+`package_publish.py` is not invoked because its version-1 package manifest
+contract is different from the source-backed AE import manifest; forcing the
+two incompatible contracts together would weaken rather than improve
+validation. Reuse remains appropriate after a compatible package manifest
+and quality receipt are produced.
+
+The end-to-end import/publish path is not yet production-proven: no reviewed
+source-backed import manifest has been applied. The write-back workflow itself
+must pass exact-head required checks before use.
