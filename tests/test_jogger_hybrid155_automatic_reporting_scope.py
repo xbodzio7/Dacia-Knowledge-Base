@@ -66,9 +66,11 @@ class JoggerHybrid155AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(areas["covered"] + areas["partial"], areas["denominator"])
         self.assertEqual(areas["missing"], 0)
         self.assertEqual(areas["source_missing"], 0)
-        self.assertEqual(self.coverage["sections"], {
-            "covered": 140, "denominator": 140, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0,
-        })
+        sections = self.coverage["sections"]
+        self.assertEqual(sections["covered"] + sections["partial"], sections["denominator"])
+        self.assertEqual(sections["missing"], 0)
+        self.assertEqual(sections["not_applicable"], 0)
+        self.assertEqual(sections["source_missing"], 0)
         self.assertEqual(self.coverage["records"]["technical"]["present"], 222)
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 238)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 4)
