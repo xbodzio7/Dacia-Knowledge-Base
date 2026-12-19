@@ -292,7 +292,15 @@ def verify_priority_candidates(by_code: dict[str, dict[str, Any]]) -> None:
         for code, row in configurations.items()
         if code.startswith("jogger_") and row.get("powertrain_label") == "hybrid 155"
     }
-    ensure(len(jogger_hybrid) == 6, "Jogger hybrid 155 scope differs")
+    historical_jogger_hybrid = {
+        row["code"]
+        for row in read_rows(MASTER / "configurations.csv")
+        if row.get("code", "").startswith("jogger_")
+        and row.get("powertrain_label") == "hybrid 155"
+        and is_available_on_source_date(row, "2026-07-26")
+    }
+    ensure(len(jogger_hybrid) == 4, "current Jogger hybrid 155 scope differs")
+    ensure(len(historical_jogger_hybrid) == 6, "historical Jogger hybrid 155 scope differs")
 
     duster_exact = {
         code
