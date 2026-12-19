@@ -490,7 +490,7 @@ def package_text() -> str:
 
 
 def update_analysis_outputs() -> dict[str, object]:
-    payload = analysis.collect(ROOT)
+    payload = analysis.collect(ROOT, scope_as_of_value="2026-08-01")
     write_json(analysis.OUT_JSON, payload)
     analysis.OUT_MD.write_text(
         analysis.render_markdown(payload), encoding="utf-8"
@@ -613,7 +613,7 @@ def verify_materialized() -> None:
         raise ContractError("source-gap review Markdown differs from generated contract")
     if PACKAGE.read_text(encoding="utf-8") != package_text():
         raise ContractError("package record differs from generated contract")
-    expected_analysis = analysis.collect(ROOT)
+    expected_analysis = analysis.collect(ROOT, scope_as_of_value="2026-08-01")
     if json.loads(analysis.OUT_JSON.read_text(encoding="utf-8")) != expected_analysis:
         raise ContractError("missing-data analysis JSON is stale")
     if analysis.OUT_MD.read_text(encoding="utf-8") != analysis.render_markdown(
