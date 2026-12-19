@@ -30,7 +30,7 @@ Two Expression Eco-G 120 automatic configurations are explicitly priced in the n
 | Expression Eco-G 120 automatic, 5 seats | 88,950 PLN | 2026-12-08 |
 | Expression Eco-G 120 automatic, 7 seats | 93,450 PLN | 2026-12-08 |
 
-The other 11 catalogue price cells are reused; no duplicate price rows were created.
+The other 11 catalogue price cells are unchanged across the 2026-10-01, 2026-11-02 and 2026-12-08 editions. Their existing master rows retain their original 2026-10-01 source attribution; the later editions confirm the same values. No duplicate price rows were created.
 
 ## Equipment and option reconciliation
 
