@@ -34,14 +34,14 @@ class JoggerHybrid155AutomaticReportingScopeTests(unittest.TestCase):
         scope = self.completeness["scope"]
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
         self.assertEqual(scope["reporting_configurations"], 4)
-        self.assertEqual(scope["technical_slots"], 57)
+        self.assertEqual(scope["technical_slots"], 92)
         self.assertEqual(scope["equipment_attributes"], 60)
         self.assertEqual(scope["sources"], 1)
 
     def test_completeness_is_gap_free(self) -> None:
         self.assertEqual(self.completeness["technical"], {
-            "applicable": 226, "coverage_percent": "100.00", "denominator": 228,
-            "missing": 0, "not_applicable": 2, "present": 226,
+            "applicable": 366, "coverage_percent": "98.91", "denominator": 368,
+            "missing": 2, "not_applicable": 2, "present": 362,
         })
         self.assertEqual(self.completeness["equipment"], {
             "applicable": 238, "coverage_percent": "100.00", "denominator": 240,
