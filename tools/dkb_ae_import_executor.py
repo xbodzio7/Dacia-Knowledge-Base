@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -103,6 +104,32 @@ def execute_plan(root: Path, manifest_path: Path) -> dict[str, Any]:
     }
 
 
+
+def _require_approved_staging(root: Path, package_id: str, manifest_digest: str) -> None:
+    """Reject apply outside the staging directory created by the trusted main workflow."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        raise ExecutionError("approved apply is restricted to GitHub Actions staging")
+    if os.environ.get("GITHUB_REF") != "refs/heads/main":
+        raise ExecutionError("approved apply must be dispatched from trusted main")
+    configured_root = os.environ.get("DKB_AE_APPROVED_STAGING_ROOT", "")
+    if not configured_root or Path(configured_root).resolve() != root.resolve():
+        raise ExecutionError("approved staging root does not match the trusted workflow handoff")
+    marker_path = root / ".dkb-ae-staging.json"
+    try:
+        marker = json.loads(marker_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ExecutionError("trusted staging marker is missing or invalid") from exc
+    expected = {
+        "schema_version": 1,
+        "purpose": "dkb_ae_approved_import_staging",
+        "package_id": package_id,
+        "manifest_sha256": manifest_digest,
+        "created_by_workflow": "dkb-ae-approved-import",
+    }
+    if marker != expected:
+        raise ExecutionError("trusted staging marker identity does not match this package and manifest")
+
+
 def execute_approved_apply(
     root: Path,
     manifest_path: Path,
@@ -128,6 +155,7 @@ def execute_approved_apply(
         raise ExecutionError(
             "explicit approval must exactly match APPLY:<package_id>:<manifest_sha256>"
         )
+    _require_approved_staging(root, validated["package_id"], actual_manifest_sha256)
 
     master = root / "data/master/configuration_attribute_values.csv"
     if not master.is_file():
