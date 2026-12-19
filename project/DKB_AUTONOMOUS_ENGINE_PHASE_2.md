@@ -222,3 +222,12 @@ The canonical queue now selects `latest_official_cennik_current_state_reconcilia
 - This allows the periodic/push AE controller to verify prerequisites for the selected cennik task without weakening the planned-package activation guard or pretending the six-family reconciliation has been performed.
 
 Runtime acceptance is pending the merge and a post-merge AE run. That run must show `preflight_success`, six actual archived-byte hashes verified, all six current source identities and source/configuration links, and the explicit read-only scope boundary. The separate current-cennik reconciliation package remains planned until its governed activation/implementation path is completed.
+
+
+## Active-package dispatch defect and correction — 2026-12-19
+
+The post-PR #1150 production run #50500808040 exposed a concrete executor-routing defect. The canonical package was `latest_official_cennik_current_state_reconciliation_20261215_001`, with kind `current_cennik_reconciliation` and status `active`. The planner correctly returned `ready_for_maintainer`, but the executor preflight accepted only `queued_for_activation` and required the obsolete kind `source_cennik_reconciliation`. The executor therefore reported `skipped_no_allowlisted_executor` while the workflow itself remained green.
+
+The Phase 3 correction changes the exact package-kind binding to `current_cennik_reconciliation` and permits the registered read-only cennik reconciliation for both queued and active plans. It does not broaden the command allowlist, accept paths or shell text from project state, or grant write permissions. Contract tests now cover the actual active state and reject unknown package IDs, wrong kinds and blocked plans.
+
+**Important boundary:** this correction makes the canonical cennik audit execute; it is not yet a data importer or autonomous publisher. The cennik runner is intentionally read-only. Source interpretation, import authoring, manifest-scoped staging, artifact write-back, PR creation and bounded recovery remain separate Phase 3/4 capabilities. See `project/DKB_AUTONOMOUS_ENGINE_PHASE_3.md`.
