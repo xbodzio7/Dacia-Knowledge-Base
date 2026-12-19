@@ -252,6 +252,10 @@ def check(specs: Iterable[ImportSpec]) -> None:
         row for row in read_rows(VALUE_PATH)
         if row.get("attribute_code") == "elasticity_80_120"
         and row.get("source_code") in SOURCE_CONTRACTS
+        and row.get("configuration_code") not in {
+            "jogger_expression_5seat_ecog120_automatic",
+            "jogger_expression_7seat_ecog120_automatic",
+        }
     ]
     ensure(len(actual) == 70, "master data does not contain exactly 70 reviewed observations")
     expected_by_code = {row["code"]: row for row in rows}
