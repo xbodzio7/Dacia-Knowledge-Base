@@ -40,8 +40,8 @@ class JoggerHybrid155AutomaticReportingScopeTests(unittest.TestCase):
 
     def test_completeness_exposes_two_unresolved_key_count_gaps(self) -> None:
         self.assertEqual(self.completeness["technical"], {
-            "applicable": 366, "coverage_percent": "98.91", "denominator": 368,
-            "missing": 2, "not_applicable": 2, "present": 362,
+            "applicable": 366, "coverage_percent": "99.45", "denominator": 368,
+            "missing": 2, "not_applicable": 2, "present": 364,
         })
         self.assertEqual(self.completeness["equipment"], {
             "applicable": 238, "coverage_percent": "100.00", "denominator": 240,
