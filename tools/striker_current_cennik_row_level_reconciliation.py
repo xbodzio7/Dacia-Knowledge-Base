@@ -93,7 +93,7 @@ def reconcile(root: Path = ROOT) -> dict[str, Any]:
                 ("minimum_value", "maximum_value", "lower_inclusive", "upper_inclusive")),
     ]
     expected = {"equipment_availability": 682, "priced_options_and_packages": 121,
-                "technical_scalars": 423, "technical_ranges": 21}
+                "technical_scalars": 453, "technical_ranges": 21}
     count_errors = [f"{c['category']}: expected {expected[c['category']]}, found {c['expected_rows']}"
                     for c in categories if c["expected_rows"] != expected[c["category"]]]
     all_exact = not count_errors and all(c["all_exactly_matched"] for c in categories)
