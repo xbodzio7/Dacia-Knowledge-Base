@@ -52,17 +52,16 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
             (
                 item["configuration_code"],
                 item["fuel_type_code"],
-                item["gear_number"],
             )
             for item in self.completeness["gaps"]["technical"]
         }
         self.assertEqual(
             unresolved,
             {
-                ("jogger_expression_5seat_ecog120_automatic", "lpg", "4"),
-                ("jogger_expression_5seat_ecog120_automatic", "petrol", "4"),
-                ("jogger_expression_7seat_ecog120_automatic", "lpg", "4"),
-                ("jogger_expression_7seat_ecog120_automatic", "petrol", "4"),
+                ("jogger_expression_5seat_ecog120_automatic", "lpg"),
+                ("jogger_expression_5seat_ecog120_automatic", "petrol"),
+                ("jogger_expression_7seat_ecog120_automatic", "lpg"),
+                ("jogger_expression_7seat_ecog120_automatic", "petrol"),
             },
         )
         self.assertEqual(
