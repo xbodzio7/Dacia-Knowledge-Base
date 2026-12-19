@@ -148,16 +148,24 @@ def verify_repository(payload: Mapping[str, Any]) -> None:
     ensure(contract.get("target_version") == "1.7.0", "selected release version differs")
     ensure(contract.get("target_tag") == "data-products-v1.7.0", "selected release tag differs")
 
-    active = pre_completion_rows(
+    historical_release_configurations = pre_completion_rows(
         ROOT,
         [
             row for row in rows(MASTER / "configurations.csv")
             if is_available_on_source_date(row, "2026-07-26")
         ],
     )
+    ensure(
+        len(historical_release_configurations) >= 72,
+        "historical v1.7.0 configuration portfolio regressed",
+    )
+
+    active = [
+        row for row in rows(MASTER / "configurations.csv")
+        if row.get("status") == "active"
+    ]
     active_codes = {row["code"] for row in active}
     ensure(len(active_codes) == len(active), "active configuration code is duplicated")
-    ensure(len(active) >= 72, "active configuration count regressed below v1.7.0")
 
     scopes = tuple(discover_scopes(ROOT))
     ensure(len(scopes) >= 19, "repository comparison scope count regressed below v1.7.0")
