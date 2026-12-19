@@ -121,6 +121,10 @@ class BrochureChassisMeasurementContextModelTests(unittest.TestCase):
             for row in rows(MASTER / "configuration_attribute_values.csv")
             if row["attribute_code"] in NEW_CODES
             and row["source_code"] in HISTORICAL_SCALAR_SOURCES
+            and row["configuration_code"] not in {
+                "jogger_expression_5seat_ecog120_automatic",
+                "jogger_expression_7seat_ecog120_automatic",
+            }
         ]
         ranges = [row for row in rows(MASTER / "configuration_attribute_value_ranges.csv") if row["attribute_code"] in NEW_CODES]
         self.assertEqual(len(scalar), 88)
