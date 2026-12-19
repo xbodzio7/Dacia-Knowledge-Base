@@ -154,7 +154,7 @@ jobs:
               raise SystemExit("Master CSV table hashes mismatch.")
           for name, data in found.items():
               (out / name).write_bytes(data)
-          print("PASS: exact three-file artifact, apply receipt, package, run, main and SHA-256 provenance verified.")
+          print("PASS: exact five-file artifact, apply receipt, package, run, main and SHA-256 provenance verified.")
           PY
 
       - name: Apply only the verified master CSV and regenerate dependent state
