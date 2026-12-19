@@ -1299,7 +1299,7 @@ Pakiet zamyka 69-elementową grupę nierozstrzygniętych kandydatów strony 20. 
 
 <!-- dkb:documentation-baseline:readme:start -->
 Zweryfikowany model obejmuje 2131 testów, 49 pliki CSV, 24787 rekordów
-danych, 51 relacje między tabelami, 9193 wartości konfiguracji, 263 skalarnych specyfikacji importu, 490 zakresów konfiguracji i 28
+danych, 51 relacje między tabelami, 9189 wartości konfiguracji, 263 skalarnych specyfikacji importu, 490 zakresów konfiguracji i 28
 specyfikacji zakresów oraz 11387 rekordów dostępności wyposażenia.
 Katalog zawiera 420 kanonicznych atrybutów i 30 kategorii atrybutów. Baza
 SQLite obejmuje 49 tabele i 24787 rekordów, pozostaje zgodna z CSV, a wszystkie
