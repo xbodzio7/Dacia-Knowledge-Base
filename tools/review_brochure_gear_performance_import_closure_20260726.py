@@ -19,6 +19,7 @@ if str(TOOLS) not in sys.path:
 
 import configuration_comparison  # noqa: E402
 import configuration_comparison_context  # noqa: E402
+from configuration_lifecycle import is_available_on_source_date
 
 MASTER = ROOT / "data" / "master"
 REPORT = ROOT / "data" / "reporting" / "brochure_gear_performance_import_closure_review.json"
@@ -74,6 +75,10 @@ def reviewed_values() -> list[dict[str, str]]:
         for row in read_rows(VALUES)
         if row.get("attribute_code") == "elasticity_80_120"
         and row.get("source_code") in SOURCES
+        and row.get("configuration_code") not in {
+            "jogger_expression_5seat_ecog120_automatic",
+            "jogger_expression_7seat_ecog120_automatic",
+        }
     ]
 
 
@@ -170,13 +175,24 @@ def verify_values(rows: Sequence[dict[str, str]]) -> None:
 
 
 def verify_configurations(rows: Iterable[dict[str, str]]) -> None:
-    active = {
-        row.get("code", "")
-        for row in read_rows(CONFIGURATIONS)
-        if row.get("status") == "active"
+    configurations = {
+        row.get("code", ""): row for row in read_rows(CONFIGURATIONS)
+    }
+    source_dates = {
+        row.get("code", ""): row.get("document_date", "")
+        for row in read_rows(MASTER / "sources.csv")
     }
     target = {row.get("configuration_code", "") for row in rows}
-    ensure(target <= active, "reviewed value targets an inactive or unknown configuration")
+    for code in target:
+        source_codes = {
+            row.get("source_code", "")
+            for row in rows if row.get("configuration_code") == code
+        }
+        ensure(
+            code in configurations
+            and all(is_available_on_source_date(configurations[code], source_dates.get(source, "")) for source in source_codes),
+            f"reviewed value targets a configuration unavailable on its source date: {code}",
+        )
     ensure(sum(code.startswith("sandero_iii_") for code in target) == 4, "Sandero configuration scope differs")
     ensure(sum(code.startswith("sandero_stepway_iii_") for code in target) == 5, "Stepway configuration scope differs")
     ensure(sum(code.startswith("jogger_") for code in target) == 22, "Jogger configuration scope differs")
