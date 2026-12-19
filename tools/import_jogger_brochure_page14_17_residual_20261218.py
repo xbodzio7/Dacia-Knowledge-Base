@@ -104,7 +104,7 @@ def expected_availability(s: Mapping[str,Any])->list[dict[str,str]]:
 def expected_values(s: Mapping[str,Any])->list[dict[str,str]]:
     t=s["technical_values"][0]; out=[]
     for offset,code in enumerate(t["configurations"]):
-        out.append({"id":str(int(t["id_start"])+offset),"code":f'{code}_third_row_folding_20251217',"configuration_code":code,"attribute_code":"third_row_folding","fuel_type_code":"","gear_number":"","value":t["value"],"observation_date":s["observation_date"],"source_code":SOURCE_CODE,"notes":"Official Dacia Jogger brochure, printed page 14: two independently folding and removable seats in the third row for seven-seat configurations; inherited by Expression, Extreme and Journey."})
+        out.append({"id":str(int(t["id_start"])+offset),"code":f'{code}_third_row_folding_20251217',"configuration_code":code,"attribute_code":"third_row_folding","fuel_type_code":"","gear_number":"","value":t["value"],"observation_date":s["observation_date"],"source_code":SOURCE_CODE,"notes":"Official Dacia Jogger brochure, printed page 14, Essential equipment list: two independently folding and removable seats in the third row for seven-seat configurations; inherited by Expression, Extreme and Journey."})
     ensure(len(out)==11 and [int(r["id"]) for r in out]==list(range(9119,9130)),"technical value IDs/scope differ")
     return out
 def plan(path: Path,fields: Sequence[str],expected: Sequence[Mapping[str,str]])->tuple[list[dict[str,str]],list[dict[str,str]]]:
