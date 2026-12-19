@@ -134,7 +134,7 @@ jobs:
                   "data/master/configuration_attribute_values.csv": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_attribute_values.csv"),
                   "data/master/configuration_attribute_value_ranges.csv": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_attribute_value_ranges.csv"),
                   "data/master/configuration_prices.csv": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_prices.csv"),
-              "data/master/configuration_attribute_availability.csv": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_attribute_availability.csv")
+                  "data/master/configuration_attribute_availability.csv": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_attribute_availability.csv")
               },
               "writes_performed": receipt["writes_performed"],
               "publication_performed": False
