@@ -108,3 +108,7 @@ TCe 110, Journey and Essential 7-seat configurations are retained for historical
 - No configurator inference is used; omissions are not converted to unavailable states.
 
 The current cennik page-1 catalogue update is complete for the 13 active priced configurations. Existing page-3/4 matrices, page-5 technical data and page-6 dimensions are reused from the previous edition where page hashes match. The four automatic-elasticity gaps remain explicit and unresolved. Continue only with the owner-directed current-cennik reconciliation across the six model families; do not process brochure or configurator candidates while the cennik-only scope remains active.
+
+## Provenance-only master-data fingerprint refresh — 2026-12-19
+
+The input fingerprint for `data/master/configuration_attribute_values.csv` was refreshed after 30 Striker-only observations were appended in the same repository change. Those observations are outside the Jogger configuration scope; no Jogger-specific values, prices, equipment states, completeness results or unresolved elasticity slots changed. The report remains current for its declared Jogger scope.
