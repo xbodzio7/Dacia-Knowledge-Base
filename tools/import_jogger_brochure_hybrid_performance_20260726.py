@@ -14,6 +14,8 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
+from tools.configuration_lifecycle import is_available_on_source_date
+
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data" / "master"
 SPEC = ROOT / "data" / "imports" / "brochure_technical_values" / "jogger-hybrid-performance-completion-20251217.json"
@@ -231,7 +233,10 @@ def verify_references(spec: Mapping[str, Any]) -> None:
     ensure(len(target) == 22, "target configuration set differs")
     for code in target:
         row = configurations.get(code)
-        ensure(row is not None and row.get("status") == "active", f"active configuration missing: {code}")
+        ensure(
+            row is not None and is_available_on_source_date(row, "2025-12-17"),
+            f"configuration was not available on the brochure date: {code}",
+        )
         ensure(seats.get(code) in {"5", "7"}, f"seat layout missing: {code}")
 
     for group in spec["scalar_groups"]:
