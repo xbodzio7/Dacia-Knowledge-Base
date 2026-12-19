@@ -1,5 +1,12 @@
 # Jogger current Polish MY26 cennik reconciliation — effective 2026-12-08
 
+Report ID: jogger_current_cennik_20261208_reconciliation_20261218_001
+Generated: 2026-12-19T09:25:54.648Z
+Analysed commit: d87dd4516e35fbda56297af1482cb5c4fd56e76f
+Status: current
+Scope: Jogger MY26 current Polish cennik effective 2026-12-08: source identity, all nine page dispositions, exact catalogue prices, current grade equipment/commercial mappings, and technical/equipment completeness for the two new Expression Eco-G 120 automatic configurations. Pages 2–8 reuse text-identical 2026-11-02 evidence; four elasticity fuel slots remain explicitly unresolved.
+
+
 ## Source identity and evidence boundary
 
 - Current source: `src_pl_jogger_price_my26_20261208`.
