@@ -5,7 +5,10 @@ import json
 import subprocess
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
+
+from tools import verified_pdf_candidate_coverage_reconciliation as coverage
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "src_pl_spring_brochure_20260219"
@@ -111,8 +114,26 @@ class SpringTechnical20260219Test(unittest.TestCase):
         self.assertGreaterEqual(state["baseline"]["configuration_value_ranges"], 316)
         reconciliation = json.loads((ROOT / "data/reporting/verified_pdf_candidate_coverage_reconciliation.json").read_text(encoding="utf-8"))
         counts = reconciliation["summary"]["active_evidence_record_counts"]
-        self.assertEqual(counts["configuration_attribute_values"], 3490)
-        self.assertEqual(counts["configuration_attribute_value_ranges"], 316)
+        live_evidence_counts = Counter(item["table"] for item in coverage.load_evidence(ROOT))
+        self.assertEqual(
+            counts,
+            {
+                "configuration_attribute_values": live_evidence_counts["configuration_attribute_values"],
+                "configuration_attribute_value_ranges": live_evidence_counts["configuration_attribute_value_ranges"],
+                "configuration_attribute_availability": live_evidence_counts["configuration_attribute_availability"],
+            },
+        )
+        self.assertEqual(
+            {(row["attribute_code"], row["configuration_code"]) for row in self.values},
+            {
+                (row["attribute_code"], row["configuration_code"])
+                for row in rows("data/master/configuration_attribute_values.csv")
+                if row["source_code"] == SOURCE
+                and row["observation_date"] == DATE
+                and row["configuration_code"] in CONFIGURATIONS
+                and row["attribute_code"] in {item["attribute_code"] for item in self.values}
+            },
+        )
 
 
 if __name__ == "__main__":
