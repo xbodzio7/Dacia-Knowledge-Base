@@ -416,17 +416,18 @@ def collect(
         "bigster_extreme_tribrid150_4x4_automatic",
         "bigster_journey_tribrid150_4x4_automatic",
     }
+    all_configurations = {
+        row["code"]: row for row in rows(master / "configurations.csv")
+    }
     all_active_configurations = {
-        row["code"]: row
-        for row in rows(master / "configurations.csv")
+        code: row for code, row in all_configurations.items()
         if row.get("status") == "active"
     }
     excluded_active_configuration_codes = sorted(
         set(all_active_configurations) & excluded_configurations
     )
     configurations = {
-        code: row
-        for code, row in all_active_configurations.items()
+        code: row for code, row in all_configurations.items()
         if code not in excluded_configurations
     }
     scalar_rows = [
@@ -468,27 +469,35 @@ def collect(
         row["code"]: str(row.get("document_date", ""))
         for row in rows(master / "sources.csv")
     }
+    def scoped_configuration_refs(payload: dict[str, object]) -> list[object]:
+        refs: list[object] = []
+        for ref in payload.get("configurations", []):
+            if isinstance(ref, str):
+                code, source = ref, ""
+            elif isinstance(ref, dict):
+                code = str(ref.get("configuration_code", ""))
+                source = str(ref.get("source_code", ""))
+            else:
+                continue
+            if code not in configurations:
+                continue
+            source_date = source_document_dates.get(source, "") if source else ""
+            if scope_as_of_value and source_date and source_date > scope_as_of_value:
+                continue
+            # A retired configuration remains eligible in a historical
+            # analysis only when its linked source predates the cutoff.
+            if all_configurations[code].get("status") != "active":
+                if not scope_as_of_value or not source_date or source_date > scope_as_of_value:
+                    continue
+            refs.append(ref)
+        return refs
+
     scope_files: list[Path] = []
     for path in sorted(reporting.glob("*_completeness.json")):
         payload = json.loads(path.read_text(encoding="utf-8"))
         effective_from = payload.get("effective_from")
-        if scope_as_of_value and effective_from:
-            if str(effective_from) > scope_as_of_value:
-                continue
-        elif scope_as_of_value:
-            future_sources = sorted({
-                str(ref["source_code"])
-                for ref in payload.get("configurations", [])
-                if isinstance(ref, dict)
-                and isinstance(ref.get("source_code"), str)
-                and source_document_dates.get(ref["source_code"], "") > scope_as_of_value
-            })
-            if future_sources:
-                raise ValueError(
-                    f"{path.name}: effective_from is required because linked source "
-                    f"document dates are later than analysis cutoff {scope_as_of_value}: "
-                    + ", ".join(future_sources)
-                )
+        if scope_as_of_value and effective_from and str(effective_from) > scope_as_of_value:
+            continue
         if path.name in {
             "bigster_mildhybridg140_4x2_automatic_completeness.json",
             "bigster_tribrid150_4x4_automatic_completeness.json",
@@ -504,10 +513,9 @@ def collect(
     scoped_configuration_codes: set[str] = set()
     for path in scope_files:
         payload = json.loads(path.read_text(encoding="utf-8"))
-        for ref in payload.get("configurations", []):
+        for ref in scoped_configuration_refs(payload):
             code = ref if isinstance(ref, str) else str(ref.get("configuration_code", ""))
-            if code in configurations:
-                scoped_configuration_codes.add(code)
+            scoped_configuration_codes.add(code)
     unscoped_active_configuration_codes = sorted(
         set(configurations) - scoped_configuration_codes
     )
@@ -532,14 +540,12 @@ def collect(
                 else []
             )
         }
-        for ref in payload.get("configurations", []):
+        for ref in scoped_configuration_refs(payload):
             if isinstance(ref, str):
                 code, source = ref, ""
             else:
                 code = str(ref.get("configuration_code", ""))
                 source = str(ref.get("source_code", ""))
-            if code not in configurations:
-                continue
             # A technical slot may be source-specific. Count it only against
             # the exact source named by this configuration reference.
             applicable_technical = sorted({
