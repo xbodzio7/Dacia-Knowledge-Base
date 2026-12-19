@@ -93,12 +93,12 @@ jobs:
           export GITHUB_ACTIONS=true
           export GITHUB_REF=refs/heads/main
           mkdir -p "$RUNNER_TEMP/dkb-ae-receipts"
-          python "$STAGING/tools/dkb_ae_import_executor.py" \\
-            --root "$STAGING" \\
-            --manifest "$MANIFEST_PATH" \\
-            --receipt "$RUNNER_TEMP/dkb-ae-receipts/execution-receipt.json" \\
-            --apply-approved \\
-            --approval "$APPROVAL" \\
+          python "$STAGING/tools/dkb_ae_import_executor.py" \
+            --root "$STAGING" \
+            --manifest "$MANIFEST_PATH" \
+            --receipt "$RUNNER_TEMP/dkb-ae-receipts/execution-receipt.json" \
+            --apply-approved \
+            --approval "$APPROVAL" \
             --expected-manifest-sha256 "$EXPECTED_MANIFEST_SHA256"
           python - "$RUNNER_TEMP/dkb-ae-receipts/execution-receipt.json" "$PACKAGE_ID" "$EXPECTED_MANIFEST_SHA256" <<'PY'
           import json, pathlib, sys
