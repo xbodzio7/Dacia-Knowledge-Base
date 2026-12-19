@@ -105,15 +105,25 @@ def _check_executor_contract() -> None:
         "status": "queued_for_activation",
         "package": {
             "id": "latest_official_cennik_current_state_reconciliation_20261215_001",
-            "kind": "source_cennik_reconciliation",
+            "kind": "current_cennik_reconciliation",
             "status": "planned",
         },
     }
     preflight = preflight_spec(queued_cennik)
     assert preflight == ("official_cennik_current_state_reconciliation.py", "--json")
+    active_cennik = {
+        "status": "ready_for_maintainer",
+        "package": {
+            "id": "latest_official_cennik_current_state_reconciliation_20261215_001",
+            "kind": "current_cennik_reconciliation",
+            "status": "active",
+        },
+    }
+    assert preflight_spec(active_cennik) == ("official_cennik_current_state_reconciliation.py", "--json")
+    assert execution_spec(active_cennik) is None
     assert preflight_spec({
         "status": "queued_for_activation",
-        "package": {"id": "unregistered-package", "kind": "source_cennik_reconciliation"},
+        "package": {"id": "unregistered-package", "kind": "current_cennik_reconciliation"},
     }) is None
     assert preflight_spec({
         "status": "queued_for_activation",
@@ -124,10 +134,10 @@ def _check_executor_contract() -> None:
     }) is None
     assert preflight_spec({"status": "blocked_no_next_package"}) is None
     assert preflight_spec({
-        "status": "ready_for_maintainer",
+        "status": "blocked_package_not_active",
         "package": {
             "id": "latest_official_cennik_current_state_reconciliation_20261215_001",
-            "kind": "source_cennik_reconciliation",
+            "kind": "current_cennik_reconciliation",
         },
     }) is None
 

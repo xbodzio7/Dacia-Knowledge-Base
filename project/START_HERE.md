@@ -37,6 +37,7 @@ Read the following documents and state resources in exactly this order:
 21. `DATA_COMPLETION_ACCELERATION.md`
 22. `RELIABILITY_AND_THROUGHPUT_GUARDS.md`
 23. `data/source_intake/official_cennik_source_priority_20261215.json`
+24. `DKB_AUTONOMOUS_ENGINE_PHASE_3.md` when resuming AE implementation, diagnosing an executor skip, or changing execution/publication behavior
 
 `README.md` may be consulted if additional project context is required.
 

@@ -30,8 +30,8 @@ EXECUTOR_REGISTRY: dict[str, tuple[str, ...]] = {
 
 # The cennik evidence runner delegates its six importer-contract checks to
 # official_cennik_current_master_contract_audit.py; keep that dependency explicit.
-# A planned package may run only this fixed, read-only prerequisite check.
-# It does not activate or execute the package's reconciliation/import work.
+# The canonical cennik package is already active. Run its fixed read-only
+# reconciliation for queued and active plans; never treat this as a data import.
 PREFLIGHT_REGISTRY: dict[str, tuple[str, ...]] = {
     "latest_official_cennik_current_state_reconciliation_20261215_001": (
         "official_cennik_current_state_reconciliation.py",
@@ -53,13 +53,13 @@ def execution_spec(plan: dict[str, Any]) -> tuple[str, ...] | None:
 
 
 def preflight_spec(plan: dict[str, Any]) -> tuple[str, ...] | None:
-    if plan.get("status") != "queued_for_activation":
+    if plan.get("status") not in {"queued_for_activation", "ready_for_maintainer"}:
         return None
     package = plan.get("package")
     if not isinstance(package, dict):
         return None
     package_id = package.get("id")
-    if not isinstance(package_id, str) or package.get("kind") != "source_cennik_reconciliation":
+    if not isinstance(package_id, str) or package.get("kind") != "current_cennik_reconciliation":
         return None
     return PREFLIGHT_REGISTRY.get(package_id)
 
@@ -82,7 +82,7 @@ def _markdown(result: dict[str, Any]) -> str:
     ]
     if result.get("execution_boundary") == "read_only_prerequisite_check":
         lines.extend([
-            "> This is a read-only current-cennik evidence reconciliation. It verifies all six archived PDF identities and page counts, requires retained page-level review evidence for every physical page, fingerprints current master inputs, and runs the six fixed model-specific importer contract checks. It reuses existing reports and does not extract/render PDFs, apply imports, mutate master data, or resolve named semantic deferrals.",
+            "> This is a read-only current-cennik evidence reconciliation. It verifies all six archived PDF identities and page counts, requires retained page-level review evidence for every physical page, fingerprints current master inputs, and runs the six fixed model-specific importer contract checks. It reuses existing reports and does not extract/render PDFs, apply imports, mutate master data, create branches/PRs, or resolve named semantic deferrals.",
             "",
         ])
     else:

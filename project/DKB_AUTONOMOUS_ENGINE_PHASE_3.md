@@ -1,0 +1,79 @@
+# DKB Autonomous Engine — Phase 3: Controlled package execution
+
+**Status:** in progress  
+**Owner objective:** make AE perform bounded DKB work end-to-end where deterministic repository automation is sufficient, while retaining source/evidence safeguards and the existing six-check merge policy.
+
+## Production defect found — 2026-12-19
+
+After PR #1150 merged as `e1bfbbe20db7eb680e5ea23bd894aa23a97fecfc`, post-merge AE run #50500808040 selected the correct canonical package:
+
+- ID: `latest_official_cennik_current_state_reconciliation_20261215_001`
+- kind: `current_cennik_reconciliation`
+- status: `active`
+- planner result: `ready_for_maintainer`
+
+The executor still returned `skipped_no_allowlisted_executor`. The registry gate was stale in two ways: it accepted only the obsolete package kind `source_cennik_reconciliation`, and the preflight function accepted only `queued_for_activation`, not the active plan status. The job was green despite doing no package work.
+
+The current branch corrects both conditions and adds regression assertions for the exact active canonical package, queued packages, unknown IDs, wrong kinds and blocked plans.
+
+## Implemented in this increment
+
+1. Bind the fixed cennik reconciliation command to the canonical package ID and current kind `current_cennik_reconciliation`.
+2. Permit this read-only preflight for `queued_for_activation` and `ready_for_maintainer` plans.
+3. Keep the command and arguments fixed in trusted code. No shell text, script path or CLI arguments are accepted from state/PR data.
+4. Keep the workflow's `contents: read` and `pull-requests: read` permissions unchanged.
+5. Keep the cennik runner read-only: it verifies archived source identities, retained physical-page dispositions, master fingerprints and six model importer contracts. It does not import data or resolve semantic deferrals.
+
+## Target architecture
+
+AE is the control plane and execution supervisor; it should reuse existing DKB importers, validators, report generators and package workflows rather than duplicate them.
+
+| Capability | Required behavior | State |
+|---|---|---|
+| Canonical task selection | Read `project/state.json`, validate referenced artifacts and select one declared package | Implemented |
+| Exact package dispatch | Match package ID + kind + lifecycle status to a trusted executor | First active-package correction in progress |
+| Deterministic read-only audits | Execute fixed source/master/report validators and publish semantic result | First PDF ledger and current-cennik audit registered |
+| Declarative import execution | Read a versioned package manifest; validate source SHA, source/page evidence, exact configuration mapping, natural keys and import-spec paths; apply only in disposable staging | Not implemented |
+| Regression and report refresh | Run focused tests, report-impact/freshness, project-state and documentation-baseline generators in staging | Existing tools available; not yet orchestrated generically |
+| Artifact receipt | Produce a manifest with exact file list, SHA-256, source identities, package ID, base SHA and staged result SHA | Not implemented generically |
+| Privileged publisher | Independently validate the immutable artifact and current main SHA, create a package branch, commit only allowlisted paths and open a PR | Existing Stepway-specific pattern only |
+| CI supervisor | Dispatch required checks for exact PR head, classify failures, retry only safe transient failures with bounded attempts | Missing-dispatch controller implemented; recovery classifier/retry not implemented |
+| Merge supervisor | Merge only after all six required checks pass on the exact current head, current base, zero-behind and clean mergeability | Owner policy exists; AE workflow does not yet perform this |
+| Evidence interpretation | Preserve source/page/configuration context and uncertainty; escalate ambiguous mappings | Human/assistant-assisted; no secured model endpoint in Actions |
+
+## Safe import and publication contract (required before enabling writes)
+
+A future package import manifest must be declarative and package-scoped. It must not contain executable commands. Each operation must identify a supported importer type, a repository-relative import-spec path under the package's own directory, the source code and source hash, the exact page/evidence receipt, and the expected target master tables.
+
+The trusted executor will map importer types to fixed commands. It must reject:
+- unknown package IDs or kinds;
+- inactive/complete packages;
+- absolute paths, traversal, symlinks or files outside the package scope;
+- unregistered importer types or arbitrary command arguments;
+- missing/mismatched source SHA, page receipt or configuration mappings;
+- duplicate natural keys or already-imported facts;
+- any proposed value marked NC, ambiguous, inferred or semantically deferred;
+- changed main/base/head identity during staging or publication;
+- artifacts containing paths outside the package's explicit output allowlist.
+
+All writes must occur in a disposable staging checkout first. The runner must execute the importer's `--verify`/check mode, focused tests, report impact/freshness, project-state and documentation-baseline checks. A privileged publisher must revalidate exact artifact hashes and current main before creating a PR. It must never write directly to `main`.
+
+## Boundaries that cannot be hidden
+
+GitHub Actions cannot call the reasoning process in this ChatGPT session. A fully model-driven source-reading worker would require a separately provisioned model endpoint, credentials, data handling controls and explicit budget/security policy. Do not invent such an endpoint or use TinyFish. Until then, source interpretation and ambiguous evidence decisions remain in the assistant/maintainer layer; AE should automate deterministic acquisition, validation, import staging and publication around those decisions.
+
+The current cennik package has unresolved semantic/source deferrals. The first executor is therefore deliberately read-only. Do not turn the six existing `--check` importers into `--apply` operations: those importer contracts represent already-imported historical/current catalogue data and are not an approved manifest for new facts.
+
+## Acceptance criteria
+
+- [ ] The corrected contract passes on Python 3.10, 3.13 and 3.14.
+- [ ] Post-merge AE run on main reports `preflight_success` for the active current-cennik package, with the six-family runner's actual result visible in logs and run summary.
+- [ ] The runner does not re-render or re-extract any retained PDF pages.
+- [ ] A separate manifest-driven staging runner has positive and negative tests for idempotency, exact source/config mapping, path containment, source hash, output allowlist and duplicate prevention.
+- [ ] A separate privileged publisher validates artifact provenance and current main SHA before creating a PR.
+- [ ] Exact-head CI supervisor and automatic merge use the six required checks; branch protection remains unchanged.
+- [ ] End-to-end recovery is tested with injected importer, report-freshness, CI and stale-base failures.
+
+## Current rollout
+
+The active-package routing correction is proposed in PR `ae/phase-3-controlled-execution-20261219`. Do not describe AE as fully autonomous until the staging runner, publisher and exact-head supervisor acceptance criteria above have been demonstrated in production.
