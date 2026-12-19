@@ -11,6 +11,9 @@ from pathlib import Path
 from typing import Iterable, Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from configuration_lifecycle import is_available_on_source_date  # noqa: E402
+
 MASTER = ROOT / "data" / "master"
 SNAPSHOT = ROOT / "project" / "sources" / "dacia-pl-cross-model-option-coverage-20260724.json"
 SOURCE_CODE = "src_pl_cross_model_option_coverage_20260724"
