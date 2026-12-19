@@ -1,10 +1,10 @@
 # Striker MY26 technical data review — 2026-11-24
 
 Report ID: striker_my26_technical_data_review_20261124_001
-Generated: 2026-11-24T23:14:37.388Z
-Analysed commit: db0aa2b006faa8fb7abe7a64bdc915fd6ea96107
+Generated: 2026-12-19T14:00:00+01:00
+Analysed commit: 2bbaccb7f961bdca53646bc14c54bdedc719b89d
 Status: current
-Scope: Official Polish Striker MY26 cennik effective 2026-11-02; technical and performance evidence from page 6 and exterior-dimension evidence from page 7, across 11 exact source-linked configurations. 423 scalar observations and 21 bounded ranges are imported; unresolved source semantics remain excluded.
+Scope: Official Polish Striker MY26 cennik effective 2026-11-02; technical and performance evidence from pages 6–7 across 11 exact source-linked configurations. 453 scalar observations and 21 bounded ranges are imported, including eight standing-kilometre, eleven minimum running-order mass and eleven maximum folded-seat cargo-volume observations. Remaining source semantics stay excluded.
 
 ## Scope and source
 
@@ -15,7 +15,7 @@ Scope: Official Polish Striker MY26 cennik effective 2026-11-02; technical and p
 
 ## Imported data
 
-- **423 scalar observations** across 42 declarative import specifications
+- **453 scalar observations** across 45 declarative import specifications
 - **21 bounded-range observations** across 3 range specifications
 - Observation date: 2026-11-02
 
@@ -29,7 +29,7 @@ The hybrid 150 row prints engine output plus a 10 kW traction motor; no combined
 
 Petrol/LPG distinctions are preserved for mild hybrid-G 140 acceleration, tank capacity, CO₂ and combined fuel consumption. Printed intervals are stored as bounded ranges, not flattened. Hybrid 155 CO₂ notation `95/96` remains unresolved.
 
-Minimum luggage volume is imported using `boot_capacity`. Maximum folded-seat volume is not imported because no existing attribute unambiguously captures its measurement basis.
+Minimum luggage volume is imported using `boot_capacity`. Maximum folded-seat volume is separately imported as `maximum_cargo_volume_rear_seats_folded`, preserving its rear-seats-folded measurement basis.
 
 ### Dimensions
 
@@ -38,10 +38,9 @@ The page-7 vector diagram was visually inspected because its measurements are no
 ## Explicit exclusions
 
 - Hybrid 155 CO₂ `95/96`: no unsupported range or trim mapping.
-- Minimum mass ready to drive: not mapped to kerb-weight attributes.
-- Maximum folded-seat luggage volume: no exact existing attribute.
+- Minimum mass in running order without options: imported as `minimum_mass_running_order_without_options`, distinct from kerb weight.
 - Tyre-size list: no trim-level standard/optional fitment crosswalk; only summer tyre season is recorded.
-- 1000 m standing-start time: no matching attribute; `NC` is not converted to a number.
+- 1000 m standing-start time: 32 s is imported for mild hybrid-G 140 manual/automatic and hybrid 150 4x4; Hybrid 155 is explicitly `NC` and remains without a numeric value.
 - Interior/seat diagram measurements with unexplained asterisks and unlabeled endpoints remain unresolved.
 
 ## Non-changes
