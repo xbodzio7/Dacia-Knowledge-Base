@@ -1,7 +1,7 @@
 {
   "version": 1,
   "kind": "striker_my26_technical_data_review",
-  "reviewed_on": "2026-11-24",
+  "reviewed_on": "2026-12-19",
   "status": "complete",
   "source": {
     "source_code": "src_pl_striker_price_my26_20261102",
@@ -37,9 +37,9 @@
     7
   ],
   "migration": {
-    "scalar_values": 431,
+    "scalar_values": 453,
     "range_values": 21,
-    "scalar_import_specs": 43,
+    "scalar_import_specs": 45,
     "range_import_specs": 3,
     "attributes": [
       "engine_type",
@@ -84,7 +84,9 @@
       "rear_overhang",
       "ground_clearance",
       "seasonal_tyre_type",
-      "standing_km"
+      "standing_km",
+      "minimum_mass_running_order_without_options",
+      "maximum_cargo_volume_rear_seats_folded"
     ],
     "range_attributes": [
       "max_power_rpm",
@@ -259,6 +261,12 @@
         "mild_auto": 503,
         "hybrid150": 497,
         "hybrid155": 501
+      },
+      "minimum_mass_running_order_without_options": {
+        "mild_manual": 1475,
+        "mild_auto": 1502,
+        "hybrid150": 1523,
+        "hybrid155": 1479
       }
     },
     "tyres": {
@@ -269,6 +277,12 @@
       ],
       "season": "summer",
       "fitment": "powertrain-column list; no trim-level standard/optional mapping"
+    },
+    "boot_max_rear_seats_folded_l": {
+      "mild_manual": 1591,
+      "mild_auto": 1591,
+      "hybrid150": 1621,
+      "hybrid155": 1590
     }
   },
   "page_7": {
@@ -313,18 +327,6 @@
       "reason": "The source prints two values without a grade, wheel or other applicability crosswalk; no range or trim assignment is inferred."
     },
     {
-      "item": "minimum mass ready to drive without options",
-      "source_text": "1475 / 1502 / 1523 / 1479 kg",
-      "classification": "not_imported_semantic_mismatch",
-      "reason": "Not equated with existing kerb-weight attributes."
-    },
-    {
-      "item": "maximum luggage volume after folding rear seat",
-      "source_text": "1591 / 1591 / 1621 / 1590 L",
-      "classification": "not_imported_no_exact_attribute",
-      "reason": "No existing attribute unambiguously captures the source's folded-seat maximum-volume basis."
-    },
-    {
       "item": "tyre sizes",
       "source_text": "215/60 R17; 215/55 R18; 225/45 R19",
       "classification": "not_imported_applicability_unresolved",
@@ -349,9 +351,9 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "striker_my26_technical_data_review_20261124_001",
-    "generated_at": "2026-11-24T23:14:37.388Z",
+    "generated_at": "2026-12-19T14:00:00+01:00",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
-    "base_commit_sha": "db0aa2b006faa8fb7abe7a64bdc915fd6ea96107",
+    "base_commit_sha": "2bbaccb7f961bdca53646bc14c54bdedc719b89d",
     "input_files": [
       {
         "path": "PDF/Cenniki/striker-price.pdf",
@@ -359,7 +361,7 @@
         "sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35"
       }
     ],
-    "scope": "Official Polish Striker MY26 cennik effective 2026-11-02; technical and performance evidence from page 6 and exterior-dimension evidence from page 7, across 11 exact source-linked configurations. 431 scalar observations and 21 bounded ranges are imported; eight exact standing-kilometre observations were added after identifying the existing canonical attribute. Remaining source semantics stay excluded.",
+    "scope": "Official Polish Striker MY26 cennik effective 2026-11-02; technical and performance evidence from pages 6–7 across 11 exact source-linked configurations. 453 scalar observations and 21 bounded ranges are imported, including eight standing-kilometre, eleven minimum running-order mass and eleven maximum folded-seat cargo-volume observations. Remaining source semantics stay excluded.",
     "status": "current",
     "reviewed_on": "2026-12-19"
   },
@@ -374,19 +376,21 @@
     },
     {
       "finding_id": "striker-my26-minimum-running-order-mass-semantics",
-      "status": "out_of_scope",
+      "status": "resolved",
       "evidence_refs": [
         "PDF/Cenniki/striker-price.pdf#page=6"
       ],
-      "last_verified_at": "2026-11-24T23:14:37.388Z"
+      "last_verified_at": "2026-12-19T14:00:00+01:00",
+      "detail": "Resolved by introducing the distinct minimum_mass_running_order_without_options attribute; eleven exact values are imported. These values are not mapped to kerb_weight."
     },
     {
       "finding_id": "striker-my26-maximum-folded-seat-luggage-volume",
-      "status": "out_of_scope",
+      "status": "resolved",
       "evidence_refs": [
         "PDF/Cenniki/striker-price.pdf#page=6"
       ],
-      "last_verified_at": "2026-11-24T23:14:37.388Z"
+      "last_verified_at": "2026-12-19T14:00:00+01:00",
+      "detail": "Resolved by introducing maximum_cargo_volume_rear_seats_folded; eleven exact values are imported without conflating them with luggage-cover or seat-back VDA capacities."
     },
     {
       "finding_id": "striker-my26-tyre-size-trim-fitment",
@@ -402,8 +406,8 @@
       "evidence_refs": [
         "PDF/Cenniki/striker-price.pdf#page=6"
       ],
-      "last_verified_at": "2026-11-24T23:14:37.388Z",
-      "detail": "The source's exact 1000 m standing-start time is represented by the existing canonical standing_km attribute. Eight observations were imported for the two mild-hybrid-G 140 manual, three mild-hybrid-G 140 automatic and three hybrid 150 4x4 configurations. Hybrid 155 is explicitly NC and remains without a numeric observation."
+      "last_verified_at": "2026-12-19T14:00:00+01:00",
+      "detail": "Resolved by eight source-exact observations under the existing canonical standing_km attribute; the hybrid 155 column is explicitly NC and remains without a numeric value."
     },
     {
       "finding_id": "striker-my26-interior-dimension-asterisks",
