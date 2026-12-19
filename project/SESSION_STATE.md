@@ -799,3 +799,16 @@ The two new active Expression Eco-G 120 automatic configurations (5-seat 88,950 
 The brochure candidate ledger contains 134 candidate fragments on pages 14–17 and 221 across pages 14–18, 22–23. Candidate totals are not missing-value totals. Preserve unresolved YouClip mounting-point count and exact phone-holder mapping. Reuse prior page reviews and imports; no PDF rerender or re-extraction.
 
 The current PR head still requires a fresh complete six-check validation after all final corrections. Do not merge from cancelled or stale CI evidence. The immediate next data task is exact candidate-level reconciliation of remaining current-cennik pages 2–3 for the 13 active priced configurations, reusing all existing rows and the completed page-5 technical table.
+
+
+## 2026-12-19 — Jogger current-cennik scope and coverage refresh
+
+- PR #1149 remains open; only merge after all six required checks pass on the exact latest head and the base remains current. Main and branch protection are unchanged.
+- The current Jogger MY26 cennik reconciliation effective 2026-12-08 is retained as the active source; pages 2–8 were reused from the identical 2026-11-02 edition, with no repeat PDF rendering or extraction.
+- Historical Jogger configurations remain inactive in the current catalogue. The status validator now permits inactive configuration records, while dated completeness scopes use explicit `effective_from` dates.
+- Jogger Eco-G 120 manual scope now declares 93 technical slots after removing the equipment-domain duplicates `rear_windows_power` and `side_mirrors_electric_adjustment`; 11 technical gaps remain ambiguous pending cennik evidence.
+- Jogger Hybrid 155 automatic scope now declares 92 technical slots; two Extreme key-count gaps remain ambiguous. Third-row folding remains not applicable for five-seat versions.
+- Comparison logic ignores scalar records for attributes already declared in the equipment domain, preventing duplicate technical counting while retaining equipment availability as canonical.
+- Verified PDF candidate coverage was refreshed to 2026-12-19: 1,583 candidates (128 covered, 122 ambiguous, 1,138 unresolved, 195 explicit non-import). Active evidence inventory: 7,823 scalar values, 365 ranges and 10,292 availability rows.
+- Added a GitHub Actions refresh/writeback workflow for the candidate coverage JSON/Markdown and generated project state summary. Its first report refresh and state-summary regeneration completed successfully.
+- Baseline synchronized to 2,127 tests and 24,780 master rows. Reuse existing analysis artifacts; do not re-render or re-extract unchanged PDF pages.
