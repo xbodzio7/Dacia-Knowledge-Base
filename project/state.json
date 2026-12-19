@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2126,
+    "tests": 2127,
     "csv_files": 49,
     "rows": 24780,
     "configuration_values": 9193,
@@ -274,5 +274,8 @@
     "reason": "The retained current-cennik import facts checked against current master showed no additional missing rows in the completed comparisons; remaining cennik semantic/source deferrals are retained. The next source with a concrete unreviewed candidate backlog is Duster Mini, with 460 candidates across 18 residual pages.",
     "decision_ref": "Project Owner instruction to prioritize genuinely missing data; data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json; project/packages/duster-mini-brochure-residual-source-wide-inventory-20261215.md."
   },
-  "next_action": "Start the Jogger 2025-12-17 brochure source-wide reconciliation. Reuse page 19-21 evidence and all existing imports; process only residual pages 1-18 and 22-23 and import exact verified gaps."
+  "next_action": "Start the Jogger 2025-12-17 brochure source-wide reconciliation. Reuse page 19-21 evidence and all existing imports; process only residual pages 1-18 and 22-23 and import exact verified gaps.",
+  "history": [
+    "Expanded Jogger Eco-G 120 manual completeness from 57 to 95 technical slots using existing source-backed observations; surfaced 19 genuine unfilled configuration/attribute slots as ambiguous pending current-cennik review. Historical configuration records remain inactive, and the status validator now explicitly accepts inactive configuration lifecycle status. Added a regression test; baseline is 2,127 tests, 24,780 master rows."
+  ]
 }
