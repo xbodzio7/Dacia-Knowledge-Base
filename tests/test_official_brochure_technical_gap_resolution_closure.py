@@ -21,6 +21,11 @@ SOURCES = {
     "src_pl_bigster_brochure_20251210",
     "src_pl_duster_mini_brochure_20251020",
 }
+LATER_JOGGER_CONFIGURATIONS = {
+    "jogger_expression_5seat_ecog120_automatic",
+    "jogger_expression_7seat_ecog120_automatic",
+}
+
 EXPECTED_SCALAR = Counter(
     {
         "src_pl_sandero_brochure_20260202": 92,
@@ -71,6 +76,7 @@ class OfficialBrochureTechnicalGapResolutionClosureTests(unittest.TestCase):
             and not 8970 <= int(row["id"]) <= 8984  # Later page-20 import, outside the July review.
             and not 9054 <= int(row["id"]) <= 9065  # Later Sandero brochure import, outside the July review.
             and not 9066 <= int(row["id"]) <= 9074  # Later Duster Mini speaker-count imports, outside the July review.
+            and row["configuration_code"] not in LATER_JOGGER_CONFIGURATIONS
             and not 9075 <= int(row["id"]) <= 9118  # Later Jogger steering-type and USB-port imports, outside the July review.
         ]
         cls.ranges = [
