@@ -111,6 +111,7 @@ jobs:
               raise SystemExit("Executor must not publish.")
           PY
           cp "$STAGING/data/master/configuration_attribute_values.csv" "$RUNNER_TEMP/dkb-ae-receipts/configuration_attribute_values.csv"
+          cp "$STAGING/data/master/configuration_attribute_value_ranges.csv" "$RUNNER_TEMP/dkb-ae-receipts/configuration_attribute_value_ranges.csv"
           python - "$RUNNER_TEMP/dkb-ae-receipts/provenance.json" "$RUNNER_TEMP/dkb-ae-receipts/execution-receipt.json" "$PACKAGE_ID" "$EXPECTED_MANIFEST_SHA256" <<'PY'
           import hashlib, json, os, pathlib, sys
           out, receipt_path, package_id, manifest_sha = sys.argv[1:]
@@ -127,6 +128,10 @@ jobs:
               "manifest_sha256": manifest_sha,
               "receipt_sha256": digest(receipt_path),
               "master_csv_sha256": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_attribute_values.csv"),
+              "master_csv_sha256_by_path": {
+                  "data/master/configuration_attribute_values.csv": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_attribute_values.csv"),
+                  "data/master/configuration_attribute_value_ranges.csv": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_attribute_value_ranges.csv")
+              },
               "writes_performed": receipt["writes_performed"],
               "publication_performed": False
           }
@@ -142,5 +147,6 @@ jobs:
             ${{ runner.temp }}/dkb-ae-receipts/execution-receipt.json
             ${{ runner.temp }}/dkb-ae-receipts/provenance.json
             ${{ runner.temp }}/dkb-ae-receipts/configuration_attribute_values.csv
+            ${{ runner.temp }}/dkb-ae-receipts/configuration_attribute_value_ranges.csv
           if-no-files-found: error
           retention-days: 90
