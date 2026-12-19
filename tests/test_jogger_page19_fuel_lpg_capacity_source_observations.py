@@ -11,6 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 from tools.import_configuration_values import _compact_text, extract_page_candidates
+from tools.configuration_lifecycle import is_available_on_source_date
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "data/master"
@@ -160,15 +161,26 @@ class JoggerPage19FuelLpgCapacitySourceObservationTests(unittest.TestCase):
         self.assertIn(_compact_text(SOURCE_ROW), page_text)
         self.assertIn(_compact_text(FOOTNOTE), page_text)
 
-    def test_targets_are_active_and_linked_to_brochure(self) -> None:
-        active = {row["code"] for row in rows(MASTER / "configurations.csv") if row["status"] == "active"}
+    def test_targets_were_available_on_brochure_date_and_linked(self) -> None:
+        configurations = {
+            row["code"]: row
+            for row in rows(MASTER / "configurations.csv")
+        }
         linked = {
             row["configuration_code"]
             for row in rows(MASTER / "source_configurations.csv")
-            if row["source_code"] == SOURCE and row["relationship"] == "brochure_technical_data_for"
+            if row["source_code"] == SOURCE
+            and row["relationship"] == "brochure_technical_data_for"
         }
-        self.assertTrue(set(ALL_CONFIGURATIONS) <= active)
-        self.assertTrue(set(ALL_CONFIGURATIONS) <= linked)
+        targets = ALL_CONFIGURATIONS
+        self.assertTrue(
+            all(
+                code in configurations
+                and is_available_on_source_date(configurations[code], "2025-12-17")
+                for code in targets
+            )
+        )
+        self.assertTrue(targets <= linked)
 
     def test_capacity_semantics_are_not_collapsed(self) -> None:
         selected = [row for row in self.values if 3384 <= int(row["id"]) <= 3425]
