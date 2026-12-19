@@ -16,6 +16,7 @@ from typing import Any, Iterable, Mapping, Sequence
 
 RECONCILIATION_VERSION = 1
 RECONCILIATION_KIND = "verified_pdf_candidate_coverage_reconciliation"
+# Current active-master snapshot, refreshed after the December 2026 Jogger catalogue reconciliation.
 RECONCILED_ON = "2026-12-19"
 DEFAULT_LEDGER = Path("data/reporting/official_dacia_pdf_candidate_ledger.json")
 DEFAULT_REVIEW = Path("data/reporting/verified_pdf_candidate_ledger_review.json")
