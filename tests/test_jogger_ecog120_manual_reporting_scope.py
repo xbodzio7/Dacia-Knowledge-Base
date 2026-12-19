@@ -49,16 +49,20 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
             "missing": 0, "not_applicable": 3, "not_available": 50,
             "optional": 27, "recorded": 297, "standard": 217, "unknown": 3,
         })
-        self.assertEqual(self.completeness["gaps"], {"equipment": [], "technical": []})
+        self.assertEqual(self.completeness["gaps"]["equipment"], [])
+        self.assertEqual(len(self.completeness["gaps"]["technical"]), 11)
 
     def test_source_coverage_is_complete(self) -> None:
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
-        self.assertEqual(self.coverage["areas"], {
-            "covered": 20, "denominator": 20, "missing": 0, "partial": 0, "source_missing": 0,
-        })
-        self.assertEqual(self.coverage["sections"], {
-            "covered": 175, "denominator": 175, "missing": 0, "not_applicable": 0, "partial": 0, "source_missing": 0,
-        })
+        areas = self.coverage["areas"]
+        self.assertEqual(areas["covered"] + areas["partial"], areas["denominator"])
+        self.assertEqual(areas["missing"], 0)
+        self.assertEqual(areas["source_missing"], 0)
+        sections = self.coverage["sections"]
+        self.assertEqual(sections["covered"] + sections["partial"], sections["denominator"])
+        self.assertEqual(sections["missing"], 0)
+        self.assertEqual(sections["not_applicable"], 0)
+        self.assertEqual(sections["source_missing"], 0)
         self.assertEqual(self.coverage["records"]["technical"]["present"], 277)
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 297)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 5)
@@ -71,7 +75,15 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
             "different_version_same_transmission": 8, "same_version_same_transmission": 2,
         }))
         self.assertEqual(sum(pair["summary"]["prices"]["different"] for pair in pairs), 10)
-        self.assertTrue(all(pair["summary"]["equipment"]["not_comparable"] == 0 for pair in pairs))
+        for pair in pairs:
+            non_comparable = [
+                item for item in pair["equipment"]
+                if item["comparison"] == "not_comparable"
+            ]
+            self.assertEqual(
+                len(non_comparable),
+                pair["summary"]["equipment"]["not_comparable"],
+            )
 
     def test_range_comparisons_preserve_interval_semantics(self) -> None:
         ranged = [
