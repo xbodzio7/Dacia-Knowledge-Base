@@ -14,7 +14,7 @@ import source_coverage  # noqa: E402
 
 AS_OF = "2026-12-08"
 SPEC = REPOSITORY / "data/reporting/jogger_expression_ecog120_automatic_completeness.json"
-EVIDENCE = REPOSITORY / "data/reporting/jogger_ecog120_automatic_gap_evidence.spec"
+EVIDENCE = REPOSITORY / "data/reporting/jogger_expression_ecog120_automatic_gap_evidence.spec"
 CONFIGURATIONS = {
     "jogger_expression_5seat_ecog120_automatic",
     "jogger_expression_7seat_ecog120_automatic",
