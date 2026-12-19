@@ -107,7 +107,7 @@ jobs:
           import hashlib, json, pathlib, re, sys, zipfile
           archive, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
           package_id, run_id, main_sha, manifest_sha = sys.argv[3:]
-          allowed = {"execution-receipt.json", "provenance.json", "configuration_attribute_values.csv", "configuration_attribute_value_ranges.csv", "configuration_prices.csv"}
+          allowed = {"execution-receipt.json", "provenance.json", "configuration_attribute_values.csv", "configuration_attribute_value_ranges.csv", "configuration_prices.csv", "configuration_attribute_availability.csv"}
           out.mkdir(parents=True, exist_ok=True)
           with zipfile.ZipFile(archive) as zf:
               found = {}
@@ -148,7 +148,8 @@ jobs:
           actual_hashes = {
               "data/master/configuration_attribute_values.csv": hashlib.sha256(found["configuration_attribute_values.csv"]).hexdigest(),
               "data/master/configuration_attribute_value_ranges.csv": hashlib.sha256(found["configuration_attribute_value_ranges.csv"]).hexdigest(),
-              "data/master/configuration_prices.csv": hashlib.sha256(found["configuration_prices.csv"]).hexdigest()
+              "data/master/configuration_prices.csv": hashlib.sha256(found["configuration_prices.csv"]).hexdigest(),
+              "data/master/configuration_attribute_availability.csv": hashlib.sha256(found["configuration_attribute_availability.csv"]).hexdigest()
           }
           if expected_hashes != actual_hashes:
               raise SystemExit("Master CSV table hashes mismatch.")
@@ -165,9 +166,10 @@ jobs:
           install -D "$src/configuration_attribute_values.csv" data/master/configuration_attribute_values.csv
           install -D "$src/configuration_attribute_value_ranges.csv" data/master/configuration_attribute_value_ranges.csv
           install -D "$src/configuration_prices.csv" data/master/configuration_prices.csv
+          install -D "$src/configuration_attribute_availability.csv" data/master/configuration_attribute_availability.csv
           python tools/dkb.py project-state --apply
           python tools/dkb.py documentation-baseline --apply
-          python -m unittest -q tests.test_configuration_value_import_specs tests.test_configuration_price_import_specs
+          python -m unittest -q tests.test_configuration_value_import_specs tests.test_configuration_price_import_specs tests.test_configuration_attribute_availability_import_specs
           python tools/dkb.py project-state --check
           python tools/dkb.py documentation-baseline --check
           python tools/dkb.py report-impact --base-ref origin/main --head-ref HEAD
@@ -185,7 +187,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add data/master/configuration_attribute_values.csv data/master/configuration_attribute_value_ranges.csv data/master/configuration_prices.csv README.md CHANGELOG.md project/state.json project/STATE_SUMMARY.md project/SESSION_STATE.md project/ROADMAP.md
+          git add data/master/configuration_attribute_values.csv data/master/configuration_attribute_value_ranges.csv data/master/configuration_prices.csv data/master/configuration_attribute_availability.csv README.md CHANGELOG.md project/state.json project/STATE_SUMMARY.md project/SESSION_STATE.md project/ROADMAP.md
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Verified import produced no repository changes; refusing to create an empty PR."
@@ -197,4 +199,4 @@ jobs:
           git push --set-upstream origin "$branch"
           gh pr create --base main --head "$branch" \
             --title "data(ae): publish approved import package $PACKAGE_ID" \
-            --body "## Approved DKB AE import\n\n- Package: `$PACKAGE_ID`\n- Apply run: [$APPLY_RUN_ID](https://github.com/$GITHUB_REPOSITORY/actions/runs/$APPLY_RUN_ID)\n- Artifact: `$ARTIFACT_ID`\n- Main base: `$EXPECTED_MAIN_SHA`\n- Approved manifest SHA-256: `$EXPECTED_MANIFEST_SHA256`\n\nThe protected write-back workflow independently verified the apply receipt, exact artifact contents and provenance. Only the allowlisted configuration-values, configuration-ranges and catalogue-prices master CSVs plus generated project state/documentation were committed. Required PR checks must pass before merge."
+            --body "## Approved DKB AE import\n\n- Package: `$PACKAGE_ID`\n- Apply run: [$APPLY_RUN_ID](https://github.com/$GITHUB_REPOSITORY/actions/runs/$APPLY_RUN_ID)\n- Artifact: `$ARTIFACT_ID`\n- Main base: `$EXPECTED_MAIN_SHA`\n- Approved manifest SHA-256: `$EXPECTED_MANIFEST_SHA256`\n\nThe protected write-back workflow independently verified the apply receipt, exact artifact contents and provenance. Only the allowlisted configuration-values, configuration-ranges, catalogue-prices and equipment-availability master CSVs plus generated project state/documentation were committed. Required PR checks must pass before merge."
