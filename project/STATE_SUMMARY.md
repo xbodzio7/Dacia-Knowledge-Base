@@ -42,9 +42,9 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 ## Next package
 
-**Jogger 2025-12-17 Brochure Residual Source-Wide Inventory and Reconciliation** — `planned`
+**Latest Official Polish Cennik Current-State Reconciliation** — `in_progress`
 
-Reconcile retained candidates from the archived Polish Jogger brochure against current source-linked master data and import only exact verified missing facts. Reuse all existing page-specific reports, receipts and imports; do not repeat completed pages or extraction.
+Complete the current-source-to-master reconciliation for the six Polish Dacia model families using only the latest official MY26 cenniks. Reuse all existing page reviews and imports; do not repeat PDF extraction or rendering. Treat earlier editions as historical and non-blocking.
 
 ## Autonomy
 
