@@ -18,6 +18,28 @@ The read-only staging/generation jobs do not receive the App token. Existing exa
 **Status:** workflow support implemented on a PR branch; pending exact-head CI and owner-side App creation/installation/secret configuration. This is not yet a production-verified end-to-end App-token flow.
 
 
+### Owner-side GitHub App setup (after this PR is merged)
+
+Create the App under the personal GitHub account `xbodzio7`:
+
+1. Open **Settings → Developer settings → GitHub Apps → New GitHub App**.
+2. Name: `DKB Autonomous Engine` (if unavailable, use `DKB Autonomous Engine Automation`). Homepage URL: `https://github.com/xbodzio7/Dacia-Knowledge-Base`.
+3. Disable **Active** under Webhook; no webhook URL, secret or subscribed events are needed.
+4. Choose **Only on this account** for installation availability.
+5. Under Repository permissions set only:
+   - **Contents: Read and write**
+   - **Pull requests: Read and write**
+   - **Metadata: Read** (GitHub's mandatory permission)
+   Leave all other repository, organization and account permissions at **No access**. Do not grant Actions, Checks, Administration, Workflows or Issues.
+6. Create the App, generate a private key, then use **Install App** and install it only on `xbodzio7/Dacia-Knowledge-Base`.
+7. In that repository open **Settings → Secrets and variables → Actions**:
+   - Add repository variable `DKB_AUTOMATION_APP_ID` with the numeric **App ID** from the App's General page.
+   - Add repository secret `DKB_AUTOMATION_APP_PRIVATE_KEY` with the complete contents of the downloaded PEM file. Never paste the private key into chat, a commit, an issue or a workflow log.
+
+No installation ID, PAT, OAuth client secret, webhook or extra repository setting is required. Do not change branch protection or the repository's default workflow-token permissions. The workflows mint one-hour installation tokens restricted to this repository and request only the permissions needed by that specific write-back job. Until both the variable and secret exist, the workflows keep their current `GITHUB_TOKEN` fallback.
+
+
+
 **Status:** in progress — active-package routing and production preflight verified; controlled import/publish still outstanding  
 **Owner objective:** make AE perform bounded DKB work end-to-end where deterministic repository automation is sufficient, while retaining source/evidence safeguards and the existing six-check merge policy.
 
