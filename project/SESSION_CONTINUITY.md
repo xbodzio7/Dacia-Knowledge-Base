@@ -2762,3 +2762,13 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - The workflow requests `contents: write` and `pull-requests: write` for the explicitly authorized merge operation; Actions write remains for validation dispatch. No branch protection/ruleset mutation, branch updates, or failed-check retries are added.
 - Stale, pending, failed, forked, draft, or non-clean PRs are skipped. Existing stale open PRs are not force-updated or merged.
 - Status: implementation created; exact-head CI and first eligible production merge remain necessary for production verification.
+
+
+## 2026-12-20 — AE merge-supervisor observation and registry write-back hardening
+
+- PR #1185 merged as `e10dfd21ab2f23c541415eaf8d219658c8a06fba`; all six required checks passed on its exact head.
+- Post-merge AE run #50666797855 completed SUCCESS on that merge SHA. The exact-head supervisor ran and safely skipped five stale open PRs (#1147, #1139, #1122, #1121, #1120); none had a base SHA equal to current main. No stale branch was modified or merged. The skip path is production-observed; a successful eligible automatic merge is not yet observed.
+- Follow-up branch `fix/ae-writeback-registry-hash-contract-20261220` makes the remaining legacy primary-master SHA-256 reference in approved-import and write-back derive from `IMPORTER_REGISTRY["configuration_values"]`; the rest of the artifact allowlist/hash map/install paths were already registry-derived.
+- The write-back artifact summary now reports the dynamic member count. Added `tests/test_dkb_ae_writeback_registry_contract.py`.
+- Updated `project/state.json` and `project/DKB_AUTONOMOUS_ENGINE_PHASE_3.md` with these facts and the production-verification boundary.
+- No importer was executed, no master data changed, and no PDF was extracted or rendered. Await exact-head required checks on the hardening PR before merge.
