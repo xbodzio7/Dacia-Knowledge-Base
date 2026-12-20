@@ -52,6 +52,17 @@ The shared helper narrows the installation-token permissions per workflow:
 
 Blank permissions are not requested from the installation token. The App itself must be granted the union of these repository permissions so each workflow can request only its own subset.
 
+## Write paths deliberately not migrated
+
+A repository-wide workflow inventory also found other write-capable workflows. They are intentionally outside this change because they do not create or update a pull-request branch:
+
+- `source-assimilation-jogger-audit.yml`, `source-assimilation-spring-audit.yml` and `source-assimilation-bigster-audit.yml` archive verified source binaries to dedicated data branches.
+- `verified-pdf-candidate-coverage-refresh.yml` refreshes generated reports on the already-pushed branch.
+- `publish-approved-data-product.yml` creates a verified immutable GitHub Release.
+- `dkb-autonomous-engine.yml` performs only the guarded exact-head merge after all six required checks pass; it does not create or synchronize a PR branch.
+
+These paths have separate purposes and do not produce the PR `opened`/`synchronize` events responsible for the approval-required runs. They retain their existing permissions and safety contracts. Do not broaden the App migration to them without a separate demonstrated need.
+
 ## Verification after configuration
 
 After the secrets are added, trigger one safe write-back workflow on an approved test package/PR and confirm:
