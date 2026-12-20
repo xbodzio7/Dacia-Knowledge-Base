@@ -40,11 +40,13 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python
+        if: github.event_name != 'schedule'
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: "3.14"
 
       - name: Install PDF page-count utility for cennik preflight
+        if: github.event_name != 'schedule'
         run: |
           if ! command -v pdfinfo >/dev/null 2>&1; then
             sudo apt-get update
@@ -52,22 +54,25 @@ jobs:
           fi
           pdfinfo -v
       - name: Verify the engine safety contract
+        if: github.event_name != 'schedule'
         run: python tools/dkb_autonomous_engine_contract.py --check
 
       - name: Publish the canonical next-task plan
+        if: github.event_name != 'schedule'
         shell: bash
         run: |
           set -o pipefail
           python tools/dkb_autonomous_engine_planner.py --format markdown | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Execute the allowlisted canonical DKB task
+        if: github.event_name != 'schedule'
         shell: bash
         run: |
           set -o pipefail
           python tools/dkb_autonomous_engine_executor.py --format markdown | tee "$RUNNER_TEMP/dkb-ae-execution.md" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Retain the exact AE execution report as a durable workflow artifact
-        if: always()
+        if: always() && github.event_name != 'schedule'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: dkb-ae-execution-report
