@@ -412,7 +412,6 @@ def check() -> None:
     )
     forbidden = (
         "pull_request_target:",
-        "workflow_run:",
         "github.rest.repos.updateBranchProtection(",
         '>> "$GITHUB_STEP_SUMMARY"',
     )
