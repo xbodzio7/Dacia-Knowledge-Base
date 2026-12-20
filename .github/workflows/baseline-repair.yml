@@ -74,6 +74,13 @@ jobs:
             core.setOutput("base_sha", mainRef.object.sha);
             core.notice(`Discovered PR #${number}: branch ${pr.head.ref}, head ${pr.head.sha}, base ${mainRef.object.sha}.`);
 
+      - name: Prepare repository-scoped automation credential
+        id: dkb-auth
+        uses: ./.github/actions/dkb-automation-token
+        with:
+          app-id: ${{ secrets.DKB_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.DKB_AUTOMATION_APP_PRIVATE_KEY }}
+
       - name: Check out the verified immutable PR head
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -158,6 +165,7 @@ jobs:
           EXPECTED_HEAD_SHA: ${{ needs.generate-baseline-repair.outputs.head_sha }}
           EXPECTED_BASE_SHA: ${{ needs.generate-baseline-repair.outputs.base_sha }}
         with:
+          github-token: ${{ steps.dkb-auth.outputs.token }}
           script: |
             const number = Number(process.env.PR_NUMBER);
             const branch = String(process.env.PR_BRANCH || "");
@@ -192,7 +200,7 @@ jobs:
           ref: ${{ steps.verify.outputs.head_sha }}
           fetch-depth: 0
           persist-credentials: true
-          token: ${{ github.token }}
+          token: ${{ steps.dkb-auth.outputs.token }}
 
       - name: Download generated baseline artifact
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
