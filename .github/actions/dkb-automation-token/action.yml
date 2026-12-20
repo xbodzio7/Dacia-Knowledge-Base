@@ -15,6 +15,15 @@ inputs:
     description: Comma-separated repository allowlist
     required: false
     default: Dacia-Knowledge-Base
+  permission-contents:
+    description: Contents permission requested for this job token
+    required: false
+  permission-pull-requests:
+    description: Pull requests permission requested for this job token
+    required: false
+  permission-actions:
+    description: Actions permission requested for this job token
+    required: false
 outputs:
   token:
     description: Short-lived GitHub App token, or GITHUB_TOKEN until the App is configured
@@ -34,9 +43,9 @@ runs:
         private-key: ${{ inputs.private-key }}
         owner: ${{ inputs.owner }}
         repositories: ${{ inputs.repositories }}
-        permission-contents: write
-        permission-pull-requests: write
-        permission-actions: write
+        permission-contents: ${{ inputs.permission-contents }}
+        permission-pull-requests: ${{ inputs.permission-pull-requests }}
+        permission-actions: ${{ inputs.permission-actions }}
 
     - name: Select credential mode without copying token values
       id: select
