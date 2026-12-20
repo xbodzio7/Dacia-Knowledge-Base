@@ -311,6 +311,7 @@ def check() -> None:
         "persist-credentials: false",
         "python tools/dkb_autonomous_engine_planner.py --format markdown",
         "python tools/dkb_autonomous_engine_executor.py --format markdown",
+        "if: github.event_name != 'schedule'",
         'name: Dispatch the fixed Sandero render-only package when eligible',
         'name: Dispatch the fixed Duster Mini residual render-only package when eligible',
         'const packageId = "duster_mini_brochure_residual_source_wide_inventory_20261215_001"',
@@ -347,6 +348,8 @@ def check() -> None:
         "github.rest.repos.updateBranchProtection(",
         '>> "$GITHUB_STEP_SUMMARY"',
     )
+    if "if: github.event_name != 'schedule'" not in content:
+        raise SystemExit("DKB Autonomous Engine contract failed: scheduled runs must not repeat the read-only cennik preflight.")
     missing = [marker for marker in required if marker not in content]
     executor_required = (
         "def preflight_spec(plan: dict[str, Any])",
