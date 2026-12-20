@@ -353,6 +353,9 @@
         "pull_requests": "write"
       },
       "workflow_token_scope": {
+        ".github/workflows/dkb-autonomous-engine.yml": [
+          "pull-requests:write (exact-head merge only)"
+        ],
         ".github/workflows/baseline-repair.yml": [
           "contents:write"
         ],
