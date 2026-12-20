@@ -304,6 +304,13 @@ def _check_baseline_repair_contract(content: str) -> None:
         'comparison.behind_by !== 0',
         'pr.base.sha !== mainSha',
     )
+    event_driven_required = (
+        "workflow_run:",
+        "      - Repository Baselines",
+        "      - completed",
+        "github.event.workflow_run.conclusion == 'failure'",
+        "github.event_name != 'workflow_run'",
+    )
     repair_required = (
         'run-name: "Baseline Repair PR #${{ inputs.pr_number }} @ ${{ inputs.expected_head_sha }}"',
         "python tools/dkb.py project-state --apply",
@@ -323,6 +330,10 @@ def _check_baseline_repair_contract(content: str) -> None:
         "project/STATE_SUMMARY.md",
     )
     missing = [f"AE baseline recovery marker: {marker}" for marker in ae_required if marker not in content]
+    missing.extend(
+        f"AE event-driven baseline recovery marker: {marker}"
+        for marker in event_driven_required if marker not in content
+    )
     missing.extend(
         f"baseline repair safety marker: {marker}"
         for marker in repair_required if marker not in repair
