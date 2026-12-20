@@ -8,14 +8,14 @@ HELPER = ROOT / ".github" / "actions" / "dkb-automation-token" / "action.yml"
 
 
 class DkbGitHubAppTokenContractTests(unittest.TestCase):
-    def test_helper_mints_a_short_lived_repo_scoped_app_token_with_minimal_project_permissions(self):
+    def test_helper_mints_a_short_lived_repo_scoped_app_token(self):
         action = HELPER.read_text(encoding="utf-8")
         self.assertIn("actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349", action)
         self.assertIn("repositories: ${{ inputs.repositories }}", action)
         self.assertIn("default: Dacia-Knowledge-Base", action)
-        self.assertIn("permission-contents: write", action)
-        self.assertIn("permission-pull-requests: write", action)
-        self.assertIn("permission-actions: write", action)
+        self.assertIn("permission-contents: ${{ inputs.permission-contents }}", action)
+        self.assertIn("permission-pull-requests: ${{ inputs.permission-pull-requests }}", action)
+        self.assertIn("permission-actions: ${{ inputs.permission-actions }}", action)
         self.assertNotIn("permission-administration:", action)
         self.assertNotIn("permission-workflows:", action)
 
@@ -27,12 +27,29 @@ class DkbGitHubAppTokenContractTests(unittest.TestCase):
         self.assertIn("mode=github-token-fallback", action)
         self.assertIn("PR-triggered workflows may require manual approval", action)
 
-    def test_all_privileged_write_paths_use_the_shared_token_helper(self):
+    def test_all_privileged_write_paths_use_the_shared_token_helper_with_narrow_scopes(self):
         cases = {
-            ".github/workflows/baseline-repair.yml": ("steps.dkb-auth.outputs.token", "github-token: ${{ steps.dkb-auth.outputs.token || github.token }}"),
-            ".github/workflows/dkb-ae-approved-import-writeback.yml": ("steps.dkb-auth.outputs.token", "GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}"),
-            ".github/workflows/dkb-ae-auto-writeback-dispatch.yml": ("steps.dkb-auth.outputs.token", "GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}"),
-            ".github/workflows/verified-stepway-artifact-writeback.yml": ("steps.dkb-auth.outputs.token", "github-token: ${{ steps.dkb-auth.outputs.token || github.token }}"),
+            ".github/workflows/baseline-repair.yml": (
+                "github-token: ${{ steps.dkb-auth.outputs.token || github.token }}",
+                "permission-contents: write",
+                "permission-pull-requests: read",
+                "permission-actions: write",
+            ),
+            ".github/workflows/dkb-ae-approved-import-writeback.yml": (
+                "GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}",
+                "permission-contents: write",
+                "permission-pull-requests: write",
+            ),
+            ".github/workflows/dkb-ae-auto-writeback-dispatch.yml": (
+                "GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}",
+                "permission-actions: write",
+            ),
+            ".github/workflows/verified-stepway-artifact-writeback.yml": (
+                "github-token: ${{ steps.dkb-auth.outputs.token || github.token }}",
+                "permission-contents: write",
+                "permission-pull-requests: read",
+                "permission-actions: write",
+            ),
         }
         for relative, expected in cases.items():
             with self.subTest(workflow=relative):
