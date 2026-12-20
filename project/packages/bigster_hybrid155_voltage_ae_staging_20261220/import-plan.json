@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "package_id": "bigster_hybrid155_voltage_ae_staging_20261220",
+  "operations": [
+    {
+      "id": "bigster_hybrid155_voltage_page6",
+      "importer_type": "configuration_values",
+      "spec_path": "project/packages/bigster_hybrid155_voltage_ae_staging_20261220/bigster-page6-hybrid155-system-voltage-20261102.json",
+      "source_path": "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
+      "evidence_receipt": "project/packages/bigster_hybrid155_voltage_ae_staging_20261220/evidence-receipt.json",
+      "page_numbers": [
+        6
+      ],
+      "natural_key_fields": [
+        "configuration_code",
+        "attribute_code",
+        "observation_date",
+        "source_code"
+      ]
+    }
+  ]
+}
