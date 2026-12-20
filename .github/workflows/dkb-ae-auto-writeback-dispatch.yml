@@ -106,7 +106,7 @@ jobs:
 
       - name: Dispatch existing independently verified protected publisher
         env:
-          GH_TOKEN: ${{ steps.dkb-auth.outputs.token }}
+          GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}
           PACKAGE_ID: ${{ steps.identity.outputs.package_id }}
           APPLY_RUN_ID: ${{ steps.identity.outputs.run_id }}
           ARTIFACT_ID: ${{ steps.identity.outputs.artifact_id }}
