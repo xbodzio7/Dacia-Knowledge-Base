@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "7,17,27,37,47,57 * * * *"
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Repository Baselines
+    types:
+      - completed
   push:
     branches:
       - main
@@ -31,7 +36,7 @@ concurrency:
 jobs:
   dispatch-missing-required-workflows:
     name: Dispatch missing required PR validation
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'failure')
     runs-on: ubuntu-latest
     steps:
       - name: Check out trusted main
@@ -41,13 +46,13 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && github.event_name != 'workflow_run'
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: "3.14"
 
       - name: Install PDF page-count utility for cennik preflight
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && github.event_name != 'workflow_run'
         run: |
           if ! command -v pdfinfo >/dev/null 2>&1; then
             sudo apt-get update
@@ -55,25 +60,25 @@ jobs:
           fi
           pdfinfo -v
       - name: Verify the engine safety contract
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && github.event_name != 'workflow_run'
         run: python tools/dkb_autonomous_engine_contract.py --check
 
       - name: Publish the canonical next-task plan
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && github.event_name != 'workflow_run'
         shell: bash
         run: |
           set -o pipefail
           python tools/dkb_autonomous_engine_planner.py --format markdown | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Execute the allowlisted canonical DKB task
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && github.event_name != 'workflow_run'
         shell: bash
         run: |
           set -o pipefail
           python tools/dkb_autonomous_engine_executor.py --format markdown | tee "$RUNNER_TEMP/dkb-ae-execution.md" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Retain the exact AE execution report as a durable workflow artifact
-        if: always() && github.event_name != 'schedule'
+        if: always() && github.event_name != 'schedule' && github.event_name != 'workflow_run'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: dkb-ae-execution-report
@@ -82,6 +87,7 @@ jobs:
           retention-days: 90
 
       - name: Dispatch the fixed Sandero render-only package when eligible
+        if: github.event_name != 'workflow_run'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           github-token: ${{ github.token }}
@@ -136,6 +142,7 @@ jobs:
               .write();
 
       - name: Dispatch the fixed Sandero residual pages 8-10 package when eligible
+        if: github.event_name != 'workflow_run'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           github-token: ${{ github.token }}
@@ -166,6 +173,7 @@ jobs:
             await core.summary.addRaw(`Dispatched fixed residual render for physical pages 8-10 from main SHA ${context.sha}; no OCR or text extraction.`).write();
 
       - name: Dispatch the fixed Bigster cennik pages 2, 3, 7 and 8 analysis when eligible
+        if: github.event_name != 'workflow_run'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           github-token: ${{ github.token }}
@@ -210,6 +218,7 @@ jobs:
               .write();
 
       - name: Dispatch the fixed Duster Mini residual render-only package when eligible
+        if: github.event_name != 'workflow_run'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           github-token: ${{ github.token }}
