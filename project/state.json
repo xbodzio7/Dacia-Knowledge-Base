@@ -365,7 +365,26 @@
         "no private key or token is committed or printed",
         "no branch-protection or required-check changes",
         "read-only steps retain GITHUB_TOKEN where possible"
-      ]
+      ],
+      "token_scopes_by_workflow": {
+        ".github/workflows/baseline-repair.yml": [
+          "contents:write",
+          "pull-requests:read",
+          "actions:write"
+        ],
+        ".github/workflows/dkb-ae-approved-import-writeback.yml": [
+          "contents:write",
+          "pull-requests:write"
+        ],
+        ".github/workflows/dkb-ae-auto-writeback-dispatch.yml": [
+          "actions:write"
+        ],
+        ".github/workflows/verified-stepway-artifact-writeback.yml": [
+          "contents:write",
+          "pull-requests:read",
+          "actions:write"
+        ]
+      }
     }
   },
   "review_policy": {
