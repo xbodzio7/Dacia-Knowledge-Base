@@ -2762,3 +2762,14 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - The workflow requests `contents: write` and `pull-requests: write` for the explicitly authorized merge operation; Actions write remains for validation dispatch. No branch protection/ruleset mutation, branch updates, or failed-check retries are added.
 - Stale, pending, failed, forked, draft, or non-clean PRs are skipped. Existing stale open PRs are not force-updated or merged.
 - Status: implementation created; exact-head CI and first eligible production merge remain necessary for production verification.
+
+## 2026-12-20 — AE automatic canonical baseline recovery
+
+- Implemented an AE recovery stage for completed failures in the two canonical generated-baseline checks: `Generated documentation / documentation-baseline --check` and `Repository state / project-state --check`.
+- AE scans open non-draft same-repository PRs targeting `main`; it dispatches recovery only when the PR base equals current `main`, compare reports zero commits behind, and the latest matching failed check belongs to the exact PR head SHA.
+- Recovery dispatches the existing `.github/workflows/baseline-repair.yml` from trusted `main`. That workflow revalidates exact PR number, branch, head and base before and after generation; canonical project-state and documentation generators run in apply mode followed by read-only checks.
+- Write-back remains limited to the six canonical generated files: `CHANGELOG.md`, `README.md`, `project/ROADMAP.md`, `project/SESSION_STATE.md`, `project/state.json` and `project/STATE_SUMMARY.md`. Quality and Repository Baselines are explicitly dispatched for the resulting head.
+- Baseline Repair run names include PR number and exact target SHA. AE detects an existing attempt for that pair and will not repeatedly dispatch a failing repair on every scheduled run.
+- Added regression assertions to `tools/dkb_autonomous_engine_contract.py` for the dispatch gate, exact-head verification, six-file allowlist and repair workflow identity. Updated `project/state.json`, `project/DOCUMENTATION_SYNC.md`, `project/GENERATED_ARTIFACT_FRESHNESS_GUARDRAILS.md` and Phase 3 documentation.
+- No test file was added, so the recorded test-count baseline was not intentionally changed. No master-data import/write, PDF operation, branch-protection change or required-check bypass occurred.
+- Status: implementation created; exact-head required CI and a first production-observed recovery are still required before marking it production-verified.

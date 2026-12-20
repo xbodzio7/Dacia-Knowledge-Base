@@ -14,6 +14,7 @@ from official_cennik_current_master_contract_audit import AUDIT_COMMANDS
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "dkb-autonomous-engine.yml"
+BASELINE_REPAIR_WORKFLOW = ROOT / ".github" / "workflows" / "baseline-repair.yml"
 PLANNER = ROOT / "tools" / "dkb_autonomous_engine_planner.py"
 EXECUTOR = ROOT / "tools" / "dkb_autonomous_engine_executor.py"
 CENNIK_PREFLIGHT = ROOT / "tools" / "official_cennik_current_source_preflight.py"
@@ -286,6 +287,53 @@ def _check_ci_efficiency_contract() -> None:
             )
 
 
+def _check_baseline_repair_contract(content: str) -> None:
+    if not BASELINE_REPAIR_WORKFLOW.is_file():
+        raise SystemExit("DKB Autonomous Engine contract failed: baseline-repair.yml is missing.")
+    repair = BASELINE_REPAIR_WORKFLOW.read_text(encoding="utf-8")
+    ae_required = (
+        "checks: read",
+        'const requiredBaselineChecks = [',
+        '"Generated documentation / documentation-baseline --check"',
+        '"Repository state / project-state --check"',
+        'latest.status === "completed" && latest.conclusion === "failure"',
+        'run.display_title === runName',
+        'workflow_id: "baseline-repair.yml", ref: "main"',
+        'pr_number: String(pr.number)',
+        'expected_head_sha: headSha',
+        'comparison.behind_by !== 0',
+        'pr.base.sha !== mainSha',
+    )
+    repair_required = (
+        'run-name: "Baseline Repair PR #${{ inputs.pr_number }} @ ${{ inputs.expected_head_sha }}"',
+        "python tools/dkb.py project-state --apply",
+        "python tools/dkb.py documentation-baseline --apply",
+        "python tools/dkb.py project-state --check",
+        "python tools/dkb.py documentation-baseline --check",
+        'pr.head.sha !== expectedHead',
+        'mainRef.object.sha !== expectedBase',
+        "contents: write",
+        "pull-requests: read",
+        "git push origin",
+        "CHANGELOG.md",
+        "README.md",
+        "project/ROADMAP.md",
+        "project/SESSION_STATE.md",
+        "project/state.json",
+        "project/STATE_SUMMARY.md",
+    )
+    missing = [f"AE baseline recovery marker: {marker}" for marker in ae_required if marker not in content]
+    missing.extend(
+        f"baseline repair safety marker: {marker}"
+        for marker in repair_required if marker not in repair
+    )
+    if missing:
+        raise SystemExit(
+            "DKB Autonomous Engine baseline-recovery contract failed: "
+            + "; ".join(missing)
+        )
+
+
 def check() -> None:
     content = WORKFLOW.read_text(encoding="utf-8")
     executor_content = EXECUTOR.read_text(encoding="utf-8") if EXECUTOR.is_file() else ""
@@ -392,6 +440,7 @@ def check() -> None:
     _check_cennik_preflight_contract()
     _check_cennik_master_audit_contract()
     _check_ci_efficiency_contract()
+    _check_baseline_repair_contract(content)
 
 
 def main() -> int:

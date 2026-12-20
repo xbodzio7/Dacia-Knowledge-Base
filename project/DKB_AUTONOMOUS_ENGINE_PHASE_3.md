@@ -258,3 +258,11 @@ The AE GitHub workflow now includes a guarded squash-merge supervisor after PR v
 The workflow permission scope is elevated only to the permissions needed for this authorized action (`contents: write` and `pull-requests: write`); existing Actions write permission remains for missing-gate dispatch. It does not modify branch protection or rulesets, update stale branches, merge drafts/forks, or retry failed checks. GitHub policy or merge-queue constraints remain authoritative and cause a safe skip/failure report.
 
 This implementation is pending exact-head CI and a first eligible production observation. It is not yet claimed production-verified.
+
+## Canonical baseline failure recovery — 2026-12-20
+
+AE now detects completed failures in either canonical generated-baseline check on eligible open PRs and automatically dispatches the existing Baseline Repair workflow from trusted `main`. Eligibility requires a non-draft same-repository PR targeting `main`, exact current base SHA, zero commits behind, and the latest matching failed check on the exact PR head.
+
+The repair workflow records PR number and target SHA in its run name, verifies PR identity/base/head before generation and again before write-back, runs the canonical project-state and documentation generators, checks both outputs read-only, and writes only the six managed baseline files. It then explicitly dispatches Quality and Repository Baselines for the repaired head. AE suppresses duplicate attempts for the same PR/head pair, avoiding repeated repair loops.
+
+The safety boundary is unchanged: no source/master data, PDF evidence, arbitrary analytical reports, branch protection or required-check policy is modified. Required checks remain mandatory and exact-head merge supervision remains the only merge path. Implementation is pending exact-head CI and a first production-observed recovery.

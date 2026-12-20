@@ -70,3 +70,13 @@ python tools/dkb.py project-state --check
 ```
 
 The resulting state and documentation changes belong to the same logical package that changed the baseline. A separate counter-only cleanup Pull Request should normally be unnecessary.
+
+## Automatic PR recovery
+
+The DKB Autonomous Engine now watches the two canonical generated-baseline checks on open, non-draft, same-repository PRs targeting `main`. If the latest check on the exact PR head completes with failure, AE dispatches the existing Baseline Repair workflow from trusted `main`, but only when the PR base equals current `main` and Git comparison reports zero commits behind.
+
+Baseline Repair revalidates the PR number, branch, exact head SHA and base SHA before generating or writing anything. It regenerates the canonical project-state and documentation baselines, verifies both in read-only mode, and writes back only the six allowlisted generated files. It then explicitly dispatches Quality and Repository Baselines because pushes made with `GITHUB_TOKEN` do not start normal pull-request workflows.
+
+A PR/head pair is attempted at most once; the run name includes both values so AE can suppress duplicate dispatches. A failed repair is not blindly retried on every schedule. A changed PR head is a new candidate and is independently revalidated. This automation does not refresh analytical reports, source evidence or master data, and it does not change branch protection or bypass required checks.
+
+The AE contract test verifies both the dispatch conditions and the privileged repair workflow's exact-head and six-file boundaries.
