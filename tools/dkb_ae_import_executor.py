@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from dkb_ae_import_manifest import validate_manifest
+from dkb_ae_trusted_importers import IMPORTER_REGISTRY
 
 
 class ExecutionError(RuntimeError):
@@ -28,24 +29,7 @@ def sha256(path: Path) -> str:
 
 
 def _trusted_command(root: Path, operation: dict[str, Any], mode: str) -> list[str]:
-    adapters = {
-        "configuration_values": (
-            "tools/import_configuration_values.py",
-            "data/master/configuration_attribute_values.csv",
-        ),
-        "configuration_value_ranges": (
-            "tools/import_configuration_value_ranges.py",
-            "data/master/configuration_attribute_value_ranges.csv",
-        ),
-        "configuration_prices": (
-            "tools/import_configuration_prices.py",
-            "data/master/configuration_prices.csv",
-        ),
-        "configuration_attribute_availability": (
-            "tools/import_configuration_attribute_availability.py",
-            "data/master/configuration_attribute_availability.csv",
-        ),
-    }
+    adapters = IMPORTER_REGISTRY
     adapter = adapters.get(operation["importer_type"])
     if adapter is None:
         raise ExecutionError(f"no trusted execution adapter for {operation['importer_type']!r}")
@@ -78,12 +62,8 @@ def _run_operation(root: Path, operation: dict[str, Any], mode: str) -> dict[str
         "mode": mode,
         "command": [
             "python",
-            {
-                "configuration_values": "tools/import_configuration_values.py",
-                "configuration_value_ranges": "tools/import_configuration_value_ranges.py",
-                "configuration_prices": "tools/import_configuration_prices.py",
-                "configuration_attribute_availability": "tools/import_configuration_attribute_availability.py",
-            }[operation["importer_type"]],
+            IMPORTER_REGISTRY[operation["importer_type"]][0],
+
             "--spec", operation["spec_path"], "--repository", ".",
             *([f"--{mode}"] if mode in {"apply", "verify"} else []),
         ],
@@ -105,10 +85,8 @@ def execute_plan(root: Path, manifest_path: Path) -> dict[str, Any]:
     manifest_path = manifest_path.resolve()
     validated = validate_manifest(root, manifest_path)
     master_paths = {
-        "configuration_values": root / "data/master/configuration_attribute_values.csv",
-        "configuration_value_ranges": root / "data/master/configuration_attribute_value_ranges.csv",
-        "configuration_prices": root / "data/master/configuration_prices.csv",
-        "configuration_attribute_availability": root / "data/master/configuration_attribute_availability.csv",
+        importer_type: root / target_path
+        for importer_type, (_, target_path) in IMPORTER_REGISTRY.items()
     }
     touched_paths = sorted({master_paths[op["importer_type"]] for op in validated["operations"]})
     for master in touched_paths:
@@ -198,10 +176,8 @@ def execute_approved_apply(
     _require_approved_staging(root, validated["package_id"], actual_manifest_sha256)
 
     master_paths = {
-        "configuration_values": root / "data/master/configuration_attribute_values.csv",
-        "configuration_value_ranges": root / "data/master/configuration_attribute_value_ranges.csv",
-        "configuration_prices": root / "data/master/configuration_prices.csv",
-        "configuration_attribute_availability": root / "data/master/configuration_attribute_availability.csv",
+        importer_type: root / target_path
+        for importer_type, (_, target_path) in IMPORTER_REGISTRY.items()
     }
     touched_paths = sorted({master_paths[op["importer_type"]] for op in validated["operations"]})
     for master in touched_paths:
