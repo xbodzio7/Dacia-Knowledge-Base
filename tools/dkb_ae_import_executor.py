@@ -75,6 +75,14 @@ def _run_operation(root: Path, operation: dict[str, Any], mode: str) -> dict[str
 
             "--spec", operation["spec_path"], "--repository", ".",
             *([f"--{mode}"] if mode in {"apply", "verify"} else []),
+            *(
+                ["--skip-source-text"]
+                if operation["importer_type"] in {
+                    "configuration_values",
+                    "configuration_value_ranges",
+                }
+                else []
+            ),
         ],
         "exit_code": completed.returncode,
         "stdout": completed.stdout,
