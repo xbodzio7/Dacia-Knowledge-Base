@@ -364,7 +364,8 @@
         "token scoped to the single DKB repository",
         "no private key or token is committed or printed",
         "no branch-protection or required-check changes",
-        "read-only steps retain GITHUB_TOKEN where possible"
+        "read-only steps retain GITHUB_TOKEN where possible",
+        "Stepway PR checkout does not persist the App token; token is step-scoped to trusted push/dispatch commands and is not exposed to PR-branch importer code"
       ],
       "token_scopes_by_workflow": {
         ".github/workflows/baseline-repair.yml": [
