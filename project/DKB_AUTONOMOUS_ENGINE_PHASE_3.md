@@ -258,3 +258,17 @@ The AE GitHub workflow now includes a guarded squash-merge supervisor after PR v
 The workflow permission scope is elevated only to the permissions needed for this authorized action (`contents: write` and `pull-requests: write`); existing Actions write permission remains for missing-gate dispatch. It does not modify branch protection or rulesets, update stale branches, merge drafts/forks, or retry failed checks. GitHub policy or merge-queue constraints remain authoritative and cause a safe skip/failure report.
 
 This implementation is pending exact-head CI and a first eligible production observation. It is not yet claimed production-verified.
+
+
+## Registry-derived protected write-back increment — 2026-12-20
+
+PR #1185 is merged as `e10dfd21ab2f23c541415eaf8d219658c8a06fba`. Its post-merge AE workflow run #50666797855 completed successfully. The exact-head merge supervisor executed, inspected five open same-repository PRs, and safely skipped all five because their base SHAs were stale relative to current main. No stale branch was rebased or merged. This is a production observation of the guarded skip path, not yet a successful eligible automatic merge.
+
+The next publisher hardening increment removes the remaining duplicated master-table filename from the approved-import/write-back provenance contract:
+
+- Both approved-import and privileged write-back resolve the legacy primary configuration-values hash path through `IMPORTER_REGISTRY["configuration_values"]`.
+- The artifact allowlist, duplicate-name check, complete master hash map, installation paths and staged Git paths continue to derive from `IMPORTER_REGISTRY`.
+- The write-back success summary reports the actual registry-derived artifact member count instead of assuming six files.
+- Added `tests/test_dkb_ae_writeback_registry_contract.py` to guard against reintroducing hard-coded master paths or a fixed artifact count.
+
+This increment does not apply data or publish directly to main. It is pending exact-head required CI. A genuine source-backed import → apply → verify → immutable artifact → protected PR → exact-head checks → merge remains the acceptance test; AE is not yet production-complete.
