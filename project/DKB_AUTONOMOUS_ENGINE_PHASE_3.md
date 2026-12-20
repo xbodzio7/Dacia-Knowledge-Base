@@ -266,3 +266,8 @@ AE now detects completed failures in either canonical generated-baseline check o
 The repair workflow records PR number and target SHA in its run name, verifies PR identity/base/head before generation and again before write-back, runs the canonical project-state and documentation generators, checks both outputs read-only, and writes only the six managed baseline files. It then explicitly dispatches Quality and Repository Baselines for the repaired head. AE suppresses duplicate attempts for the same PR/head pair, avoiding repeated repair loops.
 
 The safety boundary is unchanged: no source/master data, PDF evidence, arbitrary analytical reports, branch protection or required-check policy is modified. Required checks remain mandatory and exact-head merge supervision remains the only merge path. Implementation is pending exact-head CI and a first production-observed recovery.
+
+
+### Event-driven baseline recovery trigger — 2026-12-20
+
+The scheduled AE cadence did not produce a post-merge observation after the baseline-recovery implementation landed. To avoid depending on a delayed or missing cron invocation, AE now also listens for completion of the `Repository Baselines` workflow. It runs the recovery scan only when that workflow concludes `failure`. The event-driven path skips the Python/preflight planner and unrelated fixed render dispatches, while preserving exact current-main base checks, zero-behind comparison, exact-head failed-check verification, the one-attempt-per-PR/head guard, and the existing six-file protected write-back workflow. Successful baseline runs do not recursively invoke recovery. This is pending exact-head CI and the first actual repair observation; it is not yet production-verified.

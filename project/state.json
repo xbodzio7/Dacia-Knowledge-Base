@@ -283,10 +283,10 @@
       "status_note": "Implementation created; exact-head CI and first eligible production merge are required before production verification."
     },
     "baseline_recovery": {
-      "status": "implemented_pending_exact_head_ci_and_first_production_observation",
+      "status": "event_driven_trigger_implemented_pending_exact_head_ci_and_first_production_observation",
       "workflow": ".github/workflows/dkb-autonomous-engine.yml",
       "repair_workflow": ".github/workflows/baseline-repair.yml",
-      "trigger": "AE scheduled/manual/relevant-main-push run discovers an open same-repository PR with a completed failure in either canonical generated-baseline check",
+      "trigger": "AE scheduled/manual/relevant-main-push discovery plus event-driven Repository Baselines workflow_run failure discovery",
       "target_checks": [
         "Generated documentation / documentation-baseline --check",
         "Repository state / project-state --check"
@@ -306,7 +306,16 @@
       "expected_effect": "Automatically regenerate stale canonical project counters and managed documentation before retrying required validation; avoid repeating failed recovery attempts for the same PR head.",
       "no_master_data_mutation": true,
       "no_pdf_operations": true,
-      "branch_protection_unchanged": true
+      "branch_protection_unchanged": true,
+      "event_driven_trigger": {
+        "workflow": "DKB Autonomous Engine — GitHub Automation",
+        "source_workflow": "Repository Baselines",
+        "event": "workflow_run.completed",
+        "condition": "source workflow conclusion is failure",
+        "purpose": "Run exact-head baseline recovery immediately after a canonical repository-baseline validation failure, without waiting for the scheduled AE cadence",
+        "efficiency": "skip Python setup, planner/executor, report artifact and unrelated fixed render dispatches for workflow_run events; retain exact-head PR validation discovery, baseline recovery and guarded merge supervision",
+        "safety": "trusted default-branch workflow context; same-repository open non-draft PR, exact current main base, zero commits behind, exact-head failed canonical check, one repair attempt per PR/head"
+      }
     }
   },
   "review_policy": {

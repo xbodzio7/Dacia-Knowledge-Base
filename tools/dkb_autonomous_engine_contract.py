@@ -304,6 +304,12 @@ def _check_baseline_repair_contract(content: str) -> None:
         'comparison.behind_by !== 0',
         'pr.base.sha !== mainSha',
     )
+    event_driven_required = (
+        "      - Repository Baselines",
+        "      - completed",
+        "github.event.workflow_run.conclusion == 'failure'",
+        "github.event_name != 'workflow_run'",
+    )
     repair_required = (
         'run-name: "Baseline Repair PR #${{ inputs.pr_number }} @ ${{ inputs.expected_head_sha }}"',
         "python tools/dkb.py project-state --apply",
@@ -323,6 +329,10 @@ def _check_baseline_repair_contract(content: str) -> None:
         "project/STATE_SUMMARY.md",
     )
     missing = [f"AE baseline recovery marker: {marker}" for marker in ae_required if marker not in content]
+    missing.extend(
+        f"AE event-driven baseline recovery marker: {marker}"
+        for marker in event_driven_required if marker not in content
+    )
     missing.extend(
         f"baseline repair safety marker: {marker}"
         for marker in repair_required if marker not in repair
@@ -348,7 +358,7 @@ def check() -> None:
         "  actions: write",
         "  contents: write",
         "  pull-requests: write",
-        "if: github.ref == 'refs/heads/main'",
+        "if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'failure')",
         "branches:",
         "paths:",
         'const workflows = ["quality.yml", "repository-baselines.yml"]',
@@ -402,7 +412,6 @@ def check() -> None:
     )
     forbidden = (
         "pull_request_target:",
-        "workflow_run:",
         "github.rest.repos.updateBranchProtection(",
         '>> "$GITHUB_STEP_SUMMARY"',
     )
