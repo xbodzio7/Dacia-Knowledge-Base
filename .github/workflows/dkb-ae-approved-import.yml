@@ -110,10 +110,19 @@ jobs:
           if receipt.get("publication_performed") is not False:
               raise SystemExit("Executor must not publish.")
           PY
-          cp "$STAGING/data/master/configuration_attribute_values.csv" "$RUNNER_TEMP/dkb-ae-receipts/configuration_attribute_values.csv"
-          cp "$STAGING/data/master/configuration_attribute_value_ranges.csv" "$RUNNER_TEMP/dkb-ae-receipts/configuration_attribute_value_ranges.csv"
-          cp "$STAGING/data/master/configuration_prices.csv" "$RUNNER_TEMP/dkb-ae-receipts/configuration_prices.csv"
-          cp "$STAGING/data/master/configuration_attribute_availability.csv" "$RUNNER_TEMP/dkb-ae-receipts/configuration_attribute_availability.csv"
+          python - "$STAGING" "$RUNNER_TEMP/dkb-ae-receipts" <<'PY'
+          import pathlib, shutil, sys
+          from tools.dkb_ae_trusted_importers import IMPORTER_REGISTRY
+          root, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+          names = [pathlib.PurePosixPath(target).name for _, target in IMPORTER_REGISTRY.values()]
+          if len(names) != len(set(names)):
+              raise SystemExit("Trusted importer registry has duplicate artifact filenames.")
+          for target in (target for _, target in IMPORTER_REGISTRY.values()):
+              source = root / target
+              if not source.is_file():
+                  raise SystemExit(f"Trusted master table missing: {target}")
+              shutil.copy2(source, out / pathlib.PurePosixPath(target).name)
+          PY
           python - "$RUNNER_TEMP/dkb-ae-receipts/provenance.json" "$RUNNER_TEMP/dkb-ae-receipts/execution-receipt.json" "$PACKAGE_ID" "$EXPECTED_MANIFEST_SHA256" <<'PY'
           import hashlib, json, os, pathlib, sys
           out, receipt_path, package_id, manifest_sha = sys.argv[1:]
@@ -131,10 +140,8 @@ jobs:
               "receipt_sha256": digest(receipt_path),
               "master_csv_sha256": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_attribute_values.csv"),
               "master_csv_sha256_by_path": {
-                  "data/master/configuration_attribute_values.csv": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_attribute_values.csv"),
-                  "data/master/configuration_attribute_value_ranges.csv": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_attribute_value_ranges.csv"),
-                  "data/master/configuration_prices.csv": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_prices.csv"),
-                  "data/master/configuration_attribute_availability.csv": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_attribute_availability.csv")
+                  target: digest(pathlib.Path(os.environ["STAGING"]) / target)
+                  for _, target in __import__("tools.dkb_ae_trusted_importers", fromlist=["IMPORTER_REGISTRY"]).IMPORTER_REGISTRY.values()
               },
               "writes_performed": receipt["writes_performed"],
               "publication_performed": False
@@ -147,12 +154,6 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: dkb-ae-approved-import-${{ inputs.package_id }}-${{ github.run_id }}
-          path: |
-            ${{ runner.temp }}/dkb-ae-receipts/execution-receipt.json
-            ${{ runner.temp }}/dkb-ae-receipts/provenance.json
-            ${{ runner.temp }}/dkb-ae-receipts/configuration_attribute_values.csv
-            ${{ runner.temp }}/dkb-ae-receipts/configuration_attribute_value_ranges.csv
-            ${{ runner.temp }}/dkb-ae-receipts/configuration_prices.csv
-            ${{ runner.temp }}/dkb-ae-receipts/configuration_attribute_availability.csv
+          path: ${{ runner.temp }}/dkb-ae-receipts/*
           if-no-files-found: error
           retention-days: 90
