@@ -281,6 +281,32 @@
       ],
       "merge_method": "squash",
       "status_note": "Implementation created; exact-head CI and first eligible production merge are required before production verification."
+    },
+    "baseline_recovery": {
+      "status": "implemented_pending_exact_head_ci_and_first_production_observation",
+      "workflow": ".github/workflows/dkb-autonomous-engine.yml",
+      "repair_workflow": ".github/workflows/baseline-repair.yml",
+      "trigger": "AE scheduled/manual/relevant-main-push run discovers an open same-repository PR with a completed failure in either canonical generated-baseline check",
+      "target_checks": [
+        "Generated documentation / documentation-baseline --check",
+        "Repository state / project-state --check"
+      ],
+      "safeguards": [
+        "open non-draft same-repository PR targeting main",
+        "PR base SHA equals current main SHA",
+        "Git compare reports zero commits behind and ahead status",
+        "latest matching baseline check is completed failure on exact PR head SHA",
+        "baseline repair workflow revalidates exact PR number, branch, head SHA and current main before generation and write-back",
+        "only six canonical generated files are eligible for write-back",
+        "run name records PR number and exact target head; duplicate PR/head dispatch is suppressed",
+        "generated files are produced from canonical repository generators, then checked read-only before write-back",
+        "Quality and Repository Baselines are explicitly dispatched for the resulting exact PR head",
+        "no arbitrary report/source/master changes, branch-protection changes, force push or merge bypass"
+      ],
+      "expected_effect": "Automatically regenerate stale canonical project counters and managed documentation before retrying required validation; avoid repeating failed recovery attempts for the same PR head.",
+      "no_master_data_mutation": true,
+      "no_pdf_operations": true,
+      "branch_protection_unchanged": true
     }
   },
   "review_policy": {
