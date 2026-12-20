@@ -1,3 +1,13 @@
+# Latest durable checkpoint — 2026-12-20 (AE scheduled preflight deduplication merged)
+
+- PR #1183 was merged to `main` as `8898612bfd8560eb369f1140ffe821ab8bda9c88` after all six required checks passed on exact head `d62985c7c037419b5f82ed022ba135438f622f01`.
+- Post-merge DKB Autonomous Engine workflow run #50661723729 completed successfully on the merge commit. The scheduled-preflight policy is now active: scheduled runs skip duplicate six-family cennik preflight while manual dispatch and relevant main pushes retain full checks.
+- No master data, source artifacts, PDF extraction/rendering, importer behavior, or branch protection changed in this optimization.
+- Remaining AE limitation is explicit: the repository can validate and execute source-backed import plans, but it does not have a configured semantic extraction runtime that can turn arbitrary source documents into candidate import specs by itself. GitHub Actions cannot invoke the conversational model. Do not invent an endpoint or credentials, and do not claim full autonomy until an actual new fact completes apply, verify, immutable artifact, protected write-back PR and merge.
+- Current six-family cennik price reconciliation remains 75/75 exact matches. Continue only from durable page evidence and exact residual candidate records; preserve the named semantic deferrals and never repeat PDF extraction/rendering.
+
+---
+
 # Latest durable checkpoint — 2026-12-20 (AE trusted equipment-availability importer)
 
 - Base `main` SHA: `f6016a2922809ab59357d19916190553ec2e83b8`; work branch: `ae/trusted-availability-importer-20261220`.
