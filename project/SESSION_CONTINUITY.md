@@ -2672,3 +2672,13 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Updated `.github/workflows/dkb-ae-manifest-staging.yml` to accept exactly one of a package-scoped `import-plan.json` or existing `import-manifest.json`. In plan mode it invokes `tools/dkb_ae_import_manifest_builder.py` in disposable staging before the trusted plan-only executor.
 - Provenance now hashes the staged manifest (including generated manifests) and records whether it was built from a plan and the plan path. The workflow retains read-only permissions, exact PR/base/head verification and no master writes.
 - This integration is pending exact-head CI and a real staging run. It is not evidence of an actual import or production-complete AE. Next: validate workflow contract and all six required checks; after merge, run staging only with a reviewed source-backed package and verify immutable plan receipt/provenance.
+
+
+## 2026-12-20 — AE staging integration CI passed
+
+- PR #1173 merged by squash as `c49fff58bf27cf5d267dba06ab02eb5baebc4f8a` after all six required checks passed on exact head `cd42016e7433ebb4e0cda9b82976067cb8568485`.
+- Post-merge runs on the merge commit completed successfully: Quality, Repository Baselines and DKB Autonomous Engine — GitHub Automation.
+- The generic staging workflow and deterministic manifest builder are now integrated and CI-validated. Canonical state marks the integration as `integrated_ci_passed`.
+- No real source-backed plan has yet passed staging. The repository currently contains no package-scoped `import-plan.json` or `import-manifest.json`; therefore no staging execution or master-data write was attempted.
+- Existing current-cennik evidence and prior reviews remain the source of truth. No PDF pages were re-extracted or re-rendered, and no new master records were added.
+- Next: use an already reviewed current-cennik package and its existing canonical importer spec/evidence receipt to construct the first source-backed import plan; if no valid package evidence pair exists, identify the exact missing artefact without fabricating evidence. Then run the staging workflow and proceed to approved apply/write-back only after plan-only provenance is verified.
