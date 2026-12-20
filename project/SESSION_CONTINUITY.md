@@ -2644,3 +2644,12 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Fix is isolated in branch `ae-fix-approved-availability-apply-20261220`: include availability master CSV in approved-apply hash tracking and add a regression test that checks fixed apply/verify routing and receipt table coverage.
 - Test baseline increased from 2,155 to 2,156; canonical state and generated baseline text refreshed.
 - No master data changed; no new observations imported. Continue with exact-head checks and then generalize manifest/evidence generation. Do not claim AE production-ready until a genuine current-cennik import completes through protected write-back.
+
+
+# Latest durable checkpoint — 2026-12-20 (AE four-importer status and run #93)
+
+- Main checkpoint: `9c9750f7813e5d71a19359ec79b231a6e5076785`; PR #1165 is merged. AE scheduled run [#93 / 50557711862](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/50557711862) completed successfully on this exact main SHA. Canonical task execution and workflow supervisor/dispatch steps completed; this is not evidence of a source-backed import.
+- Four trusted importer types are now registered and routed: `configuration_values`, `configuration_value_ranges`, `configuration_prices`, `configuration_attribute_availability`. Approved apply tracks all four master CSVs; availability regression fix is in PR #1165. Baseline: 2,156 tests.
+- Approved-import artifact/write-back allowlists include receipt, provenance and all four master CSVs, with hash verification and PR-only publication. No direct main writes.
+- No new master records were added in this continuation. No PDF extraction/rendering was repeated. Current six-family cennik audit has no additional unambiguous current-source facts ready for import; semantic/source deferrals remain explicit.
+- Next engineering slice: derive artifact paths/hash tracking from the trusted importer registry to remove duplicated hard-coded lists; then generate/validate package-scoped manifests from retained evidence, and prove one reviewed import end-to-end through protected write-back and exact-head checks. Do not claim full AE production readiness before that proof.
