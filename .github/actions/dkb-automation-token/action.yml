@@ -1,0 +1,63 @@
+name: DKB automation token
+description: Create a repository-scoped GitHub App token when configured, otherwise retain the workflow GITHUB_TOKEN fallback.
+inputs:
+  app-id:
+    description: Repository automation GitHub App ID
+    required: false
+  private-key:
+    description: Repository automation GitHub App private key
+    required: false
+  owner:
+    description: GitHub repository owner
+    required: false
+    default: xbodzio7
+  repositories:
+    description: Comma-separated repository allowlist
+    required: false
+    default: Dacia-Knowledge-Base
+  permission-contents:
+    description: Contents permission requested for this job token
+    required: false
+  permission-pull-requests:
+    description: Pull requests permission requested for this job token
+    required: false
+  permission-actions:
+    description: Actions permission requested for this job token
+    required: false
+outputs:
+  token:
+    description: Short-lived GitHub App token, or GITHUB_TOKEN until the App is configured
+    value: ${{ steps.app.outputs.token }}
+  mode:
+    description: github-app or github-token-fallback
+    value: ${{ steps.select.outputs.mode }}
+runs:
+  using: composite
+  steps:
+    - name: Mint repository-scoped GitHub App installation token
+      id: app
+      if: inputs.app-id != '' && inputs.private-key != ''
+      uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+      with:
+        app-id: ${{ inputs.app-id }}
+        private-key: ${{ inputs.private-key }}
+        owner: ${{ inputs.owner }}
+        repositories: ${{ inputs.repositories }}
+        permission-contents: ${{ inputs.permission-contents }}
+        permission-pull-requests: ${{ inputs.permission-pull-requests }}
+        permission-actions: ${{ inputs.permission-actions }}
+
+    - name: Select credential mode without copying token values
+      id: select
+      shell: bash
+      env:
+        APP_TOKEN: ${{ steps.app.outputs.token }}
+      run: |
+        set -euo pipefail
+        if [[ -n "$APP_TOKEN" ]]; then
+          echo "mode=github-app" >> "$GITHUB_OUTPUT"
+          echo "Using short-lived, repository-scoped GitHub App installation token."
+        else
+          echo "mode=github-token-fallback" >> "$GITHUB_OUTPUT"
+          echo "::warning::DKB GitHub App secrets are not configured; using GITHUB_TOKEN fallback. PR-triggered workflows may require manual approval."
+        fi

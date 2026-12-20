@@ -95,12 +95,31 @@ jobs:
             core.setOutput("branch", pr.head.ref);
             core.notice(`Verified PR #${number}, head ${pr.head.sha}, base ${main.object.sha}, run ${runId}, artifact ${artifactId}.`);
 
+      - name: Check out trusted main for the shared credential helper
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+          token: ${{ github.token }}
+
+      - name: Prepare repository-scoped automation credential
+        id: dkb-auth
+        uses: ./.github/actions/dkb-automation-token
+        with:
+          app-id: ${{ secrets.DKB_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.DKB_AUTOMATION_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: read
+          permission-actions: write
+
       - name: Check out the exact PR branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ steps.verify.outputs.branch }}
           fetch-depth: 0
-          persist-credentials: true
+          persist-credentials: false
+          token: ${{ github.token }}
 
       - name: Download and verify exact artifact bytes
         env:
@@ -210,6 +229,7 @@ jobs:
 
       - name: Record continuity and commit exact-byte write-back
         env:
+          GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}
           PR_NUMBER: ${{ inputs.pr_number }}
           RUN_ID: ${{ inputs.artifact_run_id }}
           ARTIFACT_ID: ${{ inputs.artifact_id }}
@@ -231,7 +251,11 @@ jobs:
           git add data/master/configuration_attribute_values.csv data/master/configuration_attribute_availability.csv data/reporting/existing_configuration_missing_data_analysis.json data/reporting/existing_configuration_missing_data_analysis.md data/reporting/existing_configuration_missing_data_analysis.metadata.json README.md project/state.json project/STATE_SUMMARY.md project/SESSION_STATE.md project/SESSION_CONTINUITY.md
           git diff --cached --check
           git -c user.name="DKB Verified Artifact Write-back" -c user.email="dkb-writeback@users.noreply.github.com" commit -m "data: apply verified Stepway brochure import artifact"
-          git push origin HEAD
+          auth_header="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth_header" \
+            git push origin HEAD
           echo "Write-back commit: $(git rev-parse HEAD)"
 
       - name: Trigger required checks for the exact written-back PR head
@@ -240,6 +264,7 @@ jobs:
           PR_NUMBER: ${{ inputs.pr_number }}
           EXPECTED_BRANCH: ${{ steps.verify.outputs.branch }}
         with:
+          github-token: ${{ steps.dkb-auth.outputs.token || github.token }}
           script: |
             const number = Number(process.env.PR_NUMBER);
             const branch = process.env.EXPECTED_BRANCH;

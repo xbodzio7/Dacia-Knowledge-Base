@@ -2793,3 +2793,17 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Added two regression tests in tests/test_dkb_ae_writeback_registry_contract.py.
 - The canonical generated baseline is intentionally not edited in this PR. Its expected drift is the production trigger test for event-driven baseline recovery; do not hand-edit generated files or mark recovery production-verified until Baseline Repair actually runs and validates the exact PR head.
 - No master data, PDF evidence, branch protection, required-check policy or stale branch was modified. Await exact-head CI before merge.
+
+
+## 2026-12-20 — GitHub App write-token integration prepared
+
+- Reconciled the current main checkpoint at `a76177481b4ea4e3c76cb7867069afb24c505fb3`; no Ollama/local-computer dependency is involved in this work.
+- Added shared composite token helper `.github/actions/dkb-automation-token/action.yml`, with a pinned `actions/create-github-app-token` v2 action, single-repository scope, and explicit GITHUB_TOKEN fallback until owner setup is complete.
+- Integrated App-token use into `baseline-repair.yml`, `dkb-ae-approved-import-writeback.yml`, `dkb-ae-auto-writeback-dispatch.yml` and `verified-stepway-artifact-writeback.yml`. Read-only verification remains on GITHUB_TOKEN where possible; actual push/PR/dispatch operations use the short-lived App token when configured.
+- Added `tests/test_dkb_github_app_token_contract.py` and setup guide `project/GITHUB_APP_AUTOMATION.md`; recorded the integration in `project/state.json` and Phase 3 documentation.
+- App permissions are limited to Metadata read (required), Contents read/write, Pull requests read/write and Actions read/write. No Checks, Workflows, Administration, Issues or organization permissions; install only on this repository.
+- The installation token itself is narrowed per workflow: Baseline Repair/Stepway = Contents write + Pull requests read + Actions write; approved-import publisher = Contents write + Pull requests write; automatic dispatch = Actions write only.
+- Stepway write-back checks out the PR branch with `persist-credentials: false`; its App token is available only in the trusted inline push/dispatch steps, not to importer or Python code loaded from the PR branch.
+- Current branch: `fix/dkb-github-app-writeback-tokens-20261220-b`. Changes are not merged and no CI has yet validated them. Required secrets `DKB_AUTOMATION_APP_ID` and `DKB_AUTOMATION_APP_PRIVATE_KEY` are not assumed to exist. Until they are configured, the helper warns and falls back to GITHUB_TOKEN; approval behavior is therefore not yet fixed in production.
+- Next: inspect the exact diff, run the focused regression test through PR CI, validate all six required checks on the exact PR head, and merge only if the existing exact-head policy passes. Then provide the owner the short App setup steps and verify one real PR-triggered workflow without approval-required status.
+- No local repository, Ollama, PDF extraction/rendering, master-data mutation, branch-protection change or required-check bypass was used.
