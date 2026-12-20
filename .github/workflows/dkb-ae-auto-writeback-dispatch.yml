@@ -19,6 +19,13 @@ jobs:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-24.04
     steps:
+      - name: Prepare repository-scoped automation credential
+        id: dkb-auth
+        uses: ./.github/actions/dkb-automation-token
+        with:
+          app-id: ${{ secrets.DKB_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.DKB_AUTOMATION_APP_PRIVATE_KEY }}
+
       - name: Verify originating apply run and identify its unique artifact
         id: identity
         uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
@@ -99,7 +106,7 @@ jobs:
 
       - name: Dispatch existing independently verified protected publisher
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.dkb-auth.outputs.token }}
           PACKAGE_ID: ${{ steps.identity.outputs.package_id }}
           APPLY_RUN_ID: ${{ steps.identity.outputs.run_id }}
           ARTIFACT_ID: ${{ steps.identity.outputs.artifact_id }}
