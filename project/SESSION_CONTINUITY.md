@@ -2752,3 +2752,13 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Confirmed the report again found six current sources, 22 historical sources, all 51 pages with retained evidence, six importer contracts passing, and 75/75 retained catalogue-price facts already correct. It explicitly did not perform complete printed-cell reconciliation or resolve semantic deferrals.
 - Change: scheduled invocations will skip Python setup, cennik preflight, planner/executor and the corresponding report artifact. Manual dispatch and relevant `main` pushes retain the full checks. Scheduled PR validation discovery/dispatch remains enabled.
 - No source pages, PDF evidence, master CSVs, importer behavior, branch protection or approval gates are changed. This is a runtime-efficiency change only; pending exact-head CI.
+
+
+## 2026-12-20 — AE exact-head automatic merge supervisor implemented
+
+- The DKB AE workflow now has a guarded squash-merge stage after required-workflow discovery.
+- Eligibility is restricted to open, non-draft, same-repository PRs targeting main whose PR base SHA equals current main; Git compare must report zero commits behind.
+- All six required checks must be completed/successful on the exact current head SHA. GitHub must report `mergeable=true` and `mergeable_state=clean`; the merge request includes the exact expected head SHA.
+- The workflow requests `contents: write` and `pull-requests: write` for the explicitly authorized merge operation; Actions write remains for validation dispatch. No branch protection/ruleset mutation, branch updates, or failed-check retries are added.
+- Stale, pending, failed, forked, draft, or non-clean PRs are skipped. Existing stale open PRs are not force-updated or merged.
+- Status: implementation created; exact-head CI and first eligible production merge remain necessary for production verification.
