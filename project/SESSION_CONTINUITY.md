@@ -2734,3 +2734,11 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Therefore the previously listed task to verify these dates was stale and has been closed by reference to the existing report; no rework was performed.
 - Current cennik price facts remain 75/75 exact matches. The latest cennik review currently identifies no safe new price import; semantic/source deferrals remain explicit. Do not invent a value to force an AE write-back demonstration.
 - Next: use only an actually new and unambiguous current-cennik fact for protected AE apply/write-back. If no such fact exists, continue engineering the missing semantic extraction capability and document the limitation rather than claiming end-to-end autonomy.
+
+
+## 2026-12-20 — AE scheduled preflight deduplication
+
+- Reviewed the successful scheduled AE run #50654345554 at main SHA `6e751a5610b3852193d4c71bccfb7a911ab0abfc`. It repeated the same six-family read-only cennik preflight while its primary scheduled purpose was PR validation discovery/dispatch.
+- Confirmed the report again found six current sources, 22 historical sources, all 51 pages with retained evidence, six importer contracts passing, and 75/75 retained catalogue-price facts already correct. It explicitly did not perform complete printed-cell reconciliation or resolve semantic deferrals.
+- Change: scheduled invocations will skip Python setup, cennik preflight, planner/executor and the corresponding report artifact. Manual dispatch and relevant `main` pushes retain the full checks. Scheduled PR validation discovery/dispatch remains enabled.
+- No source pages, PDF evidence, master CSVs, importer behavior, branch protection or approval gates are changed. This is a runtime-efficiency change only; pending exact-head CI.
