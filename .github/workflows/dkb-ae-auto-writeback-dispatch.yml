@@ -1,0 +1,118 @@
+name: DKB AE Automatic Write-back Dispatch
+
+on:
+  workflow_run:
+    workflows: ["DKB AE Approved Import"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: dkb-ae-auto-writeback-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  dispatch-protected-writeback:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify originating apply run and identify its unique artifact
+        id: identity
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            if (!run || run.conclusion !== "success" || run.event !== "workflow_dispatch" ||
+                run.head_branch !== "main" || !run.path.endsWith("dkb-ae-approved-import.yml") ||
+                !Number.isSafeInteger(run.id) || run.id < 1 ||
+                !/^[0-9a-f]{40}$/.test(run.head_sha || "")) {
+              throw new Error("Originating run is not a successful main-trusted approved import.");
+            }
+            const { data: main } = await github.rest.git.getRef({
+              owner: context.repo.owner, repo: context.repo.repo, ref: "heads/main"
+            });
+            if (main.object.sha !== run.head_sha) {
+              throw new Error("main advanced after apply; artifact publication is blocked.");
+            }
+            const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+              owner: context.repo.owner, repo: context.repo.repo, run_id: run.id, per_page: 100
+            });
+            const matches = data.artifacts.filter(a =>
+              a.name.startsWith("dkb-ae-approved-import-") &&
+              a.name.endsWith("-" + String(run.id)) && !a.expired
+            );
+            if (matches.length !== 1) {
+              throw new Error(`Expected exactly one non-expired approved-import artifact; found ${matches.length}.`);
+            }
+            const artifact = matches[0];
+            const packageId = artifact.name.slice("dkb-ae-approved-import-".length, -String(run.id).length - 1);
+            if (!/^[a-z0-9][a-z0-9_-]{2,119}$/.test(packageId)) {
+              throw new Error("Artifact package ID is invalid.");
+            }
+            core.setOutput("run_id", String(run.id));
+            core.setOutput("artifact_id", String(artifact.id));
+            core.setOutput("package_id", packageId);
+            core.setOutput("main_sha", run.head_sha);
+            core.notice(`Verified successful apply run ${run.id}, artifact ${artifact.id}, package ${packageId}.`);
+
+      - name: Download exact artifact and read manifest digest from provenance
+        id: provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.identity.outputs.artifact_id }}
+          PACKAGE_ID: ${{ steps.identity.outputs.package_id }}
+          APPLY_RUN_ID: ${{ steps.identity.outputs.run_id }}
+          MAIN_SHA: ${{ steps.identity.outputs.main_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/dkb-ae-approved-artifact.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$archive"
+          python - "$archive" "$PACKAGE_ID" "$APPLY_RUN_ID" "$MAIN_SHA" "$GITHUB_OUTPUT" <<'PY'
+          import json, re, sys, zipfile
+          archive, package_id, run_id, main_sha, output = sys.argv[1:]
+          with zipfile.ZipFile(archive) as zf:
+              names = [n for n in zf.namelist() if n == "provenance.json"]
+              if len(names) != 1:
+                  raise SystemExit("Artifact must contain exactly one root provenance.json.")
+              provenance = json.loads(zf.read(names[0]))
+          expected = {
+              "repository": "xbodzio7/Dacia-Knowledge-Base",
+              "workflow_run_id": run_id,
+              "main_commit_sha": main_sha,
+              "package_id": package_id,
+              "publication_performed": False,
+              "writes_performed": True,
+          }
+          for key, value in expected.items():
+              if provenance.get(key) != value:
+                  raise SystemExit(f"Provenance mismatch for {key}.")
+          digest = provenance.get("manifest_sha256", "")
+          if not re.fullmatch(r"[0-9a-f]{64}", digest):
+              raise SystemExit("Provenance manifest SHA-256 is missing or invalid.")
+          with open(output, "a", encoding="utf-8") as f:
+              f.write(f"manifest_sha256={digest}\n")
+          PY
+
+      - name: Dispatch existing independently verified protected publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_ID: ${{ steps.identity.outputs.package_id }}
+          APPLY_RUN_ID: ${{ steps.identity.outputs.run_id }}
+          ARTIFACT_ID: ${{ steps.identity.outputs.artifact_id }}
+          MAIN_SHA: ${{ steps.identity.outputs.main_sha }}
+          MANIFEST_SHA: ${{ steps.provenance.outputs.manifest_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/dkb-ae-approved-import-writeback.yml/dispatches" \
+            -f ref=main \
+            -f "inputs[package_id]=$PACKAGE_ID" \
+            -f "inputs[apply_run_id]=$APPLY_RUN_ID" \
+            -f "inputs[artifact_id]=$ARTIFACT_ID" \
+            -f "inputs[expected_main_sha]=$MAIN_SHA" \
+            -f "inputs[expected_manifest_sha256]=$MANIFEST_SHA"
+          echo "Dispatched protected write-back for $PACKAGE_ID from run $APPLY_RUN_ID."
