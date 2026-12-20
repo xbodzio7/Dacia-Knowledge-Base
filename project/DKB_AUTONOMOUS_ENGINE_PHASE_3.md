@@ -271,3 +271,10 @@ The safety boundary is unchanged: no source/master data, PDF evidence, arbitrary
 ### Event-driven baseline recovery trigger — 2026-12-20
 
 The scheduled AE cadence did not produce a post-merge observation after the baseline-recovery implementation landed. To avoid depending on a delayed or missing cron invocation, AE now also listens for completion of the `Repository Baselines` workflow. It runs the recovery scan only when that workflow concludes `failure`. The event-driven path skips the Python/preflight planner and unrelated fixed render dispatches, while preserving exact current-main base checks, zero-behind comparison, exact-head failed-check verification, the one-attempt-per-PR/head guard, and the existing six-file protected write-back workflow. Successful baseline runs do not recursively invoke recovery. This is pending exact-head CI and the first actual repair observation; it is not yet production-verified.
+
+
+## Registry-derived protected write-back hardening — 2026-12-20
+
+The approved-import and protected write-back workflows derive the primary and per-table master CSV hash paths from tools/dkb_ae_trusted_importers.IMPORTER_REGISTRY. The write-back validator no longer hard-codes the configuration-values filename, and its success receipt reports the dynamic artifact member count rather than assuming six files. Two regression tests guard these contracts.
+
+The previous replacement PR was stale after event-driven baseline recovery merged. The change is recreated on a fresh branch from current main. Canonical baseline drift is deliberately retained to verify that event-driven Baseline Repair detects and repairs the exact PR head. No master data, PDF files, branch protection or required-check settings are changed.
