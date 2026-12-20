@@ -259,7 +259,7 @@
       "verified_on": "2026-12-20"
     },
     "merge_supervisor": {
-      "status": "implemented_pending_exact_head_ci",
+      "status": "production_observed_safe_skip_stale_prs",
       "workflow": ".github/workflows/dkb-autonomous-engine.yml",
       "trigger": "scheduled/manual/relevant-main-push AE runs after required-validation discovery",
       "required_checks": [
@@ -280,7 +280,27 @@
         "no branch-protection or ruleset mutation"
       ],
       "merge_method": "squash",
-      "status_note": "Implementation created; exact-head CI and first eligible production merge are required before production verification."
+      "status_note": "Implementation created; exact-head CI and first eligible production merge are required before production verification.",
+      "post_merge_run": {
+        "run_id": 50666797855,
+        "head_sha": "e10dfd21ab2f23c541415eaf8d219658c8a06fba",
+        "conclusion": "success",
+        "result": "supervisor executed; all five open same-repository PRs were stale because their base SHA did not equal current main; all correctly skipped without branch mutation or merge",
+        "eligible_merge_observed": false,
+        "verified_on": "2026-12-20"
+      }
+    },
+    "protected_writeback_registry": {
+      "status": "implemented_pending_exact_head_ci",
+      "branch": "fix/ae-writeback-registry-hash-contract-20261220",
+      "scope": [
+        "approved-import artifact member allowlist derived from IMPORTER_REGISTRY",
+        "all master CSV SHA-256 provenance and write-back validation derived from IMPORTER_REGISTRY",
+        "master CSV installation and PR staging paths derived from IMPORTER_REGISTRY",
+        "legacy primary-master hash field resolved through the registry"
+      ],
+      "regression_test": "tests/test_dkb_ae_writeback_registry_contract.py",
+      "production_import_proven": false
     }
   },
   "review_policy": {
