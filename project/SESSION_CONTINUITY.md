@@ -2717,3 +2717,11 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - No PDF extraction/rendering, import/apply, master writes, branch creation or PR publication occurred in this read-only run.
 - Six named non-blocking semantic deferrals remain: Bigster paired 4x2/4x4 dimensions; Sandero/Sandero Stepway Eco-G injection and LPG-capacity semantics; Jogger historical October special-paint text-layer delta; four Jogger Eco-G 120 automatic elasticity slots; Spring P-marker applicability; Striker Hybrid 155 CO2 95/96 applicability.
 - Scope boundary: this establishes archive identity, complete page evidence, six importer contracts and exact catalogue-price agreement. It is not a complete printed equipment/technical-cell reconciliation and does not prove production apply/write-back.
+
+
+## 2026-12-20 — Current cennik page-inventory synchronization
+
+- Branch: `chore/cennik-page-coverage-sync-20261220`; superseding aggregate audit updates the Bigster page inventory to pages 1–8 using the retained pages 2/3/7/8 evidence report, and Striker pages 1–8 using the retained pages 2/8 review report.
+- All 51 physical pages across the six current Polish MY26 cenniks now have recorded dispositions. This is page-inventory closure only; full printed-cell reconciliation remains incomplete and named semantic deferrals remain explicit.
+- No PDF was re-extracted or re-rendered; no master data was changed and no new rows were imported.
+- Next: verify current-source confirmation dates versus original effective/change dates for reused Duster/Jogger prices, then identify a genuinely new unambiguous cennik fact for protected AE apply/write-back. Do not fabricate facts or repeat existing imports.
