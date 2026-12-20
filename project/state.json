@@ -113,14 +113,14 @@
         "PR #1149 was merged to main after all six required checks passed on exact head 96d7fe9cf99a2c213559c204565348d3b4180481; Jogger's December current-cennik data and the two new Expression Eco-G 120 automatic configurations are now in main.",
         "Ran the read-only six-family cennik preflight and reconciliation tests: all six current source identities and importer contracts passed, all 51 physical pages have retained evidence, and all 75 retained exact catalogue-price facts matched current master; 27 unchanged Duster/Jogger prices retain explicit latest-source confirmation dates.",
         "Reconciled three Striker page-6 facts that the previous review had left out: eight standing_km observations, eleven source-stated minimum running-order mass observations under a distinct attribute, and eleven maximum folded-seat cargo-volume observations under a distinct attribute. No value was inferred for Hybrid 155 standing-kilometre (source states NC).",
-        "Synchronized the aggregate six-family page inventory with retained Bigster pages 2/3/7/8 evidence and Striker pages 2/8 review evidence; all 51 current-cennik pages now have recorded dispositions. No PDF extraction/rendering and no master-data writes."
+        "Synchronized the aggregate six-family page inventory with retained Bigster pages 2/3/7/8 evidence and Striker pages 2/8 review evidence; all 51 current-cennik pages now have recorded dispositions. No PDF extraction/rendering and no master-data writes.",
+        "Verified that the separate latest-source confirmation-date register already exists at data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json: 16 Duster and 11 Jogger unchanged prices (27 total) are explicitly confirmed against the 2026-11-02 editions, while original effective dates and original source codes remain unchanged. No duplicate price rows were added."
       ],
       "outstanding_steps": [
-        "Verify source confirmation dates separately from original effective/change dates for reused Duster and Jogger prices.",
-        "Complete only exact-cell checks where retained evidence identifies a potential missing canonical value; preserve semantic deferrals without inference.",
-        "Prove protected AE apply/write-back using a genuinely new, unambiguous current-cennik fact; if none exists, resolve the exact missing semantic extraction capability rather than fabricate an import."
+        "Complete exact-cell checks only where retained evidence identifies a potential missing canonical value; preserve semantic deferrals without inference. Current cennik price reconciliation is already 75/75 exact matches, so do not create duplicate price imports.",
+        "Prove protected AE apply/write-back only when a genuinely new, unambiguous current-cennik fact exists. The completed cennik reviews currently identify no safe new fact for an immediate import; if this remains true, continue AE capability engineering and record the precise missing semantic-extraction runtime instead of fabricating an import."
       ],
-      "next_action": "Use the synchronized page inventory and retained evidence to identify an exact, genuinely missing current-cennik master fact suitable for protected AE apply; do not repeat PDF work or import existing facts."
+      "next_action": "Keep current-cennik data immutable where all exact facts already match; advance AE by validating the complete protected write-back path with a real, newly evidenced cennik fact only if one is found. Otherwise close the current cennik audit with named semantic deferrals and prioritize the missing semantic extraction capability."
     }
   },
   "autonomy": {
