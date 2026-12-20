@@ -135,3 +135,9 @@ The next protection work is coverage expansion and gap closure, not duplicating 
 6. Extend coverage incrementally. Unknown dependencies must be visible and block only affected closeout, not trigger broad automatic rewrites.
 
 Never change branch protection or reduce the existing six required checks as part of this rollout.
+
+## 9. Automatic canonical baseline recovery
+
+The DKB Autonomous Engine automatically detects a completed failure in either canonical generated-baseline check on an eligible open PR and dispatches the existing Baseline Repair workflow. Dispatch is restricted to a current-base, zero-behind, same-repository, non-draft PR and the exact head SHA whose latest baseline check failed. The repair workflow regenerates and checks the canonical files and writes back only the six-file allowlist defined in Section 4. It explicitly dispatches the normal required validation workflows after write-back. A PR/head-specific run name prevents duplicate attempts; a failed repair is not retried blindly on every scheduled AE run.
+
+This recovery path is deliberately narrower than general artifact freshness automation. It does not regenerate analytical reports, historical snapshots, source evidence or master data. Those continue to use their declared dependency/freshness contracts and review boundaries. Required CI checks and exact-head merge safeguards are not bypassed.
