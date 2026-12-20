@@ -189,6 +189,10 @@ class TrustedImporterExecutionTests(unittest.TestCase):
             commands = [call.args[0] for call in run.call_args_list]
             self.assertIn("--apply", commands[0])
             self.assertIn("--verify", commands[1])
+            self.assertIn("--skip-source-text", commands[0])
+            self.assertIn("--skip-source-text", commands[1])
+            self.assertIn("--skip-source-text", result["apply_operations"][0]["command"])
+            self.assertIn("--skip-source-text", result["verify_operations"][0]["command"])
             self.assertEqual(result["status"], "trusted_import_apply_and_verify_passed")
             self.assertEqual(result["mode"], "approved_staged_apply")
             self.assertFalse(result["publication_performed"])
