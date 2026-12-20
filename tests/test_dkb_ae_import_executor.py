@@ -59,6 +59,7 @@ class TrustedImporterExecutionTests(unittest.TestCase):
             args = run.call_args.args[0]
             self.assertNotIn("--apply", args)
             self.assertNotIn("--verify", args)
+            self.assertIn("--skip-source-text", args)
             self.assertEqual(result["status"], "trusted_import_plan_passed")
             self.assertFalse(result["writes_performed"])
             self.assertTrue(result["master_data"]["unchanged"])
@@ -79,6 +80,7 @@ class TrustedImporterExecutionTests(unittest.TestCase):
             self.assertIn("import_configuration_value_ranges.py", command[1])
             self.assertNotIn("--apply", command)
             self.assertNotIn("--verify", command)
+            self.assertIn("--skip-source-text", command)
             self.assertTrue(result["master_data"]["unchanged"])
             self.assertIn("data/master/configuration_attribute_value_ranges.csv", result["master_data"]["tables"])
 
