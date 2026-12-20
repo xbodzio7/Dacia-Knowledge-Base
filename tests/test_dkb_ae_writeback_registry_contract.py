@@ -52,6 +52,18 @@ class ApprovedWritebackRegistryContractTests(unittest.TestCase):
                     content,
                 )
         self.assertFalse((ROOT / ".github/actions/dkb-automation-token/action.yml").exists())
+        # The autonomous merge supervisor uses a separate, narrowly scoped
+        # Pull requests: write token only for the final exact-head merge call.
+        engine = (ROOT / ".github/workflows/dkb-autonomous-engine.yml").read_text(encoding="utf-8")
+        self.assertIn(
+            "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0",
+            engine,
+        )
+        self.assertIn("permission-pull-requests: write", engine)
+        self.assertIn(
+            "github-token: ${{ steps.dkb-merge-token.outputs.token || github.token }}",
+            engine,
+        )
 
 
 if __name__ == "__main__":
