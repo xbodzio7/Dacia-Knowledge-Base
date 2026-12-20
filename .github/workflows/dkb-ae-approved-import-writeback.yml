@@ -179,7 +179,7 @@ jobs:
           PY
           python tools/dkb.py project-state --apply
           python tools/dkb.py documentation-baseline --apply
-          python -m unittest -q tests.test_configuration_value_import_specs tests.test_configuration_price_import_specs tests.test_configuration_attribute_availability_import_specs
+          python -m unittest -q tests.test_configuration_value_import_specs tests.test_configuration_price_import_specs tests.test_configuration_attribute_availability_import_specs tests.test_configuration_value_ranges
           python tools/dkb.py project-state --check
           python tools/dkb.py documentation-baseline --check
           python tools/dkb.py report-impact --base-ref origin/main --head-ref HEAD
