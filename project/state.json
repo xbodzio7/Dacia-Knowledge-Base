@@ -184,16 +184,27 @@
       }
     },
     "staging_test": {
-      "status": "package_merged_pending_automated_staging",
+      "status": "plan_only_staging_passed",
       "package_id": "bigster_hybrid155_voltage_ae_staging_20261220",
-      "pull_request": 1175,
+      "pull_request": 1176,
       "package_merge_sha": "a5f27517b3792d6127a504faf354c2016d363e21",
-      "source": "src_pl_bigster_price_my26_20261102",
-      "source_sha256": "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b",
-      "plan_path": "project/packages/bigster_hybrid155_voltage_ae_staging_20261220/import-plan.json",
-      "expected_mode": "plan_only",
-      "expected_master_writes": false,
-      "notes": "The three 280 V observations already exist in master. PR #1175 passed all six required checks and merged. The staging workflow is workflow_dispatch-only and the available GitHub connector cannot dispatch it. Add a safe pull_request trigger so package plans are automatically staged; do not re-import existing observations."
+      "automation_pr_merge_sha": "88688a4c4cf6d222c6cc5abd4889b1ea01518dc6",
+      "automation_pr_head_sha": "44f49a2fcecef1365f9f71410e88d4e5f7d06b1a",
+      "staging_run_id": 50633285837,
+      "artifact_id": 17368717223,
+      "artifact_sha256": "98cde1502d2fc16bb10b2aec90145b93c6966675e2e56d627452bd56a5a5c744",
+      "operation_count": 1,
+      "result": "trusted_import_plan_passed",
+      "importer_type": "configuration_values",
+      "target": "data/master/configuration_attribute_values.csv",
+      "rows": 3,
+      "existing": 3,
+      "missing": 0,
+      "master_writes": false,
+      "master_sha256_before_after": "39f4504f4c888a7e3101700becaaa1dd84119078bb2bd1a29d7e0d920b85fdb8",
+      "pdf_reextraction": false,
+      "required_checks": "6/6 passed on exact PR #1176 head",
+      "notes": "PR #1176 adds automatic pull_request staging for exactly one package-scoped import-plan.json while retaining manual workflow_dispatch. The source-backed plan was built deterministically and passed trusted plan-only execution. All three 280 V observations already existed; no master rows were added."
     }
   },
   "review_policy": {
