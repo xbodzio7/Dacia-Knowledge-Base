@@ -37,6 +37,8 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    env:
+      HAS_DKB_AUTOMATION_APP: ${{ vars.DKB_AUTOMATION_APP_ID != '' && secrets.DKB_AUTOMATION_APP_PRIVATE_KEY != '' }}
     steps:
       - name: Independently verify successful apply run and artifact identity
         id: verify
@@ -82,12 +84,25 @@ jobs:
             core.setOutput("artifact_name", expectedName);
             core.notice(`Verified apply run ${runId}, artifact ${artifactId}, package ${pkg}, main ${mainSha}.`);
 
+      - name: Create repository-scoped DKB automation token
+        id: dkb-app-token
+        if: env.HAS_DKB_AUTOMATION_APP == 'true'
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.DKB_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.DKB_AUTOMATION_APP_PRIVATE_KEY }}
+          owner: xbodzio7
+          repositories: Dacia-Knowledge-Base
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Check out the exact verified main revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
           fetch-depth: 0
           persist-credentials: true
+          token: ${{ steps.dkb-app-token.outputs.token || github.token }}
 
       - name: Download and validate immutable artifact
         env:
@@ -189,7 +204,7 @@ jobs:
 
       - name: Create a dedicated package branch and open a PR
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.dkb-app-token.outputs.token || github.token }}
           PACKAGE_ID: ${{ inputs.package_id }}
           APPLY_RUN_ID: ${{ inputs.apply_run_id }}
           ARTIFACT_ID: ${{ inputs.artifact_id }}

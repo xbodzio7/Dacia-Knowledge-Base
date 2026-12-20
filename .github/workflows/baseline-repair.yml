@@ -144,6 +144,8 @@ jobs:
     needs: generate-baseline-repair
     if: needs.generate-baseline-repair.result == 'success' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      HAS_DKB_AUTOMATION_APP: ${{ vars.DKB_AUTOMATION_APP_ID != '' && secrets.DKB_AUTOMATION_APP_PRIVATE_KEY != '' }}
     permissions:
       contents: write
       pull-requests: read
@@ -186,13 +188,24 @@ jobs:
             core.setOutput("branch", branch);
             core.setOutput("head_sha", expected);
 
+      - name: Create repository-scoped DKB automation token
+        id: dkb-app-token
+        if: env.HAS_DKB_AUTOMATION_APP == 'true'
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.DKB_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.DKB_AUTOMATION_APP_PRIVATE_KEY }}
+          owner: xbodzio7
+          repositories: Dacia-Knowledge-Base
+          permission-contents: write
+
       - name: Check out the verified immutable PR head
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ steps.verify.outputs.head_sha }}
           fetch-depth: 0
           persist-credentials: true
-          token: ${{ github.token }}
+          token: ${{ steps.dkb-app-token.outputs.token || github.token }}
 
       - name: Download generated baseline artifact
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
@@ -296,6 +309,7 @@ jobs:
           TARGET_HEAD_SHA: ${{ steps.apply.outputs.target_head_sha }}
           EXPECTED_BASE_SHA: ${{ needs.generate-baseline-repair.outputs.base_sha }}
           REPAIR_CHANGED: ${{ steps.apply.outputs.changed }}
+          APP_TOKEN_USED: ${{ steps.dkb-app-token.outputs.token != '' }}
         with:
           script: |
             const number = Number(process.env.PR_NUMBER);
@@ -345,18 +359,23 @@ jobs:
               throw new Error(`PR head did not converge to expected SHA ${targetHead} after bounded retries; refusing dispatch.`);
             }
 
-            // This runs for BOTH changed and no-op repairs. GITHUB_TOKEN pushes
-            // do not trigger pull_request workflows, so dispatch explicitly.
-            await github.rest.actions.createWorkflowDispatch({
-              owner: context.repo.owner, repo: context.repo.repo,
-              workflow_id: "quality.yml", ref: branch
-            });
-            core.notice(`Dispatched Quality for PR #${number} at exact head ${targetHead}.`);
-            await github.rest.actions.createWorkflowDispatch({
-              owner: context.repo.owner, repo: context.repo.repo,
-              workflow_id: "repository-baselines.yml", ref: branch
-            });
-            core.notice(`Dispatched Repository Baselines for PR #${number} at exact head ${targetHead}.`);
+            // App-token pushes trigger normal pull_request workflows. Keep explicit
+            // dispatch for GITHUB_TOKEN fallback and for no-op repairs (no push event).
+            const appTokenUsed = process.env.APP_TOKEN_USED === "true";
+            if (!appTokenUsed || !changed) {
+              await github.rest.actions.createWorkflowDispatch({
+                owner: context.repo.owner, repo: context.repo.repo,
+                workflow_id: "quality.yml", ref: branch
+              });
+              core.notice(`Dispatched Quality for PR #${number} at exact head ${targetHead}.`);
+              await github.rest.actions.createWorkflowDispatch({
+                owner: context.repo.owner, repo: context.repo.repo,
+                workflow_id: "repository-baselines.yml", ref: branch
+              });
+              core.notice(`Dispatched Repository Baselines for PR #${number} at exact head ${targetHead}.`);
+            } else {
+              core.notice("App-token push will trigger normal pull_request workflows; explicit dispatch skipped to avoid duplicate required checks.");
+            }
             core.notice(changed
-              ? `Applied baseline repair commit ${targetHead} and dispatched both required workflows.`
-              : `No baseline commit was needed; both required workflows were dispatched for unchanged head ${targetHead}.`);
+              ? `Applied baseline repair commit ${targetHead}.`
+              : `No baseline commit was needed; required workflows were dispatched for unchanged head ${targetHead}.`);

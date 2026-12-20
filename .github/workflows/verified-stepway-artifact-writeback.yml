@@ -41,6 +41,8 @@ jobs:
   write-back:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    env:
+      HAS_DKB_AUTOMATION_APP: ${{ vars.DKB_AUTOMATION_APP_ID != '' && secrets.DKB_AUTOMATION_APP_PRIVATE_KEY != '' }}
     steps:
       - name: Validate PR, main, workflow run and artifact identity
         id: verify
@@ -95,12 +97,24 @@ jobs:
             core.setOutput("branch", pr.head.ref);
             core.notice(`Verified PR #${number}, head ${pr.head.sha}, base ${main.object.sha}, run ${runId}, artifact ${artifactId}.`);
 
+      - name: Create repository-scoped DKB automation token
+        id: dkb-app-token
+        if: env.HAS_DKB_AUTOMATION_APP == 'true'
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.DKB_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.DKB_AUTOMATION_APP_PRIVATE_KEY }}
+          owner: xbodzio7
+          repositories: Dacia-Knowledge-Base
+          permission-contents: write
+
       - name: Check out the exact PR branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ steps.verify.outputs.branch }}
           fetch-depth: 0
           persist-credentials: true
+          token: ${{ steps.dkb-app-token.outputs.token || github.token }}
 
       - name: Download and verify exact artifact bytes
         env:
@@ -239,6 +253,7 @@ jobs:
         env:
           PR_NUMBER: ${{ inputs.pr_number }}
           EXPECTED_BRANCH: ${{ steps.verify.outputs.branch }}
+          APP_TOKEN_USED: ${{ steps.dkb-app-token.outputs.token != '' }}
         with:
           script: |
             const number = Number(process.env.PR_NUMBER);
@@ -256,12 +271,16 @@ jobs:
                 pr.head.ref !== branch || pr.head.sha !== ref.object.sha) {
               throw new Error("Refusing to dispatch checks: PR branch/head identity changed after write-back.");
             }
-            for (const workflow_id of ["quality.yml", "repository-baselines.yml"]) {
-              await github.rest.actions.createWorkflowDispatch({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                workflow_id,
-                ref: branch
-              });
-              core.notice(`Dispatched ${workflow_id} for PR #${number}, exact head ${pr.head.sha}.`);
+            if (process.env.APP_TOKEN_USED === "true") {
+              core.notice("App-token push will trigger normal pull_request workflows; explicit dispatch skipped to avoid duplicate required checks.");
+            } else {
+              for (const workflow_id of ["quality.yml", "repository-baselines.yml"]) {
+                await github.rest.actions.createWorkflowDispatch({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  workflow_id,
+                  ref: branch
+                });
+                core.notice(`Dispatched ${workflow_id} for PR #${number}, exact head ${pr.head.sha}.`);
+              }
             }
