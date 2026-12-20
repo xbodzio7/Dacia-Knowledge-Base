@@ -82,12 +82,20 @@ jobs:
             core.setOutput("artifact_name", expectedName);
             core.notice(`Verified apply run ${runId}, artifact ${artifactId}, package ${pkg}, main ${mainSha}.`);
 
+      - name: Prepare repository-scoped automation credential
+        id: dkb-auth
+        uses: ./.github/actions/dkb-automation-token
+        with:
+          app-id: ${{ secrets.DKB_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.DKB_AUTOMATION_APP_PRIVATE_KEY }}
+
       - name: Check out the exact verified main revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
           fetch-depth: 0
           persist-credentials: true
+          token: ${{ steps.dkb-auth.outputs.token }}
 
       - name: Download and validate immutable artifact
         env:
@@ -189,7 +197,7 @@ jobs:
 
       - name: Create a dedicated package branch and open a PR
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.dkb-auth.outputs.token }}
           PACKAGE_ID: ${{ inputs.package_id }}
           APPLY_RUN_ID: ${{ inputs.apply_run_id }}
           ARTIFACT_ID: ${{ inputs.artifact_id }}
