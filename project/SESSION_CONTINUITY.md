@@ -2725,3 +2725,12 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - All 51 physical pages across the six current Polish MY26 cenniks now have recorded dispositions. This is page-inventory closure only; full printed-cell reconciliation remains incomplete and named semantic deferrals remain explicit.
 - No PDF was re-extracted or re-rendered; no master data was changed and no new rows were imported.
 - Next: verify current-source confirmation dates versus original effective/change dates for reused Duster/Jogger prices, then identify a genuinely new unambiguous cennik fact for protected AE apply/write-back. Do not fabricate facts or repeat existing imports.
+
+
+## 2026-12-20 — Duster/Jogger unchanged-price confirmation dates verified
+
+- The separate confirmation register already exists: `data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json`.
+- It records 16 Duster and 11 Jogger unchanged catalogue prices (27 total) confirmed against current editions dated 2026-11-02; each master price retains its original effective date and original source code. The repository reconciliation was checked on 2026-12-16. No duplicate price rows or master mutations were made.
+- Therefore the previously listed task to verify these dates was stale and has been closed by reference to the existing report; no rework was performed.
+- Current cennik price facts remain 75/75 exact matches. The latest cennik review currently identifies no safe new price import; semantic/source deferrals remain explicit. Do not invent a value to force an AE write-back demonstration.
+- Next: use only an actually new and unambiguous current-cennik fact for protected AE apply/write-back. If no such fact exists, continue engineering the missing semantic extraction capability and document the limitation rather than claiming end-to-end autonomy.
