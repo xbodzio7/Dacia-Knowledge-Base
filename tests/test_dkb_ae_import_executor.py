@@ -82,6 +82,9 @@ class TrustedImporterExecutionTests(unittest.TestCase):
             self.assertTrue(result["master_data"]["unchanged"])
             self.assertIn("data/master/configuration_attribute_value_ranges.csv", result["master_data"]["tables"])
 
+            writeback = (ROOT / ".github/workflows/dkb-ae-approved-import-writeback.yml").read_text(encoding="utf-8")
+            self.assertIn("tests.test_configuration_value_ranges", writeback)
+
 
     def test_price_adapter_uses_fixed_price_importer_and_master_table(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
