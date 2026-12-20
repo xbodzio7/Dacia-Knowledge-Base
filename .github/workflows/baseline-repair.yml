@@ -165,7 +165,6 @@ jobs:
           EXPECTED_HEAD_SHA: ${{ needs.generate-baseline-repair.outputs.head_sha }}
           EXPECTED_BASE_SHA: ${{ needs.generate-baseline-repair.outputs.base_sha }}
         with:
-          github-token: ${{ steps.dkb-auth.outputs.token }}
           script: |
             const number = Number(process.env.PR_NUMBER);
             const branch = String(process.env.PR_BRANCH || "");
@@ -305,6 +304,7 @@ jobs:
           EXPECTED_BASE_SHA: ${{ needs.generate-baseline-repair.outputs.base_sha }}
           REPAIR_CHANGED: ${{ steps.apply.outputs.changed }}
         with:
+          github-token: ${{ steps.dkb-auth.outputs.token }}
           script: |
             const number = Number(process.env.PR_NUMBER);
             const branch = String(process.env.PR_BRANCH || "");
