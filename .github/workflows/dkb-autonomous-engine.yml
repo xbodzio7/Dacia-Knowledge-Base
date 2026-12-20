@@ -20,6 +20,7 @@ on:
 
 permissions:
   actions: write
+  checks: read
   contents: write
   pull-requests: write
 
@@ -255,6 +256,90 @@ jobs:
             });
             await core.summary.addHeading("Duster Mini residual render-only dispatch")
               .addRaw("Dispatched fixed package " + packageId + " from main SHA " + context.sha + ". Only pages 1-14, 18-19 and 24-25 are rendered; pages 15-17 and 20-23 are excluded. No text extraction or OCR.")
+              .write();
+
+      - name: Repair failed canonical baseline checks on exact PR heads
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            if (context.ref !== "refs/heads/main") {
+              throw new Error("Canonical baseline repair dispatch requires trusted main.");
+            }
+            const { owner, repo } = context.repo;
+            const requiredBaselineChecks = [
+              "Generated documentation / documentation-baseline --check",
+              "Repository state / project-state --check"
+            ];
+            const { data: mainRef } = await github.rest.git.getRef({
+              owner, repo, ref: "heads/main"
+            });
+            const mainSha = mainRef.object.sha;
+            const { data: pullRequests } = await github.rest.pulls.list({
+              owner, repo, state: "open", base: "main", per_page: 100
+            });
+            const { data: repairRuns } = await github.rest.actions.listWorkflowRuns({
+              owner, repo, workflow_id: "baseline-repair.yml",
+              branch: "main", event: "workflow_dispatch", per_page: 100
+            });
+            const results = [];
+            for (const candidate of pullRequests) {
+              if (candidate.draft || candidate.base?.ref !== "main" ||
+                  candidate.head?.repo?.full_name !== `${owner}/${repo}` ||
+                  !candidate.head?.ref || candidate.base?.sha !== mainSha) {
+                continue;
+              }
+              const { data: pr } = await github.rest.pulls.get({
+                owner, repo, pull_number: candidate.number
+              });
+              const headSha = pr.head.sha;
+              if (pr.state !== "open" || pr.draft || pr.base.ref !== "main" ||
+                  pr.base.sha !== mainSha ||
+                  pr.head.repo?.full_name !== `${owner}/${repo}` ||
+                  pr.head.ref !== candidate.head.ref) {
+                results.push(`PR #${pr.number}: skipped — PR identity/base changed during discovery.`);
+                continue;
+              }
+              const { data: comparison } = await github.rest.repos.compareCommitsWithBasehead({
+                owner, repo, basehead: `${mainSha}...${headSha}`
+              });
+              if (comparison.behind_by !== 0 || comparison.status !== "ahead") {
+                results.push(`PR #${pr.number}: skipped — branch is not current with main.`);
+                continue;
+              }
+              const checkRuns = await github.paginate(github.rest.checks.listForRef, {
+                owner, repo, ref: headSha, per_page: 100
+              });
+              const failed = requiredBaselineChecks.filter(name => {
+                const latest = checkRuns.filter(check => check.name === name)
+                  .sort((a, b) => Date.parse(b.started_at || b.created_at) -
+                    Date.parse(a.started_at || a.created_at))[0];
+                return latest && latest.head_sha === headSha &&
+                  latest.status === "completed" && latest.conclusion === "failure";
+              });
+              if (!failed.length) continue;
+
+              const runName = `Baseline Repair PR #${pr.number} @ ${headSha}`;
+              const prior = (repairRuns.workflow_runs || []).find(run =>
+                run.display_title === runName
+              );
+              if (prior) {
+                results.push(`PR #${pr.number}: repair already attempted for exact head ${headSha} (run #${prior.id}, ${prior.status}/${prior.conclusion || "pending"}); no duplicate dispatch.`);
+                continue;
+              }
+              await github.rest.actions.createWorkflowDispatch({
+                owner, repo, workflow_id: "baseline-repair.yml", ref: "main",
+                inputs: {
+                  pr_number: String(pr.number),
+                  expected_head_sha: headSha
+                }
+              });
+              results.push(`PR #${pr.number}: dispatched canonical state/documentation regeneration for failed checks [${failed.join(", ")}] at exact head ${headSha}.`);
+            }
+            await core.summary.addHeading("DKB AE — canonical baseline recovery")
+              .addRaw(results.length ? results.join("\n\n") :
+                "No eligible PR has a completed failure in either canonical generated-baseline check.")
+              .addRaw("\n\nRecovery is limited to the six canonical generated files in baseline-repair.yml. It requires an open same-repository PR based on current main, zero commits behind, and an exact failed baseline check. Each PR/head pair is dispatched at most once; no arbitrary report, source, master data or branch-protection setting is modified.")
               .write();
 
       - name: Discover open same-repository PRs and dispatch only missing gates
