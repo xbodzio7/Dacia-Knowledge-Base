@@ -25,6 +25,7 @@ jobs:
         with:
           app-id: ${{ secrets.DKB_AUTOMATION_APP_ID }}
           private-key: ${{ secrets.DKB_AUTOMATION_APP_PRIVATE_KEY }}
+          permission-actions: write
 
       - name: Verify originating apply run and identify its unique artifact
         id: identity
