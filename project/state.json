@@ -243,7 +243,7 @@
       "behavior": "configuration_values and configuration_value_ranges retain source SHA verification while reusing reviewed PDF evidence in plan/apply/verify; skip-source-text is recorded in operation receipts"
     },
     "scheduled_preflight_policy": {
-      "status": "implemented_pending_ci",
+      "status": "merged_and_post_merge_ci_passed",
       "reason": "The scheduled AE cadence exists primarily to discover open PRs and dispatch missing validation gates. Re-running the identical read-only six-family cennik preflight six times per hour produced no new evidence or master changes.",
       "schedule_behavior": "scheduled runs perform PR validation discovery/dispatch and fixed eligible render dispatches only; they skip Python setup, cennik preflight, canonical task execution and its report artifact",
       "full_preflight_triggers": [
@@ -251,7 +251,12 @@
         "push to main paths declared by dkb-autonomous-engine.yml"
       ],
       "safety": "Manual and relevant main-push runs retain the full safety-contract, planner and read-only cennik preflight. No import/apply/write-back capability or branch protection is changed.",
-      "change_branch": "perf/ae-scheduled-preflight-idempotency-20261220"
+      "change_branch": "perf/ae-scheduled-preflight-idempotency-20261220",
+      "merged_pr": 1183,
+      "merge_sha": "8898612bfd8560eb369f1140ffe821ab8bda9c88",
+      "post_merge_workflow_run_id": 50661723729,
+      "post_merge_result": "success",
+      "verified_on": "2026-12-20"
     }
   },
   "review_policy": {
