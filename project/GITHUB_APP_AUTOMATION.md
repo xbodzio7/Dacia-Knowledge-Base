@@ -40,6 +40,7 @@ Both are repository **secrets**. No installation ID is needed: `actions/create-g
 - `verified-stepway-artifact-writeback.yml` — update the verified PR branch and dispatch its required checks.
 
 Read-only operations may continue to use `GITHUB_TOKEN`. The shared helper requests only Contents, Pull requests and Actions permissions and creates a short-lived token scoped to the one DKB repository.
+The Stepway write-back keeps the PR-branch checkout credential-free (`persist-credentials: false`); the App token is supplied only to the trusted inline push and dispatch steps, never to Python/importer code from the PR branch.
 
 The shared helper narrows the installation-token permissions per workflow:
 
