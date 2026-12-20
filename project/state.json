@@ -102,7 +102,7 @@
       "residual_scope": "Revalidate the six latest cennik source identities and retained page evidence, update Jogger's temporal priority to the 2026-12-08 edition, verify its two changed pages and reuse identical pages 2–8, and complete current-source price/equipment/technical reconciliation from retained records. Keep only source/semantic gaps unresolved; no brochure or configurator work in this package."
     },
     "progress": {
-      "updated_on": "2026-12-19",
+      "updated_on": "2026-12-20",
       "status": "in_progress",
       "completed_steps": [
         "Reused the 2026-12-10 six-family residual assessment and the 2026-12-15 post-report delta review; did not repeat extraction or rendering.",
@@ -112,14 +112,15 @@
         "Registered the completed Jogger 2026-12-08 source-to-master reconciliation report.",
         "PR #1149 was merged to main after all six required checks passed on exact head 96d7fe9cf99a2c213559c204565348d3b4180481; Jogger's December current-cennik data and the two new Expression Eco-G 120 automatic configurations are now in main.",
         "Ran the read-only six-family cennik preflight and reconciliation tests: all six current source identities and importer contracts passed, all 51 physical pages have retained evidence, and all 75 retained exact catalogue-price facts matched current master; 27 unchanged Duster/Jogger prices retain explicit latest-source confirmation dates.",
-        "Reconciled three Striker page-6 facts that the previous review had left out: eight standing_km observations, eleven source-stated minimum running-order mass observations under a distinct attribute, and eleven maximum folded-seat cargo-volume observations under a distinct attribute. No value was inferred for Hybrid 155 standing-kilometre (source states NC)."
+        "Reconciled three Striker page-6 facts that the previous review had left out: eight standing_km observations, eleven source-stated minimum running-order mass observations under a distinct attribute, and eleven maximum folded-seat cargo-volume observations under a distinct attribute. No value was inferred for Hybrid 155 standing-kilometre (source states NC).",
+        "Synchronized the aggregate six-family page inventory with retained Bigster pages 2/3/7/8 evidence and Striker pages 2/8 review evidence; all 51 current-cennik pages now have recorded dispositions. No PDF extraction/rendering and no master-data writes."
       ],
       "outstanding_steps": [
-        "Finish a targeted audit of the remaining named cennik semantic/source residuals against canonical attributes and retained page evidence; import only exact facts that can be mapped without inference.",
-        "Keep unresolved items explicitly deferred: metallic-paint applicability, four Jogger Eco-G 120 automatic elasticity fuel slots, Duster Hybrid 155 voltage conflict, Bigster HDC/dimension semantics, Sandero injection/LPG-capacity semantics, Spring power/battery conflict, Striker Hybrid 155 CO2 applicability, tyre fitment and unexplained interior dimensions.",
-        "Run all six required checks on the final exact PR head and merge only after they pass."
+        "Verify source confirmation dates separately from original effective/change dates for reused Duster and Jogger prices.",
+        "Complete only exact-cell checks where retained evidence identifies a potential missing canonical value; preserve semantic deferrals without inference.",
+        "Prove protected AE apply/write-back using a genuinely new, unambiguous current-cennik fact; if none exists, resolve the exact missing semantic extraction capability rather than fabricate an import."
       ],
-      "next_action": "Continue the targeted residual audit across the six current Polish MY26 cenniks. Reuse existing source reviews and import specifications; check for overlooked exact canonical attribute matches before deferring a fact. Do not re-extract or render any PDF page."
+      "next_action": "Use the synchronized page inventory and retained evidence to identify an exact, genuinely missing current-cennik master fact suitable for protected AE apply; do not repeat PDF work or import existing facts."
     }
   },
   "autonomy": {
