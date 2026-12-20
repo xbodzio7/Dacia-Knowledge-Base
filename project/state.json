@@ -283,7 +283,7 @@
       "status_note": "Implementation created; exact-head CI and first eligible production merge are required before production verification."
     },
     "baseline_recovery": {
-      "status": "event_driven_trigger_implemented_pending_exact_head_ci_and_first_production_observation",
+      "status": "event_driven_trigger_implemented_pending_first_production_observation",
       "workflow": ".github/workflows/dkb-autonomous-engine.yml",
       "repair_workflow": ".github/workflows/baseline-repair.yml",
       "trigger": "AE scheduled/manual/relevant-main-push discovery plus event-driven Repository Baselines workflow_run failure discovery",
@@ -316,6 +316,26 @@
         "efficiency": "skip Python setup, planner/executor, report artifact and unrelated fixed render dispatches for workflow_run events; retain exact-head PR validation discovery, baseline recovery and guarded merge supervision",
         "safety": "trusted default-branch workflow context; same-repository open non-draft PR, exact current main base, zero commits behind, exact-head failed canonical check, one repair attempt per PR/head"
       }
+    },
+    "writeback_registry_contract": {
+      "status": "implemented_pending_exact_head_ci",
+      "source_pr": 1186,
+      "replacement_branch": "fix/ae-writeback-registry-hash-contract-mainline-20261220",
+      "base_sha": "83d7f7290f976dd566fd607f506da3dbba1213d7",
+      "changes": [
+        "approved-import provenance primary master SHA-256 path derives from IMPORTER_REGISTRY",
+        "all approved-import master SHA-256 paths derive from IMPORTER_REGISTRY.values()",
+        "write-back legacy primary hash validation path derives from IMPORTER_REGISTRY",
+        "write-back success summary reports the dynamic artifact member count",
+        "regression tests cover registry-derived apply and write-back paths"
+      ],
+      "safeguards": [
+        "no master data changed",
+        "no PDF extraction or rendering",
+        "no branch protection or required-check changes",
+        "no force push or stale-branch update",
+        "exact-head required CI remains mandatory"
+      ]
     }
   },
   "review_policy": {
