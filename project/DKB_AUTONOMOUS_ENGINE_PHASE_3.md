@@ -278,3 +278,14 @@ The scheduled AE cadence did not produce a post-merge observation after the base
 The approved-import and protected write-back workflows derive the primary and per-table master CSV hash paths from tools/dkb_ae_trusted_importers.IMPORTER_REGISTRY. The write-back validator no longer hard-codes the configuration-values filename, and its success receipt reports the dynamic artifact member count rather than assuming six files. Two regression tests guard these contracts.
 
 The previous replacement PR was stale after event-driven baseline recovery merged. The change is recreated on a fresh branch from current main. Canonical baseline drift is deliberately retained to verify that event-driven Baseline Repair detects and repairs the exact PR head. No master data, PDF files, branch protection or required-check settings are changed.
+
+
+## 2026-12-20 — Repository-scoped GitHub App credentials for trusted write-back
+
+- Added the shared composite action `.github/actions/dkb-automation-token/action.yml`. When the two owner-configured repository secrets exist, it mints a short-lived GitHub App installation token restricted to `xbodzio7/Dacia-Knowledge-Base`; until then it explicitly falls back to `GITHUB_TOKEN` and emits a warning.
+- Integrated the helper into Baseline Repair, AE approved-import write-back, AE automatic protected-write-back dispatch, and verified Stepway artifact write-back. Push/PR/dispatch operations use the App token; independent read-only apply/artifact verification continues to use `GITHUB_TOKEN` where practical.
+- Minimum App permissions derived from the current workflow API calls: Metadata read (GitHub-required), Contents read/write, Pull requests read/write, Actions read/write. Checks, Workflows, Administration, Issues and organization permissions are not requested.
+- The App must be installed only on the DKB repository. Required repository secrets: `DKB_AUTOMATION_APP_ID` and `DKB_AUTOMATION_APP_PRIVATE_KEY`. No installation ID is needed. Setup instructions are in `project/GITHUB_APP_AUTOMATION.md`.
+- Added regression coverage in `tests/test_dkb_github_app_token_contract.py` for the pinned token action, repository scope, least-privilege permission set, explicit fallback, and integration into all four write paths.
+- Status: implementation is on a review branch; required CI has not yet run. The owner has not yet created/configured the App secrets, so runtime continues to use the warned fallback until setup is complete. End-to-end proof that PR-triggered workflows no longer require approval is still pending.
+- No branch protection, required-check list, master data, source PDFs or historical evidence were changed.
