@@ -55,6 +55,10 @@ class DkbGitHubAppTokenContractTests(unittest.TestCase):
             with self.subTest(workflow=relative):
                 workflow = (ROOT / relative).read_text(encoding="utf-8")
                 self.assertIn("./.github/actions/dkb-automation-token", workflow)
+                self.assertLess(
+                    workflow.index("Check out trusted main for the shared credential helper"),
+                    workflow.index("./.github/actions/dkb-automation-token"),
+                )
                 for marker in expected:
                     self.assertIn(marker, workflow)
                 self.assertIn("secrets.DKB_AUTOMATION_APP_ID", workflow)
