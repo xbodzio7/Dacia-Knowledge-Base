@@ -41,6 +41,17 @@ Both are repository **secrets**. No installation ID is needed: `actions/create-g
 
 Read-only operations may continue to use `GITHUB_TOKEN`. The shared helper requests only Contents, Pull requests and Actions permissions and creates a short-lived token scoped to the one DKB repository.
 
+The shared helper narrows the installation-token permissions per workflow:
+
+| Workflow | Token permissions |
+|---|---|
+| Baseline Repair | Contents write, Pull requests read, Actions write |
+| AE approved-import write-back | Contents write, Pull requests write |
+| AE automatic write-back dispatch | Actions write |
+| Verified Stepway write-back | Contents write, Pull requests read, Actions write |
+
+Blank permissions are not requested from the installation token. The App itself must be granted the union of these repository permissions so each workflow can request only its own subset.
+
 ## Verification after configuration
 
 After the secrets are added, trigger one safe write-back workflow on an approved test package/PR and confirm:
