@@ -48,7 +48,7 @@ class ApprovedWritebackRegistryContractTests(unittest.TestCase):
                 self.assertIn("secrets.DKB_AUTOMATION_APP_PRIVATE_KEY", content)
                 self.assertIn("permission-contents: write", content)
                 self.assertIn(
-                    "token: \${{ steps.dkb-app-token.outputs.token || github.token }}",
+                    "token: ${{ steps.dkb-app-token.outputs.token || github.token }}",
                     content,
                 )
         self.assertFalse((ROOT / ".github/actions/dkb-automation-token/action.yml").exists())
