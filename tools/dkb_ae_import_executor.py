@@ -85,10 +85,8 @@ def execute_plan(root: Path, manifest_path: Path) -> dict[str, Any]:
     manifest_path = manifest_path.resolve()
     validated = validate_manifest(root, manifest_path)
     master_paths = {
-        "configuration_values": root / "data/master/configuration_attribute_values.csv",
-        "configuration_value_ranges": root / "data/master/configuration_attribute_value_ranges.csv",
-        "configuration_prices": root / "data/master/configuration_prices.csv",
-        "configuration_attribute_availability": root / "data/master/configuration_attribute_availability.csv",
+        importer_type: root / target_path
+        for importer_type, (_, target_path) in IMPORTER_REGISTRY.items()
     }
     touched_paths = sorted({master_paths[op["importer_type"]] for op in validated["operations"]})
     for master in touched_paths:
@@ -178,10 +176,8 @@ def execute_approved_apply(
     _require_approved_staging(root, validated["package_id"], actual_manifest_sha256)
 
     master_paths = {
-        "configuration_values": root / "data/master/configuration_attribute_values.csv",
-        "configuration_value_ranges": root / "data/master/configuration_attribute_value_ranges.csv",
-        "configuration_prices": root / "data/master/configuration_prices.csv",
-        "configuration_attribute_availability": root / "data/master/configuration_attribute_availability.csv",
+        importer_type: root / target_path
+        for importer_type, (_, target_path) in IMPORTER_REGISTRY.items()
     }
     touched_paths = sorted({master_paths[op["importer_type"]] for op in validated["operations"]})
     for master in touched_paths:
