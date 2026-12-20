@@ -302,7 +302,7 @@ def _check_baseline_repair_contract(content: str) -> None:
         'pr_number: String(pr.number)',
         'expected_head_sha: headSha',
         'comparison.behind_by !== 0',
-        'pr.base?.sha !== mainSha',
+        'pr.base.sha !== mainSha',
     )
     repair_required = (
         'run-name: "Baseline Repair PR #${{ inputs.pr_number }} @ ${{ inputs.expected_head_sha }}"',
