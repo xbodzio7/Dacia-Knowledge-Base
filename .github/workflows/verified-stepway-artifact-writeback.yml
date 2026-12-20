@@ -118,12 +118,12 @@ jobs:
         with:
           ref: ${{ steps.verify.outputs.branch }}
           fetch-depth: 0
-          persist-credentials: true
-          token: ${{ steps.dkb-auth.outputs.token || github.token }}
+          persist-credentials: false
+          token: ${{ github.token }}
 
       - name: Download and verify exact artifact bytes
         env:
-          GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}
+          GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.artifact_run_id }}
           ARTIFACT_ID: ${{ inputs.artifact_id }}
           EXPECTED_ARTIFACT_BASE_SHA: ${{ inputs.expected_artifact_base_sha }}
@@ -229,6 +229,7 @@ jobs:
 
       - name: Record continuity and commit exact-byte write-back
         env:
+          GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}
           PR_NUMBER: ${{ inputs.pr_number }}
           RUN_ID: ${{ inputs.artifact_run_id }}
           ARTIFACT_ID: ${{ inputs.artifact_id }}
@@ -250,7 +251,11 @@ jobs:
           git add data/master/configuration_attribute_values.csv data/master/configuration_attribute_availability.csv data/reporting/existing_configuration_missing_data_analysis.json data/reporting/existing_configuration_missing_data_analysis.md data/reporting/existing_configuration_missing_data_analysis.metadata.json README.md project/state.json project/STATE_SUMMARY.md project/SESSION_STATE.md project/SESSION_CONTINUITY.md
           git diff --cached --check
           git -c user.name="DKB Verified Artifact Write-back" -c user.email="dkb-writeback@users.noreply.github.com" commit -m "data: apply verified Stepway brochure import artifact"
-          git push origin HEAD
+          auth_header="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth_header" \
+            git push origin HEAD
           echo "Write-back commit: $(git rev-parse HEAD)"
 
       - name: Trigger required checks for the exact written-back PR head
