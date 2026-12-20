@@ -201,6 +201,7 @@ def execute_approved_apply(
         "configuration_values": root / "data/master/configuration_attribute_values.csv",
         "configuration_value_ranges": root / "data/master/configuration_attribute_value_ranges.csv",
         "configuration_prices": root / "data/master/configuration_prices.csv",
+        "configuration_attribute_availability": root / "data/master/configuration_attribute_availability.csv",
     }
     touched_paths = sorted({master_paths[op["importer_type"]] for op in validated["operations"]})
     for master in touched_paths:
