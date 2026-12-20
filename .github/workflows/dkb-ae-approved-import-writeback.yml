@@ -95,7 +95,7 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: true
-          token: ${{ steps.dkb-auth.outputs.token }}
+          token: ${{ steps.dkb-auth.outputs.token || github.token }}
 
       - name: Download and validate immutable artifact
         env:
@@ -197,7 +197,7 @@ jobs:
 
       - name: Create a dedicated package branch and open a PR
         env:
-          GH_TOKEN: ${{ steps.dkb-auth.outputs.token }}
+          GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}
           PACKAGE_ID: ${{ inputs.package_id }}
           APPLY_RUN_ID: ${{ inputs.apply_run_id }}
           ARTIFACT_ID: ${{ inputs.artifact_id }}
