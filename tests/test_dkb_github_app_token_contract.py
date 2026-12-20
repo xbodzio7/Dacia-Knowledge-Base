@@ -22,7 +22,9 @@ class DkbGitHubAppTokenContractTests(unittest.TestCase):
     def test_helper_has_explicit_fallback_until_owner_configures_app_secrets(self):
         action = HELPER.read_text(encoding="utf-8")
         self.assertIn("inputs.app-id != '' && inputs.private-key != ''", action)
-        self.assertIn("WORKFLOW_TOKEN: ${{ github.token }}", action)
+        self.assertIn("value: ${{ steps.app.outputs.token || github.token }}", action)
+        self.assertNotIn("echo \\\"token=", action)
+        self.assertIn("steps.select.outputs.mode", action)
         self.assertIn("mode=github-token-fallback", action)
         self.assertIn("PR-triggered workflows may require manual approval", action)
 
