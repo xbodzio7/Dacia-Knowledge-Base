@@ -305,7 +305,6 @@ def _check_baseline_repair_contract(content: str) -> None:
         'pr.base.sha !== mainSha',
     )
     event_driven_required = (
-        "workflow_run:",
         "      - Repository Baselines",
         "      - completed",
         "github.event.workflow_run.conclusion == 'failure'",
@@ -359,7 +358,7 @@ def check() -> None:
         "  actions: write",
         "  contents: write",
         "  pull-requests: write",
-        "if: github.ref == 'refs/heads/main'",
+        "if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'failure')",
         "branches:",
         "paths:",
         'const workflows = ["quality.yml", "repository-baselines.yml"]',
