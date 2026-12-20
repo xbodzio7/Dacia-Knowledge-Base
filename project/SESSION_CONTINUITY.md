@@ -2773,3 +2773,12 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Added regression assertions to `tools/dkb_autonomous_engine_contract.py` for the dispatch gate, exact-head verification, six-file allowlist and repair workflow identity. Updated `project/state.json`, `project/DOCUMENTATION_SYNC.md`, `project/GENERATED_ARTIFACT_FRESHNESS_GUARDRAILS.md` and Phase 3 documentation.
 - No test file was added, so the recorded test-count baseline was not intentionally changed. No master-data import/write, PDF operation, branch-protection change or required-check bypass occurred.
 - Status: implementation created; exact-head required CI and a first production-observed recovery are still required before marking it production-verified.
+
+
+## 2026-12-20 — AE baseline recovery made event-driven
+
+- The scheduled AE run did not appear after PR #1187 merged, so the first production observation of automatic baseline recovery could not be obtained by waiting for cron. PR #1188 remains on exact head `eb7c4362c726654b9dda75a577152df850b06539`; its canonical failures are confirmed: `state.json` reports 2,159 tests while the exact head runs 2,161, and the four managed documentation baseline blocks are stale.
+- Added a `workflow_run.completed` trigger for the `Repository Baselines` workflow. The AE job runs for this event only when that source workflow concludes `failure`, then performs the existing exact-head eligibility checks and dispatches the protected Baseline Repair workflow.
+- Event-driven runs skip Python setup, planner/executor, report artifacts and unrelated fixed PDF/render dispatches. They retain validation discovery, exact-head recovery, and guarded merge supervision. Successful Repository Baselines runs do not recursively launch another AE run.
+- Added contract assertions for the trigger, source workflow, failure gate and event-specific execution exclusions. No test files were added, so the test-count baseline remains unchanged.
+- Status: event-driven fallback is implemented but pending exact-head CI and a first production-observed Baseline Repair run. No baseline counters were hand-edited; no PDF or master-data operation and no branch-protection change occurred.
