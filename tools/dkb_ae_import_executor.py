@@ -42,7 +42,7 @@ def _trusted_command(root: Path, operation: dict[str, Any], mode: str) -> list[s
     ]
     if mode in {"apply", "verify"}:
         command.append(f"--{mode}")
-    elif operation["importer_type"] in {
+    if operation["importer_type"] in {
         "configuration_values",
         "configuration_value_ranges",
     }:
