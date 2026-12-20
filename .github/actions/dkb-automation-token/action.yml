@@ -18,7 +18,7 @@ inputs:
 outputs:
   token:
     description: Short-lived GitHub App token, or GITHUB_TOKEN until the App is configured
-    value: ${{ steps.select.outputs.token }}
+    value: ${{ steps.app.outputs.token || github.token }}
   mode:
     description: github-app or github-token-fallback
     value: ${{ steps.select.outputs.mode }}
@@ -38,20 +38,17 @@ runs:
         permission-pull-requests: write
         permission-actions: write
 
-    - name: Select automation credential
+    - name: Select credential mode without copying token values
       id: select
       shell: bash
       env:
         APP_TOKEN: ${{ steps.app.outputs.token }}
-        WORKFLOW_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
         if [[ -n "$APP_TOKEN" ]]; then
-          echo "token=$APP_TOKEN" >> "$GITHUB_OUTPUT"
           echo "mode=github-app" >> "$GITHUB_OUTPUT"
           echo "Using short-lived, repository-scoped GitHub App installation token."
         else
-          echo "token=$WORKFLOW_TOKEN" >> "$GITHUB_OUTPUT"
           echo "mode=github-token-fallback" >> "$GITHUB_OUTPUT"
           echo "::warning::DKB GitHub App secrets are not configured; using GITHUB_TOKEN fallback. PR-triggered workflows may require manual approval."
         fi
