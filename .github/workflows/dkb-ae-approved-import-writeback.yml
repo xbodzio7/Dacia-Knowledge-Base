@@ -107,7 +107,11 @@ jobs:
           import hashlib, json, pathlib, re, sys, zipfile
           archive, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
           package_id, run_id, main_sha, manifest_sha = sys.argv[3:]
-          allowed = {"execution-receipt.json", "provenance.json", "configuration_attribute_values.csv", "configuration_attribute_value_ranges.csv", "configuration_prices.csv", "configuration_attribute_availability.csv"}
+          from tools.dkb_ae_trusted_importers import IMPORTER_REGISTRY
+          master_names = [pathlib.PurePosixPath(target).name for _, target in IMPORTER_REGISTRY.values()]
+          if len(master_names) != len(set(master_names)):
+              raise SystemExit("Trusted importer registry has duplicate artifact filenames.")
+          allowed = {"execution-receipt.json", "provenance.json", *master_names}
           out.mkdir(parents=True, exist_ok=True)
           with zipfile.ZipFile(archive) as zf:
               found = {}
@@ -146,10 +150,8 @@ jobs:
               raise SystemExit("Configuration values CSV SHA-256 mismatch.")
           expected_hashes = provenance.get("master_csv_sha256_by_path")
           actual_hashes = {
-              "data/master/configuration_attribute_values.csv": hashlib.sha256(found["configuration_attribute_values.csv"]).hexdigest(),
-              "data/master/configuration_attribute_value_ranges.csv": hashlib.sha256(found["configuration_attribute_value_ranges.csv"]).hexdigest(),
-              "data/master/configuration_prices.csv": hashlib.sha256(found["configuration_prices.csv"]).hexdigest(),
-              "data/master/configuration_attribute_availability.csv": hashlib.sha256(found["configuration_attribute_availability.csv"]).hexdigest()
+              target: hashlib.sha256(found[pathlib.PurePosixPath(target).name]).hexdigest()
+              for _, target in IMPORTER_REGISTRY.values()
           }
           if expected_hashes != actual_hashes:
               raise SystemExit("Master CSV table hashes mismatch.")
@@ -163,10 +165,18 @@ jobs:
         run: |
           set -euo pipefail
           src="$RUNNER_TEMP/dkb-ae-writeback/unpacked"
-          install -D "$src/configuration_attribute_values.csv" data/master/configuration_attribute_values.csv
-          install -D "$src/configuration_attribute_value_ranges.csv" data/master/configuration_attribute_value_ranges.csv
-          install -D "$src/configuration_prices.csv" data/master/configuration_prices.csv
-          install -D "$src/configuration_attribute_availability.csv" data/master/configuration_attribute_availability.csv
+          python - "$src" <<'PY'
+          import pathlib, shutil, sys
+          from tools.dkb_ae_trusted_importers import IMPORTER_REGISTRY
+          source = pathlib.Path(sys.argv[1])
+          for _, target in IMPORTER_REGISTRY.values():
+              artifact_file = source / pathlib.PurePosixPath(target).name
+              if not artifact_file.is_file():
+                  raise SystemExit(f"Verified artifact table missing: {artifact_file.name}")
+              destination = pathlib.Path(target)
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(artifact_file, destination)
+          PY
           python tools/dkb.py project-state --apply
           python tools/dkb.py documentation-baseline --apply
           python -m unittest -q tests.test_configuration_value_import_specs tests.test_configuration_price_import_specs tests.test_configuration_attribute_availability_import_specs
@@ -187,7 +197,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add data/master/configuration_attribute_values.csv data/master/configuration_attribute_value_ranges.csv data/master/configuration_prices.csv data/master/configuration_attribute_availability.csv README.md CHANGELOG.md project/state.json project/STATE_SUMMARY.md project/SESSION_STATE.md project/ROADMAP.md
+          python - <<'PY' > "$RUNNER_TEMP/dkb-ae-writeback/master-paths.txt"
+          from tools.dkb_ae_trusted_importers import IMPORTER_REGISTRY
+          for _, target in IMPORTER_REGISTRY.values():
+              print(target)
+          PY
+          mapfile -t master_paths < "$RUNNER_TEMP/dkb-ae-writeback/master-paths.txt"
+          git add "${master_paths[@]}" README.md CHANGELOG.md project/state.json project/STATE_SUMMARY.md project/SESSION_STATE.md project/ROADMAP.md
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Verified import produced no repository changes; refusing to create an empty PR."
