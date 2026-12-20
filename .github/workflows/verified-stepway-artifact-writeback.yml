@@ -53,7 +53,6 @@ jobs:
           EXPECTED_MAIN_SHA: ${{ inputs.expected_main_sha }}
           EXPECTED_ARTIFACT_BASE_SHA: ${{ inputs.expected_artifact_base_sha }}
         with:
-          github-token: ${{ steps.dkb-auth.outputs.token }}
           script: |
             const number = Number(process.env.PR_NUMBER);
             const runId = Number(process.env.RUN_ID);
@@ -249,6 +248,7 @@ jobs:
           PR_NUMBER: ${{ inputs.pr_number }}
           EXPECTED_BRANCH: ${{ steps.verify.outputs.branch }}
         with:
+          github-token: ${{ steps.dkb-auth.outputs.token }}
           script: |
             const number = Number(process.env.PR_NUMBER);
             const branch = process.env.EXPECTED_BRANCH;
