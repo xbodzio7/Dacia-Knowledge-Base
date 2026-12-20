@@ -2798,7 +2798,7 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 ## 2026-12-20 — GitHub App write-back token support prepared
 
 - Current main base: `a76177481b4ea4e3c76cb7867069afb24c505fb3`.
-- Branch: `fix/dkb-github-app-writeback-tokens-20261220`; implementation commit: `8916b98c03d114f7e946b8b4544b783c9e222661`.
+- Branch: `fix/dkb-github-app-writeback-tokens-20261220`; initial workflow implementation commit: `8916b98c03d114f7e946b8b4544b783c9e222661`; subsequent commits add exact-head merge coverage, regression assertions, setup documentation and cleanup.
 - Added optional repository-scoped App-token support to four write-back workflows (Baseline Repair, AE Approved Import Write-back, Verified Stepway Artifact Write-back, Verified PDF Candidate Coverage Refresh) and a separate merge-only token in the DKB Autonomous Engine exact-head merge supervisor.
 - App tokens are restricted to `xbodzio7/Dacia-Knowledge-Base`. The App needs only mandatory Metadata read, Contents write and Pull requests write. Per-workflow tokens request Contents write only for the three branch-write jobs and Pull requests write only for the AE merge supervisor; AE Approved Import Write-back requests both Contents and Pull requests write. Actions/Checks remain on GITHUB_TOKEN for API reads/dispatch operations.
 - App configuration names: repository variable `DKB_AUTOMATION_APP_ID`; repository secret `DKB_AUTOMATION_APP_PRIVATE_KEY`. Until configured, existing GITHUB_TOKEN fallback remains.
