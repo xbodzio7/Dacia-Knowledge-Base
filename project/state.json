@@ -205,6 +205,36 @@
       "pdf_reextraction": false,
       "required_checks": "6/6 passed on exact PR #1176 head",
       "notes": "PR #1176 adds automatic pull_request staging for exactly one package-scoped import-plan.json while retaining manual workflow_dispatch. The source-backed plan was built deterministically and passed trusted plan-only execution. All three 280 V observations already existed; no master rows were added."
+    },
+    "latest_execution": {
+      "date": "2026-12-20",
+      "status": "preflight_success",
+      "workflow_run_id": 50636598731,
+      "workflow_run_url": "https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/50636598731",
+      "artifact_id": 17370755559,
+      "artifact_name": "dkb-ae-execution-report",
+      "package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
+      "executor": "official-cennik-current-state-reconciliation",
+      "report_status": "pass",
+      "current_sources_verified": 6,
+      "historical_sources_separated": 22,
+      "physical_pages_covered": 51,
+      "all_page_evidence_present": true,
+      "source_archive_sha256_verified": true,
+      "pdf_operations": 0,
+      "master_rows_read": 238,
+      "master_mutations": 0,
+      "semantic_deferrals": 6,
+      "scope": "read-only current Polish MY26 cennik evidence reconciliation; no brochure/configurator import",
+      "note": "Preflight validates source archive identity, page coverage, retained page evidence, master input fingerprints and importer contracts. It is not a full six-family equipment/technical cell audit and does not authorize or perform imports."
+    },
+    "no_repeat_apply_verify": {
+      "status": "merged_ci_passed",
+      "pull_request": 1178,
+      "merge_sha": "270baf8cea1678381429f1a74746487ed20dbc6c",
+      "head_sha": "30f215f5f4156fb0b49ec007de88ca2ba9341f4e",
+      "required_checks": "6/6 passed on exact PR head",
+      "behavior": "configuration_values and configuration_value_ranges retain source SHA verification while reusing reviewed PDF evidence in plan/apply/verify; skip-source-text is recorded in operation receipts"
     }
   },
   "review_policy": {
