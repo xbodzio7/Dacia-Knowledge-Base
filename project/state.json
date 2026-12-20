@@ -257,6 +257,30 @@
       "post_merge_workflow_run_id": 50661723729,
       "post_merge_result": "success",
       "verified_on": "2026-12-20"
+    },
+    "merge_supervisor": {
+      "status": "implemented_pending_exact_head_ci",
+      "workflow": ".github/workflows/dkb-autonomous-engine.yml",
+      "trigger": "scheduled/manual/relevant-main-push AE runs after required-validation discovery",
+      "required_checks": [
+        "Python 3.10",
+        "Python 3.13",
+        "Python 3.14",
+        "Package workflow / Windows",
+        "Generated documentation / documentation-baseline --check",
+        "Repository state / project-state --check"
+      ],
+      "safeguards": [
+        "open non-draft same-repository PR targeting main",
+        "PR base SHA equals current main SHA",
+        "Git compare reports zero commits behind and ahead status",
+        "all six required checks completed successfully on exact PR head SHA",
+        "GitHub mergeable is true and mergeable_state is clean",
+        "squash merge request includes exact expected head SHA",
+        "no branch-protection or ruleset mutation"
+      ],
+      "merge_method": "squash",
+      "status_note": "Implementation created; exact-head CI and first eligible production merge are required before production verification."
     }
   },
   "review_policy": {
