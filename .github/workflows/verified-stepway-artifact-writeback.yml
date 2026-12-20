@@ -95,6 +95,14 @@ jobs:
             core.setOutput("branch", pr.head.ref);
             core.notice(`Verified PR #${number}, head ${pr.head.sha}, base ${main.object.sha}, run ${runId}, artifact ${artifactId}.`);
 
+      - name: Check out trusted main for the shared credential helper
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+          token: ${{ github.token }}
+
       - name: Prepare repository-scoped automation credential
         id: dkb-auth
         uses: ./.github/actions/dkb-automation-token
