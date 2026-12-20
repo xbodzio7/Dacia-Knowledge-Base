@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "package_id": "bigster_hybrid155_voltage_ae_staging_20261220",
+  "source_code": "src_pl_bigster_price_my26_20261102",
+  "source_sha256": "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b",
+  "source_path": "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
+  "evidence_provenance": {
+    "primary_report": "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.json",
+    "revalidation_report": "data/reporting/bigster_my26_20261102_hybrid155_voltage_impact_revalidation_20261216_001.json",
+    "primary_report_status": "needs_review",
+    "revalidation_status": "revalidated_no_change",
+    "printed_section": "ELEKTRYFIKACJA",
+    "printed_text": "280V full hybrid",
+    "reviewed_scope": "Three Hybrid 155 4x2 automatic configurations; source cell reviewed on printed page 6; existing imported observations checked against current master and found unchanged.",
+    "pdf_reextraction": false,
+    "pdf_rerender": false
+  },
+  "pages": [
+    {
+      "page_number": 6,
+      "disposition": "reviewed",
+      "section": "ELEKTRYFIKACJA",
+      "printed_text": "280V full hybrid",
+      "evidence_report": "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.json"
+    }
+  ]
+}
