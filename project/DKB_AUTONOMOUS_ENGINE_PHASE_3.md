@@ -8,6 +8,7 @@ A repository-scoped GitHub App token is supported by the privileged workflows th
 - `.github/workflows/verified-stepway-artifact-writeback.yml` — `Contents: write` for the verified artifact commit;
 - `.github/workflows/verified-pdf-candidate-coverage-refresh.yml` — `Contents: write` for the generated coverage refresh commit;
 - `.github/workflows/dkb-ae-approved-import-writeback.yml` — `Contents: write` and `Pull requests: write` for the verified import branch and PR.
+- `.github/workflows/dkb-autonomous-engine.yml` — a separate `Pull requests: write` token is used only for the final exact-head merge API call; all PR/check reads and workflow dispatches continue to use the workflow-scoped `GITHUB_TOKEN`.
 
 The action is pinned to `actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510` (v3.3.0). Tokens are restricted to repository `xbodzio7/Dacia-Knowledge-Base` and request only the permissions needed by the individual write-back job. The App itself needs the union of `Contents: write` and `Pull requests: write`; GitHub's mandatory `Metadata: read` is implicit. It does **not** need Actions or Checks permissions: read-only API calls and workflow dispatches continue to use the workflow-scoped `GITHUB_TOKEN`.
 
