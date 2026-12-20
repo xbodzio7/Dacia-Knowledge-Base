@@ -146,8 +146,9 @@ jobs:
                   raise SystemExit(f"Provenance mismatch for {key}.")
           if hashlib.sha256(found["execution-receipt.json"]).hexdigest() != provenance.get("receipt_sha256"):
               raise SystemExit("Receipt SHA-256 mismatch.")
-          if hashlib.sha256(found["configuration_attribute_values.csv"]).hexdigest() != provenance.get("master_csv_sha256"):
-              raise SystemExit("Configuration values CSV SHA-256 mismatch.")
+          legacy_values_name = pathlib.PurePosixPath(IMPORTER_REGISTRY["configuration_values"][1]).name
+          if hashlib.sha256(found[legacy_values_name]).hexdigest() != provenance.get("master_csv_sha256"):
+              raise SystemExit(f"Legacy primary master CSV SHA-256 mismatch: {legacy_values_name}")
           expected_hashes = provenance.get("master_csv_sha256_by_path")
           actual_hashes = {
               target: hashlib.sha256(found[pathlib.PurePosixPath(target).name]).hexdigest()
@@ -157,7 +158,7 @@ jobs:
               raise SystemExit("Master CSV table hashes mismatch.")
           for name, data in found.items():
               (out / name).write_bytes(data)
-          print("PASS: exact six-file artifact, apply receipt, package, run, main and SHA-256 provenance verified.")
+          print(f"PASS: exact {len(allowed)}-file artifact, apply receipt, package, run, main and registry-derived SHA-256 provenance verified.")
           PY
 
       - name: Apply only the verified master CSV and regenerate dependent state
