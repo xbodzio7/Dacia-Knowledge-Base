@@ -336,6 +336,36 @@
         "no force push or stale-branch update",
         "exact-head required CI remains mandatory"
       ]
+    },
+    "github_app_automation": {
+      "status": "implemented_pending_owner_app_setup_and_exact_head_ci",
+      "helper": ".github/actions/dkb-automation-token/action.yml",
+      "setup_document": "project/GITHUB_APP_AUTOMATION.md",
+      "required_repository_secrets": [
+        "DKB_AUTOMATION_APP_ID",
+        "DKB_AUTOMATION_APP_PRIVATE_KEY"
+      ],
+      "repository_scope": "xbodzio7/Dacia-Knowledge-Base only",
+      "minimum_app_permissions": {
+        "metadata": "read (GitHub-required)",
+        "contents": "read/write",
+        "pull_requests": "read/write",
+        "actions": "read/write"
+      },
+      "integrated_workflows": [
+        ".github/workflows/baseline-repair.yml",
+        ".github/workflows/dkb-ae-approved-import-writeback.yml",
+        ".github/workflows/dkb-ae-auto-writeback-dispatch.yml",
+        ".github/workflows/verified-stepway-artifact-writeback.yml"
+      ],
+      "fallback": "GITHUB_TOKEN remains active until both App secrets exist; workflows emit a warning and may still require approval for pull_request events.",
+      "safeguards": [
+        "short-lived installation token generated at job runtime",
+        "token scoped to the single DKB repository",
+        "no private key or token is committed or printed",
+        "no branch-protection or required-check changes",
+        "read-only steps retain GITHUB_TOKEN where possible"
+      ]
     }
   },
   "review_policy": {
