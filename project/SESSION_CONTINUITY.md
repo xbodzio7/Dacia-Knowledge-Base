@@ -2793,3 +2793,15 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Added two regression tests in tests/test_dkb_ae_writeback_registry_contract.py.
 - The canonical generated baseline is intentionally not edited in this PR. Its expected drift is the production trigger test for event-driven baseline recovery; do not hand-edit generated files or mark recovery production-verified until Baseline Repair actually runs and validates the exact PR head.
 - No master data, PDF evidence, branch protection, required-check policy or stale branch was modified. Await exact-head CI before merge.
+
+
+## 2026-12-20 — GitHub App write-back token support prepared
+
+- Current main base: `a76177481b4ea4e3c76cb7867069afb24c505fb3`.
+- Branch: `fix/dkb-github-app-writeback-tokens-20261220`; implementation commit: `8916b98c03d114f7e946b8b4544b783c9e222661`.
+- Added optional repository-scoped App-token support to the four workflows that either push commits onto an existing PR branch or create an import PR: Baseline Repair, AE Approved Import Write-back, Verified Stepway Artifact Write-back, and Verified PDF Candidate Coverage Refresh.
+- App tokens are restricted to `xbodzio7/Dacia-Knowledge-Base`. The App needs only mandatory Metadata read, Contents write and Pull requests write. Per-workflow tokens request Contents write only except AE Approved Import Write-back, which additionally requests Pull requests write. Actions/Checks remain on GITHUB_TOKEN for read/dispatch operations.
+- App configuration names: repository variable `DKB_AUTOMATION_APP_ID`; repository secret `DKB_AUTOMATION_APP_PRIVATE_KEY`. Until configured, existing GITHUB_TOKEN fallback remains.
+- App-token pushes trigger normal PR workflows; explicit Quality/Repository Baselines dispatch is skipped after an actual App-token push to avoid duplicate checks. No-op baseline repairs still dispatch.
+- Regression assertions were added to existing tests without increasing the discovered test count. All six required checks and protected main remain unchanged.
+- Status: implementation pending exact-head CI and owner-side App setup; no private key or credentials are present in source.

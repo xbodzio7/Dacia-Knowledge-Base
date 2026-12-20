@@ -180,6 +180,12 @@ class PackageWorkflowTests(unittest.TestCase):
         guidance = (
             REPOSITORY / "project" / "BASELINE_REPAIR_WORKFLOW.md"
         ).read_text(encoding="utf-8")
+        self.assertIn("actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0", workflow)
+        self.assertIn("repositories: Dacia-Knowledge-Base", workflow)
+        self.assertIn("permission-contents: write", workflow)
+        self.assertIn("token: ${{ steps.dkb-app-token.outputs.token || github.token }}", workflow)
+        self.assertIn("APP_TOKEN_USED", workflow)
+        self.assertIn("explicit dispatch skipped to avoid duplicate required checks", workflow)
 
         generator = workflow.split(
             "- name: Reject unexpected generated paths", 1

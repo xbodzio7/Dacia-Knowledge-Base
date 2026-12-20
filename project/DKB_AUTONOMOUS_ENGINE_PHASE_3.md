@@ -1,5 +1,23 @@
 # DKB Autonomous Engine — Phase 3: Controlled package execution
 
+## GitHub App write-back token support — 2026-12-20
+
+A repository-scoped GitHub App token is supported by the privileged workflows that push commits onto an existing PR branch or create an import PR:
+
+- `.github/workflows/baseline-repair.yml` — `Contents: write` for the allowlisted baseline repair commit;
+- `.github/workflows/verified-stepway-artifact-writeback.yml` — `Contents: write` for the verified artifact commit;
+- `.github/workflows/verified-pdf-candidate-coverage-refresh.yml` — `Contents: write` for the generated coverage refresh commit;
+- `.github/workflows/dkb-ae-approved-import-writeback.yml` — `Contents: write` and `Pull requests: write` for the verified import branch and PR.
+
+The action is pinned to `actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510` (v3.3.0). Tokens are restricted to repository `xbodzio7/Dacia-Knowledge-Base` and request only the permissions needed by the individual write-back job. The App itself needs the union of `Contents: write` and `Pull requests: write`; GitHub's mandatory `Metadata: read` is implicit. It does **not** need Actions or Checks permissions: read-only API calls and workflow dispatches continue to use the workflow-scoped `GITHUB_TOKEN`.
+
+Configuration is optional until the owner creates and installs the App: repository variable `DKB_AUTOMATION_APP_ID` and repository secret `DKB_AUTOMATION_APP_PRIVATE_KEY`. If either is absent, workflows retain the existing `GITHUB_TOKEN` fallback. That fallback remains subject to GitHub's approval-required behavior for PR workflows triggered by a token-created PR/update; the App path is intended to remove that friction, pending a production observation. When an App token pushes a commit, explicit dispatch of the same PR checks is skipped to avoid duplicate runs; no-op baseline repairs still explicitly dispatch checks because no push event exists.
+
+The read-only staging/generation jobs do not receive the App token. Existing exact PR/head/base/artifact verification, file allowlists, no-force-push behavior, branch protection and all six required checks remain unchanged. No credentials, App ID or private key are stored in the repository source.
+
+**Status:** workflow support implemented on a PR branch; pending exact-head CI and owner-side App creation/installation/secret configuration. This is not yet a production-verified end-to-end App-token flow.
+
+
 **Status:** in progress — active-package routing and production preflight verified; controlled import/publish still outstanding  
 **Owner objective:** make AE perform bounded DKB work end-to-end where deterministic repository automation is sufficient, while retaining source/evidence safeguards and the existing six-check merge policy.
 

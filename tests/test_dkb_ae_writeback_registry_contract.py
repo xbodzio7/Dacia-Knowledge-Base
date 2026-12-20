@@ -24,6 +24,12 @@ class ApprovedWritebackRegistryContractTests(unittest.TestCase):
         self.assertIn("for _, target in IMPORTER_REGISTRY.values():", workflow)
         self.assertNotIn('"configuration_attribute_values.csv"', workflow)
         self.assertNotIn("exact six-file artifact", workflow)
+        self.assertIn("actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0", workflow)
+        self.assertIn("repositories: Dacia-Knowledge-Base", workflow)
+        self.assertIn("permission-contents: write", workflow)
+        self.assertIn("permission-pull-requests: write", workflow)
+        self.assertIn("token: ${{ steps.dkb-app-token.outputs.token || github.token }}", workflow)
+        self.assertIn("GH_TOKEN: ${{ steps.dkb-app-token.outputs.token || github.token }}", workflow)
 
 
 if __name__ == "__main__":

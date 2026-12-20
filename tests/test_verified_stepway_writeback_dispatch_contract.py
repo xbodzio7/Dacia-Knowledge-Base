@@ -9,6 +9,12 @@ class VerifiedStepwayWritebackDispatchContractTests(unittest.TestCase):
     def test_writeback_dispatches_required_checks_after_commit(self) -> None:
         workflow = WRITEBACK.read_text(encoding="utf-8")
         self.assertIn("  actions: write", workflow)
+        self.assertIn("actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0", workflow)
+        self.assertIn("repositories: Dacia-Knowledge-Base", workflow)
+        self.assertIn("permission-contents: write", workflow)
+        self.assertIn("token: ${{ steps.dkb-app-token.outputs.token || github.token }}", workflow)
+        self.assertIn("APP_TOKEN_USED", workflow)
+        self.assertIn("explicit dispatch skipped to avoid duplicate required checks", workflow)
         self.assertIn("github.rest.actions.createWorkflowDispatch({", workflow)
         self.assertIn('["quality.yml", "repository-baselines.yml"]', workflow)
         self.assertLess(

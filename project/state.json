@@ -336,6 +336,40 @@
         "no force push or stale-branch update",
         "exact-head required CI remains mandatory"
       ]
+    },
+    "github_app_writeback_tokens": {
+      "status": "implemented_pending_exact_head_ci_and_owner_setup",
+      "action": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+      "repository_scope": [
+        "xbodzio7/Dacia-Knowledge-Base"
+      ],
+      "configuration": {
+        "repository_variable": "DKB_AUTOMATION_APP_ID",
+        "repository_secret": "DKB_AUTOMATION_APP_PRIVATE_KEY"
+      },
+      "app_permissions": {
+        "metadata": "read (mandatory)",
+        "contents": "write",
+        "pull_requests": "write"
+      },
+      "workflow_token_scope": {
+        ".github/workflows/baseline-repair.yml": [
+          "contents:write"
+        ],
+        ".github/workflows/verified-stepway-artifact-writeback.yml": [
+          "contents:write"
+        ],
+        ".github/workflows/verified-pdf-candidate-coverage-refresh.yml": [
+          "contents:write"
+        ],
+        ".github/workflows/dkb-ae-approved-import-writeback.yml": [
+          "contents:write",
+          "pull-requests:write"
+        ]
+      },
+      "github_token_retained_for": "API reads, exact PR/head checks and workflow dispatch; Actions and Checks permissions are not granted to the App.",
+      "fallback": "If App credentials are absent, existing GITHUB_TOKEN behavior remains. PR workflow approval behavior is unchanged until the App is configured.",
+      "safeguards": "App token is exposed only in privileged write-back jobs, scoped to this repository and per-workflow permissions; exact identity/artifact checks, allowlists, no-force-push and six required checks remain."
     }
   },
   "review_policy": {
