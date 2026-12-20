@@ -31,6 +31,28 @@ class ApprovedWritebackRegistryContractTests(unittest.TestCase):
         self.assertIn("token: ${{ steps.dkb-app-token.outputs.token || github.token }}", workflow)
         self.assertIn("GH_TOKEN: ${{ steps.dkb-app-token.outputs.token || github.token }}", workflow)
 
+        # All other privileged write-back workflows use the same pinned,
+        # repository-scoped App token, but request only Contents: write.
+        for relative in (
+            ".github/workflows/baseline-repair.yml",
+            ".github/workflows/verified-stepway-artifact-writeback.yml",
+            ".github/workflows/verified-pdf-candidate-coverage-refresh.yml",
+        ):
+            with self.subTest(workflow=relative):
+                content = (ROOT / relative).read_text(encoding="utf-8")
+                self.assertIn(
+                    "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0",
+                    content,
+                )
+                self.assertIn("vars.DKB_AUTOMATION_APP_ID", content)
+                self.assertIn("secrets.DKB_AUTOMATION_APP_PRIVATE_KEY", content)
+                self.assertIn("permission-contents: write", content)
+                self.assertIn(
+                    "token: \${{ steps.dkb-app-token.outputs.token || github.token }}",
+                    content,
+                )
+        self.assertFalse((ROOT / ".github/actions/dkb-automation-token/action.yml").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
