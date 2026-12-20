@@ -2782,3 +2782,14 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Event-driven runs skip Python setup, planner/executor, report artifacts and unrelated fixed PDF/render dispatches. They retain validation discovery, exact-head recovery, and guarded merge supervision. Successful Repository Baselines runs do not recursively launch another AE run.
 - Added contract assertions for the trigger, source workflow, failure gate and event-specific execution exclusions. No test files were added, so the test-count baseline remains unchanged.
 - Status: event-driven fallback is implemented but pending exact-head CI and a first production-observed Baseline Repair run. No baseline counters were hand-edited; no PDF or master-data operation and no branch-protection change occurred.
+
+
+## 2026-12-20 — AE approved write-back registry contract recovery (recreated after event-driven trigger merge)
+
+- The earlier replacement PR #1188 was based on the previous main SHA and is not reused or force-updated.
+- Recreated the registry-derived approved-import/write-back hardening on a fresh branch from main at 83d7f7290f976dd566fd607f506da3dbba1213d7.
+- Approved-import provenance imports IMPORTER_REGISTRY directly and derives the legacy primary master hash and complete table hash map from the registry.
+- Protected write-back derives the legacy primary hash filename from the registry and reports the dynamic artifact member count rather than assuming a six-file artifact.
+- Added two regression tests in tests/test_dkb_ae_writeback_registry_contract.py.
+- The canonical generated baseline is intentionally not edited in this PR. Its expected drift is the production trigger test for event-driven baseline recovery; do not hand-edit generated files or mark recovery production-verified until Baseline Repair actually runs and validates the exact PR head.
+- No master data, PDF evidence, branch protection, required-check policy or stale branch was modified. Await exact-head CI before merge.
