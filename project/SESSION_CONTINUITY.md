@@ -2773,3 +2773,13 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Added regression assertions to `tools/dkb_autonomous_engine_contract.py` for the dispatch gate, exact-head verification, six-file allowlist and repair workflow identity. Updated `project/state.json`, `project/DOCUMENTATION_SYNC.md`, `project/GENERATED_ARTIFACT_FRESHNESS_GUARDRAILS.md` and Phase 3 documentation.
 - No test file was added, so the recorded test-count baseline was not intentionally changed. No master-data import/write, PDF operation, branch-protection change or required-check bypass occurred.
 - Status: implementation created; exact-head required CI and a first production-observed recovery are still required before marking it production-verified.
+
+
+## 2026-12-20 — AE approved write-back registry contract recovery
+
+- The original PR #1186 was left open and not merged because its branch was based on the pre-#1187 main commit and its CI failed on generated baseline drift. No stale branch was force-updated.
+- Recreated the six-file write-back hardening on a fresh branch from current main (c37d8644c87b2de91b78377ce3042b097f532ec7).
+- Approved-import provenance now imports IMPORTER_REGISTRY directly and derives the legacy primary master hash and complete table hash map from the registry.
+- Protected write-back derives the legacy primary hash filename from the registry and reports the dynamic artifact member count rather than assuming a six-file artifact.
+- Added tests/test_dkb_ae_writeback_registry_contract.py with two regression tests. The newly merged automatic baseline recovery is expected to repair canonical counters/docs if required checks detect the resulting test-count drift; this is pending production observation.
+- No master data, PDF evidence, branch protection, required-check policy or stale branch was modified. Await exact-head CI before merge.
