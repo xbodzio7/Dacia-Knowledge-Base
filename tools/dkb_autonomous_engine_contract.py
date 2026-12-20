@@ -347,7 +347,7 @@ def check() -> None:
         '"Repository state / project-state --check"',
         'github.rest.repos.compareCommitsWithBasehead(',
         'behind_by !== 0',
-        'github.rest.checks.listForRef(',
+        'github.paginate(github.rest.checks.listForRef',
         'github.rest.pulls.merge(',
         'sha: headSha, merge_method: "squash"',
         'pr.mergeable_state !== "clean"',
