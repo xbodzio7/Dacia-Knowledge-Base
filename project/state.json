@@ -182,6 +182,18 @@
         "required_checks": "6/6 passed on exact PR head",
         "post_merge": "Quality, Repository Baselines and DKB Autonomous Engine GitHub Automation all passed"
       }
+    },
+    "staging_test": {
+      "status": "package_merged_pending_automated_staging",
+      "package_id": "bigster_hybrid155_voltage_ae_staging_20261220",
+      "pull_request": 1175,
+      "package_merge_sha": "a5f27517b3792d6127a504faf354c2016d363e21",
+      "source": "src_pl_bigster_price_my26_20261102",
+      "source_sha256": "592f28852118b57fe6bdef75864ea479d9e01bb9af9a166108014eff4ae85b5b",
+      "plan_path": "project/packages/bigster_hybrid155_voltage_ae_staging_20261220/import-plan.json",
+      "expected_mode": "plan_only",
+      "expected_master_writes": false,
+      "notes": "The three 280 V observations already exist in master. PR #1175 passed all six required checks and merged. The staging workflow is workflow_dispatch-only and the available GitHub connector cannot dispatch it. Add a safe pull_request trigger so package plans are automatically staged; do not re-import existing observations."
     }
   },
   "review_policy": {

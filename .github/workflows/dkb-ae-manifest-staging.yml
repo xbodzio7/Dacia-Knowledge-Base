@@ -1,6 +1,11 @@
 name: DKB AE Manifest Staging
 
 on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - ".github/workflows/dkb-ae-manifest-staging.yml"
+      - "project/packages/**/import-plan.json"
   workflow_dispatch:
     inputs:
       pr_number:
@@ -27,23 +32,33 @@ concurrency:
 jobs:
   stage:
     name: Validate manifest in disposable read-only staging
-    if: github.ref == 'refs/heads/main'
+    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     steps:
       - name: Verify PR and immutable source identities
         id: verify
         uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
         env:
-          PR_NUMBER: ${{ inputs.pr_number }}
+          PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number }}
           MANIFEST_PATH: ${{ inputs.manifest_path }}
           PLAN_PATH: ${{ inputs.plan_path }}
         with:
           script: |
             const number = Number(process.env.PR_NUMBER);
             const manifestInput = process.env.MANIFEST_PATH || "";
-            const plan = process.env.PLAN_PATH || "";
+            let plan = process.env.PLAN_PATH || "";
             const validManifest = /^project\/packages\/[a-z0-9][a-z0-9_-]{2,119}\/import-manifest\.json$/;
             const validPlan = /^project\/packages\/[a-z0-9][a-z0-9_-]{2,119}\/import-plan\.json$/;
+            if (context.eventName === "pull_request") {
+              const { data: changed } = await github.rest.pulls.listFiles({
+                owner: context.repo.owner, repo: context.repo.repo, pull_number: number, per_page: 100
+              });
+              const plans = changed.map(file => file.filename).filter(path => validPlan.test(path));
+              if (!plan && plans.length === 1) plan = plans[0];
+              if (plans.length !== 1 || (plan && plan !== plans[0])) {
+                throw new Error("A staging PR must change exactly one package-scoped import-plan.json.");
+              }
+            }
             if (!Number.isSafeInteger(number) || number < 1 ||
                 Boolean(manifestInput) === Boolean(plan) ||
                 (manifestInput && !validManifest.test(manifestInput)) ||
@@ -59,7 +74,9 @@ jobs:
             const { data: main } = await github.rest.git.getRef({
               owner: context.repo.owner, repo: context.repo.repo, ref: "heads/main"
             });
-            if (context.ref !== "refs/heads/main" || pr.state !== "open" ||
+            const validTrigger = (context.eventName === "workflow_dispatch" && context.ref === "refs/heads/main") ||
+              (context.eventName === "pull_request" && pr.number === number);
+            if (!validTrigger || pr.state !== "open" ||
                 pr.base.ref !== "main" || pr.base.sha !== main.object.sha ||
                 !pr.head.repo ||
                 pr.head.repo.full_name.toLowerCase() !== `${context.repo.owner}/${context.repo.repo}`.toLowerCase() ||

@@ -42,6 +42,14 @@ def _trusted_command(root: Path, operation: dict[str, Any], mode: str) -> list[s
     ]
     if mode in {"apply", "verify"}:
         command.append(f"--{mode}")
+    elif mode == "plan" and operation["importer_type"] in {
+        "configuration_values",
+        "configuration_value_ranges",
+    }:
+        # The package-scoped evidence receipt already attests the reviewed page;
+        # still verify the registered PDF SHA, but do not re-extract an already
+        # reviewed page during a read-only staging pass.
+        command.append("--skip-source-text")
     return command
 
 

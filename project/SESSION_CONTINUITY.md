@@ -2682,3 +2682,12 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - No real source-backed plan has yet passed staging. The repository currently contains no package-scoped `import-plan.json` or `import-manifest.json`; therefore no staging execution or master-data write was attempted.
 - Existing current-cennik evidence and prior reviews remain the source of truth. No PDF pages were re-extracted or re-rendered, and no new master records were added.
 - Next: use an already reviewed current-cennik package and its existing canonical importer spec/evidence receipt to construct the first source-backed import plan; if no valid package evidence pair exists, identify the exact missing artefact without fabricating evidence. Then run the staging workflow and proceed to approved apply/write-back only after plan-only provenance is verified.
+
+
+
+## 2026-12-20 — PR #1175 Bigster AE staging package
+- Added package `bigster_hybrid155_voltage_ae_staging_20261220` using the canonical existing Bigster Hybrid 155 280 V import spec, the retained source SHA and page-6 evidence/revalidation reports. No PDF re-render or re-extraction.
+- PR #1175 merged to main as `a5f27517b3792d6127a504faf354c2016d363e21` after all six required checks passed on exact head `58596d5c40c7b10fc5509d8f1c66b2e404d46444`.
+- This package is strictly a plan-only staging test. The three 280 V observations already exist in master; no new master rows and no duplicate import are allowed.
+- The staging workflow currently exposes only `workflow_dispatch`, which the available GitHub connection cannot invoke. Follow-up work: add a safe `pull_request` trigger limited to the staging workflow or package import-plan paths; validate exactly one package plan and the current-main base SHA, then run the same read-only builder/executor and artifact receipt path. The manual dispatch route remains available.
+- Post-merge Quality and Repository Baselines runs were in progress at checkpoint; poll them before finalizing the workflow change.
