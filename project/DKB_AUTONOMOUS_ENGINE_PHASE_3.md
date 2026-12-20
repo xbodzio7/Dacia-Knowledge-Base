@@ -266,3 +266,10 @@ AE now detects completed failures in either canonical generated-baseline check o
 The repair workflow records PR number and target SHA in its run name, verifies PR identity/base/head before generation and again before write-back, runs the canonical project-state and documentation generators, checks both outputs read-only, and writes only the six managed baseline files. It then explicitly dispatches Quality and Repository Baselines for the repaired head. AE suppresses duplicate attempts for the same PR/head pair, avoiding repeated repair loops.
 
 The safety boundary is unchanged: no source/master data, PDF evidence, arbitrary analytical reports, branch protection or required-check policy is modified. Required checks remain mandatory and exact-head merge supervision remains the only merge path. Implementation is pending exact-head CI and a first production-observed recovery.
+
+
+## Registry-derived protected write-back hardening — 2026-12-20
+
+The approved-import and protected write-back workflows now derive every primary and per-table master CSV hash path from tools/dkb_ae_trusted_importers.IMPORTER_REGISTRY. The write-back validator no longer hard-codes the configuration-values filename, and its success receipt reports the dynamic artifact member count rather than assuming six files. Two regression tests guard these contracts.
+
+The original PR #1186 was not merged because it had a stale base and failed canonical baseline checks. The change was recreated on a fresh branch from current main after automatic baseline recovery was merged. Exact-head required CI is still the acceptance gate; no master data, PDF files, branch protection or required-check settings were changed.
