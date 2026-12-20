@@ -138,7 +138,7 @@ jobs:
               "manifest_path": os.environ["MANIFEST_PATH"],
               "manifest_sha256": manifest_sha,
               "receipt_sha256": digest(receipt_path),
-              "master_csv_sha256": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_attribute_values.csv"),
+              "master_csv_sha256": digest(pathlib.Path(os.environ["STAGING"]) / __import__("pathlib").PurePosixPath(__import__("tools.dkb_ae_trusted_importers", fromlist=["IMPORTER_REGISTRY"]).IMPORTER_REGISTRY["configuration_values"][1]).as_posix()),
               "master_csv_sha256_by_path": {
                   target: digest(pathlib.Path(os.environ["STAGING"]) / target)
                   for _, target in __import__("tools.dkb_ae_trusted_importers", fromlist=["IMPORTER_REGISTRY"]).IMPORTER_REGISTRY.values()
