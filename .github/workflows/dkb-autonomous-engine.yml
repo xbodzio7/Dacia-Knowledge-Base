@@ -38,6 +38,8 @@ jobs:
     name: Dispatch missing required PR validation
     if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'failure')
     runs-on: ubuntu-latest
+    env:
+      HAS_DKB_AUTOMATION_APP: ${{ vars.DKB_AUTOMATION_APP_ID != '' && secrets.DKB_AUTOMATION_APP_PRIVATE_KEY != '' }}
     steps:
       - name: Check out trusted main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -428,10 +430,21 @@ jobs:
               .addRaw("\n\nThis phase dispatches only missing Quality and Repository Baselines runs. It does not retry failed runs, modify branches, change protection, or merge PRs.")
               .write();
 
+      - name: Create merge-only DKB GitHub App token
+        id: dkb-merge-token
+        if: env.HAS_DKB_AUTOMATION_APP == 'true'
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.DKB_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.DKB_AUTOMATION_APP_PRIVATE_KEY }}
+          owner: xbodzio7
+          repositories: Dacia-Knowledge-Base
+          permission-pull-requests: write
+
       - name: Merge only exact-head PRs with all six required checks passed
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
-          github-token: ${{ github.token }}
+          github-token: ${{ steps.dkb-merge-token.outputs.token || github.token }}
           script: |
             if (context.ref !== "refs/heads/main") {
               throw new Error("Automatic merge is permitted only from trusted main.");
