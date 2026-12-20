@@ -18,7 +18,7 @@ inputs:
 outputs:
   token:
     description: Short-lived GitHub App token, or GITHUB_TOKEN until the App is configured
-    value: ${{ steps.app.outputs.token || github.token }}
+    value: ${{ steps.app.outputs.token }}
   mode:
     description: github-app or github-token-fallback
     value: ${{ steps.select.outputs.mode }}
