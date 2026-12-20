@@ -9,16 +9,16 @@ import re
 from pathlib import Path
 from typing import Any
 
+from dkb_ae_trusted_importers import IMPORTER_REGISTRY as TRUSTED_IMPORTERS
+
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 PACKAGE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{2,119}$")
 
 # These are semantic importer classes, not executable command strings.
 # A later trusted adapter maps each class to fixed repository code.
 IMPORTER_REGISTRY: dict[str, frozenset[str]] = {
-    "configuration_values": frozenset({"data/master/configuration_attribute_values.csv"}),
-    "configuration_value_ranges": frozenset({"data/master/configuration_attribute_value_ranges.csv"}),
-    "configuration_prices": frozenset({"data/master/configuration_prices.csv"}),
-    "configuration_attribute_availability": frozenset({"data/master/configuration_attribute_availability.csv"}),
+    importer_type: frozenset({target_path})
+    for importer_type, (_, target_path) in TRUSTED_IMPORTERS.items()
 }
 
 SOURCE_ROOTS = ("sources/", "project/sources/", "data/source_intake/", "PDF/Cenniki/", "owner_supplied/")
