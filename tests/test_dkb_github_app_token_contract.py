@@ -29,10 +29,10 @@ class DkbGitHubAppTokenContractTests(unittest.TestCase):
 
     def test_all_privileged_write_paths_use_the_shared_token_helper(self):
         cases = {
-            ".github/workflows/baseline-repair.yml": ("steps.dkb-auth.outputs.token", "github-token: ${{ steps.dkb-auth.outputs.token }}"),
-            ".github/workflows/dkb-ae-approved-import-writeback.yml": ("steps.dkb-auth.outputs.token", "GH_TOKEN: ${{ steps.dkb-auth.outputs.token }}"),
-            ".github/workflows/dkb-ae-auto-writeback-dispatch.yml": ("steps.dkb-auth.outputs.token", "GH_TOKEN: ${{ steps.dkb-auth.outputs.token }}"),
-            ".github/workflows/verified-stepway-artifact-writeback.yml": ("steps.dkb-auth.outputs.token", "github-token: ${{ steps.dkb-auth.outputs.token }}"),
+            ".github/workflows/baseline-repair.yml": ("steps.dkb-auth.outputs.token", "github-token: ${{ steps.dkb-auth.outputs.token || github.token }}"),
+            ".github/workflows/dkb-ae-approved-import-writeback.yml": ("steps.dkb-auth.outputs.token", "GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}"),
+            ".github/workflows/dkb-ae-auto-writeback-dispatch.yml": ("steps.dkb-auth.outputs.token", "GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}"),
+            ".github/workflows/verified-stepway-artifact-writeback.yml": ("steps.dkb-auth.outputs.token", "github-token: ${{ steps.dkb-auth.outputs.token || github.token }}"),
         }
         for relative, expected in cases.items():
             with self.subTest(workflow=relative):
