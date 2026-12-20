@@ -245,3 +245,7 @@ The status above is superseded by the verified changes below. PRs #1163, #1164 a
 4. Add bounded CI failure classification/recovery and exact-head merge supervision without changing branch protection.
 
 The current state is therefore: four trusted adapters and protected write-back plumbing are implemented; production orchestration is verified; automatic source-backed manifest generation, generic publisher integration and a real end-to-end import remain incomplete.
+
+## Deterministic package manifest builder — 2026-12-20
+
+Added `tools/dkb_ae_import_manifest_builder.py`. It compiles a package-scoped `import-plan.json` into the strict `import-manifest.json` contract by invoking the canonical parser for each trusted importer. It derives configuration codes and source identity from the parsed spec, computes the source SHA-256 from the repository file, derives target tables from the single trusted importer registry, and requires a package-contained reviewed evidence receipt. It validates the completed manifest with the existing strict validator before retaining it. Existing manifests are never overwritten. The builder is deterministic infrastructure only: it does not interpret PDF semantics, execute importers, or mutate master data. Three regression tests cover derived fields, source/evidence mismatch and overwrite protection. The test baseline is now 2,159; exact-head CI remains the acceptance gate.

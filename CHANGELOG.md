@@ -1,4 +1,5 @@
 ## 2026-12-20
+- Added a deterministic AE manifest builder that compiles package-scoped import plans into strict manifests using canonical importer parsers, source SHA-256 and reviewed evidence receipts. It refuses to overwrite an existing manifest and performs validation only; it does not execute imports or mutate master data. Three focused tests added; canonical automated test baseline: 2,159.
 - Added a trusted source-backed equipment-availability importer to AE. It accepts only the six current Polish MY26 cennik sources from the temporal-priority registry, validates exact page text, active configuration/attribute/status contracts and source links, and supports plan/apply/verify with atomic idempotent append.
 - Extended the fixed manifest adapter, approved-import artifact and protected write-back allowlist to include `configuration_attribute_availability.csv`. Seven focused tests added; canonical automated test baseline: 2,155. No master data imported by this infrastructure change.
 
@@ -422,7 +423,7 @@ All notable changes to this project will be documented in this file.
 * Cross-file validation now covers 34 declared relationships.
 * Lifecycle and catalogue status validation now covers 19 declared rules.
 <!-- dkb:documentation-baseline:changelog:start -->
-* The automated test suite now contains 2156 tests.
+* The automated test suite now contains 2159 tests.
 * The verified master-data baseline now contains 49 CSV files and 24819 rows.
 * SQLite verification now covers 49 tables and 24819 rows.
 * Configuration attribute values now contain 9219 dated records.

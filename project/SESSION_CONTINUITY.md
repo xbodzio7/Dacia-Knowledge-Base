@@ -2653,3 +2653,13 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Approved-import artifact/write-back allowlists include receipt, provenance and all four master CSVs, with hash verification and PR-only publication. No direct main writes.
 - No new master records were added in this continuation. No PDF extraction/rendering was repeated. Current six-family cennik audit has no additional unambiguous current-source facts ready for import; semantic/source deferrals remain explicit.
 - Next engineering slice: derive artifact paths/hash tracking from the trusted importer registry to remove duplicated hard-coded lists; then generate/validate package-scoped manifests from retained evidence, and prove one reviewed import end-to-end through protected write-back and exact-head checks. Do not claim full AE production readiness before that proof.
+
+
+## 2026-12-20 — AE deterministic manifest builder
+
+- Main checkpoint before this package: `6f4c3e45e0b26ce3ffc2bf93c23951729f060635` (PR #1171 merged; post-merge Quality, Baselines and Governance passed).
+- Added `tools/dkb_ae_import_manifest_builder.py` and `tests/test_dkb_ae_import_manifest_builder.py` on branch `feat/ae-manifest-builder-20261220`.
+- Builder accepts a package-scoped declarative `import-plan.json`; derives configuration codes/source code/source SHA-256/target master table from the canonical trusted importer parser and registry; checks package-contained spec/evidence paths and validates the generated manifest through `validate_manifest`.
+- Builder refuses to overwrite a reviewed manifest. It performs no import and no master CSV writes. It does not interpret source semantics; a reviewed importer spec and page evidence receipt must already exist.
+- Three regression tests added; canonical baseline updated to 2,159 in `state.json` and generated documentation.
+- Next: verify exact PR-head CI, repair only in-scope failures, merge only after the six required checks pass; then wire the builder into the generic manifest-staging workflow and prove the first genuinely source-backed package through protected write-back. No PDF extraction/rendering repeated.
