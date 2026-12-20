@@ -170,12 +170,18 @@
     ],
     "trusted_importer_scope": "configuration_attribute_availability is restricted to the six current Polish MY26 cennik sources in data/source_intake/official_cennik_source_priority_20261215.json; source registry path/date/SHA, exact page text, active configuration/attribute/status, and source-configuration links are mandatory.",
     "manifest_builder": {
-      "status": "integrated_pending_ci",
+      "status": "integrated_ci_passed",
       "entrypoint": "tools/dkb_ae_import_manifest_builder.py",
       "staging_workflow": ".github/workflows/dkb-ae-manifest-staging.yml",
       "input_contract": "package-scoped import-plan.json or an existing package-scoped import-manifest.json",
       "output": "package-scoped import-manifest.json",
-      "safety": "derives configuration/source/target/hash fields from canonical importer specs and validates the result; no importer execution or master writes"
+      "safety": "derives configuration/source/target/hash fields from canonical importer specs and validates the result; no importer execution or master writes",
+      "validation": {
+        "pr": 1173,
+        "merged_commit": "c49fff58bf27cf5d267dba06ab02eb5baebc4f8a",
+        "required_checks": "6/6 passed on exact PR head",
+        "post_merge": "Quality, Repository Baselines and DKB Autonomous Engine GitHub Automation all passed"
+      }
     }
   },
   "review_policy": {
