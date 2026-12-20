@@ -63,6 +63,14 @@ class DkbGitHubAppTokenContractTests(unittest.TestCase):
                     self.assertIn(marker, workflow)
                 self.assertIn("secrets.DKB_AUTOMATION_APP_ID", workflow)
                 self.assertIn("secrets.DKB_AUTOMATION_APP_PRIVATE_KEY", workflow)
+                if relative.endswith("verified-stepway-artifact-writeback.yml"):
+                    checkout = workflow.split("- name: Check out the exact PR branch", 1)[1].split(
+                        "- name: Download and verify exact artifact bytes", 1
+                    )[0]
+                    self.assertIn("persist-credentials: false", checkout)
+                    self.assertIn("token: ${{ github.token }}", checkout)
+                    self.assertIn('GH_TOKEN: ${{ github.token }}', workflow)
+                    self.assertIn('GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}', workflow)
 
 
 if __name__ == "__main__":
