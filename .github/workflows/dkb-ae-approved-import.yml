@@ -125,6 +125,7 @@ jobs:
           PY
           python - "$RUNNER_TEMP/dkb-ae-receipts/provenance.json" "$RUNNER_TEMP/dkb-ae-receipts/execution-receipt.json" "$PACKAGE_ID" "$EXPECTED_MANIFEST_SHA256" <<'PY'
           import hashlib, json, os, pathlib, sys
+          from tools.dkb_ae_trusted_importers import IMPORTER_REGISTRY
           out, receipt_path, package_id, manifest_sha = sys.argv[1:]
           def digest(path):
               return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
@@ -138,10 +139,10 @@ jobs:
               "manifest_path": os.environ["MANIFEST_PATH"],
               "manifest_sha256": manifest_sha,
               "receipt_sha256": digest(receipt_path),
-              "master_csv_sha256": digest(pathlib.Path(os.environ["STAGING"]) / "data/master/configuration_attribute_values.csv"),
+              "master_csv_sha256": digest(pathlib.Path(os.environ["STAGING"]) / IMPORTER_REGISTRY["configuration_values"][1]),
               "master_csv_sha256_by_path": {
                   target: digest(pathlib.Path(os.environ["STAGING"]) / target)
-                  for _, target in __import__("tools.dkb_ae_trusted_importers", fromlist=["IMPORTER_REGISTRY"]).IMPORTER_REGISTRY.values()
+                  for _, target in IMPORTER_REGISTRY.values()
               },
               "writes_performed": receipt["writes_performed"],
               "publication_performed": False
