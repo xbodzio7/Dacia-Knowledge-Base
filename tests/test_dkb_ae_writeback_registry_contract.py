@@ -1,0 +1,30 @@
+"""Regression contract for registry-derived AE artifact and write-back paths."""
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ApprovedWritebackRegistryContractTests(unittest.TestCase):
+    def test_apply_artifact_hashes_come_from_trusted_registry(self) -> None:
+        workflow = (ROOT / ".github/workflows/dkb-ae-approved-import.yml").read_text(encoding="utf-8")
+        self.assertIn("from tools.dkb_ae_trusted_importers import IMPORTER_REGISTRY", workflow)
+        self.assertIn('IMPORTER_REGISTRY["configuration_values"][1]', workflow)
+        self.assertIn("for _, target in IMPORTER_REGISTRY.values()", workflow)
+        self.assertNotIn('"data/master/configuration_attribute_values.csv"', workflow)
+
+    def test_writeback_hash_validation_and_install_paths_come_from_registry(self) -> None:
+        workflow = (ROOT / ".github/workflows/dkb-ae-approved-import-writeback.yml").read_text(encoding="utf-8")
+        self.assertIn("from tools.dkb_ae_trusted_importers import IMPORTER_REGISTRY", workflow)
+        self.assertIn('legacy_values_name = pathlib.PurePosixPath(IMPORTER_REGISTRY["configuration_values"][1]).name', workflow)
+        self.assertIn("for _, target in IMPORTER_REGISTRY.values()", workflow)
+        self.assertIn("for _, target in IMPORTER_REGISTRY.values():", workflow)
+        self.assertNotIn('"configuration_attribute_values.csv"', workflow)
+        self.assertNotIn("exact six-file artifact", workflow)
+
+
+if __name__ == "__main__":
+    unittest.main()
