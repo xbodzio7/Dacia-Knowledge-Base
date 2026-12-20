@@ -2707,3 +2707,13 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Execution: package `latest_official_cennik_current_state_reconciliation_20261215_001`, executor `official-cennik-current-state-reconciliation`, result `preflight_success`, validator `pass`.
 - Verified 6 current Polish MY26 cennik sources, separated 22 historical sources, covered all 51 physical pages with retained page evidence, verified archived-byte SHA-256 and source/configuration links. 238 master rows read; 0 PDF operations; 0 master mutations.
 - This is a read-only identity/evidence/importer-contract preflight, not a full equipment/technical cell reconciliation and not a production apply/write-back proof. Six named semantic deferrals remain non-blocking. No new master records were added.
+
+
+## 2026-12-20 — AE current-cennik reconciliation and exact price comparison
+- PR #1179 merged as `9c5675b7691792eb519378f05a3631bc8e7703f0`; all six required checks passed on exact head `7b0ec79245cdac6d5434ef14808dd929bdb41e97`.
+- Post-merge DKB Autonomous Engine run [50638370215](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/50638370215) completed successfully; durable artifact `dkb-ae-execution-report`, artifact ID `17370643598`.
+- The exact main revision `9c5675b7691792eb519378f05a3631bc8e7703f0` passed source preflight: 6 current Polish MY26 cenniks, 22 historical sources, archive SHA-256 verified, and 51/51 physical pages with retained page-specific evidence and actual page counts.
+- All six fixed model-specific importer contracts passed. Exact retained catalogue-price comparison: 75 facts compared, 75 already correct, 0 missing/changed.
+- No PDF extraction/rendering, import/apply, master writes, branch creation or PR publication occurred in this read-only run.
+- Six named non-blocking semantic deferrals remain: Bigster paired 4x2/4x4 dimensions; Sandero/Sandero Stepway Eco-G injection and LPG-capacity semantics; Jogger historical October special-paint text-layer delta; four Jogger Eco-G 120 automatic elasticity slots; Spring P-marker applicability; Striker Hybrid 155 CO2 95/96 applicability.
+- Scope boundary: this establishes archive identity, complete page evidence, six importer contracts and exact catalogue-price agreement. It is not a complete printed equipment/technical-cell reconciliation and does not prove production apply/write-back.
