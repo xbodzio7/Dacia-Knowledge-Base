@@ -225,3 +225,23 @@ The AE source-backed manifest now supports `configuration_attribute_availability
 - Seven regression tests were added across importer, manifest and executor, including approved canonical cennik archive paths. Canonical automated test baseline: 2,155.
 
 This expands the trusted adapter set but does not prove a production import. No real current-cennik availability manifest has yet been applied end-to-end. Use only a genuinely missing, exact current-source observation; do not duplicate the 11,387 existing availability rows.
+
+
+## Verified importer expansion and AE run — 2026-12-20
+
+The status above is superseded by the verified changes below. PRs #1163, #1164 and #1165 are merged to main (current checkpoint SHA `9c9750f7813e5d71a19359ec79b231a6e5076785`):
+
+- The trusted manifest registry and executor now support four fixed importer classes: `configuration_values`, `configuration_value_ranges`, `configuration_prices` and `configuration_attribute_availability`. Each maps to one fixed importer and one fixed master CSV; manifests still cannot provide executable commands.
+- Approved staged apply tracks all four master tables. PR #1165 corrected the availability-table omission in the apply hash map and added a regression test. Canonical baseline is 2,156 tests.
+- The approved-import artifact and privileged write-back allowlist now cover receipt, provenance and all four master CSVs, with SHA-256 checks before PR creation. Write-back remains PR-based; no direct main write is permitted.
+- AE scheduled run #93, [run 50557711862](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/50557711862), completed successfully on main SHA `9c9750f7813e5d71a19359ec79b231a6e5076785`. Its job executed the canonical task and completed the fixed dispatch/supervisor steps. This verifies orchestration, not a real source-backed data import.
+- The current six-family cennik package remains a read-only reconciliation task. Existing evidence and imported rows are reused; the last targeted audit found no additional unambiguous current-cennik facts ready for import. No PDF pages were re-extracted or rendered in this increment, and no master records were added.
+
+### Corrected remaining Phase 3 work
+
+1. Generate or validate declarative import manifests from already-retained, exact source evidence and reviewed candidate ledgers. Keep semantic interpretation and ambiguous mappings outside deterministic automation; do not fabricate an LLM endpoint or use TinyFish.
+2. Generalize the existing approved-import/write-back workflow so artifact allowlists and master hashes are derived only from the fixed trusted importer registry, not duplicated hard-coded workflow lists. Preserve exact package/source/page evidence checks and staging isolation.
+3. Add a genuine end-to-end test using a reviewed, source-backed manifest: plan, approved staged apply, verify, immutable artifact, privileged PR write-back, six exact-head checks and merge. Until this succeeds, AE is not production-complete.
+4. Add bounded CI failure classification/recovery and exact-head merge supervision without changing branch protection.
+
+The current state is therefore: four trusted adapters and protected write-back plumbing are implemented; production orchestration is verified; automatic source-backed manifest generation, generic publisher integration and a real end-to-end import remain incomplete.
