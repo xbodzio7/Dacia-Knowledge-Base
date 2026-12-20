@@ -20,8 +20,8 @@ on:
 
 permissions:
   actions: write
-  contents: read
-  pull-requests: read
+  contents: write
+  pull-requests: write
 
 concurrency:
   group: dkb-autonomous-engine-github-automation
@@ -332,4 +332,82 @@ jobs:
               ])
               .addRaw(summary.length ? summary.join("\n\n") : "No eligible open same-repository PRs.")
               .addRaw("\n\nThis phase dispatches only missing Quality and Repository Baselines runs. It does not retry failed runs, modify branches, change protection, or merge PRs.")
+              .write();
+
+      - name: Merge only exact-head PRs with all six required checks passed
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            if (context.ref !== "refs/heads/main") {
+              throw new Error("Automatic merge is permitted only from trusted main.");
+            }
+            const { owner, repo } = context.repo;
+            const required = [
+              "Python 3.10",
+              "Python 3.13",
+              "Python 3.14",
+              "Package workflow / Windows",
+              "Generated documentation / documentation-baseline --check",
+              "Repository state / project-state --check"
+            ];
+            const { data: pullRequests } = await github.rest.pulls.list({
+              owner, repo, state: "open", base: "main", per_page: 100
+            });
+            const results = [];
+            for (const candidate of pullRequests) {
+              if (candidate.draft || candidate.base?.ref !== "main" ||
+                  candidate.head?.repo?.full_name !== `${owner}/${repo}`) continue;
+              const { data: pr } = await github.rest.pulls.get({
+                owner, repo, pull_number: candidate.number
+              });
+              const headSha = pr.head.sha;
+              const { data: main } = await github.rest.git.getRef({
+                owner, repo, ref: "heads/main"
+              });
+              const mainSha = main.object.sha;
+              if (pr.state !== "open" || pr.draft || pr.base.ref !== "main" ||
+                  pr.head.repo?.full_name !== `${owner}/${repo}` ||
+                  pr.base.sha !== mainSha) {
+                results.push(`PR #${pr.number}: skipped — stale or ineligible PR/base identity.`);
+                continue;
+              }
+              const { data: comparison } = await github.rest.repos.compareCommitsWithBasehead({
+                owner, repo, basehead: `${mainSha}...${headSha}`
+              });
+              if (comparison.behind_by !== 0 || comparison.status !== "ahead") {
+                results.push(`PR #${pr.number}: skipped — not strictly up to date (behind_by=${comparison.behind_by}, status=${comparison.status}).`);
+                continue;
+              }
+              const checkRuns = await github.paginate(github.rest.checks.listForRef, {
+                owner, repo, ref: headSha, per_page: 100
+              });
+              const missingOrFailed = required.filter(name => {
+                const matching = checkRuns.filter(check => check.name === name)
+                  .sort((a, b) => Date.parse(b.started_at || b.created_at) - Date.parse(a.started_at || a.created_at));
+                return !matching.length || matching[0].status !== "completed" ||
+                  matching[0].conclusion !== "success" || matching[0].head_sha !== headSha;
+              });
+              if (missingOrFailed.length) {
+                results.push(`PR #${pr.number}: skipped — required checks not successful on exact head: ${missingOrFailed.join(", ")}.`);
+                continue;
+              }
+              if (pr.mergeable !== true || pr.mergeable_state !== "clean") {
+                results.push(`PR #${pr.number}: skipped — GitHub mergeability is not clean (mergeable=${pr.mergeable}, state=${pr.mergeable_state}).`);
+                continue;
+              }
+              try {
+                const { data: merged } = await github.rest.pulls.merge({
+                  owner, repo, pull_number: pr.number, sha: headSha, merge_method: "squash"
+                });
+                results.push(merged.merged
+                  ? `PR #${pr.number}: squash-merged exact head ${headSha} (merge commit ${merged.sha}).`
+                  : `PR #${pr.number}: merge endpoint did not confirm a merge.`);
+              } catch (error) {
+                results.push(`PR #${pr.number}: merge safely declined by GitHub: ${error.message}`);
+              }
+            }
+            await core.summary.addHeading("DKB AE exact-head merge supervision")
+              .addRaw(results.length ? results.join("\n\n") : "No eligible open same-repository PRs.")
+              .addRaw("\n\nNo branch-protection settings are modified. A PR is merged only when its base is current, compare reports zero commits behind, all six named required checks pass on the exact head SHA, and GitHub reports clean mergeability. The merge API receives that exact head SHA.")
               .write();
