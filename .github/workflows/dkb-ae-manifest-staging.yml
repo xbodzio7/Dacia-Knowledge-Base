@@ -8,8 +8,12 @@ on:
         required: true
         type: number
       manifest_path:
-        description: "Package-scoped manifest path inside the PR"
-        required: true
+        description: "Existing package-scoped import-manifest.json path (leave empty when using plan_path)"
+        required: false
+        type: string
+      plan_path:
+        description: "Package-scoped import-plan.json path; AE builds and validates the manifest before staging"
+        required: false
         type: string
 
 permissions:
@@ -32,15 +36,23 @@ jobs:
         env:
           PR_NUMBER: ${{ inputs.pr_number }}
           MANIFEST_PATH: ${{ inputs.manifest_path }}
+          PLAN_PATH: ${{ inputs.plan_path }}
         with:
           script: |
             const number = Number(process.env.PR_NUMBER);
-            const manifest = process.env.MANIFEST_PATH || "";
+            const manifestInput = process.env.MANIFEST_PATH || "";
+            const plan = process.env.PLAN_PATH || "";
+            const validManifest = /^project\/packages\/[a-z0-9][a-z0-9_-]{2,119}\/import-manifest\.json$/;
+            const validPlan = /^project\/packages\/[a-z0-9][a-z0-9_-]{2,119}\/import-plan\.json$/;
             if (!Number.isSafeInteger(number) || number < 1 ||
-                !/^project\/packages\/[a-z0-9][a-z0-9_-]{2,119}\/[^\s]+\.json$/.test(manifest) ||
-                manifest.includes("..") || manifest.includes("\\\\") ) {
-              throw new Error("Invalid PR number or package-scoped manifest path.");
+                Boolean(manifestInput) === Boolean(plan) ||
+                (manifestInput && !validManifest.test(manifestInput)) ||
+                (plan && !validPlan.test(plan)) ||
+                (manifestInput || plan).includes("..") ||
+                (manifestInput || plan).includes("\\\\")) {
+              throw new Error("Provide exactly one safe package-scoped import-manifest.json or import-plan.json path.");
             }
+            const manifest = manifestInput || plan.replace(/import-plan\.json$/, "import-manifest.json");
             const { data: pr } = await github.rest.pulls.get({
               owner: context.repo.owner, repo: context.repo.repo, pull_number: number
             });
@@ -60,7 +72,8 @@ jobs:
             core.setOutput("head_sha", pr.head.sha);
             core.setOutput("base_sha", main.object.sha);
             core.setOutput("manifest_path", manifest);
-            core.notice(`Verified PR #${number}; head ${pr.head.sha}; base ${main.object.sha}; manifest ${manifest}.`);
+            core.setOutput("plan_path", plan);
+            core.notice(`Verified PR #${number}; head ${pr.head.sha}; base ${main.object.sha}; manifest ${manifest}; plan ${plan || "not supplied"}.`);
 
       - name: Check out exact PR head without write credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -77,15 +90,22 @@ jobs:
           EXPECTED_HEAD_SHA: ${{ steps.verify.outputs.head_sha }}
           EXPECTED_BASE_SHA: ${{ steps.verify.outputs.base_sha }}
           MANIFEST_PATH: ${{ steps.verify.outputs.manifest_path }}
+          PLAN_PATH: ${{ steps.verify.outputs.plan_path }}
+          STAGING_ROOT: ${{ runner.temp }}/dkb-ae-staging
         run: |
           set -euo pipefail
           [[ "$(git rev-parse HEAD)" == "$EXPECTED_HEAD_SHA" ]]
           git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
           [[ "$(git rev-parse refs/remotes/origin/main)" == "$EXPECTED_BASE_SHA" ]]
           git merge-base --is-ancestor "$EXPECTED_BASE_SHA" "$EXPECTED_HEAD_SHA"
-          staging="$RUNNER_TEMP/dkb-ae-staging"
+          staging="$STAGING_ROOT"
           mkdir -p "$staging"
           cp -a "$GITHUB_WORKSPACE/." "$staging/"
+          if [[ -n "$PLAN_PATH" ]]; then
+            python "$staging/tools/dkb_ae_import_manifest_builder.py" \
+              --root "$staging" \
+              --plan "$PLAN_PATH"
+          fi
           [[ -f "$staging/$MANIFEST_PATH" ]]
           python "$staging/tools/dkb_ae_import_executor.py" \
             --root "$staging" \
@@ -99,7 +119,7 @@ jobs:
               raise SystemExit("Importer plan did not produce a successful read-only receipt.")
           def digest(path):
               return hashlib.sha256(path.read_bytes()).hexdigest()
-          manifest = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / os.environ["MANIFEST_PATH"]
+          manifest = pathlib.Path(os.environ["STAGING_ROOT"]) / os.environ["MANIFEST_PATH"]
           provenance = {
               "schema_version": 1,
               "repository": os.environ["GITHUB_REPOSITORY"],
@@ -108,6 +128,8 @@ jobs:
               "main_base_sha": os.environ["EXPECTED_BASE_SHA"],
               "manifest_path": os.environ["MANIFEST_PATH"],
               "manifest_sha256": digest(manifest),
+              "manifest_built_from_plan": bool(os.environ.get("PLAN_PATH")),
+              "plan_path": os.environ.get("PLAN_PATH") or None,
               "receipt_path": receipt_path.name,
               "receipt_sha256": digest(receipt_path),
               "package_id": receipt["package_id"],

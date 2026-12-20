@@ -2663,3 +2663,12 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Builder refuses to overwrite a reviewed manifest. It performs no import and no master CSV writes. It does not interpret source semantics; a reviewed importer spec and page evidence receipt must already exist.
 - Three regression tests added; canonical baseline updated to 2,159 in `state.json` and generated documentation.
 - Next: verify exact PR-head CI, repair only in-scope failures, merge only after the six required checks pass; then wire the builder into the generic manifest-staging workflow and prove the first genuinely source-backed package through protected write-back. No PDF extraction/rendering repeated.
+
+
+## 2026-12-20 — AE manifest builder wired into staging
+
+- PR #1172 merged by squash as `674d00601ab7173d1dd81356407fc5d394601d78` after all six required checks passed on exact head `0f3ec084852d566d110949ae7fcfb831f3f27fef`. The stale generated Changelog test-count block was corrected from 2,156 to 2,159 before validation.
+- Follow-up branch: `feat/ae-manifest-staging-builder-20261220`, based on the merge commit.
+- Updated `.github/workflows/dkb-ae-manifest-staging.yml` to accept exactly one of a package-scoped `import-plan.json` or existing `import-manifest.json`. In plan mode it invokes `tools/dkb_ae_import_manifest_builder.py` in disposable staging before the trusted plan-only executor.
+- Provenance now hashes the staged manifest (including generated manifests) and records whether it was built from a plan and the plan path. The workflow retains read-only permissions, exact PR/base/head verification and no master writes.
+- This integration is pending exact-head CI and a real staging run. It is not evidence of an actual import or production-complete AE. Next: validate workflow contract and all six required checks; after merge, run staging only with a reviewed source-backed package and verify immutable plan receipt/provenance.
