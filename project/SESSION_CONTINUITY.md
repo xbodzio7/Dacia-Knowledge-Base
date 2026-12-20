@@ -2783,3 +2783,10 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Protected write-back derives the legacy primary hash filename from the registry and reports the dynamic artifact member count rather than assuming a six-file artifact.
 - Added tests/test_dkb_ae_writeback_registry_contract.py with two regression tests. The newly merged automatic baseline recovery is expected to repair canonical counters/docs if required checks detect the resulting test-count drift; this is pending production observation.
 - No master data, PDF evidence, branch protection, required-check policy or stale branch was modified. Await exact-head CI before merge.
+
+
+## 2026-12-20 — generated baseline drift surfaced on replacement write-back PR
+
+- The verified PDF candidate coverage refresh workflow appended a bot-authored commit to this PR, updating `project/STATE_SUMMARY.md` from 2,159 to 2,161 tests after the new two-test registry contract suite was added.
+- `project/state.json` and the managed README baseline still report 2,159, so canonical baseline checks should detect the mismatch on the next owner-authored PR validation run.
+- This is intentionally left for the newly merged exact-PR-head Baseline Repair automation to reconcile; do not hand-edit generated files or mark the recovery production-verified until the repair workflow itself is observed.
