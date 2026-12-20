@@ -108,11 +108,11 @@ jobs:
           ref: ${{ steps.verify.outputs.branch }}
           fetch-depth: 0
           persist-credentials: true
-          token: ${{ steps.dkb-auth.outputs.token }}
+          token: ${{ steps.dkb-auth.outputs.token || github.token }}
 
       - name: Download and verify exact artifact bytes
         env:
-          GH_TOKEN: ${{ steps.dkb-auth.outputs.token }}
+          GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}
           RUN_ID: ${{ inputs.artifact_run_id }}
           ARTIFACT_ID: ${{ inputs.artifact_id }}
           EXPECTED_ARTIFACT_BASE_SHA: ${{ inputs.expected_artifact_base_sha }}
@@ -248,7 +248,7 @@ jobs:
           PR_NUMBER: ${{ inputs.pr_number }}
           EXPECTED_BRANCH: ${{ steps.verify.outputs.branch }}
         with:
-          github-token: ${{ steps.dkb-auth.outputs.token }}
+          github-token: ${{ steps.dkb-auth.outputs.token || github.token }}
           script: |
             const number = Number(process.env.PR_NUMBER);
             const branch = process.env.EXPECTED_BRANCH;
