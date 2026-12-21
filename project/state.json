@@ -417,19 +417,49 @@
       "remaining_gap": "origin page-text bundle artifact ID/digest are still declared metadata in the local triage stage; a trusted-main stage must independently download and verify the original GitHub artifact archive before candidate output can advance toward import"
     },
     "approved_import_artifact_digest_verification": {
-      "status": "in_progress",
-      "branch": "fix/ae-writeback-verify-artifact-archive-digest-20261221",
+      "status": "merged_and_exact_head_ci_passed",
       "pull_request": 1200,
+      "tested_head_sha": "765bf4ede2e60d381228130fc02d7424ec4dc61e",
+      "merge_sha": "400aacca85d619caafe61c102ccab2ed78d94514",
+      "required_checks": "6/6 passed on exact PR head",
       "changes": [
         "read GitHub artifact API digest for the exact approved-apply artifact",
         "require canonical sha256:<64 lowercase hex> metadata",
         "hash the downloaded ZIP and compare before opening/extracting it",
         "fail closed when metadata is missing, malformed or mismatched"
       ],
-      "scope": "hardens the approved-apply output artifact used by protected write-back; it does not yet verify local Ollama input page-text bundles",
+      "scope": "hardens the approved-apply output artifact used by protected write-back; it does not independently verify local Ollama input page-text bundles",
+      "master_data_mutation": false,
+      "pdf_operations": 0
+    },
+    "trusted_input_bundle_verification": {
+      "status": "workflow_implemented_pending_initial_main_run",
+      "pull_request": 1201,
+      "branch": "feat/ae-trusted-input-bundle-provenance-20261221",
+      "workflow": ".github/workflows/verify-ollama-input-bundle.yml",
+      "initial_origin": {
+        "workflow_run_id": 45487054378,
+        "workflow_run_sha": "5695c54ba971e710ac381e3a52b9f5f27d8d18c5",
+        "artifact_id": 14963738199,
+        "artifact_name": "striker-my26-20261102-source-text-audit",
+        "artifact_sha256": "058dd3f3708ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c",
+        "retention_expires": "2026-12-24T21:03:17Z",
+        "source_code": "src_pl_striker_price_my26_20261102",
+        "source_sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35",
+        "page_count": 8
+      },
+      "verification_contract": [
+        "require successful same-repository main-branch origin run",
+        "require exact artifact ID/name/run linkage and GitHub API digest",
+        "download original ZIP and compare SHA-256 before extraction",
+        "reject unsafe, duplicate or symlink archive members and excessive expansion",
+        "verify embedded capture manifest, source identity, verification receipt and all retained page-text files",
+        "record each retained page-text SHA-256 in a machine-readable receipt"
+      ],
+      "output": "verified-input-bundle-receipt workflow artifact and exact JSON in job logs; durable canonical receipt PR is a follow-up step",
       "master_data_mutation": false,
       "pdf_operations": 0,
-      "note": "Follow the branch and PR #1200 live head; this checkpoint intentionally does not pin a mutable PR head SHA."
+      "next": "after merge, verify the first workflow run before the original artifact retention expires; then commit the receipt through a reviewed PR and wire receipt validation into local candidate triage"
     }
   },
   "review_policy": {
