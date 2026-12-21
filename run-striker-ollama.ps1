@@ -52,7 +52,7 @@ $Out = Join-Path $Root "candidates"
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 
 & python $Runner --manifest $Manifest --page-text-dir $InputRoot --output-dir $Out --pages "1,2,3,4,5,6,7,8" --model "qwen2.5:7b-instruct" --base-url "http://127.0.0.1:11434" --timeout 300
-if ($LASTEXITCODE -ne 0) { throw "Runner zakończył się błędem (kod $LASTEXITCODE)." }
+if ($LASTEXITCODE -ne 0) { throw "Runner failed (exit code $LASTEXITCODE)." }
 Write-Host ""
-Write-Host "Gotowe. Kandydaci zapisani w: $Out"
-Write-Host "Dane główne DKB nie zostały zmienione."
+Write-Host "Done. Candidates saved in: $Out"
+Write-Host "DKB master data was not modified."
