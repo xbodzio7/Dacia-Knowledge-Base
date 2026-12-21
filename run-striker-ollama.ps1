@@ -51,7 +51,7 @@ $Manifest = Join-Path $Root "input\manifest.json"
 $Out = Join-Path $Root "candidates"
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 
-& python $Runner --manifest $Manifest --page-text-dir $InputRoot --output-dir $Out --pages "1,2,3,4,5,6,7,8" --model "qwen2.5:7b-instruct" --base-url "http://127.0.0.1:11434" --timeout 300
+& python $Runner --manifest $Manifest --page-text-dir $InputRoot --output-dir $Out --pages "1,2,3,4,5,6,7,8" --model "qwen2.5:7b-instruct" --base-url "http://127.0.0.1:11434" --timeout 1200
 if ($LASTEXITCODE -ne 0) { throw "Runner failed (exit code $LASTEXITCODE)." }
 Write-Host ""
 Write-Host "Done. Candidates saved in: $Out"
