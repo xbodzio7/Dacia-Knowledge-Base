@@ -76,19 +76,23 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
         self.assertTrue(all(item["review_status"] == "requires_semantic_review"
                             for item in result["candidates"]))
 
-    def test_quote_not_present_in_source_is_rejected(self) -> None:
-        invalid = json.loads(json.dumps(self.payload))
-        invalid["candidates"][0]["source_quote"] = "Silnik: Eco-G 130."
-        with self.assertRaisesRegex(SemanticExtractionError, "exact source-text substring"):
-            validate_model_payload(
-                invalid, source_text=SOURCE, source_code="src_test",
-                source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
-            )
+    def test_model_generated_quote_is_ignored_and_rebuilt_from_source(self) -> None:
+        invalid_quote = json.loads(json.dumps(self.payload))
+        invalid_quote["candidates"][0]["source_quote"] = "Silnik: Eco-G 130."
+        result = validate_model_payload(
+            invalid_quote, source_text=SOURCE, source_code="src_test",
+            source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
+        )
+        self.assertEqual(
+            result["candidates"][0]["source_quote"],
+            "Dacia Jogger. Silnik: Eco-G 120. Moc: 120 KM. Cena: 89 900 zł.",
+        )
+        self.assertTrue(result["safety"]["source_quotes_verified_exactly"])
 
     def test_value_not_present_in_quote_is_rejected(self) -> None:
         invalid = json.loads(json.dumps(self.payload))
         invalid["candidates"][0]["value"] = "Eco-G 130"
-        with self.assertRaisesRegex(SemanticExtractionError, "copied verbatim"):
+        with self.assertRaisesRegex(SemanticExtractionError, "exact source-text substring"):
             validate_model_payload(
                 invalid, source_text=SOURCE, source_code="src_test",
                 source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
@@ -143,6 +147,81 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
         self.assertEqual(result["source"]["page"], 9)
         self.assertEqual(len(result["input_text_sha256"]), 64)
 
+
+    def test_extract_candidates_retries_once_when_quote_is_not_exact(self) -> None:
+        invalid = json.loads(json.dumps(self.payload))
+        invalid["candidates"][0]["value"] = "Eco-G 130"
+        responses = [json.dumps(invalid), json.dumps(self.payload)]
+
+        class RepairClient:
+            model = "qwen2.5:7b-instruct"
+
+            def __init__(self):
+                self.prompts = []
+
+            def generate(self, prompt: str) -> str:
+                self.prompts.append(prompt)
+                return responses.pop(0)
+
+        client = RepairClient()
+        result = extract_candidates(
+            SOURCE, source_code="src_test", source_sha256=SOURCE_SHA,
+            page=1, client=client,
+        )
+        self.assertEqual(result["candidate_count"], 2)
+        self.assertEqual(len(client.prompts), 2)
+        self.assertIn("VALIDATION REPAIR REQUIRED", client.prompts[1])
+        self.assertIn("candidate value", client.prompts[1])
+        self.assertIn(SOURCE, client.prompts[1])
+
+
+
+    def test_extract_candidates_constructs_exact_quote_from_source_value(self) -> None:
+        payload = {
+            "candidates": [
+                {
+                    "field_label": "Silnik",
+                    "value": "Eco-G 120",
+                    "candidate_kind": "technical_specification",
+                }
+            ],
+            "unresolved": [],
+        }
+
+        class ValueOnlyClient:
+            model = "qwen2.5:7b-instruct"
+
+            def generate(self, prompt: str) -> str:
+                self.assert_prompt = prompt
+                return json.dumps(payload)
+
+        client = ValueOnlyClient()
+        result = extract_candidates(
+            SOURCE, source_code="src_test", source_sha256=SOURCE_SHA,
+            page=1, client=client,
+        )
+        candidate = result["candidates"][0]
+        self.assertEqual(candidate["value"], "Eco-G 120")
+        self.assertEqual(candidate["source_quote"], "Dacia Jogger. Silnik: Eco-G 120. Moc: 120 KM. Cena: 89 900 zł.")
+        self.assertIn("do not generate or paraphrase a quotation", client.assert_prompt)
+        self.assertTrue(result["safety"]["source_quotes_verified_exactly"])
+
+    def test_value_only_payload_rejects_non_source_value(self) -> None:
+        invalid = {
+            "candidates": [
+                {
+                    "field_label": "Silnik",
+                    "value": "Eco-G 130",
+                    "candidate_kind": "technical_specification",
+                }
+            ],
+            "unresolved": [],
+        }
+        with self.assertRaisesRegex(SemanticExtractionError, "exact source-text substring"):
+            validate_model_payload(
+                invalid, source_text=SOURCE, source_code="src_test",
+                source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
+            )
 
 if __name__ == "__main__":
     unittest.main()
