@@ -4,22 +4,26 @@
 
 ## Latest verified position
 
-- `main` is at `2b9d82968ac9784d581fc7b7cb2a88be6d7ebabc` (2026-12-21).
-- PR #1199, **review-only Ollama candidate-to-canonical triage**, merged at that SHA. It verifies retained page-text hashes, exact quote/value inclusion, canonical source identity, exact active attribute mapping, unique source-configuration links, and existing-value conflicts. It never creates importer specs, never marks candidates importable and never writes master data.
+- `main` is at `400aacca85d619caafe61c102ccab2ed78d94514` (2026-12-21).
+- PR #1199, **review-only Ollama candidate-to-canonical triage**, merged at `2b9d82968ac9784d581fc7b7cb2a88be6d7ebabc`. It validates retained page-text hashes, exact quote/value inclusion, canonical source identity, exact active attribute mapping, unique source-configuration links and existing-value conflicts. It never creates importer specs, never marks candidates importable and never writes master data.
+- PR #1200, **approved write-back artifact archive digest verification**, merged at `400aacca85d619caafe61c102ccab2ed78d94514`. Its exact tested head was `765bf4ede2e60d381228130fc02d7424ec4dc61e`; all six required checks passed. The protected write-back workflow now compares the downloaded approved-apply ZIP with the exact GitHub artifact API SHA-256 before extraction and fails closed on missing/malformed/mismatched digest. This protects the **apply-result artifact**, not the original Ollama input bundle.
 - PR #1193 (local semantic candidate adapter) and #1194 (bounded local Ollama batch runner) remain merged. Do not repeat their work or re-extract/render PDFs.
-- GitHub App installation and repository secrets are configured; an AE run confirmed short-lived repository-scoped App-token mint. This proves token creation, not that every approval policy is eliminated.
+- GitHub App installation and repository secrets are configured; AE token mint was confirmed. App-token mint does not bypass all GitHub Actions approval policies.
 - Six-family current Polish MY26 cennik audit remains read-only: 51 pages covered, 75/75 retained exact catalogue-price facts already match, six semantic deferrals remain. No safe new cennik import has been identified; do not fabricate one or add duplicate prices.
-- PR #1200, **approved write-back artifact archive digest verification**, is open on branch `fix/ae-writeback-verify-artifact-archive-digest-20261221`. It reads the exact artifact digest from GitHub's artifact API, requires `sha256:<64 lowercase hex>`, hashes the downloaded ZIP and compares it **before extraction**, and fails closed on missing/malformed/mismatched digest. It adds a regression contract test and documents the boundary. No master data or PDF operations are changed.
+- PR #1201, **trusted Ollama input artifact provenance**, is open on branch `feat/ae-trusted-input-bundle-provenance-20261221`; squash auto-merge is enabled. It adds a trusted-main read-only workflow that validates the exact origin run and artifact metadata, downloads the original ZIP, compares its SHA-256 with GitHub's API digest before safe extraction, validates the source capture manifest and hashes every retained page-text file, then emits a machine-readable receipt. It adds contract assertions without increasing the test count and updates state/docs.
+- Initial verification target: run #45487054378, artifact #14963738199 (`striker-my26-20261102-source-text-audit`), API digest `sha256:058dd3f3708ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c`, size 3,856,700 bytes, source code `src_pl_striker_price_my26_20261102`, source PDF SHA-256 `d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35`, eight pages. The artifact expires 2026-12-24 21:03:17 UTC. Metadata was read from GitHub API; the archive has **not yet** been downloaded/hashed by the new workflow.
+- No open PRs other than #1201 were present immediately after PR #1200 merged. Re-check dynamically.
 
 ## Ordered unfinished work
 
-1. **Finish PR #1200.** Refresh its latest exact head, main base and all six required checks. Repair only in-scope failures. Squash auto-merge only when all six required checks pass on the exact head, the base is current, and GitHub reports clean/mergeable. Do not bypass branch protection.
-2. **Verify the protected write-back digest gate after merge.** Confirm the GitHub artifact API digest field is present and the workflow rejects a downloaded ZIP with a different SHA-256 before archive extraction. A live safe test is preferable, but do not fabricate an approved import or alter master data merely to exercise it.
-3. **Build the missing trusted input-bundle verification stage for local Ollama.** The current local triage still treats the input bundle's artifact ID/digest as declared metadata. A trusted-main stage must independently identify the original artifact by exact repository/run/artifact ID, verify the successful run and immutable artifact metadata, download the ZIP, compare its archive SHA-256 to GitHub's API digest, safely unpack it, and verify source/page manifest and retained text files. It must not trust a candidate-supplied digest by itself.
-4. **Connect verified candidate output to existing AE contracts.** Reuse #1193/#1194, the review-only triage, existing manifest builder, trusted importers and protected apply/write-back workflows. Preserve human approval and exact source evidence. Do not build a competing importer or let Qwen write to master CSVs.
-5. **Continue current-cennik semantic residual review only where retained evidence identifies a potential missing canonical value.** Preserve all six named semantic deferrals; no inference, duplicate imports or PDF re-extraction/rendering.
-6. **Keep Stepway write-back and production merge-supervisor checks in scope.** Verify actual trusted runs and exact-head behavior; do not infer production readiness from a merged workflow definition alone.
-7. **Keep canonical state/docs current.** Update `project/state.json`, this checkpoint and semantic-extraction documentation after meaningful changes. Generated counters must remain canonical; do not hand-edit them.
+1. **Finish PR #1201.** Refresh its latest exact head, main base and all six required checks. Repair only in-scope failures. Squash auto-merge only when all six required checks pass on the exact head, the base is current, and GitHub reports clean/mergeable. Do not bypass branch protection.
+2. **Verify the initial source-text artifact before its retention expires.** After PR #1201 merges, confirm the push-triggered verifier run succeeds on main and its receipt proves that the downloaded archive digest matches GitHub's API digest and that all eight page-text hashes are recorded. Do not re-extract the PDF.
+3. **Make the verification receipt durable.** Copy the exact JSON emitted by the trusted-main workflow into `data/source_intake/verified_input_bundle_receipts/` through a reviewed PR. Do not hand-author or guess receipt fields.
+4. **Wire receipt validation into local Ollama candidate triage.** Require the receipt to match repository, origin run/artifact ID and digest, source identity, and each local page-text SHA-256. A declared digest alone remains insufficient. Keep the candidate stage review-only until evidence is explicitly approved.
+5. **Connect verified candidate output to existing AE contracts.** Reuse #1193/#1194, the canonical triage, existing manifest builder, trusted importers and protected apply/write-back workflows. Preserve human approval and exact source evidence. Do not build a competing importer or let Qwen write to master CSVs.
+6. **Continue current-cennik semantic residual review only where retained evidence identifies a potential missing canonical value.** Preserve all six named semantic deferrals; no inference, duplicate imports or PDF re-extraction/rendering.
+7. **Keep Stepway write-back and production merge-supervisor checks in scope.** Verify actual trusted runs and exact-head behavior; do not infer production readiness from a merged workflow definition alone.
+8. **Keep canonical state/docs current.** Update `project/state.json`, this checkpoint and semantic-extraction documentation after meaningful changes. Generated counters must remain canonical; do not hand-edit them.
 
 ## Mandatory operating rules
 
@@ -34,7 +38,7 @@
 
 ## Resume instruction
 
-Start by checking PR #1200 and its exact-head CI. If it is merged, move directly to trusted verification of the **original Ollama input page-text bundle**; the newly added approved-writeback digest gate protects a different artifact and does not close that gap.
+Start by checking PR #1201 and its exact-head CI. If merged, immediately verify artifact #14963738199 before its 2026-12-24 retention expiry. The approved-writeback digest gate in PR #1200 is already merged but protects a different artifact; do not mistake it for verification of the original Ollama input page-text bundle.
 
 ---
 
