@@ -10,7 +10,7 @@ HELPER = ROOT / ".github" / "actions" / "dkb-automation-token" / "action.yml"
 class DkbGitHubAppTokenContractTests(unittest.TestCase):
     def test_helper_mints_a_short_lived_repo_scoped_app_token(self):
         action = HELPER.read_text(encoding="utf-8")
-        self.assertIn("actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349", action)
+        self.assertIn("actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e", action)
         self.assertIn("repositories: ${{ inputs.repositories }}", action)
         self.assertIn("default: Dacia-Knowledge-Base", action)
         self.assertIn("permission-contents: ${{ inputs.permission-contents }}", action)
