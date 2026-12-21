@@ -1,0 +1,304 @@
+name: Verify Existing Ollama Input Bundle Provenance
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/verify-ollama-input-bundle.yml"
+  workflow_dispatch:
+    inputs:
+      origin_run_id:
+        description: Successful same-repository source-audit workflow run ID
+        required: true
+        default: "45487054378"
+        type: string
+      origin_artifact_id:
+        description: Exact immutable source-text artifact ID
+        required: true
+        default: "14963738199"
+        type: string
+      expected_artifact_name:
+        description: Expected artifact name
+        required: true
+        default: "striker-my26-20261102-source-text-audit"
+        type: string
+      expected_source_code:
+        description: Canonical source registry code
+        required: true
+        default: "src_pl_striker_price_my26_20261102"
+        type: string
+      expected_source_sha256:
+        description: Registered source PDF SHA-256
+        required: true
+        default: "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35"
+        type: string
+      expected_document_date:
+        description: Source document date
+        required: true
+        default: "2026-11-02"
+        type: string
+      expected_page_count:
+        description: Expected number of retained source pages
+        required: true
+        default: "8"
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: verify-ollama-input-bundle-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-origin-artifact:
+    name: Verify immutable source-text artifact provenance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ORIGIN_RUN_ID: ${{ inputs.origin_run_id || '45487054378' }}
+      ORIGIN_ARTIFACT_ID: ${{ inputs.origin_artifact_id || '14963738199' }}
+      EXPECTED_ARTIFACT_NAME: ${{ inputs.expected_artifact_name || 'striker-my26-20261102-source-text-audit' }}
+      EXPECTED_SOURCE_CODE: ${{ inputs.expected_source_code || 'src_pl_striker_price_my26_20261102' }}
+      EXPECTED_SOURCE_SHA256: ${{ inputs.expected_source_sha256 || 'd9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35' }}
+      EXPECTED_DOCUMENT_DATE: ${{ inputs.expected_document_date || '2026-11-02' }}
+      EXPECTED_PAGE_COUNT: ${{ inputs.expected_page_count || '8' }}
+    steps:
+      - name: Verify exact successful run and artifact metadata through GitHub API
+        id: provenance
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v7
+        env:
+          ORIGIN_RUN_ID: ${{ env.ORIGIN_RUN_ID }}
+          ORIGIN_ARTIFACT_ID: ${{ env.ORIGIN_ARTIFACT_ID }}
+          EXPECTED_ARTIFACT_NAME: ${{ env.EXPECTED_ARTIFACT_NAME }}
+        with:
+          script: |
+            const runId = Number(process.env.ORIGIN_RUN_ID);
+            const artifactId = Number(process.env.ORIGIN_ARTIFACT_ID);
+            const expectedName = String(process.env.EXPECTED_ARTIFACT_NAME || "");
+            if (!Number.isSafeInteger(runId) || runId < 1 ||
+                !Number.isSafeInteger(artifactId) || artifactId < 1 ||
+                !/^[a-z0-9][a-z0-9._-]{2,120}$/.test(expectedName)) {
+              throw new Error("Invalid origin run/artifact identity.");
+            }
+            const { data: run } = await github.rest.actions.getWorkflowRun({
+              owner: context.repo.owner, repo: context.repo.repo, run_id: runId
+            });
+            if (run.status !== "completed" || run.conclusion !== "success" ||
+                run.head_branch !== "main" ||
+                run.repository?.id !== context.payload.repository.id ||
+                !/^[0-9a-f]{40}$/.test(run.head_sha || "")) {
+              throw new Error("Origin workflow run is not a successful same-repository main-branch run.");
+            }
+            const { data: artifact } = await github.rest.actions.getArtifact({
+              owner: context.repo.owner, repo: context.repo.repo, artifact_id: artifactId
+            });
+            if (artifact.id !== artifactId || artifact.name !== expectedName ||
+                artifact.expired === true ||
+                artifact.workflow_run?.id !== runId ||
+                artifact.workflow_run?.repository_id !== context.payload.repository.id ||
+                artifact.workflow_run?.head_repository_id !== context.payload.repository.id ||
+                artifact.workflow_run?.head_branch !== "main" ||
+                artifact.workflow_run?.head_sha !== run.head_sha ||
+                !/^sha256:[0-9a-f]{64}$/.test(artifact.digest || "")) {
+              throw new Error("Artifact identity, run linkage, retention or GitHub SHA-256 metadata is invalid.");
+            }
+            core.setOutput("artifact_digest", artifact.digest);
+            core.setOutput("artifact_name", artifact.name);
+            core.setOutput("run_sha", run.head_sha);
+            core.setOutput("archive_size_bytes", String(artifact.size_in_bytes));
+            core.notice(`Verified GitHub metadata: run #${runId}, artifact #${artifactId}, ${artifact.digest}.`);
+
+      - name: Download the exact original ZIP archive
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ env.ORIGIN_ARTIFACT_ID }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          mkdir -p "$RUNNER_TEMP/ollama-origin"
+          gh api -H "Accept: application/vnd.github+json" \
+            "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" \
+            > "$RUNNER_TEMP/ollama-origin/origin-artifact.zip"
+          test -s "$RUNNER_TEMP/ollama-origin/origin-artifact.zip"
+
+      - name: Verify archive digest, safe extraction and exact source/page evidence
+        shell: bash
+        env:
+          EXPECTED_ARTIFACT_DIGEST: ${{ steps.provenance.outputs.artifact_digest }}
+          ORIGIN_RUN_ID: ${{ env.ORIGIN_RUN_ID }}
+          ORIGIN_ARTIFACT_ID: ${{ env.ORIGIN_ARTIFACT_ID }}
+          ORIGIN_ARTIFACT_NAME: ${{ steps.provenance.outputs.artifact_name }}
+          ORIGIN_RUN_SHA: ${{ steps.provenance.outputs.run_sha }}
+          ARCHIVE_SIZE_BYTES: ${{ steps.provenance.outputs.archive_size_bytes }}
+          EXPECTED_SOURCE_CODE: ${{ env.EXPECTED_SOURCE_CODE }}
+          EXPECTED_SOURCE_SHA256: ${{ env.EXPECTED_SOURCE_SHA256 }}
+          EXPECTED_DOCUMENT_DATE: ${{ env.EXPECTED_DOCUMENT_DATE }}
+          EXPECTED_PAGE_COUNT: ${{ env.EXPECTED_PAGE_COUNT }}
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/ollama-origin/origin-artifact.zip" "$RUNNER_TEMP/ollama-origin/unpacked" "$RUNNER_TEMP/ollama-origin/verified-input-bundle-receipt.json" <<'PY'
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import shutil
+          import stat
+          import sys
+          import zipfile
+          from datetime import datetime, timezone
+          from pathlib import PurePosixPath
+
+          archive = pathlib.Path(sys.argv[1])
+          root = pathlib.Path(sys.argv[2])
+          receipt_path = pathlib.Path(sys.argv[3])
+          expected_digest = os.environ["EXPECTED_ARTIFACT_DIGEST"]
+          expected_run = int(os.environ["ORIGIN_RUN_ID"])
+          expected_artifact = int(os.environ["ORIGIN_ARTIFACT_ID"])
+          expected_name = os.environ["ORIGIN_ARTIFACT_NAME"]
+          run_sha = os.environ["ORIGIN_RUN_SHA"]
+          api_size = int(os.environ["ARCHIVE_SIZE_BYTES"])
+          source_code = os.environ["EXPECTED_SOURCE_CODE"]
+          source_sha = os.environ["EXPECTED_SOURCE_SHA256"]
+          document_date = os.environ["EXPECTED_DOCUMENT_DATE"]
+          page_count = int(os.environ["EXPECTED_PAGE_COUNT"])
+
+          digest = hashlib.sha256()
+          with archive.open("rb") as stream:
+              for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                  digest.update(chunk)
+          actual_digest = f"sha256:{digest.hexdigest()}"
+          if actual_digest != expected_digest:
+              raise SystemExit(f"Downloaded ZIP digest mismatch: API={expected_digest}, downloaded={actual_digest}")
+          if archive.stat().st_size != api_size:
+              raise SystemExit("Downloaded ZIP byte size differs from GitHub artifact API metadata.")
+
+          root.mkdir(parents=True, exist_ok=True)
+          seen = set()
+          total_uncompressed = 0
+          with zipfile.ZipFile(archive) as bundle:
+              members = bundle.infolist()
+              if not members or len(members) > 1000:
+                  raise SystemExit("Artifact archive has an empty or excessive member list.")
+              for member in members:
+                  name = member.filename
+                  path = PurePosixPath(name)
+                  mode = (member.external_attr >> 16) & 0o170000
+                  if (not name or path.is_absolute() or ".." in path.parts or
+                          "\\" in name or name in seen or mode == stat.S_IFLNK):
+                      raise SystemExit(f"Unsafe or duplicate ZIP member: {name!r}")
+                  seen.add(name)
+                  total_uncompressed += member.file_size
+                  if total_uncompressed > 50 * 1024 * 1024:
+                      raise SystemExit("Artifact expands beyond the 50 MiB safety limit.")
+                  destination = root.joinpath(*path.parts)
+                  if member.is_dir():
+                      destination.mkdir(parents=True, exist_ok=True)
+                      continue
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  with bundle.open(member) as source, destination.open("wb") as target:
+                      shutil.copyfileobj(source, target)
+
+          manifests = list(root.rglob("capture-manifest.json"))
+          if len(manifests) != 1:
+              raise SystemExit("Artifact must contain exactly one capture-manifest.json.")
+          manifest_path = manifests[0]
+          source_root = manifest_path.parent
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          expected_manifest = {
+              "source_code": source_code,
+              "sha256": source_sha,
+              "expected_sha256": source_sha,
+              "document_date": document_date,
+              "market": "PL",
+              "page_count": page_count,
+              "expected_page_count": page_count,
+              "verification_status": "verified_my26",
+          }
+          for key, expected in expected_manifest.items():
+              if manifest.get(key) != expected:
+                  raise SystemExit(f"Capture manifest mismatch for {key}: {manifest.get(key)!r}")
+          if manifest.get("file_size_bytes") != manifest.get("expected_file_size_bytes"):
+              raise SystemExit("Capture manifest source PDF byte-size fields disagree.")
+
+          verification = {}
+          for line in (source_root / "verification.txt").read_text(encoding="utf-8").splitlines():
+              if "=" in line:
+                  key, value = line.split("=", 1)
+                  verification[key] = value
+          if verification != {
+              "sha256": source_sha,
+              "size_bytes": str(manifest["file_size_bytes"]),
+              "pages": str(page_count),
+          }:
+              raise SystemExit("Artifact verification.txt does not match the capture manifest.")
+          if source_sha not in (source_root / "source.sha256").read_text(encoding="utf-8"):
+              raise SystemExit("Artifact source.sha256 does not match the registered source PDF.")
+          if not (source_root / "document.txt").is_file():
+              raise SystemExit("Artifact is missing the retained whole-document text.")
+
+          page_text_dir = source_root / "page-text"
+          page_entries = []
+          expected_pages = {f"page-{number:02d}.txt" for number in range(1, page_count + 1)}
+          for number in range(1, page_count + 1):
+              page_path = page_text_dir / f"page-{number:02d}.txt"
+              if not page_path.is_file():
+                  raise SystemExit(f"Missing retained source page text: {page_path.name}")
+              page_bytes = page_path.read_bytes()
+              if not page_bytes:
+                  raise SystemExit(f"Retained source page text is empty: {page_path.name}")
+              page_entries.append({
+                  "file": page_path.name,
+                  "size_bytes": len(page_bytes),
+                  "sha256": hashlib.sha256(page_bytes).hexdigest(),
+              })
+          extra_page_text = sorted(p.name for p in page_text_dir.glob("*.txt")
+                                   if p.name not in expected_pages)
+          if extra_page_text:
+              raise SystemExit(f"Unexpected page-text files: {extra_page_text}")
+
+          receipt = {
+              "schema_version": 1,
+              "kind": "dkb_verified_source_text_artifact_receipt",
+              "repository": "xbodzio7/Dacia-Knowledge-Base",
+              "origin_workflow_run_id": expected_run,
+              "origin_workflow_run_sha": run_sha,
+              "origin_artifact_id": expected_artifact,
+              "origin_artifact_name": expected_name,
+              "origin_artifact_digest": expected_digest,
+              "origin_archive_size_bytes": archive.stat().st_size,
+              "source_code": source_code,
+              "source_sha256": source_sha,
+              "source_path": manifest["file_path"],
+              "document_date": document_date,
+              "market": "PL",
+              "page_count": page_count,
+              "page_text_files": page_entries,
+              "verified_at_utc": datetime.now(timezone.utc).isoformat(),
+              "verification": {
+                  "origin_run_completed_successfully": True,
+                  "origin_run_on_main": True,
+                  "artifact_belongs_to_exact_run": True,
+                  "downloaded_zip_matches_github_api_sha256": True,
+                  "zip_paths_safe_and_unique": True,
+                  "capture_manifest_matches_registered_source": True,
+                  "all_retained_page_text_files_present_and_hashed": True,
+              },
+          }
+          canonical = json.dumps(receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+          receipt["receipt_sha256"] = hashlib.sha256(canonical).hexdigest()
+          receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("VERIFIED_INPUT_BUNDLE_RECEIPT_JSON_BEGIN")
+          print(json.dumps(receipt, ensure_ascii=False, indent=2))
+          print("VERIFIED_INPUT_BUNDLE_RECEIPT_JSON_END")
+          PY
+
+      - name: Upload the verified provenance receipt
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: verified-input-bundle-receipt
+          path: ${{ runner.temp }}/ollama-origin/verified-input-bundle-receipt.json
+          if-no-files-found: error
+          retention-days: 30
