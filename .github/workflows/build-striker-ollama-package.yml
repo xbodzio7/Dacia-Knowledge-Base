@@ -43,7 +43,7 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/receipt
 
-      - name: Verify source archive and assemble ready-to-run package
+      - name: Verify retained page text and assemble ready-to-run package
         shell: bash
         env:
           ORIGIN_DIR: ${{ runner.temp }}/origin
@@ -52,32 +52,42 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import hashlib, json, os, pathlib, shutil, zipfile
+          import hashlib, json, os, pathlib, shutil
           origin = pathlib.Path(os.environ["ORIGIN_DIR"])
           receipt_dir = pathlib.Path(os.environ["RECEIPT_DIR"])
           package = pathlib.Path(os.environ["PACKAGE_DIR"])
-          archives = list(origin.rglob("*.zip"))
-          receipts = list(receipt_dir.rglob("*.json"))
-          if len(archives) != 1 or len(receipts) != 1:
-              raise SystemExit("Expected exactly one original source archive and one provenance receipt.")
-          archive, receipt_path = archives[0], receipts[0]
+          page_dirs = [p for p in origin.rglob("page-text") if p.is_dir()]
+          receipts = list(receipt_dir.rglob("verified-input-bundle-receipt.json"))
+          if len(page_dirs) != 1 or len(receipts) != 1:
+              raise SystemExit("Expected one extracted page-text directory and one verified provenance receipt.")
+          page_dir, receipt_path = page_dirs[0], receipts[0]
           receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-          expected = "sha256:058dd3f370ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c"
-          digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-          if "sha256:" + digest != expected or receipt.get("origin_artifact_digest") != expected:
-              raise SystemExit("Source ZIP digest does not match the independently verified GitHub artifact.")
+          expected_digest = "sha256:058dd3f370ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c"
+          if receipt.get("origin_artifact_digest") != expected_digest:
+              raise SystemExit("Provenance receipt does not identify the expected verified source artifact.")
           if receipt.get("origin_artifact_id") != 14963738199 or receipt.get("source_code") != "src_pl_striker_price_my26_20261102":
               raise SystemExit("Provenance receipt identifies a different source artifact.")
-          if len(receipt.get("page_text_files", [])) != 8:
-              raise SystemExit("Provenance receipt does not contain exactly eight physical pages.")
+          if receipt.get("source_sha256") != "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35":
+              raise SystemExit("Provenance receipt identifies a different source PDF.")
+          pages = receipt.get("page_text_files", [])
+          if len(pages) != 8 or len({item.get("file") for item in pages}) != 8:
+              raise SystemExit("Provenance receipt does not contain eight unique physical pages.")
           package.mkdir(parents=True, exist_ok=True)
-          shutil.copy2(archive, package / "striker-source-artifact.zip")
           shutil.copy2(receipt_path, package / "verified-input-bundle-receipt.json")
-          tools = package / "tools"
-          tools.mkdir()
-          shutil.copy2("tools/dkb_ollama_batch_runner.py", tools / "dkb_ollama_batch_runner.py")
-          shutil.copy2("tools/dkb_ollama_semantic_extractor.py", tools / "dkb_ollama_semantic_extractor.py")
-          (package / "input").mkdir()
+          input_dir = package / "input"
+          page_output = input_dir / "page-text"
+          page_output.mkdir(parents=True)
+          for item in pages:
+              name = item["file"]
+              if pathlib.PurePath(name).name != name or name in {".", ".."}:
+                  raise SystemExit("Unsafe page-text filename in provenance receipt.")
+              source = page_dir / name
+              if not source.is_file():
+                  raise SystemExit(f"Missing retained page text: {name}")
+              data = source.read_bytes()
+              if len(data) != item["size_bytes"] or hashlib.sha256(data).hexdigest() != item["sha256"]:
+                  raise SystemExit(f"Retained page-text hash/size mismatch: {name}")
+              shutil.copy2(source, page_output / name)
           manifest = {
               "kind": "dkb_existing_page_text_input_bundle",
               "source_code": receipt["source_code"],
@@ -86,16 +96,18 @@ jobs:
               "document_date": receipt["document_date"],
               "market": receipt["market"],
               "page_count": receipt["page_count"],
-              "pages": [item["file"] for item in receipt["page_text_files"]],
+              "pages": [item["file"] for item in pages],
               "extraction_reused": True,
               "pdf_reextracted": False,
               "origin_artifact_id": receipt["origin_artifact_id"],
-              "artifact_sha256": digest
+              "artifact_sha256": expected_digest.removeprefix("sha256:")
           }
-          (package / "input" / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          shutil.copy2("tools/dkb_ollama_batch_runner.py", package / "tools" / "dkb_ollama_batch_runner.py")
-          shutil.copy2("tools/dkb_ollama_semantic_extractor.py", package / "tools" / "dkb_ollama_semantic_extractor.py")
-          print("Package assembled; source archive digest and receipt identity verified.")
+          (input_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          tools = package / "tools"
+          tools.mkdir()
+          shutil.copy2("tools/dkb_ollama_batch_runner.py", tools / "dkb_ollama_batch_runner.py")
+          shutil.copy2("tools/dkb_ollama_semantic_extractor.py", tools / "dkb_ollama_semantic_extractor.py")
+          print("Package assembled; all eight retained page-text files match the verified receipt.")
           PY
           cp run-striker-ollama.ps1 "${PACKAGE_DIR}/run-striker-ollama.ps1"
           cat > "${PACKAGE_DIR}/README.txt" <<'EOF'
@@ -105,12 +117,12 @@ jobs:
           and model qwen2.5:7b-instruct already installed.
 
           One command from this extracted folder:
-            powershell -ExecutionPolicy Bypass -File .\run-striker-ollama.ps1
+            powershell -ExecutionPolicy Bypass -File .\\run-striker-ollama.ps1
 
-          The script reuses the retained page text from the verified original artifact.
+          The package reuses retained page text from the verified original artifact.
           It does NOT re-extract or render the PDF, does NOT send text to a remote model,
           and does NOT modify DKB master data. Outputs are review-only candidate JSON files
-          in .\candidates. AE must independently validate and map them before any import.
+          in .\\candidates. AE must independently validate and map them before any import.
           EOF
 
       - name: Upload ready-to-run package
