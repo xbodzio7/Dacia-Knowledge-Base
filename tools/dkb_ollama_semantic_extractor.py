@@ -88,14 +88,14 @@ def _source_excerpt(source_text: str, value: str) -> str:
     """Build an exact evidence excerpt locally; never trust a model-generated quotation."""
     start = source_text.find(value)
     _ensure(start >= 0, "candidate value is not an exact source-text substring")
-    line_start = source_text.rfind("\n", 0, start) + 1
-    line_end = source_text.find("\n", start)
-    if line_end < 0:
-        line_end = len(source_text)
-    if line_end - line_start <= 2_000:
-        return source_text[line_start:line_end]
-    excerpt_start = max(line_start, start - 1_000)
-    excerpt_end = min(line_end, start + len(value) + 1_000)
+    _ensure(len(value) <= 2_000, "candidate value is too long for a bounded source excerpt")
+    context_budget = 2_000 - len(value)
+    left_context = min(1_000, context_budget // 2)
+    excerpt_start = max(0, start - left_context)
+    excerpt_end = min(len(source_text), excerpt_start + 2_000)
+    if start + len(value) > excerpt_end:
+        excerpt_start = max(0, start + len(value) - 2_000)
+        excerpt_end = min(len(source_text), excerpt_start + 2_000)
     excerpt = source_text[excerpt_start:excerpt_end]
     _ensure(len(excerpt) <= 2_000 and value in excerpt,
             "cannot construct a bounded exact source excerpt")
