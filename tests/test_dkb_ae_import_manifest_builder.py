@@ -153,6 +153,15 @@ class ImportManifestBuilderTests(unittest.TestCase):
             self.assertEqual(built_operation["artifact_provenance_receipt"], receipt_path)
             self.assertEqual(built_operation["provenance_receipt_sha256"], receipt["receipt_sha256"])
 
+            missing_receipt_evidence = dict(evidence)
+            missing_receipt_evidence.pop("artifact_provenance_receipt")
+            missing_receipt_evidence.pop("provenance_receipt_sha256")
+            evidence_path.write_text(json.dumps(missing_receipt_evidence), encoding="utf-8")
+            manifest_path.unlink()
+            with self.assertRaisesRegex(ManifestBuildError, "Ollama evidence requires a canonical artifact provenance receipt"):
+                build_manifest(root, plan)
+            self.assertFalse(manifest_path.exists())
+
             evidence["pages"][0]["page_text_sha256"] = "0" * 64
             evidence_path.write_text(json.dumps(evidence), encoding="utf-8")
             manifest_path.unlink()
