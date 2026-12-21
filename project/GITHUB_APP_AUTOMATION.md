@@ -77,3 +77,12 @@ After the secrets are added, trigger one safe write-back workflow on an approved
 4. The token is revoked at job completion by the action.
 
 Do not remove the fallback or weaken required checks until this end-to-end verification succeeds.
+
+
+## Live verification — 2026-12-21
+
+- The owner completed App creation, installation restricted to this repository, and both repository secrets.
+- AE run [#50773628665](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/50773628665), job [#156698810433](https://github.com/xbodzio7/Dacia-Knowledge-Base/actions/runs/50773628665/job/156698810433), confirms the App-token action executed and the helper selected the short-lived repository-scoped GitHub App token. An earlier log showing missing secrets predates owner setup and is historical.
+- PR #1197 upgraded the shared token action to immutable v3.5.0 commit `acaece7d8da19e4b5d04e168913c70a76932682e` to avoid the Node.js 20 deprecation warning. It merged to main; Quality and Repository Baselines both passed on main SHA `96ae84c7fa0f4eab83152615a9bc6ff74a46f76b`.
+- AE run #50780774197 was skipped intentionally: it was triggered by a successful `Repository Baselines` workflow_run, while the AE workflow's event condition only runs that path when the source concludes `failure`. This is not an authentication failure.
+- Remaining verification: observe a controlled downstream write/dispatch initiated with the App token and confirm the resulting event starts without an approval-required state. Do not claim all approval prompts are eliminated until this is observed; App tokens do not override repository/org approval policies for untrusted runs.
