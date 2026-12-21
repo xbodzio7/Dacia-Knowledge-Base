@@ -401,6 +401,35 @@
         "token_action": "actions/create-github-app-token v3.5.0 pinned to acaece7d8da19e4b5d04e168913c70a76932682e; merged in PR #1197; Quality and Repository Baselines passed on main SHA 96ae84c7fa0f4eab83152615a9bc6ff74a46f76b.",
         "remaining": "A controlled downstream write/dispatch event still needs end-to-end verification; token mint alone does not prove all approval prompts are eliminated."
       }
+    },
+    "ollama_candidate_canonical_triage": {
+      "status": "merged_review_only",
+      "pull_request": 1199,
+      "head_sha": "ee57831706c8b0581fdeb8d9b09256f558a2fe3f",
+      "merge_sha": "2b9d82968ac9784d581fc7b7cb2a88be6d7ebabc",
+      "capabilities": [
+        "validates retained page-text SHA-256 and exact source quote/value inclusion",
+        "checks canonical source identity against master sources registry",
+        "maps only exact active attribute code/name and a unique source configuration relationship",
+        "detects already-present observations and source-scoped value conflicts"
+      ],
+      "safety": "review-only; importable_count=0; no import spec creation or master-data writes",
+      "remaining_gap": "origin page-text bundle artifact ID/digest are still declared metadata in the local triage stage; a trusted-main stage must independently download and verify the original GitHub artifact archive before candidate output can advance toward import"
+    },
+    "approved_import_artifact_digest_verification": {
+      "status": "in_progress",
+      "branch": "fix/ae-writeback-verify-artifact-archive-digest-20261221",
+      "pull_request": 1200,
+      "changes": [
+        "read GitHub artifact API digest for the exact approved-apply artifact",
+        "require canonical sha256:<64 lowercase hex> metadata",
+        "hash the downloaded ZIP and compare before opening/extracting it",
+        "fail closed when metadata is missing, malformed or mismatched"
+      ],
+      "scope": "hardens the approved-apply output artifact used by protected write-back; it does not yet verify local Ollama input page-text bundles",
+      "master_data_mutation": false,
+      "pdf_operations": 0,
+      "note": "Follow the branch and PR #1200 live head; this checkpoint intentionally does not pin a mutable PR head SHA."
     }
   },
   "review_policy": {

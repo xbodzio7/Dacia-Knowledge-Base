@@ -1,42 +1,40 @@
 # Cross-chat operational resume plan — 2026-12-21
 
-> **Mandatory entry point for every new DKB chat.** When the user says "kontynuuj", "continue", or otherwise resumes DKB work, first read this checkpoint and the canonical `project/state.json`, then verify live GitHub main, open PRs, exact-head workflow runs and current blockers. Resume the highest-priority genuinely unfinished dependency below. Do not restart completed work, rely on historical statuses without checking, or ask the user to repeat information already present here. Update this checkpoint after meaningful progress and before ending a work session. `project/SESSION_STATE.md` already designates this file as the fast-resume checkpoint.
+> **Mandatory entry point for every new DKB chat.** On "kontynuuj", read this latest checkpoint and canonical `project/state.json`, then refresh live GitHub main, open PRs and exact-head checks. Resume the highest-priority unfinished item without repeating completed extraction, analysis or validation. Update this checkpoint after meaningful progress.
 
-## Verified repository position at checkpoint creation
+## Latest verified position
 
-- Main SHA: `8173621619ea4c0f472bb750180875cdaeb83e29` (2026-12-21).
-- PR #1194, bounded local Ollama batch orchestration, is **merged** into that main SHA. Do not treat its earlier 17 `action_required` workflow runs as still pending.
-- PR #1193, local Ollama semantic candidate adapter, is already merged.
-- PR #1191, scoped GitHub App write-token integration, is **open and unmerged**. Its owner-side App setup is not confirmed. The PR proposes optional App-token use with a GITHUB_TOKEN fallback. Its stated minimal permissions are Metadata read, Contents read/write and Pull requests read/write; it explicitly says Actions, Checks, Administration, Workflows, Issues and organization permissions are not required. Do not substitute older permission assumptions without auditing the current workflow implementation.
-- PR #1188, trusted-registry-derived approved write-back hashes, is **open and unmerged** and recreates the relevant work from stale PR #1186 on a fresh branch.
-- PR #1186 is **closed without merge**; do not resume or force-update it. Continue from #1188 after checking its live state.
-- Main branch protection remains enabled with the six existing required checks. Do not change branch protection or required check names.
+- `main` is at `2b9d82968ac9784d581fc7b7cb2a88be6d7ebabc` (2026-12-21).
+- PR #1199, **review-only Ollama candidate-to-canonical triage**, merged at that SHA. It verifies retained page-text hashes, exact quote/value inclusion, canonical source identity, exact active attribute mapping, unique source-configuration links, and existing-value conflicts. It never creates importer specs, never marks candidates importable and never writes master data.
+- PR #1193 (local semantic candidate adapter) and #1194 (bounded local Ollama batch runner) remain merged. Do not repeat their work or re-extract/render PDFs.
+- GitHub App installation and repository secrets are configured; an AE run confirmed short-lived repository-scoped App-token mint. This proves token creation, not that every approval policy is eliminated.
+- Six-family current Polish MY26 cennik audit remains read-only: 51 pages covered, 75/75 retained exact catalogue-price facts already match, six semantic deferrals remain. No safe new cennik import has been identified; do not fabricate one or add duplicate prices.
+- PR #1200, **approved write-back artifact archive digest verification**, is open on branch `fix/ae-writeback-verify-artifact-archive-digest-20261221`. It reads the exact artifact digest from GitHub's artifact API, requires `sha256:<64 lowercase hex>`, hashes the downloaded ZIP and compares it **before extraction**, and fails closed on missing/malformed/mismatched digest. It adds a regression contract test and documents the boundary. No master data or PDF operations are changed.
 
-## Ordered unfinished work — resume in this order
+## Ordered unfinished work
 
-1. **Finish PR #1191 (GitHub App workflow integration).** Inspect current diff and exact-head CI; repair in-scope failures; merge only after all six required checks pass on the exact current head and the base is current. Do not claim App authentication is live merely because code merged.
-2. **Finish PR #1188 (IMPORTER_REGISTRY/write-back hash contract).** Inspect its exact diff, current base/head and CI; repair and merge only under the same exact-head policy. PR #1186 is superseded.
-3. **Complete owner-side GitHub App setup after the integration PR is merged.** Give the user concise, exact UI steps for creating/installing the App only on this repository and configuring the documented repository variable `DKB_AUTOMATION_APP_ID` and secret `DKB_AUTOMATION_APP_PRIVATE_KEY`. Never request or accept the private key in chat. Verify only what GitHub exposes; secret values are not readable. Then test a real trusted PR write-back/dispatch and check whether the original approval/trigger problem is actually resolved. An App token does not bypass GitHub Actions approval policies for untrusted code or repository policy.
-4. **Verify the AE automatic merge supervisor in production.** It must merge only same-repository, non-draft PRs to main, with current base, zero commits behind, `mergeable=true`, `mergeable_state=clean`, and all six required checks successful on the exact head. Preserve the exact expected-head merge guard and existing branch protection. A successful discovery run alone is not proof of an actual eligible merge.
-5. **Complete and verify the protected AE import pipeline.** The required end-to-end proof is a genuinely new, unambiguous source-backed fact passing plan → approved apply → verify → immutable artifact/provenance → protected write-back PR → exact-head validation → merge. Do not fabricate an import to exercise the pipeline; if no valid new fact exists, continue capability engineering and record the precise missing capability.
-6. **Finish Stepway write-back verification.** The Stepway artifact write-back workflow was included in the GitHub App token integration proposal. Verify its live implementation, token scoping, exact artifact/PR validation and a real safe run after #1191 and owner-side setup. Do not expose App credentials to PR-controlled Python/importer code.
-7. **Connect local Ollama candidates to the existing trusted AE importer.** Reuse the merged adapter and batch runner (#1193/#1194), retained page-text artifacts and existing importer contracts. Validate artifact identity and SHA-256, page-text provenance, exact quotes/values, canonical configuration and attribute mappings, and candidate uniqueness. Model output remains candidate-only; it must never write master CSVs directly. Do not build a second importer or repeat PDF extraction/rendering.
-8. **Reconcile canonical project state and documentation.** After each meaningful package, update `project/state.json`, this checkpoint, and generated documentation through the repository's canonical workflow. Do not hand-edit generated counters or claim incomplete features are production-ready.
+1. **Finish PR #1200.** Refresh its latest exact head, main base and all six required checks. Repair only in-scope failures. Squash auto-merge only when all six required checks pass on the exact head, the base is current, and GitHub reports clean/mergeable. Do not bypass branch protection.
+2. **Verify the protected write-back digest gate after merge.** Confirm the GitHub artifact API digest field is present and the workflow rejects a downloaded ZIP with a different SHA-256 before archive extraction. A live safe test is preferable, but do not fabricate an approved import or alter master data merely to exercise it.
+3. **Build the missing trusted input-bundle verification stage for local Ollama.** The current local triage still treats the input bundle's artifact ID/digest as declared metadata. A trusted-main stage must independently identify the original artifact by exact repository/run/artifact ID, verify the successful run and immutable artifact metadata, download the ZIP, compare its archive SHA-256 to GitHub's API digest, safely unpack it, and verify source/page manifest and retained text files. It must not trust a candidate-supplied digest by itself.
+4. **Connect verified candidate output to existing AE contracts.** Reuse #1193/#1194, the review-only triage, existing manifest builder, trusted importers and protected apply/write-back workflows. Preserve human approval and exact source evidence. Do not build a competing importer or let Qwen write to master CSVs.
+5. **Continue current-cennik semantic residual review only where retained evidence identifies a potential missing canonical value.** Preserve all six named semantic deferrals; no inference, duplicate imports or PDF re-extraction/rendering.
+6. **Keep Stepway write-back and production merge-supervisor checks in scope.** Verify actual trusted runs and exact-head behavior; do not infer production readiness from a merged workflow definition alone.
+7. **Keep canonical state/docs current.** Update `project/state.json`, this checkpoint and semantic-extraction documentation after meaningful changes. Generated counters must remain canonical; do not hand-edit them.
 
-## Operating rules that remain mandatory
+## Mandatory operating rules
 
 - GitHub-first; no local clone/sync, Git Bash/terminal, Work, Codex or TinyFish.
-- Preserve main branch protection and all six required check contexts. Auto-merge is preferred only when every exact-head/current-base gate is freshly satisfied.
+- No changes to `main` branch protection or its six required checks. Auto-merge is preferred only after exact-head/current-base gates are freshly satisfied.
 - Never execute PR-controlled code with write credentials; do not use `pull_request_target` as an approval workaround.
-- Keep secrets out of chat. Never change permissions or security settings without the user's required owner-side action/approval.
-- No repeated PDF extraction, OCR or rendering when retained artifacts already exist. Reuse prior results and choose the least-work recovery path if an artifact is missing.
+- Never request or accept private keys/tokens in chat. Do not increase App permissions without explicit owner approval.
+- No repeated PDF extraction, OCR or rendering when retained artifacts already exist.
 - Current official cenniks and retained evidence remain the source boundary. No inferred values, duplicate rows or fabricated test imports.
-- Distinguish `action_required` (approval/policy) from failed checks. Report exact run state and SHA.
-- At every handoff, record: verified main SHA; active PR/branch/head; last completed step; exact next action; any owner action required; relevant workflow run IDs only when still live.
+- Distinguish `action_required` from failed checks; report exact live status and SHA.
+- At each handoff record verified main SHA, active PR/head, last completed step, exact next action and any required owner action.
 
 ## Resume instruction
 
-Start by refreshing PRs #1191 and #1188, their exact-head workflow runs and main SHA. Work on the first blocking item above. Do not revisit merged #1193/#1194 unless a live regression is found.
+Start by checking PR #1200 and its exact-head CI. If it is merged, move directly to trusted verification of the **original Ollama input page-text bundle**; the newly added approved-writeback digest gate protects a different artifact and does not close that gap.
 
 ---
 

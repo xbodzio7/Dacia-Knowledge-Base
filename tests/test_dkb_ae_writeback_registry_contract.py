@@ -24,6 +24,15 @@ class ApprovedWritebackRegistryContractTests(unittest.TestCase):
         self.assertIn("for _, target in IMPORTER_REGISTRY.values():", workflow)
         self.assertNotIn('"configuration_attribute_values.csv"', workflow)
         self.assertNotIn("exact six-file artifact", workflow)
+        self.assertIn("const artifactDigest = artifact.digest", workflow)
+        self.assertIn("/^sha256:[0-9a-f]{64}$/.test(artifactDigest)", workflow)
+        self.assertIn("core.setOutput(\"artifact_digest\", artifactDigest)", workflow)
+        self.assertIn("EXPECTED_ARTIFACT_DIGEST: ${{ steps.verify.outputs.artifact_digest }}", workflow)
+        self.assertIn("artifact_digest != f\"sha256:{digest.hexdigest()}\"", workflow)
+        self.assertLess(
+            workflow.index("artifact_digest != f\"sha256:{digest.hexdigest()}\""),
+            workflow.index("with zipfile.ZipFile(archive)"),
+        )
 
 
 if __name__ == "__main__":

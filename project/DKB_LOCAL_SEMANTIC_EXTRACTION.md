@@ -89,3 +89,9 @@ Example:
 ```powershell
 python tools/dkb_ollama_candidate_canonical_triage.py --candidate .\\candidates\\page-03.candidates.json --manifest .\\manifest.json --page-text .\\page-text\\page-03.txt --master-dir .\\data\\master --output .\\review\\page-03-triage.json
 ```
+
+## Protected AE output-artifact digest verification — 2026-12-21
+
+The protected approved-import write-back workflow is being hardened to compare the downloaded ZIP archive against the SHA-256 digest returned by GitHub's artifact API for the exact artifact ID associated with the successful apply run. The workflow fails closed if the API digest is absent or malformed, or if the downloaded archive hash differs; archive extraction and CSV/provenance validation happen only after this comparison.
+
+This protects the immutable **apply-result** artifact used by the protected write-back stage. It does not yet independently verify the **input page-text bundle** consumed by local Ollama. The local candidate-to-canonical triage remains review-only and explicitly reports input-bundle artifact provenance as declared-only. A separate trusted-main verification stage for the input bundle is still required before candidate output can become an approved import plan. No PDF re-extraction, master-data mutation, or import is authorized by this change.
