@@ -10,6 +10,12 @@ from pathlib import Path
 from typing import Any
 
 from dkb_ae_trusted_importers import IMPORTER_REGISTRY as TRUSTED_IMPORTERS
+from dkb_ae_artifact_provenance import (
+    ProvenanceReceiptError,
+    load_verified_source_text_receipt,
+    validate_receipt_page_hash,
+    validate_receipt_source_identity,
+)
 
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 PACKAGE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{2,119}$")
@@ -80,7 +86,12 @@ def validate_manifest(root: Path, manifest_path: Path) -> dict[str, Any]:
             "source_sha256", "evidence_receipt", "page_numbers",
             "configuration_codes", "natural_key_fields", "target_tables",
         }
-        if not isinstance(operation, dict) or set(operation) != required:
+        optional = {"candidate_origin", "artifact_provenance_receipt", "provenance_receipt_sha256"}
+        if (
+            not isinstance(operation, dict)
+            or not required.issubset(operation)
+            or set(operation) - required - optional
+        ):
             raise ManifestError(f"operation {index} has missing or unknown fields")
         op_id = operation["id"]
         if not isinstance(op_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]{1,79}", op_id) or op_id in seen_ids:
@@ -162,6 +173,66 @@ def validate_manifest(root: Path, manifest_path: Path) -> dict[str, Any]:
         }
         if not set(pages).issubset(reviewed):
             raise ManifestError(f"operation {op_id}: requested pages lack reviewed evidence")
+        candidate_origin = evidence.get("candidate_origin")
+        provenance_fields_present = any(
+            field in operation for field in (
+                "candidate_origin", "artifact_provenance_receipt", "provenance_receipt_sha256"
+            )
+        )
+        if candidate_origin is None:
+            if provenance_fields_present:
+                raise ManifestError(f"operation {op_id}: provenance fields require an Ollama candidate origin")
+        elif candidate_origin != "ollama_semantic_extraction":
+            raise ManifestError(f"operation {op_id}: unsupported candidate_origin {candidate_origin!r}")
+        else:
+            if operation.get("candidate_origin") != candidate_origin:
+                raise ManifestError(f"operation {op_id}: manifest candidate_origin differs from evidence receipt")
+            receipt_path = operation.get("artifact_provenance_receipt")
+            receipt_hash = operation.get("provenance_receipt_sha256")
+            if (
+                not isinstance(receipt_path, str)
+                or evidence.get("artifact_provenance_receipt") != receipt_path
+                or not isinstance(receipt_hash, str)
+                or evidence.get("provenance_receipt_sha256") != receipt_hash
+            ):
+                raise ManifestError(f"operation {op_id}: canonical artifact provenance receipt reference is missing or inconsistent")
+            for field in ("source_path", "document_date", "market", "page_count", "origin_artifact_id", "origin_artifact_sha256"):
+                if field not in evidence:
+                    raise ManifestError(f"operation {op_id}: Ollama evidence receipt is missing {field}")
+            try:
+                artifact_receipt = load_verified_source_text_receipt(root, receipt_path)
+                validate_receipt_source_identity(
+                    artifact_receipt,
+                    source_code=operation["source_code"],
+                    source_sha256=source_hash,
+                    source_path=operation["source_path"],
+                    document_date=evidence["document_date"],
+                    market=evidence["market"],
+                    page_count=evidence["page_count"],
+                    origin_artifact_id=evidence["origin_artifact_id"],
+                    artifact_sha256=evidence["origin_artifact_sha256"],
+                    receipt_sha256=receipt_hash,
+                )
+                for page_number in pages:
+                    page_matches = [
+                        record for record in page_records
+                        if isinstance(record, dict)
+                        and record.get("page") == page_number
+                        and record.get("disposition") == "reviewed"
+                    ]
+                    if len(page_matches) != 1:
+                        raise ProvenanceReceiptError(
+                            f"reviewed Ollama evidence must contain exactly one record for page {page_number}"
+                        )
+                    page_record = page_matches[0]
+                    validate_receipt_page_hash(
+                        artifact_receipt,
+                        page_number=page_number,
+                        page_text_sha256=page_record.get("page_text_sha256", ""),
+                        page_text_size_bytes=page_record.get("page_text_size_bytes", -1),
+                    )
+            except ProvenanceReceiptError as exc:
+                raise ManifestError(f"operation {op_id}: {exc}") from exc
         for field in ("configuration_codes", "natural_key_fields"):
             values = operation[field]
             if not isinstance(values, list) or not values or any(not isinstance(value, str) or not value.strip() for value in values) or len(set(values)) != len(values):
