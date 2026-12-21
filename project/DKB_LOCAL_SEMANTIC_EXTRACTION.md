@@ -82,12 +82,12 @@ Added `tools/dkb_ollama_candidate_canonical_triage.py` as the first deterministi
 - Detects already-present values and source-scoped value conflicts.
 - Emits a review-only JSON report. Every newly mapped candidate remains `mapped_needs_human_review`; importable count is always zero. It does not create import specs or mutate master data.
 
-Important boundary: artifact ID/digest are carried as declared metadata, but the local tool does not independently retrieve or hash the GitHub artifact archive. The report states this explicitly. Therefore this stage is not authorization for import. A subsequent trusted-artifact verification and human-approved evidence decision are still required before generating the existing importer specification.
+Important boundary: without a canonical verified receipt, artifact ID/digest remain declared metadata and the report says `declared_only_not_independently_verified`. With `--provenance-receipt`, the tool validates the committed receipt and exact selected page-text hash, then reports `github_api_archive_digest_and_page_text_verified`. Both modes remain review-only and non-importable; human evidence review and the existing AE importer gates are still required.
 
-Example:
+Example with the verified Striker receipt:
 
 ```powershell
-python tools/dkb_ollama_candidate_canonical_triage.py --candidate .\\candidates\\page-03.candidates.json --manifest .\\manifest.json --page-text .\\page-text\\page-03.txt --master-dir .\\data\\master --output .\\review\\page-03-triage.json
+python tools/dkb_ollama_candidate_canonical_triage.py --candidate .\\candidates\\page-03.candidates.json --manifest .\\manifest.json --page-text .\\page-text\\page-03.txt --master-dir .\\data\\master --provenance-receipt .\\data\\source_intake\\verified_input_bundle_receipts\\striker_my26_20261102_artifact_14963738199.json --output .\\review\\page-03-triage.json
 ```
 
 ## Protected AE output-artifact digest verification — 2026-12-21
@@ -104,4 +104,8 @@ The first verification target is the already retained Striker MY26 source-text a
 
 The verifier checks that the origin run completed successfully on this repository's `main`, the artifact belongs to that exact run, its immutable GitHub API digest is well-formed, and its downloaded ZIP SHA-256 matches **before extraction**. It then rejects unsafe/duplicate archive paths and symlinks, checks the embedded capture manifest and source identity, confirms all eight retained page-text files, and hashes each page. It has only `actions: read` and `contents: read`; it cannot write to the repository or master data.
 
-The output is a machine-readable `dkb_verified_source_text_artifact_receipt` uploaded as a workflow artifact and printed in the job log. This first workflow proves the original artifact archive and its retained page-text members. It does not yet make the local Ollama triage importable: the receipt must next be committed through a reviewed PR as a durable canonical record, and the local triage/preflight must validate its page hashes against the local bundle before any candidate can advance. No PDF extraction/rendering, import or master-data mutation is performed.
+The first trusted-main verification completed successfully in run `50794316769` on main SHA `35355522a05b9d00aa4317eb2101c553d6db078a`. The downloaded ZIP matched the GitHub API digest before extraction; the exact run/artifact linkage, capture manifest, source identity, safe archive paths and all eight page-text file hashes passed. The generated receipt SHA-256 is `da4a63f7c6a7d309bb78fc828825df508c3132d401bc065e9434a473d639cdc6`.
+
+This change commits that exact receipt at `data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json` and extends `tools/dkb_ollama_candidate_canonical_triage.py` with optional `--provenance-receipt`. When supplied from the canonical repository receipt directory, triage verifies the receipt's own canonical SHA-256, repository/source/artifact identity, GitHub archive digest, selected page-text hash and byte size. Without the receipt, provenance remains `declared_only_not_independently_verified`; with a valid receipt it is marked verified. Either way the output remains review-only, `importable_count=0`, and no importer spec or master write is possible.
+
+Page 7's retained text file is one byte (newline only); its diagram remains visual evidence and is not converted into invented text. The existing rendered page is reused. No PDF extraction/rendering, import or master-data mutation is performed.
