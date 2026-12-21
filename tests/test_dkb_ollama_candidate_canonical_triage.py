@@ -58,6 +58,7 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
             "document_date": "2026-12-08",
             "market": "PL",
             "page_count": 8,
+            "pages": [f"page-{number:02d}.txt" for number in range(1, 9)],
             "origin_artifact_id": "123456",
             "artifact_sha256": "b" * 64,
             "extraction_reused": True,
@@ -68,6 +69,12 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
             "source": {"source_code": "src_current", "source_sha256": "a" * 64, "page": 3},
             "input_text_sha256": hashlib.sha256(page_text.encode()).hexdigest(),
             "candidate_count": 1,
+            "safety": {
+                "candidate_only": True,
+                "source_quotes_verified_exactly": True,
+                "values_verified_within_quotes": True,
+                "master_data_mutated": False,
+            },
             "candidates": [{
                 "candidate_id": "ollama_test",
                 "field_label": "Power",
