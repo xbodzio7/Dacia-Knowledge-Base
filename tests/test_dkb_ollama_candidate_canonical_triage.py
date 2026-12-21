@@ -104,6 +104,62 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
             report["input_bundle"]["artifact_provenance"],
             "declared_only_not_independently_verified",
         )
+        receipt = {
+            "schema_version": 1,
+            "kind": "dkb_verified_source_text_artifact_receipt",
+            "repository": "xbodzio7/Dacia-Knowledge-Base",
+            "origin_workflow_run_id": 123,
+            "origin_workflow_run_sha": "c" * 40,
+            "origin_artifact_id": 123456,
+            "origin_artifact_name": "fixture-source-text-audit",
+            "origin_artifact_digest": "sha256:" + "b" * 64,
+            "origin_archive_size_bytes": 1000,
+            "source_code": manifest["source_code"],
+            "source_sha256": manifest["source_sha256"],
+            "source_path": manifest["source_path"],
+            "document_date": manifest["document_date"],
+            "market": manifest["market"],
+            "page_count": manifest["page_count"],
+            "page_text_files": [
+                {"file": f"page-{number:02d}.txt", "size_bytes": 1, "sha256": "d" * 64}
+                for number in range(1, manifest["page_count"] + 1)
+            ],
+            "verified_at_utc": "2026-12-21T00:00:00+00:00",
+            "verification": {
+                "origin_run_completed_successfully": True,
+                "origin_run_on_main": True,
+                "artifact_belongs_to_exact_run": True,
+                "downloaded_zip_matches_github_api_sha256": True,
+                "zip_paths_safe_and_unique": True,
+                "capture_manifest_matches_registered_source": True,
+                "all_retained_page_text_files_present_and_hashed": True,
+            },
+        }
+        receipt["page_text_files"][2] = {
+            "file": "page-03.txt",
+            "size_bytes": len(page_text.encode("utf-8")),
+            "sha256": hashlib.sha256(page_text.encode("utf-8")).hexdigest(),
+        }
+        canonical = json.dumps(receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        receipt["receipt_sha256"] = hashlib.sha256(canonical).hexdigest()
+        verified = build_report(candidate, manifest, page_text, master, receipt)
+        self.assertEqual(
+            verified["input_bundle"]["artifact_provenance"],
+            "github_api_archive_digest_and_page_text_verified",
+        )
+        self.assertEqual(verified["input_bundle"]["provenance_receipt_sha256"], receipt["receipt_sha256"])
+        self.assertTrue(verified["safety"]["artifact_provenance_verified"])
+        self.assertEqual(verified["summary"]["importable_count"], 0)
+
+        mismatched_page_receipt = json.loads(json.dumps(receipt))
+        mismatched_page_receipt["page_text_files"][2]["sha256"] = "0" * 64
+        canonical = json.dumps(
+            {key: value for key, value in mismatched_page_receipt.items() if key != "receipt_sha256"},
+            ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+        ).encode("utf-8")
+        mismatched_page_receipt["receipt_sha256"] = hashlib.sha256(canonical).hexdigest()
+        with self.assertRaisesRegex(CandidateTriageError, "local page text hash does not match verified provenance receipt"):
+            build_report(candidate, manifest, page_text, master, mismatched_page_receipt)
 
     def test_multi_configuration_source_is_not_guessed(self):
         temporary, master, candidate, manifest, page_text = self.fixture()
