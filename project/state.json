@@ -429,7 +429,7 @@
       "scope": "hardens the approved-apply output artifact used by protected write-back; it does not yet verify local Ollama input page-text bundles",
       "master_data_mutation": false,
       "pdf_operations": 0,
-      "head_sha": "8726f681a3afd4676870f935ee0288db29cf4283"
+      "note": "Follow the branch and PR #1200 live head; this checkpoint intentionally does not pin a mutable PR head SHA."
     }
   },
   "review_policy": {
