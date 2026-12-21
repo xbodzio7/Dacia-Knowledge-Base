@@ -81,7 +81,7 @@ class OllamaBatchRunnerTests(unittest.TestCase):
         self.assertIn("path.is_absolute() or \"..\" in path.parts", workflow)
         self.assertIn("page_text_files", workflow)
         self.assertLess(workflow.index("if actual_digest != expected_digest"), workflow.index("with zipfile.ZipFile(archive)"))
-        self.assertIn("permissions:\\n  actions: read\\n  contents: read", workflow)
+        self.assertIn("permissions:\n  actions: read\n  contents: read", workflow)
 
     def test_historical_source_is_rejected(self) -> None:
         historical = json.loads(json.dumps(REGISTRY))
