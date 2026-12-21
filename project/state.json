@@ -433,7 +433,7 @@
       "pdf_operations": 0
     },
     "trusted_input_bundle_verification": {
-      "status": "origin_artifact_verified_receipt_committed_in_pending_pr",
+      "status": "verified_receipt_and_page_hash_validation_merged",
       "pull_request": 1201,
       "branch": "feat/ae-trusted-input-bundle-provenance-20261221",
       "workflow": ".github/workflows/verify-ollama-input-bundle.yml",
@@ -509,7 +509,7 @@
         }
       ],
       "triage_receipt_validation": {
-        "status": "implemented_review_only_pending_exact_head_ci",
+        "status": "merged",
         "tool": "tools/dkb_ollama_candidate_canonical_triage.py",
         "argument": "--provenance-receipt",
         "verifies": [
@@ -521,7 +521,30 @@
         "with_receipt_behavior": "github_api_archive_digest_and_page_text_verified",
         "importable_count": 0,
         "master_data_mutation": false
-      }
+      },
+      "receipt_merge_sha": "168a1c01789f33850b0ddb92f54d0ceb56568f3b"
+    },
+    "ollama_import_provenance_gate": {
+      "status": "implemented_pending_exact_head_ci",
+      "branch": "feat/ae-require-provenance-for-ollama-imports-20261221",
+      "pull_request": 1203,
+      "shared_validator": "tools/dkb_ae_artifact_provenance.py",
+      "manifest_builder": "tools/dkb_ae_import_manifest_builder.py",
+      "manifest_validator": "tools/dkb_ae_import_manifest.py",
+      "required_for_candidate_origin": "ollama_semantic_extraction",
+      "evidence_receipt_requirements": [
+        "canonical artifact provenance receipt path under data/source_intake/verified_input_bundle_receipts",
+        "exact canonical receipt SHA-256",
+        "source path, source code, source PDF SHA-256, document date, market and page count match",
+        "origin artifact ID and GitHub API archive digest match",
+        "each reviewed page-text SHA-256 and byte size match the trusted receipt"
+      ],
+      "execution_enforcement": "existing AE execute_plan and execute_approved_apply both call validate_manifest; invalid or missing Ollama provenance blocks before importer execution",
+      "non_ollama_behavior": "existing manual/non-Ollama evidence package schema remains unchanged",
+      "candidate_values_importable": false,
+      "human_review_required": true,
+      "master_data_mutation": false,
+      "pdf_operations": 0
     }
   },
   "review_policy": {
