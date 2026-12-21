@@ -135,6 +135,34 @@ def build_manifest(
         ):
             raise ManifestBuildError(f"operation {operation_id}: evidence receipt source identity/hash mismatch")
 
+        provenance_fields: dict[str, Any] = {}
+        candidate_origin = evidence.get("candidate_origin")
+        has_provenance_fields = any(
+            field in evidence
+            for field in ("artifact_provenance_receipt", "provenance_receipt_sha256")
+        )
+        if candidate_origin is None:
+            if has_provenance_fields:
+                raise ManifestBuildError(
+                    f"operation {operation_id}: provenance fields require an Ollama candidate origin"
+                )
+        elif candidate_origin == "ollama_semantic_extraction":
+            receipt_path = evidence.get("artifact_provenance_receipt")
+            receipt_sha = evidence.get("provenance_receipt_sha256")
+            if not isinstance(receipt_path, str) or not isinstance(receipt_sha, str):
+                raise ManifestBuildError(
+                    f"operation {operation_id}: Ollama evidence requires a canonical artifact provenance receipt"
+                )
+            provenance_fields = {
+                "candidate_origin": candidate_origin,
+                "artifact_provenance_receipt": receipt_path,
+                "provenance_receipt_sha256": receipt_sha,
+            }
+        else:
+            raise ManifestBuildError(
+                f"operation {operation_id}: unsupported candidate_origin {candidate_origin!r}"
+            )
+
         normalized.append({
             "id": operation_id,
             "importer_type": importer_type,
@@ -147,6 +175,7 @@ def build_manifest(
             "configuration_codes": sorted(configurations),
             "natural_key_fields": natural_keys,
             "target_tables": sorted(IMPORTER_REGISTRY[importer_type]),
+            **provenance_fields,
         })
 
     manifest = {
