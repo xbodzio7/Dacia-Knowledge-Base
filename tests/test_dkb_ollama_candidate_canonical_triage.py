@@ -150,6 +150,9 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
         self.assertEqual(verified["input_bundle"]["provenance_receipt_sha256"], receipt["receipt_sha256"])
         self.assertTrue(verified["safety"]["artifact_provenance_verified"])
         self.assertEqual(verified["summary"]["importable_count"], 0)
+        triage_source = (Path(__file__).resolve().parents[1] / "tools/dkb_ollama_candidate_canonical_triage.py").read_text(encoding="utf-8")
+        self.assertIn("verified_input_bundle_receipts", triage_source)
+        self.assertIn("provenance receipt must be read from the canonical repository receipt directory", triage_source)
 
         mismatched_page_receipt = json.loads(json.dumps(receipt))
         mismatched_page_receipt["page_text_files"][2]["sha256"] = "0" * 64
