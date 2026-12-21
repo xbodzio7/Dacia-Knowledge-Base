@@ -6,7 +6,7 @@ $ReceiptPath = Join-Path $Root "verified-input-bundle-receipt.json"
 $InputRoot = Join-Path $Root "input\page-text"
 $OutputRoot = Join-Path $Root "candidates"
 $ExpectedSourceHash = "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35"
-$ExpectedArtifactHash = "sha256:058dd3f370ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c"
+$ExpectedArtifactHash = "sha256:058dd3f3708ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c"
 
 if (-not (Test-Path -LiteralPath $ReceiptPath -PathType Leaf)) { throw "Brak potwierdzenia pochodzenia źródła." }
 if (-not (Test-Path -LiteralPath $InputRoot -PathType Container)) { throw "Brak przygotowanego katalogu tekstów stron." }
