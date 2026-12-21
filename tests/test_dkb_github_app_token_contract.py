@@ -72,6 +72,22 @@ class DkbGitHubAppTokenContractTests(unittest.TestCase):
                     self.assertIn('GH_TOKEN: ${{ github.token }}', workflow)
                     self.assertIn('GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}', workflow)
 
+        coverage = (ROOT / ".github/workflows/verified-pdf-candidate-coverage-refresh.yml").read_text(encoding="utf-8")
+        self.assertIn("./.github/actions/dkb-automation-token", coverage)
+        self.assertIn("permission-contents: write", coverage)
+        self.assertIn("persist-credentials: false", coverage)
+        self.assertIn("DKB_WRITE_TOKEN: ${{ steps.dkb-app-token.outputs.token || github.token }}", coverage)
+        self.assertIn('git -c http.extraheader="AUTHORIZATION: basic ${AUTH_HEADER}" push', coverage)
+        self.assertLess(coverage.index("Regenerate current evidence reconciliation"), coverage.index("DKB_WRITE_TOKEN:"))
+        self.assertNotIn("token: ${{ steps.dkb-app-token.outputs.token", coverage.split("Regenerate current evidence reconciliation", 1)[0])
+
+        ae = (ROOT / ".github/workflows/dkb-autonomous-engine.yml").read_text(encoding="utf-8")
+        merge = ae.split("- name: Merge only exact-head PRs with all six required checks passed", 1)[0]
+        self.assertIn("permission-pull-requests: write", merge)
+        self.assertIn("./.github/actions/dkb-automation-token", merge)
+        self.assertIn("github-token: ${{ steps.dkb-merge-token.outputs.token || github.token }}", ae)
+        self.assertLess(ae.index("Create merge-only DKB GitHub App token"), ae.index("Merge only exact-head PRs with all six required checks passed"))
+
 
 if __name__ == "__main__":
     unittest.main()
