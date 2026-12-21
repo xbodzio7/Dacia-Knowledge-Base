@@ -72,6 +72,13 @@ class DkbGitHubAppTokenContractTests(unittest.TestCase):
                     self.assertIn('GH_TOKEN: ${{ github.token }}', workflow)
                     self.assertIn('GH_TOKEN: ${{ steps.dkb-auth.outputs.token || github.token }}', workflow)
 
+        ae = (ROOT / ".github/workflows/dkb-autonomous-engine.yml").read_text(encoding="utf-8")
+        merge = ae.split("- name: Merge only exact-head PRs with all six required checks passed", 1)[0]
+        self.assertIn("permission-pull-requests: write", merge)
+        self.assertIn("./.github/actions/dkb-automation-token", merge)
+        self.assertIn("github-token: ${{ steps.dkb-merge-token.outputs.token || github.token }}", ae)
+        self.assertLess(ae.index("Create merge-only DKB GitHub App token"), ae.index("Merge only exact-head PRs with all six required checks passed"))
+
 
 if __name__ == "__main__":
     unittest.main()

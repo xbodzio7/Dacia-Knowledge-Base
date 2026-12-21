@@ -356,7 +356,8 @@
         ".github/workflows/baseline-repair.yml",
         ".github/workflows/dkb-ae-approved-import-writeback.yml",
         ".github/workflows/dkb-ae-auto-writeback-dispatch.yml",
-        ".github/workflows/verified-stepway-artifact-writeback.yml"
+        ".github/workflows/verified-stepway-artifact-writeback.yml",
+        ".github/workflows/dkb-autonomous-engine.yml"
       ],
       "fallback": "GITHUB_TOKEN remains active until both App secrets exist; workflows emit a warning and may still require approval for pull_request events.",
       "safeguards": [
@@ -365,7 +366,9 @@
         "no private key or token is committed or printed",
         "no branch-protection or required-check changes",
         "read-only steps retain GITHUB_TOKEN where possible",
-        "Stepway PR checkout does not persist the App token; token is step-scoped to trusted push/dispatch commands and is not exposed to PR-branch importer code"
+        "Stepway PR checkout does not persist the App token; token is step-scoped to trusted push/dispatch commands and is not exposed to PR-branch importer code",
+        "AE merge supervisor uses a separate App token only for the final merge API call after exact current-base and all-six-check validation; PR/check reads and dispatches retain GITHUB_TOKEN.",
+        "Verified PDF Candidate Coverage Refresh remains on GITHUB_TOKEN because its push-triggered workflow definition and reconciliation code come from the pushed branch; App credentials require a separate trusted-main publisher with exact run/artifact/branch verification."
       ],
       "token_scopes_by_workflow": {
         ".github/workflows/baseline-repair.yml": [
@@ -384,6 +387,9 @@
           "contents:write",
           "pull-requests:read",
           "actions:write"
+        ],
+        ".github/workflows/dkb-autonomous-engine.yml": [
+          "pull-requests:write (final exact-head guarded merge API call only)"
         ]
       }
     }

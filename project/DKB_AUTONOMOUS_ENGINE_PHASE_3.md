@@ -291,3 +291,12 @@ The previous replacement PR was stale after event-driven baseline recovery merge
 - Added regression coverage in `tests/test_dkb_github_app_token_contract.py` for the pinned token action, repository scope, least-privilege permission set, explicit fallback, and integration into all four write paths.
 - Status: implementation is on a review branch; required CI has not yet run. The owner has not yet created/configured the App secrets, so runtime continues to use the warned fallback until setup is complete. End-to-end proof that PR-triggered workflows no longer require approval is still pending.
 - No branch protection, required-check list, master data, source PDFs or historical evidence were changed.
+
+
+## GitHub App event-propagation hardening — 2026-12-21
+
+Two remaining trusted write paths now use the shared repository-scoped token helper rather than creating a second token implementation:
+
+- `.github/workflows/dkb-autonomous-engine.yml` requests only `Pull requests: write` for the final exact-head merge API call. PR discovery, current-base comparison, required-check reads and workflow dispatches continue to use `GITHUB_TOKEN`.
+
+The AE merge token is intended to let GitHub recognize the final merge as App-authored, allowing downstream events to run instead of being suppressed as they can be for `GITHUB_TOKEN` writes. Coverage Refresh is deliberately excluded: its push-triggered workflow definition and reconciliation code come from the pushed branch, so even a step-scoped App token would be unsafe. It remains on `GITHUB_TOKEN` until a separate trusted-main publisher validates the exact source run, artifact and branch before writing. This remains pending exact-head required CI and a production observation after the owner configures the App. It does not bypass approval policies for untrusted PRs, alter branch protection, or relax any required check.
