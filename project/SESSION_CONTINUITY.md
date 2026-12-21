@@ -2869,3 +2869,12 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - AE run #50780774197 was skipped by design because it was triggered by a successful Repository Baselines workflow_run; the AE workflow only executes its workflow_run path when the source concludes failure. Do not treat this as App failure.
 - Still outstanding: one controlled downstream write/dispatch test to prove the App-generated event starts without approval-required status. Do not weaken trust boundaries or claim all manual approvals are removed; GitHub App does not bypass untrusted-run approval policies.
 - Next engineering priority remains the safe semantic-extraction-to-canonical-import bridge. Current six-family cennik audit already has 51/51 pages with retained evidence and 75/75 exact price matches; do not re-extract/re-render or duplicate prices. Preserve named semantic deferrals and use the existing Ollama candidate outputs/importer contracts.
+
+
+## 2026-12-21 — Ollama candidate canonical triage bridge (review-only)
+
+- Current main was re-read at `1092a898f498946e87ea00aa51ec9b0bc7fe2782`; PR #1194 was verified merged, adding the bounded local batch runner.
+- Created branch `feat/ollama-candidate-canonical-triage-20261221`.
+- Added `tools/dkb_ollama_candidate_canonical_triage.py` and focused tests. The tool revalidates exact page text hash/quotes, checks the registered source identity, performs only exact attribute-name/code matching, refuses to guess configuration applicability for multi-configuration sources, detects existing/conflicting values, and emits review-only results.
+- Artifact ID/digest are recorded but explicitly not independently verified by this local stage. It never creates import specs, never marks candidates importable and never writes master data.
+- Next: run focused tests and all six exact-head required checks; inspect failures and merge only under existing main protection. Then implement the separate trusted-artifact/provenance and approved evidence-to-import-spec handoff. No PDF re-extraction/rendering or master-data changes.

@@ -1,0 +1,144 @@
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.dkb_ollama_candidate_canonical_triage import (
+    CandidateTriageError,
+    build_report,
+)
+
+
+class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
+    def fixture(self):
+        temporary = tempfile.TemporaryDirectory()
+        root = Path(temporary.name)
+        master = root / "master"
+        master.mkdir()
+        schemas = {
+            "sources.csv": (
+                ["id", "code", "file_path", "sha256", "document_date", "market"],
+                [{"id": "1", "code": "src_current", "file_path": "PDF/Cenniki/current.pdf",
+                  "sha256": "a" * 64, "document_date": "2026-12-08", "market": "PL"}],
+            ),
+            "attributes.csv": (
+                ["id", "code", "name", "category", "data_type", "unit", "status"],
+                [{"id": "1", "code": "engine_power", "name": "Power", "category": "Engine",
+                  "data_type": "integer", "unit": "kW", "status": "active"}],
+            ),
+            "configurations.csv": (
+                ["id", "code", "status"],
+                [{"id": "1", "code": "jogger_ecog120_manual", "status": "active"}],
+            ),
+            "source_configurations.csv": (
+                ["id", "source_code", "configuration_code", "relationship"],
+                [{"id": "1", "source_code": "src_current",
+                  "configuration_code": "jogger_ecog120_manual", "relationship": "documents"}],
+            ),
+            "configuration_attribute_values.csv": (
+                ["id", "configuration_code", "attribute_code", "source_code", "value"],
+                [],
+            ),
+        }
+        for name, (fields, rows) in schemas.items():
+            with (master / name).open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(rows)
+        page_text = "Moc maksymalna: 120 kW."
+        manifest = {
+            "kind": "dkb_existing_page_text_input_bundle",
+            "source_code": "src_current",
+            "source_sha256": "a" * 64,
+            "source_path": "PDF/Cenniki/current.pdf",
+            "document_date": "2026-12-08",
+            "market": "PL",
+            "page_count": 8,
+            "pages": [f"page-{number:02d}.txt" for number in range(1, 9)],
+            "origin_artifact_id": "123456",
+            "artifact_sha256": "b" * 64,
+            "extraction_reused": True,
+            "pdf_reextracted": False,
+        }
+        candidate = {
+            "kind": "dkb_ollama_semantic_candidates",
+            "source": {"source_code": "src_current", "source_sha256": "a" * 64, "page": 3},
+            "input_text_sha256": hashlib.sha256(page_text.encode()).hexdigest(),
+            "candidate_count": 1,
+            "safety": {
+                "candidate_only": True,
+                "source_quotes_verified_exactly": True,
+                "values_verified_within_quotes": True,
+                "master_data_mutated": False,
+            },
+            "candidates": [{
+                "candidate_id": "ollama_test",
+                "field_label": "Power",
+                "value": "120",
+                "source_quote": "Moc maksymalna: 120 kW.",
+                "candidate_kind": "technical_specification",
+            }],
+            "input_bundle": {
+                "origin_artifact_id": "123456",
+                "artifact_sha256": "b" * 64,
+                "extraction_reused": True,
+                "pdf_reextracted": False,
+            },
+        }
+        return temporary, master, candidate, manifest, page_text
+
+    def test_exact_mapping_is_review_only_and_never_importable(self):
+        temporary, master, candidate, manifest, page_text = self.fixture()
+        self.addCleanup(temporary.cleanup)
+        report = build_report(candidate, manifest, page_text, master)
+        self.assertEqual(report["decisions"][0]["status"], "mapped_needs_human_review")
+        self.assertEqual(report["decisions"][0]["attribute_code"], "engine_power")
+        self.assertEqual(report["summary"]["importable_count"], 0)
+        self.assertFalse(report["safety"]["import_plan_created"])
+        self.assertFalse(report["safety"]["master_data_mutated"])
+        self.assertEqual(
+            report["input_bundle"]["artifact_provenance"],
+            "declared_only_not_independently_verified",
+        )
+
+    def test_multi_configuration_source_is_not_guessed(self):
+        temporary, master, candidate, manifest, page_text = self.fixture()
+        self.addCleanup(temporary.cleanup)
+        path = master / "source_configurations.csv"
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write("2,src_current,jogger_ecog120_automatic,documents\n")
+        with (master / "configurations.csv").open("a", encoding="utf-8") as handle:
+            handle.write("2,jogger_ecog120_automatic,active\n")
+        report = build_report(candidate, manifest, page_text, master)
+        self.assertEqual(report["decisions"][0]["status"], "needs_configuration_review")
+        self.assertEqual(report["summary"]["importable_count"], 0)
+
+    def test_existing_master_value_is_detected(self):
+        temporary, master, candidate, manifest, page_text = self.fixture()
+        self.addCleanup(temporary.cleanup)
+        with (master / "configuration_attribute_values.csv").open("a", encoding="utf-8") as handle:
+            handle.write("9,jogger_ecog120_manual,engine_power,src_current,120\n")
+        report = build_report(candidate, manifest, page_text, master)
+        self.assertEqual(report["decisions"][0]["status"], "already_present")
+
+    def test_quote_and_page_text_hash_are_revalidated(self):
+        temporary, master, candidate, manifest, page_text = self.fixture()
+        self.addCleanup(temporary.cleanup)
+        candidate["candidates"][0]["source_quote"] = "quote absent from retained text"
+        with self.assertRaisesRegex(CandidateTriageError, "quote is not in retained page text"):
+            build_report(candidate, manifest, page_text, master)
+
+    def test_source_registry_mismatch_blocks_triage(self):
+        temporary, master, candidate, manifest, page_text = self.fixture()
+        self.addCleanup(temporary.cleanup)
+        manifest["source_path"] = "PDF/Cenniki/other.pdf"
+        with self.assertRaisesRegex(CandidateTriageError, "does not match registered master source"):
+            build_report(candidate, manifest, page_text, master)
+
+
+if __name__ == "__main__":
+    unittest.main()
