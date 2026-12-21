@@ -291,3 +291,13 @@ The previous replacement PR was stale after event-driven baseline recovery merge
 - Added regression coverage in `tests/test_dkb_github_app_token_contract.py` for the pinned token action, repository scope, least-privilege permission set, explicit fallback, and integration into all four write paths.
 - Status: implementation is on a review branch; required CI has not yet run. The owner has not yet created/configured the App secrets, so runtime continues to use the warned fallback until setup is complete. End-to-end proof that PR-triggered workflows no longer require approval is still pending.
 - No branch protection, required-check list, master data, source PDFs or historical evidence were changed.
+
+
+## GitHub App event-propagation hardening — 2026-12-21
+
+Two remaining trusted write paths now use the shared repository-scoped token helper rather than creating a second token implementation:
+
+- `.github/workflows/verified-pdf-candidate-coverage-refresh.yml` requests only `Contents: write`. Its checkout uses `persist-credentials: false`; the checked-out branch's reconciliation code runs without the App credential. The short-lived token is supplied only to the final inline commit/push step through a one-command Git HTTP header.
+- `.github/workflows/dkb-autonomous-engine.yml` requests only `Pull requests: write` for the final exact-head merge API call. PR discovery, current-base comparison, required-check reads and workflow dispatches continue to use `GITHUB_TOKEN`.
+
+The intent is to let GitHub recognize these writes as App-authored events, avoiding the workflow suppression associated with writes made using `GITHUB_TOKEN`. This remains pending exact-head required CI and a production observation after the owner configures the App. It does not bypass approval policies for untrusted PRs, alter branch protection, relax any required check, or expose the App token to branch-controlled analysis code.
