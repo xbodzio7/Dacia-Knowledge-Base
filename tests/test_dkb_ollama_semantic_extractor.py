@@ -128,12 +128,15 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
         class StubClient:
             model = "qwen2.5:7b-instruct"
 
+            def __init__(self, payload):
+                self.payload = payload
+
             def generate(self, _prompt: str) -> str:
                 return json.dumps(self.payload)
 
         result = extract_candidates(
             SOURCE, source_code="src_test", source_sha256=SOURCE_SHA,
-            page=9, client=StubClient(),
+            page=9, client=StubClient(self.payload),
         )
         self.assertEqual(result["source"]["source_code"], "src_test")
         self.assertEqual(result["source"]["source_sha256"], SOURCE_SHA)
