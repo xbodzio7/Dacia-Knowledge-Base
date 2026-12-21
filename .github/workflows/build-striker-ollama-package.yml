@@ -1,0 +1,122 @@
+name: Build Striker local Ollama package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-striker-ollama-package.yml"
+      - "tools/dkb_ollama_batch_runner.py"
+      - "tools/dkb_ollama_semantic_extractor.py"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: build-striker-ollama-package
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout the exact main revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+
+      - name: Download original retained source-text artifact
+        uses: actions/download-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+        with:
+          repository: ${{ github.repository }}
+          run-id: 45487054378
+          artifact-ids: 14963738199
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/origin
+
+      - name: Download independently verified provenance receipt
+        uses: actions/download-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+        with:
+          repository: ${{ github.repository }}
+          run-id: 50794316769
+          artifact-ids: 17434768344
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/receipt
+
+      - name: Verify source archive and assemble ready-to-run package
+        shell: bash
+        env:
+          ORIGIN_DIR: ${{ runner.temp }}/origin
+          RECEIPT_DIR: ${{ runner.temp }}/receipt
+          PACKAGE_DIR: ${{ runner.temp }}/package
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, pathlib, shutil, zipfile
+          origin = pathlib.Path(os.environ["ORIGIN_DIR"])
+          receipt_dir = pathlib.Path(os.environ["RECEIPT_DIR"])
+          package = pathlib.Path(os.environ["PACKAGE_DIR"])
+          archives = list(origin.rglob("*.zip"))
+          receipts = list(receipt_dir.rglob("*.json"))
+          if len(archives) != 1 or len(receipts) != 1:
+              raise SystemExit("Expected exactly one original source archive and one provenance receipt.")
+          archive, receipt_path = archives[0], receipts[0]
+          receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+          expected = "sha256:058dd3f370ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c"
+          digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+          if "sha256:" + digest != expected or receipt.get("origin_artifact_digest") != expected:
+              raise SystemExit("Source ZIP digest does not match the independently verified GitHub artifact.")
+          if receipt.get("origin_artifact_id") != 14963738199 or receipt.get("source_code") != "src_pl_striker_price_my26_20261102":
+              raise SystemExit("Provenance receipt identifies a different source artifact.")
+          if len(receipt.get("page_text_files", [])) != 8:
+              raise SystemExit("Provenance receipt does not contain exactly eight physical pages.")
+          package.mkdir(parents=True, exist_ok=True)
+          shutil.copy2(archive, package / "striker-source-artifact.zip")
+          shutil.copy2(receipt_path, package / "verified-input-bundle-receipt.json")
+          tools = package / "tools"
+          tools.mkdir()
+          shutil.copy2("tools/dkb_ollama_batch_runner.py", tools / "dkb_ollama_batch_runner.py")
+          shutil.copy2("tools/dkb_ollama_semantic_extractor.py", tools / "dkb_ollama_semantic_extractor.py")
+          (package / "input").mkdir()
+          manifest = {
+              "kind": "dkb_existing_page_text_input_bundle",
+              "source_code": receipt["source_code"],
+              "source_sha256": receipt["source_sha256"],
+              "source_path": receipt["source_path"],
+              "document_date": receipt["document_date"],
+              "market": receipt["market"],
+              "page_count": receipt["page_count"],
+              "pages": [item["file"] for item in receipt["page_text_files"]],
+              "extraction_reused": True,
+              "pdf_reextracted": False,
+              "origin_artifact_id": receipt["origin_artifact_id"],
+              "artifact_sha256": digest
+          }
+          (package / "input" / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          shutil.copy2("tools/dkb_ollama_batch_runner.py", package / "tools" / "dkb_ollama_batch_runner.py")
+          shutil.copy2("tools/dkb_ollama_semantic_extractor.py", package / "tools" / "dkb_ollama_semantic_extractor.py")
+          print("Package assembled; source archive digest and receipt identity verified.")
+          PY
+          cp run-striker-ollama.ps1 "${PACKAGE_DIR}/run-striker-ollama.ps1"
+          cat > "${PACKAGE_DIR}/README.txt" <<'EOF'
+          DKB — Striker MY26 / local Ollama candidate extraction
+
+          Requirements: Windows PowerShell 5.1 or newer, Python 3.10+, Ollama running locally,
+          and model qwen2.5:7b-instruct already installed.
+
+          One command from this extracted folder:
+            powershell -ExecutionPolicy Bypass -File .\run-striker-ollama.ps1
+
+          The script reuses the retained page text from the verified original artifact.
+          It does NOT re-extract or render the PDF, does NOT send text to a remote model,
+          and does NOT modify DKB master data. Outputs are review-only candidate JSON files
+          in .\candidates. AE must independently validate and map them before any import.
+          EOF
+
+      - name: Upload ready-to-run package
+        uses: actions/upload-artifact@0b7f8abb1508181956e8e162db84b466c27e18ce # v4
+        with:
+          name: DKB_Striker_Ollama_Ready_Package
+          path: ${{ runner.temp }}/package/
+          if-no-files-found: error
+          retention-days: 7
