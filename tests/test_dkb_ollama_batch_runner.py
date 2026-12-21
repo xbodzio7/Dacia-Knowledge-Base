@@ -72,6 +72,16 @@ class OllamaBatchRunnerTests(unittest.TestCase):
         invalid = dict(MANIFEST, source_sha256="0" * 64)
         with self.assertRaisesRegex(BatchError, "does not match canonical registry"):
             validate_manifest(invalid, REGISTRY)
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/verify-ollama-input-bundle.yml").read_text(encoding="utf-8")
+        self.assertIn("github.rest.actions.getWorkflowRun", workflow)
+        self.assertIn("github.rest.actions.getArtifact", workflow)
+        self.assertIn("artifact.workflow_run?.id !== runId", workflow)
+        self.assertIn("artifact.digest", workflow)
+        self.assertIn("Downloaded ZIP digest mismatch", workflow)
+        self.assertIn("path.is_absolute() or \"..\" in path.parts", workflow)
+        self.assertIn("page_text_files", workflow)
+        self.assertLess(workflow.index("if actual_digest != expected_digest"), workflow.index("with zipfile.ZipFile(archive)"))
+        self.assertIn("permissions:\n  actions: read\n  contents: read", workflow)
 
     def test_historical_source_is_rejected(self) -> None:
         historical = json.loads(json.dumps(REGISTRY))
