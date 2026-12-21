@@ -24,11 +24,19 @@ jobs:
   refresh:
     runs-on: ubuntu-24.04
     steps:
+      - name: Create repository-scoped DKB automation token
+        id: dkb-app-token
+        uses: ./.github/actions/dkb-automation-token
+        with:
+          app-id: ${{ secrets.DKB_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.DKB_AUTOMATION_APP_PRIVATE_KEY }}
+          permission-contents: write
+
       - name: Check out the exact pushed commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.ref_name }}
-          persist-credentials: true
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -42,6 +50,8 @@ jobs:
         run: python tools/dkb.py project-state --apply
 
       - name: Commit refreshed report and state artifacts to the same branch
+        env:
+          DKB_WRITE_TOKEN: ${{ steps.dkb-app-token.outputs.token || github.token }}
         run: |
           set -euo pipefail
           if git diff --quiet -- data/reporting/verified_pdf_candidate_coverage_reconciliation.json data/reporting/verified_pdf_candidate_coverage_reconciliation.md project/STATE_SUMMARY.md; then
@@ -52,4 +62,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/reporting/verified_pdf_candidate_coverage_reconciliation.json data/reporting/verified_pdf_candidate_coverage_reconciliation.md project/STATE_SUMMARY.md
           git commit -m "docs: refresh verified PDF candidate coverage"
-          git push
+          AUTH_HEADER="$(printf 'x-access-token:%s' "$DKB_WRITE_TOKEN" | base64 -w0)"
+          git -c http.extraheader="AUTHORIZATION: basic ${AUTH_HEADER}" push
