@@ -76,14 +76,18 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
         self.assertTrue(all(item["review_status"] == "requires_semantic_review"
                             for item in result["candidates"]))
 
-    def test_quote_not_present_in_source_is_rejected(self) -> None:
-        invalid = json.loads(json.dumps(self.payload))
-        invalid["candidates"][0]["source_quote"] = "Silnik: Eco-G 130."
-        with self.assertRaisesRegex(SemanticExtractionError, "exact source-text substring"):
-            validate_model_payload(
-                invalid, source_text=SOURCE, source_code="src_test",
-                source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
-            )
+    def test_model_generated_quote_is_ignored_and_rebuilt_from_source(self) -> None:
+        invalid_quote = json.loads(json.dumps(self.payload))
+        invalid_quote["candidates"][0]["source_quote"] = "Silnik: Eco-G 130."
+        result = validate_model_payload(
+            invalid_quote, source_text=SOURCE, source_code="src_test",
+            source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
+        )
+        self.assertEqual(
+            result["candidates"][0]["source_quote"],
+            "Dacia Jogger. Silnik: Eco-G 120. Moc: 120 KM. Cena: 89 900 zł.",
+        )
+        self.assertTrue(result["safety"]["source_quotes_verified_exactly"])
 
     def test_value_not_present_in_quote_is_rejected(self) -> None:
         invalid = json.loads(json.dumps(self.payload))
@@ -146,7 +150,7 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
 
     def test_extract_candidates_retries_once_when_quote_is_not_exact(self) -> None:
         invalid = json.loads(json.dumps(self.payload))
-        invalid["candidates"][0]["source_quote"] = "Silnik: Eco-G 130."
+        invalid["candidates"][0]["value"] = "Eco-G 130"
         responses = [json.dumps(invalid), json.dumps(self.payload)]
 
         class RepairClient:
@@ -167,6 +171,7 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
         self.assertEqual(result["candidate_count"], 2)
         self.assertEqual(len(client.prompts), 2)
         self.assertIn("VALIDATION REPAIR REQUIRED", client.prompts[1])
+        self.assertIn("candidate value", client.prompts[1])
         self.assertIn(SOURCE, client.prompts[1])
 
 
