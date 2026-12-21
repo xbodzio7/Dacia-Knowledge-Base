@@ -26,7 +26,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
 
       - name: Download original retained source-text artifact
-        uses: actions/download-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           repository: ${{ github.repository }}
           run-id: 45487054378
@@ -35,7 +35,7 @@ jobs:
           path: ${{ runner.temp }}/origin
 
       - name: Download independently verified provenance receipt
-        uses: actions/download-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           repository: ${{ github.repository }}
           run-id: 50794316769
@@ -114,7 +114,7 @@ jobs:
           EOF
 
       - name: Upload ready-to-run package
-        uses: actions/upload-artifact@0b7f8abb1508181956e8e162db84b466c27e18ce # v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: DKB_Striker_Ollama_Ready_Package
           path: ${{ runner.temp }}/package/
