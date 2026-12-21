@@ -14,6 +14,14 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from dkb_ae_artifact_provenance import (
+    ProvenanceReceiptError,
+    load_verified_source_text_receipt,
+    validate_receipt_page_text,
+    validate_receipt_payload,
+    validate_receipt_source_identity,
+)
+
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -128,76 +136,37 @@ def validate_provenance_receipt(
     manifest: dict[str, Any],
     source_text: str,
 ) -> dict[str, Any]:
-    if receipt.get("schema_version") != 1 or receipt.get("kind") != "dkb_verified_source_text_artifact_receipt":
-        raise CandidateTriageError("unsupported verified input-artifact receipt kind")
-    if receipt.get("repository") != "xbodzio7/Dacia-Knowledge-Base":
-        raise CandidateTriageError("provenance receipt belongs to a different repository")
-    recorded_hash = receipt.get("receipt_sha256")
-    if not isinstance(recorded_hash, str) or not SHA256_RE.fullmatch(recorded_hash):
-        raise CandidateTriageError("provenance receipt SHA-256 is missing or malformed")
-    canonical_receipt = dict(receipt)
-    canonical_receipt.pop("receipt_sha256", None)
-    canonical_bytes = json.dumps(
-        canonical_receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")
-    ).encode("utf-8")
-    if hashlib.sha256(canonical_bytes).hexdigest() != recorded_hash:
-        raise CandidateTriageError("provenance receipt SHA-256 integrity check failed")
-
-    verification = receipt.get("verification")
-    required_verifications = (
-        "origin_run_completed_successfully",
-        "origin_run_on_main",
-        "artifact_belongs_to_exact_run",
-        "downloaded_zip_matches_github_api_sha256",
-        "zip_paths_safe_and_unique",
-        "capture_manifest_matches_registered_source",
-        "all_retained_page_text_files_present_and_hashed",
-    )
-    if not isinstance(verification, dict) or any(verification.get(key) is not True for key in required_verifications):
-        raise CandidateTriageError("provenance receipt is missing required successful verification attestations")
-
-    expected_fields = {
-        "source_code": manifest.get("source_code"),
-        "source_sha256": manifest.get("source_sha256"),
-        "source_path": manifest.get("source_path"),
-        "document_date": manifest.get("document_date"),
-        "market": manifest.get("market"),
-        "page_count": manifest.get("page_count"),
-    }
-    for key, expected in expected_fields.items():
-        if receipt.get(key) != expected:
-            raise CandidateTriageError(f"provenance receipt {key} does not match input bundle manifest")
-    if str(receipt.get("origin_artifact_id")) != str(manifest.get("origin_artifact_id")):
-        raise CandidateTriageError("provenance receipt artifact ID does not match input bundle manifest")
-    artifact_digest = receipt.get("origin_artifact_digest")
-    if artifact_digest != f"sha256:{manifest.get('artifact_sha256', '')}":
-        raise CandidateTriageError("provenance receipt artifact digest does not match input bundle manifest")
-    if not isinstance(receipt.get("origin_workflow_run_id"), int) or receipt["origin_workflow_run_id"] < 1:
-        raise CandidateTriageError("provenance receipt origin workflow run ID is invalid")
-    if not isinstance(receipt.get("origin_workflow_run_sha"), str) or not re.fullmatch(r"[0-9a-f]{40}", receipt["origin_workflow_run_sha"]):
-        raise CandidateTriageError("provenance receipt origin workflow run SHA is invalid")
-
-    page = candidate["source"]["page"]
-    page_name = f"page-{page:02d}.txt"
-    page_entries = receipt.get("page_text_files")
-    if not isinstance(page_entries, list) or len(page_entries) != receipt.get("page_count"):
-        raise CandidateTriageError("provenance receipt page-text inventory is incomplete")
-    matches = [entry for entry in page_entries if isinstance(entry, dict) and entry.get("file") == page_name]
-    if len(matches) != 1:
-        raise CandidateTriageError(f"provenance receipt does not uniquely record {page_name}")
-    page_entry = matches[0]
-    text_bytes = source_text.encode("utf-8")
-    text_hash = hashlib.sha256(text_bytes).hexdigest()
-    if page_entry.get("sha256") != text_hash or candidate.get("input_text_sha256") != text_hash:
-        raise CandidateTriageError("local page text hash does not match verified provenance receipt")
-    if page_entry.get("size_bytes") != len(text_bytes):
-        raise CandidateTriageError("local page text byte size does not match verified provenance receipt")
+    try:
+        validated = validate_receipt_payload(receipt)
+        validate_receipt_source_identity(
+            validated,
+            source_code=manifest.get("source_code"),
+            source_sha256=manifest.get("source_sha256"),
+            source_path=manifest.get("source_path"),
+            document_date=manifest.get("document_date"),
+            market=manifest.get("market"),
+            page_count=manifest.get("page_count"),
+            origin_artifact_id=manifest.get("origin_artifact_id"),
+            artifact_sha256=manifest.get("artifact_sha256"),
+        )
+        page_number = candidate["source"]["page"]
+        page_entry = validate_receipt_page_text(
+            validated,
+            page_number=page_number,
+            page_text=source_text.encode("utf-8"),
+        )
+        if candidate.get("input_text_sha256") != page_entry["sha256"]:
+            raise ProvenanceReceiptError(
+                "local page text hash does not match verified provenance receipt"
+            )
+    except ProvenanceReceiptError as exc:
+        raise CandidateTriageError(str(exc)) from exc
     return {
-        "receipt_sha256": recorded_hash,
-        "origin_workflow_run_id": receipt["origin_workflow_run_id"],
-        "origin_artifact_id": receipt["origin_artifact_id"],
-        "origin_artifact_digest": artifact_digest,
-        "page_text_sha256": text_hash,
+        "receipt_sha256": validated["receipt_sha256"],
+        "origin_workflow_run_id": validated["origin_workflow_run_id"],
+        "origin_artifact_id": validated["origin_artifact_id"],
+        "origin_artifact_digest": validated["origin_artifact_digest"],
+        "page_text_sha256": page_entry["sha256"],
     }
 
 
@@ -392,15 +361,9 @@ def main() -> int:
         source_text = args.page_text.read_text(encoding="utf-8")
         receipt = None
         if args.provenance_receipt:
-            receipt_path = args.provenance_receipt.resolve()
-            canonical_receipt_dir = (
-                Path(__file__).resolve().parents[1] / "data/source_intake/verified_input_bundle_receipts"
-            ).resolve()
-            if canonical_receipt_dir not in receipt_path.parents:
-                raise CandidateTriageError(
-                    "provenance receipt must be read from the canonical repository receipt directory"
-                )
-            receipt = read_json(receipt_path)
+            receipt = load_verified_source_text_receipt(
+                Path(__file__).resolve().parents[1], args.provenance_receipt
+            )
         report = build_report(candidate, manifest, source_text, args.master_dir, receipt)
         with args.output.open("x", encoding="utf-8", newline="\n") as handle:
             json.dump(report, handle, ensure_ascii=False, indent=2)
