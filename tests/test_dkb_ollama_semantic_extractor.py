@@ -89,14 +89,18 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
         )
         self.assertTrue(result["safety"]["source_quotes_verified_exactly"])
 
-    def test_value_not_present_in_quote_is_rejected(self) -> None:
+    def test_non_verbatim_value_is_omitted_but_valid_candidates_survive(self) -> None:
         invalid = json.loads(json.dumps(self.payload))
         invalid["candidates"][0]["value"] = "Eco-G 130"
-        with self.assertRaisesRegex(SemanticExtractionError, "exact source-text substring"):
-            validate_model_payload(
-                invalid, source_text=SOURCE, source_code="src_test",
-                source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
-            )
+        result = validate_model_payload(
+            invalid, source_text=SOURCE, source_code="src_test",
+            source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
+        )
+        self.assertEqual(result["candidate_count"], 1)
+        self.assertEqual(result["candidates"][0]["value"], "89 900 zł")
+        self.assertEqual(len(result["unresolved"]), 1)
+        self.assertIn("Eco-G 130", result["unresolved"][0])
+        self.assertEqual(result["safety"]["invalid_model_candidates_omitted"], 1)
 
     def test_duplicate_candidate_is_rejected(self) -> None:
         invalid = json.loads(json.dumps(self.payload))
@@ -168,11 +172,10 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
             SOURCE, source_code="src_test", source_sha256=SOURCE_SHA,
             page=1, client=client,
         )
-        self.assertEqual(result["candidate_count"], 2)
-        self.assertEqual(len(client.prompts), 2)
-        self.assertIn("VALIDATION REPAIR REQUIRED", client.prompts[1])
-        self.assertIn("candidate value", client.prompts[1])
-        self.assertIn(SOURCE, client.prompts[1])
+        self.assertEqual(result["candidate_count"], 1)
+        self.assertEqual(len(client.prompts), 1)
+        self.assertEqual(result["safety"]["invalid_model_candidates_omitted"], 1)
+        self.assertIn("Eco-G 130", result["unresolved"][0])
 
 
 
@@ -206,22 +209,32 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
         self.assertIn("do not generate or paraphrase a quotation", client.assert_prompt)
         self.assertTrue(result["safety"]["source_quotes_verified_exactly"])
 
-    def test_value_only_payload_rejects_non_source_value(self) -> None:
+    def test_non_verbatim_candidate_is_isolated_and_valid_candidates_survive(self) -> None:
         invalid = {
             "candidates": [
                 {
                     "field_label": "Silnik",
                     "value": "Eco-G 130",
                     "candidate_kind": "technical_specification",
-                }
+                },
+                {
+                    "field_label": "Cena",
+                    "value": "89 900 zł",
+                    "candidate_kind": "price",
+                },
             ],
             "unresolved": [],
         }
-        with self.assertRaisesRegex(SemanticExtractionError, "exact source-text substring"):
-            validate_model_payload(
-                invalid, source_text=SOURCE, source_code="src_test",
-                source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
-            )
+        result = validate_model_payload(
+            invalid, source_text=SOURCE, source_code="src_test",
+            source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
+        )
+        self.assertEqual(result["candidate_count"], 1)
+        self.assertEqual(result["candidates"][0]["value"], "89 900 zł")
+        self.assertEqual(len(result["unresolved"]), 1)
+        self.assertIn("Eco-G 130", result["unresolved"][0])
+        self.assertEqual(result["safety"]["invalid_model_candidates_omitted"], 1)
+        self.assertTrue(result["safety"]["source_quotes_verified_exactly"])
 
 if __name__ == "__main__":
     unittest.main()
