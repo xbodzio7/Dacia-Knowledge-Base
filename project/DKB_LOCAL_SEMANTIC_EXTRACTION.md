@@ -109,3 +109,18 @@ The first trusted-main verification completed successfully in run `50794316769` 
 This change commits that exact receipt at `data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json` and extends `tools/dkb_ollama_candidate_canonical_triage.py` with optional `--provenance-receipt`. When supplied from the canonical repository receipt directory, triage verifies the receipt's own canonical SHA-256, repository/source/artifact identity, GitHub archive digest, selected page-text hash and byte size. Without the receipt, provenance remains `declared_only_not_independently_verified`; with a valid receipt it is marked verified. Either way the output remains review-only, `importable_count=0`, and no importer spec or master write is possible.
 
 Page 7's retained text file is one byte (newline only); its diagram remains visual evidence and is not converted into invented text. The existing rendered page is reused. No PDF extraction/rendering, import or master-data mutation is performed.
+
+## AE import-manifest provenance gate for Ollama candidates — 2026-12-21
+
+The shared validator `tools/dkb_ae_artifact_provenance.py` now centralizes canonical receipt integrity, repository/path, source/artifact identity and page-text hash checks. Local candidate triage and the AE import-manifest validator use the same receipt contract.
+
+For an import package whose package-local evidence receipt declares `candidate_origin: ollama_semantic_extraction`, the manifest builder now requires:
+
+- `artifact_provenance_receipt`: repository-relative path under `data/source_intake/verified_input_bundle_receipts/`;
+- `provenance_receipt_sha256`: the exact canonical receipt hash;
+- exact `source_path`, `document_date`, `market`, `page_count`, `origin_artifact_id` and plain-hex `origin_artifact_sha256`;
+- for every reviewed page, `page_text_sha256` and `page_text_size_bytes` matching the trusted receipt.
+
+The builder copies the validated provenance reference into the generated manifest. `validate_manifest` independently rechecks it, and the existing AE executor invokes that validator in both plan and approved-apply modes. Missing, mismatched or tampered provenance therefore blocks the manifest before any importer can run. Existing non-Ollama/manual evidence packages keep their prior schema and behavior.
+
+This is a provenance gate, not an evidence-approval shortcut: candidate values still require human review, exact quote validation and the existing package/import approval. No importer spec is generated automatically from model output; no model writes to master CSVs; all candidates remain non-importable until a separately reviewed package is built.
