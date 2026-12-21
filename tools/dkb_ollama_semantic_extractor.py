@@ -88,8 +88,8 @@ def _source_excerpt(source_text: str, value: str) -> str:
     """Build an exact evidence excerpt locally; never trust a model-generated quotation."""
     start = source_text.find(value)
     _ensure(start >= 0, "candidate value is not an exact source-text substring")
-    line_start = source_text.rfind("\\n", 0, start) + 1
-    line_end = source_text.find("\\n", start)
+    line_start = source_text.rfind("\n", 0, start) + 1
+    line_end = source_text.find("\n", start)
     if line_end < 0:
         line_end = len(source_text)
     if line_end - line_start <= 2_000:
