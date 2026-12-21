@@ -419,7 +419,7 @@
     "approved_import_artifact_digest_verification": {
       "status": "in_progress",
       "branch": "fix/ae-writeback-verify-artifact-archive-digest-20261221",
-      "pull_request": null,
+      "pull_request": 1200,
       "changes": [
         "read GitHub artifact API digest for the exact approved-apply artifact",
         "require canonical sha256:<64 lowercase hex> metadata",
@@ -428,7 +428,8 @@
       ],
       "scope": "hardens the approved-apply output artifact used by protected write-back; it does not yet verify local Ollama input page-text bundles",
       "master_data_mutation": false,
-      "pdf_operations": 0
+      "pdf_operations": 0,
+      "head_sha": "8726f681a3afd4676870f935ee0288db29cf4283"
     }
   },
   "review_policy": {
