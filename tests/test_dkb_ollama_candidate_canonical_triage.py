@@ -150,9 +150,9 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
         self.assertEqual(verified["input_bundle"]["provenance_receipt_sha256"], receipt["receipt_sha256"])
         self.assertTrue(verified["safety"]["artifact_provenance_verified"])
         self.assertEqual(verified["summary"]["importable_count"], 0)
-        triage_source = (Path(__file__).resolve().parents[1] / "tools/dkb_ollama_candidate_canonical_triage.py").read_text(encoding="utf-8")
-        self.assertIn("verified_input_bundle_receipts", triage_source)
-        self.assertIn("provenance receipt must be read from the canonical repository receipt directory", triage_source)
+        provenance_source = (Path(__file__).resolve().parents[1] / "tools/dkb_ae_artifact_provenance.py").read_text(encoding="utf-8")
+        self.assertIn("verified_input_bundle_receipts", provenance_source)
+        self.assertIn("provenance receipt must be read from the canonical repository receipt directory", provenance_source)
         repository_receipt_path = (
             Path(__file__).resolve().parents[1]
             / "data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json"
@@ -174,7 +174,7 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
             ensure_ascii=False, sort_keys=True, separators=(",", ":"),
         ).encode("utf-8")
         mismatched_page_receipt["receipt_sha256"] = hashlib.sha256(canonical).hexdigest()
-        with self.assertRaisesRegex(CandidateTriageError, "local page text hash does not match verified provenance receipt"):
+        with self.assertRaisesRegex(CandidateTriageError, "page-03.txt hash does not match trusted source-artifact receipt"):
             build_report(candidate, manifest, page_text, master, mismatched_page_receipt)
 
     def test_multi_configuration_source_is_not_guessed(self):
