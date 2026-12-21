@@ -1,6 +1,6 @@
 # DKB local semantic extraction with Ollama
 
-**Status:** first local adapter implementation; candidate-only and not yet connected to a trusted AE executor.
+**Status:** local candidate adapter and bounded batch orchestrator implemented; still not connected to a trusted AE importer/write-back executor.
 
 ## Purpose
 
@@ -38,10 +38,34 @@ The default endpoint is http://127.0.0.1:11434 and the default model is qwen2.5:
 ## Current limitations
 
 - The current DKB candidate ledger stores line-level candidates, not necessarily a ready-made whole-page text file. The adapter deliberately accepts an explicit page-text file rather than inventing a conversion path or repeating extraction.
-- The caller supplies source code and source PDF SHA-256. A future AE integration must resolve these values from the canonical source registry rather than trusting arbitrary package or model output.
+- The single-page CLI accepts caller-supplied source metadata. The batch runner instead validates bundle source code, PDF SHA-256, path, date and market against the canonical current Polish MY26 cennik registry fetched from a fixed public DKB URL.
 - Exact quote validation proves textual provenance, not semantic correctness, configuration applicability, or canonical data-model mapping.
-- The adapter is not yet invoked by the GitHub-hosted AE workflow. The next increment should add a local, explicitly invoked AE command that consumes existing retained page text and emits candidate artifacts, then test the full handoff without any master-data write.
+- Neither local component is yet invoked by the GitHub-hosted AE workflow. The batch runner is a local helper, not a trusted importer or production AE execution path.
 
 ## Validation
 
 The automated tests use a mocked HTTP response. They do not require Ollama to be running and do not make network calls. Live model quality and throughput remain a separate local acceptance test.
+
+
+## Bounded local batch runner — 2026-12-21
+
+Added `tools/dkb_ollama_batch_runner.py` to orchestrate the single-page adapter over an existing page-text input bundle.
+
+- The runner fetches the canonical current-cennik registry from one fixed DKB raw-content URL; it does not accept a user-supplied registry URL.
+- It accepts only a `dkb_existing_page_text_input_bundle` marked `extraction_reused=true` and `pdf_reextracted=false`.
+- It requires the bundle's source code, source PDF SHA-256, repository path, document date and market to match exactly one current MY26 Polish source in that registry. Historical sources are rejected.
+- The page selection is mandatory and explicit (`--pages 1,3`); there is no all-pages default. Empty selected pages are skipped.
+- Existing candidate output is reused only when source identity, page number and exact input-text SHA-256 match. A conflicting output is rejected and never overwritten.
+- New results remain candidate-only. The runner does not create canonical import specs, choose configurations/attributes, invoke trusted importers, or mutate master data.
+- The runner records origin artifact metadata when supplied, but this is not a substitute for AE independently verifying the page-text artifact provenance. Quotes are proven only against the supplied text file at this stage.
+- Regression tests cover canonical-source matching, historical-source rejection, explicit page selection, empty-page skipping, idempotent reuse and conflict/no-overwrite behavior.
+
+Example (run from repository root after extracting the already-prepared input bundle):
+
+```powershell
+python tools/dkb_ollama_batch_runner.py --manifest .\manifest.json --page-text-dir .\page-text --output-dir .\candidates --pages 1,3
+```
+
+This example is intentionally limited to explicitly selected pages; it is not an instruction to process every Striker page. The current Striker reconciliation already represents most of its cennik facts, so no page should be sent to Qwen merely because it exists.
+
+**Remaining integration gap:** connect these candidate artifacts to a local AE validation command that verifies the retained page artifact identity/hash, checks existing observations and canonical importer contracts, and produces only a reviewed package-scoped import plan. The protected staging/apply/PR write-back path remains a separate gate.
