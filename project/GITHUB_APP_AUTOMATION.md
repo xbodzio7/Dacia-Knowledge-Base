@@ -38,6 +38,8 @@ Both are repository **secrets**. No installation ID is needed: `actions/create-g
 - `dkb-ae-approved-import-writeback.yml` — push the verified package branch and open its PR.
 - `dkb-ae-auto-writeback-dispatch.yml` — dispatch the independently validated protected publisher.
 - `verified-stepway-artifact-writeback.yml` — update the verified PR branch and dispatch its required checks.
+- `verified-pdf-candidate-coverage-refresh.yml` — write refreshed coverage reports to the same pushed branch. The checkout does not persist credentials; the App token is exposed only to the final trusted inline push step, never to branch-controlled analysis code.
+- `dkb-autonomous-engine.yml` — use a separate `Pull requests: write` token only for the final exact-head guarded merge API call; reads and workflow dispatches retain `GITHUB_TOKEN`.
 
 Read-only operations may continue to use `GITHUB_TOKEN`. The shared helper requests only Contents, Pull requests and Actions permissions and creates a short-lived token scoped to the one DKB repository.
 The Stepway write-back keeps the PR-branch checkout credential-free (`persist-credentials: false`); the App token is supplied only to the trusted inline push and dispatch steps, never to Python/importer code from the PR branch.
@@ -50,6 +52,8 @@ The shared helper narrows the installation-token permissions per workflow:
 | AE approved-import write-back | Contents write, Pull requests write |
 | AE automatic write-back dispatch | Actions write |
 | Verified Stepway write-back | Contents write, Pull requests read, Actions write |
+| Verified PDF Candidate Coverage Refresh | Contents write (only final push step) |
+| DKB Autonomous Engine guarded merge | Pull requests write (only final merge API call) |
 
 Blank permissions are not requested from the installation token. The App itself must be granted the union of these repository permissions so each workflow can request only its own subset.
 
@@ -58,11 +62,11 @@ Blank permissions are not requested from the installation token. The App itself 
 A repository-wide workflow inventory also found other write-capable workflows. They are intentionally outside this change because they do not create or update a pull-request branch:
 
 - `source-assimilation-jogger-audit.yml`, `source-assimilation-spring-audit.yml` and `source-assimilation-bigster-audit.yml` archive verified source binaries to dedicated data branches.
-- `verified-pdf-candidate-coverage-refresh.yml` refreshes generated reports on the already-pushed branch.
 - `publish-approved-data-product.yml` creates a verified immutable GitHub Release.
-- `dkb-autonomous-engine.yml` performs only the guarded exact-head merge after all six required checks pass; it does not create or synchronize a PR branch.
 
-These paths have separate purposes and do not produce the PR `opened`/`synchronize` events responsible for the approval-required runs. They retain their existing permissions and safety contracts. Do not broaden the App migration to them without a separate demonstrated need.
+These remaining paths have separate purposes and do not create or synchronize a PR branch. They retain their existing permissions and safety contracts. Do not broaden the App migration to them without a separate demonstrated need.
+
+For Coverage Refresh, the App credential is deliberately unavailable while the checked-out branch's Python reconciliation code runs. `actions/checkout` uses `persist-credentials: false`; only the final inline commit/push step receives the short-lived token through a one-command Git HTTP header. For the AE merge supervisor, the App token is created immediately before the final merge step and is not used for candidate discovery, PR/check reads, or dispatches. Both changes preserve the exact-head, current-base, six-required-check merge gate.
 
 ## Verification after configuration
 
