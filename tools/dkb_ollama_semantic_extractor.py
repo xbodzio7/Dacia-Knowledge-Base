@@ -153,8 +153,16 @@ def validate_model_payload(
             item[key] = value
         _ensure(item["candidate_kind"] in CANDIDATE_KINDS,
                 f"candidate {index} has an unsupported candidate_kind")
-        _ensure(item["value"] in source_text,
-                f"candidate {index}.value is not an exact source-text substring")
+        if item["value"] not in source_text:
+            # Isolate a bad model candidate instead of discarding every valid
+            # candidate from this page. The unverified value is retained only
+            # as an unresolved review note and never enters candidates.
+            unresolved.append(
+                f"Candidate {index} omitted: value is not an exact source-text "
+                f"substring; field_label={item['field_label']!r}; "
+                f"model_value={item['value']!r}"
+            )
+            continue
         # Never trust a model-generated quotation. Even if the model emits
         # source_quote for backward compatibility, ignore it and construct the
         # evidence excerpt only from the verbatim value found in source_text.
@@ -186,6 +194,7 @@ def validate_model_payload(
         "unresolved": unresolved,
         "safety": {
             "candidate_only": True,
+            "invalid_model_candidates_omitted": len(unresolved) - len(payload["unresolved"]),
             "source_quotes_verified_exactly": True,
             "values_verified_within_quotes": True,
             "canonical_mapping_performed": False,
