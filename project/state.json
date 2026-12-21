@@ -525,7 +525,7 @@
       "receipt_merge_sha": "168a1c01789f33850b0ddb92f54d0ceb56568f3b"
     },
     "ollama_import_provenance_gate": {
-      "status": "implemented_pending_exact_head_ci",
+      "status": "merged_ci_passed",
       "branch": "feat/ae-require-provenance-for-ollama-imports-20261221",
       "pull_request": 1203,
       "shared_validator": "tools/dkb_ae_artifact_provenance.py",
@@ -544,7 +544,11 @@
       "candidate_values_importable": false,
       "human_review_required": true,
       "master_data_mutation": false,
-      "pdf_operations": 0
+      "pdf_operations": 0,
+      "merge_sha": "7c491051695d6cd6c732024d1007f518826a50b2",
+      "tested_head_sha": "c02b103b469ce1a4b0586f5a25eedd4fd90d407a",
+      "required_checks": "6/6 passed on exact PR head",
+      "merged_on": "2026-12-21"
     }
   },
   "review_policy": {
