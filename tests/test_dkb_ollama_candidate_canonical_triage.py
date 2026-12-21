@@ -110,7 +110,7 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         path = master / "source_configurations.csv"
         with path.open("a", encoding="utf-8") as handle:
-            handle.write("2,src_current,jogger_ecog120_automatic,documents\\n")
+            handle.write("2,src_current,jogger_ecog120_automatic,documents\n")
         with (master / "configurations.csv").open("a", encoding="utf-8") as handle:
             handle.write("2,jogger_ecog120_automatic,active\\n")
         report = build_report(candidate, manifest, page_text, master)
@@ -121,14 +121,14 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
         temporary, master, candidate, manifest, page_text = self.fixture()
         self.addCleanup(temporary.cleanup)
         with (master / "configuration_attribute_values.csv").open("a", encoding="utf-8") as handle:
-            handle.write("9,jogger_ecog120_manual,engine_power,src_current,120\\n")
+            handle.write("9,jogger_ecog120_manual,engine_power,src_current,120\n")
         report = build_report(candidate, manifest, page_text, master)
         self.assertEqual(report["decisions"][0]["status"], "already_present")
 
     def test_quote_and_page_text_hash_are_revalidated(self):
         temporary, master, candidate, manifest, page_text = self.fixture()
         self.addCleanup(temporary.cleanup)
-        candidate["candidates"][0]["source_quote"] = "120 kW"
+        candidate["candidates"][0]["source_quote"] = "quote absent from retained text"
         with self.assertRaisesRegex(CandidateTriageError, "quote is not in retained page text"):
             build_report(candidate, manifest, page_text, master)
 
