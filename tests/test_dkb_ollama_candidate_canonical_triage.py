@@ -153,6 +153,19 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
         triage_source = (Path(__file__).resolve().parents[1] / "tools/dkb_ollama_candidate_canonical_triage.py").read_text(encoding="utf-8")
         self.assertIn("verified_input_bundle_receipts", triage_source)
         self.assertIn("provenance receipt must be read from the canonical repository receipt directory", triage_source)
+        repository_receipt_path = (
+            Path(__file__).resolve().parents[1]
+            / "data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json"
+        )
+        repository_receipt = json.loads(repository_receipt_path.read_text(encoding="utf-8"))
+        repository_receipt_hash = repository_receipt.pop("receipt_sha256")
+        canonical_repository_receipt = json.dumps(
+            repository_receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")
+        self.assertEqual(hashlib.sha256(canonical_repository_receipt).hexdigest(), repository_receipt_hash)
+        self.assertEqual(repository_receipt["origin_artifact_id"], 14963738199)
+        self.assertEqual(repository_receipt["page_count"], 8)
+        self.assertEqual(repository_receipt["page_text_files"][6]["size_bytes"], 1)
 
         mismatched_page_receipt = json.loads(json.dumps(receipt))
         mismatched_page_receipt["page_text_files"][2]["sha256"] = "0" * 64
