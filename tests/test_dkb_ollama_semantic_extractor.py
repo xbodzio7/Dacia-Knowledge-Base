@@ -144,5 +144,32 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
         self.assertEqual(len(result["input_text_sha256"]), 64)
 
 
+    def test_extract_candidates_retries_once_when_quote_is_not_exact(self) -> None:
+        invalid = json.loads(json.dumps(self.payload))
+        invalid["candidates"][0]["source_quote"] = "Silnik: Eco-G 130."
+        responses = [json.dumps(invalid), json.dumps(self.payload)]
+
+        class RepairClient:
+            model = "qwen2.5:7b-instruct"
+
+            def __init__(self):
+                self.prompts = []
+
+            def generate(self, prompt: str) -> str:
+                self.prompts.append(prompt)
+                return responses.pop(0)
+
+        client = RepairClient()
+        result = extract_candidates(
+            SOURCE, source_code="src_test", source_sha256=SOURCE_SHA,
+            page=1, client=client,
+        )
+        self.assertEqual(result["candidate_count"], 2)
+        self.assertEqual(len(client.prompts), 2)
+        self.assertIn("VALIDATION REPAIR REQUIRED", client.prompts[1])
+        self.assertIn(SOURCE, client.prompts[1])
+
+
+
 if __name__ == "__main__":
     unittest.main()
