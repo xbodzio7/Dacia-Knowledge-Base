@@ -69,3 +69,23 @@ python tools/dkb_ollama_batch_runner.py --manifest .\manifest.json --page-text-d
 This example is intentionally limited to explicitly selected pages; it is not an instruction to process every Striker page. The current Striker reconciliation already represents most of its cennik facts, so no page should be sent to Qwen merely because it exists.
 
 **Remaining integration gap:** connect these candidate artifacts to a local AE validation command that verifies the retained page artifact identity/hash, checks existing observations and canonical importer contracts, and produces only a reviewed package-scoped import plan. The protected staging/apply/PR write-back path remains a separate gate.
+
+
+## Review-only candidate-to-canonical triage — 2026-12-21
+
+Added `tools/dkb_ollama_candidate_canonical_triage.py` as the first deterministic bridge from local candidate JSON to DKB master registries.
+
+- Revalidates candidate source identity, page number, exact retained page-text SHA-256, exact quote/value inclusion, and the declared input-bundle artifact ID/digest.
+- Independently matches source code, PDF SHA-256, repository path, document date and market against `data/master/sources.csv`.
+- Resolves attributes only by exact active attribute code or exact active attribute name; no fuzzy/semantic mapping.
+- Resolves configuration only when the source has exactly one active `documents` relationship. Multi-configuration sources remain unresolved rather than inheriting applicability.
+- Detects already-present values and source-scoped value conflicts.
+- Emits a review-only JSON report. Every newly mapped candidate remains `mapped_needs_human_review`; importable count is always zero. It does not create import specs or mutate master data.
+
+Important boundary: artifact ID/digest are carried as declared metadata, but the local tool does not independently retrieve or hash the GitHub artifact archive. The report states this explicitly. Therefore this stage is not authorization for import. A subsequent trusted-artifact verification and human-approved evidence decision are still required before generating the existing importer specification.
+
+Example:
+
+```powershell
+python tools/dkb_ollama_candidate_canonical_triage.py --candidate .\\candidates\\page-03.candidates.json --manifest .\\manifest.json --page-text .\\page-text\\page-03.txt --master-dir .\\data\\master --output .\\review\\page-03-triage.json
+```
