@@ -174,7 +174,7 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
             ensure_ascii=False, sort_keys=True, separators=(",", ":"),
         ).encode("utf-8")
         mismatched_page_receipt["receipt_sha256"] = hashlib.sha256(canonical).hexdigest()
-        with self.assertRaisesRegex(CandidateTriageError, "local page text hash does not match verified provenance receipt"):
+        with self.assertRaisesRegex(CandidateTriageError, "page-03.txt hash does not match trusted source-artifact receipt"):
             build_report(candidate, manifest, page_text, master, mismatched_page_receipt)
 
     def test_multi_configuration_source_is_not_guessed(self):
