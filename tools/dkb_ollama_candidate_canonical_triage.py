@@ -73,11 +73,17 @@ def validate_inputs(
     for key, expected in source_fields.items():
         if source.get(key) != expected:
             raise CandidateTriageError(f"candidate {key} does not match bundle manifest")
+    if not isinstance(source.get("source_code"), str) or not source["source_code"].strip():
+        raise CandidateTriageError("candidate source_code must be non-empty")
+    if not isinstance(source.get("source_sha256"), str) or not SHA256_RE.fullmatch(source["source_sha256"]):
+        raise CandidateTriageError("candidate source_sha256 must be lowercase SHA-256")
     page = source.get("page")
     if type(page) is not int or page < 1:
         raise CandidateTriageError("candidate page must be a positive physical page number")
     if page > manifest.get("page_count", 0):
         raise CandidateTriageError("candidate page is outside the manifest page count")
+    if f"page-{page:02d}.txt" not in manifest.get("pages", []):
+        raise CandidateTriageError("candidate page is not listed in the input bundle")
     expected_text_hash = hashlib.sha256(source_text.encode("utf-8")).hexdigest()
     if candidate.get("input_text_sha256") != expected_text_hash:
         raise CandidateTriageError("candidate input text hash does not match retained page text")
@@ -92,10 +98,17 @@ def validate_inputs(
         raise CandidateTriageError("artifact SHA-256 differs from bundle manifest")
     if not isinstance(manifest.get("artifact_sha256"), str) or not SHA256_RE.fullmatch(manifest["artifact_sha256"]):
         raise CandidateTriageError("bundle artifact SHA-256 is missing or malformed")
-    if candidate.get("candidate_count") != len(candidate.get("candidates", [])):
-        raise CandidateTriageError("candidate_count does not match candidate list")
     if not isinstance(candidate.get("candidates"), list):
         raise CandidateTriageError("candidates must be a list")
+    if candidate.get("candidate_count") != len(candidate["candidates"]):
+        raise CandidateTriageError("candidate_count does not match candidate list")
+    safety = candidate.get("safety")
+    if not isinstance(safety, dict) or safety.get("candidate_only") is not True:
+        raise CandidateTriageError("candidate artifact is not explicitly marked candidate-only")
+    if safety.get("master_data_mutated") is not False:
+        raise CandidateTriageError("candidate artifact does not confirm master data was untouched")
+    if safety.get("source_quotes_verified_exactly") is not True or safety.get("values_verified_within_quotes") is not True:
+        raise CandidateTriageError("candidate artifact is missing exact quote/value validation attestations")
     for index, item in enumerate(candidate["candidates"], start=1):
         if not isinstance(item, dict):
             raise CandidateTriageError(f"candidate {index} must be an object")
