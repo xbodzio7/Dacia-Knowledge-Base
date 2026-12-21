@@ -199,6 +199,8 @@ def validate_manifest(root: Path, manifest_path: Path) -> dict[str, Any]:
             for field in ("source_path", "document_date", "market", "page_count", "origin_artifact_id", "origin_artifact_sha256"):
                 if field not in evidence:
                     raise ManifestError(f"operation {op_id}: Ollama evidence receipt is missing {field}")
+            if evidence["source_path"] != operation["source_path"]:
+                raise ManifestError(f"operation {op_id}: Ollama evidence source_path differs from manifest source")
             try:
                 artifact_receipt = load_verified_source_text_receipt(root, receipt_path)
                 validate_receipt_source_identity(
