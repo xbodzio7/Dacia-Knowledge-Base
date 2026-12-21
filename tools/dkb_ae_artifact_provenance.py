@@ -2,6 +2,7 @@
 """Validate canonical GitHub-verified source-text artifact provenance receipts."""
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import re
@@ -97,6 +98,36 @@ def validate_receipt_payload(receipt: dict[str, Any]) -> dict[str, Any]:
     return receipt
 
 
+def validate_receipt_against_source_registry(root: Path, receipt: dict[str, Any]) -> None:
+    """Bind the receipt to one active canonical source-registry row."""
+    registry = root.resolve() / "data/master/sources.csv"
+    if not registry.is_file():
+        raise ProvenanceReceiptError("canonical source registry is missing")
+    try:
+        with registry.open("r", encoding="utf-8-sig", newline="") as handle:
+            matches = [
+                row for row in csv.DictReader(handle)
+                if row.get("code") == receipt["source_code"]
+            ]
+    except OSError as exc:
+        raise ProvenanceReceiptError("canonical source registry cannot be read") from exc
+    if len(matches) != 1:
+        raise ProvenanceReceiptError("provenance receipt source code is not unique in the canonical source registry")
+    source = matches[0]
+    expected = {
+        "sha256": receipt["source_sha256"],
+        "file_path": receipt["source_path"],
+        "document_date": receipt["document_date"],
+        "market": receipt["market"],
+        "status": "active",
+    }
+    for field, value in expected.items():
+        if source.get(field) != value:
+            raise ProvenanceReceiptError(
+                f"provenance receipt {field} does not match the active canonical source registry"
+            )
+
+
 def load_verified_source_text_receipt(root: Path, receipt_path: str | Path) -> dict[str, Any]:
     """Load a receipt only from the canonical repository receipt directory."""
     root = root.resolve()
@@ -132,7 +163,9 @@ def load_verified_source_text_receipt(root: Path, receipt_path: str | Path) -> d
         payload = json.loads(resolved.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ProvenanceReceiptError("canonical provenance receipt is unreadable or invalid JSON") from exc
-    return validate_receipt_payload(payload)
+    validated = validate_receipt_payload(payload)
+    validate_receipt_against_source_registry(root, validated)
+    return validated
 
 
 def validate_receipt_source_identity(
