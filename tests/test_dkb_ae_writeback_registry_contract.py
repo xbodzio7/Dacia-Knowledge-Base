@@ -16,6 +16,18 @@ class ApprovedWritebackRegistryContractTests(unittest.TestCase):
         self.assertIn("for _, target in IMPORTER_REGISTRY.values()", workflow)
         self.assertNotIn('"data/master/configuration_attribute_values.csv"', workflow)
 
+    def test_writeback_verifies_downloaded_archive_against_github_artifact_digest(self) -> None:
+        workflow = (ROOT / ".github/workflows/dkb-ae-approved-import-writeback.yml").read_text(encoding="utf-8")
+        self.assertIn("const artifactDigest = artifact.digest", workflow)
+        self.assertIn("/^sha256:[0-9a-f]{64}$/.test(artifactDigest)", workflow)
+        self.assertIn("core.setOutput(\"artifact_digest\", artifactDigest)", workflow)
+        self.assertIn("EXPECTED_ARTIFACT_DIGEST: ${{ steps.verify.outputs.artifact_digest }}", workflow)
+        self.assertIn("artifact_digest != f\"sha256:{digest.hexdigest()}\"", workflow)
+        self.assertLess(
+            workflow.index("artifact_digest != f\"sha256:{digest.hexdigest()}\""),
+            workflow.index("with zipfile.ZipFile(archive)"),
+        )
+
     def test_writeback_hash_validation_and_install_paths_come_from_registry(self) -> None:
         workflow = (ROOT / ".github/workflows/dkb-ae-approved-import-writeback.yml").read_text(encoding="utf-8")
         self.assertIn("from tools.dkb_ae_trusted_importers import IMPORTER_REGISTRY", workflow)
