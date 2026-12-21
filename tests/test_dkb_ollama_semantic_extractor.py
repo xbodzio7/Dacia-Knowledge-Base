@@ -171,5 +171,52 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
 
 
 
+    def test_extract_candidates_constructs_exact_quote_from_source_value(self) -> None:
+        payload = {
+            "candidates": [
+                {
+                    "field_label": "Silnik",
+                    "value": "Eco-G 120",
+                    "candidate_kind": "technical_specification",
+                }
+            ],
+            "unresolved": [],
+        }
+
+        class ValueOnlyClient:
+            model = "qwen2.5:7b-instruct"
+
+            def generate(self, prompt: str) -> str:
+                self.assert_prompt = prompt
+                return json.dumps(payload)
+
+        client = ValueOnlyClient()
+        result = extract_candidates(
+            SOURCE, source_code="src_test", source_sha256=SOURCE_SHA,
+            page=1, client=client,
+        )
+        candidate = result["candidates"][0]
+        self.assertEqual(candidate["value"], "Eco-G 120")
+        self.assertEqual(candidate["source_quote"], "Dacia Jogger. Silnik: Eco-G 120. Moc: 120 KM. Cena: 89 900 zł.")
+        self.assertIn("do not generate or paraphrase a quotation", client.assert_prompt)
+        self.assertTrue(result["safety"]["source_quotes_verified_exactly"])
+
+    def test_value_only_payload_rejects_non_source_value(self) -> None:
+        invalid = {
+            "candidates": [
+                {
+                    "field_label": "Silnik",
+                    "value": "Eco-G 130",
+                    "candidate_kind": "technical_specification",
+                }
+            ],
+            "unresolved": [],
+        }
+        with self.assertRaisesRegex(SemanticExtractionError, "exact source-text substring"):
+            validate_model_payload(
+                invalid, source_text=SOURCE, source_code="src_test",
+                source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
+            )
+
 if __name__ == "__main__":
     unittest.main()
