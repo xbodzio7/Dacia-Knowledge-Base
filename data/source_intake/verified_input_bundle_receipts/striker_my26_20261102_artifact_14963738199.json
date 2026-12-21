@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "dkb_verified_source_text_artifact_receipt",
+  "repository": "xbodzio7/Dacia-Knowledge-Base",
+  "origin_workflow_run_id": 45487054378,
+  "origin_workflow_run_sha": "5695c54ba971e710ac381e3a52b9f5f27d8d18c5",
+  "origin_artifact_id": 14963738199,
+  "origin_artifact_name": "striker-my26-20261102-source-text-audit",
+  "origin_artifact_digest": "sha256:058dd3f3708ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c",
+  "origin_archive_size_bytes": 3856700,
+  "source_code": "src_pl_striker_price_my26_20261102",
+  "source_sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35",
+  "source_path": "PDF/Cenniki/striker-price.pdf",
+  "document_date": "2026-11-02",
+  "market": "PL",
+  "page_count": 8,
+  "page_text_files": [
+    {
+      "file": "page-01.txt",
+      "size_bytes": 1291,
+      "sha256": "2bd0fc0522e0b24c9008ab094d6243c29fbb1d70cebd3eb1977b9d219462aa09"
+    },
+    {
+      "file": "page-02.txt",
+      "size_bytes": 2068,
+      "sha256": "265422220d0fd40704e5744adc3ba496ecba96ec6e989f8986740aaa18f4a394"
+    },
+    {
+      "file": "page-03.txt",
+      "size_bytes": 2669,
+      "sha256": "92723ade7f78d85d9b1c4a5b482a96463cf49b6fc575d666ca1ecb096f0d984d"
+    },
+    {
+      "file": "page-04.txt",
+      "size_bytes": 12082,
+      "sha256": "76543ad7434105bd654ffd58e76bbd7316d3e40a633fb683ae8cb614dfae3e8c"
+    },
+    {
+      "file": "page-05.txt",
+      "size_bytes": 17846,
+      "sha256": "1a8db22a47ef66bc05b0a90163af64cccc60117e4dcdd2776d0af49d82b35e03"
+    },
+    {
+      "file": "page-06.txt",
+      "size_bytes": 6050,
+      "sha256": "50993f2e10e3b6d7306d3f2afeaca13b1eb5fb27a16667ce05349ec6e42d3be9"
+    },
+    {
+      "file": "page-07.txt",
+      "size_bytes": 1,
+      "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+    },
+    {
+      "file": "page-08.txt",
+      "size_bytes": 3369,
+      "sha256": "cb8bee95eb5d7f043c8218af66d9a39e66f9668f06d9c3492a99effe630d57a4"
+    }
+  ],
+  "verified_at_utc": "2026-12-21T11:50:59.498744+00:00",
+  "verification": {
+    "origin_run_completed_successfully": true,
+    "origin_run_on_main": true,
+    "artifact_belongs_to_exact_run": true,
+    "downloaded_zip_matches_github_api_sha256": true,
+    "zip_paths_safe_and_unique": true,
+    "capture_manifest_matches_registered_source": true,
+    "all_retained_page_text_files_present_and_hashed": true
+  },
+  "receipt_sha256": "da4a63f7c6a7d309bb78fc828825df508c3132d401bc065e9434a473d639cdc6"
+}
