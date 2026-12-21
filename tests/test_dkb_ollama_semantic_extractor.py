@@ -1,0 +1,145 @@
+from __future__ import annotations
+
+import json
+import unittest
+from unittest.mock import patch
+
+from tools.dkb_ollama_semantic_extractor import (
+    OllamaClient,
+    SemanticExtractionError,
+    extract_candidates,
+    validate_local_base_url,
+    validate_model_payload,
+)
+
+
+SOURCE = "Dacia Jogger. Silnik: Eco-G 120. Moc: 120 KM. Cena: 89 900 zł."
+SOURCE_SHA = "a" * 64
+
+
+class FakeResponse:
+    def __init__(self, body: bytes) -> None:
+        self.body = body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+    def read(self, _limit: int = -1) -> bytes:
+        return self.body
+
+
+class OllamaSemanticExtractorTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.payload = {
+            "candidates": [
+                {
+                    "field_label": "Silnik",
+                    "value": "Eco-G 120",
+                    "source_quote": "Silnik: Eco-G 120.",
+                    "candidate_kind": "technical_specification",
+                },
+                {
+                    "field_label": "Cena",
+                    "value": "89 900 zł",
+                    "source_quote": "Cena: 89 900 zł.",
+                    "candidate_kind": "price",
+                },
+            ],
+            "unresolved": [],
+        }
+
+    def test_loopback_endpoint_is_required(self) -> None:
+        self.assertEqual(validate_local_base_url("http://localhost:11434"), "http://localhost:11434")
+        with self.assertRaises(SemanticExtractionError):
+            validate_local_base_url("https://example.com")
+        with self.assertRaises(SemanticExtractionError):
+            validate_local_base_url("http://example.com:11434")
+        with self.assertRaises(SemanticExtractionError):
+            validate_local_base_url("http://127.0.0.1:8080")
+
+    def test_exact_quotes_and_verbatim_values_are_accepted(self) -> None:
+        result = validate_model_payload(
+            self.payload,
+            source_text=SOURCE,
+            source_code="src_test",
+            source_sha256=SOURCE_SHA,
+            page=9,
+            model="qwen2.5:7b-instruct",
+        )
+        self.assertEqual(result["candidate_count"], 2)
+        self.assertEqual(result["source"]["page"], 9)
+        self.assertTrue(result["safety"]["source_quotes_verified_exactly"])
+        self.assertFalse(result["safety"]["master_data_mutated"])
+        self.assertTrue(all(item["review_status"] == "requires_semantic_review"
+                            for item in result["candidates"]))
+
+    def test_quote_not_present_in_source_is_rejected(self) -> None:
+        invalid = json.loads(json.dumps(self.payload))
+        invalid["candidates"][0]["source_quote"] = "Silnik: Eco-G 130."
+        with self.assertRaisesRegex(SemanticExtractionError, "exact source-text substring"):
+            validate_model_payload(
+                invalid, source_text=SOURCE, source_code="src_test",
+                source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
+            )
+
+    def test_value_not_present_in_quote_is_rejected(self) -> None:
+        invalid = json.loads(json.dumps(self.payload))
+        invalid["candidates"][0]["value"] = "Eco-G 130"
+        with self.assertRaisesRegex(SemanticExtractionError, "copied verbatim"):
+            validate_model_payload(
+                invalid, source_text=SOURCE, source_code="src_test",
+                source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
+            )
+
+    def test_duplicate_candidate_is_rejected(self) -> None:
+        invalid = json.loads(json.dumps(self.payload))
+        invalid["candidates"].append(dict(invalid["candidates"][0]))
+        with self.assertRaisesRegex(SemanticExtractionError, "duplicates"):
+            validate_model_payload(
+                invalid, source_text=SOURCE, source_code="src_test",
+                source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
+            )
+
+    def test_model_response_must_have_exact_contract(self) -> None:
+        invalid = dict(self.payload, extra="not allowed")
+        with self.assertRaisesRegex(SemanticExtractionError, "exactly candidates and unresolved"):
+            validate_model_payload(
+                invalid, source_text=SOURCE, source_code="src_test",
+                source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
+            )
+
+    def test_client_sends_json_mode_and_zero_temperature(self) -> None:
+        response_body = json.dumps({"response": json.dumps(self.payload)}).encode("utf-8")
+        client = OllamaClient()
+        with patch("urllib.request.urlopen", return_value=FakeResponse(response_body)) as mocked:
+            raw = client.generate("test prompt")
+        self.assertEqual(json.loads(raw), self.payload)
+        request = mocked.call_args.args[0]
+        request_body = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(request.full_url, "http://127.0.0.1:11434/api/generate")
+        self.assertEqual(request_body["format"], "json")
+        self.assertFalse(request_body["stream"])
+        self.assertEqual(request_body["options"]["temperature"], 0)
+
+    def test_extract_candidates_binds_source_identity_and_input_hash(self) -> None:
+        class StubClient:
+            model = "qwen2.5:7b-instruct"
+
+            def generate(self, _prompt: str) -> str:
+                return json.dumps(self.payload)
+
+        result = extract_candidates(
+            SOURCE, source_code="src_test", source_sha256=SOURCE_SHA,
+            page=9, client=StubClient(),
+        )
+        self.assertEqual(result["source"]["source_code"], "src_test")
+        self.assertEqual(result["source"]["source_sha256"], SOURCE_SHA)
+        self.assertEqual(result["source"]["page"], 9)
+        self.assertEqual(len(result["input_text_sha256"]), 64)
+
+
+if __name__ == "__main__":
+    unittest.main()
