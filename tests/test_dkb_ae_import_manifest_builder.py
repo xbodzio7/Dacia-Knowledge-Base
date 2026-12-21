@@ -128,8 +128,10 @@ class ImportManifestBuilderTests(unittest.TestCase):
             source_registry = root / "data/master/sources.csv"
             source_registry.parent.mkdir(parents=True)
             source_registry.write_text(
-                "id,code,source_type,title,publisher,market,document_date,external_reference,file_path,sha256,status,notes\\n"
-                f"1,SRC_SAMPLE,configuration_pdf,Sample source,Dacia,PL,2026-12-20,,PDF/Cenniki/sample.pdf,{source_digest},active,\\n",
+                "id,code,source_type,title,publisher,market,document_date,external_reference,file_path,sha256,status,notes"
+                + chr(10)
+                + f"1,SRC_SAMPLE,configuration_pdf,Sample source,Dacia,PL,2026-12-20,,PDF/Cenniki/sample.pdf,{source_digest},active,"
+                + chr(10),
                 encoding="utf-8",
             )
             evidence = {
