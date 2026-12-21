@@ -82,12 +82,12 @@ Added `tools/dkb_ollama_candidate_canonical_triage.py` as the first deterministi
 - Detects already-present values and source-scoped value conflicts.
 - Emits a review-only JSON report. Every newly mapped candidate remains `mapped_needs_human_review`; importable count is always zero. It does not create import specs or mutate master data.
 
-Important boundary: artifact ID/digest are carried as declared metadata, but the local tool does not independently retrieve or hash the GitHub artifact archive. The report states this explicitly. Therefore this stage is not authorization for import. A subsequent trusted-artifact verification and human-approved evidence decision are still required before generating the existing importer specification.
+Important boundary: without a canonical verified receipt, artifact ID/digest remain declared metadata and the report says `declared_only_not_independently_verified`. With `--provenance-receipt`, the tool validates the committed receipt and exact selected page-text hash, then reports `github_api_archive_digest_and_page_text_verified`. Both modes remain review-only and non-importable; human evidence review and the existing AE importer gates are still required.
 
-Example:
+Example with the verified Striker receipt:
 
 ```powershell
-python tools/dkb_ollama_candidate_canonical_triage.py --candidate .\\candidates\\page-03.candidates.json --manifest .\\manifest.json --page-text .\\page-text\\page-03.txt --master-dir .\\data\\master --output .\\review\\page-03-triage.json
+python tools/dkb_ollama_candidate_canonical_triage.py --candidate .\\candidates\\page-03.candidates.json --manifest .\\manifest.json --page-text .\\page-text\\page-03.txt --master-dir .\\data\\master --provenance-receipt .\\data\\source_intake\\verified_input_bundle_receipts\\striker_my26_20261102_artifact_14963738199.json --output .\\review\\page-03-triage.json
 ```
 
 ## Protected AE output-artifact digest verification — 2026-12-21
