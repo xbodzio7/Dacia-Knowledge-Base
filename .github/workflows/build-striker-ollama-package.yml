@@ -62,7 +62,7 @@ jobs:
               raise SystemExit("Expected one extracted page-text directory and one verified provenance receipt.")
           page_dir, receipt_path = page_dirs[0], receipts[0]
           receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-          expected_digest = "sha256:058dd3f370ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c"
+          expected_digest = "sha256:058dd3f3708ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c"
           if receipt.get("origin_artifact_digest") != expected_digest:
               raise SystemExit("Provenance receipt does not identify the expected verified source artifact.")
           if receipt.get("origin_artifact_id") != 14963738199 or receipt.get("source_code") != "src_pl_striker_price_my26_20261102":
