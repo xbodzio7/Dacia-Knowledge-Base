@@ -71,6 +71,10 @@ jobs:
               owner: context.repo.owner, repo: context.repo.repo, ref: "heads/main"
             });
             const expectedName = `dkb-ae-approved-import-${pkg}-${runId}`;
+            const artifactDigest = artifact.digest;
+            if (typeof artifactDigest !== "string" || !/^sha256:[0-9a-f]{64}$/.test(artifactDigest)) {
+              throw new Error("GitHub artifact API did not provide a valid SHA-256 digest; refusing publication.");
+            }
             if (run.status !== "completed" || run.conclusion !== "success" ||
                 run.event !== "workflow_dispatch" || run.head_branch !== "main" ||
                 run.head_sha !== mainSha || !run.path.endsWith("dkb-ae-approved-import.yml") ||
@@ -80,6 +84,7 @@ jobs:
               throw new Error("Apply run, artifact or current main identity mismatch; refusing publication.");
             }
             core.setOutput("artifact_name", expectedName);
+            core.setOutput("artifact_digest", artifactDigest);
             core.notice(`Verified apply run ${runId}, artifact ${artifactId}, package ${pkg}, main ${mainSha}.`);
 
       - name: Check out trusted main for the shared credential helper
@@ -115,16 +120,24 @@ jobs:
           APPLY_RUN_ID: ${{ inputs.apply_run_id }}
           EXPECTED_MAIN_SHA: ${{ inputs.expected_main_sha }}
           EXPECTED_MANIFEST_SHA256: ${{ inputs.expected_manifest_sha256 }}
+          EXPECTED_ARTIFACT_DIGEST: ${{ steps.verify.outputs.artifact_digest }}
         shell: bash
         run: |
           set -euo pipefail
           [[ "$(git rev-parse HEAD)" == "$EXPECTED_MAIN_SHA" ]]
+          [[ "$EXPECTED_ARTIFACT_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
           mkdir -p "$RUNNER_TEMP/dkb-ae-writeback"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/dkb-ae-writeback/artifact.zip"
-          python - "$RUNNER_TEMP/dkb-ae-writeback/artifact.zip" "$RUNNER_TEMP/dkb-ae-writeback/unpacked" "$PACKAGE_ID" "$APPLY_RUN_ID" "$EXPECTED_MAIN_SHA" "$EXPECTED_MANIFEST_SHA256" <<'PY'
+          python - "$RUNNER_TEMP/dkb-ae-writeback/artifact.zip" "$RUNNER_TEMP/dkb-ae-writeback/unpacked" "$PACKAGE_ID" "$APPLY_RUN_ID" "$EXPECTED_MAIN_SHA" "$EXPECTED_MANIFEST_SHA256" "$EXPECTED_ARTIFACT_DIGEST" <<'PY'
           import hashlib, json, pathlib, re, sys, zipfile
           archive, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-          package_id, run_id, main_sha, manifest_sha = sys.argv[3:]
+          package_id, run_id, main_sha, manifest_sha, artifact_digest = sys.argv[3:]
+          digest = hashlib.sha256()
+          with archive.open("rb") as handle:
+              for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                  digest.update(chunk)
+          if artifact_digest != f"sha256:{digest.hexdigest()}":
+              raise SystemExit("Downloaded artifact ZIP SHA-256 does not match GitHub artifact API digest.")
           from tools.dkb_ae_trusted_importers import IMPORTER_REGISTRY
           master_names = [pathlib.PurePosixPath(target).name for _, target in IMPORTER_REGISTRY.values()]
           if len(master_names) != len(set(master_names)):
