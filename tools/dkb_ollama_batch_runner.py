@@ -194,13 +194,17 @@ def run_batch(
             raise BatchError(f"cannot read selected page text {text_path}: {exc}") from exc
         if not source_text.strip():
             skipped_empty.append(page)
+            print(f"Page {page}/{manifest['page_count']}: empty, skipped.", flush=True)
             continue
 
         input_hash = hashlib.sha256(source_text.encode("utf-8")).hexdigest()
         output_path = output_dir / f"page-{page:02d}.candidates.json"
         if _existing_result(output_path, source, page, input_hash):
             reused.append(output_path.name)
+            print(f"Page {page}/{manifest['page_count']}: existing verified result reused.", flush=True)
             continue
+
+        print(f"Page {page}/{manifest['page_count']}: sending text to local Ollama; waiting for model response...", flush=True)
 
         result = extract_candidates(
             source_text,
@@ -226,6 +230,7 @@ def run_batch(
             output_path.unlink(missing_ok=True)
             raise BatchError(f"cannot retain candidate output {output_path}: {exc}") from exc
         created.append(output_path.name)
+        print(f"Page {page}/{manifest['page_count']}: complete; {len(result.get('candidates', []))} candidates saved.", flush=True)
 
     return {
         "status": "candidate_batch_completed",
@@ -253,10 +258,11 @@ def main() -> int:
     parser.add_argument("--pages", required=True, help="Explicit comma-separated pages; never defaults to all pages")
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
-    parser.add_argument("--timeout", type=int, default=180)
+    parser.add_argument("--timeout", type=int, default=1200)
     args = parser.parse_args()
     try:
         manifest = _read_json(args.manifest)
+        print("Checking the canonical DKB source registry...", flush=True)
         registry = load_canonical_registry()
         source = validate_manifest(manifest, registry)
         selected = parse_pages(args.pages, manifest["page_count"], manifest["pages"])
