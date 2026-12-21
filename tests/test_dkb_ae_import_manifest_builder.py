@@ -173,7 +173,6 @@ class ImportManifestBuilderTests(unittest.TestCase):
 
             evidence["pages"][0]["page_text_sha256"] = "0" * 64
             evidence_path.write_text(json.dumps(evidence), encoding="utf-8")
-            manifest_path.unlink()
             with self.assertRaisesRegex(ValueError, "page-07.txt hash does not match trusted source-artifact receipt"):
                 build_manifest(root, plan)
             self.assertFalse(manifest_path.exists())
