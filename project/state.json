@@ -338,7 +338,7 @@
       ]
     },
     "github_app_automation": {
-      "status": "implemented_pending_owner_app_setup_and_exact_head_ci",
+      "status": "configured_and_token_mint_verified",
       "helper": ".github/actions/dkb-automation-token/action.yml",
       "setup_document": "project/GITHUB_APP_AUTOMATION.md",
       "required_repository_secrets": [
@@ -359,7 +359,7 @@
         ".github/workflows/verified-stepway-artifact-writeback.yml",
         ".github/workflows/dkb-autonomous-engine.yml"
       ],
-      "fallback": "GITHUB_TOKEN remains active until both App secrets exist; workflows emit a warning and may still require approval for pull_request events.",
+      "fallback": "GITHUB_TOKEN fallback remains only for runs where either App secret is unavailable; the configured App successfully minted a short-lived repository-scoped token in AE run 50773628665.",
       "safeguards": [
         "short-lived installation token generated at job runtime",
         "token scoped to the single DKB repository",
@@ -391,6 +391,15 @@
         ".github/workflows/dkb-autonomous-engine.yml": [
           "pull-requests:write (final exact-head guarded merge API call only)"
         ]
+      },
+      "verified_on": "2026-12-21",
+      "verification": {
+        "successful_run_id": 50773628665,
+        "successful_job_id": 156698810433,
+        "evidence": "Job log confirms the App token step ran and the helper selected github-app mode; the earlier missing-secret fallback warning is historical.",
+        "workflow_trigger_follow_up": "Run 50780774197 was intentionally skipped because its workflow_run source was a successful Repository Baselines run; the AE condition handles only failure events. This is not an App authentication failure.",
+        "token_action": "actions/create-github-app-token v3.5.0 pinned to acaece7d8da19e4b5d04e168913c70a76932682e; merged in PR #1197; Quality and Repository Baselines passed on main SHA 96ae84c7fa0f4eab83152615a9bc6ff74a46f76b.",
+        "remaining": "A controlled downstream write/dispatch event still needs end-to-end verification; token mint alone does not prove all approval prompts are eliminated."
       }
     }
   },
