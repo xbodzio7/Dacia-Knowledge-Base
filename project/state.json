@@ -433,7 +433,7 @@
       "pdf_operations": 0
     },
     "trusted_input_bundle_verification": {
-      "status": "workflow_implemented_pending_initial_main_run",
+      "status": "origin_artifact_verified_receipt_committed_in_pending_pr",
       "pull_request": 1201,
       "branch": "feat/ae-trusted-input-bundle-provenance-20261221",
       "workflow": ".github/workflows/verify-ollama-input-bundle.yml",
@@ -456,10 +456,72 @@
         "verify embedded capture manifest, source identity, verification receipt and all retained page-text files",
         "record each retained page-text SHA-256 in a machine-readable receipt"
       ],
-      "output": "verified-input-bundle-receipt workflow artifact and exact JSON in job logs; durable canonical receipt PR is a follow-up step",
+      "output": "durable canonical source-text provenance receipt in the pending PR; local triage now validates the receipt and selected page-text hash when --provenance-receipt is supplied",
       "master_data_mutation": false,
       "pdf_operations": 0,
-      "next": "after merge, verify the first workflow run before the original artifact retention expires; then commit the receipt through a reviewed PR and wire receipt validation into local candidate triage"
+      "next": "merge receipt and triage integration after all six required checks; then run the local triage with the committed canonical receipt and keep human review/import safeguards",
+      "verification_run_id": 50794316769,
+      "verification_run_sha": "35355522a05b9d00aa4317eb2101c553d6db078a",
+      "verification_result": "success",
+      "receipt_sha256": "da4a63f7c6a7d309bb78fc828825df508c3132d401bc065e9434a473d639cdc6",
+      "receipt_path": "data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json",
+      "receipt_pull_request": 1202,
+      "page_text_files": [
+        {
+          "file": "page-01.txt",
+          "size_bytes": 1291,
+          "sha256": "2bd0fc0522e0b24c9008ab094d6243c29fbb1d70cebd3eb1977b9d219462aa09"
+        },
+        {
+          "file": "page-02.txt",
+          "size_bytes": 2068,
+          "sha256": "265422220d0fd40704e5744adc3ba496ecba96ec6e989f8986740aaa18f4a394"
+        },
+        {
+          "file": "page-03.txt",
+          "size_bytes": 2669,
+          "sha256": "92723ade7f78d85d9b1c4a5b482a96463cf49b6fc575d666ca1ecb096f0d984d"
+        },
+        {
+          "file": "page-04.txt",
+          "size_bytes": 12082,
+          "sha256": "76543ad7434105bd654ffd58e76bbd7316d3e40a633fb683ae8cb614dfae3e8c"
+        },
+        {
+          "file": "page-05.txt",
+          "size_bytes": 17846,
+          "sha256": "1a8db22a47ef66bc05b0a90163af64cccc60117e4dcdd2776d0af49d82b35e03"
+        },
+        {
+          "file": "page-06.txt",
+          "size_bytes": 6050,
+          "sha256": "50993f2e10e3b6d7306d3f2afeaca13b1eb5fb27a16667ce05349ec6e42d3be9"
+        },
+        {
+          "file": "page-07.txt",
+          "size_bytes": 1,
+          "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+        },
+        {
+          "file": "page-08.txt",
+          "size_bytes": 3369,
+          "sha256": "cb8bee95eb5d7f043c8218af66d9a39e66f9668f06d9c3492a99effe630d57a4"
+        }
+      ],
+      "triage_receipt_validation": {
+        "status": "implemented_review_only_pending_exact_head_ci",
+        "tool": "tools/dkb_ollama_candidate_canonical_triage.py",
+        "argument": "--provenance-receipt",
+        "verifies": [
+          "receipt canonical SHA-256 integrity",
+          "repository/source/artifact ID and GitHub API archive digest match",
+          "selected local page-text SHA-256 and byte size match the trusted receipt"
+        ],
+        "absent_receipt_behavior": "declared_only_not_independently_verified",
+        "with_receipt_behavior": "github_api_archive_digest_and_page_text_verified",
+        "importable_count": 0,
+        "master_data_mutation": false
+      }
     }
   },
   "review_policy": {
