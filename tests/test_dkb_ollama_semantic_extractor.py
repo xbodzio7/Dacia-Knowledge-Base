@@ -88,7 +88,7 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
     def test_value_not_present_in_quote_is_rejected(self) -> None:
         invalid = json.loads(json.dumps(self.payload))
         invalid["candidates"][0]["value"] = "Eco-G 130"
-        with self.assertRaisesRegex(SemanticExtractionError, "copied verbatim"):
+        with self.assertRaisesRegex(SemanticExtractionError, "exact source-text substring"):
             validate_model_payload(
                 invalid, source_text=SOURCE, source_code="src_test",
                 source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
