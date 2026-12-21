@@ -390,7 +390,17 @@ def main() -> int:
         candidate = read_json(args.candidate)
         manifest = read_json(args.manifest)
         source_text = args.page_text.read_text(encoding="utf-8")
-        receipt = read_json(args.provenance_receipt) if args.provenance_receipt else None
+        receipt = None
+        if args.provenance_receipt:
+            receipt_path = args.provenance_receipt.resolve()
+            canonical_receipt_dir = (
+                Path(__file__).resolve().parents[1] / "data/source_intake/verified_input_bundle_receipts"
+            ).resolve()
+            if canonical_receipt_dir not in receipt_path.parents:
+                raise CandidateTriageError(
+                    "provenance receipt must be read from the canonical repository receipt directory"
+                )
+            receipt = read_json(receipt_path)
         report = build_report(candidate, manifest, source_text, args.master_dir, receipt)
         with args.output.open("x", encoding="utf-8", newline="\n") as handle:
             json.dump(report, handle, ensure_ascii=False, indent=2)
