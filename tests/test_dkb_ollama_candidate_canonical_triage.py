@@ -112,7 +112,7 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
         with path.open("a", encoding="utf-8") as handle:
             handle.write("2,src_current,jogger_ecog120_automatic,documents\n")
         with (master / "configurations.csv").open("a", encoding="utf-8") as handle:
-            handle.write("2,jogger_ecog120_automatic,active\\n")
+            handle.write("2,jogger_ecog120_automatic,active\n")
         report = build_report(candidate, manifest, page_text, master)
         self.assertEqual(report["decisions"][0]["status"], "needs_configuration_review")
         self.assertEqual(report["summary"]["importable_count"], 0)
