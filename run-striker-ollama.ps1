@@ -14,7 +14,7 @@ if (-not (Test-Path -LiteralPath $InputRoot -PathType Container)) { throw "Brak 
 $Receipt = Get-Content -LiteralPath $ReceiptPath -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($Receipt.source_code -ne "src_pl_striker_price_my26_20261102" -or
     $Receipt.source_sha256 -ne $ExpectedSourceHash -or
-    [int]$Receipt.origin_artifact_id -ne 14963738199 -or
+    [int64]$Receipt.origin_artifact_id -ne 14963738199 -or
     $Receipt.origin_artifact_digest -ne $ExpectedArtifactHash) {
     throw "Potwierdzenie pochodzenia nie odpowiada oczekiwanemu cennikowi Strikera."
 }
