@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import tempfile
 import unittest
@@ -40,6 +41,8 @@ class LocalOllamaAgentTests(unittest.TestCase):
             "timeout_seconds": 1200,
         }
         self.task_path.write_text(json.dumps(self.task), encoding="utf-8")
+        for page in self.task["pages"]:
+            (self.root / "input" / "page-text" / f"page-{page:02d}.txt").write_text(f"Page {page} evidence", encoding="utf-8")
 
     def tearDown(self) -> None:
         self.temporary.cleanup()
@@ -60,11 +63,27 @@ class LocalOllamaAgentTests(unittest.TestCase):
             validate_task(invalid, self.root)
 
     def test_completed_task_is_persisted_and_not_repeated(self) -> None:
-        success = SimpleNamespace(returncode=0, stdout="done", stderr="")
-        with patch("tools.dkb_local_ollama_agent.subprocess.run", return_value=success) as run:
+        def successful_run(command, **kwargs):
+            output_dir = self.root / "candidates"
+            output_dir.mkdir(exist_ok=True)
+            for page in self.task["pages"]:
+                text = f"Page {page} evidence"
+                result = {
+                    "kind": "dkb_ollama_semantic_candidates",
+                    "source": {"source_code": "src_test", "source_sha256": "a" * 64, "page": page},
+                    "input_text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+                    "candidates": [{"value": text}],
+                    "safety": {"candidate_only": True, "master_data_mutated": False},
+                }
+                (output_dir / f"page-{page:02d}.candidates.json").write_text(json.dumps(result), encoding="utf-8")
+            return SimpleNamespace(returncode=0, stdout="done", stderr="")
+        manifest = {"source_code": "src_test", "source_sha256": "a" * 64}
+        (self.root / "input" / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        with patch("tools.dkb_local_ollama_agent.subprocess.run", side_effect=successful_run) as run:
             first = process_task(self.task_path, work_root=self.root, runner_path=self.runner)
             second = process_task(self.task_path, work_root=self.root, runner_path=self.runner)
         self.assertEqual(first["status"], "completed")
+        self.assertEqual(first["candidate_count"], 3)
         self.assertEqual(second["status"], "already_completed")
         run.assert_called_once()
         state = json.loads((self.root / "agent-state" / "striker-my26.json").read_text(encoding="utf-8"))
