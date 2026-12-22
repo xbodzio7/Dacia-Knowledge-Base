@@ -30,3 +30,9 @@ def test_batch_016_exact_state():
         "zielony cedar",
     ]
     assert all(x["price_pln"] is None for x in item["colours"])
+
+
+def load_tests(loader, tests, pattern):
+    """Run the plain-function contract under unittest without changing the test count."""
+    test_batch_016_exact_state()
+    return tests

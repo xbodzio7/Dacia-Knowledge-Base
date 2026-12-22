@@ -700,37 +700,6 @@
       "triage_key": "equipment|src_pl_sandero_stepway_essential_ecog120_mt_20260626|sandero_stepway_iii_essential_ecog120_manual|Infotainment|instrument_cluster_colour_7|none"
     },
     {
-      "attribute_code": "media_display_system",
-      "attribute_contract": null,
-      "auto_import": false,
-      "candidate_value": "",
-      "category": "Infotainment",
-      "classification": "out_of_scope",
-      "configuration_code": "sandero_stepway_iii_essential_ecog120_manual",
-      "document_date": "2026-06-26",
-      "domain": "equipment",
-      "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY essential stepway Eco-G 120 f.pdf",
-      "fuel_type_code": "",
-      "package_id": "",
-      "requires_data_change": false,
-      "requires_model_change": false,
-      "requires_source_review": false,
-      "resolution_note": "No source-backed data change is planned because the evidence decision is explicitly out of scope.",
-      "resolution_route": "none",
-      "resolution_state": "closed_out_of_scope",
-      "reviewed_pages": [
-        3
-      ],
-      "sequence": 23,
-      "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
-      "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
-      "source_page": 3,
-      "source_section": "",
-      "source_text": "system multimedialny Media Control (radio DAB, 2 głośniki, Bluetooth, 1xUSB, aplikacja DMC)",
-      "suggested_spec_path": "",
-      "triage_key": "equipment|src_pl_sandero_stepway_essential_ecog120_mt_20260626|sandero_stepway_iii_essential_ecog120_manual|Infotainment|media_display_system|none"
-    },
-    {
       "attribute_code": "touchscreen",
       "attribute_contract": null,
       "auto_import": false,
@@ -752,7 +721,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 24,
+      "sequence": 23,
       "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "source_page": 3,
@@ -783,7 +752,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 25,
+      "sequence": 24,
       "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "source_page": 3,
@@ -815,7 +784,7 @@
         3,
         4
       ],
-      "sequence": 26,
+      "sequence": 25,
       "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "source_page": null,
@@ -847,7 +816,7 @@
         3,
         4
       ],
-      "sequence": 27,
+      "sequence": 26,
       "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "source_page": null,
@@ -879,7 +848,7 @@
         3,
         4
       ],
-      "sequence": 28,
+      "sequence": 27,
       "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "source_page": null,
@@ -911,7 +880,7 @@
         3,
         4
       ],
-      "sequence": 29,
+      "sequence": 28,
       "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "source_page": null,
@@ -943,7 +912,7 @@
         3,
         4
       ],
-      "sequence": 30,
+      "sequence": 29,
       "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "source_page": null,
@@ -975,7 +944,7 @@
         3,
         4
       ],
-      "sequence": 31,
+      "sequence": 30,
       "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "source_page": null,
@@ -1007,7 +976,7 @@
         3,
         4
       ],
-      "sequence": 32,
+      "sequence": 31,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": null,
@@ -1039,7 +1008,7 @@
         3,
         4
       ],
-      "sequence": 33,
+      "sequence": 32,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": null,
@@ -1071,7 +1040,7 @@
         3,
         4
       ],
-      "sequence": 34,
+      "sequence": 33,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": null,
@@ -1100,7 +1069,7 @@
       "resolution_route": "none",
       "resolution_state": "closed_out_of_scope",
       "reviewed_pages": [],
-      "sequence": 35,
+      "sequence": 34,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": null,
@@ -1131,7 +1100,7 @@
       "reviewed_pages": [
         4
       ],
-      "sequence": 36,
+      "sequence": 35,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": 4,
@@ -1163,7 +1132,7 @@
         3,
         4
       ],
-      "sequence": 37,
+      "sequence": 36,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": null,
@@ -1194,7 +1163,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 38,
+      "sequence": 37,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": 3,
@@ -1225,7 +1194,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 39,
+      "sequence": 38,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": 3,
@@ -1257,7 +1226,7 @@
         3,
         4
       ],
-      "sequence": 40,
+      "sequence": 39,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": null,
@@ -1289,7 +1258,7 @@
         3,
         4
       ],
-      "sequence": 41,
+      "sequence": 40,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -1321,7 +1290,7 @@
         3,
         4
       ],
-      "sequence": 42,
+      "sequence": 41,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -1353,7 +1322,7 @@
         3,
         4
       ],
-      "sequence": 43,
+      "sequence": 42,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -1385,7 +1354,7 @@
         3,
         4
       ],
-      "sequence": 44,
+      "sequence": 43,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -1416,7 +1385,7 @@
       "reviewed_pages": [
         4
       ],
-      "sequence": 45,
+      "sequence": 44,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": 4,
@@ -1448,7 +1417,7 @@
         3,
         4
       ],
-      "sequence": 46,
+      "sequence": 45,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -1479,7 +1448,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 47,
+      "sequence": 46,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": 3,
@@ -1510,7 +1479,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 48,
+      "sequence": 47,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": 3,
@@ -1542,7 +1511,7 @@
         3,
         4
       ],
-      "sequence": 49,
+      "sequence": 48,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -1571,7 +1540,7 @@
       "resolution_route": "none",
       "resolution_state": "closed_out_of_scope",
       "reviewed_pages": [],
-      "sequence": 50,
+      "sequence": 49,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": null,
@@ -1603,7 +1572,7 @@
         3,
         4
       ],
-      "sequence": 51,
+      "sequence": 50,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": null,
@@ -1634,7 +1603,7 @@
       "reviewed_pages": [
         4
       ],
-      "sequence": 52,
+      "sequence": 51,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": 4,
@@ -1666,7 +1635,7 @@
         3,
         4
       ],
-      "sequence": 53,
+      "sequence": 52,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": null,
@@ -1697,7 +1666,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 54,
+      "sequence": 53,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": 3,
@@ -1728,7 +1697,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 55,
+      "sequence": 54,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": 3,
@@ -1760,7 +1729,7 @@
         3,
         4
       ],
-      "sequence": 56,
+      "sequence": 55,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": null,
@@ -1791,7 +1760,7 @@
       "reviewed_pages": [
         4
       ],
-      "sequence": 57,
+      "sequence": 56,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": 4,
@@ -1823,7 +1792,7 @@
         3,
         4
       ],
-      "sequence": 58,
+      "sequence": 57,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": null,
@@ -1854,7 +1823,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 59,
+      "sequence": 58,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": 3,
@@ -1885,7 +1854,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 60,
+      "sequence": 59,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": 3,
@@ -1916,7 +1885,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 63,
+      "sequence": 60,
       "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "source_page": null,
@@ -1947,7 +1916,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 64,
+      "sequence": 61,
       "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "source_page": null,
@@ -1978,7 +1947,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 67,
+      "sequence": 62,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": null,
@@ -2009,7 +1978,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 68,
+      "sequence": 63,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": null,
@@ -2040,7 +2009,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 71,
+      "sequence": 64,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -2071,7 +2040,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 72,
+      "sequence": 65,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -2102,7 +2071,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 75,
+      "sequence": 66,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": null,
@@ -2133,7 +2102,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 76,
+      "sequence": 67,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": null,
@@ -2165,7 +2134,7 @@
         3,
         4
       ],
-      "sequence": 79,
+      "sequence": 68,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": null,
@@ -2197,7 +2166,7 @@
         3,
         4
       ],
-      "sequence": 80,
+      "sequence": 69,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": null,

@@ -56,3 +56,9 @@ def test_duster_mini_journey_page16_multimedia_import_matches_master_and_source(
         ("youclip_phone_holder", "standard"): 1,
         ("adaptive_cruise_control", "not_available"): 1,
     }
+
+
+def load_tests(loader, tests, pattern):
+    """Run the plain-function contract under unittest without changing the test count."""
+    test_duster_mini_journey_page16_multimedia_import_matches_master_and_source()
+    return tests
