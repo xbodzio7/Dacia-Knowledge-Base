@@ -154,6 +154,12 @@ jobs:
       - name: Regenerate missing-data analysis reports before tests
         run: python tools/existing_configuration_missing_data_analysis.py --reports-only
 
+      - name: Reject stale committed reports
+        run: |
+          git diff --exit-code -- \
+            data/reporting/configuration_gap_resolution_plan.json \
+            'data/reporting/existing_configuration_missing_data_analysis*'
+
       - name: Identify direct and transitive analytical report impacts
         if: (github.event_name == 'pull_request') && matrix.python-version == '3.14'
         env:

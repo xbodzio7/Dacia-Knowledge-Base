@@ -1,17 +1,44 @@
 {
-  "version": 2,
-  "as_of": "2026-08-01",
+  "version": 3,
+  "as_of": "2026-12-22",
   "kind": "existing_configuration_missing_data_analysis",
   "summary": {
-    "active_configuration_count": 84,
-    "completeness_scope_count": 24,
-    "scoped_configuration_count": 91,
-    "missing_technical_count": 87,
+    "portfolio_active_configuration_count": 96,
+    "excluded_active_configuration_count": 6,
+    "excluded_active_configuration_codes": [
+      "bigster_expression_mildhybridg140_4x2_automatic",
+      "bigster_expression_tribrid150_4x4_automatic",
+      "bigster_extreme_mildhybridg140_4x2_automatic",
+      "bigster_extreme_tribrid150_4x4_automatic",
+      "bigster_journey_mildhybridg140_4x2_automatic",
+      "bigster_journey_tribrid150_4x4_automatic"
+    ],
+    "unscoped_active_configuration_count": 9,
+    "unscoped_active_configuration_codes": [
+      "jogger_essential_7seat_ecog120_manual",
+      "jogger_journey_5seat_ecog120_automatic",
+      "jogger_journey_5seat_hybrid155_automatic",
+      "jogger_journey_7seat_ecog120_automatic",
+      "jogger_journey_7seat_hybrid155_automatic",
+      "sandero_iii_expression_hybrid155_automatic",
+      "sandero_iii_journey_hybrid155_automatic",
+      "sandero_stepway_iii_expression_hybrid155_automatic",
+      "sandero_stepway_iii_extreme_hybrid155_automatic"
+    ],
+    "unique_scoped_configuration_count": 92,
+    "unique_missing_technical_slot_count": 36,
+    "unique_missing_equipment_slot_count": 10,
+    "active_configuration_count": 92,
+    "completeness_scope_count": 26,
+    "scoped_configuration_count": 99,
+    "missing_technical_count": 36,
     "missing_equipment_count": 12,
-    "classified_not_applicable_count": 0,
-    "candidate_count": 9,
-    "exhausted_source_candidate_count": 9,
-    "eligible_candidate_count": 0
+    "classified_not_applicable_count": 32,
+    "candidate_count": 8,
+    "exhausted_source_candidate_count": 7,
+    "eligible_candidate_count": 1,
+    "separately_assessed_configuration_count": 10,
+    "portfolio_scope_assessment_count": 2
   },
   "configurations": [
     {
@@ -201,9 +228,25 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_expression_ecog120_mt_20260626",
       "scope_file": "configuration_completeness.json",
-      "expected_technical": 60,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
+      "expected_technical": 85,
+      "missing_technical": 3,
+      "missing_technical_slots": [
+        {
+          "attribute_code": "centre_console_variant",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "roof_height_with_rails",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "steering_wheel_material",
+          "fuel_type_code": "",
+          "gear_number": ""
+        }
+      ],
       "expected_equipment": 69,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -214,9 +257,30 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_journey_ecog120_mt_20260626",
       "scope_file": "configuration_completeness.json",
-      "expected_technical": 60,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
+      "expected_technical": 85,
+      "missing_technical": 4,
+      "missing_technical_slots": [
+        {
+          "attribute_code": "centre_console_variant",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "key_count",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "roof_height_with_rails",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "steering_wheel_material",
+          "fuel_type_code": "",
+          "gear_number": ""
+        }
+      ],
       "expected_equipment": 69,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -227,20 +291,9 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "scope_file": "configuration_completeness.json",
-      "expected_technical": 60,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        }
-      ],
+      "expected_technical": 85,
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 69,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -251,17 +304,12 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "scope_file": "configuration_completeness.json",
-      "expected_technical": 60,
-      "missing_technical": 2,
+      "expected_technical": 85,
+      "missing_technical": 1,
       "missing_technical_slots": [
         {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "petrol",
+          "attribute_code": "centre_console_variant",
+          "fuel_type_code": "",
           "gear_number": ""
         }
       ],
@@ -277,17 +325,12 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "scope_file": "configuration_completeness.json",
-      "expected_technical": 60,
-      "missing_technical": 2,
+      "expected_technical": 85,
+      "missing_technical": 1,
       "missing_technical_slots": [
         {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "petrol",
+          "attribute_code": "centre_console_variant",
+          "fuel_type_code": "",
           "gear_number": ""
         }
       ],
@@ -301,17 +344,17 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "scope_file": "configuration_completeness.json",
-      "expected_technical": 60,
+      "expected_technical": 85,
       "missing_technical": 2,
       "missing_technical_slots": [
         {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "lpg",
+          "attribute_code": "centre_console_variant",
+          "fuel_type_code": "",
           "gear_number": ""
         },
         {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "petrol",
+          "attribute_code": "key_count",
+          "fuel_type_code": "",
           "gear_number": ""
         }
       ],
@@ -327,17 +370,17 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "scope_file": "configuration_completeness.json",
-      "expected_technical": 60,
+      "expected_technical": 85,
       "missing_technical": 2,
       "missing_technical_slots": [
         {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "lpg",
+          "attribute_code": "centre_console_variant",
+          "fuel_type_code": "",
           "gear_number": ""
         },
         {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "petrol",
+          "attribute_code": "key_count",
+          "fuel_type_code": "",
           "gear_number": ""
         }
       ],
@@ -442,7 +485,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_py25_20260206",
       "scope_file": "duster_ecog120_completeness.json",
-      "expected_technical": 42,
+      "expected_technical": 43,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 58,
@@ -455,7 +498,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_py25_20260206",
       "scope_file": "duster_ecog120_completeness.json",
-      "expected_technical": 42,
+      "expected_technical": 43,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 58,
@@ -468,7 +511,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_py25_20260206",
       "scope_file": "duster_ecog120_completeness.json",
-      "expected_technical": 42,
+      "expected_technical": 43,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 58,
@@ -481,7 +524,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_py25_20260206",
       "scope_file": "duster_ecog120_completeness.json",
-      "expected_technical": 42,
+      "expected_technical": 43,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 58,
@@ -546,7 +589,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_py25_20260206",
       "scope_file": "duster_hybrid155_completeness.json",
-      "expected_technical": 36,
+      "expected_technical": 37,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 58,
@@ -559,7 +602,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_py25_20260206",
       "scope_file": "duster_hybrid155_completeness.json",
-      "expected_technical": 36,
+      "expected_technical": 37,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 58,
@@ -572,7 +615,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_py25_20260206",
       "scope_file": "duster_hybrid155_completeness.json",
-      "expected_technical": 36,
+      "expected_technical": 37,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 58,
@@ -585,7 +628,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_20260703",
       "scope_file": "duster_hybridg150_4x4_completeness.json",
-      "expected_technical": 30,
+      "expected_technical": 32,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 0,
@@ -598,7 +641,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_20260703",
       "scope_file": "duster_hybridg150_4x4_completeness.json",
-      "expected_technical": 30,
+      "expected_technical": 32,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 0,
@@ -611,7 +654,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_20260703",
       "scope_file": "duster_hybridg150_4x4_completeness.json",
-      "expected_technical": 30,
+      "expected_technical": 32,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 0,
@@ -663,7 +706,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_py25_20260206",
       "scope_file": "duster_mildhybrid130_4x4_completeness.json",
-      "expected_technical": 15,
+      "expected_technical": 17,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 58,
@@ -676,7 +719,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_py25_20260206",
       "scope_file": "duster_mildhybrid130_4x4_completeness.json",
-      "expected_technical": 15,
+      "expected_technical": 17,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 58,
@@ -689,7 +732,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_py25_20260206",
       "scope_file": "duster_mildhybrid130_4x4_completeness.json",
-      "expected_technical": 15,
+      "expected_technical": 17,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 58,
@@ -702,7 +745,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_py25_20260206",
       "scope_file": "duster_mildhybrid140_4x2_completeness.json",
-      "expected_technical": 39,
+      "expected_technical": 40,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 58,
@@ -715,7 +758,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_py25_20260206",
       "scope_file": "duster_mildhybrid140_4x2_completeness.json",
-      "expected_technical": 39,
+      "expected_technical": 40,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 58,
@@ -728,7 +771,7 @@
       "model_code": "duster",
       "source_code": "src_pl_duster_price_my26_py25_20260206",
       "scope_file": "duster_mildhybrid140_4x2_completeness.json",
-      "expected_technical": 39,
+      "expected_technical": 40,
       "missing_technical": 0,
       "missing_technical_slots": [],
       "expected_equipment": 58,
@@ -739,210 +782,265 @@
     {
       "configuration_code": "jogger_extreme_5seat_ecog120_automatic",
       "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
+      "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_automatic_completeness.json",
-      "expected_technical": 54,
+      "expected_technical": 88,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 2
     },
     {
       "configuration_code": "jogger_extreme_7seat_ecog120_automatic",
       "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
+      "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_automatic_completeness.json",
-      "expected_technical": 54,
+      "expected_technical": 88,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
-    },
-    {
-      "configuration_code": "jogger_journey_5seat_ecog120_automatic",
-      "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
-      "scope_file": "jogger_ecog120_automatic_completeness.json",
-      "expected_technical": 54,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 53,
-      "missing_equipment": 0,
-      "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
-    },
-    {
-      "configuration_code": "jogger_journey_7seat_ecog120_automatic",
-      "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
-      "scope_file": "jogger_ecog120_automatic_completeness.json",
-      "expected_technical": 54,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 53,
-      "missing_equipment": 0,
-      "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 2
     },
     {
       "configuration_code": "jogger_essential_5seat_ecog120_manual",
       "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
+      "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_manual_completeness.json",
-      "expected_technical": 54,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_technical": 90,
+      "missing_technical": 1,
+      "missing_technical_slots": [
+        {
+          "attribute_code": "infotainment_screen_size",
+          "fuel_type_code": "",
+          "gear_number": ""
+        }
+      ],
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
-    },
-    {
-      "configuration_code": "jogger_essential_7seat_ecog120_manual",
-      "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
-      "scope_file": "jogger_ecog120_manual_completeness.json",
-      "expected_technical": 54,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 53,
-      "missing_equipment": 0,
-      "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 2
     },
     {
       "configuration_code": "jogger_expression_5seat_ecog120_manual",
       "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
+      "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_manual_completeness.json",
-      "expected_technical": 54,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_technical": 90,
+      "missing_technical": 2,
+      "missing_technical_slots": [
+        {
+          "attribute_code": "centre_console_variant",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "steering_wheel_material",
+          "fuel_type_code": "",
+          "gear_number": ""
+        }
+      ],
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 2
     },
     {
       "configuration_code": "jogger_expression_7seat_ecog120_manual",
       "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
+      "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_manual_completeness.json",
-      "expected_technical": 54,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_technical": 90,
+      "missing_technical": 2,
+      "missing_technical_slots": [
+        {
+          "attribute_code": "centre_console_variant",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "steering_wheel_material",
+          "fuel_type_code": "",
+          "gear_number": ""
+        }
+      ],
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 2
     },
     {
       "configuration_code": "jogger_extreme_5seat_ecog120_manual",
       "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
+      "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_manual_completeness.json",
-      "expected_technical": 54,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_technical": 90,
+      "missing_technical": 3,
+      "missing_technical_slots": [
+        {
+          "attribute_code": "centre_console_variant",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "key_count",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "steering_wheel_material",
+          "fuel_type_code": "",
+          "gear_number": ""
+        }
+      ],
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 2
     },
     {
       "configuration_code": "jogger_extreme_7seat_ecog120_manual",
       "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
+      "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_manual_completeness.json",
-      "expected_technical": 54,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_technical": 90,
+      "missing_technical": 3,
+      "missing_technical_slots": [
+        {
+          "attribute_code": "centre_console_variant",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "key_count",
+          "fuel_type_code": "",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "steering_wheel_material",
+          "fuel_type_code": "",
+          "gear_number": ""
+        }
+      ],
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 2
+    },
+    {
+      "configuration_code": "jogger_expression_5seat_ecog120_automatic",
+      "model_code": "jogger",
+      "source_code": "src_pl_jogger_price_my26_20261208",
+      "scope_file": "jogger_expression_ecog120_automatic_completeness.json",
+      "expected_technical": 54,
+      "missing_technical": 2,
+      "missing_technical_slots": [
+        {
+          "attribute_code": "elasticity_80_120",
+          "fuel_type_code": "lpg",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "elasticity_80_120",
+          "fuel_type_code": "petrol",
+          "gear_number": ""
+        }
+      ],
+      "expected_equipment": 59,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 2
+    },
+    {
+      "configuration_code": "jogger_expression_7seat_ecog120_automatic",
+      "model_code": "jogger",
+      "source_code": "src_pl_jogger_price_my26_20261208",
+      "scope_file": "jogger_expression_ecog120_automatic_completeness.json",
+      "expected_technical": 54,
+      "missing_technical": 2,
+      "missing_technical_slots": [
+        {
+          "attribute_code": "elasticity_80_120",
+          "fuel_type_code": "lpg",
+          "gear_number": ""
+        },
+        {
+          "attribute_code": "elasticity_80_120",
+          "fuel_type_code": "petrol",
+          "gear_number": ""
+        }
+      ],
+      "expected_equipment": 59,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 2
     },
     {
       "configuration_code": "jogger_expression_5seat_hybrid155_automatic",
       "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
+      "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_hybrid155_automatic_completeness.json",
-      "expected_technical": 54,
+      "expected_technical": 89,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 2
     },
     {
       "configuration_code": "jogger_extreme_5seat_hybrid155_automatic",
       "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
+      "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_hybrid155_automatic_completeness.json",
-      "expected_technical": 54,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_technical": 89,
+      "missing_technical": 1,
+      "missing_technical_slots": [
+        {
+          "attribute_code": "key_count",
+          "fuel_type_code": "",
+          "gear_number": ""
+        }
+      ],
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
-    },
-    {
-      "configuration_code": "jogger_journey_5seat_hybrid155_automatic",
-      "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
-      "scope_file": "jogger_hybrid155_automatic_completeness.json",
-      "expected_technical": 54,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 53,
-      "missing_equipment": 0,
-      "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 2
     },
     {
       "configuration_code": "jogger_expression_7seat_hybrid155_automatic",
       "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
+      "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_hybrid155_automatic_completeness.json",
-      "expected_technical": 54,
+      "expected_technical": 89,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 2
     },
     {
       "configuration_code": "jogger_extreme_7seat_hybrid155_automatic",
       "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
+      "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_hybrid155_automatic_completeness.json",
-      "expected_technical": 54,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_technical": 89,
+      "missing_technical": 1,
+      "missing_technical_slots": [
+        {
+          "attribute_code": "key_count",
+          "fuel_type_code": "",
+          "gear_number": ""
+        }
+      ],
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
-    },
-    {
-      "configuration_code": "jogger_journey_7seat_hybrid155_automatic",
-      "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
-      "scope_file": "jogger_hybrid155_automatic_completeness.json",
-      "expected_technical": 54,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 53,
-      "missing_equipment": 0,
-      "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 2
     },
     {
       "configuration_code": "jogger_expression_5seat_tce110_manual",
@@ -952,10 +1050,10 @@
       "expected_technical": 48,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 1
     },
     {
       "configuration_code": "jogger_extreme_5seat_tce110_manual",
@@ -965,10 +1063,10 @@
       "expected_technical": 48,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 1
     },
     {
       "configuration_code": "jogger_journey_5seat_tce110_manual",
@@ -978,10 +1076,10 @@
       "expected_technical": 48,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 1
     },
     {
       "configuration_code": "jogger_expression_7seat_tce110_manual",
@@ -991,10 +1089,10 @@
       "expected_technical": 48,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 1
     },
     {
       "configuration_code": "jogger_extreme_7seat_tce110_manual",
@@ -1004,10 +1102,10 @@
       "expected_technical": 48,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 1
     },
     {
       "configuration_code": "jogger_journey_7seat_tce110_manual",
@@ -1017,86 +1115,21 @@
       "expected_technical": 48,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 53,
+      "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
+      "classified_not_applicable": 1
     },
     {
       "configuration_code": "sandero_iii_expression_ecog120_automatic",
       "model_code": "sandero",
       "source_code": "src_pl_sandero_official_web_configurations_20260723",
       "scope_file": "sandero_ecog120_automatic_completeness.json",
-      "expected_technical": 61,
-      "missing_technical": 24,
+      "expected_technical": 64,
+      "missing_technical": 3,
       "missing_technical_slots": [
         {
-          "attribute_code": "cargo_volume_vda",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "co2_emissions",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "co2_emissions",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
           "attribute_code": "drive_type",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "exterior_color",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "fuel_consumption_combined",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "fuel_consumption_combined",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "kerb_weight",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "maximum_payload",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "noise_level_at_50_kmh",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "number_of_doors",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "number_of_seats",
           "fuel_type_code": "",
           "gear_number": ""
         },
@@ -1106,47 +1139,7 @@
           "gear_number": ""
         },
         {
-          "attribute_code": "standing_km",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "standing_km",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "turning_circle",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "unbraked_trailer_weight",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "upholstery_variant",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "wheel_design",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
           "attribute_code": "wheel_finish",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "wheel_material",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "wheel_size",
           "fuel_type_code": "",
           "gear_number": ""
         }
@@ -1166,76 +1159,11 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_official_web_configurations_20260723",
       "scope_file": "sandero_ecog120_automatic_completeness.json",
-      "expected_technical": 61,
-      "missing_technical": 24,
+      "expected_technical": 64,
+      "missing_technical": 3,
       "missing_technical_slots": [
         {
-          "attribute_code": "cargo_volume_vda",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "co2_emissions",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "co2_emissions",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
           "attribute_code": "drive_type",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "exterior_color",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "fuel_consumption_combined",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "fuel_consumption_combined",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "kerb_weight",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "maximum_payload",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "noise_level_at_50_kmh",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "number_of_doors",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "number_of_seats",
           "fuel_type_code": "",
           "gear_number": ""
         },
@@ -1245,47 +1173,7 @@
           "gear_number": ""
         },
         {
-          "attribute_code": "standing_km",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "standing_km",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "turning_circle",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "unbraked_trailer_weight",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "upholstery_variant",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "wheel_design",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
           "attribute_code": "wheel_finish",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "wheel_material",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "wheel_size",
           "fuel_type_code": "",
           "gear_number": ""
         }
@@ -1306,24 +1194,8 @@
       "source_code": "src_pl_sandero_expression_ecog120_mt_20260626",
       "scope_file": "sandero_ecog120_manual_completeness.json",
       "expected_technical": 63,
-      "missing_technical": 3,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "speaker_count",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "usb_ports_count",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "youclip_mount_points",
-          "fuel_type_code": "",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 69,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1335,24 +1207,8 @@
       "source_code": "src_pl_sandero_journey_ecog120_mt_20260626",
       "scope_file": "sandero_ecog120_manual_completeness.json",
       "expected_technical": 63,
-      "missing_technical": 3,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "speaker_count",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "usb_ports_count",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "youclip_mount_points",
-          "fuel_type_code": "",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 69,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1364,19 +1220,8 @@
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "scope_file": "sandero_ecog120_manual_completeness.json",
       "expected_technical": 63,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 69,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1388,19 +1233,8 @@
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "scope_file": "sandero_ecog120_manual_completeness.json",
       "expected_technical": 63,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 69,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1412,19 +1246,8 @@
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "scope_file": "sandero_ecog120_manual_completeness.json",
       "expected_technical": 63,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 69,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1436,29 +1259,8 @@
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "scope_file": "sandero_stepway_ecog120_automatic_completeness.json",
       "expected_technical": 63,
-      "missing_technical": 4,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 69,
       "missing_equipment": 1,
       "missing_equipment_attributes": [
@@ -1472,29 +1274,8 @@
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "scope_file": "sandero_stepway_ecog120_automatic_completeness.json",
       "expected_technical": 63,
-      "missing_technical": 4,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "max_power_rpm",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 69,
       "missing_equipment": 1,
       "missing_equipment_attributes": [
@@ -1508,14 +1289,8 @@
       "source_code": "src_pl_sandero_stepway_catalog_tce_slice_20260703",
       "scope_file": "sandero_tce100_stepway_tce110_manual_completeness.json",
       "expected_technical": 48,
-      "missing_technical": 1,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 70,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1527,14 +1302,8 @@
       "source_code": "src_pl_sandero_stepway_catalog_tce_slice_20260703",
       "scope_file": "sandero_tce100_stepway_tce110_manual_completeness.json",
       "expected_technical": 48,
-      "missing_technical": 1,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 70,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1546,14 +1315,8 @@
       "source_code": "src_pl_sandero_stepway_catalog_tce_slice_20260703",
       "scope_file": "sandero_tce100_stepway_tce110_manual_completeness.json",
       "expected_technical": 48,
-      "missing_technical": 1,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 70,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1565,19 +1328,8 @@
       "source_code": "src_pl_sandero_stepway_catalog_tce_slice_20260703",
       "scope_file": "sandero_tce100_stepway_tce110_manual_completeness.json",
       "expected_technical": 48,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "overall_height",
-          "fuel_type_code": "",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 70,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1589,19 +1341,8 @@
       "source_code": "src_pl_sandero_stepway_catalog_tce_slice_20260703",
       "scope_file": "sandero_tce100_stepway_tce110_manual_completeness.json",
       "expected_technical": 48,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "overall_height",
-          "fuel_type_code": "",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 70,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1613,19 +1354,8 @@
       "source_code": "src_pl_sandero_stepway_catalog_tce_slice_20260703",
       "scope_file": "sandero_tce100_stepway_tce110_manual_completeness.json",
       "expected_technical": 48,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "overall_height",
-          "fuel_type_code": "",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 70,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1669,78 +1399,181 @@
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
       "classified_not_applicable": 0
+    },
+    {
+      "configuration_code": "striker_essential_mildhybridg140_4x2_manual",
+      "model_code": "striker",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "scope_file": "striker_my26_catalogue_completeness.json",
+      "expected_technical": 0,
+      "missing_technical": 0,
+      "missing_technical_slots": [],
+      "expected_equipment": 0,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 0
+    },
+    {
+      "configuration_code": "striker_expression_mildhybridg140_4x2_manual",
+      "model_code": "striker",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "scope_file": "striker_my26_catalogue_completeness.json",
+      "expected_technical": 0,
+      "missing_technical": 0,
+      "missing_technical_slots": [],
+      "expected_equipment": 0,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 0
+    },
+    {
+      "configuration_code": "striker_expression_mildhybridg140_4x2_automatic",
+      "model_code": "striker",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "scope_file": "striker_my26_catalogue_completeness.json",
+      "expected_technical": 0,
+      "missing_technical": 0,
+      "missing_technical_slots": [],
+      "expected_equipment": 0,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 0
+    },
+    {
+      "configuration_code": "striker_extreme_mildhybridg140_4x2_automatic",
+      "model_code": "striker",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "scope_file": "striker_my26_catalogue_completeness.json",
+      "expected_technical": 0,
+      "missing_technical": 0,
+      "missing_technical_slots": [],
+      "expected_equipment": 0,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 0
+    },
+    {
+      "configuration_code": "striker_journey_mildhybridg140_4x2_automatic",
+      "model_code": "striker",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "scope_file": "striker_my26_catalogue_completeness.json",
+      "expected_technical": 0,
+      "missing_technical": 0,
+      "missing_technical_slots": [],
+      "expected_equipment": 0,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 0
+    },
+    {
+      "configuration_code": "striker_expression_hybrid155_4x2_automatic",
+      "model_code": "striker",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "scope_file": "striker_my26_catalogue_completeness.json",
+      "expected_technical": 0,
+      "missing_technical": 0,
+      "missing_technical_slots": [],
+      "expected_equipment": 0,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 0
+    },
+    {
+      "configuration_code": "striker_extreme_hybrid155_4x2_automatic",
+      "model_code": "striker",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "scope_file": "striker_my26_catalogue_completeness.json",
+      "expected_technical": 0,
+      "missing_technical": 0,
+      "missing_technical_slots": [],
+      "expected_equipment": 0,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 0
+    },
+    {
+      "configuration_code": "striker_journey_hybrid155_4x2_automatic",
+      "model_code": "striker",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "scope_file": "striker_my26_catalogue_completeness.json",
+      "expected_technical": 0,
+      "missing_technical": 0,
+      "missing_technical_slots": [],
+      "expected_equipment": 0,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 0
+    },
+    {
+      "configuration_code": "striker_expression_hybrid150_4x4_automatic",
+      "model_code": "striker",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "scope_file": "striker_my26_catalogue_completeness.json",
+      "expected_technical": 0,
+      "missing_technical": 0,
+      "missing_technical_slots": [],
+      "expected_equipment": 0,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 0
+    },
+    {
+      "configuration_code": "striker_extreme_hybrid150_4x4_automatic",
+      "model_code": "striker",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "scope_file": "striker_my26_catalogue_completeness.json",
+      "expected_technical": 0,
+      "missing_technical": 0,
+      "missing_technical_slots": [],
+      "expected_equipment": 0,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 0
+    },
+    {
+      "configuration_code": "striker_journey_hybrid150_4x4_automatic",
+      "model_code": "striker",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "scope_file": "striker_my26_catalogue_completeness.json",
+      "expected_technical": 0,
+      "missing_technical": 0,
+      "missing_technical_slots": [],
+      "expected_equipment": 0,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 0
     }
   ],
   "ranked_candidates": [
     {
+      "model_code": "jogger",
+      "source_code": "src_pl_jogger_price_my26_20261208",
+      "configuration_count": 13,
+      "missing_technical": 17,
+      "missing_equipment": 0,
+      "weighted_impact": 51,
+      "selection_status": "eligible",
+      "source_review_path": ""
+    },
+    {
       "model_code": "sandero",
       "source_code": "src_pl_sandero_official_web_configurations_20260723",
       "configuration_count": 2,
-      "missing_technical": 48,
+      "missing_technical": 6,
       "missing_equipment": 8,
-      "weighted_impact": 152,
+      "weighted_impact": 26,
       "selection_status": "source_exhausted_not_stated",
       "source_review_path": "sandero_official_web_source_gap_review.json"
     },
     {
       "model_code": "sandero",
-      "source_code": "src_pl_sandero_stepway_catalog_tce_slice_20260703",
-      "configuration_count": 6,
-      "missing_technical": 9,
-      "missing_equipment": 0,
-      "weighted_impact": 27,
-      "selection_status": "source_exhausted_not_stated",
-      "source_review_path": "sandero_tce_catalog_source_gap_review.json"
-    },
-    {
-      "model_code": "sandero",
-      "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
-      "configuration_count": 2,
-      "missing_technical": 6,
-      "missing_equipment": 2,
-      "weighted_impact": 20,
-      "selection_status": "source_exhausted_not_stated",
-      "source_review_path": "sandero_stepway_expression_auto_source_gap_review.json"
-    },
-    {
-      "model_code": "sandero",
-      "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
-      "configuration_count": 2,
-      "missing_technical": 6,
-      "missing_equipment": 2,
-      "weighted_impact": 20,
-      "selection_status": "source_exhausted_not_stated",
-      "source_review_path": "sandero_stepway_extreme_auto_source_gap_review.json"
-    },
-    {
-      "model_code": "sandero",
-      "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
+      "source_code": "src_pl_sandero_journey_ecog120_mt_20260626",
       "configuration_count": 2,
       "missing_technical": 4,
       "missing_equipment": 0,
       "weighted_impact": 12,
       "selection_status": "source_exhausted_not_stated",
-      "source_review_path": "sandero_stepway_essential_source_gap_review.json"
-    },
-    {
-      "model_code": "sandero",
-      "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
-      "configuration_count": 2,
-      "missing_technical": 4,
-      "missing_equipment": 0,
-      "weighted_impact": 12,
-      "selection_status": "source_exhausted_not_stated",
-      "source_review_path": "sandero_stepway_expression_source_gap_review.json"
-    },
-    {
-      "model_code": "sandero",
-      "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
-      "configuration_count": 2,
-      "missing_technical": 4,
-      "missing_equipment": 0,
-      "weighted_impact": 12,
-      "selection_status": "source_exhausted_not_stated",
-      "source_review_path": "sandero_stepway_extreme_source_gap_review.json"
+      "source_review_path": "sandero_journey_source_gap_review.json"
     },
     {
       "model_code": "sandero",
@@ -1754,14 +1587,197 @@
     },
     {
       "model_code": "sandero",
-      "source_code": "src_pl_sandero_journey_ecog120_mt_20260626",
+      "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "configuration_count": 2,
-      "missing_technical": 3,
-      "missing_equipment": 0,
-      "weighted_impact": 9,
+      "missing_technical": 2,
+      "missing_equipment": 2,
+      "weighted_impact": 8,
       "selection_status": "source_exhausted_not_stated",
-      "source_review_path": "sandero_journey_source_gap_review.json"
+      "source_review_path": "sandero_stepway_extreme_auto_source_gap_review.json"
+    },
+    {
+      "model_code": "sandero",
+      "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
+      "configuration_count": 2,
+      "missing_technical": 2,
+      "missing_equipment": 0,
+      "weighted_impact": 6,
+      "selection_status": "source_exhausted_not_stated",
+      "source_review_path": "sandero_stepway_extreme_source_gap_review.json"
+    },
+    {
+      "model_code": "sandero",
+      "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
+      "configuration_count": 2,
+      "missing_technical": 1,
+      "missing_equipment": 2,
+      "weighted_impact": 5,
+      "selection_status": "source_exhausted_not_stated",
+      "source_review_path": "sandero_stepway_expression_auto_source_gap_review.json"
+    },
+    {
+      "model_code": "sandero",
+      "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
+      "configuration_count": 2,
+      "missing_technical": 1,
+      "missing_equipment": 0,
+      "weighted_impact": 3,
+      "selection_status": "source_exhausted_not_stated",
+      "source_review_path": "sandero_stepway_expression_source_gap_review.json"
     }
   ],
-  "selected_next_package": null
+  "portfolio_scope_assessments": [
+    {
+      "assessment_id": "sandero_hybrid155_empty_scope",
+      "status": "scope_placeholder_without_expected_slots",
+      "scope_file": "sandero_hybrid155_automatic_completeness.json",
+      "effective_from": "2026-08-11",
+      "expected_technical_slots": 0,
+      "expected_equipment_attributes": 0,
+      "configurations": [
+        {
+          "configuration_code": "sandero_iii_expression_hybrid155_automatic",
+          "model_code": "sandero",
+          "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+          "scalar_value_rows": 36,
+          "distinct_scalar_attributes": 36,
+          "equipment_availability_rows": 72,
+          "availability_rows_by_source": {
+            "src_pl_sandero_stepway_price_my26_20260811": 66,
+            "src_pl_sandero_stepway_price_my26_20261102": 6
+          },
+          "value_range_rows": 0
+        },
+        {
+          "configuration_code": "sandero_iii_journey_hybrid155_automatic",
+          "model_code": "sandero",
+          "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+          "scalar_value_rows": 36,
+          "distinct_scalar_attributes": 36,
+          "equipment_availability_rows": 70,
+          "availability_rows_by_source": {
+            "src_pl_sandero_stepway_price_my26_20260811": 63,
+            "src_pl_sandero_stepway_price_my26_20261102": 7
+          },
+          "value_range_rows": 0
+        },
+        {
+          "configuration_code": "sandero_stepway_iii_expression_hybrid155_automatic",
+          "model_code": "sandero",
+          "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+          "scalar_value_rows": 26,
+          "distinct_scalar_attributes": 26,
+          "equipment_availability_rows": 73,
+          "availability_rows_by_source": {
+            "src_pl_sandero_stepway_price_my26_20260811": 67,
+            "src_pl_sandero_stepway_price_my26_20261102": 6
+          },
+          "value_range_rows": 0
+        },
+        {
+          "configuration_code": "sandero_stepway_iii_extreme_hybrid155_automatic",
+          "model_code": "sandero",
+          "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+          "scalar_value_rows": 26,
+          "distinct_scalar_attributes": 26,
+          "equipment_availability_rows": 70,
+          "availability_rows_by_source": {
+            "src_pl_sandero_stepway_price_my26_20260811": 62,
+            "src_pl_sandero_stepway_price_my26_20261102": 8
+          },
+          "value_range_rows": 0
+        }
+      ],
+      "disposition": "Observed rows are retained as evidence, but missing counts are undefined until exact expected-slot lists are authored from applicable official sources."
+    },
+    {
+      "assessment_id": "bigster_20261001_automatic_exclusions",
+      "status": "separate_review_only",
+      "scope_files": [
+        "bigster_mildhybridg140_4x2_automatic_completeness.json",
+        "bigster_tribrid150_4x4_automatic_completeness.json"
+      ],
+      "source_code": "src_pl_bigster_price_my26_20261001",
+      "hdc_disposition": "Do sprawdzenia; retain all six existing configuration-level values without modification. No Boolean operator or powertrain applicability is inferred.",
+      "configurations": [
+        {
+          "configuration_code": "bigster_expression_mildhybridg140_4x2_automatic",
+          "model_code": "bigster",
+          "source_code": "src_pl_bigster_price_my26_20261001",
+          "scope_file": "bigster_mildhybridg140_4x2_automatic_completeness.json",
+          "technical_value_rows": 25,
+          "distinct_technical_attributes": 22,
+          "expected_equipment_attributes": 94,
+          "source_matched_equipment_attributes": 94,
+          "missing_equipment_attributes": []
+        },
+        {
+          "configuration_code": "bigster_expression_tribrid150_4x4_automatic",
+          "model_code": "bigster",
+          "source_code": "src_pl_bigster_price_my26_20261001",
+          "scope_file": "bigster_tribrid150_4x4_automatic_completeness.json",
+          "technical_value_rows": 25,
+          "distinct_technical_attributes": 22,
+          "expected_equipment_attributes": 94,
+          "source_matched_equipment_attributes": 94,
+          "missing_equipment_attributes": []
+        },
+        {
+          "configuration_code": "bigster_extreme_mildhybridg140_4x2_automatic",
+          "model_code": "bigster",
+          "source_code": "src_pl_bigster_price_my26_20261001",
+          "scope_file": "bigster_mildhybridg140_4x2_automatic_completeness.json",
+          "technical_value_rows": 25,
+          "distinct_technical_attributes": 22,
+          "expected_equipment_attributes": 94,
+          "source_matched_equipment_attributes": 94,
+          "missing_equipment_attributes": []
+        },
+        {
+          "configuration_code": "bigster_extreme_tribrid150_4x4_automatic",
+          "model_code": "bigster",
+          "source_code": "src_pl_bigster_price_my26_20261001",
+          "scope_file": "bigster_tribrid150_4x4_automatic_completeness.json",
+          "technical_value_rows": 25,
+          "distinct_technical_attributes": 22,
+          "expected_equipment_attributes": 94,
+          "source_matched_equipment_attributes": 94,
+          "missing_equipment_attributes": []
+        },
+        {
+          "configuration_code": "bigster_journey_mildhybridg140_4x2_automatic",
+          "model_code": "bigster",
+          "source_code": "src_pl_bigster_price_my26_20261001",
+          "scope_file": "bigster_mildhybridg140_4x2_automatic_completeness.json",
+          "technical_value_rows": 25,
+          "distinct_technical_attributes": 22,
+          "expected_equipment_attributes": 94,
+          "source_matched_equipment_attributes": 94,
+          "missing_equipment_attributes": []
+        },
+        {
+          "configuration_code": "bigster_journey_tribrid150_4x4_automatic",
+          "model_code": "bigster",
+          "source_code": "src_pl_bigster_price_my26_20261001",
+          "scope_file": "bigster_tribrid150_4x4_automatic_completeness.json",
+          "technical_value_rows": 25,
+          "distinct_technical_attributes": 22,
+          "expected_equipment_attributes": 94,
+          "source_matched_equipment_attributes": 94,
+          "missing_equipment_attributes": []
+        }
+      ],
+      "disposition": "The declared equipment scope is checked against exact-source availability. Keep these configurations separate from the historical scoped queue; preserve the unresolved HDC decision."
+    }
+  ],
+  "selected_next_package": {
+    "model_code": "jogger",
+    "source_code": "src_pl_jogger_price_my26_20261208",
+    "configuration_count": 13,
+    "missing_technical": 17,
+    "missing_equipment": 0,
+    "weighted_impact": 51,
+    "selection_status": "eligible",
+    "source_review_path": ""
+  }
 }

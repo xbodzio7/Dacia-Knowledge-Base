@@ -39,3 +39,9 @@ def test_batch_017_exact_state_capture():
     assert duster["technical_observations"]["fuel_consumption_wltp_mixed_l_100km"] == 6.2
     assert duster["technical_observations"]["co2_wltp_mixed_lpg_g_km"] == 123
     assert duster["technical_observations"]["fuel_consumption_wltp_mixed_lpg_l_100km"] == 7.6
+
+
+def load_tests(loader, tests, pattern):
+    """Run the plain-function contract under unittest without changing the test count."""
+    test_batch_017_exact_state_capture()
+    return tests

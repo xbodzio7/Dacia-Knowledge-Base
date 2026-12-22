@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
   "report_id": "existing_configuration_missing_data_analysis",
-  "generated_at": "2026-12-09T13:06:18+00:00",
+  "generated_at": "2026-12-22T22:27:16+00:00",
   "repository": "xbodzio7/Dacia-Knowledge-Base",
-  "base_commit_sha": "4620fdad43e16f82bcf869c8982d84fc093e3a1e",
+  "base_commit_sha": "9a74c0b19b776d47192d071b98af26bf007f0e46",
   "input_files": [
     {
       "path": "data/master/configuration_attribute_availability.csv",
-      "git_blob_sha": "433d2706b09e303c3dd028a4cbf5e11415a7b058",
-      "sha256": "b30aa231163ab57015d86e7703437d91573a40419b9c8c3ab727b0756f8f818f"
+      "git_blob_sha": "0ab7d73354da2825c47c75d77d1f80decf760f40",
+      "sha256": "0858841c289df4d47b2f7137ce0b677923963a1fbb91cc7f5a5cb8b23b2c71c2"
     },
     {
       "path": "data/master/configuration_attribute_value_ranges.csv",
-      "git_blob_sha": "bee657130ca86a5b2acd440590756b37d17fffcf",
-      "sha256": "692da8fc7f06129bcd81c5969055d14b75021ee937e4eb24ccde5c13547e6ca9"
+      "git_blob_sha": "584d5f509db656568acab53dfcecdbe41622fd56",
+      "sha256": "b24b8840514092b78d50d313fb17131aed97acbb2c5c7ee1cf64c687f2d95f74"
     },
     {
       "path": "data/master/configuration_attribute_values.csv",
-      "git_blob_sha": "054ac663bb02c12fe2af1237264862a6b606c337",
-      "sha256": "fab3413c1bc23070277759e354e3a0e734c0e4060efb5df41ab1bb565ac0e014"
+      "git_blob_sha": "a151381b9263547fa950a17d83176e6d4f1ae9a8",
+      "sha256": "39f4504f4c888a7e3101700becaaa1dd84119078bb2bd1a29d7e0d920b85fdb8"
     },
     {
       "path": "data/master/configurations.csv",
-      "git_blob_sha": "7d3831694be0de775db21a9fe3f3a88826cf1d26",
-      "sha256": "7075724773cbbb284bc1a071a0e51c2fa92b094a9c60a2e39535fa5f9c08afb3"
+      "git_blob_sha": "f7362aa32557479efca155079eeb07d7610df9cb",
+      "sha256": "f0a7989bd5ee9927753bcda8e2483f33b820d820d75368cdc91be5606bb4d8b7"
     },
     {
       "path": "data/master/sources.csv",
-      "git_blob_sha": "c66773a9d650b8f28455ab2ec81e6c337fd10456",
-      "sha256": "7db867ba5471c3fabc2c9461971b26e2540e30119830e47cecc617c081f5afc6"
+      "git_blob_sha": "67c37eaf1a264af0eb491bbfb43d9ac3580777d6",
+      "sha256": "8c1dc3298b88f4a7bc7f2dd96804952d9ef2473186620ec1a49a57a79ad966df"
     },
     {
       "path": "data/reporting/bigster_hybrid155_4x2_automatic_completeness.json",
@@ -56,14 +56,19 @@
       "sha256": "1286aca05a9e83ba8780b84a0bba2a6be06a7817d934a34a9af8722da5830550"
     },
     {
+      "path": "data/reporting/bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.json",
+      "git_blob_sha": "4965e137e898443d404c3614c41ceef0f26f6cf8",
+      "sha256": "79fd968611cff0d0b721e17ee0cb5269ed2d4fcf8d04f61ec1f42d52cfe6ec2c"
+    },
+    {
       "path": "data/reporting/bigster_tribrid150_4x4_automatic_completeness.json",
       "git_blob_sha": "c8c514862f16cdc77b28effdc06f2ef673aa5cdc",
       "sha256": "13be9ce9d63b44fc70cbdc84d77983487e4fa50b6b0161d698cd7dc0bf90f6a4"
     },
     {
       "path": "data/reporting/configuration_completeness.json",
-      "git_blob_sha": "aa4e750a12a07fdde1754584af2fa2a40e2fbe5e",
-      "sha256": "4de76e1ffbe79045428e6fb3bd343440cdf39d6927cf5dd16e0e8930bc1db2ce"
+      "git_blob_sha": "04953368cd7892833d74c3f04c7b9a8da1e4e1b0",
+      "sha256": "d266db99b37ed63bbda558f5a6a57739686f933064498971f81587d6a0dee371"
     },
     {
       "path": "data/reporting/duster_ecog100_completeness.json",
@@ -77,8 +82,13 @@
     },
     {
       "path": "data/reporting/duster_ecog120_completeness.json",
-      "git_blob_sha": "66aefcad994e7a214f9a07b1b41b5f09af69136e",
-      "sha256": "0b25d707a1701efa8567db8c0b21169465db99d3661034896b0b299ac7cf2e8f"
+      "git_blob_sha": "72f9fc4155acfad1bdcd36fa8015b121b191bf2a",
+      "sha256": "7d788a5267e2935523a199d9be40b38866f7eace2c89cd6094d27c5e3d1c62f9"
+    },
+    {
+      "path": "data/reporting/duster_ecog120_source_gap_review.json",
+      "git_blob_sha": "1c9406336d13e2c0b25a9ed0b589f5a06390f807",
+      "sha256": "b70d93c4241a348822d3475a6d00baa851d6406b34e7a2b63b9ae43a10a23f75"
     },
     {
       "path": "data/reporting/duster_hybrid140_completeness.json",
@@ -87,13 +97,13 @@
     },
     {
       "path": "data/reporting/duster_hybrid155_completeness.json",
-      "git_blob_sha": "584f00afa937744f2296694709d9792a40ff447c",
-      "sha256": "592e67d080e404aad945c3c1ba0271232ac8e811a4adcaa2d2c5ef63aaf72898"
+      "git_blob_sha": "184bd49e33185f1e078845ff90c78bc954029417",
+      "sha256": "df9d6570f7373521fdde8ad0f0afeac9d75e6a3c1dc731bb60bf5751846a882b"
     },
     {
       "path": "data/reporting/duster_hybridg150_4x4_completeness.json",
-      "git_blob_sha": "e512f1639b79e4a09f4458a1afd91debe79758f2",
-      "sha256": "2501ce9d7dc8f3aa05608ace0ad6e3b0e9406a163dfc26a8eb5249366727f663"
+      "git_blob_sha": "db141c2405628f5a482530de1b62a5ba34c16eed",
+      "sha256": "7ef9ff91ea69945e711537419e36ec8f2d7e3d909d30214f4597fa074b2eabd8"
     },
     {
       "path": "data/reporting/duster_mildhybrid130_4x2_completeness.json",
@@ -102,43 +112,48 @@
     },
     {
       "path": "data/reporting/duster_mildhybrid130_4x4_completeness.json",
-      "git_blob_sha": "4ceaf2a586ce534db6579a053c5879c2fc6af3e8",
-      "sha256": "8a45b1bfd578067f45d3b86293a2b7b4493a3ec4b22b7e0ac542ef8b0958ea78"
+      "git_blob_sha": "a30bc7c75fd6802e85b719491cf00ef6d125b164",
+      "sha256": "261acb5b49d4607ac876360c4cc48e8c1660aed35c346aef06da8881ceb2a0dd"
     },
     {
       "path": "data/reporting/duster_mildhybrid140_4x2_completeness.json",
-      "git_blob_sha": "4c61bbe7635aee6f3173e7150649513d03656293",
-      "sha256": "13f4a3019a83aa6d515a1dbf326d903624fb4502a77658dde739e593f84cf2a2"
+      "git_blob_sha": "6b48d794e0fcbd0aae80d2daa1d481443d4d4384",
+      "sha256": "79d73d5250f0ba495eb699a438f370cc169877cbdaa1dce0d844e0809c1ee595"
     },
     {
       "path": "data/reporting/jogger_ecog120_automatic_completeness.json",
-      "git_blob_sha": "32c231b98e962e9581e3a605eec68f5092f528e2",
-      "sha256": "827b285064b560d28a7805b4325595d4488639566f072e7e263bc9c0b589642a"
+      "git_blob_sha": "3856e665e69e72be4d8eb6ab1e8407eb136ee45d",
+      "sha256": "93633dd40a4bb97940c7512b0dd8674fc5f679e2cb831f44afa88bb648208d41"
     },
     {
       "path": "data/reporting/jogger_ecog120_manual_completeness.json",
-      "git_blob_sha": "9101035fff20143989e80dcdf58d5b76b802274c",
-      "sha256": "89a54e5579e688e0645425df26a9ff15e6d9dbb4aa31fde4512692aee786a2f0"
+      "git_blob_sha": "b93738fbe366d70e2f4f875a543165227ad6eb37",
+      "sha256": "5d171be28331ac38ad169a5d504ff2b4356222f1c92f4b7e1a30dc4723f2bfd0"
+    },
+    {
+      "path": "data/reporting/jogger_expression_ecog120_automatic_completeness.json",
+      "git_blob_sha": "3c9d306ee1bcc08917e53556cc2011b292cd3420",
+      "sha256": "e9a996525b93e31ec98a2ef34e26fc3eae0affe0bb19c9e74aec8867eb05fd41"
     },
     {
       "path": "data/reporting/jogger_hybrid155_automatic_completeness.json",
-      "git_blob_sha": "4da5bbd75f49d804789c76fee49bf48d4a0ea108",
-      "sha256": "04b2b339577fbe8cc835e3ded8ff82eddd33cbe3fc303d677268159b3f2a29ab"
+      "git_blob_sha": "4e5f50ea6b76fc5eeea7dcf32eb182e4bf5797ee",
+      "sha256": "0a74780a6c449a90737ea5744ae09e57f82d2cd3d3cc319960baf3bf36e63714"
     },
     {
       "path": "data/reporting/jogger_tce110_manual_completeness.json",
-      "git_blob_sha": "7e19f3735b3246ddf66b21e977c2a2ca87494265",
-      "sha256": "41b88828ec7cf5dc7577bffe8c3b7931c4db9e69793c56530af9a5bd98e954df"
+      "git_blob_sha": "fecf3c7b1c5f812e9f23ba9b6480824689afb2ca",
+      "sha256": "8320e03e619329a33310774d8621a9a1f06bf4a94d41c7f00e5bb8cbe6496058"
     },
     {
       "path": "data/reporting/sandero_ecog120_automatic_completeness.json",
-      "git_blob_sha": "70db05786e8512ad86900b3abbf73cfe4014606d",
-      "sha256": "44b487fe2f16227f452a611b0a277b6dcccb0492d1c7929a1bc3e611f92dc699"
+      "git_blob_sha": "182ed8c270ff873e6e1710bfc0e4935af5d50419",
+      "sha256": "91d3cf8b1d4cd2f3128155358ebee37101de2f78b000d51cec1a78dbb65c4407"
     },
     {
       "path": "data/reporting/sandero_ecog120_manual_completeness.json",
-      "git_blob_sha": "5c0dc82d5036432e84623725df0f512d5272067f",
-      "sha256": "fb85e3040445634b0d15a48f819473b9a06a665f667282f5ddd6620473416edc"
+      "git_blob_sha": "6e28c72d45cc7153c34c0412a072d7534f7e16cb",
+      "sha256": "4727f6b44a6010139b3091c5151bae8e379a56cf59ff0429f48a5ecec2ba663f"
     },
     {
       "path": "data/reporting/sandero_expression_source_gap_review.json",
@@ -162,8 +177,8 @@
     },
     {
       "path": "data/reporting/sandero_stepway_ecog120_automatic_completeness.json",
-      "git_blob_sha": "8416c569e819329fa2eb12f153ea4922566f83a2",
-      "sha256": "0db31112418ad50e0682e8ba55d18614ffd97f8b5d2c34b33586f1f0a5ddbd6a"
+      "git_blob_sha": "8b666ff6e37f7e0b71967c5075051546037aeadc",
+      "sha256": "bc857cae6d595a3523b404b2112d8f2606729a985f542bd5d686cd385f4e17d8"
     },
     {
       "path": "data/reporting/sandero_stepway_essential_source_gap_review.json",
@@ -217,12 +232,12 @@
     },
     {
       "path": "tools/existing_configuration_missing_data_analysis.py",
-      "git_blob_sha": "1b03814e5cb0a6c8cfe49f5e0a186945cb61d347",
-      "sha256": "a46051238477ce3d9d355c10d84adc4078680d031c61305226f91d30f5d40603"
+      "git_blob_sha": "dd6220bd7eb4a9cd754b4191fd8b4a7f924e7fe4",
+      "sha256": "25a9a8fade33d836a9381109184be3ff0a83f2d4961bc7129830dc77aa7c6a5c"
     }
   ],
-  "scope": "Historical completeness scopes through 2026-07-31; active configurations referenced by those scopes; source-gap review receipts",
+  "scope": "Source-scoped completeness through 2026-12-22, with explicit review-only assessments for active configurations outside the historical source-scoped selection and source-gap review receipts.",
   "status": "needs_review",
-  "review_note": "The committed JSON/Markdown pair remains the historical 2026-08-01 snapshot. This package adds five Stepway folded-mirror width observations and extends source-scoped completeness definitions; it does not regenerate the historical gap snapshot as a current 2026-12-10 report. Do not use its missing-count totals as current portfolio totals.",
-  "deferral": "This report remains a historical baseline for completeness scopes through 2026-07-31. The 2026-12-10 Stepway import and scope additions alter live master data but do not change this historical as-of scope. The provenance sidecar must remain needs_review until a separately reviewed current-state gap report is generated and committed as a paired JSON/Markdown package."
+  "review_note": "This report separates source-scoped missing slots from active configurations whose completeness contracts are empty or explicitly excluded. Observed rows are not treated as proof of full completeness; unresolved source semantics remain visible and no automatic import is authorized.",
+  "deferral": "The four Sandero Hybrid 155 configurations have a registered placeholder scope with no expected technical or equipment slots, so their missing counts cannot be calculated. Six Bigster automatic configurations are assessed separately; their declared 94-item equipment scope is source-covered, while the HDC applicability interpretation remains Do sprawdzenia. The report remains needs_review until the complete portfolio scope and all residual groups receive current evidence review."
 }

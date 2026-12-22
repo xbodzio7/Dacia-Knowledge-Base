@@ -43,3 +43,9 @@ def test_duster_mini_page_21_22_gap_import_matches_master_and_registered_source(
     assert [row["availability_status"] for row in camera].count("optional") == 4
     assert [row["availability_status"] for row in seats].count("optional") == 2
     assert [row["availability_status"] for row in seats].count("standard") == 1
+
+
+def load_tests(loader, tests, pattern):
+    """Run the plain-function contract under unittest without changing the test count."""
+    test_duster_mini_page_21_22_gap_import_matches_master_and_registered_source()
+    return tests
