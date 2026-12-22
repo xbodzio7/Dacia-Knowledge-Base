@@ -577,6 +577,18 @@
       "next": "Pass exact-head CI, merge, rebuild the Striker package with the worker, then perform one-time owner installation and verify page-level resume. Next integrate trusted AE task publication and candidate-result handoff through existing provenance, triage and importer gates."
     }
   },
+  "github_actions_automation": {
+    "trusted_ae_workflow_dispatch": "repository-scoped GitHub App installation token required",
+    "token_permissions": [
+      "Actions: write",
+      "Contents: read",
+      "Pull requests: read"
+    ],
+    "missing_app_behavior": "fail closed; do not silently fall back to GITHUB_TOKEN for trusted AE dispatch",
+    "untrusted_pull_request_policy": "retain GitHub approval requirements for untrusted forks and contributors",
+    "required_checks": "all six exact-head checks remain mandatory",
+    "branch_protection": "unchanged"
+  },
   "review_policy": {
     "review_only_pull_requests": "exception_only",
     "milestone_review_interval_packages": 5,
@@ -624,5 +636,10 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Complete the persistent local Ollama worker and then connect its task inbox/results to the trusted AE coordinator without duplicating the existing importer or weakening provenance and approval gates."
+  "next_action": "Complete the persistent local Ollama worker and then connect its task inbox/results to the trusted AE coordinator without duplicating the existing importer or weakening provenance and approval gates.",
+  "local_ollama_worker": {
+    "initial_task_seed": "installer copies tools/templates/striker-my26-local-ollama-task.json into agent-inbox only when the target task file does not already exist",
+    "existing_task_policy": "preserve existing inbox task; never overwrite",
+    "runtime_status": "installed and started on owner Windows session; first task execution awaits installer update/re-run"
+  }
 }

@@ -45,6 +45,23 @@ jobs:
           ref: main
           persist-credentials: false
 
+      - name: Create repository-scoped GitHub App token for trusted workflow dispatch
+        id: dkb-dispatch-token
+        uses: ./.github/actions/dkb-automation-token
+        with:
+          app-id: ${{ secrets.DKB_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.DKB_AUTOMATION_APP_PRIVATE_KEY }}
+          permission-contents: read
+          permission-pull-requests: read
+          permission-actions: write
+
+      - name: Require App-backed identity for trusted workflow dispatch
+        if: steps.dkb-dispatch-token.outputs.mode != 'github-app'
+        shell: bash
+        run: |
+          echo "::error::Repository-scoped GitHub App token is required for trusted AE workflow dispatch; refusing GITHUB_TOKEN fallback."
+          exit 1
+
       - name: Set up Python
         if: github.event_name != 'schedule' && github.event_name != 'workflow_run'
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
@@ -90,7 +107,7 @@ jobs:
         if: github.event_name != 'workflow_run'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
-          github-token: ${{ github.token }}
+          github-token: ${{ steps.dkb-dispatch-token.outputs.token }}
           script: |
             if (context.ref !== "refs/heads/main") {
               throw new Error("Sandero dispatch is allowed only from trusted main.");
@@ -145,7 +162,7 @@ jobs:
         if: github.event_name != 'workflow_run'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
-          github-token: ${{ github.token }}
+          github-token: ${{ steps.dkb-dispatch-token.outputs.token }}
           script: |
             if (context.ref !== "refs/heads/main") throw new Error("Residual Sandero dispatch requires trusted main.");
             const fs = require("node:fs");
@@ -176,7 +193,7 @@ jobs:
         if: github.event_name != 'workflow_run'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
-          github-token: ${{ github.token }}
+          github-token: ${{ steps.dkb-dispatch-token.outputs.token }}
           script: |
             if (context.ref !== "refs/heads/main") throw new Error("Bigster PDF analysis dispatch requires trusted main.");
             const fs = require("node:fs");
@@ -221,7 +238,7 @@ jobs:
         if: github.event_name != 'workflow_run'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
-          github-token: ${{ github.token }}
+          github-token: ${{ steps.dkb-dispatch-token.outputs.token }}
           script: |
             if (context.ref !== "refs/heads/main") {
               throw new Error("Duster Mini dispatch is allowed only from trusted main.");
@@ -270,7 +287,7 @@ jobs:
       - name: Repair failed canonical baseline checks on exact PR heads
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
-          github-token: ${{ github.token }}
+          github-token: ${{ steps.dkb-dispatch-token.outputs.token }}
           script: |
             if (context.ref !== "refs/heads/main") {
               throw new Error("Canonical baseline repair dispatch requires trusted main.");
@@ -354,7 +371,7 @@ jobs:
       - name: Discover open same-repository PRs and dispatch only missing gates
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
-          github-token: ${{ github.token }}
+          github-token: ${{ steps.dkb-dispatch-token.outputs.token }}
           script: |
             if (context.ref !== "refs/heads/main") {
               throw new Error("DKB Autonomous Engine must execute from trusted main.");

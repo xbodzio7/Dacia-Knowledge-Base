@@ -78,6 +78,14 @@ class DkbGitHubAppTokenContractTests(unittest.TestCase):
         self.assertIn("./.github/actions/dkb-automation-token", merge)
         self.assertIn("github-token: ${{ steps.dkb-merge-token.outputs.token || github.token }}", ae)
         self.assertLess(ae.index("Create merge-only DKB GitHub App token"), ae.index("Merge only exact-head PRs with all six required checks passed"))
+        dispatch = ae.split("- name: Create merge-only DKB GitHub App token", 1)[0]
+        self.assertIn("id: dkb-dispatch-token", dispatch)
+        self.assertIn("permission-actions: write", dispatch)
+        self.assertIn("permission-contents: read", dispatch)
+        self.assertIn("permission-pull-requests: read", dispatch)
+        self.assertIn("github-token: ${{ steps.dkb-dispatch-token.outputs.token }}", dispatch)
+        self.assertIn("steps.dkb-dispatch-token.outputs.mode != 'github-app'", dispatch)
+        self.assertNotIn("github-token: ${{ github.token }}", dispatch)
 
 
 if __name__ == "__main__":

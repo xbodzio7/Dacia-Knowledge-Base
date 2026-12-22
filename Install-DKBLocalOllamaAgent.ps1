@@ -29,6 +29,18 @@ if (-not $modelFound) {
 New-Item -ItemType Directory -Force -Path (Join-Path $root "agent-inbox") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $root "agent-state") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $root "agent-logs") | Out-Null
+$taskTemplate = Join-Path $root "tools\templates\striker-my26-local-ollama-task.json"
+$taskInboxPath = Join-Path $root "agent-inbox\striker-my26-20261102.json"
+if (-not (Test-Path -LiteralPath $taskInboxPath)) {
+    if (-not (Test-Path -LiteralPath $taskTemplate -PathType Leaf)) {
+        throw "Initial Striker task template is missing: $taskTemplate"
+    }
+    Copy-Item -LiteralPath $taskTemplate -Destination $taskInboxPath
+    Write-Host "Initial Striker MY26 task added to the local agent inbox."
+}
+else {
+    Write-Host "Existing local inbox task preserved; no task file was overwritten."
+}
 $arguments = '-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + $launcher + '"'
 $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $arguments -WorkingDirectory $root
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
