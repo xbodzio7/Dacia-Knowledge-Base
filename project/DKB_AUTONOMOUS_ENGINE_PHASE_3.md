@@ -300,3 +300,18 @@ Two remaining trusted write paths now use the shared repository-scoped token hel
 - `.github/workflows/dkb-autonomous-engine.yml` requests only `Pull requests: write` for the final exact-head merge API call. PR discovery, current-base comparison, required-check reads and workflow dispatches continue to use `GITHUB_TOKEN`.
 
 The AE merge token is intended to let GitHub recognize the final merge as App-authored, allowing downstream events to run instead of being suppressed as they can be for `GITHUB_TOKEN` writes. Coverage Refresh is deliberately excluded: its push-triggered workflow definition and reconciliation code come from the pushed branch, so even a step-scoped App token would be unsafe. It remains on `GITHUB_TOKEN` until a separate trusted-main publisher validates the exact source run, artifact and branch before writing. This remains pending exact-head required CI and a production observation after the owner configures the App. It does not bypass approval policies for untrusted PRs, alter branch protection, or relax any required check.
+
+
+## 2026-12-22 — Persistent local Ollama worker (implementation branch)
+
+A first persistent local execution worker is being added as the local counterpart to the trusted AE coordinator. It deliberately composes the existing semantic batch runner rather than creating a second extractor or importer.
+
+- `tools/dkb_local_ollama_agent.py` polls a local JSON task inbox, validates a strict task schema and root-contained paths, invokes only the existing `dkb_ollama_batch_runner.py`, and stores durable task state.
+- Per-page candidate files remain immutable. If the process or model fails part-way through, a later attempt reuses already verified page outputs and resumes missing pages.
+- A task is marked complete only after the worker independently checks every non-empty page output's source code/SHA, page number, input-text SHA-256, candidate-list shape, candidate-only flag and no-master-write flag.
+- Retries are bounded to three attempts with exponential backoff. The model and endpoint remain the existing local-only `qwen2.5:7b-instruct` / loopback Ollama configuration.
+- `Install-DKBLocalOllamaAgent.ps1` registers a current-user Windows Scheduled Task at logon; the launcher retains progress in `agent-logs/worker.log`. No administrator rights, self-hosted GitHub runner, public Ollama endpoint, TinyFish, GitHub credentials or paid service are needed.
+- The Striker package builder now includes the worker and an explicit eight-page task template. The worker's output directory is the existing `candidates` folder, preserving the ability to reuse prior local page outputs when the package is extracted over the existing folder.
+- Safety boundary: local worker outputs remain candidate-only and review-only. It cannot create import specs, call the AE importer, publish GitHub changes or write master data.
+- **Not yet implemented:** trusted AE publication of tasks into the local inbox and a provenance-bound return channel for candidate outputs. Those are the next integration increment; do not describe the local worker alone as full end-to-end autonomy.
+- Acceptance: focused worker tests, all six required exact-head checks, successful package rebuild, then one owner-side installation and page-level runtime observation. Existing source text is reused; no PDF extraction/rendering is introduced.

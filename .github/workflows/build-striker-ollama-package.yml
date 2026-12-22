@@ -7,6 +7,10 @@ on:
       - ".github/workflows/build-striker-ollama-package.yml"
       - "tools/dkb_ollama_batch_runner.py"
       - "tools/dkb_ollama_semantic_extractor.py"
+      - "tools/dkb_local_ollama_agent.py"
+      - "tools/templates/striker-my26-local-ollama-task.json"
+      - "Install-DKBLocalOllamaAgent.ps1"
+      - "Start-DKBLocalOllamaAgent.ps1"
       - "run-striker-ollama.ps1"
   workflow_dispatch:
 
@@ -108,6 +112,12 @@ jobs:
           tools.mkdir()
           shutil.copy2("tools/dkb_ollama_batch_runner.py", tools / "dkb_ollama_batch_runner.py")
           shutil.copy2("tools/dkb_ollama_semantic_extractor.py", tools / "dkb_ollama_semantic_extractor.py")
+          shutil.copy2("tools/dkb_local_ollama_agent.py", tools / "dkb_local_ollama_agent.py")
+          inbox = package / "agent-inbox"
+          inbox.mkdir()
+          shutil.copy2("tools/templates/striker-my26-local-ollama-task.json", inbox / "striker-my26.json")
+          shutil.copy2("Install-DKBLocalOllamaAgent.ps1", package / "Install-DKBLocalOllamaAgent.ps1")
+          shutil.copy2("Start-DKBLocalOllamaAgent.ps1", package / "Start-DKBLocalOllamaAgent.ps1")
           print("Package assembled; all eight retained page-text files match the verified receipt.")
           PY
           cp run-striker-ollama.ps1 "${PACKAGE_DIR}/run-striker-ollama.ps1"
@@ -117,7 +127,13 @@ jobs:
           Requirements: Windows PowerShell 5.1 or newer, Python 3.10+, Ollama running locally,
           and model qwen2.5:7b-instruct already installed.
 
-          One command from this extracted folder:
+          One-time persistent worker installation from this extracted folder:
+            powershell -ExecutionPolicy Bypass -File .\\Install-DKBLocalOllamaAgent.ps1
+
+          The installer registers a per-user Windows scheduled task. It polls the
+          bundled explicit task every 60 seconds, runs the existing local Ollama
+          batch runner, saves retry state, and resumes completed pages from .\\candidates.
+          Progress is recorded in .\\agent-logs\\worker.log. To run once manually instead:
             powershell -ExecutionPolicy Bypass -File .\\run-striker-ollama.ps1
 
           The package reuses retained page text from the verified original artifact.
