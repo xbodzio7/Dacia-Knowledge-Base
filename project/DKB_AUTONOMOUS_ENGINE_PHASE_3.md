@@ -324,3 +324,8 @@ The trusted-main AE coordinator now uses the shared repository-scoped GitHub App
 The existing separate merge token remains restricted to Pull requests write and retains exact-head validation. No branch protection, required-check policy, source evidence, importer gate or master data is changed. GitHub approval requirements for untrusted forks/contributors remain in force; this change does not globally disable approvals and does not guarantee that manually-created PRs outside the App-backed path are approval-free.
 
 A regression test asserts the token helper, least-privilege scope, fail-closed mode and replacement of all six trusted AE dispatch-script GITHUB_TOKEN uses. Acceptance remains exact-head required CI plus a production observation showing App-authenticated downstream workflow dispatch. The first App-authenticated dispatch observation is pending merge and post-merge run.
+
+
+### Local worker bootstrap follow-up (2026-12-22)
+
+The first owner installation confirmed the scheduled worker starts. A packaging review found that the installer did not copy the included Striker task template into the inbox, leaving the worker idle until a task was manually placed there. The installer now seeds that task only if absent and preserves existing inbox work. The updated package must be installed/re-run once to start the first Striker task; no PDF extraction is repeated.
