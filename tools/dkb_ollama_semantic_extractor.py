@@ -180,7 +180,8 @@ def validate_model_payload(
     _ensure(bool(model.strip()), "model must not be empty")
 
     candidates: list[dict[str, Any]] = []
-    seen: set[tuple[str, str, str]] = set()\n    duplicate_candidates_omitted = 0
+    seen: set[tuple[str, str, str]] = set()
+    duplicate_candidates_omitted = 0
     required = {"field_label", "value", "source_quote", "candidate_kind"}
     for index, raw in enumerate(raw_candidates, start=1):
         _ensure(isinstance(raw, dict), f"candidate {index} must be an object")
@@ -244,7 +245,8 @@ def validate_model_payload(
         "unresolved": unresolved,
         "safety": {
             "candidate_only": True,
-            "invalid_model_candidates_omitted": len(unresolved) - initial_unresolved_count - duplicate_candidates_omitted,\n            "duplicate_candidates_omitted": duplicate_candidates_omitted,
+            "invalid_model_candidates_omitted": len(unresolved) - initial_unresolved_count - duplicate_candidates_omitted,
+            "duplicate_candidates_omitted": duplicate_candidates_omitted,
             "unknown_top_level_fields_ignored": bool(unknown_top_level_fields),
             "source_quotes_verified_exactly": True,
             "values_verified_within_quotes": True,
