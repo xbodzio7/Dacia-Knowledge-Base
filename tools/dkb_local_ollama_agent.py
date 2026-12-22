@@ -10,6 +10,7 @@ text anywhere except a loopback Ollama endpoint.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -53,7 +54,7 @@ def _read_json(path: Path) -> dict[str, Any]:
 
 def _atomic_json(path: Path, value: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + f".{os.getpid()}.tmp")
+    temporary = path.with_name(path.name + f".{os.getpid()}.{time.time_ns()}.tmp")
     with temporary.open("x", encoding="utf-8", newline="\n") as handle:
         json.dump(value, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
@@ -138,6 +139,38 @@ def _load_state(path: Path, task_id: str) -> dict[str, Any]:
     return state
 
 
+def _verify_candidate_outputs(task: dict[str, Any]) -> dict[str, Any]:
+    manifest = _read_json(task["manifest"])
+    outputs = []
+    total_candidates = 0
+    for page in task["pages"]:
+        page_text_path = task["page_text_dir"] / f"page-{page:02d}.txt"
+        source_text = page_text_path.read_text(encoding="utf-8")
+        if not source_text.strip():
+            continue
+        output_path = task["output_dir"] / f"page-{page:02d}.candidates.json"
+        if not output_path.is_file():
+            raise AgentError(f"batch runner reported success but output is missing: {output_path.name}")
+        result = _read_json(output_path)
+        source = result.get("source", {})
+        safety = result.get("safety", {})
+        expected_hash = hashlib.sha256(source_text.encode("utf-8")).hexdigest()
+        if (
+            result.get("kind") != "dkb_ollama_semantic_candidates"
+            or source.get("source_code") != manifest.get("source_code")
+            or source.get("source_sha256") != manifest.get("source_sha256")
+            or source.get("page") != page
+            or result.get("input_text_sha256") != expected_hash
+            or not isinstance(result.get("candidates"), list)
+            or safety.get("candidate_only") is not True
+            or safety.get("master_data_mutated") is not False
+        ):
+            raise AgentError(f"candidate output failed local integrity checks: {output_path.name}")
+        outputs.append(output_path.name)
+        total_candidates += len(result["candidates"])
+    return {"output_files": outputs, "candidate_count": total_candidates}
+
+
 def process_task(
     task_path: Path,
     *,
@@ -198,15 +231,24 @@ def process_task(
     state["last_stdout"] = completed.stdout[-12000:]
     state["last_stderr"] = completed.stderr[-6000:]
     if completed.returncode == 0:
-        state.update({
-            "status": "completed",
-            "completed_at": _timestamp(),
-            "result_path": str((task["output_dir"] / "batch-result.json").relative_to(work_root.resolve()))
-            if (task["output_dir"] / "batch-result.json").exists() else None,
-            "master_data_mutated": False,
-        })
-        _atomic_json(state_path, state)
-        return {"task_id": task["task_id"], "status": "completed", "attempts": state["attempts"]}
+        try:
+            verified = _verify_candidate_outputs(task)
+        except (AgentError, OSError, json.JSONDecodeError) as exc:
+            state["last_error"] = f"output_verification_failed: {exc}"
+        else:
+            state.update({
+                "status": "completed",
+                "completed_at": _timestamp(),
+                "output_files": verified["output_files"],
+                "candidate_count": verified["candidate_count"],
+                "master_data_mutated": False,
+            })
+            _atomic_json(state_path, state)
+            return {
+                "task_id": task["task_id"], "status": "completed",
+                "attempts": state["attempts"], "candidate_count": verified["candidate_count"],
+            }
+
     if state["attempts"] >= MAX_ATTEMPTS:
         state.update({"status": "failed_permanent", "last_error": "retry_limit_reached"})
     else:
