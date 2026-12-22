@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-22",
+  "updated_on": "2026-12-23",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2193,
+    "tests": 2195,
     "csv_files": 49,
     "rows": 24819,
     "configuration_values": 9219,
@@ -640,6 +640,6 @@
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
-    "runtime_status": "PR #1220 merged to main as a5481e4e90c1de4fed4fd39726343192fff1455f after the duplicate-candidate isolation fix. Post-merge Quality, Repository Baselines and Striker package build all succeeded. Latest package artifact 17598538980 (SHA-256 6aa97616e238e52c1757f5c4c8039e6748c348c59e11027aa1ac780809f498a8) contains the corrected extractor and reuses the verified eight-page source-text bundle; extraction_reused=true and pdf_reextracted=false. Local runtime outcome remains unverified until the owner supplies the current agent-state JSON or worker.log."
+    "runtime_status": "Owner supplied state for task striker-my26-20261102: failed_permanent after three attempts, last failure was a repeated candidate on page 5. This run predates PR #1220 duplicate isolation. This change adds an explicit --requeue-task command that only requeues failed_permanent tasks, preserves recovery diagnostics and candidate outputs, resets the bounded attempt counter, and does not mutate master data. After merge, rebuild the local worker package and requeue the task once; verified earlier pages will be reused."
   }
 }
