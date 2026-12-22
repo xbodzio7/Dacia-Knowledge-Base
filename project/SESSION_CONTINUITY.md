@@ -2889,3 +2889,12 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Root cause: OllamaClient.generate() rejected malformed inner model JSON before extract_candidates() could use its bounded repair path. The repair retry previously handled schema/evidence validation failures but not malformed/truncated JSON.
 - Corrective change in progress: move inner JSON parsing to extract_candidates(), allow exactly one bounded repair attempt for malformed/truncated JSON, then fail closed if the second response is malformed; request a larger explicit context/output budget (8,192 context / 4,096 output tokens) and retain the 1,200-second timeout. Strict exact-source candidate validation and candidate-only output remain unchanged.
 - Resume: the batch runner reuses verified outputs for pages 1–3. After the repaired package is built, rerun it in the same folder; those pages should be reused and only page 4 retried. Never delete or overwrite the existing candidate folder.
+
+
+## 2026-12-22 — Striker Ollama extra top-level JSON metadata recovery
+
+- The owner reran the JSON-retry package. Pages 1–3 reused verified outputs and page 4 completed with 39 candidates; page 5 then failed with `model response must contain exactly candidates and unresolved`.
+- Diagnosis: the model returned a JSON object with the required `candidates` and `unresolved` fields plus at least one additional top-level metadata field. The validator rejected the entire page before candidate-level validation.
+- Corrective change: accept the two required top-level keys when present, discard any unknown top-level metadata, and record only the ignored field names in `unresolved`. Missing required keys still fail closed. Candidate objects remain strictly schema-checked; unsupported candidate fields, invalid candidate kinds, duplicates, and non-verbatim values are not accepted. Exact source-text validation and locally constructed evidence excerpts remain unchanged.
+- Added regression coverage for harmless extra metadata and for missing required keys. No PDF extraction/rendering, existing candidate overwrite, master-data mutation, or validation bypass.
+- Resume after merge: reuse pages 1–4 and rerun from the existing package folder; page 5 is the first page expected to be retried. Preserve the existing `candidates` directory.
