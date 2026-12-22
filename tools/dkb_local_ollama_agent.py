@@ -171,6 +171,63 @@ def _verify_candidate_outputs(task: dict[str, Any]) -> dict[str, Any]:
     return {"output_files": outputs, "candidate_count": total_candidates}
 
 
+def requeue_failed_task(work_root: Path, task_id: str) -> dict[str, Any]:
+    """Explicitly requeue one exhausted task after its cause has been corrected.
+
+    Candidate outputs are deliberately left untouched so the batch runner can
+    reuse every previously verified page. The exhausted attempt record is kept
+    in recovery_history for auditability.
+    """
+    if not isinstance(task_id, str) or not TASK_ID_RE.fullmatch(task_id):
+        raise AgentError("task_id must be a lowercase safe identifier")
+    root = work_root.resolve()
+    state_path = root / "agent-state" / f"{task_id}.json"
+    if state_path.is_symlink():
+        raise AgentError("task state must not be a symbolic link")
+    if not state_path.is_file():
+        raise AgentError(f"persisted task state does not exist: {state_path.name}")
+    state = _load_state(state_path, task_id)
+    status = state.get("status")
+    if status != "failed_permanent":
+        raise AgentError(
+            f"only failed_permanent tasks can be requeued; current status is {status!r}"
+        )
+    history = state.get("recovery_history", [])
+    if not isinstance(history, list):
+        raise AgentError("persisted recovery_history must be a list")
+    history = list(history)
+    history.append({
+        "status": status,
+        "attempts": state.get("attempts"),
+        "last_error": state.get("last_error"),
+        "last_exit_code": state.get("last_exit_code"),
+        "finished_at": state.get("finished_at"),
+        "last_stdout": state.get("last_stdout", ""),
+        "last_stderr": state.get("last_stderr", ""),
+        "requeued_at": _timestamp(),
+    })
+    state.update({
+        "status": "pending",
+        "attempts": 0,
+        "last_error": None,
+        "retry_after": None,
+        "last_exit_code": None,
+        "last_stdout": "",
+        "last_stderr": "",
+        "finished_at": None,
+        "requeued_at": _timestamp(),
+        "recovery_history": history,
+    })
+    _atomic_json(state_path, state)
+    return {
+        "task_id": task_id,
+        "status": "pending",
+        "attempts": 0,
+        "recovery_history_count": len(history),
+        "candidate_outputs_preserved": True,
+    }
+
+
 def process_task(
     task_path: Path,
     *,
@@ -291,10 +348,18 @@ def main() -> int:
     parser.add_argument("--runner", type=Path, default=None)
     parser.add_argument("--poll-seconds", type=int, default=60)
     parser.add_argument("--once", action="store_true", help="scan the inbox once and exit")
+    parser.add_argument("--requeue-task", help="explicitly requeue one failed_permanent task after a code fix")
     args = parser.parse_args()
     if args.poll_seconds < MIN_POLL_SECONDS or args.poll_seconds > MAX_POLL_SECONDS:
         parser.error(f"--poll-seconds must be between {MIN_POLL_SECONDS} and {MAX_POLL_SECONDS}")
     work_root = args.work_root.resolve()
+    if args.requeue_task:
+        try:
+            print(json.dumps(requeue_failed_task(work_root, args.requeue_task), ensure_ascii=False), flush=True)
+            return 0
+        except AgentError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
     task_dir = _inside(work_root, str(args.task_dir), "task_dir")
     runner_path = args.runner.resolve() if args.runner else Path(__file__).with_name("dkb_ollama_batch_runner.py")
     try:
