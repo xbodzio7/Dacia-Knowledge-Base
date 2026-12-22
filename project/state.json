@@ -638,8 +638,8 @@
   },
   "next_action": "Complete the persistent local Ollama worker and then connect its task inbox/results to the trusted AE coordinator without duplicating the existing importer or weakening provenance and approval gates.",
   "local_ollama_worker": {
-    "initial_task_seed": "installer copies tools/templates/striker-my26-local-ollama-task.json into agent-inbox only when the target task file does not already exist",
-    "existing_task_policy": "preserve existing inbox task; never overwrite",
-    "runtime_status": "installed and started on owner Windows session; first task execution awaits installer update/re-run"
+    "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
+    "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
+    "runtime_status": "owner confirmed installer installed and started the scheduled worker; actual task progress awaits local worker.log observation"
   }
 }
