@@ -63,6 +63,8 @@ def _atomic_json(path: Path, value: dict[str, Any]) -> None:
 def _inside(root: Path, relative: str, label: str) -> Path:
     if not isinstance(relative, str) or not relative.strip():
         raise AgentError(f"{label} must be a non-empty relative path")
+    if "\\\\" in relative or re.match(r"^[A-Za-z]:", relative):
+        raise AgentError(f"{label} must use a relative POSIX-style path")
     candidate = Path(relative)
     if candidate.is_absolute() or any(part in {"..", ""} for part in candidate.parts):
         raise AgentError(f"{label} must stay inside the configured work root")
@@ -81,6 +83,10 @@ def validate_task(task: dict[str, Any], work_root: Path) -> dict[str, Any]:
     missing = required - set(task)
     if missing:
         raise AgentError(f"task is missing required fields: {sorted(missing)}")
+    allowed = required | {"model", "timeout_seconds"}
+    unknown = set(task) - allowed
+    if unknown:
+        raise AgentError(f"task contains unsupported fields: {sorted(unknown)}")
     if task["schema_version"] != 1 or task["kind"] != TASK_KIND:
         raise AgentError("unsupported local Ollama task contract")
     task_id = task["task_id"]
@@ -226,6 +232,8 @@ def scan_once(task_dir: Path, *, work_root: Path, runner_path: Path) -> list[dic
     results = []
     for task_path in sorted(task_dir.glob("*.json")):
         try:
+            if task_path.is_symlink():
+                raise AgentError("task inbox entries must not be symbolic links")
             result = process_task(task_path, work_root=work_root, runner_path=runner_path)
         except AgentError as exc:
             result = {"task_file": task_path.name, "status": "rejected", "error": str(exc)}
