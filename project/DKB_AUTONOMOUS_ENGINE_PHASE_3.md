@@ -315,3 +315,12 @@ A first persistent local execution worker is being added as the local counterpar
 - Safety boundary: local worker outputs remain candidate-only and review-only. It cannot create import specs, call the AE importer, publish GitHub changes or write master data.
 - **Not yet implemented:** trusted AE publication of tasks into the local inbox and a provenance-bound return channel for candidate outputs. Those are the next integration increment; do not describe the local worker alone as full end-to-end autonomy.
 - Acceptance: focused worker tests, all six required exact-head checks, successful package rebuild, then one owner-side installation and page-level runtime observation. Existing source text is reused; no PDF extraction/rendering is introduced.
+
+
+## 2026-12-22 — App-authenticated trusted workflow dispatch
+
+The trusted-main AE coordinator now uses the shared repository-scoped GitHub App token helper for workflow dispatch and the associated PR/workflow discovery API calls. The dispatch token is restricted to Actions write, Contents read and Pull requests read. If the App secrets are absent or token minting fails, the dispatch job fails closed instead of silently falling back to `GITHUB_TOKEN`. This avoids event suppression associated with `GITHUB_TOKEN`-initiated writes and makes the automation identity explicit.
+
+The existing separate merge token remains restricted to Pull requests write and retains exact-head validation. No branch protection, required-check policy, source evidence, importer gate or master data is changed. GitHub approval requirements for untrusted forks/contributors remain in force; this change does not globally disable approvals and does not guarantee that manually-created PRs outside the App-backed path are approval-free.
+
+A regression test asserts the token helper, least-privilege scope, fail-closed mode and replacement of all six trusted AE dispatch-script GITHUB_TOKEN uses. Acceptance remains exact-head required CI plus a production observation showing App-authenticated downstream workflow dispatch. The first App-authenticated dispatch observation is pending merge and post-merge run.
