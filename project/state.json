@@ -636,5 +636,10 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Complete the persistent local Ollama worker and then connect its task inbox/results to the trusted AE coordinator without duplicating the existing importer or weakening provenance and approval gates."
+  "next_action": "Complete the persistent local Ollama worker and then connect its task inbox/results to the trusted AE coordinator without duplicating the existing importer or weakening provenance and approval gates.",
+  "local_ollama_worker": {
+    "initial_task_seed": "installer copies tools/templates/striker-my26-local-ollama-task.json into agent-inbox only when the target task file does not already exist",
+    "existing_task_policy": "preserve existing inbox task; never overwrite",
+    "runtime_status": "installed and started on owner Windows session; first task execution awaits installer update/re-run"
+  }
 }
