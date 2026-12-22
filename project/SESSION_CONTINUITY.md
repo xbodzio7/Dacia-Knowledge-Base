@@ -2930,3 +2930,8 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Added a regression contract requiring App-backed dispatch, the minimum token scope and fail-closed behavior. Updated canonical state and Phase 3 documentation.
 - This addresses workflow dispatches and AE-owned trusted write paths. It does not disable GitHub's approval rules for untrusted forks/contributors, and it cannot guarantee approval-free execution for PRs created manually outside the App-backed automation. Do not change branch protection or global Actions approval settings.
 - Current remaining work: exact-head CI and merge of the App-dispatch change; then install the verified local worker package on the owner's Windows machine and implement trusted AE task publication plus provenance-bound result handoff. The local worker itself remains candidate-only; no master-data writes.
+
+
+## 2026-12-22 — Local worker initial task bootstrap correction
+
+The owner installed and started the persistent Windows local Ollama worker. Review of the installer showed it created the inbox but did not seed the packaged Striker task, so the worker could remain healthy but idle. The installer now copies `tools/templates/striker-my26-local-ollama-task.json` into `agent-inbox/striker-my26-20261102.json` only when that target does not exist. Re-running the installer preserves any existing task and does not overwrite work. After this installer update is merged and packaged, the owner must run the installer once more; it will seed the task and restart the scheduled worker. Candidate outputs remain review-only and do not write master data.
