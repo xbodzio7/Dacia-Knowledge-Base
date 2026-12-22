@@ -102,14 +102,19 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
         self.assertIn("Eco-G 130", result["unresolved"][0])
         self.assertEqual(result["safety"]["invalid_model_candidates_omitted"], 1)
 
-    def test_duplicate_candidate_is_rejected(self) -> None:
-        invalid = json.loads(json.dumps(self.payload))
-        invalid["candidates"].append(dict(invalid["candidates"][0]))
-        with self.assertRaisesRegex(SemanticExtractionError, "duplicates"):
-            validate_model_payload(
-                invalid, source_text=SOURCE, source_code="src_test",
-                source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
-            )
+    def test_duplicate_candidate_is_omitted_without_losing_valid_candidates(self) -> None:
+        duplicated = json.loads(json.dumps(self.payload))
+        duplicated["candidates"].append(dict(duplicated["candidates"][0]))
+        result = validate_model_payload(
+            duplicated, source_text=SOURCE, source_code="src_test",
+            source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
+        )
+        self.assertEqual(result["candidate_count"], 2)
+        self.assertEqual(len(result["unresolved"]), 1)
+        self.assertIn("duplicate of an earlier candidate", result["unresolved"][0])
+        self.assertEqual(result["safety"]["duplicate_candidates_omitted"], 1)
+        self.assertEqual(result["safety"]["invalid_model_candidates_omitted"], 0)
+        self.assertFalse(result["safety"]["master_data_mutated"])
 
     def test_unknown_top_level_metadata_is_ignored_and_recorded(self) -> None:
         with_metadata = dict(self.payload, page=5, status="complete")
