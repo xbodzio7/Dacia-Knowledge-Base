@@ -549,6 +549,32 @@
       "tested_head_sha": "c02b103b469ce1a4b0586f5a25eedd4fd90d407a",
       "required_checks": "6/6 passed on exact PR head",
       "merged_on": "2026-12-21"
+    },
+    "local_ollama_worker": {
+      "status": "implementation_on_review_branch",
+      "branch": "feat/dkb-persistent-local-ollama-worker-20261222",
+      "worker": "tools/dkb_local_ollama_agent.py",
+      "windows_installer": "Install-DKBLocalOllamaAgent.ps1",
+      "launcher": "Start-DKBLocalOllamaAgent.ps1",
+      "task_template": "tools/templates/striker-my26-local-ollama-task.json",
+      "behavior": [
+        "polls a local explicit task inbox every 60 seconds",
+        "invokes only the existing dkb_ollama_batch_runner.py with validated task paths and explicit pages",
+        "persists per-task attempts, status, retry_after and output inventory",
+        "reuses immutable per-page candidate files after interruption",
+        "verifies every non-empty page candidate file, source identity, page-text SHA-256 and candidate-only safety flags before marking a task complete",
+        "uses bounded retries (maximum three attempts) with exponential backoff",
+        "Windows Task Scheduler starts the worker at user logon; no administrator privilege is requested"
+      ],
+      "safeguards": [
+        "local Ollama loopback only through the existing runner",
+        "fixed qwen2.5:7b-instruct model and maximum 1200-second request timeout",
+        "task schema rejects unknown fields, absolute paths, parent traversal and Windows backslash paths",
+        "no arbitrary shell commands or script paths are accepted from task JSON",
+        "no GitHub credentials, network publishing, import-spec creation or master-data writes"
+      ],
+      "limitation": "This first increment is a persistent local execution worker with a bundled task inbox. Trusted AE-to-local task publication and candidate-result submission back to AE are not implemented yet; they are the next integration increment. Local results remain review-only.",
+      "next": "Pass exact-head CI, merge, rebuild the Striker package with the worker, then perform one-time owner installation and verify page-level resume. Next integrate trusted AE task publication and candidate-result handoff through existing provenance, triage and importer gates."
     }
   },
   "review_policy": {
@@ -598,5 +624,5 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Run the focused six-family current-cennik reconciliation on the current branch; reuse existing page reviews and imports, and do not process brochure candidates until the owner changes the source scope."
+  "next_action": "Complete the persistent local Ollama worker and then connect its task inbox/results to the trusted AE coordinator without duplicating the existing importer or weakening provenance and approval gates."
 }
