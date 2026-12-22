@@ -329,3 +329,8 @@ A regression test asserts the token helper, least-privilege scope, fail-closed m
 ### Local worker bootstrap follow-up (2026-12-22)
 
 The first owner installation confirmed the scheduled worker starts. A packaging review found that the installer did not copy the included Striker task template into the inbox, leaving the worker idle until a task was manually placed there. The installer now seeds that task only if absent and preserves existing inbox work. The updated package must be installed/re-run once to start the first Striker task; no PDF extraction is repeated.
+
+
+### Local worker inbox packaging verification correction (2026-12-22)
+
+The built package already contains `agent-inbox/striker-my26.json`, and the worker scans all JSON tasks in that directory. The prior installer change that attempted to copy a second task from a missing template was based on an incorrect assumption and is being reverted. No second install is needed merely to seed the task. Runtime progress must be checked in the owner's `agent-logs/worker.log`.
