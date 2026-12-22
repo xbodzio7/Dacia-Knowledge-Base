@@ -2940,3 +2940,12 @@ The owner installed and started the persistent Windows local Ollama worker. Revi
 ## 2026-12-22 — Local worker inbox packaging verification correction
 
 A review of the successfully built 18-file worker package confirmed that the Striker task is already included as `agent-inbox/striker-my26.json`; the agent scans `agent-inbox/*.json`. The previous installer follow-up incorrectly assumed the inbox was empty and referenced a non-existent template path. That unnecessary copy block is being removed. The installer should only register/start the worker and leave the packaged inbox intact. The owner confirmed installation/startup; the next runtime check is the local `agent-logs/worker.log`, not another reinstall or task copy. Candidate-only safeguards remain unchanged.
+
+
+## 2026-12-22 — Ollama duplicate-candidate isolation
+
+- The owner's persistent local worker reached Striker page 5 after reusing verified candidate outputs for pages 1–4. The page-5 model response contained a repeated candidate; the extractor rejected the entire page with `candidate 5 duplicates an earlier candidate`, consuming a bounded retry.
+- Root cause: exact duplicate rows were treated as a fatal page-level error even though each first occurrence had already passed strict schema and exact source-text validation. This unnecessarily discarded all valid candidates on that page.
+- Corrective change: retain the first validated occurrence and omit subsequent exact duplicate rows individually, recording a bounded unresolved note and a dedicated `duplicate_candidates_omitted` safety count. Non-verbatim values remain isolated separately; candidate schema, exact source evidence, source provenance and candidate-only/no-master-write safeguards are unchanged.
+- Regression test verifies that a duplicate is omitted while all unique valid candidates survive. The failed page has no completed output, so after the corrected package is installed it can be retried; verified outputs from earlier pages must be reused, not regenerated.
+- No PDF extraction/rendering, master-data mutation, importer execution, provenance relaxation, or duplicate candidate import is permitted.

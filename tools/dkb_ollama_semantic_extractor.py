@@ -181,6 +181,7 @@ def validate_model_payload(
 
     candidates: list[dict[str, Any]] = []
     seen: set[tuple[str, str, str]] = set()
+    duplicate_candidates_omitted = 0
     required = {"field_label", "value", "source_quote", "candidate_kind"}
     for index, raw in enumerate(raw_candidates, start=1):
         _ensure(isinstance(raw, dict), f"candidate {index} must be an object")
@@ -212,7 +213,15 @@ def validate_model_payload(
         _ensure(len(item["source_quote"]) <= 2_000,
                 f"candidate {index} source_quote is too long")
         identity = (item["field_label"], item["value"], item["source_quote"])
-        _ensure(identity not in seen, f"candidate {index} duplicates an earlier candidate")
+        if identity in seen:
+            # Duplicate model rows carry no additional evidence. Omit only the
+            # repeated row and retain the first validated occurrence.
+            unresolved.append(
+                f"Candidate {index} omitted: duplicate of an earlier candidate; "
+                f"field_label={item['field_label']!r}; value={item['value']!r}"
+            )
+            duplicate_candidates_omitted += 1
+            continue
         seen.add(identity)
         candidates.append({
             "candidate_id": _candidate_id(source_sha256, page, item),
@@ -236,7 +245,8 @@ def validate_model_payload(
         "unresolved": unresolved,
         "safety": {
             "candidate_only": True,
-            "invalid_model_candidates_omitted": len(unresolved) - initial_unresolved_count,
+            "invalid_model_candidates_omitted": len(unresolved) - initial_unresolved_count - duplicate_candidates_omitted,
+            "duplicate_candidates_omitted": duplicate_candidates_omitted,
             "unknown_top_level_fields_ignored": bool(unknown_top_level_fields),
             "source_quotes_verified_exactly": True,
             "values_verified_within_quotes": True,
