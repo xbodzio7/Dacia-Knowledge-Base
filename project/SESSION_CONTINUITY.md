@@ -2898,3 +2898,13 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Corrective change: accept the two required top-level keys when present, discard any unknown top-level metadata, and record only the ignored field names in `unresolved`. Missing required keys still fail closed. Candidate objects remain strictly schema-checked; unsupported candidate fields, invalid candidate kinds, duplicates, and non-verbatim values are not accepted. Exact source-text validation and locally constructed evidence excerpts remain unchanged.
 - Added regression coverage for harmless extra metadata and for missing required keys. No PDF extraction/rendering, existing candidate overwrite, master-data mutation, or validation bypass.
 - Resume after merge: reuse pages 1–4 and rerun from the existing package folder; page 5 is the first page expected to be retried. Preserve the existing `candidates` directory.
+
+
+## 2026-12-22 — Striker Ollama constrained-output contract
+
+- The owner reran the top-level-metadata package. Pages 1–4 were reused, but page 5 failed because Qwen returned a JSON object without the required `candidates` and/or `unresolved` fields, including after the existing single repair attempt.
+- The previous `format: "json"` request guaranteed JSON syntax only, not the DKB payload shape. Replaced it with Ollama's JSON Schema constrained-output mode: the top-level object must contain `candidates` and `unresolved`, candidate objects have only the three requested fields, and candidate kinds are enumerated.
+- A missing `unresolved` list is now safely interpreted as empty when `candidates` is present; a missing `candidates` list still fails closed. All existing candidate-level exact source-text checks, source provenance, candidate-only output and no-master-write guarantees remain unchanged.
+- Added regression coverage for schema-constrained requests, missing-unresolved recovery and missing-candidates rejection. This should reduce format drift at generation time rather than repeatedly repairing malformed outputs after generation.
+- No PDF extraction/rendering, prior candidate overwrite, master-data mutation, remote model call or trust-boundary change.
+- Next: run the rebuilt package in the existing folder. Verified candidate files from pages 1–4 are reusable; page 5 is the first page without a completed artifact.
