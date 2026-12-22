@@ -2935,3 +2935,8 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 ## 2026-12-22 — Local worker initial task bootstrap correction
 
 The owner installed and started the persistent Windows local Ollama worker. Review of the installer showed it created the inbox but did not seed the packaged Striker task, so the worker could remain healthy but idle. The installer now copies `tools/templates/striker-my26-local-ollama-task.json` into `agent-inbox/striker-my26-20261102.json` only when that target does not exist. Re-running the installer preserves any existing task and does not overwrite work. After this installer update is merged and packaged, the owner must run the installer once more; it will seed the task and restart the scheduled worker. Candidate outputs remain review-only and do not write master data.
+
+
+## 2026-12-22 — Local worker inbox packaging verification correction
+
+A review of the successfully built 18-file worker package confirmed that the Striker task is already included as `agent-inbox/striker-my26.json`; the agent scans `agent-inbox/*.json`. The previous installer follow-up incorrectly assumed the inbox was empty and referenced a non-existent template path. That unnecessary copy block is being removed. The installer should only register/start the worker and leave the packaged inbox intact. The owner confirmed installation/startup; the next runtime check is the local `agent-logs/worker.log`, not another reinstall or task copy. Candidate-only safeguards remain unchanged.
