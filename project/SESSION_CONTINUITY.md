@@ -2958,3 +2958,11 @@ A review of the successfully built 18-file worker package confirmed that the Str
 - Latest package artifact #17598538980 has SHA-256 `6aa97616e238e52c1757f5c4c8039e6748c348c59e11027aa1ac780809f498a8`. ZIP integrity was verified; it contains the persistent worker, the existing eight-page Striker task, the duplicate-isolation extractor and the verified source receipt. The manifest confirms `extraction_reused=true` and `pdf_reextracted=false`; all eight retained page-text files remain receipt-bound.
 - Owner-side worker runtime has not yet been observed after this package build. Do not infer completion from successful CI or package generation. Resume by replacing code files in the existing package folder while preserving `candidates`, `agent-state`, `agent-inbox` and the verified input files; then inspect the local task state and worker log.
 - Next engineering step after runtime confirmation: connect trusted AE task publication and provenance-bound candidate-result handoff. Do not add a second importer, allow direct master-data writes from Ollama, weaken evidence checks, or repeat PDF extraction/rendering.
+
+
+## 2026-12-23 — Rebased bounded recovery for exhausted local Ollama task
+
+- The original recovery PR became stale because main advanced with unrelated repository updates. Its first validation failures were the exact-head base guard, not failures in the recovery code. Do not merge the stale branch.
+- Recreated the recovery change on the current main head, preserving the latest main data/reporting/workflow changes. Only the local worker implementation, its tests, the canonical worker runtime note and this continuity checkpoint are carried forward.
+- The new `--requeue-task <task_id>` command accepts only an existing `failed_permanent` state, preserves the exhausted attempt diagnostics in `recovery_history`, resets the bounded attempt counter and leaves all candidate outputs untouched. It does not import candidates or write master data.
+- After required checks pass and the new PR merges, rebuild the Striker worker package. Replace code while preserving `agent-state`, `candidates`, `agent-inbox`, `agent-logs` and verified input files; requeue the task once and restart the existing scheduled task. Reuse completed page outputs; do not re-extract or render the PDF.
