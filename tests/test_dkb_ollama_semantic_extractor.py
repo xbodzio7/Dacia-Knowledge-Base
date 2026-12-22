@@ -123,9 +123,18 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
         self.assertTrue(result["safety"]["unknown_top_level_fields_ignored"])
         self.assertFalse(result["safety"]["master_data_mutated"])
 
-    def test_missing_required_top_level_key_is_rejected(self) -> None:
+    def test_missing_unresolved_list_defaults_to_empty_without_losing_candidates(self) -> None:
         invalid = {"candidates": self.payload["candidates"]}
-        with self.assertRaisesRegex(SemanticExtractionError, "must contain candidates and unresolved"):
+        result = validate_model_payload(
+            invalid, source_text=SOURCE, source_code="src_test",
+            source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
+        )
+        self.assertEqual(result["candidate_count"], 2)
+        self.assertEqual(result["unresolved"], [])
+
+    def test_missing_candidates_key_is_rejected(self) -> None:
+        invalid = {"unresolved": []}
+        with self.assertRaisesRegex(SemanticExtractionError, "must contain candidates"):
             validate_model_payload(
                 invalid, source_text=SOURCE, source_code="src_test",
                 source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
@@ -140,7 +149,9 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
         request = mocked.call_args.args[0]
         request_body = json.loads(request.data.decode("utf-8"))
         self.assertEqual(request.full_url, "http://127.0.0.1:11434/api/generate")
-        self.assertEqual(request_body["format"], "json")
+        self.assertEqual(request_body["format"]["type"], "object")
+        self.assertEqual(request_body["format"]["required"], ["candidates", "unresolved"])
+        self.assertFalse(request_body["format"]["additionalProperties"])
         self.assertFalse(request_body["stream"])
         self.assertEqual(request_body["options"]["temperature"], 0)
         self.assertEqual(request_body["options"]["num_ctx"], 8192)
