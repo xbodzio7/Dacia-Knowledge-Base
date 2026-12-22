@@ -31,6 +31,30 @@ CANDIDATE_KINDS = {
     "availability",
     "other",
 }
+OLLAMA_OUTPUT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "candidates": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "field_label": {"type": "string"},
+                    "value": {"type": "string"},
+                    "candidate_kind": {
+                        "type": "string",
+                        "enum": sorted(CANDIDATE_KINDS),
+                    },
+                },
+                "required": ["field_label", "value", "candidate_kind"],
+                "additionalProperties": False,
+            },
+        },
+        "unresolved": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["candidates", "unresolved"],
+    "additionalProperties": False,
+}
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -122,9 +146,13 @@ def validate_model_payload(
 ) -> dict[str, Any]:
     """Validate model output and bind it to the supplied source/page identity."""
     _ensure(isinstance(payload, dict), "model response must be a JSON object")
-    required_top_level = {"candidates", "unresolved"}
+    required_top_level = {"candidates"}
     _ensure(required_top_level.issubset(payload),
-            "model response must contain candidates and unresolved")
+            "model response must contain candidates")
+    # An omitted unresolved list is equivalent to an empty list: the model has
+    # no additional ambiguity notes. Candidate evidence remains fully validated.
+    payload = dict(payload)
+    payload.setdefault("unresolved", [])
     # Some local-model responses append harmless metadata (for example a page
     # number or a short status field). Discard unknown top-level fields rather
     # than losing an otherwise valid page. Candidate objects remain strictly
@@ -239,7 +267,7 @@ class OllamaClient:
             {
                 "model": self.model,
                 "prompt": prompt,
-                "format": "json",
+                "format": OLLAMA_OUTPUT_SCHEMA,
                 "stream": False,
                 "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 4096},
             },
