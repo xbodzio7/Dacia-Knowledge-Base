@@ -1,4 +1,4 @@
-# Cross-chat operational resume plan — 2026-12-21
+# Cross-chat operational resume plan — 2026-12-22
 
 > **Mandatory entry point for every new DKB chat.** On "kontynuuj", read this latest checkpoint and canonical `project/state.json`, then refresh live GitHub main, open PRs and exact-head checks. Resume the highest-priority unfinished item without repeating completed extraction, analysis or validation. Update this checkpoint after meaningful progress.
 
@@ -2920,3 +2920,13 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - The worker does not use a self-hosted runner, TinyFish, a public Ollama endpoint, GitHub credentials, a duplicate importer, or direct master-data writes.
 - Important limitation: AE-to-local task publication and provenance-bound candidate-result handoff are not yet implemented. This increment is a local persistent executor, not yet full AE-to-Ollama autonomy.
 - Next: run focused tests and exact-head required CI; repair only observed failures. After merge, rebuild the Striker package, ask the owner to run the one-time installer, verify page-level resume, then implement the trusted AE task/result bridge using the existing provenance receipt, canonical triage and approved importer gates. Do not repeat PDF extraction or rendering.
+
+
+## 2026-12-22 — App-authenticated AE workflow dispatch
+
+- PR #1217 merged at `2d9a1585aa82c434261126b4e12cdeb7ea1a7c6a`. All six required checks passed on exact head `b5e0a911385f702f007ae3a763f2069fb99f8a12`; post-merge Quality, Repository Baselines, AE and Striker package build were started from the merge commit. The package build completed successfully as run #51162101209.
+- Artifact #17590462435, `DKB_Striker_Ollama_Ready_Package`, was downloaded and verified: 18 files, ZIP integrity clean, SHA-256 `16f970c50bc571b7f5a1b0b57217613f32cb444165118be886e895dbe23b9e4d`. It includes the persistent local worker, Windows installer/launcher, explicit eight-page Striker task, original verified receipt and retained page text. No PDF re-extraction/rendering occurred.
+- Follow-up branch `fix/ae-github-app-dispatch-20261222` changes the trusted-main AE coordinator to mint a repository-scoped GitHub App token for workflow dispatches with only Actions write, Contents read and Pull requests read. All six dispatch/read script steps use this token. The workflow fails closed if App secrets/token are unavailable; it does not silently use GITHUB_TOKEN for these dispatches. The separate exact-head merge token remains unchanged.
+- Added a regression contract requiring App-backed dispatch, the minimum token scope and fail-closed behavior. Updated canonical state and Phase 3 documentation.
+- This addresses workflow dispatches and AE-owned trusted write paths. It does not disable GitHub's approval rules for untrusted forks/contributors, and it cannot guarantee approval-free execution for PRs created manually outside the App-backed automation. Do not change branch protection or global Actions approval settings.
+- Current remaining work: exact-head CI and merge of the App-dispatch change; then install the verified local worker package on the owner's Windows machine and implement trusted AE task publication plus provenance-bound result handoff. The local worker itself remains candidate-only; no master-data writes.
