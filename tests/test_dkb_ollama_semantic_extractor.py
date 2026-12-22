@@ -111,9 +111,21 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
                 source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",
             )
 
-    def test_model_response_must_have_exact_contract(self) -> None:
-        invalid = dict(self.payload, extra="not allowed")
-        with self.assertRaisesRegex(SemanticExtractionError, "exactly candidates and unresolved"):
+    def test_unknown_top_level_metadata_is_ignored_and_recorded(self) -> None:
+        with_metadata = dict(self.payload, page=5, status="complete")
+        result = validate_model_payload(
+            with_metadata, source_text=SOURCE, source_code="src_test",
+            source_sha256=SOURCE_SHA, page=5, model="qwen2.5:7b-instruct",
+        )
+        self.assertEqual(result["candidate_count"], 2)
+        self.assertEqual(len(result["unresolved"]), 1)
+        self.assertIn("page, status", result["unresolved"][0])
+        self.assertTrue(result["safety"]["unknown_top_level_fields_ignored"])
+        self.assertFalse(result["safety"]["master_data_mutated"])
+
+    def test_missing_required_top_level_key_is_rejected(self) -> None:
+        invalid = {"candidates": self.payload["candidates"]}
+        with self.assertRaisesRegex(SemanticExtractionError, "must contain candidates and unresolved"):
             validate_model_payload(
                 invalid, source_text=SOURCE, source_code="src_test",
                 source_sha256=SOURCE_SHA, page=1, model="qwen2.5:7b-instruct",

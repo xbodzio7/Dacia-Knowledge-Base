@@ -122,10 +122,23 @@ def validate_model_payload(
 ) -> dict[str, Any]:
     """Validate model output and bind it to the supplied source/page identity."""
     _ensure(isinstance(payload, dict), "model response must be a JSON object")
-    _ensure(set(payload) == {"candidates", "unresolved"},
-            "model response must contain exactly candidates and unresolved")
+    required_top_level = {"candidates", "unresolved"}
+    _ensure(required_top_level.issubset(payload),
+            "model response must contain candidates and unresolved")
+    # Some local-model responses append harmless metadata (for example a page
+    # number or a short status field). Discard unknown top-level fields rather
+    # than losing an otherwise valid page. Candidate objects remain strictly
+    # schema-checked below, and all values still require exact source matches.
+    unknown_top_level_fields = sorted(set(payload) - required_top_level)
     raw_candidates = payload["candidates"]
     unresolved = payload["unresolved"]
+    if unknown_top_level_fields:
+        _ensure(isinstance(unresolved, list) and len(unresolved) < MAX_CANDIDATES,
+                "cannot record ignored top-level model metadata within unresolved limit")
+        unresolved = list(unresolved) + [
+            "Ignored unsupported top-level model fields: "
+            + ", ".join(str(key) for key in unknown_top_level_fields)
+        ]
     _ensure(isinstance(raw_candidates, list), "candidates must be a list")
     _ensure(len(raw_candidates) <= MAX_CANDIDATES, "model returned too many candidates")
     _ensure(isinstance(unresolved, list) and len(unresolved) <= MAX_CANDIDATES,
@@ -196,6 +209,7 @@ def validate_model_payload(
         "safety": {
             "candidate_only": True,
             "invalid_model_candidates_omitted": len(unresolved) - initial_unresolved_count,
+            "unknown_top_level_fields_ignored": bool(unknown_top_level_fields),
             "source_quotes_verified_exactly": True,
             "values_verified_within_quotes": True,
             "canonical_mapping_performed": False,
