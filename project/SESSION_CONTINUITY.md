@@ -2908,3 +2908,15 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Added regression coverage for schema-constrained requests, missing-unresolved recovery and missing-candidates rejection. This should reduce format drift at generation time rather than repeatedly repairing malformed outputs after generation.
 - No PDF extraction/rendering, prior candidate overwrite, master-data mutation, remote model call or trust-boundary change.
 - Next: run the rebuilt package in the existing folder. Verified candidate files from pages 1–4 are reusable; page 5 is the first page without a completed artifact.
+
+
+## 2026-12-22 — Persistent local Ollama worker checkpoint
+
+- PR #1216 merged successfully as `68504370011fd9ed03a146b08def1942db006b55`; constrained Ollama JSON Schema output is now on main. The new schema requires `candidates` and `unresolved`, while the validator defaults an omitted unresolved list to empty and continues to reject missing candidates. Candidate-level exact source evidence and no-master-write safeguards remain intact.
+- Current verified main at start of this increment: `68504370011fd9ed03a146b08def1942db006b55`.
+- New implementation branch: `feat/dkb-persistent-local-ollama-worker-20261222`.
+- Added a persistent local worker that polls an explicit local task inbox, invokes only the existing Ollama batch runner, persists attempts/retry state, resumes from immutable page candidate outputs, and verifies output identity/hash/safety before completion.
+- Added a current-user Windows Task Scheduler installer/launcher and a Striker MY26 eight-page task template. The Striker package build workflow now includes these assets and preserves the existing `candidates` directory for reuse.
+- The worker does not use a self-hosted runner, TinyFish, a public Ollama endpoint, GitHub credentials, a duplicate importer, or direct master-data writes.
+- Important limitation: AE-to-local task publication and provenance-bound candidate-result handoff are not yet implemented. This increment is a local persistent executor, not yet full AE-to-Ollama autonomy.
+- Next: run focused tests and exact-head required CI; repair only observed failures. After merge, rebuild the Striker package, ask the owner to run the one-time installer, verify page-level resume, then implement the trusted AE task/result bridge using the existing provenance receipt, canonical triage and approved importer gates. Do not repeat PDF extraction or rendering.
