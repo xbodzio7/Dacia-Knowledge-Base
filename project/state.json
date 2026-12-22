@@ -636,10 +636,10 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Complete the persistent local Ollama worker and then connect its task inbox/results to the trusted AE coordinator without duplicating the existing importer or weakening provenance and approval gates.",
+  "next_action": "Verify the updated local worker resumes Striker from retained page outputs and completes candidate generation; then implement the trusted AE task-publication and provenance-bound result handoff. In parallel, continue the six-family current-cennik reconciliation without repeating extraction/rendering.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
-    "runtime_status": "owner confirmed installer installed and started the scheduled worker; actual task progress awaits local worker.log observation"
+    "runtime_status": "PR #1220 merged to main as a5481e4e90c1de4fed4fd39726343192fff1455f after the duplicate-candidate isolation fix. Post-merge Quality, Repository Baselines and Striker package build all succeeded. Latest package artifact 17598538980 (SHA-256 6aa97616e238e52c1757f5c4c8039e6748c348c59e11027aa1ac780809f498a8) contains the corrected extractor and reuses the verified eight-page source-text bundle; extraction_reused=true and pdf_reextracted=false. Local runtime outcome remains unverified until the owner supplies the current agent-state JSON or worker.log."
   }
 }

@@ -2949,3 +2949,12 @@ A review of the successfully built 18-file worker package confirmed that the Str
 - Corrective change: retain the first validated occurrence and omit subsequent exact duplicate rows individually, recording a bounded unresolved note and a dedicated `duplicate_candidates_omitted` safety count. Non-verbatim values remain isolated separately; candidate schema, exact source evidence, source provenance and candidate-only/no-master-write safeguards are unchanged.
 - Regression test verifies that a duplicate is omitted while all unique valid candidates survive. The failed page has no completed output, so after the corrected package is installed it can be retried; verified outputs from earlier pages must be reused, not regenerated.
 - No PDF extraction/rendering, master-data mutation, importer execution, provenance relaxation, or duplicate candidate import is permitted.
+
+
+## 2026-12-22 — Striker duplicate-candidate recovery merged and repackaged
+
+- PR #1220 merged to main as `a5481e4e90c1de4fed4fd39726343192fff1455f`. It retains the first fully validated candidate and isolates later exact duplicate rows as unresolved, instead of failing and discarding an otherwise valid page. Exact source-text checks, source provenance and candidate-only/no-master-write safeguards are unchanged.
+- Post-merge Quality run #51180550778, Repository Baselines run #51180550783 and Striker package build run #51180550586 all completed successfully.
+- Latest package artifact #17598538980 has SHA-256 `6aa97616e238e52c1757f5c4c8039e6748c348c59e11027aa1ac780809f498a8`. ZIP integrity was verified; it contains the persistent worker, the existing eight-page Striker task, the duplicate-isolation extractor and the verified source receipt. The manifest confirms `extraction_reused=true` and `pdf_reextracted=false`; all eight retained page-text files remain receipt-bound.
+- Owner-side worker runtime has not yet been observed after this package build. Do not infer completion from successful CI or package generation. Resume by replacing code files in the existing package folder while preserving `candidates`, `agent-state`, `agent-inbox` and the verified input files; then inspect the local task state and worker log.
+- Next engineering step after runtime confirmation: connect trusted AE task publication and provenance-bound candidate-result handoff. Do not add a second importer, allow direct master-data writes from Ollama, weaken evidence checks, or repeat PDF extraction/rendering.
