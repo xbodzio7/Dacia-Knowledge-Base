@@ -131,6 +131,50 @@ class OllamaSemanticExtractorTests(unittest.TestCase):
         self.assertEqual(request_body["format"], "json")
         self.assertFalse(request_body["stream"])
         self.assertEqual(request_body["options"]["temperature"], 0)
+        self.assertEqual(request_body["options"]["num_ctx"], 8192)
+        self.assertEqual(request_body["options"]["num_predict"], 4096)
+
+    def test_extract_candidates_retries_once_when_model_json_is_malformed(self) -> None:
+        responses = ["{", json.dumps(self.payload)]
+
+        class MalformedThenValidClient:
+            model = "qwen2.5:7b-instruct"
+
+            def __init__(self):
+                self.prompts = []
+
+            def generate(self, prompt: str) -> str:
+                self.prompts.append(prompt)
+                return responses.pop(0)
+
+        client = MalformedThenValidClient()
+        result = extract_candidates(
+            SOURCE, source_code="src_test", source_sha256=SOURCE_SHA,
+            page=4, client=client,
+        )
+        self.assertEqual(result["candidate_count"], 2)
+        self.assertEqual(len(client.prompts), 2)
+        self.assertIn("OUTPUT REPAIR REQUIRED", client.prompts[1])
+        self.assertIn("PREVIOUS_RESPONSE", client.prompts[1])
+
+    def test_extract_candidates_fails_closed_after_second_malformed_json(self) -> None:
+        class AlwaysMalformedClient:
+            model = "qwen2.5:7b-instruct"
+
+            def __init__(self):
+                self.calls = 0
+
+            def generate(self, _prompt: str) -> str:
+                self.calls += 1
+                return "{"
+
+        client = AlwaysMalformedClient()
+        with self.assertRaisesRegex(SemanticExtractionError, "after one retry"):
+            extract_candidates(
+                SOURCE, source_code="src_test", source_sha256=SOURCE_SHA,
+                page=4, client=client,
+            )
+        self.assertEqual(client.calls, 2)
 
     def test_extract_candidates_binds_source_identity_and_input_hash(self) -> None:
         class StubClient:

@@ -2881,3 +2881,11 @@ Recorded branch baseline: 2,125 tests; 49 CSV files; 24,757 master rows; 9,193 s
 - Added `tools/dkb_ollama_candidate_canonical_triage.py` and focused tests. The tool revalidates exact page text hash/quotes, checks the registered source identity, performs only exact attribute-name/code matching, refuses to guess configuration applicability for multi-configuration sources, detects existing/conflicting values, and emits review-only results.
 - Artifact ID/digest are recorded but explicitly not independently verified by this local stage. It never creates import specs, never marks candidates importable and never writes master data.
 - Next: run focused tests and all six exact-head required checks; inspect failures and merge only under existing main protection. Then implement the separate trusted-artifact/provenance and approved evidence-to-import-spec handoff. No PDF re-extraction/rendering or master-data changes.
+
+
+## 2026-12-22 — Striker Ollama malformed-JSON recovery
+
+- The owner ran the rebuilt local package: pages 1–3 correctly reused verified candidate artifacts; page 4 reached Ollama but the model response failed JSON parsing (model did not return valid JSON). This is distinct from HTTP timeout and exact-source validation failures.
+- Root cause: OllamaClient.generate() rejected malformed inner model JSON before extract_candidates() could use its bounded repair path. The repair retry previously handled schema/evidence validation failures but not malformed/truncated JSON.
+- Corrective change in progress: move inner JSON parsing to extract_candidates(), allow exactly one bounded repair attempt for malformed/truncated JSON, then fail closed if the second response is malformed; request a larger explicit context/output budget (8,192 context / 4,096 output tokens) and retain the 1,200-second timeout. Strict exact-source candidate validation and candidate-only output remain unchanged.
+- Resume: the batch runner reuses verified outputs for pages 1–3. After the repaired package is built, rerun it in the same folder; those pages should be reused and only page 4 retried. Never delete or overwrite the existing candidate folder.
