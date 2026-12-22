@@ -63,7 +63,7 @@ def _atomic_json(path: Path, value: dict[str, Any]) -> None:
 def _inside(root: Path, relative: str, label: str) -> Path:
     if not isinstance(relative, str) or not relative.strip():
         raise AgentError(f"{label} must be a non-empty relative path")
-    if "\\\\" in relative or re.match(r"^[A-Za-z]:", relative):
+    if chr(92) in relative or re.match(r"^[A-Za-z]:", relative):
         raise AgentError(f"{label} must use a relative POSIX-style path")
     candidate = Path(relative)
     if candidate.is_absolute() or any(part in {"..", ""} for part in candidate.parts):
