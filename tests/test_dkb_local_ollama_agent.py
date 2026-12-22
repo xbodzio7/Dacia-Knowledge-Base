@@ -13,6 +13,7 @@ from tools.dkb_local_ollama_agent import (
     AgentError,
     _inside,
     process_task,
+    requeue_failed_task,
     validate_task,
 )
 
@@ -89,6 +90,48 @@ class LocalOllamaAgentTests(unittest.TestCase):
         state = json.loads((self.root / "agent-state" / "striker-my26.json").read_text(encoding="utf-8"))
         self.assertEqual(state["status"], "completed")
         self.assertFalse(state["master_data_mutated"])
+
+    def test_failed_permanent_task_can_be_explicitly_requeued_without_losing_outputs(self) -> None:
+        state_dir = self.root / "agent-state"
+        state_dir.mkdir()
+        state_path = state_dir / "striker-my26.json"
+        state_path.write_text(json.dumps({
+            "schema_version": 1,
+            "task_id": "striker-my26",
+            "status": "failed_permanent",
+            "attempts": 3,
+            "last_error": "retry_limit_reached",
+            "last_exit_code": 2,
+            "last_stderr": "duplicate candidate",
+            "finished_at": "2026-12-22T21:11:41Z",
+        }), encoding="utf-8")
+        output_dir = self.root / "candidates"
+        output_dir.mkdir()
+        retained = output_dir / "page-01.candidates.json"
+        retained.write_text('{"retained":true}', encoding="utf-8")
+
+        result = requeue_failed_task(self.root, "striker-my26")
+
+        self.assertEqual(result["status"], "pending")
+        self.assertTrue(result["candidate_outputs_preserved"])
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        self.assertEqual(state["attempts"], 0)
+        self.assertIsNone(state["retry_after"])
+        self.assertEqual(state["recovery_history"][0]["attempts"], 3)
+        self.assertEqual(state["recovery_history"][0]["last_stderr"], "duplicate candidate")
+        self.assertTrue(json.loads(retained.read_text(encoding="utf-8"))["retained"])
+
+    def test_requeue_refuses_non_failed_tasks_and_unsafe_ids(self) -> None:
+        state_dir = self.root / "agent-state"
+        state_dir.mkdir()
+        state_path = state_dir / "striker-my26.json"
+        state_path.write_text(json.dumps({
+            "schema_version": 1, "task_id": "striker-my26", "status": "running", "attempts": 1
+        }), encoding="utf-8")
+        with self.assertRaisesRegex(AgentError, "only failed_permanent"):
+            requeue_failed_task(self.root, "striker-my26")
+        with self.assertRaisesRegex(AgentError, "safe identifier"):
+            requeue_failed_task(self.root, "../outside")
 
     def test_failed_attempt_uses_bounded_backoff_then_stops(self) -> None:
         failure = SimpleNamespace(returncode=2, stdout="", stderr="temporary Ollama error")
