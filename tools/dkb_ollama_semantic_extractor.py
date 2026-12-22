@@ -146,8 +146,8 @@ def validate_model_payload(
 ) -> dict[str, Any]:
     """Validate model output and bind it to the supplied source/page identity."""
     _ensure(isinstance(payload, dict), "model response must be a JSON object")
-    required_top_level = {"candidates"}
-    _ensure(required_top_level.issubset(payload),
+    required_top_level = {"candidates", "unresolved"}
+    _ensure("candidates" in payload,
             "model response must contain candidates")
     # An omitted unresolved list is equivalent to an empty list: the model has
     # no additional ambiguity notes. Candidate evidence remains fully validated.
