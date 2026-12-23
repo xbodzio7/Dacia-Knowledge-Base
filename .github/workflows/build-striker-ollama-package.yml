@@ -153,15 +153,14 @@ jobs:
           .\\agent-inbox every 60 seconds, runs the existing local Ollama batch
           runner, saves retry state, and resumes completed pages. No historical
           task is preloaded or automatically requeued.
-          Progress is recorded in .\\agent-logs\\worker.log. No historical task
-          is preloaded. The completed Striker task is intentionally not bundled as
-          a runnable inbox item and must not be re-executed.
-
-          The package retains source text from the verified original artifact for
-          provenance/reuse; it does not automatically queue that historical task.
+          Progress is recorded in .\\agent-logs\\worker.log. The completed Striker
+          task is intentionally not bundled as a runnable inbox item and must not
+          be re-executed. The package retains its verified source text and receipt
+          for provenance/reuse, but does not automatically queue that historical task.
           It does NOT re-extract or render the PDF, does NOT send text to a remote model,
           and does NOT modify DKB master data. Outputs are review-only candidate JSON files
-          in .\\candidates. AE must independently validate and map them before any import.
+          in .\\remote-tasks\\TASK_ID\\candidates. AE must independently validate
+          and map them before any import.
           GitHub task transport (the transport process owns the DPAPI token; Ollama does not):
             python .\\tools\\dkb_github_device_auth.py login
             python .\\tools\\dkb_ae_github_transport.py list
@@ -177,11 +176,8 @@ jobs:
           returned result PR and runs canonical triage. The transport does not
           authorize or invoke importers.
 
-          The package includes a read-only snapshot of the six canonical master CSV registries plus the source-scoped label alias registry
-          and the canonical verified provenance receipt. Triage reports are written to
-          .\\triage-reports. Existing candidate files are read only. Page 7 is empty and has
-          no candidate file. The report always has importable_count=0; it never creates an
-          import specification or writes master data.
+          The package includes a read-only snapshot of the six canonical master CSV registries,
+          the source-scoped label alias registry and the canonical verified provenance receipt.
           EOF
 
       - name: Upload ready-to-run package
