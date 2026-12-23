@@ -551,7 +551,7 @@
       "merged_on": "2026-12-21"
     },
     "local_ollama_worker": {
-      "status": "implementation_on_review_branch",
+      "status": "merged_owner_task_completed_pending_ae_transport",
       "branch": "feat/dkb-persistent-local-ollama-worker-20261222",
       "worker": "tools/dkb_local_ollama_agent.py",
       "windows_installer": "Install-DKBLocalOllamaAgent.ps1",
@@ -573,8 +573,10 @@
         "no arbitrary shell commands or script paths are accepted from task JSON",
         "no GitHub credentials, network publishing, import-spec creation or master-data writes"
       ],
-      "limitation": "This first increment is a persistent local execution worker with a bundled task inbox. Trusted AE-to-local task publication and candidate-result submission back to AE are not implemented yet; they are the next integration increment. Local results remain review-only.",
-      "next": "Pass exact-head CI, merge, rebuild the Striker package with the worker, then perform one-time owner installation and verify page-level resume. Next integrate trusted AE task publication and candidate-result handoff through existing provenance, triage and importer gates."
+      "limitation": "Local worker and credential-bearing artifact consumer/result-PR publisher are merged. Trusted AE task-artifact producer and independent AE result intake/canonical-triage orchestration remain outstanding; no current package is eligible for a new task. Local results remain review-only.",
+      "next": "Worker PR #1217 is merged and owner-confirmed Striker task striker-my26-20261102 is complete (2 attempts, 130 candidates). Do not rebuild/requeue/rerun it. Implement trusted main-only task-artifact production and independent result-PR provenance intake; publish only when a fixed registry contains a real eligible source-backed task. Results remain review-only.",
+      "merged_pr": 1217,
+      "merge_commit_sha": "2d9a1585aa82c434261126b4e12cdeb7ea1a7c6a"
     }
   },
   "github_actions_automation": {
@@ -636,7 +638,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Continue the six-family current-cennik exact-cell audit only where retained evidence identifies a potential missing canonical value. Striker local generation and canonical 130-candidate triage are complete and must not be repeated. The next AE engineering increment is a secure, owner-approved task-publication and provenance-bound candidate-result handoff between the local worker and trusted AE; keep results review-only until they pass existing canonical triage, manifest, explicit-approval apply, and protected write-back gates.",
+  "next_action": "Prioritize the trusted main-only AE local-task producer and independent result intake/canonical triage, using a fixed allowlist and publishing only a real eligible source-backed task. The Striker local task and 130-candidate canonical triage are complete and must not be repeated; current six-family cennik reconciliation has 75/75 exact price facts already matching and no safe new fact for immediate import. Build the Striker candidate-to-existing-import crosswalk only from retained candidate/report artifacts; do not reparse pages 4–6 or regenerate candidates. Keep all results review-only until existing provenance, semantic review, explicit approval and protected write-back gates pass.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
