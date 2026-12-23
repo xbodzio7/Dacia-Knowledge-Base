@@ -16,36 +16,6 @@
         "attribute_code",
         "source_code"
       ]
-    },
-    {
-      "id": "page6_drive_type",
-      "importer_type": "configuration_values",
-      "spec_path": "project/packages/striker_my26_page4_upholstery_variant_20261224_001/proposed_import_specs/drive_type.json",
-      "source_path": "PDF/Cenniki/striker-price.pdf",
-      "evidence_receipt": "project/packages/striker_my26_page4_upholstery_variant_20261224_001/evidence/page6-drive-type-review.json",
-      "page_numbers": [
-        6
-      ],
-      "natural_key_fields": [
-        "configuration_code",
-        "attribute_code",
-        "source_code"
-      ]
-    },
-    {
-      "id": "page6_fuel_type_lpg_petrol",
-      "importer_type": "configuration_values",
-      "spec_path": "project/packages/striker_my26_page4_upholstery_variant_20261224_001/proposed_import_specs/fuel_type_lpg_petrol.json",
-      "source_path": "PDF/Cenniki/striker-price.pdf",
-      "evidence_receipt": "project/packages/striker_my26_page4_upholstery_variant_20261224_001/evidence/page6-fuel-type-review.json",
-      "page_numbers": [
-        6
-      ],
-      "natural_key_fields": [
-        "configuration_code",
-        "attribute_code",
-        "source_code"
-      ]
     }
   ]
 }
