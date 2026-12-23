@@ -60,7 +60,7 @@ def _dpapi_transform(data: bytes, *, decrypt: bool) -> bytes:
         )
     else:
         ok = crypt32.CryptProtectData(
-            ctypes.byref(source), "DKB Autonomous Engine GitHub token",
+            ctypes.byref(source), None,
             ctypes.byref(entropy), None, None, flags, ctypes.byref(output)
         )
     # Keep input buffers alive for the duration of the Win32 call.
