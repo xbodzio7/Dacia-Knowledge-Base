@@ -11,6 +11,7 @@ import hashlib
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -171,7 +172,56 @@ def validate_provenance_receipt(
 
 
 def normalize_label(value: str) -> str:
-    return " ".join(value.casefold().split())
+    """Normalize Unicode spelling/punctuation without fuzzy or token-subset matching."""
+    decomposed = unicodedata.normalize("NFKD", value.casefold())
+    without_marks = "".join(char for char in decomposed if not unicodedata.combining(char))
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", without_marks).split())
+
+
+def load_code_aliases(master_dir: Path, attributes: list[dict[str, str]]) -> dict[str, str]:
+    """Load the canonical legacy-code registry; missing snapshots remain backward compatible."""
+    path = master_dir / "attribute_aliases.csv"
+    if not path.is_file():
+        return {}
+    rows = read_csv(path)
+    active_codes = {row.get("code", "") for row in attributes if row.get("status") == "active"}
+    aliases: dict[str, str] = {}
+    for number, row in enumerate(rows, start=2):
+        alias = row.get("alias_code", "")
+        canonical = row.get("canonical_code", "")
+        if not alias or not canonical or row.get("status") != "read_legacy_only":
+            raise CandidateTriageError(f"invalid attribute alias registry row {number}")
+        if alias in aliases or alias == canonical:
+            raise CandidateTriageError(f"duplicate or self-referential attribute alias at row {number}")
+        if alias not in active_codes or canonical not in active_codes:
+            raise CandidateTriageError(f"attribute alias row {number} references an inactive/unknown code")
+        aliases[alias] = canonical
+    if any(canonical in aliases for canonical in aliases.values()):
+        raise CandidateTriageError("attribute alias chains are not allowed")
+    return aliases
+
+
+def classify_candidate_domain(item: dict[str, Any]) -> str:
+    """Keep commercial/finance/warranty facts outside technical and equipment attributes."""
+    label = normalize_label(item.get("field_label", ""))
+    quote = normalize_label(item.get("source_quote", ""))
+    combined = f" {label} {quote} "
+    if any(term in combined for term in (" gwaranc", " ochrona ", " warranty ")):
+        return "warranty"
+    if any(term in combined for term in (
+        " najem ", " leasing ", " rata ", " oplata wstepna ",
+        " limit przebiegu ", " mobilize ", " mfs ",
+    )):
+        return "leasing_finance"
+    if any(term in combined for term in (" promocj", " rabat ")):
+        return "promotion"
+    return {
+        "technical_specification": "technical",
+        "equipment": "equipment",
+        "availability": "equipment_availability",
+        "price": "catalogue_pricing",
+        "other": "unclassified",
+    }.get(item.get("candidate_kind", ""), "unclassified")
 
 
 def classify_candidate(
@@ -184,13 +234,25 @@ def classify_candidate(
     configurations: list[dict[str, str]],
     source_configurations: list[dict[str, str]],
     values: list[dict[str, str]],
+    attribute_aliases: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     label = normalize_label(item["field_label"])
+    attribute_aliases = attribute_aliases or {}
     attribute_matches = [
         row for row in attributes
         if row.get("status") == "active"
         and label in {normalize_label(row.get("code", "")), normalize_label(row.get("name", ""))}
     ]
+    matched_legacy_aliases = [
+        alias for alias in attribute_aliases
+        if normalize_label(alias) == label
+    ]
+    if matched_legacy_aliases:
+        canonical_codes = {attribute_aliases[alias] for alias in matched_legacy_aliases}
+        attribute_matches = [
+            row for row in attributes
+            if row.get("status") == "active" and row.get("code") in canonical_codes
+        ]
     linked = sorted({
         row.get("configuration_code", "")
         for row in source_configurations
@@ -198,19 +260,36 @@ def classify_candidate(
         and row.get("relationship") == "documents"
         and row.get("configuration_code")
     })
+    candidate_domain = classify_candidate_domain(item)
     base = {
         "candidate_id": item.get("candidate_id", ""),
         "field_label": item["field_label"],
         "value": item["value"],
         "candidate_kind": item["candidate_kind"],
+        "candidate_domain": candidate_domain,
         "source_quote": item["source_quote"],
         "source_code": source_code,
         "source_sha256": source_sha256,
         "physical_page": page,
-        "mapping_policy": "exact_attribute_code_or_name_only",
+        "mapping_policy": "exact_normalized_label_or_registered_code_alias_only",
         "master_data_mutated": False,
         "import_spec_created": False,
     }
+    if candidate_domain in {"catalogue_pricing", "leasing_finance", "promotion", "warranty", "unclassified"}:
+        base["status"] = {
+            "catalogue_pricing": "commercial_price_review_required",
+            "leasing_finance": "finance_review_required",
+            "promotion": "promotion_review_required",
+            "warranty": "warranty_review_required",
+            "unclassified": "domain_review_required",
+        }[candidate_domain]
+        return base
+    if candidate_domain in {"equipment", "equipment_availability"} and len(attribute_matches) == 1 and attribute_matches[0].get("data_type") != "boolean":
+        base.update({"status": "candidate_domain_attribute_type_mismatch", "attribute_candidates": [attribute_matches[0].get("code", "")]})
+        return base
+    if candidate_domain == "technical" and len(attribute_matches) == 1 and attribute_matches[0].get("data_type") == "boolean":
+        base.update({"status": "candidate_domain_attribute_type_mismatch", "attribute_candidates": [attribute_matches[0].get("code", "")]})
+        return base
     if len(attribute_matches) != 1:
         base.update({
             "status": "needs_attribute_review" if not attribute_matches else "ambiguous_attribute",
@@ -220,29 +299,59 @@ def classify_candidate(
         return base
     attribute = attribute_matches[0]
     base["attribute_code"] = attribute["code"]
-    if len(linked) != 1:
-        base.update({
-            "status": "needs_configuration_review",
-            "configuration_candidates": linked,
-        })
+    if matched_legacy_aliases:
+        base["attribute_alias_resolution"] = {
+            "matched_legacy_code": matched_legacy_aliases[0],
+            "canonical_code": attribute["code"],
+        }
+    if not linked:
+        base.update({"status": "needs_configuration_review", "configuration_candidates": linked})
+        return base
+    active_configurations = {row.get("code") for row in configurations if row.get("status") == "active"}
+    inactive = [code for code in linked if code not in active_configurations]
+    if inactive:
+        base.update({"status": "configuration_not_active", "inactive_configuration_candidates": inactive})
+        return base
+    legacy_codes = {alias for alias, canonical in attribute_aliases.items() if canonical == attribute["code"]}
+    accepted_attribute_codes = {attribute["code"], *legacy_codes}
+    per_configuration: dict[str, list[dict[str, str]]] = {}
+    for configuration_code in linked:
+        per_configuration[configuration_code] = [
+            row for row in values
+            if row.get("configuration_code") == configuration_code
+            and row.get("attribute_code") in accepted_attribute_codes
+            and row.get("source_code") == source_code
+        ]
+    exact_configurations = [
+        code for code, rows in per_configuration.items()
+        if any(row.get("value") == item["value"] for row in rows)
+    ]
+    conflicting = {
+        code: rows for code, rows in per_configuration.items()
+        if any(row.get("value") != item["value"] for row in rows)
+    }
+    base["existing_row_ids"] = sorted({
+        row.get("id", "")
+        for rows in per_configuration.values() for row in rows if row.get("id")
+    })
+    if conflicting:
+        base.update({"status": "existing_value_conflict", "conflicting_configurations": sorted(conflicting)})
+        return base
+    if len(linked) > 1:
+        if len(exact_configurations) == len(linked):
+            base.update({"status": "already_present", "existing_configurations": exact_configurations, "configuration_candidates": linked})
+        elif exact_configurations:
+            base.update({"status": "partially_present_multi_configuration", "existing_configurations": exact_configurations, "unmatched_configurations": sorted(set(linked) - set(exact_configurations)), "configuration_candidates": linked})
+        else:
+            base.update({"status": "needs_configuration_review", "configuration_candidates": linked, "reason": "candidate has no explicit per-configuration assignment"})
         return base
     configuration_code = linked[0]
-    if not any(row.get("code") == configuration_code and row.get("status") == "active" for row in configurations):
-        base.update({"status": "configuration_not_active", "configuration_code": configuration_code})
-        return base
     base["configuration_code"] = configuration_code
-    same_key = [
-        row for row in values
-        if row.get("configuration_code") == configuration_code
-        and row.get("attribute_code") == attribute["code"]
-        and row.get("source_code") == source_code
-    ]
-    if same_key:
-        same_value = [row for row in same_key if row.get("value") == item["value"]]
-        base.update({
-            "status": "already_present" if same_value else "existing_value_conflict",
-            "existing_row_ids": [row.get("id", "") for row in same_key],
-        })
+    if exact_configurations:
+        base["status"] = "already_present"
+        return base
+    if per_configuration[configuration_code]:
+        base["status"] = "existing_value_conflict"
         return base
     base["status"] = "mapped_needs_human_review"
     base["attribute_contract"] = {
@@ -288,6 +397,7 @@ def build_report(
     configurations = read_csv(master_dir / "configurations.csv")
     source_configurations = read_csv(master_dir / "source_configurations.csv")
     values = read_csv(master_dir / "configuration_attribute_values.csv")
+    attribute_aliases = load_code_aliases(master_dir, attributes)
     decisions = [
         classify_candidate(
             item,
@@ -298,12 +408,16 @@ def build_report(
             configurations=configurations,
             source_configurations=source_configurations,
             values=values,
+            attribute_aliases=attribute_aliases,
         )
         for item in candidate["candidates"]
     ]
     counts: dict[str, int] = {}
+    domain_counts: dict[str, int] = {}
     for item in decisions:
         counts[item["status"]] = counts.get(item["status"], 0) + 1
+        domain = item["candidate_domain"]
+        domain_counts[domain] = domain_counts.get(domain, 0) + 1
     return {
         "schema_version": 1,
         "kind": "dkb_ollama_candidate_canonical_triage",
@@ -332,6 +446,7 @@ def build_report(
         "summary": {
             "candidate_count": len(decisions),
             "status_counts": counts,
+            "candidate_domain_counts": domain_counts,
             "importable_count": 0,
         },
         "decisions": decisions,

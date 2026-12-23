@@ -16,6 +16,7 @@ on:
       - "data/master/configurations.csv"
       - "data/master/source_configurations.csv"
       - "data/master/configuration_attribute_values.csv"
+      - "data/master/attribute_aliases.csv"
       - "data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json"
       - "run-striker-triage.ps1"
       - "tools/templates/striker-my26-local-ollama-task.json"
@@ -120,7 +121,8 @@ jobs:
           master = package / "data/master"
           master.mkdir(parents=True)
           for name in ("sources.csv", "attributes.csv", "configurations.csv",
-                       "source_configurations.csv", "configuration_attribute_values.csv"):
+                       "source_configurations.csv", "configuration_attribute_values.csv",
+                       "attribute_aliases.csv"):
               shutil.copy2(pathlib.Path("data/master") / name, master / name)
           inbox = package / "agent-inbox"
           inbox.mkdir()
@@ -154,7 +156,7 @@ jobs:
           exist in .\\candidates, run the canonical, provenance-bound, review-only triage:
             powershell -ExecutionPolicy Bypass -File .\\run-striker-triage.ps1
 
-          The package includes a read-only snapshot of the five canonical master CSV registries
+          The package includes a read-only snapshot of the six canonical master CSV registries
           and the canonical verified provenance receipt. Triage reports are written to
           .\\triage-reports. Existing candidate files are read only. Page 7 is empty and has
           no candidate file. The report always has importable_count=0; it never creates an
