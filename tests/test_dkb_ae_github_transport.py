@@ -181,9 +181,32 @@ class GithubTransportTests(unittest.TestCase):
             candidate_dir = task_root / "candidates"
             candidate_dir.mkdir(parents=True)
             (task_root / "input/page-text").mkdir(parents=True)
-            (task_root / "input/manifest.json").write_text(json.dumps({
-                "source_code": "src_test", "source_sha256": "a" * 64
-            }), encoding="utf-8")
+            source_receipt = {
+                "schema_version": 1,
+                "kind": "dkb_verified_source_text_artifact_receipt",
+                "repository": "xbodzio7/Dacia-Knowledge-Base",
+                "origin_artifact_id": 999,
+                "origin_artifact_digest": "sha256:" + "e" * 64,
+                "source_code": "src_test",
+                "source_sha256": "a" * 64,
+                "source_path": "PDF/Cenniki/test.pdf",
+                "document_date": "2026-12-01",
+                "market": "PL",
+                "page_count": 1,
+                "page_text_files": [{"file": "page-01.txt", "size_bytes": 17,
+                                     "sha256": hashlib.sha256(b"retained evidence").hexdigest()}],
+            }
+            source_receipt["receipt_sha256"] = hashlib.sha256(json.dumps(
+                source_receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            ).encode("utf-8")).hexdigest()
+            manifest = {
+                "source_code": "src_test",
+                "source_sha256": "a" * 64,
+                "provenance_receipt_path": "data/source_intake/verified_input_bundle_receipts/test_artifact_999.json",
+                "provenance_receipt_sha256": source_receipt["receipt_sha256"],
+            }
+            (task_root / "input/manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            (task_root / "input/provenance-receipt.json").write_text(json.dumps(source_receipt), encoding="utf-8")
             (task_root / "input/page-text/page-01.txt").write_text("retained evidence", encoding="utf-8")
             (task_root / "transport-origin.json").write_text(json.dumps({
                 "task_id": "unit-test-task",
