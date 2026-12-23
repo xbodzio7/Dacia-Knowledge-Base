@@ -1,6 +1,6 @@
 # Existing Configuration Missing-Data Analysis
 
-- Scope cutoff: 2026-12-22
+- Scope cutoff: 2026-12-23
 
 ## Summary
 

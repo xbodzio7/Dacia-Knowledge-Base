@@ -636,10 +636,11 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Verify the updated local worker resumes Striker from retained page outputs and completes candidate generation; then implement the trusted AE task-publication and provenance-bound result handoff. In parallel, continue the six-family current-cennik reconciliation without repeating extraction/rendering.",
+  "next_action": "Verify the eight completed Striker page candidate outputs with the existing provenance-bound canonical triage (130 locally generated candidates reported); then implement trusted AE task publication and provenance-bound result handoff. In parallel, continue the six-family current-cennik reconciliation without repeating extraction/rendering.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
-    "runtime_status": "Owner supplied state for task striker-my26-20261102: failed_permanent after three attempts, last failure was a repeated candidate on page 5. This run predates PR #1220 duplicate isolation. This change adds an explicit --requeue-task command that only requeues failed_permanent tasks, preserves recovery diagnostics and candidate outputs, resets the bounded attempt counter, and does not mutate master data. After merge, rebuild the local worker package and requeue the task once; verified earlier pages will be reused."
+    "runtime_status": "Owner confirmed local task striker-my26-20261102 reached status=completed after two attempts with candidate_count=130; a subsequent agent invocation returned already_completed. This confirms candidate generation completed locally. Candidate outputs have not yet been independently reviewed by the repository's provenance-bound canonical triage; no import, import-spec creation or master-data write is implied. Preserve the completed task state and candidate outputs.",
+    "next": "Inventory the eight page candidate outputs and run tools/dkb_ollama_candidate_canonical_triage.py for each page using the canonical manifest, retained page text, master directory and verified source-text provenance receipt. Keep triage review-only and report status counts. Then implement trusted AE task publication and provenance-bound candidate-result handoff; do not repeat PDF extraction/rendering."
   }
 }
