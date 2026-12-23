@@ -22,7 +22,10 @@ import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-try:\n    from tools.dkb_github_device_auth import DeviceAuthError, DpapiTokenStore, get_access_token\nexcept ModuleNotFoundError:  # direct execution from tools/\n    from dkb_github_device_auth import DeviceAuthError, DpapiTokenStore, get_access_token
+try:
+    from tools.dkb_github_device_auth import DeviceAuthError, DpapiTokenStore, get_access_token
+except ModuleNotFoundError:  # direct execution from tools/
+    from dkb_github_device_auth import DeviceAuthError, DpapiTokenStore, get_access_token
 
 API_ROOT = "https://api.github.com"
 REPOSITORY = "xbodzio7/Dacia-Knowledge-Base"
@@ -124,9 +127,11 @@ def _safe_archive_members(archive: zipfile.ZipFile) -> list[zipfile.ZipInfo]:
     for entry in entries:
         name = entry.filename
         path = PurePosixPath(name)
+        raw_parts = name.rstrip("/").split("/")
         mode = (entry.external_attr >> 16) & 0xFFFF
-        if (not name or name.startswith("/") or "\\" in name
-                or any(part in {"", ".", ".."} for part in path.parts)
+        if (not name or name.startswith("/") or "\\" in name or "\x00" in name
+                or re.match(r"^[A-Za-z]:", name)
+                or any(part in {"", ".", ".."} or part.endswith((".", " ")) or ":" in part for part in raw_parts)
                 or path.is_absolute() or name in seen or (mode & 0o170000) == 0o120000):
             raise TransportError("Task artifact contains an unsafe, duplicate or symbolic-link path")
         seen.add(name)
@@ -211,6 +216,8 @@ def fetch_task(token: str, task_id: str, work_root: Path) -> dict[str, Any]:
     actual = {entry.filename for entry in files if entry.filename.startswith("input/page-text/")}
     if expected != actual:
         raise TransportError("Task page list does not exactly match the retained page-text inventory")
+    origin_path = target / "transport-origin.json"
+    origin_path.write_text(json.dumps(item, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     # Bind the task paths to this immutable task directory; the worker receives no credentials.
     task.update({
         "manifest": f"remote-tasks/{task_id}/input/manifest.json",
@@ -237,6 +244,12 @@ def _candidate_payloads(work_root: Path, task_id: str) -> tuple[list[tuple[str, 
         raise TransportError("Only a locally completed task can be submitted")
     task = json.loads(task_file.read_text(encoding="utf-8"))
     manifest = json.loads((task_root / "input/manifest.json").read_text(encoding="utf-8"))
+    origin_path = task_root / "transport-origin.json"
+    if not origin_path.is_file():
+        raise TransportError("Verified task-origin receipt is missing")
+    origin = json.loads(origin_path.read_text(encoding="utf-8"))
+    if origin.get("task_id") != task_id or not re.fullmatch(r"sha256:[0-9a-f]{64}", str(origin.get("artifact_digest", ""))):
+        raise TransportError("Verified task-origin receipt is invalid")
     candidate_dir = task_root / "candidates"
     if not candidate_dir.is_dir():
         raise TransportError("Candidate output directory is missing")
@@ -269,10 +282,10 @@ def _candidate_payloads(work_root: Path, task_id: str) -> tuple[list[tuple[str, 
         "kind": "dkb_ae_local_candidate_transport_receipt",
         "repository": REPOSITORY,
         "task_id": task_id,
-        "origin_run_id": state.get("origin_run_id"),
-        "origin_run_sha": state.get("origin_run_sha"),
-        "origin_artifact_id": state.get("origin_artifact_id"),
-        "origin_artifact_digest": state.get("origin_artifact_digest"),
+        "origin_run_id": origin.get("origin_run_id"),
+        "origin_run_sha": origin.get("origin_run_sha"),
+        "origin_artifact_id": origin.get("artifact_id"),
+        "origin_artifact_digest": origin.get("artifact_digest"),
         "source_code": manifest.get("source_code"),
         "source_sha256": manifest.get("source_sha256"),
         "candidate_files": output_inventory,
@@ -282,6 +295,8 @@ def _candidate_payloads(work_root: Path, task_id: str) -> tuple[list[tuple[str, 
         "import_specs_created": False,
         "review_required": True,
     }
+    canonical = json.dumps(receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    receipt["receipt_sha256"] = hashlib.sha256(canonical).hexdigest()
     receipt_bytes = (json.dumps(receipt, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     files.append(("transport-receipt.json", receipt_bytes))
     return files, receipt
@@ -296,6 +311,13 @@ def submit_results(token: str, task_id: str, work_root: Path) -> dict[str, Any]:
     if not isinstance(main_sha, str) or not re.fullmatch(r"[0-9a-f]{40}", main_sha):
         raise TransportError("Could not resolve the current main commit")
     branch = f"ae-local-results/{task_id}"
+    try:
+        _json_request(f"/repos/{REPOSITORY}/git/ref/heads/{branch}", token)
+    except TransportError as exc:
+        if "HTTP 404" not in str(exc):
+            raise
+    else:
+        raise TransportError("A result branch already exists for this task; refusing duplicate publication")
     blobs = []
     for path, data in files:
         if path.startswith("/") or ".." in PurePosixPath(path).parts:
