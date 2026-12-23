@@ -21,6 +21,9 @@ REQUIRED_AREAS = (
     "CI",
 )
 MATRIX_PREFIX = "project/packages/CHANGE_IMPACT_MATRIX_"
+NON_DATA_INTAKE_CONTROL_PATHS = frozenset({
+    "data/source_intake/dkb_ae_local_task_registry.json",
+})
 SENSITIVE_PREFIXES = ("data/imports/", "data/master/", "data/source_intake/", "PDF/", "owner_supplied/")
 REQUIRED_SECTIONS = (
     "## Package identity",
@@ -46,6 +49,8 @@ REQUIRED_TEST_CONTRACT_ITEMS = (
 
 def requires_matrix(path: str) -> bool:
     normalized = path.replace("\\", "/")
+    if normalized in NON_DATA_INTAKE_CONTROL_PATHS:
+        return False
     return normalized.startswith(SENSITIVE_PREFIXES) or (
         normalized.startswith("data/reporting/")
         and normalized.endswith("_completeness.json")

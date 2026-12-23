@@ -452,3 +452,18 @@ receipt and retained page text, and uploads the exact artifact contract.
 After that, exercise one safe non-Striker task end-to-end and require
 independent AE provenance validation plus canonical triage before considering
 any import. The completed Striker task must not be rerun.
+
+## Trusted main-only local task producer — PR #1246 (2026-12-23)
+
+PR #1246 adds the first trusted AE producer for the existing local Ollama transport:
+
+- Canonical registry: `data/source_intake/dkb_ae_local_task_registry.json`. Only entries explicitly marked `ready` are eligible; the producer handles at most one task per run.
+- Producer: `tools/dkb_ae_task_producer.py`. It validates the canonical verified source receipt against the active source registry, checks the exact successful main-branch origin run and linked unexpired artifact, downloads the original ZIP, verifies its GitHub API SHA-256 and byte size, rejects unsafe archive members, and checks every retained page-text hash/size before assembling the strict worker task bundle.
+- Workflow: `.github/workflows/dkb-ae-local-task-producer.yml`. It runs only from trusted `main` on a 10-minute schedule, manual dispatch or relevant main push, with `actions: read` and `contents: read`. It uploads `DKB_AE_Local_Task_<task_id>` artifacts for the existing credential-free worker.
+- Duplicate publication is suppressed by scanning the repository's artifact history. No arbitrary commands, model selection, shell content or master-data paths are accepted from the task registry.
+- Regression tests cover the empty-registry no-op, registry identity validation, bundle assembly, exact source page reuse, digest mismatch, unexpected page-text entries and overwrite refusal.
+
+**Current operational state:** the registry intentionally contains zero ready tasks. The completed Striker task `striker-my26-20261102` is not requeued; no PDF pages are re-extracted and no Ollama task is repeated. Thus the new workflow should complete as a successful no-op until a genuinely eligible source-backed task is explicitly registered. PR #1246 exact-head CI is pending; the producer is not yet production-verified.
+
+This increment closes the trusted task-publication code path but not the complete agent loop. Still outstanding: independent AE intake of local result PRs, revalidation of the original task artifact and returned candidate receipt, canonical triage orchestration, and human review before any import. Candidate results remain review-only; no import specs or master writes are authorized by this producer.
+

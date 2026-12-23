@@ -43,6 +43,7 @@ class ChangeImpactMatrixTests(unittest.TestCase):
         self.assertTrue(requires_matrix("data/master/configurations.csv"))
         self.assertTrue(requires_matrix("data/master/sources.csv"))
         self.assertTrue(requires_matrix("data/source_intake/manifest.json"))
+        self.assertFalse(requires_matrix("data/source_intake/dkb_ae_local_task_registry.json"))
         self.assertTrue(requires_matrix("data/imports/duster_price_list_20261102_items.csv"))
         self.assertTrue(requires_matrix("PDF/Cenniki/striker.pdf"))
         self.assertTrue(requires_matrix("owner_supplied/2026-11-02/3b4618d7da.pdf"))
