@@ -127,6 +127,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Retained page-level triage reports are source evidence, not generated documentation.
+          # Restore only incidental worktree changes; never rewrite or include these reports in baseline repair.
+          git restore --worktree -- page-01.triage.json page-02.triage.json page-03.triage.json page-04.triage.json page-05.triage.json page-06.triage.json page-08.triage.json
+
           changed="$(git status --short --untracked-files=all | sed -E 's/^...//')"
           while IFS= read -r path; do
             [[ -z "$path" ]] && continue
