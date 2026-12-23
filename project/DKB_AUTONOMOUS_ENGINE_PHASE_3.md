@@ -419,3 +419,36 @@ installed DKB repository, validates task/source hashes and publishes immutable
 candidate receipts to an isolated branch/PR. The AE must independently validate
 the returned provenance before canonical triage. No existing task was requeued,
 no Ollama run was started, and no master data was changed.
+
+
+## Local AE task and result transport — 2026-12-23
+
+PR #1238 merged the Device Flow authentication foundation after all six
+required checks passed on its exact head. The follow-up transport branch adds
+`tools/dkb_ae_github_transport.py`, a separate credential-bearing process;
+the Ollama worker remains credential-free.
+
+- Task discovery accepts only named task artifacts attached to a completed,
+  successful workflow run whose head branch is the repository's `main`.
+- Fetch verifies the GitHub API archive digest before opening the ZIP, rejects
+  unsafe paths, symlinks, duplicate members and unexpected files, validates
+  the canonical source receipt, and checks every retained page-text hash and
+  byte size before creating a local inbox task.
+- Result submission requires a completed worker state, exact expected
+  candidate-file inventory, source identity, candidate-only safety flags and
+  page-level input-text hashes. It creates immutable Git blobs/tree/commit on
+  a new task-specific result branch and opens a PR; it never writes master
+  data, creates import specs or invokes an importer.
+- The result receipt records the original trusted workflow run, task artifact
+  digest, source identity, candidate inventory and review-only status.
+
+The local artifact consumer and result PR publisher are implemented in the
+transport branch, but the trusted AE task-artifact producer is not yet
+implemented. Therefore the end-to-end loop is not yet operational: there is
+currently no trusted workflow publishing `DKB_AE_Local_Task_*` artifacts.
+The next increment must add an idempotent main-trusted task publisher that
+selects only an explicitly eligible package, includes the canonical source
+receipt and retained page text, and uploads the exact artifact contract.
+After that, exercise one safe non-Striker task end-to-end and require
+independent AE provenance validation plus canonical triage before considering
+any import. The completed Striker task must not be rerun.
