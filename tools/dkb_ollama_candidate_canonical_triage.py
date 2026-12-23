@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+from decimal import Decimal, InvalidOperation
 import json
 import re
 import sys
@@ -201,27 +202,76 @@ def load_code_aliases(master_dir: Path, attributes: list[dict[str, str]]) -> dic
     return aliases
 
 
+def load_label_aliases(
+    master_dir: Path, source_code: str, attributes: list[dict[str, str]]
+) -> dict[str, str]:
+    """Load exact, source-scoped Polish/English display-label aliases."""
+    path = master_dir.parent / "source_intake" / "attribute_label_aliases.csv"
+    if not path.is_file():
+        return {}
+    active_codes = {row.get("code", "") for row in attributes if row.get("status") == "active"}
+    aliases: dict[str, str] = {}
+    for number, row in enumerate(read_csv(path), start=2):
+        if row.get("status") != "verified":
+            raise CandidateTriageError(f"unverified attribute label alias at row {number}")
+        alias_source = row.get("source_code", "")
+        label = normalize_label(row.get("field_label", ""))
+        code = row.get("attribute_code", "")
+        if not alias_source or not label or code not in active_codes:
+            raise CandidateTriageError(f"invalid attribute label alias at row {number}")
+        if alias_source != source_code:
+            continue
+        if label in aliases and aliases[label] != code:
+            raise CandidateTriageError(f"ambiguous attribute label alias at row {number}")
+        aliases[label] = code
+    return aliases
+
+
+def normalize_scalar_value(value: str, data_type: str) -> str:
+    """Compare only unambiguous single numeric scalars across decimal/thousands notation."""
+    if data_type not in {"integer", "decimal"}:
+        return normalize_label(value)
+    compact = re.sub(r"(?<=[0-9])\s(?=[0-9])", "", value.strip())
+    numbers = re.findall(r"[0-9]+(?:[.,][0-9]+)?", compact)
+    if len(numbers) != 1:
+        return normalize_label(value)
+    try:
+        return str(Decimal(numbers[0].replace(",", ".")).normalize())
+    except InvalidOperation:
+        return normalize_label(value)
+
+
+def values_match(left: str, right: str, data_type: str) -> bool:
+    return normalize_scalar_value(left, data_type) == normalize_scalar_value(right, data_type)
+
 def classify_candidate_domain(item: dict[str, Any]) -> str:
-    """Keep commercial/finance/warranty facts outside technical and equipment attributes."""
+    """Classify by the candidate label and, for generic prices, only nearby quote context."""
     label = normalize_label(item.get("field_label", ""))
-    quote = normalize_label(item.get("source_quote", ""))
-    combined = f" {label} {quote} "
-    if any(term in combined for term in (" gwaranc", " ochrona ", " warranty ")):
+    kind = item.get("candidate_kind", "")
+    if any(term in label for term in ("gwaranc", "okres ochron", "warunki ochron", "warranty")):
         return "warranty"
-    if any(term in combined for term in (
-        " najem ", " leasing ", " rata ", " oplata wstepna ",
-        " limit przebiegu ", " mobilize ", " mfs ",
-    )):
+    if any(term in label for term in ("najem", "leasing", "rata", "oplata wstepna", "limit przebiegu")):
         return "leasing_finance"
-    if any(term in combined for term in (" promocj", " rabat ")):
+    if any(term in label for term in ("czas promocj", "okres promocj", "rabat")):
         return "promotion"
+    if label in {"price"} and kind == "price":
+        quote = str(item.get("source_quote", ""))
+        value = str(item.get("value", ""))
+        position = quote.casefold().find(value.casefold()) if value else -1
+        if position >= 0:
+            nearby = normalize_label(quote[max(0, position - 100):position + len(value) + 100])
+            if any(term in nearby for term in ("najem", "leasing", "rata", "oplata wstepna", "mobilize", "mfs")):
+                return "leasing_finance"
+        return "catalogue_pricing"
+    if label in {"technical specification", "availability", "equipment"}:
+        return "commercial_availability" if kind == "availability" else "unclassified"
     return {
         "technical_specification": "technical",
         "equipment": "equipment",
-        "availability": "equipment_availability",
+        "availability": "commercial_availability",
         "price": "catalogue_pricing",
         "other": "unclassified",
-    }.get(item.get("candidate_kind", ""), "unclassified")
+    }.get(kind, "unclassified")
 
 
 def classify_candidate(
@@ -235,9 +285,12 @@ def classify_candidate(
     source_configurations: list[dict[str, str]],
     values: list[dict[str, str]],
     attribute_aliases: dict[str, str] | None = None,
+    attribute_label_aliases: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     label = normalize_label(item["field_label"])
     attribute_aliases = attribute_aliases or {}
+    attribute_label_aliases = attribute_label_aliases or {}
+    matched_label_alias_code = attribute_label_aliases.get(label)
     attribute_matches = [
         row for row in attributes
         if row.get("status") == "active"
@@ -247,12 +300,11 @@ def classify_candidate(
         alias for alias in attribute_aliases
         if normalize_label(alias) == label
     ]
-    if matched_legacy_aliases:
+    if matched_label_alias_code:
+        attribute_matches = [row for row in attributes if row.get("status") == "active" and row.get("code") == matched_label_alias_code]
+    elif matched_legacy_aliases:
         canonical_codes = {attribute_aliases[alias] for alias in matched_legacy_aliases}
-        attribute_matches = [
-            row for row in attributes
-            if row.get("status") == "active" and row.get("code") in canonical_codes
-        ]
+        attribute_matches = [row for row in attributes if row.get("status") == "active" and row.get("code") in canonical_codes]
     linked = sorted({
         row.get("configuration_code", "")
         for row in source_configurations
@@ -261,6 +313,8 @@ def classify_candidate(
         and row.get("configuration_code")
     })
     candidate_domain = classify_candidate_domain(item)
+    if candidate_domain == "technical" and len(attribute_matches) == 1 and attribute_matches[0].get("data_type") == "boolean":
+        candidate_domain = "equipment"
     base = {
         "candidate_id": item.get("candidate_id", ""),
         "field_label": item["field_label"],
@@ -271,16 +325,17 @@ def classify_candidate(
         "source_code": source_code,
         "source_sha256": source_sha256,
         "physical_page": page,
-        "mapping_policy": "exact_normalized_label_or_registered_code_alias_only",
+        "mapping_policy": "exact_normalized_label_or_registered_code_or_source_label_alias_only",
         "master_data_mutated": False,
         "import_spec_created": False,
     }
-    if candidate_domain in {"catalogue_pricing", "leasing_finance", "promotion", "warranty", "unclassified"}:
+    if candidate_domain in {"catalogue_pricing", "leasing_finance", "promotion", "warranty", "commercial_availability", "unclassified"}:
         base["status"] = {
             "catalogue_pricing": "commercial_price_review_required",
             "leasing_finance": "finance_review_required",
             "promotion": "promotion_review_required",
             "warranty": "warranty_review_required",
+            "commercial_availability": "availability_review_required",
             "unclassified": "domain_review_required",
         }[candidate_domain]
         return base
@@ -299,6 +354,8 @@ def classify_candidate(
         return base
     attribute = attribute_matches[0]
     base["attribute_code"] = attribute["code"]
+    if matched_label_alias_code:
+        base["attribute_label_alias_resolution"] = {"source_scoped_label": item["field_label"], "canonical_code": attribute["code"]}
     if matched_legacy_aliases:
         base["attribute_alias_resolution"] = {
             "matched_legacy_code": matched_legacy_aliases[0],
@@ -324,11 +381,11 @@ def classify_candidate(
         ]
     exact_configurations = [
         code for code, rows in per_configuration.items()
-        if any(row.get("value") == item["value"] for row in rows)
+        if any(values_match(row.get("value", ""), item["value"], attribute.get("data_type", "")) for row in rows)
     ]
     conflicting = {
         code: rows for code, rows in per_configuration.items()
-        if any(row.get("value") != item["value"] for row in rows)
+        if len({normalize_scalar_value(row.get("value", ""), attribute.get("data_type", "")) for row in rows}) > 1
     }
     base["existing_row_ids"] = sorted({
         row.get("id", "")
@@ -398,6 +455,7 @@ def build_report(
     source_configurations = read_csv(master_dir / "source_configurations.csv")
     values = read_csv(master_dir / "configuration_attribute_values.csv")
     attribute_aliases = load_code_aliases(master_dir, attributes)
+    attribute_label_aliases = load_label_aliases(master_dir, source_code, attributes)
     decisions = [
         classify_candidate(
             item,
@@ -409,6 +467,7 @@ def build_report(
             source_configurations=source_configurations,
             values=values,
             attribute_aliases=attribute_aliases,
+            attribute_label_aliases=attribute_label_aliases,
         )
         for item in candidate["candidates"]
     ]
