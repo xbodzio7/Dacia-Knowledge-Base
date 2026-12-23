@@ -240,7 +240,7 @@ def fetch_task(token: str, task_id: str, work_root: Path) -> dict[str, Any]:
         raise TransportError("Task page list is invalid")
     expected = {f"input/page-text/page-{page:02d}.txt" for page in pages}
     actual = {entry.filename for entry in files if entry.filename.startswith("input/page-text/")}
-    trusted_inventory = {f"input/page-text/{entry["file"]}" for entry in source_receipt["page_text_files"]}
+    trusted_inventory = {"input/page-text/" + entry["file"] for entry in source_receipt["page_text_files"]}
     if actual != trusted_inventory or not expected.issubset(actual):
         raise TransportError("Task page list or retained page-text inventory does not match the trusted receipt")
     origin_path = target / "transport-origin.json"
