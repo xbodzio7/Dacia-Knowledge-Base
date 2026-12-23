@@ -162,11 +162,11 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
 
         # Resolve a registered legacy code to its canonical code and detect the existing fact.
         with (master / "attributes.csv").open("a", encoding="utf-8") as handle:
-            handle.write("2,drive_layout,Legacy drive layout,Drivetrain,enum,,active\\n3,drive_type,Drive type,Drivetrain,enum,,active\\n")
+            handle.write("2,drive_layout,Legacy drive layout,Drivetrain,enum,,active\n3,drive_type,Drive type,Drivetrain,enum,,active\n")
         with (master / "attribute_aliases.csv").open("a", encoding="utf-8") as handle:
-            handle.write("drive_layout,drive_type,read_legacy_only,Verified legacy alias\\n")
+            handle.write("drive_layout,drive_type,read_legacy_only,Verified legacy alias\n")
         with (master / "configuration_attribute_values.csv").open("a", encoding="utf-8") as handle:
-            handle.write("9,jogger_ecog120_manual,drive_layout,src_current,4x4\\n")
+            handle.write("9,jogger_ecog120_manual,drive_layout,src_current,4x4\n")
         alias_candidate = json.loads(json.dumps(candidate))
         alias_text = "Napęd: 4x4."
         alias_candidate["input_text_sha256"] = hashlib.sha256(alias_text.encode()).hexdigest()
@@ -215,13 +215,13 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
         self.assertEqual(report["summary"]["importable_count"], 0)
         values_path = master / "configuration_attribute_values.csv"
         with values_path.open("a", encoding="utf-8") as handle:
-            handle.write("9,jogger_ecog120_manual,engine_power,src_current,120\\n10,jogger_ecog120_automatic,engine_power,src_current,120\\n")
+            handle.write("9,jogger_ecog120_manual,engine_power,src_current,120\n10,jogger_ecog120_automatic,engine_power,src_current,120\n")
         report = build_report(candidate, manifest, page_text, master)
         self.assertEqual(report["decisions"][0]["status"], "already_present")
-        values_path.write_text("id,configuration_code,attribute_code,source_code,value\\n9,jogger_ecog120_manual,engine_power,src_current,120\\n", encoding="utf-8")
+        values_path.write_text("id,configuration_code,attribute_code,source_code,value\n9,jogger_ecog120_manual,engine_power,src_current,120\n", encoding="utf-8")
         report = build_report(candidate, manifest, page_text, master)
         self.assertEqual(report["decisions"][0]["status"], "partially_present_multi_configuration")
-        values_path.write_text("id,configuration_code,attribute_code,source_code,value\\n9,jogger_ecog120_manual,engine_power,src_current,120\\n10,jogger_ecog120_automatic,engine_power,src_current,119\\n", encoding="utf-8")
+        values_path.write_text("id,configuration_code,attribute_code,source_code,value\n9,jogger_ecog120_manual,engine_power,src_current,120\n10,jogger_ecog120_automatic,engine_power,src_current,119\n", encoding="utf-8")
         report = build_report(candidate, manifest, page_text, master)
         self.assertEqual(report["decisions"][0]["status"], "existing_value_conflict")
 
