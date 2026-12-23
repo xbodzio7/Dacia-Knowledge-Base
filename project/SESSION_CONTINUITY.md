@@ -4,17 +4,17 @@
 
 ## Latest verified position
 
-- Current `main` SHA: `4a9a19474f611557d4f5b3f4b66a939a0e27aeac` (2026-12-23).
-- No open PRs were returned by the repository-scoped GitHub search at this checkpoint.
+- Current `main` SHA: `c4ae61e4f146d1297c25a4b44c3f0d57556f16b8` (2026-12-23), including merged PR #1244 (continuity checkpoint refresh).
+- PR #1244 is merged as `c4ae61e4f146d1297c25a4b44c3f0d57556f16b8`; its six required PR-head checks passed. Post-merge Quality run #51392372870 and Repository Baselines run #51392372703 were still running at the last check.
 - Latest exact-main post-merge runs on that SHA all completed successfully: Quality #51355303371, Repository Baselines #51355303420, DKB Autonomous Engine #51355303384, and Striker local package build #51355303481.
 - PR #1238 (GitHub App Device Flow) and PR #1243 (credential-isolated local AE artifact transport) are merged. PR #1243's transport is a separate credential-bearing process; the Ollama worker remains credential-free. It verifies successful-main task artifact origin, GitHub artifact ZIP digest, safe archive members, canonical source receipt, page-text hashes/sizes, and submits candidate-only results as an isolated review PR. It never writes master data or creates import specs.
-- PR #1217's persistent local Ollama worker is also merged. It polls the local inbox and runs bounded retries; it has no GitHub credentials or master-write capability.
+- PR #1217's persistent local Ollama worker is merged as `2d9a1585aa82c434261126b4e12cdeb7ea1a7c6a`. It polls the local inbox and runs bounded retries; it has no GitHub credentials or master-write capability. The owner-confirmed Striker task completed (2 attempts, 130 candidates), so the worker/package must not be rerun or rebuilt for that task.
 - Device Flow was enabled by the owner. Authentication foundation and App token mint were previously confirmed; do not request credentials or broaden App permissions.
 - **The local transport loop is not yet end-to-end:** no trusted AE producer currently publishes `DKB_AE_Local_Task_*` artifacts. The consumer/result publisher exists, but producer and independent AE result intake/canonical-triage orchestration remain to be integrated.
 - Striker task `striker-my26-20261102` is complete (2 attempts, 130 candidates). Canonical provenance-verified triage is complete: 130 candidates, zero conflicts, zero importable candidates, zero import specs and zero master writes. Candidate reconstruction used retained reports and page text; reconstructed files are not byte-identical to the original owner-side candidate files. **Do not rerun Ollama, requeue Striker, regenerate candidates, or repeat PDF extraction/rendering.**
 - Striker pages 4–6 must not be re-parsed: existing master/report coverage already includes 682 availability observations, 11 commercial items with 121 configuration mappings, 453 scalar technical observations and 21 ranges. The remaining useful Striker action is a candidate-ID-to-existing-report/import crosswalk, not new extraction.
 - Six-family current Polish MY26 cennik reconciliation remains read-only: 51 physical pages covered, all 75 retained exact catalogue-price facts match current master, and six semantic deferrals remain. No safe new cennik fact has been identified for immediate import. Do not fabricate tasks, imports or duplicate prices.
-- The latest AE run #51355303384 passed all jobs. Its merge-supervisor job ran successfully, but there was no eligible open PR to merge; therefore first eligible production merge supervision remains unobserved. Baseline-recovery automation likewise awaits its first real eligible failure event. No branch protection or required check was changed.
+- The latest pre-checkpoint AE run #51355303384 passed all jobs. PR #1244's post-merge baseline and quality runs are pending production completion. Its merge-supervisor job ran successfully, but there was no eligible open PR to merge; therefore first eligible production merge supervision remains unobserved. Baseline-recovery automation likewise awaits its first real eligible failure event. No branch protection or required check was changed.
 
 ## Ordered unfinished work
 
