@@ -158,7 +158,7 @@ def _require_token_pair(response: dict[str, Any], *, now: int | None = None) -> 
     if not isinstance(access, str) or not access or not isinstance(refresh, str) or not refresh:
         raise DeviceAuthError("GitHub did not return both access and refresh tokens; refusing non-renewable auth.")
     if type(expires) is not int or type(refresh_expires) is not int or expires <= 0 or refresh_expires <= 0:
-        raise DeviceAuthError("GitHub did not return valid expiring-token metadata.")
+        raise DeviceAuthError("GitHub did not return valid expiry metadata for expiring tokens.")
     return {
         "access_token": access,
         "refresh_token": refresh,
