@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import hashlib
 import io
 import json
@@ -132,10 +133,17 @@ class GithubTransportTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
+            with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+                receipt_bytes = bundle.read("input/provenance-receipt.json")
+            canonical_response = {
+                "encoding": "base64",
+                "content": base64.b64encode(receipt_bytes).decode("ascii"),
+            }
             with patch("tools.dkb_ae_github_transport.list_available_tasks", return_value=[item]), \
-                 patch("tools.dkb_ae_github_transport._json_request", return_value={
-                     "name": item["artifact_name"], "expired": False, "digest": digest
-                 }), \
+                 patch("tools.dkb_ae_github_transport._json_request", side_effect=[
+                     {"name": item["artifact_name"], "expired": False, "digest": digest},
+                     canonical_response,
+                 ]), \
                  patch("tools.dkb_ae_github_transport._request", return_value=archive):
                 result = fetch_task("test-token", "unit-test-task", root)
             self.assertTrue(Path(result["task_file"]).is_file())
