@@ -124,8 +124,10 @@ jobs:
           for name in ("sources.csv", "attributes.csv", "configurations.csv",
                        "source_configurations.csv", "configuration_attribute_values.csv",
                        "attribute_aliases.csv"):
-              shutil.copy2("data/source_intake/attribute_label_aliases.csv", package / "data/source_intake/attribute_label_aliases.csv")
               shutil.copy2(pathlib.Path("data/master") / name, master / name)
+          label_alias_output = package / "data/source_intake/attribute_label_aliases.csv"
+          label_alias_output.parent.mkdir(parents=True, exist_ok=True)
+          shutil.copy2("data/source_intake/attribute_label_aliases.csv", label_alias_output)
           inbox = package / "agent-inbox"
           inbox.mkdir()
           shutil.copy2("tools/templates/striker-my26-local-ollama-task.json", inbox / "striker-my26.json")
