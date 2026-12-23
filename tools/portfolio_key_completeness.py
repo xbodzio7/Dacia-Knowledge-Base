@@ -28,7 +28,8 @@ CORE = {
     "wheelbase": ("wheelbase",),
     "boot": ("boot_capacity", "cargo_volume_vda", "cargo_volume_vda_to_luggage_cover",
              "cargo_volume_vda_to_seatback", "cargo_volume_without_spare_wheel_iso3832"),
-    "kerb_weight": ("kerb_weight", "minimum_kerb_weight", "maximum_kerb_weight"),
+    "kerb_weight": ("kerb_weight", "minimum_kerb_weight", "maximum_kerb_weight",
+                    "minimum_mass_running_order_without_options"),
     "braked_trailer": ("braked_trailer_weight",),
     "seats": ("number_of_seats",),
     "gearbox": ("gearbox_type", "gearbox_source_description", "gear_count"),
@@ -58,7 +59,11 @@ def main() -> None:
             if row["configuration_code"] in have:
                 have[row["configuration_code"]].add(row["attribute_code"])
 
+    not_published = {(r["configuration_code"], r["key"])
+                     for r in rows("data/reporting/key_data_not_published.csv")}
+
     total: Counter[str] = Counter()
+    explained = 0
     filled: Counter[str] = Counter()
     gaps = []
     for code, family in sorted(offer.items()):
@@ -68,6 +73,8 @@ def main() -> None:
             total[family] += 1
             if have[code].intersection(attributes):
                 filled[family] += 1
+            elif (code, name) in not_published:
+                explained += 1
             else:
                 gaps.append((family, code, name))
 
@@ -77,7 +84,8 @@ def main() -> None:
     all_total = sum(total.values())
     print(f"{'ALL':22} {sum(filled.values()):4}/{all_total:<4} "
           f"{100 * sum(filled.values()) / all_total:5.1f}%")
-    print(f"configurations={len(offer)} excluded={len(excluded)} gaps={len(gaps)}")
+    print(f"configurations={len(offer)} excluded={len(excluded)} gaps={len(gaps)} "
+          f"not_published={explained}")
     if args.csv:
         with args.csv.open("w", encoding="utf-8-sig", newline="") as handle:
             writer = csv.writer(handle, delimiter=";")
