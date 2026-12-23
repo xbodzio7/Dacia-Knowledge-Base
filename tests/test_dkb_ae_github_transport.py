@@ -78,6 +78,8 @@ class GithubTransportTests(unittest.TestCase):
             "page_count": receipt["page_count"],
             "origin_artifact_id": receipt["origin_artifact_id"],
             "artifact_sha256": receipt["origin_artifact_digest"].removeprefix("sha256:"),
+            "provenance_receipt_path": "data/source_intake/verified_input_bundle_receipts/test_artifact_123.json",
+            "provenance_receipt_sha256": receipt["receipt_sha256"],
         }
         output = io.BytesIO()
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
