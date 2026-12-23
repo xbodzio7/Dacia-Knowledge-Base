@@ -165,7 +165,7 @@ def artifact_for_run(run_id: int, artifact_id: int, expected_name: str,
     return {"run": run, "artifact": artifact}, archive
 
 
-def canonical_receipt(path: str, expected_sha: str, token: str) -> dict[str, Any]:
+def canonical_receipt(path: str, expected_sha: str, token: str, root: Path) -> dict[str, Any]:
     prefix = "data/source_intake/verified_input_bundle_receipts/"
     if (not isinstance(path, str) or not path.startswith(prefix) or "\\" in path
             or any(p in {"", ".", ".."} for p in path.split("/"))):
@@ -175,7 +175,7 @@ def canonical_receipt(path: str, expected_sha: str, token: str) -> dict[str, Any
     )
     receipt = b64_json(encoded, "Canonical source receipt")
     validate_receipt_payload(receipt)
-    validate_receipt_against_source_registry(Path.cwd(), receipt)
+    validate_receipt_against_source_registry(root, receipt)
     if receipt.get("receipt_sha256") != expected_sha:
         raise IntakeError("Canonical source receipt hash differs from result receipt")
     return receipt
@@ -414,7 +414,7 @@ def inspect_pr(pr: dict[str, Any], token: str, root: Path, output: Path) -> dict
     if not isinstance(receipt, dict):
         raise IntakeError("Result transport receipt must be an object")
     source = canonical_receipt(receipt.get("source_provenance_receipt_path"),
-                               receipt.get("source_provenance_receipt_sha256"), token)
+                               receipt.get("source_provenance_receipt_sha256"), token, root)
     validate_receipt_source_identity(
         source, source_code=receipt.get("source_code"), source_sha256=receipt.get("source_sha256"),
         source_path=receipt.get("source_path"), document_date=receipt.get("document_date"),
