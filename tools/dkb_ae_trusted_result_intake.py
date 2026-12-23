@@ -23,6 +23,7 @@ from typing import Any
 
 try:
     from tools.dkb_ae_artifact_provenance import (
+        validate_receipt_against_source_registry,
         validate_receipt_page_text,
         validate_receipt_payload,
         validate_receipt_source_identity,
@@ -174,6 +175,7 @@ def canonical_receipt(path: str, expected_sha: str, token: str) -> dict[str, Any
     )
     receipt = b64_json(encoded, "Canonical source receipt")
     validate_receipt_payload(receipt)
+    validate_receipt_against_source_registry(Path.cwd(), receipt)
     if receipt.get("receipt_sha256") != expected_sha:
         raise IntakeError("Canonical source receipt hash differs from result receipt")
     return receipt
@@ -233,6 +235,9 @@ def verify_task_archive(task_id: str, result: dict[str, Any], source_receipt: di
         raise IntakeError("Task artifact does not bind to the canonical source receipt")
     if manifest.get("kind") != "dkb_existing_page_text_input_bundle" or manifest.get("pdf_reextracted") is not False or manifest.get("extraction_reused") is not True:
         raise IntakeError("Task manifest does not satisfy the retained-page-text contract")
+    expected_manifest_pages = sorted(entry["file"] for entry in source_receipt["page_text_files"])
+    if manifest.get("pages") != expected_manifest_pages:
+        raise IntakeError("Task manifest page inventory differs from the canonical source receipt")
     validate_receipt_source_identity(
         source_receipt, source_code=manifest.get("source_code"),
         source_sha256=manifest.get("source_sha256"), source_path=manifest.get("source_path"),
@@ -377,8 +382,8 @@ def inspect_pr(pr: dict[str, Any], token: str, root: Path, output: Path) -> dict
     if not SHA_RE.fullmatch(str(head_sha)) or not SHA_RE.fullmatch(str(base_sha)):
         raise IntakeError("Result PR head or base SHA is invalid")
     commits = api_json(f"/repos/{REPO}/pulls/{number}/commits?per_page=100", token)
-    if not isinstance(commits, list) or len(commits) != 1:
-        raise IntakeError("Result PR must contain exactly one commit")
+    if not isinstance(commits, list) or len(commits) != 1 or commits[0].get("sha") != head_sha:
+        raise IntakeError("Result PR must contain exactly its declared single head commit")
     commit = commits[0].get("commit", {})
     parents = commit.get("parents", [])
     if len(parents) != 1 or not SHA_RE.fullmatch(str(parents[0].get("sha", ""))):
