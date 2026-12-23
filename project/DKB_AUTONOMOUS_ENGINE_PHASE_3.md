@@ -467,3 +467,10 @@ PR #1246 adds the first trusted AE producer for the existing local Ollama transp
 
 This increment closes the trusted task-publication code path but not the complete agent loop. Still outstanding: independent AE intake of local result PRs, revalidation of the original task artifact and returned candidate receipt, canonical triage orchestration, and human review before any import. Candidate results remain review-only; no import specs or master writes are authorized by this producer.
 
+
+
+## 2026-12-23 — Trusted local task producer post-merge verification
+
+PR #1246 merged to main as `74c5854710a40a5e211c434aa39b67710eefa6cc`. Post-merge Quality run #51430034168, Repository Baselines run #51430034180, Autonomous Engine run #51430034237 and Trusted Local Task Producer run #51430034614 all completed successfully. The Quality jobs for Python 3.10, Python 3.13, Python 3.14 and Windows all passed. The producer's first main run was a safe no-op (`no_eligible_tasks`, `published=false`) because the canonical registry intentionally has no ready task. AE independently reconfirmed 75/75 comparable current catalogue-price facts across six active sources; no duplicate price import is warranted.
+
+The producer closes trusted task publication, not the complete local-worker loop. The remaining integration is independent trusted-main intake of candidate-only result PRs, revalidation of the original task/source artifacts and returned candidate receipt, followed by canonical triage using the existing trusted triage tool. This must run without checking out or executing PR-controlled code, use read-only permissions, enforce a strict result-file allowlist and provenance/hash/size/page validation, and produce review-only reports. No import specs, master-data writes or automated approval are permitted. The empty task registry must remain empty until a genuinely source-backed unresolved task is identified. Do not rerun the completed Striker task, Ollama or any PDF extraction/rendering.
