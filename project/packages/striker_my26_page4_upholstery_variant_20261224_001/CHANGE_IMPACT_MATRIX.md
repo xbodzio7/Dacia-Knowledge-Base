@@ -1,16 +1,25 @@
-# Change-impact matrix — Striker MY26 residual page 4 and page 6 values
+# Change-impact matrix — Striker MY26 page-4 upholstery and page-6 crosswalk
 
-## Inventory
+## Current package inventory
 
 | Entity | Added | Changed | Removed | Impact |
 |---|---:|---:|---:|---|
-| Proposed scalar observations | 27 | 0 | 0 | 11 upholstery variants + 11 drive types + 5 LPG/petrol fuel types |
-| Canonical attributes | 0 | 0 | 0 | Reuses active `upholstery_variant`, `drive_type` and `fuel_type` |
-| Controlled enum values | 0 | 0 | 0 | Reuses active `4x2`, `4x4` and `lpg_petrol` values |
-| Configurations / source links | 0 | 0 | 0 | Existing Striker configurations and source links reused |
+| Proposed scalar observations in current plan | 11 | 0 | 0 | Page-4 upholstery variants |
+| Canonical attributes | 0 | 0 | 0 | Reuses active `upholstery_variant` |
+| Configurations / source links | 0 | 0 | 0 | 11 existing source-linked configurations reused |
 | Master data | 0 | 0 | 0 | Plan-only; no apply |
-| Import specifications | 3 | 0 | 0 | Package-scoped declarative JSON specs |
-| Import operations | 3 | 0 | 0 | Separate page-4 upholstery, page-6 drive-type and page-6 LPG/petrol operations |
+| Import specifications | 1 | 0 | 0 | One package-scoped declarative JSON spec |
+| Import operations | 1 | 0 | 0 | One page-4 operation; avoids same-table ID allocation conflicts |
+
+## Retained next-step crosswalk (not part of current import plan)
+
+| Attribute | Candidate missing values | Canonical mapping | Next action |
+|---|---:|---|---|
+| `drive_type` | 11 | Verified source alias; active enum `4x2` / `4x4` | Separate package after upholstery apply; IDs 9338–9348 |
+| `fuel_type` | 5 | Verified source alias; exact `benzyna + LPG` → `lpg_petrol` mapping | Separate package after drive-type apply; IDs 9349–9353 |
+| Hybrid 150/155 fuel descriptions | 6 | `benzyna + elektryczny` not covered by established exact mapping | Defer semantic normalization |
+
+The page-6 source render, page-text hashes, candidate IDs and manual crosswalk are retained in the evidence receipts. These 16 proposed page-6 values are not in the current plan because each same-table import operation must be planned against the updated master after the previous operation has been applied.
 
 ## Evidence and validation
 
@@ -20,26 +29,23 @@
 - Page-4 text SHA-256: `76543ad7434105bd654ffd58e76bbd7316d3e40a633fb683ae8cb614dfae3e8c` (12,082 bytes).
 - Page-6 text SHA-256: `50993f2e10e3b6d7306d3f2afeaca13b1eb5fb27a16667ce05349ec6e42d3be9` (6,050 bytes).
 - Existing retained page renders were inspected; their local byte hashes are recorded in the page evidence receipts.
-- Existing master snapshot has no Striker values for the three proposed attributes in the applicable configurations; all 27 natural keys are missing, not conflicting.
-- `drive_type` is an active enum with exact source-faithful values `4x2` and `4x4`; its source label alias is verified.
-- `fuel_type` is an active enum with exact `benzyna + LPG` normalization to `lpg_petrol` already established in the canonical importer; hybrid petrol/electric wording is explicitly deferred.
-- The package test uses the canonical importer parser and read-only `plan_import`; it does not re-extract or re-render the PDF.
+- No Striker `upholstery_variant` observation exists in the current master; all 11 natural keys are missing, not conflicting.
+- The page-4 package test uses the canonical importer parser and read-only `plan_import`; it does not re-extract or re-render the PDF.
 
 ## Impact review
 
 | Area | Result | Notes |
 |---|---|---|
 | Source identity / provenance | PASS | Source and page artifact receipts are hash-bound |
-| Upholstery semantics | PASS | Existing `upholstery_variant` contract and prior cennik usage are reused |
-| Drive-type semantics | PASS | Verified source alias maps to active enum; 4x2 does not imply axle |
-| Fuel-type semantics | PASS for LPG/Petrol | Exact existing normalization; hybrid petrol/electric remains deferred |
-| Configuration assignment | PASS | Four printed powertrain columns map to 11 registered configurations |
-| Duplicate detection | PASS | Zero existing Striker values for the proposed attribute/configuration scopes |
-| Other page-4 candidates | Deferred | Colour descriptors, passenger lumbar and AFU are not forced into unrelated attributes |
+| Upholstery semantics | PASS | Existing active canonical attribute reused |
+| Page-6 drivetrain semantics | Reviewed; sequential | Verified source alias and enum; separate operation after current apply |
+| Page-6 LPG/petrol semantics | Reviewed; sequential | Exact established mapping; separate operation after drive-type apply |
+| Duplicate detection | PASS for current operation | Zero existing Striker upholstery values |
+| Other page-4 candidates | Deferred | Colour descriptors, passenger lumbar and AFU not forced into unrelated attributes |
 | Other page-5/page-6 candidates | Covered/deferred | Existing technical values/ranges and configuration metadata are retained; no duplicate imports |
-| Master data | N/A | Proposed plan only; zero writes |
-| CI | Pending | All six required checks remain mandatory on the exact final PR head |
+| Master data | N/A | Current plan only; zero writes |
+| CI | Pending | All six required checks remain mandatory on exact final PR head |
 
 ## Closure
 
-No import is applied by this package. A successful staging result proves only that the three import operations are valid; together they contain 27 missing target rows. Master data remains unchanged until the separate protected approval/apply/write-back gate is explicitly exercised.
+The current package contains one plan-only operation and 11 missing target rows. The page-6 crosswalk is preserved for subsequent sequential packages after the current apply is verified. Master data remains unchanged until the separate protected approval/apply/write-back gate is explicitly exercised.
