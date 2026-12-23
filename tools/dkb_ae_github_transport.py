@@ -24,8 +24,10 @@ from typing import Any
 
 try:
     from tools.dkb_github_device_auth import DeviceAuthError, DpapiTokenStore, get_access_token
+    from tools.dkb_ae_artifact_provenance import validate_receipt_payload
 except ModuleNotFoundError:  # direct execution from tools/
     from dkb_github_device_auth import DeviceAuthError, DpapiTokenStore, get_access_token
+    from dkb_ae_artifact_provenance import validate_receipt_payload
 
 API_ROOT = "https://api.github.com"
 REPOSITORY = "xbodzio7/Dacia-Knowledge-Base"
@@ -144,12 +146,12 @@ def _safe_archive_members(archive: zipfile.ZipFile) -> list[zipfile.ZipInfo]:
 
 
 def _validate_bundle_file_set(names: set[str]) -> None:
-    if "task.json" not in names or "input/manifest.json" not in names:
-        raise TransportError("Task artifact is missing task.json or input/manifest.json")
+    if not {"task.json", "input/manifest.json", "input/provenance-receipt.json"}.issubset(names):
+        raise TransportError("Task artifact is missing task.json, input/manifest.json or its trusted provenance receipt")
     page_files = {name for name in names if re.fullmatch(r"input/page-text/page-\d{2,3}\.txt", name)}
     if not page_files:
         raise TransportError("Task artifact contains no retained page-text files")
-    allowed = {"task.json", "input/manifest.json"} | page_files
+    allowed = {"task.json", "input/manifest.json", "input/provenance-receipt.json"} | page_files
     if names != allowed:
         raise TransportError("Task artifact contains files outside the task input allowlist")
 
@@ -200,10 +202,34 @@ def fetch_task(token: str, task_id: str, work_root: Path) -> dict[str, Any]:
     try:
         task = json.loads(task_path.read_text(encoding="utf-8"))
         manifest = json.loads((target / "input/manifest.json").read_text(encoding="utf-8"))
+        source_receipt = json.loads((target / "input/provenance-receipt.json").read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise TransportError("Task JSON or input manifest is invalid") from exc
-    if not isinstance(task, dict) or not isinstance(manifest, dict):
-        raise TransportError("Task JSON and input manifest must be objects")
+    if not isinstance(task, dict) or not isinstance(manifest, dict) or not isinstance(source_receipt, dict):
+        raise TransportError("Task JSON, input manifest and provenance receipt must be objects")
+    try:
+        validate_receipt_payload(source_receipt)
+    except ValueError as exc:
+        raise TransportError(f"Source provenance receipt is invalid: {exc}") from exc
+    receipt_identity = {
+        "source_code": source_receipt.get("source_code"),
+        "source_sha256": source_receipt.get("source_sha256"),
+        "source_path": source_receipt.get("source_path"),
+        "document_date": source_receipt.get("document_date"),
+        "market": source_receipt.get("market"),
+        "page_count": source_receipt.get("page_count"),
+        "origin_artifact_id": source_receipt.get("origin_artifact_id"),
+        "artifact_sha256": str(source_receipt.get("origin_artifact_digest", "")).removeprefix("sha256:"),
+    }
+    if any(manifest.get(key) != value for key, value in receipt_identity.items()):
+        raise TransportError("Input manifest does not match the canonical source provenance receipt")
+    for page in source_receipt["page_text_files"]:
+        page_path = target / "input/page-text" / page["file"]
+        if not page_path.is_file():
+            raise TransportError(f"Provenance receipt page text is missing: {page['file']}")
+        raw_page = page_path.read_bytes()
+        if len(raw_page) != page["size_bytes"] or hashlib.sha256(raw_page).hexdigest() != page["sha256"]:
+            raise TransportError(f"Retained page text failed its trusted receipt hash: {page['file']}")
     required = {"schema_version", "kind", "task_id", "manifest", "page_text_dir", "output_dir", "pages"}
     if set(task) - (required | {"model", "timeout_seconds"}) or required - set(task):
         raise TransportError("Task JSON does not match the strict local worker contract")
@@ -214,8 +240,9 @@ def fetch_task(token: str, task_id: str, work_root: Path) -> dict[str, Any]:
         raise TransportError("Task page list is invalid")
     expected = {f"input/page-text/page-{page:02d}.txt" for page in pages}
     actual = {entry.filename for entry in files if entry.filename.startswith("input/page-text/")}
-    if expected != actual:
-        raise TransportError("Task page list does not exactly match the retained page-text inventory")
+    trusted_inventory = {f"input/page-text/{entry["file"]}" for entry in source_receipt["page_text_files"]}
+    if actual != trusted_inventory or not expected.issubset(actual):
+        raise TransportError("Task page list or retained page-text inventory does not match the trusted receipt")
     origin_path = target / "transport-origin.json"
     origin_path.write_text(json.dumps(item, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     # Bind the task paths to this immutable task directory; the worker receives no credentials.
@@ -255,6 +282,11 @@ def _candidate_payloads(work_root: Path, task_id: str) -> tuple[list[tuple[str, 
         raise TransportError("Candidate output directory is missing")
     files: list[tuple[str, bytes]] = []
     output_inventory = []
+    expected_outputs = set()
+    for page in task.get("pages", []):
+        page_path = task_root / "input/page-text" / f"page-{page:02d}.txt"
+        if page_path.is_file() and page_path.read_text(encoding="utf-8").strip():
+            expected_outputs.add(f"page-{page:02d}.candidates.json")
     for path in sorted(candidate_dir.iterdir()):
         if path.is_symlink() or not path.is_file() or not PAGE_FILE_RE.fullmatch(path.name):
             raise TransportError("Candidate output directory contains an unsupported entry")
@@ -267,7 +299,12 @@ def _candidate_payloads(work_root: Path, task_id: str) -> tuple[list[tuple[str, 
             raise TransportError(f"Candidate result is invalid JSON: {path.name}") from exc
         safety = candidate.get("safety", {}) if isinstance(candidate, dict) else {}
         source = candidate.get("source", {}) if isinstance(candidate, dict) else {}
+        page_match = re.fullmatch(r"page-(\d{2,3})\.candidates\.json", path.name)
+        page_number = int(page_match.group(1)) if page_match else None
+        source_page = task_root / "input/page-text" / f"page-{page_number:02d}.txt" if page_number else None
+        expected_input_hash = hashlib.sha256(source_page.read_bytes()).hexdigest() if source_page and source_page.is_file() else None
         if (candidate.get("kind") != "dkb_ollama_semantic_candidates"
+                or source.get("page") != page_number or candidate.get("input_text_sha256") != expected_input_hash
                 or safety.get("candidate_only") is not True
                 or safety.get("master_data_mutated") is not False
                 or source.get("source_code") != manifest.get("source_code")
@@ -275,6 +312,8 @@ def _candidate_payloads(work_root: Path, task_id: str) -> tuple[list[tuple[str, 
             raise TransportError(f"Candidate output failed the review-only/source identity contract: {path.name}")
         files.append((f"candidates/{path.name}", raw))
         output_inventory.append({"path": path.name, "size_bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()})
+    if {path.name for path in candidate_dir.iterdir()} != expected_outputs:
+        raise TransportError("Candidate output inventory does not exactly match the completed non-empty task pages")
     if not files:
         raise TransportError("No candidate outputs are available for submission")
     receipt = {
