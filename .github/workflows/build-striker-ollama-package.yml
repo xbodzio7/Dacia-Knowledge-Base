@@ -11,6 +11,8 @@ on:
       - "tools/dkb_ollama_candidate_canonical_triage.py"
       - "tools/dkb_ollama_candidate_batch_triage.py"
       - "tools/dkb_ae_artifact_provenance.py"
+      - "tools/dkb_github_device_auth.py"
+      - "tools/dkb_ae_github_transport.py"
       - "data/master/sources.csv"
       - "data/master/attributes.csv"
       - "data/master/configurations.csv"
@@ -85,6 +87,7 @@ jobs:
           input_dir = package / "input"
           page_output = input_dir / "page-text"
           page_output.mkdir(parents=True)
+          shutil.copy2(receipt_path, input_dir / "provenance-receipt.json")
           for item in pages:
               name = item["file"]
               if pathlib.PurePath(name).name != name or name in {".", ".."}:
@@ -108,7 +111,9 @@ jobs:
               "extraction_reused": True,
               "pdf_reextracted": False,
               "origin_artifact_id": receipt["origin_artifact_id"],
-              "artifact_sha256": expected_digest.removeprefix("sha256:")
+              "artifact_sha256": expected_digest.removeprefix("sha256:"),
+              "provenance_receipt_path": "data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json",
+              "provenance_receipt_sha256": receipt["receipt_sha256"]
           }
           (input_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
           tools = package / "tools"
@@ -119,6 +124,8 @@ jobs:
           shutil.copy2("tools/dkb_ollama_candidate_canonical_triage.py", tools / "dkb_ollama_candidate_canonical_triage.py")
           shutil.copy2("tools/dkb_ollama_candidate_batch_triage.py", tools / "dkb_ollama_candidate_batch_triage.py")
           shutil.copy2("tools/dkb_ae_artifact_provenance.py", tools / "dkb_ae_artifact_provenance.py")
+          shutil.copy2("tools/dkb_github_device_auth.py", tools / "dkb_github_device_auth.py")
+          shutil.copy2("tools/dkb_ae_github_transport.py", tools / "dkb_ae_github_transport.py")
           master = package / "data/master"
           master.mkdir(parents=True)
           for name in ("sources.csv", "attributes.csv", "configurations.csv",
@@ -128,17 +135,12 @@ jobs:
           label_alias_output = package / "data/source_intake/attribute_label_aliases.csv"
           label_alias_output.parent.mkdir(parents=True, exist_ok=True)
           shutil.copy2("data/source_intake/attribute_label_aliases.csv", label_alias_output)
-          inbox = package / "agent-inbox"
-          inbox.mkdir()
-          shutil.copy2("tools/templates/striker-my26-local-ollama-task.json", inbox / "striker-my26.json")
           shutil.copy2("Install-DKBLocalOllamaAgent.ps1", package / "Install-DKBLocalOllamaAgent.ps1")
           shutil.copy2("Start-DKBLocalOllamaAgent.ps1", package / "Start-DKBLocalOllamaAgent.ps1")
           print("Package assembled; all eight retained page-text files match the verified receipt.")
           PY
-          cp run-striker-ollama.ps1 "${PACKAGE_DIR}/run-striker-ollama.ps1"
-          cp run-striker-triage.ps1 "${PACKAGE_DIR}/run-striker-triage.ps1"
           cat > "${PACKAGE_DIR}/README.txt" <<'EOF'
-          DKB — Striker MY26 / local Ollama candidate extraction
+          DKB — local AE worker and GitHub artifact transport
 
           Requirements: Windows PowerShell 5.1 or newer, Python 3.10+, Ollama running locally,
           and model qwen2.5:7b-instruct already installed.
@@ -146,25 +148,36 @@ jobs:
           One-time persistent worker installation from this extracted folder:
             powershell -ExecutionPolicy Bypass -File .\\Install-DKBLocalOllamaAgent.ps1
 
-          The installer registers a per-user Windows scheduled task. It polls the
-          bundled explicit task every 60 seconds, runs the existing local Ollama
-          batch runner, saves retry state, and resumes completed pages from .\\candidates.
-          Progress is recorded in .\\agent-logs\\worker.log. To run once manually instead:
-            powershell -ExecutionPolicy Bypass -File .\\run-striker-ollama.ps1
-
-          The package reuses retained page text from the verified original artifact.
+          The installer registers a per-user Windows scheduled task. It polls
+          only tasks explicitly fetched by the separate GitHub transport into
+          .\\agent-inbox every 60 seconds, runs the existing local Ollama batch
+          runner, saves retry state, and resumes completed pages. No historical
+          task is preloaded or automatically requeued.
+          Progress is recorded in .\\agent-logs\\worker.log. The completed Striker
+          task is intentionally not bundled as a runnable inbox item and must not
+          be re-executed. The package retains its verified source text and receipt
+          for provenance/reuse, but does not automatically queue that historical task.
           It does NOT re-extract or render the PDF, does NOT send text to a remote model,
           and does NOT modify DKB master data. Outputs are review-only candidate JSON files
-          in .\\candidates. AE must independently validate and map them before any import.
-          After the local worker has completed and the seven non-empty-page candidate JSON files
-          exist in .\\candidates, run the canonical, provenance-bound, review-only triage:
-            powershell -ExecutionPolicy Bypass -File .\\run-striker-triage.ps1
+          in .\\remote-tasks\\TASK_ID\\candidates. AE must independently validate
+          and map them before any import.
+          GitHub task transport (the transport process owns the DPAPI token; Ollama does not):
+            python .\\tools\\dkb_github_device_auth.py login
+            python .\\tools\\dkb_ae_github_transport.py list
+            python .\\tools\\dkb_ae_github_transport.py fetch --task-id TASK_ID --work-root .
+          The worker then consumes the fetched task from .\\agent-inbox. After it reports
+          completed, submit candidate-only results as an isolated PR:
+            python .\\tools\\dkb_ae_github_transport.py submit --task-id TASK_ID --work-root .
+          Only trusted main-run task artifacts with a matching GitHub ZIP digest and canonical
+          source receipt are accepted. Submission creates a result branch/PR; it never writes
+          master data or authorizes an importer.
+          
+          After a fetched task completes, trusted AE independently validates the
+          returned result PR and runs canonical triage. The transport does not
+          authorize or invoke importers.
 
-          The package includes a read-only snapshot of the six canonical master CSV registries plus the source-scoped label alias registry
-          and the canonical verified provenance receipt. Triage reports are written to
-          .\\triage-reports. Existing candidate files are read only. Page 7 is empty and has
-          no candidate file. The report always has importable_count=0; it never creates an
-          import specification or writes master data.
+          The package includes a read-only snapshot of the six canonical master CSV registries,
+          the source-scoped label alias registry and the canonical verified provenance receipt.
           EOF
 
       - name: Upload ready-to-run package
