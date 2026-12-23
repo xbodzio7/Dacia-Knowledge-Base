@@ -135,9 +135,6 @@ jobs:
           label_alias_output = package / "data/source_intake/attribute_label_aliases.csv"
           label_alias_output.parent.mkdir(parents=True, exist_ok=True)
           shutil.copy2("data/source_intake/attribute_label_aliases.csv", label_alias_output)
-          inbox = package / "agent-inbox"
-          inbox.mkdir()
-          shutil.copy2("tools/templates/striker-my26-local-ollama-task.json", inbox / "striker-my26.json")
           shutil.copy2("Install-DKBLocalOllamaAgent.ps1", package / "Install-DKBLocalOllamaAgent.ps1")
           shutil.copy2("Start-DKBLocalOllamaAgent.ps1", package / "Start-DKBLocalOllamaAgent.ps1")
           print("Package assembled; all eight retained page-text files match the verified receipt.")
@@ -153,9 +150,11 @@ jobs:
           One-time persistent worker installation from this extracted folder:
             powershell -ExecutionPolicy Bypass -File .\\Install-DKBLocalOllamaAgent.ps1
 
-          The installer registers a per-user Windows scheduled task. It polls the
-          bundled explicit task every 60 seconds, runs the existing local Ollama
-          batch runner, saves retry state, and resumes completed pages from .\\candidates.
+          The installer registers a per-user Windows scheduled task. It polls
+          only tasks explicitly fetched by the separate GitHub transport into
+          .\\agent-inbox every 60 seconds, runs the existing local Ollama batch
+          runner, saves retry state, and resumes completed pages. No historical
+          task is preloaded or automatically requeued.
           Progress is recorded in .\\agent-logs\\worker.log. To run once manually instead:
             powershell -ExecutionPolicy Bypass -File .\\run-striker-ollama.ps1
 
