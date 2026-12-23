@@ -21,6 +21,7 @@ try:
         load_verified_source_text_receipt,
         validate_receipt_source_identity,
         validate_receipt_page_text,
+        validate_receipt_payload,
     )
 except ModuleNotFoundError:
     from dkb_ae_artifact_provenance import (
@@ -95,6 +96,9 @@ def load_task_registry(root: Path) -> list[dict[str, Any]]:
     for task in tasks:
         if not isinstance(task, dict):
             raise ProducerError("Every local-task registry entry must be an object")
+        allowed_fields = {"task_id", "status", "receipt_path", "source_code", "source_sha256", "source_path", "document_date", "market", "page_count", "origin_run_id", "origin_artifact_id", "pages", "model", "timeout_seconds"}
+        if set(task) - allowed_fields:
+            raise ProducerError("Task registry entry contains unsupported fields")
         task_id = task.get("task_id")
         if not isinstance(task_id, str) or not TASK_ID_RE.fullmatch(task_id) or task_id in seen:
             raise ProducerError("Task IDs must be unique lowercase safe identifiers")
@@ -123,6 +127,16 @@ def load_task_registry(root: Path) -> list[dict[str, Any]]:
                 raise ProducerError(f"Ready task {task_id} has an invalid page allowlist")
             if not re.fullmatch(r"[0-9a-f]{64}", str(task["source_sha256"])):
                 raise ProducerError(f"Ready task {task_id} has an invalid source SHA-256")
+            for field in ("source_code", "source_path", "document_date", "market"):
+                if not isinstance(task[field], str) or not task[field].strip():
+                    raise ProducerError(f"Ready task {task_id} has an invalid {field}")
+            if task["market"] != "PL":
+                raise ProducerError(f"Ready task {task_id} is outside the approved Polish-market scope")
+            if task.get("model", "qwen2.5:7b-instruct") != "qwen2.5:7b-instruct":
+                raise ProducerError(f"Ready task {task_id} selects an unapproved local model")
+            timeout = task.get("timeout_seconds", 1200)
+            if type(timeout) is not int or not 30 <= timeout <= 1200:
+                raise ProducerError(f"Ready task {task_id} has an invalid timeout")
     return tasks
 
 
@@ -170,6 +184,14 @@ def _safe_archive_pages(archive_bytes: bytes, receipt: dict[str, Any]) -> dict[s
 
 
 def build_task_bundle(task: dict[str, Any], receipt: dict[str, Any], archive_bytes: bytes, output_dir: Path) -> dict[str, Any]:
+    validate_receipt_payload(receipt)
+    task_id = task.get("task_id")
+    if not isinstance(task_id, str) or not TASK_ID_RE.fullmatch(task_id):
+        raise ProducerError("Task ID is not a safe identifier")
+    if not isinstance(task.get("pages"), list) or not task["pages"] or any(
+        type(page) is not int or page < 1 or page > receipt["page_count"] for page in task["pages"]
+    ) or len(set(task["pages"])) != len(task["pages"]):
+        raise ProducerError("Task page allowlist is invalid")
     if hashlib.sha256(archive_bytes).hexdigest() != receipt["origin_artifact_digest"].removeprefix("sha256:"):
         raise ProducerError("Downloaded origin ZIP does not match the canonical GitHub artifact digest")
     if len(archive_bytes) != receipt["origin_archive_size_bytes"]:
@@ -246,19 +268,35 @@ def publish_one(root: Path, output_root: Path, token: str) -> dict[str, Any]:
             or run.get("head_sha") != receipt["origin_workflow_run_sha"]):
         raise ProducerError("Origin workflow run is not the exact successful main-branch run in the receipt")
     artifact = _json_request(f"/repos/{REPOSITORY}/actions/artifacts/{task['origin_artifact_id']}", token)
+    workflow_run = artifact.get("workflow_run")
+    run_repository = run.get("repository")
+    if not isinstance(workflow_run, dict) or not isinstance(run_repository, dict):
+        raise ProducerError("Origin run or artifact repository metadata is missing")
     if (artifact.get("id") != task["origin_artifact_id"] or artifact.get("expired") is True
             or artifact.get("name") != receipt["origin_artifact_name"]
             or artifact.get("digest") != receipt["origin_artifact_digest"]
-            or artifact.get("workflow_run", {}).get("id") != task["origin_run_id"]):
+            or workflow_run.get("id") != task["origin_run_id"]
+            or workflow_run.get("head_branch") != "main"
+            or workflow_run.get("head_sha") != receipt["origin_workflow_run_sha"]
+            or workflow_run.get("repository_id") != run_repository.get("id")):
         raise ProducerError("Origin artifact metadata does not match the canonical receipt")
     archive_bytes = _request(
         f"/repos/{REPOSITORY}/actions/artifacts/{task['origin_artifact_id']}/zip",
         token,
     )
     artifact_name = f"{ARTIFACT_PREFIX}{task['task_id']}"
-    existing = _json_request(f"/repos/{REPOSITORY}/actions/artifacts?per_page=100", token).get("artifacts", [])
-    if any(isinstance(item, dict) and item.get("name") == artifact_name for item in existing):
-        return {"status": "already_published", "published": False, "task_id": task["task_id"]}
+    page = 1
+    while page <= 100:
+        existing = _json_request(f"/repos/{REPOSITORY}/actions/artifacts?per_page=100&page={page}", token).get("artifacts", [])
+        if not isinstance(existing, list):
+            raise ProducerError("GitHub artifact listing has an invalid shape")
+        if any(isinstance(item, dict) and item.get("name") == artifact_name for item in existing):
+            return {"status": "already_published", "published": False, "task_id": task["task_id"]}
+        if len(existing) < 100:
+            break
+        page += 1
+    else:
+        raise ProducerError("Artifact history exceeds the safe duplicate-check pagination limit")
     output_dir = output_root / task["task_id"]
     result = build_task_bundle(task, receipt, archive_bytes, output_dir)
     return {
