@@ -207,6 +207,21 @@ def fetch_task(token: str, task_id: str, work_root: Path) -> dict[str, Any]:
         raise TransportError("Task JSON or input manifest is invalid") from exc
     if not isinstance(task, dict) or not isinstance(manifest, dict) or not isinstance(source_receipt, dict):
         raise TransportError("Task JSON, input manifest and provenance receipt must be objects")
+    receipt_path = (
+        "data/source_intake/verified_input_bundle_receipts/"
+        f"{source_receipt.get('source_code')}_artifact_{source_receipt.get('origin_artifact_id')}.json"
+    )
+    canonical_response = _json_request(
+        f"/repos/{REPOSITORY}/contents/{urllib.parse.quote(receipt_path, safe='/')}?ref=main", token
+    )
+    if canonical_response.get("encoding") != "base64" or not isinstance(canonical_response.get("content"), str):
+        raise TransportError("Canonical source provenance receipt could not be retrieved from main")
+    try:
+        canonical_receipt = json.loads(base64.b64decode(canonical_response["content"], validate=True).decode("utf-8"))
+    except (ValueError, UnicodeError, json.JSONDecodeError) as exc:
+        raise TransportError("Canonical source provenance receipt from main is invalid") from exc
+    if not isinstance(canonical_receipt, dict) or canonical_receipt.get("receipt_sha256") != source_receipt.get("receipt_sha256"):
+        raise TransportError("Task artifact source receipt does not match the canonical main-branch receipt")
     try:
         validate_receipt_payload(source_receipt)
     except ValueError as exc:
