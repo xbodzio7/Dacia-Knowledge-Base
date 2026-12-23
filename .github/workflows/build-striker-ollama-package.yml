@@ -111,7 +111,9 @@ jobs:
               "extraction_reused": True,
               "pdf_reextracted": False,
               "origin_artifact_id": receipt["origin_artifact_id"],
-              "artifact_sha256": expected_digest.removeprefix("sha256:")
+              "artifact_sha256": expected_digest.removeprefix("sha256:"),
+              "provenance_receipt_path": "data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json",
+              "provenance_receipt_sha256": receipt["receipt_sha256"]
           }
           (input_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
           tools = package / "tools"
