@@ -251,7 +251,13 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
         self.assertEqual(report["decisions"][0]["status"], "partially_present_multi_configuration")
         values_path.write_text("id,configuration_code,attribute_code,source_code,value\n9,jogger_ecog120_manual,engine_power,src_current,120\n10,jogger_ecog120_automatic,engine_power,src_current,119\n11,jogger_ecog120_automatic,engine_power,src_current,118\n", encoding="utf-8")
         report = build_report(candidate, manifest, page_text, master)
-        self.assertEqual(report["decisions"][0]["status"], "existing_value_conflict")
+        self.assertEqual(report["decisions"][0]["status"], "partially_present_multi_configuration")
+        self.assertNotIn("conflicting_configurations", report["decisions"][0])
+        self.assertEqual(report["decisions"][0]["existing_values_by_configuration"]["jogger_ecog120_automatic"], ["118", "119"])
+        values_path.write_text("id,configuration_code,attribute_code,source_code,value\\n9,jogger_ecog120_manual,engine_power,src_current,119\\n10,jogger_ecog120_automatic,engine_power,src_current,118\\n11,jogger_ecog120_automatic,engine_power,src_current,117\\n", encoding="utf-8")
+        report = build_report(candidate, manifest, page_text, master)
+        self.assertEqual(report["decisions"][0]["status"], "needs_configuration_review")
+        self.assertNotIn("conflicting_configurations", report["decisions"][0])
 
     def test_existing_master_value_is_detected(self):
         temporary, master, candidate, manifest, page_text = self.fixture()
