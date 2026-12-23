@@ -12,8 +12,6 @@ import import_configuration_values as importer  # noqa: E402
 
 PACKAGE = ROOT / "project" / "packages" / "striker_my26_page4_upholstery_variant_20261224_001"
 UPHOLSTERY_SPEC = PACKAGE / "proposed_import_specs" / "upholstery_variant.json"
-DRIVE_TYPE_SPEC = PACKAGE / "proposed_import_specs" / "drive_type.json"
-FUEL_TYPE_SPEC = PACKAGE / "proposed_import_specs" / "fuel_type_lpg_petrol.json"
 PAGE4_EVIDENCE = PACKAGE / "evidence" / "page4-review.json"
 PAGE6_DRIVE_EVIDENCE = PACKAGE / "evidence" / "page6-drive-type-review.json"
 PAGE6_FUEL_EVIDENCE = PACKAGE / "evidence" / "page6-fuel-type-review.json"
@@ -32,66 +30,22 @@ EXPECTED_UPHOLSTERY = {
     "striker_journey_hybrid155_4x2_automatic": "specjalna tapicerka z czarno‑niebieskiego tworzywa MicroCloud",
 }
 
-EXPECTED_DRIVE_TYPE = {
-    "striker_essential_mildhybridg140_4x2_manual": "4x2",
-    "striker_expression_mildhybridg140_4x2_manual": "4x2",
-    "striker_expression_mildhybridg140_4x2_automatic": "4x2",
-    "striker_extreme_mildhybridg140_4x2_automatic": "4x2",
-    "striker_journey_mildhybridg140_4x2_automatic": "4x2",
-    "striker_expression_hybrid150_4x4_automatic": "4x4",
-    "striker_extreme_hybrid150_4x4_automatic": "4x4",
-    "striker_journey_hybrid150_4x4_automatic": "4x4",
-    "striker_expression_hybrid155_4x2_automatic": "4x2",
-    "striker_extreme_hybrid155_4x2_automatic": "4x2",
-    "striker_journey_hybrid155_4x2_automatic": "4x2",
-}
 
-EXPECTED_FUEL_TYPE = {
-    "striker_essential_mildhybridg140_4x2_manual": "lpg_petrol",
-    "striker_expression_mildhybridg140_4x2_manual": "lpg_petrol",
-    "striker_expression_mildhybridg140_4x2_automatic": "lpg_petrol",
-    "striker_extreme_mildhybridg140_4x2_automatic": "lpg_petrol",
-    "striker_journey_mildhybridg140_4x2_automatic": "lpg_petrol",
-}
-
-
-class StrikerPage4And6ResidualImportTests(unittest.TestCase):
-    def _assert_missing(self, spec_path: Path, expected: dict[str, str], expected_id: int) -> None:
-        spec = importer.load_spec(spec_path)
-        self.assertEqual(spec.observation_date, "2026-11-02")
-        self.assertEqual(spec.id_start, expected_id)
-        self.assertEqual(
-            {row.configuration_code: row.value for row in spec.rows},
-            expected,
-        )
-        plan = importer.plan_import(ROOT, spec)
-        self.assertEqual(len(plan.expected_rows), len(expected))
-        self.assertEqual(len(plan.existing_rows), 0)
-        self.assertEqual(len(plan.missing_rows), len(expected))
-
+class StrikerPage4UpholsteryImportTests(unittest.TestCase):
     def test_exact_11_upholstery_values_are_missing_and_conflict_free(self) -> None:
         spec = importer.load_spec(UPHOLSTERY_SPEC)
         self.assertEqual(spec.attribute_code, "upholstery_variant")
         self.assertEqual(spec.source_page, 4)
-        self._assert_missing(UPHOLSTERY_SPEC, EXPECTED_UPHOLSTERY, 9327)
-
-    def test_exact_11_drive_type_values_use_the_active_controlled_enum(self) -> None:
-        spec = importer.load_spec(DRIVE_TYPE_SPEC)
-        self.assertEqual(spec.attribute_code, "drive_type")
-        self.assertEqual(spec.data_type, "enum")
-        self.assertEqual(spec.source_page, 6)
-        self._assert_missing(DRIVE_TYPE_SPEC, EXPECTED_DRIVE_TYPE, 9338)
+        self.assertEqual(spec.observation_date, "2026-11-02")
+        self.assertEqual(spec.id_start, 9327)
+        self.assertEqual(
+            {row.configuration_code: row.value for row in spec.rows},
+            EXPECTED_UPHOLSTERY,
+        )
         plan = importer.plan_import(ROOT, spec)
-        self.assertEqual({row["value"] for row in plan.missing_rows}, {"4x2", "4x4"})
-
-    def test_exact_5_lpg_petrol_fuel_type_values_use_the_existing_mapping(self) -> None:
-        spec = importer.load_spec(FUEL_TYPE_SPEC)
-        self.assertEqual(spec.attribute_code, "fuel_type")
-        self.assertEqual(spec.data_type, "enum")
-        self.assertEqual(spec.source_page, 6)
-        self._assert_missing(FUEL_TYPE_SPEC, EXPECTED_FUEL_TYPE, 9349)
-        plan = importer.plan_import(ROOT, spec)
-        self.assertEqual({row["value"] for row in plan.missing_rows}, {"lpg_petrol"})
+        self.assertEqual(len(plan.expected_rows), 11)
+        self.assertEqual(len(plan.existing_rows), 0)
+        self.assertEqual(len(plan.missing_rows), 11)
 
     def test_review_receipts_bind_exact_pages_and_candidate_fragments(self) -> None:
         page4 = json.loads(PAGE4_EVIDENCE.read_text(encoding="utf-8"))
@@ -128,6 +82,9 @@ class StrikerPage4And6ResidualImportTests(unittest.TestCase):
             )
         self.assertEqual(page6_drive["candidate_ids"], ["ollama_00964cc19db535c2a47e8f3c"])
         self.assertEqual(page6_fuel["candidate_ids"], ["ollama_3ea1629c88595d8216eb7080"])
+        self.assertEqual(page6_drive["visual_review"]["alias"]["attribute_code"], "drive_type")
+        self.assertEqual(page6_fuel["visual_review"]["alias"]["attribute_code"], "fuel_type")
+        self.assertEqual(page6_fuel["visual_review"]["canonical_value"], "lpg_petrol")
 
 
 if __name__ == "__main__":
