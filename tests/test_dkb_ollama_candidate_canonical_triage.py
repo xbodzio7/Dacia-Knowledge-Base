@@ -161,7 +161,7 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
         self.assertEqual(verified["input_bundle"]["provenance_receipt_sha256"], receipt["receipt_sha256"])
         self.assertTrue(verified["safety"]["artifact_provenance_verified"])
         self.assertEqual(verified["summary"]["importable_count"], 0)
-        long_quote = "Cena katalogowa 92 900 zł. Dla porównania: już od 1 290 zł miesięcznie w Najmie."
+        long_quote = "Cena katalogowa 92 900 zł. " + ("Opis modelu i wyposażenia. " * 12) + "Już od 1 290 zł miesięcznie w Najmie."
         self.assertEqual(classify_candidate_domain({"candidate_kind": "price", "field_label": "price", "value": "92 900 zł", "source_quote": long_quote}), "catalogue_pricing")
         self.assertEqual(classify_candidate_domain({"candidate_kind": "price", "field_label": "price", "value": "1 290 zł", "source_quote": long_quote}), "leasing_finance")
         self.assertEqual(classify_candidate_domain({"candidate_kind": "price", "field_label": "Miesięczna rata brutto", "value": "14,87%", "source_quote": "Miesięczna rata brutto 14,87%; opłata wstępna 14,87%"}), "leasing_finance")
@@ -173,7 +173,7 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
 
         # Resolve a registered legacy code to its canonical code and detect the existing fact.
         with (master / "attributes.csv").open("a", encoding="utf-8") as handle:
-            handle.write("2,drive_layout,Legacy drive layout,Drivetrain,enum,,active\n3,drive_type,Drive type,Drivetrain,enum,,active\n")
+            handle.write("2,drive_layout,Legacy drive layout,Drivetrain,enum,,active\n3,drive_type,Drive type,Drivetrain,enum,,active\n4,engine_displacement,Displacement,Engine,integer,cm3,active\n")
         with (master / "attribute_aliases.csv").open("a", encoding="utf-8") as handle:
             handle.write("drive_layout,drive_type,read_legacy_only,Verified legacy alias\n")
         with (master / "configuration_attribute_values.csv").open("a", encoding="utf-8") as handle:
