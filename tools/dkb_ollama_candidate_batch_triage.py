@@ -31,14 +31,17 @@ def sha256_bytes(value: bytes) -> str:
 
 def summarize_reports(reports: list[dict[str, Any]]) -> dict[str, Any]:
     counts: Counter[str] = Counter()
+    domain_counts: Counter[str] = Counter()
     total = 0
     for report in reports:
         summary = report["summary"]
         total += summary["candidate_count"]
         counts.update(summary["status_counts"])
+        domain_counts.update(summary.get("candidate_domain_counts", {}))
     return {
         "candidate_count": total,
         "status_counts": dict(sorted(counts.items())),
+        "candidate_domain_counts": dict(sorted(domain_counts.items())),
         "importable_count": 0,
         "master_data_mutated": False,
         "import_spec_created": False,
