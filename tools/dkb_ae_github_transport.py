@@ -297,8 +297,12 @@ def _candidate_payloads(work_root: Path, task_id: str) -> tuple[list[tuple[str, 
             candidate = json.loads(raw.decode("utf-8"))
         except (UnicodeError, json.JSONDecodeError) as exc:
             raise TransportError(f"Candidate result is invalid JSON: {path.name}") from exc
-        safety = candidate.get("safety", {}) if isinstance(candidate, dict) else {}
-        source = candidate.get("source", {}) if isinstance(candidate, dict) else {}
+        if not isinstance(candidate, dict):
+            raise TransportError(f"Candidate result must be a JSON object: {path.name}")
+        safety = candidate.get("safety", {})
+        source = candidate.get("source", {})
+        if not isinstance(safety, dict) or not isinstance(source, dict):
+            raise TransportError(f"Candidate result safety/source sections are invalid: {path.name}")
         page_match = re.fullmatch(r"page-(\d{2,3})\.candidates\.json", path.name)
         page_number = int(page_match.group(1)) if page_match else None
         source_page = task_root / "input/page-text" / f"page-{page_number:02d}.txt" if page_number else None
@@ -316,6 +320,12 @@ def _candidate_payloads(work_root: Path, task_id: str) -> tuple[list[tuple[str, 
         raise TransportError("Candidate output inventory does not exactly match the completed non-empty task pages")
     if not files:
         raise TransportError("No candidate outputs are available for submission")
+    actual_candidate_count = sum(
+        len(json.loads(data.decode("utf-8")).get("candidates", []))
+        for path, data in files if path.startswith("candidates/")
+    )
+    if type(state.get("candidate_count")) is not int or state["candidate_count"] != actual_candidate_count:
+        raise TransportError("Persisted worker candidate count does not match the submitted candidate files")
     receipt = {
         "schema_version": 1,
         "kind": "dkb_ae_local_candidate_transport_receipt",
