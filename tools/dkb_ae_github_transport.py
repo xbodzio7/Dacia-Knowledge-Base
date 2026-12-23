@@ -22,7 +22,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from dkb_github_device_auth import DeviceAuthError, DpapiTokenStore, get_access_token
+try:\n    from tools.dkb_github_device_auth import DeviceAuthError, DpapiTokenStore, get_access_token\nexcept ModuleNotFoundError:  # direct execution from tools/\n    from dkb_github_device_auth import DeviceAuthError, DpapiTokenStore, get_access_token
 
 API_ROOT = "https://api.github.com"
 REPOSITORY = "xbodzio7/Dacia-Knowledge-Base"
