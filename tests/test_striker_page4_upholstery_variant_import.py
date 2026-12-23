@@ -64,7 +64,7 @@ class StrikerPage4And6ResidualImportTests(unittest.TestCase):
     def test_exact_11_drive_type_values_use_the_active_controlled_enum(self) -> None:
         spec = importer.load_spec(DRIVE_TYPE_SPEC)
         self.assertEqual(spec.attribute_code, "drive_type")
-        self.assertEqual(spec.attribute_contract.data_type, "enum")
+        self.assertEqual(spec.data_type, "enum")
         self.assertEqual(spec.source_page, 6)
         self.assertEqual(spec.observation_date, "2026-11-02")
         self.assertEqual(spec.id_start, 9338)
