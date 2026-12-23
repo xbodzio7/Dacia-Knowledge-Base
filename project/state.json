@@ -642,6 +642,38 @@
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
-    "runtime_status": "Owner-confirmed local task striker-my26-20261102 completed successfully (attempts=2, candidate_count=130); subsequent invocation returned already_completed. Canonical provenance-verified triage processed all 130 candidates across seven non-empty pages using the retained reports and exact page-text receipt; reconstructed candidate files are not byte-identical to original files. Corrected status: 1 already_present, 19 partially_present_multi_configuration, 43 needs_configuration_review, 28 needs_attribute_review, 18 domain_review_required, 12 commercial_price_review_required, 3 availability_review_required, 3 finance_review_required, 1 promotion_review_required, 2 warranty_review_required; zero conflicts, zero importable candidates, zero import specs and zero master writes. Do not rerun Ollama, requeue the task, or repeat PDF extraction/rendering."
+    "runtime_status": "Owner-confirmed local task striker-my26-20261102 completed successfully (attempts=2, candidate_count=130); subsequent invocation returned already_completed. Canonical provenance-verified triage processed all 130 candidates across seven non-empty pages using the retained reports and exact page-text receipt; reconstructed candidate files are not byte-identical to original files. Corrected status: 1 already_present, 19 partially_present_multi_configuration, 43 needs_configuration_review, 28 needs_attribute_review, 18 domain_review_required, 12 commercial_price_review_required, 3 availability_review_required, 3 finance_review_required, 1 promotion_review_required, 2 warranty_review_required; zero conflicts, zero importable candidates, zero import specs and zero master writes. Do not rerun Ollama, requeue the task, or repeat PDF extraction/rendering.",
+    "task_producer": {
+      "status": "implemented_in_pr_pending_exact_head_ci",
+      "pull_request": 1246,
+      "entrypoint": "tools/dkb_ae_task_producer.py",
+      "workflow": ".github/workflows/dkb-ae-local-task-producer.yml",
+      "registry": "data/source_intake/dkb_ae_local_task_registry.json",
+      "artifact_prefix": "DKB_AE_Local_Task_",
+      "behavior": [
+        "runs on a trusted main-only schedule/manual/push workflow with contents:read and actions:read",
+        "selects at most one explicitly registered task whose lifecycle status is ready",
+        "validates the canonical source receipt and active source-registry identity",
+        "requires the exact successful main-branch origin run and linked unexpired artifact",
+        "downloads the original artifact, verifies GitHub SHA-256 and archive size, and validates every retained page-text hash/size",
+        "builds the strict task.json, input manifest, canonical provenance receipt and retained page-text bundle",
+        "publishes the immutable DKB_AE_Local_Task_<task_id> artifact for the existing credential-free local worker",
+        "suppresses duplicate publication by scanning artifact history before upload"
+      ],
+      "safeguards": [
+        "no PR-controlled code receives the producer token",
+        "Ollama never receives GitHub credentials",
+        "only the fixed qwen2.5:7b-instruct model and bounded timeout are accepted",
+        "no PDF extraction/rendering, candidate generation, triage, import-spec creation or master-data writes"
+      ],
+      "current_registry": {
+        "ready_tasks": 0,
+        "reason": "The Striker task striker-my26-20261102 is complete and must not be requeued; no other task currently has an approved source-backed registry entry.",
+        "result": "producer exits successfully without publishing an artifact"
+      },
+      "validation": "Focused regression tests added; exact-head required CI pending."
+    },
+    "limitation": "The credential-free local worker and credential-bearing artifact consumer/result-PR publisher are merged. PR #1246 adds the trusted main-only task producer and explicit registry, but its exact-head CI and production no-op run are pending. The registry currently has zero eligible tasks; the completed Striker task is not requeued. Independent AE result-PR intake and canonical-triage orchestration remain outstanding. Results remain review-only.",
+    "next": "After PR #1246 passes all six exact-head checks and merges, verify the producer's trusted-main no-op run. Then implement independent result-PR provenance intake and canonical triage orchestration. Register and publish only a genuinely eligible source-backed task; do not requeue Striker."
   }
 }
