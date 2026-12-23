@@ -11,6 +11,8 @@ on:
       - "tools/dkb_ollama_candidate_canonical_triage.py"
       - "tools/dkb_ollama_candidate_batch_triage.py"
       - "tools/dkb_ae_artifact_provenance.py"
+      - "tools/dkb_github_device_auth.py"
+      - "tools/dkb_ae_github_transport.py"
       - "data/master/sources.csv"
       - "data/master/attributes.csv"
       - "data/master/configurations.csv"
@@ -119,6 +121,8 @@ jobs:
           shutil.copy2("tools/dkb_ollama_candidate_canonical_triage.py", tools / "dkb_ollama_candidate_canonical_triage.py")
           shutil.copy2("tools/dkb_ollama_candidate_batch_triage.py", tools / "dkb_ollama_candidate_batch_triage.py")
           shutil.copy2("tools/dkb_ae_artifact_provenance.py", tools / "dkb_ae_artifact_provenance.py")
+          shutil.copy2("tools/dkb_github_device_auth.py", tools / "dkb_github_device_auth.py")
+          shutil.copy2("tools/dkb_ae_github_transport.py", tools / "dkb_ae_github_transport.py")
           master = package / "data/master"
           master.mkdir(parents=True)
           for name in ("sources.csv", "attributes.csv", "configurations.csv",
@@ -156,6 +160,17 @@ jobs:
           It does NOT re-extract or render the PDF, does NOT send text to a remote model,
           and does NOT modify DKB master data. Outputs are review-only candidate JSON files
           in .\\candidates. AE must independently validate and map them before any import.
+          GitHub task transport (the transport process owns the DPAPI token; Ollama does not):
+            python .\\tools\\dkb_github_device_auth.py login
+            python .\\tools\\dkb_ae_github_transport.py list
+            python .\\tools\\dkb_ae_github_transport.py fetch --task-id TASK_ID --work-root .
+          The worker then consumes the fetched task from .\\agent-inbox. After it reports
+          completed, submit candidate-only results as an isolated PR:
+            python .\\tools\\dkb_ae_github_transport.py submit --task-id TASK_ID --work-root .
+          Only trusted main-run task artifacts with a matching GitHub ZIP digest and canonical
+          source receipt are accepted. Submission creates a result branch/PR; it never writes
+          master data or authorizes an importer.
+          
           After the local worker has completed and the seven non-empty-page candidate JSON files
           exist in .\\candidates, run the canonical, provenance-bound, review-only triage:
             powershell -ExecutionPolicy Bypass -File .\\run-striker-triage.ps1
