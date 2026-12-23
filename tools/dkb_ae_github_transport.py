@@ -207,9 +207,14 @@ def fetch_task(token: str, task_id: str, work_root: Path) -> dict[str, Any]:
         raise TransportError("Task JSON or input manifest is invalid") from exc
     if not isinstance(task, dict) or not isinstance(manifest, dict) or not isinstance(source_receipt, dict):
         raise TransportError("Task JSON, input manifest and provenance receipt must be objects")
+    if (not isinstance(source_receipt.get("source_code"), str)
+            or not re.fullmatch(r"[a-z0-9][a-z0-9_-]{2,100}", source_receipt["source_code"])
+            or type(source_receipt.get("origin_artifact_id")) is not int
+            or source_receipt["origin_artifact_id"] < 1):
+        raise TransportError("Source receipt identity cannot be used to resolve a canonical repository receipt")
     receipt_path = (
         "data/source_intake/verified_input_bundle_receipts/"
-        f"{source_receipt.get('source_code')}_artifact_{source_receipt.get('origin_artifact_id')}.json"
+        f"{source_receipt['source_code']}_artifact_{source_receipt['origin_artifact_id']}.json"
     )
     canonical_response = _json_request(
         f"/repos/{REPOSITORY}/contents/{urllib.parse.quote(receipt_path, safe='/')}?ref=main", token
