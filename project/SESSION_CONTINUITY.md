@@ -2973,3 +2973,13 @@ A review of the successfully built 18-file worker package confirmed that the Str
 - This confirms successful local candidate generation after the bounded recovery and duplicate-candidate isolation changes. It does not imply canonical triage, import-spec creation, importer execution or master-data mutation.
 - Preserve the local task state and all candidate outputs. Do not requeue or rerun the completed task.
 - Next: inventory the page-level candidate JSON files and run the existing `tools/dkb_ollama_candidate_canonical_triage.py` with the canonical manifest, retained page text, master data and verified provenance receipt. The triage remains review-only and must independently verify artifact/page-text provenance. Then implement trusted AE task publication and provenance-bound result handoff. No PDF re-extraction or rendering.
+
+
+## 2026-12-23 — Striker batch canonical triage implementation
+
+- PR #1227 merged as `638e9c0f49e8d61be004a18aa80b21a531bcdc53`; post-merge Quality #51205598712, Repository Baselines #51205598654 and DKB Autonomous Engine #51205598657 completed successfully.
+- Owner-confirmed local generation remains complete: 130 candidates across seven page files; page 7 has no candidate output because its retained page text is empty. Do not rerun Ollama or alter the completed task state.
+- Added `tools/dkb_ollama_candidate_batch_triage.py` and `run-striker-triage.ps1` to execute existing canonical page triage over the existing candidate files. The helper validates the canonical receipt and source identity, hashes all eight retained page-text files against the receipt, calls the existing exact-quote/value and canonical-master checks for each page, and writes per-page reports plus one summary.
+- The package workflow now bundles the existing triage/provenance validators, the five read-only master CSV registries and the canonical receipt. It no longer needs the separately retained receipt artifact; it still downloads the original extracted page-text artifact, whose retention currently expires 2026-12-24. A durable repository copy of those eight small text files remains a follow-up hardening item.
+- Triage is strictly review-only: no importer specs, no importable candidates, no master-data writes. Existing candidate files are read only. The new helper and package integration are on branch `feat/striker-batch-canonical-triage-20261223`; exact-head CI and merge are pending.
+- Next: pass exact-head checks, rebuild/download the package, extract over the existing folder without deleting `candidates`, run `run-striker-triage.ps1`, then review the status counts and named semantic deferrals. Do not repeat PDF extraction or rendering.
