@@ -73,7 +73,8 @@ class TrustedResultIntakeTests(unittest.TestCase):
         receipt["receipt_sha256"] = hashlib.sha256(json.dumps(
             receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")
         ).encode("utf-8")).hexdigest()
-        return receipt, task, manifest, {"candidates/page-01.candidates.json": raw}, {"page-01.txt": page}
+        source_receipt = {"page_text_files": receipt["source_page_text_files"]}
+        return receipt, task, manifest, {"candidates/page-01.candidates.json": raw}, {"page-01.txt": page}, source_receipt
 
     def test_safe_zip_rejects_traversal(self):
         data = io.BytesIO()
@@ -92,21 +93,21 @@ class TrustedResultIntakeTests(unittest.TestCase):
         )
 
     def test_result_receipt_and_candidate_inventory_are_verified(self):
-        receipt, task, manifest, files, pages = self._fixture()
-        parsed = verify_result_receipt(receipt, "unit-test-task", task, manifest, files, pages)
+        receipt, task, manifest, files, pages, source = self._fixture()
+        parsed = verify_result_receipt(receipt, "unit-test-task", task, manifest, files, pages, source)
         self.assertEqual([page for page, _ in parsed], [1])
 
     def test_result_receipt_rejects_candidate_digest_mismatch(self):
-        receipt, task, manifest, files, pages = self._fixture()
+        receipt, task, manifest, files, pages, source = self._fixture()
         files["candidates/page-01.candidates.json"] += b" "
         with self.assertRaisesRegex(IntakeError, "SHA-256"):
-            verify_result_receipt(receipt, "unit-test-task", task, manifest, files, pages)
+            verify_result_receipt(receipt, "unit-test-task", task, manifest, files, pages, source)
 
     def test_result_receipt_rejects_unexpected_candidate_file(self):
-        receipt, task, manifest, files, pages = self._fixture()
+        receipt, task, manifest, files, pages, source = self._fixture()
         files["candidates/page-02.candidates.json"] = b"{}"
         with self.assertRaisesRegex(IntakeError, "unlisted"):
-            verify_result_receipt(receipt, "unit-test-task", task, manifest, files, pages)
+            verify_result_receipt(receipt, "unit-test-task", task, manifest, files, pages, source)
 
 
 if __name__ == "__main__":
