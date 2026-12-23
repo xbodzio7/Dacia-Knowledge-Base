@@ -300,9 +300,16 @@ def _candidate_payloads(work_root: Path, task_id: str) -> tuple[list[tuple[str, 
     task = json.loads(task_file.read_text(encoding="utf-8"))
     manifest = json.loads((task_root / "input/manifest.json").read_text(encoding="utf-8"))
     source_receipt = json.loads((task_root / "input/provenance-receipt.json").read_text(encoding="utf-8"))
-    if (not isinstance(source_receipt, dict)
-            or source_receipt.get("receipt_sha256") != manifest.get("provenance_receipt_sha256")):
-        raise TransportError("Canonical source provenance receipt does not match the fetched task manifest")
+    if not isinstance(source_receipt, dict):
+        raise TransportError("Fetched source provenance receipt is not a JSON object")
+    canonical_source_receipt = dict(source_receipt)
+    recorded_source_receipt_sha = canonical_source_receipt.pop("receipt_sha256", None)
+    actual_source_receipt_sha = hashlib.sha256(json.dumps(
+        canonical_source_receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")).hexdigest()
+    if (recorded_source_receipt_sha != manifest.get("provenance_receipt_sha256")
+            or recorded_source_receipt_sha != actual_source_receipt_sha):
+        raise TransportError("Canonical source provenance receipt does not match the fetched task manifest or its hash")
     origin_path = task_root / "transport-origin.json"
     if not origin_path.is_file():
         raise TransportError("Verified task-origin receipt is missing")
