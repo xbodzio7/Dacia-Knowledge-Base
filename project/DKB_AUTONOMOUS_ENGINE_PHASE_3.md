@@ -390,3 +390,32 @@ A direct code audit confirms the protected AE import executor is already impleme
 The remaining integration increment is the local worker transport: trusted AE task publication to the local Ollama worker and provenance-bound candidate-result submission back to AE. The local worker intentionally has no GitHub credentials and cannot write master data; Ollama remains loopback-only. Do not add a public endpoint or embed repository credentials in the worker. Until a secure owner-approved transport exists, results remain owner-supplied review artifacts.
 
 The owner-confirmed Striker local task is complete (2 attempts, 130 candidates). Canonical triage is also complete: 130 candidates, provenance verified, zero conflicts, zero importable candidates, zero import specs and zero master mutations. Do not rerun the task, Ollama or PDF extraction. Continue six-family current-cennik residual reconciliation without repeating existing source evidence.
+
+
+## Local GitHub Device Flow authentication foundation — 2026-12-23
+
+The first local-transport increment adds `tools/dkb_github_device_auth.py`
+and focused tests. It uses the GitHub App's public Client ID and OAuth Device
+Flow with `offline_access`; it does not use or distribute the App private key
+or client secret.
+
+- The helper requests a device code, displays the one-time verification code,
+  polls at GitHub's supplied interval, handles `authorization_pending`,
+  `slow_down`, denial and expiry, and requires both expiring access and
+  refresh tokens.
+- The token pair and expiry metadata are protected with Windows DPAPI for the
+  current user. Refresh rotates and atomically replaces both tokens; secrets
+  are never printed or written to task JSON or Ollama input.
+- The helper provides explicit login, non-disclosing authentication check and
+  local logout commands. A refresh-token expiry/revocation fails closed and
+  requires a fresh device authorization.
+- `project/DKB_LOCAL_GITHUB_DEVICE_FLOW.md` documents the local setup.
+
+This is only the authentication foundation. It does not yet publish trusted AE
+tasks, retrieve task input artifacts, submit worker results or open result PRs.
+The local Ollama worker remains credential-free. The next increment must add a
+separate transport process that uses the protected token to access only the
+installed DKB repository, validates task/source hashes and publishes immutable
+candidate receipts to an isolated branch/PR. The AE must independently validate
+the returned provenance before canonical triage. No existing task was requeued,
+no Ollama run was started, and no master data was changed.
