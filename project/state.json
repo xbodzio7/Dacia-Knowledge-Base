@@ -17,9 +17,9 @@
   "baseline": {
     "tests": 2196,
     "csv_files": 49,
-    "rows": 24819,
-    "configuration_values": 9219,
-    "configuration_import_specs": 266,
+    "rows": 24891,
+    "configuration_values": 9291,
+    "configuration_import_specs": 278,
     "configuration_value_ranges": 490,
     "configuration_range_import_specs": 28,
     "availability_records": 11387,
@@ -636,27 +636,10 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Run the new one-command provenance-bound batch triage over the owner's seven existing Striker candidate files (130 candidates); inspect page/status counts and semantic deferrals. Keep triage review-only. Then implement trusted AE task publication and provenance-bound result handoff; continue six-family current-cennik reconciliation without repeating PDF extraction/rendering.",
+  "next_action": "Verify the updated local worker resumes Striker from retained page outputs and completes candidate generation; then implement the trusted AE task-publication and provenance-bound result handoff. In parallel, continue the six-family current-cennik reconciliation without repeating extraction/rendering.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
-    "runtime_status": "Owner confirmed local task striker-my26-20261102 reached status=completed after two attempts with candidate_count=130; a subsequent agent invocation returned already_completed. This confirms candidate generation completed locally. Candidate outputs have not yet been independently reviewed by the repository's provenance-bound canonical triage; no import, import-spec creation or master-data write is implied. Preserve the completed task state and candidate outputs.",
-    "next": "The batch triage launcher and canonical package integration are being added. The next package will include the existing canonical triage/provenance validators, five read-only master CSV snapshots and canonical receipt; run powershell -ExecutionPolicy Bypass -File .\\run-striker-triage.ps1 against the already-generated candidates. Expected seven non-empty pages; page 7 is empty. Triage remains review-only, importable_count=0, no import spec and no master writes. Do not rerun Ollama or re-extract/render the PDF.",
-    "triage_implementation": {
-      "status": "implemented_on_review_branch",
-      "branch": "feat/striker-batch-canonical-triage-20261223",
-      "helper": "tools/dkb_ollama_candidate_batch_triage.py",
-      "launcher": "run-striker-triage.ps1",
-      "input": "existing candidates/page-01..06 and page-08 JSON; owner reported 130 total candidates",
-      "verification": [
-        "canonical source identity and provenance receipt",
-        "all eight retained page-text hashes and byte sizes",
-        "exact candidate quote/value checks via canonical triage",
-        "current master sources, attributes, configurations, source_configurations and configuration_attribute_values snapshots"
-      ],
-      "outputs": "page-level JSON reports and triage-reports/summary.json",
-      "safety": "review-only; importable_count=0; no importer specs; no master-data writes",
-      "pdf_reextraction": false
-    }
+    "runtime_status": "PR #1220 merged to main as a5481e4e90c1de4fed4fd39726343192fff1455f after the duplicate-candidate isolation fix. Post-merge Quality, Repository Baselines and Striker package build all succeeded. Latest package artifact 17598538980 (SHA-256 6aa97616e238e52c1757f5c4c8039e6748c348c59e11027aa1ac780809f498a8) contains the corrected extractor and reuses the verified eight-page source-text bundle; extraction_reused=true and pdf_reextracted=false. Local runtime outcome remains unverified until the owner supplies the current agent-state JSON or worker.log."
   }
 }

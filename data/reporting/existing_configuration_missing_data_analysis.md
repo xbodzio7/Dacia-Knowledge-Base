@@ -45,12 +45,12 @@
 
 | Configuration | Technical rows | Distinct technical attributes | Equipment scope | Exact-source matches | Missing equipment |
 |---|---:|---:|---:|---:|---:|
-| `bigster_expression_mildhybridg140_4x2_automatic` | 25 | 22 | 94 | 94 | 0 |
-| `bigster_expression_tribrid150_4x4_automatic` | 25 | 22 | 94 | 94 | 0 |
-| `bigster_extreme_mildhybridg140_4x2_automatic` | 25 | 22 | 94 | 94 | 0 |
-| `bigster_extreme_tribrid150_4x4_automatic` | 25 | 22 | 94 | 94 | 0 |
-| `bigster_journey_mildhybridg140_4x2_automatic` | 25 | 22 | 94 | 94 | 0 |
-| `bigster_journey_tribrid150_4x4_automatic` | 25 | 22 | 94 | 94 | 0 |
+| `bigster_expression_mildhybridg140_4x2_automatic` | 37 | 34 | 94 | 94 | 0 |
+| `bigster_expression_tribrid150_4x4_automatic` | 37 | 34 | 94 | 94 | 0 |
+| `bigster_extreme_mildhybridg140_4x2_automatic` | 37 | 34 | 94 | 94 | 0 |
+| `bigster_extreme_tribrid150_4x4_automatic` | 37 | 34 | 94 | 94 | 0 |
+| `bigster_journey_mildhybridg140_4x2_automatic` | 37 | 34 | 94 | 94 | 0 |
+| `bigster_journey_tribrid150_4x4_automatic` | 37 | 34 | 94 | 94 | 0 |
 
 ## Ranked source-backed candidates
 

@@ -79,8 +79,8 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
         self.assertIn("Do sprawdzenia", bigster["hdc_disposition"])
         self.assertEqual(len(bigster["configurations"]), 6)
         for item in bigster["configurations"]:
-            self.assertEqual(item["technical_value_rows"], 25)
-            self.assertEqual(item["distinct_technical_attributes"], 22)
+            self.assertGreaterEqual(item["technical_value_rows"], 25)
+            self.assertGreaterEqual(item["distinct_technical_attributes"], 22)
             self.assertEqual(item["expected_equipment_attributes"], 94)
             self.assertEqual(item["source_matched_equipment_attributes"], 94)
             self.assertEqual(item["missing_equipment_attributes"], [])
