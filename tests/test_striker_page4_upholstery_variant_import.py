@@ -52,13 +52,22 @@ class StrikerPage4UpholsteryImportTests(unittest.TestCase):
         evidence = json.loads(EVIDENCE.read_text(encoding="utf-8"))
         self.assertEqual(evidence["source_code"], "src_pl_striker_price_my26_20261102")
         self.assertEqual(evidence["source_sha256"], "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35")
+        self.assertEqual(evidence["origin_artifact_sha256"], "058dd3f3708ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c")
+        self.assertEqual(evidence["provenance_receipt_sha256"], "da4a63f7c6a7d309bb78fc828825df508c3132d401bc065e9434a473d639cdc6")
         self.assertEqual(evidence["pages"][0]["page"], 4)
         self.assertEqual(evidence["pages"][0]["page_text_size_bytes"], 12082)
         self.assertEqual(
             evidence["pages"][0]["page_text_sha256"],
             "76543ad7434105bd654ffd58e76bbd7316d3e40a633fb683ae8cb614dfae3e8c",
         )
-        self.assertEqual(len(evidence["candidate_ids"]), 3)
+        self.assertEqual(
+            evidence["candidate_ids"],
+            [
+                "ollama_e7fffbd8471e1e552940f945",
+                "ollama_1a3ac8d171f12cdffce1e402",
+                "ollama_ba10d6e30b1bec61c9f0f94a",
+            ],
+        )
         self.assertEqual(evidence["candidate_origin"], "ollama_semantic_extraction")
 
 
