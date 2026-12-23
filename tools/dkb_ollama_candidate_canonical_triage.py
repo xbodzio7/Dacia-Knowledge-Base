@@ -383,24 +383,29 @@ def classify_candidate(
         code for code, rows in per_configuration.items()
         if any(values_match(row.get("value", ""), item["value"], attribute.get("data_type", "")) for row in rows)
     ]
-    conflicting = {
-        code: rows for code, rows in per_configuration.items()
-        if len({normalize_scalar_value(row.get("value", ""), attribute.get("data_type", "")) for row in rows}) > 1
-    }
     base["existing_row_ids"] = sorted({
         row.get("id", "")
         for rows in per_configuration.values() for row in rows if row.get("id")
     })
-    if conflicting:
-        base.update({"status": "existing_value_conflict", "conflicting_configurations": sorted(conflicting)})
-        return base
     if len(linked) > 1:
+        # Multiple observations within a configuration can be legitimate source
+        # variants (e.g. petrol/LPG acceleration or direct/LPG injection). Without
+        # an explicit candidate-to-configuration assignment, they are not proof
+        # of duplicate conflicts. Preserve the observed values for human review.
+        base["existing_values_by_configuration"] = {
+            code: sorted({row.get("value", "") for row in rows if row.get("value", "")})
+            for code, rows in per_configuration.items() if rows
+        }
         if len(exact_configurations) == len(linked):
             base.update({"status": "already_present", "existing_configurations": exact_configurations, "configuration_candidates": linked})
         elif exact_configurations:
             base.update({"status": "partially_present_multi_configuration", "existing_configurations": exact_configurations, "unmatched_configurations": sorted(set(linked) - set(exact_configurations)), "configuration_candidates": linked})
         else:
-            base.update({"status": "needs_configuration_review", "configuration_candidates": linked, "reason": "candidate has no explicit per-configuration assignment"})
+            base.update({"status": "needs_configuration_review", "configuration_candidates": linked, "reason": "candidate has no explicit per-configuration assignment; existing observations may contain valid per-configuration variants"})
+        return base
+    conflicting_rows = per_configuration[linked[0]]
+    if len({normalize_scalar_value(row.get("value", ""), attribute.get("data_type", "")) for row in conflicting_rows}) > 1:
+        base.update({"status": "existing_value_conflict", "conflicting_configurations": [linked[0]]})
         return base
     configuration_code = linked[0]
     base["configuration_code"] = configuration_code
