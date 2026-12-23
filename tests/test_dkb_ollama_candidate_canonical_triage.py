@@ -10,6 +10,8 @@ from pathlib import Path
 from tools.dkb_ollama_candidate_canonical_triage import (
     CandidateTriageError,
     build_report,
+    classify_candidate_domain,
+    normalize_scalar_value,
 )
 
 
@@ -19,6 +21,11 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
         root = Path(temporary.name)
         master = root / "master"
         master.mkdir()
+        source_intake = root / "source_intake"
+        source_intake.mkdir()
+        (source_intake / "attribute_label_aliases.csv").write_text(
+            "source_code,field_label,attribute_code,status,rationale\n", encoding="utf-8"
+        )
         schemas = {
             "sources.csv": (
                 ["id", "code", "file_path", "sha256", "document_date", "market"],
@@ -41,6 +48,10 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
             ),
             "configuration_attribute_values.csv": (
                 ["id", "configuration_code", "attribute_code", "source_code", "value"],
+                [],
+            ),
+            "attribute_aliases.csv": (
+                ["alias_code", "canonical_code", "status", "rationale"],
                 [],
             ),
         }
@@ -150,6 +161,48 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
         self.assertEqual(verified["input_bundle"]["provenance_receipt_sha256"], receipt["receipt_sha256"])
         self.assertTrue(verified["safety"]["artifact_provenance_verified"])
         self.assertEqual(verified["summary"]["importable_count"], 0)
+        long_quote = "Cena katalogowa 92 900 zł. " + ("Opis modelu i wyposażenia. " * 12) + "Już od 1 290 zł miesięcznie w Najmie."
+        self.assertEqual(classify_candidate_domain({"candidate_kind": "price", "field_label": "price", "value": "92 900 zł", "source_quote": long_quote}), "catalogue_pricing")
+        self.assertEqual(classify_candidate_domain({"candidate_kind": "price", "field_label": "price", "value": "1 290 zł", "source_quote": long_quote}), "leasing_finance")
+        self.assertEqual(classify_candidate_domain({"candidate_kind": "price", "field_label": "Miesięczna rata brutto", "value": "14,87%", "source_quote": "Miesięczna rata brutto 14,87%; opłata wstępna 14,87%"}), "leasing_finance")
+        self.assertEqual(classify_candidate_domain({"candidate_kind": "technical_specification", "field_label": "okres ochrony", "value": "7 lat", "source_quote": "Najem 36 miesięcy; gwarancja i okres ochrony 7 lat"}), "warranty")
+        self.assertEqual(classify_candidate_domain({"candidate_kind": "technical_specification", "field_label": "czas promocji", "value": "36 miesięcy", "source_quote": "Najem i gwarancja; czas promocji 36 miesięcy"}), "promotion")
+        self.assertEqual(classify_candidate_domain({"candidate_kind": "availability", "field_label": "availability", "value": "Dacia Striker dla Ciebie", "source_quote": "Dacia Striker dla Ciebie"}), "commercial_availability")
+        self.assertEqual(normalize_scalar_value("1 199-", "integer"), normalize_scalar_value("1199", "integer"))
+        self.assertEqual(normalize_scalar_value("0,839", "decimal"), normalize_scalar_value("0.839", "decimal"))
+
+        # Resolve a registered legacy code to its canonical code and detect the existing fact.
+        with (master / "attributes.csv").open("a", encoding="utf-8") as handle:
+            handle.write("2,drive_layout,Legacy drive layout,Drivetrain,enum,,active\n3,drive_type,Drive type,Drivetrain,enum,,active\n4,engine_displacement,Displacement,Engine,integer,cm3,active\n")
+        with (master / "attribute_aliases.csv").open("a", encoding="utf-8") as handle:
+            handle.write("drive_layout,drive_type,read_legacy_only,Verified legacy alias\n")
+        with (master / "configuration_attribute_values.csv").open("a", encoding="utf-8") as handle:
+            handle.write("9,jogger_ecog120_manual,drive_layout,src_current,4x4\n")
+        alias_candidate = json.loads(json.dumps(candidate))
+        alias_text = "Napęd: 4x4."
+        alias_candidate["input_text_sha256"] = hashlib.sha256(alias_text.encode()).hexdigest()
+        alias_candidate["candidates"][0].update({"field_label": "DRIVE_LAYOUT", "value": "4x4", "source_quote": alias_text})
+        alias_decision = build_report(alias_candidate, manifest, alias_text, master)["decisions"][0]
+        self.assertEqual(alias_decision["attribute_code"], "drive_type")
+        self.assertEqual(alias_decision["status"], "already_present")
+        self.assertEqual(alias_decision["attribute_alias_resolution"]["matched_legacy_code"], "drive_layout")
+
+        # Exact source-scoped Polish display label maps to one active canonical attribute.
+        label_alias_path = master.parent / "source_intake" / "attribute_label_aliases.csv"
+        with label_alias_path.open("a", encoding="utf-8") as handle:
+            handle.write("src_current,pojemność skokowa,engine_displacement,verified,Exact Striker technical-table label\n")
+        with (master / "configuration_attribute_values.csv").open("a", encoding="utf-8") as handle:
+            handle.write("10,jogger_ecog120_manual,engine_displacement,src_current,1199\n")
+        polish_candidate = json.loads(json.dumps(candidate))
+        polish_text = "Pojemność skokowa: 1 199 cm3."
+        polish_candidate["input_text_sha256"] = hashlib.sha256(polish_text.encode()).hexdigest()
+        polish_candidate["candidates"][0].update({
+            "field_label": "POJEMNOŚĆ SKOKOWA", "value": "1 199", "source_quote": polish_text,
+        })
+        polish_decision = build_report(polish_candidate, manifest, polish_text, master)["decisions"][0]
+        self.assertEqual(polish_decision["attribute_code"], "engine_displacement")
+        self.assertEqual(polish_decision["status"], "already_present")
+        self.assertEqual(polish_decision["attribute_label_alias_resolution"]["canonical_code"], "engine_displacement")
         provenance_source = (Path(__file__).resolve().parents[1] / "tools/dkb_ae_artifact_provenance.py").read_text(encoding="utf-8")
         self.assertIn("verified_input_bundle_receipts", provenance_source)
         self.assertIn("provenance receipt must be read from the canonical repository receipt directory", provenance_source)
@@ -188,6 +241,17 @@ class OllamaCandidateCanonicalTriageTests(unittest.TestCase):
         report = build_report(candidate, manifest, page_text, master)
         self.assertEqual(report["decisions"][0]["status"], "needs_configuration_review")
         self.assertEqual(report["summary"]["importable_count"], 0)
+        values_path = master / "configuration_attribute_values.csv"
+        with values_path.open("a", encoding="utf-8") as handle:
+            handle.write("9,jogger_ecog120_manual,engine_power,src_current,120\n10,jogger_ecog120_automatic,engine_power,src_current,120\n")
+        report = build_report(candidate, manifest, page_text, master)
+        self.assertEqual(report["decisions"][0]["status"], "already_present")
+        values_path.write_text("id,configuration_code,attribute_code,source_code,value\n9,jogger_ecog120_manual,engine_power,src_current,120\n", encoding="utf-8")
+        report = build_report(candidate, manifest, page_text, master)
+        self.assertEqual(report["decisions"][0]["status"], "partially_present_multi_configuration")
+        values_path.write_text("id,configuration_code,attribute_code,source_code,value\n9,jogger_ecog120_manual,engine_power,src_current,120\n10,jogger_ecog120_automatic,engine_power,src_current,119\n11,jogger_ecog120_automatic,engine_power,src_current,118\n", encoding="utf-8")
+        report = build_report(candidate, manifest, page_text, master)
+        self.assertEqual(report["decisions"][0]["status"], "existing_value_conflict")
 
     def test_existing_master_value_is_detected(self):
         temporary, master, candidate, manifest, page_text = self.fixture()
