@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2212,
+    "tests": 2217,
     "csv_files": 49,
     "rows": 24891,
     "configuration_values": 9291,
@@ -551,7 +551,7 @@
       "merged_on": "2026-12-21"
     },
     "local_ollama_worker": {
-      "status": "merged_owner_task_completed_pending_ae_transport",
+      "status": "trusted_task_producer_merged_result_intake_implemented_pending_exact_head_ci",
       "branch": "feat/dkb-persistent-local-ollama-worker-20261222",
       "worker": "tools/dkb_local_ollama_agent.py",
       "windows_installer": "Install-DKBLocalOllamaAgent.ps1",
@@ -573,8 +573,8 @@
         "no arbitrary shell commands or script paths are accepted from task JSON",
         "no GitHub credentials, network publishing, import-spec creation or master-data writes"
       ],
-      "limitation": "Local worker and credential-bearing artifact consumer/result-PR publisher are merged. Trusted AE task-artifact producer and independent AE result intake/canonical-triage orchestration remain outstanding; no current package is eligible for a new task. Local results remain review-only.",
-      "next": "Worker PR #1217 is merged and owner-confirmed Striker task striker-my26-20261102 is complete (2 attempts, 130 candidates). Do not rebuild/requeue/rerun it. Implement trusted main-only task-artifact production and independent result-PR provenance intake; publish only when a fixed registry contains a real eligible source-backed task. Results remain review-only.",
+      "limitation": "Local worker, credential-bearing artifact consumer/result-PR publisher, trusted main-only task producer and independent trusted result-PR intake/canonical triage are implemented pending exact-head CI. The task registry is empty, so no complete worker round-trip has yet been exercised. Local results remain review-only; no import specs or master-data writes are performed.",
+      "next": "Worker PR #1217, trusted task producer PR #1246 and documentation checkpoint PR #1247 are merged. PR #1248 implements independent trusted-main result-PR provenance intake and canonical triage; verify all six exact-head checks before merge. The registry remains empty until a genuinely source-backed unresolved task is identified. Striker task striker-my26-20261102 (130 candidates) is complete; do not rebuild, requeue, rerun Ollama or repeat PDF extraction/rendering. Results remain review-only with no import specs or master writes.",
       "merged_pr": 1217,
       "merge_commit_sha": "2d9a1585aa82c434261126b4e12cdeb7ea1a7c6a"
     }

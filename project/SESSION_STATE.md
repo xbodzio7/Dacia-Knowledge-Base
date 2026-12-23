@@ -152,7 +152,7 @@ The next package is unblocked in principle: Striker MY26 priced options and pack
 ## Verified Quality Baseline
 
 <!-- dkb:documentation-baseline:session:start -->
-- 2212 testów automatycznych zakończonych powodzeniem,
+- 2217 testów automatycznych zakończonych powodzeniem,
 - 49 pliki CSV w `data/master`,
 - 24891 rekordów danych,
 - 51 relacje między tabelami,
@@ -837,3 +837,8 @@ The current PR head still requires a fresh complete six-check validation after a
 
 - A Duster product-page download link appeared in a cached web snapshot, but its freshness could not be established; it was excluded from source selection and from regression assertions. The archived/hash-verified 2026-11-02 cennik remains the current Duster source.
 - Corrected the Jogger 2026-12-08 reconciliation report: the two new automatic configurations have 109/113 applicable technical slots (96.46%), four explicit unresolved elasticity slots, and 119/119 applicable equipment slots. The report no longer claims zero missing technical slots or points back to brochure processing.
+
+
+## 2026-12-23 — AE trusted result intake
+
+PR #1248 adds independent trusted-main intake for local worker result PRs and invokes the existing canonical triage tool only after independent verification. It uses read-only GitHub permissions, no PR checkout/execution, and writes review-only report artifacts. It verifies source/task run and artifact provenance, GitHub artifact digests and sizes, ZIP safety, canonical source receipt and source registry, page inventories and hashes, candidate receipt and file digests, task identity and one-commit PR ancestry. No import specs or master-data writes are permitted. The task registry remains empty; a real worker round-trip is still pending a newly evidenced eligible task. Five focused tests were added; canonical test baseline is 2217 pending required generated-documentation/repository-state validation.
