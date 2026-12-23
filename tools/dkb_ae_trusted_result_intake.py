@@ -420,7 +420,12 @@ def inspect_pr(pr: dict[str, Any], token: str, root: Path, output: Path) -> dict
     )
     source_pages = verify_source_archive(source, token)
     task, manifest, task_pages = verify_task_archive(task_id, receipt, source, source_pages, token)
-    candidate_paths = {prefix + "candidates/" + item.get("path", "") for item in receipt.get("candidate_files", []) if isinstance(item, dict)}
+    inventory = receipt.get("candidate_files")
+    if not isinstance(inventory, list) or not inventory:
+        raise IntakeError("Result receipt candidate inventory is missing or invalid")
+    if any(not isinstance(item, dict) or not PAGE_RE.fullmatch(str(item.get("path", ""))) for item in inventory):
+        raise IntakeError("Result receipt contains a candidate path outside the strict page-file allowlist")
+    candidate_paths = {prefix + "candidates/" + item["path"] for item in inventory}
     expected_paths = candidate_paths | {receipt_path}
     if set(paths) != expected_paths:
         raise IntakeError("Result PR file set does not exactly match receipt candidate inventory")
