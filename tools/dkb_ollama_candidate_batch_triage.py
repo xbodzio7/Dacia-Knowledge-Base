@@ -117,6 +117,8 @@ def main() -> int:
 
         candidate_files: dict[int, Path] = {}
         for path in sorted(candidate_dir.glob("page-*.candidates.json")):
+            if path.is_symlink() or not path.resolve().is_relative_to(root):
+                raise CandidateTriageError(f"candidate file is a symlink or escapes package root: {path.name}")
             match = PAGE_RE.fullmatch(path.name)
             if not match:
                 raise CandidateTriageError(f"unexpected candidate filename: {path.name}")
