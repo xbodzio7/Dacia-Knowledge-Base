@@ -21,12 +21,20 @@ import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from dkb_ae_artifact_provenance import (
-    validate_receipt_page_text,
-    validate_receipt_payload,
-    validate_receipt_source_identity,
-)
-from dkb_ollama_candidate_canonical_triage import build_report
+try:
+    from tools.dkb_ae_artifact_provenance import (
+        validate_receipt_page_text,
+        validate_receipt_payload,
+        validate_receipt_source_identity,
+    )
+    from tools.dkb_ollama_candidate_canonical_triage import build_report
+except ModuleNotFoundError:
+    from dkb_ae_artifact_provenance import (
+        validate_receipt_page_text,
+        validate_receipt_payload,
+        validate_receipt_source_identity,
+    )
+    from dkb_ollama_candidate_canonical_triage import build_report
 
 API = "https://api.github.com"
 REPO = "xbodzio7/Dacia-Knowledge-Base"
