@@ -160,6 +160,8 @@ def artifact_for_run(run_id: int, artifact_id: int, expected_name: str,
     if artifact.get("expired") is not False or artifact.get("digest") != expected_digest:
         raise IntakeError("Origin artifact is expired or its GitHub digest differs")
     archive = request(f"/repos/{REPO}/actions/artifacts/{artifact_id}/zip", token)
+    if type(artifact.get("size_in_bytes")) is int and len(archive) != artifact["size_in_bytes"]:
+        raise IntakeError("Downloaded artifact size differs from GitHub artifact metadata")
     if sha256(archive) != expected_digest.removeprefix("sha256:"):
         raise IntakeError("Downloaded origin ZIP does not match GitHub's artifact digest")
     return {"run": run, "artifact": artifact}, archive
