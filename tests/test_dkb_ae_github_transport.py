@@ -31,12 +31,59 @@ class GithubTransportTests(unittest.TestCase):
             "model": "qwen2.5:7b-instruct",
             "timeout_seconds": 1200,
         }
-        manifest = {"source_code": "src_test", "source_sha256": "a" * 64}
+        page_text = "retained evidence"
+        page_bytes = page_text.encode("utf-8")
+        receipt = {
+            "schema_version": 1,
+            "kind": "dkb_verified_source_text_artifact_receipt",
+            "repository": "xbodzio7/Dacia-Knowledge-Base",
+            "origin_workflow_run_id": 456,
+            "origin_workflow_run_sha": "b" * 40,
+            "origin_artifact_id": 123,
+            "origin_artifact_name": "verified-source-text",
+            "origin_artifact_digest": "sha256:" + "c" * 64,
+            "origin_archive_size_bytes": 100,
+            "source_code": "src_test",
+            "source_sha256": "a" * 64,
+            "source_path": "PDF/Cenniki/test.pdf",
+            "document_date": "2026-12-01",
+            "market": "PL",
+            "page_count": 1,
+            "page_text_files": [{
+                "file": "page-01.txt",
+                "size_bytes": len(page_bytes),
+                "sha256": hashlib.sha256(page_bytes).hexdigest(),
+            }],
+            "verified_at_utc": "2026-12-01T00:00:00Z",
+            "verification": {
+                "origin_run_completed_successfully": True,
+                "origin_run_on_main": True,
+                "artifact_belongs_to_exact_run": True,
+                "downloaded_zip_matches_github_api_sha256": True,
+                "zip_paths_safe_and_unique": True,
+                "capture_manifest_matches_registered_source": True,
+                "all_retained_page_text_files_present_and_hashed": True,
+            },
+        }
+        receipt["receipt_sha256"] = hashlib.sha256(json.dumps(
+            receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")).hexdigest()
+        manifest = {
+            "source_code": receipt["source_code"],
+            "source_sha256": receipt["source_sha256"],
+            "source_path": receipt["source_path"],
+            "document_date": receipt["document_date"],
+            "market": receipt["market"],
+            "page_count": receipt["page_count"],
+            "origin_artifact_id": receipt["origin_artifact_id"],
+            "artifact_sha256": receipt["origin_artifact_digest"].removeprefix("sha256:"),
+        }
         output = io.BytesIO()
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
             archive.writestr("task.json", json.dumps(task))
             archive.writestr("input/manifest.json", json.dumps(manifest))
-            archive.writestr("input/page-text/page-01.txt", "retained evidence")
+            archive.writestr("input/provenance-receipt.json", json.dumps(receipt))
+            archive.writestr("input/page-text/page-01.txt", page_text)
         return output.getvalue()
 
     def test_archive_rejects_traversal_and_bundle_extra_files(self) -> None:
@@ -135,14 +182,15 @@ class GithubTransportTests(unittest.TestCase):
                 "artifact_digest": "sha256:" + "c" * 64,
             }), encoding="utf-8")
             (root / "agent-inbox").mkdir()
-            (root / "agent-inbox/unit-test-task.json").write_text("{}", encoding="utf-8")
+            (root / "agent-inbox/unit-test-task.json").write_text(json.dumps({"pages": [1]}), encoding="utf-8")
             (root / "agent-state").mkdir()
             (root / "agent-state/unit-test-task.json").write_text(json.dumps({
                 "task_id": "unit-test-task", "status": "completed", "candidate_count": 1
             }), encoding="utf-8")
             candidate = {
                 "kind": "dkb_ollama_semantic_candidates",
-                "source": {"source_code": "src_test", "source_sha256": "a" * 64},
+                "source": {"source_code": "src_test", "source_sha256": "a" * 64, "page": 1},
+                "input_text_sha256": hashlib.sha256(b"retained evidence").hexdigest(),
                 "candidates": [{"value": "evidence"}],
                 "safety": {"candidate_only": True, "master_data_mutated": False},
             }
@@ -177,7 +225,8 @@ class GithubTransportTests(unittest.TestCase):
             }), encoding="utf-8")
             (task_root / "candidates/page-01.candidates.json").write_text(json.dumps({
                 "kind": "dkb_ollama_semantic_candidates",
-                "source": {"source_code": "src_test", "source_sha256": "a" * 64},
+                "source": {"source_code": "src_test", "source_sha256": "a" * 64, "page": 1},
+                "input_text_sha256": hashlib.sha256(b"retained evidence").hexdigest(),
                 "candidates": [],
                 "safety": {"candidate_only": True, "master_data_mutated": True},
             }), encoding="utf-8")
