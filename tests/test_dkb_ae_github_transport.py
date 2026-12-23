@@ -170,10 +170,11 @@ class GithubTransportTests(unittest.TestCase):
             task_root = root / "remote-tasks" / "unit-test-task"
             candidate_dir = task_root / "candidates"
             candidate_dir.mkdir(parents=True)
-            (task_root / "input").mkdir()
+            (task_root / "input/page-text").mkdir(parents=True)
             (task_root / "input/manifest.json").write_text(json.dumps({
                 "source_code": "src_test", "source_sha256": "a" * 64
             }), encoding="utf-8")
+            (task_root / "input/page-text/page-01.txt").write_text("retained evidence", encoding="utf-8")
             (task_root / "transport-origin.json").write_text(json.dumps({
                 "task_id": "unit-test-task",
                 "origin_run_id": 456,
@@ -210,15 +211,16 @@ class GithubTransportTests(unittest.TestCase):
             root = Path(temporary)
             task_root = root / "remote-tasks" / "unit-test-task"
             (task_root / "candidates").mkdir(parents=True)
-            (task_root / "input").mkdir()
+            (task_root / "input/page-text").mkdir(parents=True)
             (task_root / "input/manifest.json").write_text(json.dumps({
                 "source_code": "src_test", "source_sha256": "a" * 64
             }), encoding="utf-8")
+            (task_root / "input/page-text/page-01.txt").write_text("retained evidence", encoding="utf-8")
             (task_root / "transport-origin.json").write_text(json.dumps({
                 "task_id": "unit-test-task", "artifact_digest": "sha256:" + "c" * 64
             }), encoding="utf-8")
             (root / "agent-inbox").mkdir()
-            (root / "agent-inbox/unit-test-task.json").write_text("{}", encoding="utf-8")
+            (root / "agent-inbox/unit-test-task.json").write_text(json.dumps({"pages": [1]}), encoding="utf-8")
             (root / "agent-state").mkdir()
             (root / "agent-state/unit-test-task.json").write_text(json.dumps({
                 "task_id": "unit-test-task", "status": "completed", "candidate_count": 1
