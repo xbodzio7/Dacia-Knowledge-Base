@@ -1,0 +1,55 @@
+name: DKB AE — Trusted Local Task Producer
+
+on:
+  schedule:
+    - cron: "7,17,27,37,47,57 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/dkb-ae-local-task-producer.yml"
+      - "tools/dkb_ae_task_producer.py"
+      - "tools/dkb_ae_artifact_provenance.py"
+      - "data/source_intake/dkb_ae_local_task_registry.json"
+      - "data/source_intake/verified_input_bundle_receipts/**"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: dkb-ae-local-task-producer
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: "3.13"
+
+      - name: Build at most one registered task from verified retained source text
+        id: produce
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/dkb_ae_task_producer.py --output-root "$RUNNER_TEMP/dkb-ae-task"
+
+      - name: Publish immutable task artifact for the credential-free local worker
+        if: steps.produce.outputs.has_task == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: DKB_AE_Local_Task_${{ steps.produce.outputs.task_id }}
+          path: ${{ runner.temp }}/dkb-ae-task/${{ steps.produce.outputs.task_id }}/
+          if-no-files-found: error
+          retention-days: 30
