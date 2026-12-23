@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "report_id": "existing_configuration_missing_data_analysis",
-  "generated_at": "2026-12-22T22:27:16+00:00",
+  "generated_at": "2026-12-23T07:27:08+00:00",
   "repository": "xbodzio7/Dacia-Knowledge-Base",
-  "base_commit_sha": "9a74c0b19b776d47192d071b98af26bf007f0e46",
+  "base_commit_sha": "626e259169fe9a43c3f5f28042bb96a25713688c",
   "input_files": [
     {
       "path": "data/master/configuration_attribute_availability.csv",
@@ -17,8 +17,8 @@
     },
     {
       "path": "data/master/configuration_attribute_values.csv",
-      "git_blob_sha": "a151381b9263547fa950a17d83176e6d4f1ae9a8",
-      "sha256": "39f4504f4c888a7e3101700becaaa1dd84119078bb2bd1a29d7e0d920b85fdb8"
+      "git_blob_sha": "b08815694a2560878997b374429e3895412b485e",
+      "sha256": "01965e601c685d4082a69c7b0b7cf4031ecac5b5462d5cc8f1bb0c8728568c28"
     },
     {
       "path": "data/master/configurations.csv",
@@ -236,7 +236,7 @@
       "sha256": "25a9a8fade33d836a9381109184be3ff0a83f2d4961bc7129830dc77aa7c6a5c"
     }
   ],
-  "scope": "Source-scoped completeness through 2026-12-22, with explicit review-only assessments for active configurations outside the historical source-scoped selection and source-gap review receipts.",
+  "scope": "Source-scoped completeness through 2026-12-23, with explicit review-only assessments for active configurations outside the historical source-scoped selection and source-gap review receipts.",
   "status": "needs_review",
   "review_note": "This report separates source-scoped missing slots from active configurations whose completeness contracts are empty or explicitly excluded. Observed rows are not treated as proof of full completeness; unresolved source semantics remain visible and no automatic import is authorized.",
   "deferral": "The four Sandero Hybrid 155 configurations have a registered placeholder scope with no expected technical or equipment slots, so their missing counts cannot be calculated. Six Bigster automatic configurations are assessed separately; their declared 94-item equipment scope is source-covered, while the HDC applicability interpretation remains Do sprawdzenia. The report remains needs_review until the complete portfolio scope and all residual groups receive current evidence review."

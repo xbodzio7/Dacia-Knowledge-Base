@@ -112,3 +112,7 @@ The current cennik page-1 catalogue update is complete for the 13 active priced 
 ## Provenance-only master-data fingerprint refresh — 2026-12-19
 
 The input fingerprint for `data/master/configuration_attribute_values.csv` was refreshed after 30 Striker-only observations were appended in the same repository change. Those observations are outside the Jogger configuration scope; no Jogger-specific values, prices, equipment states, completeness results or unresolved elasticity slots changed. The report remains current for its declared Jogger scope.
+
+## Provenance refresh - 2026-12-23
+
+The input fingerprint of `configuration_attribute_values.csv` was refreshed after 72 Bigster observations were added. No Jogger row changed and no Jogger finding was re-evaluated.
