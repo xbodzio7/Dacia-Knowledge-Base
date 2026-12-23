@@ -1,0 +1,66 @@
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+import import_configuration_values as importer  # noqa: E402
+
+PACKAGE = ROOT / "project" / "packages" / "striker_my26_page4_upholstery_variant_20261224_001"
+SPEC = PACKAGE / "proposed_import_specs" / "upholstery_variant.json"
+EVIDENCE = PACKAGE / "evidence" / "page4-review.json"
+
+EXPECTED = {
+    "striker_essential_mildhybridg140_4x2_manual": "specjalna czarna tapicerka materiałowa",
+    "striker_expression_mildhybridg140_4x2_manual": "specjalna czarno szara tapicerka materiałowa",
+    "striker_expression_mildhybridg140_4x2_automatic": "specjalna czarno szara tapicerka materiałowa",
+    "striker_expression_hybrid150_4x4_automatic": "specjalna czarno szara tapicerka materiałowa",
+    "striker_expression_hybrid155_4x2_automatic": "specjalna czarno szara tapicerka materiałowa",
+    "striker_extreme_mildhybridg140_4x2_automatic": "specjalna tapicerka z czarno‑niebieskiego tworzywa MicroCloud",
+    "striker_extreme_hybrid150_4x4_automatic": "specjalna tapicerka z czarno‑niebieskiego tworzywa MicroCloud",
+    "striker_extreme_hybrid155_4x2_automatic": "specjalna tapicerka z czarno‑niebieskiego tworzywa MicroCloud",
+    "striker_journey_mildhybridg140_4x2_automatic": "specjalna tapicerka z czarno‑niebieskiego tworzywa MicroCloud",
+    "striker_journey_hybrid150_4x4_automatic": "specjalna tapicerka z czarno‑niebieskiego tworzywa MicroCloud",
+    "striker_journey_hybrid155_4x2_automatic": "specjalna tapicerka z czarno‑niebieskiego tworzywa MicroCloud",
+}
+
+
+class StrikerPage4UpholsteryImportTests(unittest.TestCase):
+    def test_exact_11_configuration_values_are_missing_and_conflict_free(self) -> None:
+        spec = importer.load_spec(SPEC)
+        self.assertEqual(spec.attribute_code, "upholstery_variant")
+        self.assertEqual(spec.source_page, 4)
+        self.assertEqual(spec.observation_date, "2026-11-02")
+        self.assertEqual(
+            {row.configuration_code: row.value for row in spec.rows},
+            EXPECTED,
+        )
+        plan = importer.plan_import(ROOT, spec)
+        self.assertEqual(len(plan.expected_rows), 11)
+        self.assertEqual(len(plan.existing_rows), 0)
+        self.assertEqual(len(plan.missing_rows), 11)
+        self.assertEqual(
+            {row["configuration_code"] for row in plan.missing_rows},
+            set(EXPECTED),
+        )
+
+    def test_review_receipt_binds_the_exact_retained_page_and_candidate_fragments(self) -> None:
+        evidence = json.loads(EVIDENCE.read_text(encoding="utf-8"))
+        self.assertEqual(evidence["source_code"], "src_pl_striker_price_my26_20261102")
+        self.assertEqual(evidence["source_sha256"], "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35")
+        self.assertEqual(evidence["pages"][0]["page"], 4)
+        self.assertEqual(evidence["pages"][0]["page_text_size_bytes"], 12082)
+        self.assertEqual(
+            evidence["pages"][0]["page_text_sha256"],
+            "76543ad7434105bd654ffd58e76bbd7316d3e40a633fb683ae8cb614dfae3e8c",
+        )
+        self.assertEqual(len(evidence["candidate_ids"]), 3)
+        self.assertEqual(evidence["candidate_origin"], "ollama_semantic_extraction")
+
+
+if __name__ == "__main__":
+    unittest.main()
