@@ -34,14 +34,20 @@ The retained page-6 technical table states four powertrain columns in order:
 
 The exact source label `rodzaj napędu` is already registered as a verified source-specific alias to the active `drive_type` attribute. The controlled enum `data/master/enums/drive_types.csv` explicitly includes neutral `4x2` and `4x4` values. No axle is inferred from 4x2. The four powertrain columns map to all 11 existing Striker configurations: 8 with `4x2`, 3 with `4x4`.
 
+### 3. Page 6 — LPG/petrol fuel type
+
+The source row `Rodzaj paliwa` explicitly states `benzyna + LPG` for both mild hybrid-G 140 powertrain columns. The exact source label is a verified alias to the active `fuel_type` enum. The existing canonical configurator importer already normalizes the exact phrase `benzyna + lpg` to the controlled value `lpg_petrol`. This yields five values across the five registered mild hybrid-G 140 configurations.
+
+The page-6 hybrid 150/155 entries use `benzyna + elektryczny` and split petrol/electric subcolumns. That phrase is not covered by the established exact fuel-type mapping, so this package deliberately defers those six configurations instead of guessing that they mean `hybrid`.
+
 ## Duplicate and scope checks
 
-- The active `upholstery_variant` and `drive_type` attributes already exist; no new attribute is created.
-- No `upholstery_variant` or `drive_type` observation exists for any of the 11 Striker configurations in the current master snapshot.
-- The package proposes exactly 22 scalar values: 11 upholstery variants and 11 drive types.
-- The two ID ranges are contiguous and non-overlapping: 9327–9337 and 9338–9348.
+- The active `upholstery_variant`, `drive_type` and `fuel_type` attributes already exist; no new attribute is created.
+- No observation for any of these three attributes exists for the applicable Striker configurations in the current master snapshot.
+- The package proposes exactly 27 scalar values: 11 upholstery variants, 11 drive types and 5 LPG/petrol fuel types.
+- The three ID ranges are contiguous and non-overlapping: 9327–9337, 9338–9348 and 9349–9353.
 - All source/configuration links are checked by the canonical importer.
-- The drive-type values are validated against the active controlled enum.
+- The drive-type and fuel-type values are validated against their active controlled enums.
 - The existing 682-row equipment availability import and 423 technical observations remain unchanged.
 - The import plan is compiled through the trusted manifest builder and is plan-only. It does not apply the importer or write to master data.
 
@@ -50,6 +56,7 @@ The exact source label `rodzaj napędu` is already registered as a verified sour
 - Bumper lower-cladding, mirror-cap, door-handle and vent-surround colours remain deferred: the existing `exterior_color` attribute means body paint and is not semantically interchangeable with these trim finishes.
 - Passenger-seat lumbar adjustment remains deferred because no dedicated active canonical attribute exists; it must not be conflated with driver lumbar adjustment or generic passenger-seat adjustment.
 - AFU remains deferred because no exact active canonical attribute has been verified.
+- Hybrid 150/155 fuel descriptions remain deferred until a source-faithful enum mapping is formally established.
 - Existing airbag and Rescue Code availability records are already present and are not duplicated.
 - Existing passenger-seat height-adjustment availability is already represented with the source's 48 V exclusion.
 - Other page-5/page-6 engine, gearbox, fuel, performance, emissions, capacity and mass candidates are retained as crosswalk evidence; existing master observations/ranges are not duplicated.
