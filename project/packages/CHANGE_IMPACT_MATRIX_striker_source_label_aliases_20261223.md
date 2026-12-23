@@ -5,7 +5,7 @@
 - Package: `striker_source_label_aliases_20261223`
 - PR: #1231
 - Base SHA: `a5e5d1715e3344fb12053a7fb581f56e5726329a`
-- Candidate head SHA: pending exact-head rerun after matrix addition
+- Candidate head SHA: `70f997541a13374ee0a9987ab8402f58900c9565` (merged main)
 - Change owner: DKB autonomous maintainer
 - Source/evidence IDs: `src_pl_striker_price_my26_20261102`; existing owner-provided triage reports for pages 1, 2, 3, 4, 5, 6 and 8; existing canonical master snapshot.
 
@@ -54,13 +54,13 @@
 | Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
 | Initial Quality head failed because a source-intake path changed without the required package change-impact matrix | environment | artifact: tools/change_impact_matrix.py | Add this complete matrix in the same PR; do not weaken the gate or modify source/master data to avoid it. | Matrix gate passed on the next head. |
-| Candidate-domain regression test did not recognize the Polish inflected form “Najmie” beside a generic price value | brittle test | artifact: tests/test_dkb_ollama_candidate_canonical_triage.py | Match the shared Polish stem “najm” only in the short quote window around the candidate value; keep the catalogue-price context test and rerun full suite. | Pending exact-head Quality rerun after the inflection fix. |
+| Candidate-domain regression test did not recognize the Polish inflected form “Najmie” beside a generic price value | brittle test | artifact: tests/test_dkb_ollama_candidate_canonical_triage.py | Match the shared Polish stem “najm” only in the short quote window around the candidate value; keep the catalogue-price context test. | Resolved: exact-head Quality passed on all three Python versions and Windows. |
 
 Do not mass-update expected counts or refresh report fingerprints until the changed records and their ownership have been inspected.
 
 ## Closure
 
-- Final tested head SHA: pending exact-head CI after this matrix commit; record the final SHA in the PR review/description.
+- Final tested and merged main SHA: `70f997541a13374ee0a9987ab8402f58900c9565`.
 - Required checks: all six required checks must pass on one exact final head SHA.
 - Unresolved findings: compound values, ranges, OCR-corrupted values, ambiguous labels and per-trim configuration assignment remain review-only; no fact is inferred or imported.
-- Merge decision: keep PR open until the exact-head required checks pass; auto-merge remains gated by repository protection.
+- Merge decision: merged through PR #1231 after exact-head Quality and Repository Baselines passed; repository protection remained unchanged.
