@@ -227,7 +227,8 @@ def fetch_task(token: str, task_id: str, work_root: Path) -> dict[str, Any]:
     if canonical_response.get("encoding") != "base64" or not isinstance(canonical_response.get("content"), str):
         raise TransportError("Canonical source provenance receipt could not be retrieved from main")
     try:
-        canonical_receipt = json.loads(base64.b64decode(canonical_response["content"], validate=True).decode("utf-8"))
+        canonical_content = re.sub(r"\s+", "", canonical_response["content"])
+        canonical_receipt = json.loads(base64.b64decode(canonical_content, validate=True).decode("utf-8"))
     except (ValueError, UnicodeError, json.JSONDecodeError) as exc:
         raise TransportError("Canonical source provenance receipt from main is invalid") from exc
     if (not isinstance(canonical_receipt, dict)
@@ -298,6 +299,10 @@ def _candidate_payloads(work_root: Path, task_id: str) -> tuple[list[tuple[str, 
         raise TransportError("Only a locally completed task can be submitted")
     task = json.loads(task_file.read_text(encoding="utf-8"))
     manifest = json.loads((task_root / "input/manifest.json").read_text(encoding="utf-8"))
+    source_receipt = json.loads((task_root / "input/provenance-receipt.json").read_text(encoding="utf-8"))
+    if (not isinstance(source_receipt, dict)
+            or source_receipt.get("receipt_sha256") != manifest.get("provenance_receipt_sha256")):
+        raise TransportError("Canonical source provenance receipt does not match the fetched task manifest")
     origin_path = task_root / "transport-origin.json"
     if not origin_path.is_file():
         raise TransportError("Verified task-origin receipt is missing")
@@ -364,6 +369,16 @@ def _candidate_payloads(work_root: Path, task_id: str) -> tuple[list[tuple[str, 
         "origin_artifact_digest": origin.get("artifact_digest"),
         "source_code": manifest.get("source_code"),
         "source_sha256": manifest.get("source_sha256"),
+        "source_path": source_receipt.get("source_path"),
+        "document_date": source_receipt.get("document_date"),
+        "market": source_receipt.get("market"),
+        "page_count": source_receipt.get("page_count"),
+        "source_provenance_receipt_path": manifest.get("provenance_receipt_path"),
+        "source_provenance_receipt_sha256": source_receipt.get("receipt_sha256"),
+        "source_origin_artifact_id": source_receipt.get("origin_artifact_id"),
+        "source_origin_artifact_digest": source_receipt.get("origin_artifact_digest"),
+        "source_page_text_files": source_receipt.get("page_text_files"),
+        "processed_pages": task.get("pages", []),
         "candidate_files": output_inventory,
         "candidate_count": state.get("candidate_count"),
         "worker_status": "completed",
