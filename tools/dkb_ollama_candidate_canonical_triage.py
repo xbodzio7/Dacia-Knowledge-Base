@@ -231,7 +231,7 @@ def normalize_scalar_value(value: str, data_type: str) -> str:
     """Compare only unambiguous single numeric scalars across decimal/thousands notation."""
     if data_type not in {"integer", "decimal"}:
         return normalize_label(value)
-    compact = re.sub(r"(?<=[0-9])[ \\u00a0](?=[0-9])", "", value.strip())
+    compact = re.sub(r"(?<=[0-9])\s(?=[0-9])", "", value.strip())
     numbers = re.findall(r"[0-9]+(?:[.,][0-9]+)?", compact)
     if len(numbers) != 1:
         return normalize_label(value)
