@@ -129,6 +129,10 @@ class TaskProducerTests(unittest.TestCase):
             zf.writestr("source/page-text/page-02.txt", b"unregistered")
         receipt["origin_artifact_digest"] = "sha256:" + hashlib.sha256(bad.getvalue()).hexdigest()
         receipt["origin_archive_size_bytes"] = len(bad.getvalue())
+        canonical = {key: value for key, value in receipt.items() if key != "receipt_sha256"}
+        receipt["receipt_sha256"] = hashlib.sha256(json.dumps(
+            canonical, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode()).hexdigest()
         with tempfile.TemporaryDirectory() as temporary:
             with self.assertRaisesRegex(ProducerError, "unexpected or duplicate"):
                 build_task_bundle(task, receipt, bad.getvalue(), Path(temporary) / "bad")
