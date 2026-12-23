@@ -3059,3 +3059,17 @@ A review of the successfully built 18-file worker package confirmed that the Str
 - PR #1246 required checks have not yet completed on the latest head. Re-fetch exact head/checks before any merge. Do not treat cancelled runs on older branch SHAs as validation.
 - After merge: verify the scheduled trusted-main producer no-op, then build independent result-PR provenance intake and canonical-triage orchestration. No Ollama, PDF extraction, Striker requeue, import-spec creation or master write is permitted in this increment.
 
+
+
+---
+
+# Verified continuation checkpoint — 2026-12-23 21:33 CET
+
+- Current `main` SHA: `74c5854710a40a5e211c434aa39b67710eefa6cc`. PR #1246 (trusted main-only local task producer) is merged. Its post-merge runs are complete: Quality #51430034168, Repository Baselines #51430034180, Autonomous Engine #51430034237, and Trusted Local Task Producer #51430034614 all succeeded. Quality jobs Python 3.10, 3.13, 3.14 and Windows all report success; the remaining two required checks are the separate Generated documentation and Repository state checks, both passed in the exact-head validation before merge.
+- Producer run #51430034614 completed successfully with `no_eligible_tasks` and `published=false`. This is the expected safe no-op because the canonical task registry is empty. It is not evidence of a complete worker round-trip.
+- AE run #51430034237 verified the active six-source and 22 historical-source catalogue-price reconciliation: 75/75 comparable current catalogue-price facts match the master. No new price import is justified; semantic deferrals remain.
+- Main has no open PRs at this checkpoint. Branch protection and all six required checks remain unchanged.
+- **Next engineering increment:** independent trusted-main intake of candidate-only local-worker result PRs and canonical triage. Intake must use read-only GitHub permissions, inspect PR contents through API without checking out or executing PR code, verify exact branch/base/commit and strict file allowlist, validate task/result receipts and independently re-fetch/re-hash the original trusted task artifact and source artifact/page texts, then run the existing `tools/dkb_ollama_candidate_canonical_triage.py` from trusted main code. Triage output is report/artifact only. No import specs, master writes, or automatic approvals.
+- Before implementing, inspect the exact result-PR contract emitted by `tools/dkb_ae_github_transport.py` and existing provenance helpers/tests; add negative tests for receipt/task identity, artifact and candidate digests, unexpected files, invalid page inventories, hash/size mismatches, malicious ZIP paths and untrusted PR metadata. Do not execute PR-controlled code with write credentials and do not use `pull_request_target`.
+- Do not requeue or rerun Striker `striker-my26-20261102`, Ollama, PDF extraction, OCR or page rendering. Its 130 candidates are already triaged; zero conflicts, zero importable candidates, zero import specs and zero master writes. Crosswalk them only against retained existing reports/import natural keys if that work is resumed.
+- Do not fabricate an eligible local task while the registry is empty. The next genuine end-to-end worker test must use a newly evidenced source-backed task with a real unresolved fact.
