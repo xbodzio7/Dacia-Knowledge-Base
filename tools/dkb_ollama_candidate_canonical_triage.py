@@ -260,7 +260,7 @@ def classify_candidate_domain(item: dict[str, Any]) -> str:
         position = quote.casefold().find(value.casefold()) if value else -1
         if position >= 0:
             nearby = normalize_label(quote[max(0, position - 100):position + len(value) + 100])
-            if any(term in nearby for term in ("najem", "leasing", "rata", "oplata wstepna", "mobilize", "mfs")):
+            if any(term in nearby for term in ("najm", "leasing", "rata", "oplata wstepna", "mobilize", "mfs")):
                 return "leasing_finance"
         return "catalogue_pricing"
     if label in {"technical specification", "availability", "equipment"}:
