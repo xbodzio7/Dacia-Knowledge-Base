@@ -279,6 +279,7 @@ def verify_result_receipt(receipt: dict[str, Any], task_id: str,
         "source_path": manifest["source_path"], "document_date": manifest["document_date"],
         "market": manifest["market"], "page_count": manifest["page_count"],
         "source_provenance_receipt_sha256": manifest["provenance_receipt_sha256"],
+        "source_page_text_files": source_receipt["page_text_files"],
         "processed_pages": task["pages"],
     }.items():
         if receipt.get(field) != expected:
