@@ -87,7 +87,7 @@ class TaskProducerTests(unittest.TestCase):
                 "source_code": "src_test", "source_sha256": "a" * 64,
                 "source_path": "PDF/Cenniki/test.pdf", "document_date": "2026-12-01",
                 "market": "PL", "page_count": 1, "origin_run_id": 456,
-                "origin_artifact_id": 123, "pages": [2],
+                "origin_artifact_id": 123, "pages": [1],
             }
             path.write_text(json.dumps({
                 "schema_version": 1, "kind": "dkb_ae_local_task_registry",
