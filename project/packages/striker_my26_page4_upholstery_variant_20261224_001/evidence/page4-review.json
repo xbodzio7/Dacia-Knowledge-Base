@@ -6,7 +6,7 @@
   "market": "PL",
   "page_count": 8,
   "origin_artifact_id": 14963738199,
-  "origin_artifact_sha256": "058dd3f3708ab4f887f4d0f0997837dae3952fbc6e093db147482fb448b09a5c",
+  "origin_artifact_sha256": "058dd3f3708ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c",
   "candidate_origin": "ollama_semantic_extraction",
   "artifact_provenance_receipt": "data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json",
   "provenance_receipt_sha256": "da4a63f7c6a7d309bb78fc828825df508c3132d401bc065e9434a473d639cdc6",
