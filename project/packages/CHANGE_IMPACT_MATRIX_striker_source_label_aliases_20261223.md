@@ -53,7 +53,8 @@
 
 | Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
-| Initial Quality head failed because a source-intake path changed without the required package change-impact matrix | CI contract | artifact: tools/change_impact_matrix.py | Add this complete matrix in the same PR; do not weaken the gate or modify source/master data to avoid it. | Pending exact-head Quality rerun after matrix addition. |
+| Initial Quality head failed because a source-intake path changed without the required package change-impact matrix | environment | artifact: tools/change_impact_matrix.py | Add this complete matrix in the same PR; do not weaken the gate or modify source/master data to avoid it. | Matrix gate passed on the next head. |
+| Candidate-domain regression test did not recognize the Polish inflected form “Najmie” beside a generic price value | brittle test | artifact: tests/test_dkb_ollama_candidate_canonical_triage.py | Match the shared Polish stem “najm” only in the short quote window around the candidate value; keep the catalogue-price context test and rerun full suite. | Pending exact-head Quality rerun after the inflection fix. |
 
 Do not mass-update expected counts or refresh report fingerprints until the changed records and their ownership have been inspected.
 
