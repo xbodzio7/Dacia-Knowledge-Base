@@ -179,27 +179,37 @@ def verify_source_archive(receipt: dict[str, Any], token: str) -> dict[str, byte
         receipt["origin_artifact_digest"], token,
     )
     members = safe_zip(archive)
-    expected = {f"page-text/{p['file']}" for p in receipt["page_text_files"]}
-    pages = {name: data for name, data in members.items()
-             if PurePosixPath(name).parent.name == "page-text"
-             and PurePosixPath(name).name.endswith(".txt")}
-    if set(pages) != expected:
+    expected = {p["file"] for p in receipt["page_text_files"]}
+    discovered: dict[str, bytes] = {}
+    for name, data in members.items():
+        path = PurePosixPath(name)
+        if path.parent.name == "page-text" and path.name.endswith(".txt"):
+            if path.name in discovered:
+                raise IntakeError("Original source artifact contains duplicate page-text basenames")
+            discovered[path.name] = data
+    if set(discovered) != expected:
         raise IntakeError("Original source artifact page-text inventory differs from canonical receipt")
+    if len(archive) != receipt["origin_archive_size_bytes"]:
+        raise IntakeError("Original source artifact size differs from canonical receipt")
     for item in receipt["page_text_files"]:
         validate_receipt_page_text(
             receipt, page_number=int(re.search(r"\d+", item["file"]).group()),
-            page_text=pages[f"page-text/{item['file']}"],
+            page_text=discovered[item["file"]],
         )
-    return pages
+    return {f"page-text/{name}": data for name, data in discovered.items()}
 
 
 def verify_task_archive(task_id: str, result: dict[str, Any], source_receipt: dict[str, Any],
                         source_pages: dict[str, bytes], token: str) -> tuple[dict[str, Any], dict[str, Any], dict[str, bytes]]:
     task_name = f"DKB_AE_Local_Task_{task_id}"
-    _, archive = artifact_for_run(
+    origin, archive = artifact_for_run(
         result["origin_run_id"], result["origin_artifact_id"], task_name,
         result["origin_artifact_digest"], token,
     )
+    if (origin["run"]["head_sha"] != result.get("origin_run_sha")
+            or origin["artifact"]["id"] != result.get("origin_artifact_id")
+            or origin["artifact"]["digest"] != result.get("origin_artifact_digest")):
+        raise IntakeError("Result receipt task artifact provenance differs from GitHub's independently verified metadata")
     members = safe_zip(archive)
     required = {"task.json", "input/manifest.json", "input/provenance-receipt.json"}
     if not required.issubset(members):
@@ -300,13 +310,17 @@ def verify_result_receipt(receipt: dict[str, Any], task_id: str,
             raise IntakeError("Candidate file exceeds the per-file size limit")
         candidate = json.loads(raw.decode("utf-8"))
         source_text = page_text[f"page-{page:02d}.txt"]
-        if (candidate.get("kind") != "dkb_ollama_semantic_candidates"
-                or candidate.get("source", {}).get("source_code") != manifest["source_code"]
-                or candidate.get("source", {}).get("source_sha256") != manifest["source_sha256"]
-                or candidate.get("source", {}).get("page") != page
+        candidate_source = candidate.get("source") if isinstance(candidate, dict) else None
+        candidate_safety = candidate.get("safety") if isinstance(candidate, dict) else None
+        if (not isinstance(candidate, dict) or not isinstance(candidate_source, dict)
+                or not isinstance(candidate_safety, dict)
+                or candidate.get("kind") != "dkb_ollama_semantic_candidates"
+                or candidate_source.get("source_code") != manifest["source_code"]
+                or candidate_source.get("source_sha256") != manifest["source_sha256"]
+                or candidate_source.get("page") != page
                 or candidate.get("input_text_sha256") != sha256(source_text)
-                or candidate.get("safety", {}).get("candidate_only") is not True
-                or candidate.get("safety", {}).get("master_data_mutated") is not False):
+                or candidate_safety.get("candidate_only") is not True
+                or candidate_safety.get("master_data_mutated") is not False):
             raise IntakeError("Candidate file does not match trusted source page or review-only contract")
         parsed.append((page, candidate))
         expected_names.add(f"candidates/{name}")
@@ -357,11 +371,15 @@ def inspect_pr(pr: dict[str, Any], token: str, root: Path, output: Path) -> dict
         raise IntakeError("Result PR must contain exactly one commit")
     commit = commits[0].get("commit", {})
     parents = commit.get("parents", [])
-    if len(parents) != 1 or parents[0].get("sha") != base_sha:
-        raise IntakeError("Result PR commit must be a single child of its declared base SHA")
-    compare = api_json(f"/repos/{REPO}/compare/{base_sha}...main", token)
+    if len(parents) != 1 or not SHA_RE.fullmatch(str(parents[0].get("sha", ""))):
+        raise IntakeError("Result PR commit must have exactly one valid parent")
+    main_ref = api_json(f"/repos/{REPO}/git/ref/heads/main", token)
+    current_main_sha = main_ref.get("object", {}).get("sha")
+    if base_sha != current_main_sha:
+        raise IntakeError("Result PR base changed during intake; retry against the current main snapshot")
+    compare = api_json(f"/repos/{REPO}/compare/{parents[0]['sha']}...{current_main_sha}", token)
     if compare.get("status") not in {"ahead", "identical"}:
-        raise IntakeError("Result PR base is not an ancestor of current main")
+        raise IntakeError("Result PR commit parent is not an ancestor of current main")
     files_response = api_json(f"/repos/{REPO}/pulls/{number}/files?per_page=100", token)
     if not isinstance(files_response, list):
         raise IntakeError("GitHub returned an invalid result PR file list")
