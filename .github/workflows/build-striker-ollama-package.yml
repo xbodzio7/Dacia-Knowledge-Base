@@ -87,6 +87,7 @@ jobs:
           input_dir = package / "input"
           page_output = input_dir / "page-text"
           page_output.mkdir(parents=True)
+          shutil.copy2(receipt_path, input_dir / "provenance-receipt.json")
           for item in pages:
               name = item["file"]
               if pathlib.PurePath(name).name != name or name in {".", ".."}:
