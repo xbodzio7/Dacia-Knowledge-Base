@@ -2965,3 +2965,11 @@ A review of the successfully built 18-file worker package confirmed that the Str
 - Recreated the recovery change on the current main head, preserving the latest main data/reporting/workflow changes. Only the local worker implementation, its tests, the canonical worker runtime note and this continuity checkpoint are carried forward.
 - The new `--requeue-task <task_id>` command accepts only an existing `failed_permanent` state, preserves the exhausted attempt diagnostics in `recovery_history`, resets the bounded attempt counter and leaves all candidate outputs untouched. It does not import candidates or write master data.
 - After required checks pass and the new PR merges, rebuild the Striker worker package. Replace code while preserving `agent-state`, `candidates`, `agent-inbox`, `agent-logs` and verified input files; requeue the task once and restart the existing scheduled task. Reuse completed page outputs; do not re-extract or render the PDF.
+
+
+## 2026-12-23 — Striker local Ollama candidate generation completed
+
+- Owner confirmed that task `striker-my26-20261102` reached `completed` after two attempts and reported `candidate_count=130`; a subsequent invocation returned `already_completed`.
+- This confirms successful local candidate generation after the bounded recovery and duplicate-candidate isolation changes. It does not imply canonical triage, import-spec creation, importer execution or master-data mutation.
+- Preserve the local task state and all candidate outputs. Do not requeue or rerun the completed task.
+- Next: inventory the page-level candidate JSON files and run the existing `tools/dkb_ollama_candidate_canonical_triage.py` with the canonical manifest, retained page text, master data and verified provenance receipt. The triage remains review-only and must independently verify artifact/page-text provenance. Then implement trusted AE task publication and provenance-bound result handoff. No PDF re-extraction or rendering.
