@@ -22,7 +22,7 @@ from dkb_ollama_candidate_canonical_triage import (
     read_json,
 )
 
-PAGE_RE = re.compile(r"^page-(\\d{2})\\.candidates\\.json$")
+PAGE_RE = re.compile(r"^page-(\d{2})\.candidates\.json$")
 
 
 def sha256_bytes(value: bytes) -> str:
@@ -48,7 +48,7 @@ def summarize_reports(reports: list[dict[str, Any]]) -> dict[str, Any]:
 
 def write_json(path: Path, payload: dict[str, Any]) -> None:
     temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary.replace(path)
 
 
@@ -104,7 +104,7 @@ def main() -> int:
             raise CandidateTriageError("receipt page count does not match manifest")
         page_texts: dict[int, str] = {}
         for entry in receipt_pages:
-            number_match = re.fullmatch(r"page-(\\d{2})\\.txt", entry.get("file", ""))
+            number_match = re.fullmatch(r"page-(\d{2})\.txt", entry.get("file", ""))
             if not number_match:
                 raise CandidateTriageError("unsafe page filename in provenance receipt")
             number = int(number_match.group(1))
