@@ -1,0 +1,155 @@
+{
+  "input_candidate_sha256": "b45a938ad58c4a9baad3cf5d4bb8c6cbb972c6af450a28112a47b0f998106a27",
+  "report": {
+    "schema_version": 1,
+    "kind": "dkb_ollama_candidate_canonical_triage",
+    "source": {
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "source_sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35",
+      "source_path": "PDF/Cenniki/striker-price.pdf",
+      "document_date": "2026-11-02",
+      "market": "PL",
+      "physical_page": 2,
+      "input_text_sha256": "265422220d0fd40704e5744adc3ba496ecba96ec6e989f8986740aaa18f4a394"
+    },
+    "input_bundle": {
+      "origin_artifact_id": 14963738199,
+      "artifact_sha256": "058dd3f3708ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c",
+      "artifact_provenance": "github_api_archive_digest_and_page_text_verified",
+      "provenance_receipt_sha256": "da4a63f7c6a7d309bb78fc828825df508c3132d401bc065e9434a473d639cdc6",
+      "verified_origin_workflow_run_id": 45487054378,
+      "verified_page_text_sha256": "265422220d0fd40704e5744adc3ba496ecba96ec6e989f8986740aaa18f4a394",
+      "extraction_reused": true,
+      "pdf_reextracted": false
+    },
+    "summary": {
+      "candidate_count": 4,
+      "status_counts": {
+        "needs_attribute_review": 4
+      },
+      "importable_count": 0
+    },
+    "decisions": [
+      {
+        "candidate_id": "ollama_3eeca45d4e483343ac64ce33",
+        "field_label": "display size",
+        "value": "7-calowy",
+        "candidate_kind": "technical_specification",
+        "source_quote": "LIGHT VISIO\nNaprzeciwko kierowcy znajduje się 7-calowy ekran\nLightVisio, który wydaje się unosić nad deską\nrozdzielczą. Wyświetla on informacje na temat\njazdy\nz optymalną klarownością bez nadwyrężania\nwzroku. Rozwiązanie to podkreśla trójwymiarowy\ncharakter tej strefy oraz tworzy wrażenie płynnej,\npozbawionej wizualnych granic przestrzeni.\n\n\nKOMFORT\nPrzednie i tylne fotele mają ergonomiczny kształt\ngwarantujący komfort w czasie jazdy. Częściowo\nelektryczna regulacja przedniego fotela ułatwia\nustawienie odpowiedniej pozycji. Tapicerka z\ntkaniny MicroCloud i tkaniny pokrytej powłoką z\ntworzywa sztucznego, ozdobiona dekoracyjnymi\nprzeszyciami, tworzą eleganckie i przytulne\nwnętrze.\n\nFUNKCJONALNOŚĆ\nBagażnik, zaprojektowany z myślą o ułatwieniu\ncodziennego życia, ma pojemność do 600 litrów, a\npomysłowe      rozwiązania    zwiększają     jego\nwszechstronność. Klapa otwierana elektrycznie\nbez użycia rąk ułatwia dostęp do bagażnika, a\nniski próg sprawia, że załadunek i rozładunek to\nbułka z masłem. Sprytna i wszechstronna,\npodwójna podłoga bagażnika może zostać\nprzekształcona      w     pionowe      przegrody,\numożliwiające podział przestrzeni ładunkowej.\n\n\nPRZESTRZEŃ\nNieotwierany panoramiczny szklany dach o\nwymiarach 1,2 m × 0,8 m (0,94 m2) otwiera\nwnętrze Dacii Striker na nowe horyzonty.\nWpuszcza do wnętrza naturalne światło i tworzy\nwrażenie przestronności, a przy tym zapewnia\noptymalny      komfort      termiczny     dzięki\nzastosowaniu filtra blokującego do 99% promieni\nUV. Latem skutecznie chroni przed upałem, a zimą\nzatrzymuje ciepło wewnątrz.\n\n\nPRAKTYCZNE ROZWIĄZANIA\nDacia    Striker   to  mnóstwo     praktycznych\nrozwiązań. Uchwyty na kubki z możliwością\nzmiany położenia, kompatybilne z systemem\nYouClip®, można dostosować do indywidualnych\npotrzeb. Wbudowany przepust kabla i gniazda\nUSBC na desce rozdzielczej ułatwiają podłączanie\nurządzeń,     a   estetycznie   wkomponowana\nskrobaczka do lodu jest łatwo dostępna po\nstronie kierowcy.\n\f",
+        "source_code": "src_pl_striker_price_my26_20261102",
+        "source_sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35",
+        "physical_page": 2,
+        "mapping_policy": "exact_attribute_code_or_name_only",
+        "master_data_mutated": false,
+        "import_spec_created": false,
+        "status": "needs_attribute_review",
+        "attribute_candidates": [],
+        "configuration_candidates": [
+          "striker_essential_mildhybridg140_4x2_manual",
+          "striker_expression_hybrid150_4x4_automatic",
+          "striker_expression_hybrid155_4x2_automatic",
+          "striker_expression_mildhybridg140_4x2_automatic",
+          "striker_expression_mildhybridg140_4x2_manual",
+          "striker_extreme_hybrid150_4x4_automatic",
+          "striker_extreme_hybrid155_4x2_automatic",
+          "striker_extreme_mildhybridg140_4x2_automatic",
+          "striker_journey_hybrid150_4x4_automatic",
+          "striker_journey_hybrid155_4x2_automatic",
+          "striker_journey_mildhybridg140_4x2_automatic"
+        ]
+      },
+      {
+        "candidate_id": "ollama_651fa2fbce5be33eda579c5d",
+        "field_label": "trunk capacity",
+        "value": "do 600 litrów",
+        "candidate_kind": "technical_specification",
+        "source_quote": "LIGHT VISIO\nNaprzeciwko kierowcy znajduje się 7-calowy ekran\nLightVisio, który wydaje się unosić nad deską\nrozdzielczą. Wyświetla on informacje na temat\njazdy\nz optymalną klarownością bez nadwyrężania\nwzroku. Rozwiązanie to podkreśla trójwymiarowy\ncharakter tej strefy oraz tworzy wrażenie płynnej,\npozbawionej wizualnych granic przestrzeni.\n\n\nKOMFORT\nPrzednie i tylne fotele mają ergonomiczny kształt\ngwarantujący komfort w czasie jazdy. Częściowo\nelektryczna regulacja przedniego fotela ułatwia\nustawienie odpowiedniej pozycji. Tapicerka z\ntkaniny MicroCloud i tkaniny pokrytej powłoką z\ntworzywa sztucznego, ozdobiona dekoracyjnymi\nprzeszyciami, tworzą eleganckie i przytulne\nwnętrze.\n\nFUNKCJONALNOŚĆ\nBagażnik, zaprojektowany z myślą o ułatwieniu\ncodziennego życia, ma pojemność do 600 litrów, a\npomysłowe      rozwiązania    zwiększają     jego\nwszechstronność. Klapa otwierana elektrycznie\nbez użycia rąk ułatwia dostęp do bagażnika, a\nniski próg sprawia, że załadunek i rozładunek to\nbułka z masłem. Sprytna i wszechstronna,\npodwójna podłoga bagażnika może zostać\nprzekształcona      w     pionowe      przegrody,\numożliwiające podział przestrzeni ładunkowej.\n\n\nPRZESTRZEŃ\nNieotwierany panoramiczny szklany dach o\nwymiarach 1,2 m × 0,8 m (0,94 m2) otwiera\nwnętrze Dacii Striker na nowe horyzonty.\nWpuszcza do wnętrza naturalne światło i tworzy\nwrażenie przestronności, a przy tym zapewnia\noptymalny      komfort      termiczny     dzięki\nzastosowaniu filtra blokującego do 99% promieni\nUV. Latem skutecznie chroni przed upałem, a zimą\nzatrzymuje ciepło wewnątrz.\n\n\nPRAKTYCZNE ROZWIĄZANIA\nDacia    Striker   to  mnóstwo     praktycznych\nrozwiązań. Uchwyty na kubki z możliwością\nzmiany położenia, kompatybilne z systemem\nYouClip®, można dostosować do indywidualnych\npotrzeb. Wbudowany przepust kabla i gniazda\nUSBC na desce rozdzielczej ułatwiają podłączanie\nurządzeń,     a   estetycznie   wkomponowana\nskrobaczka do lodu jest łatwo dostępna po\nstronie kierowcy.\n\f",
+        "source_code": "src_pl_striker_price_my26_20261102",
+        "source_sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35",
+        "physical_page": 2,
+        "mapping_policy": "exact_attribute_code_or_name_only",
+        "master_data_mutated": false,
+        "import_spec_created": false,
+        "status": "needs_attribute_review",
+        "attribute_candidates": [],
+        "configuration_candidates": [
+          "striker_essential_mildhybridg140_4x2_manual",
+          "striker_expression_hybrid150_4x4_automatic",
+          "striker_expression_hybrid155_4x2_automatic",
+          "striker_expression_mildhybridg140_4x2_automatic",
+          "striker_expression_mildhybridg140_4x2_manual",
+          "striker_extreme_hybrid150_4x4_automatic",
+          "striker_extreme_hybrid155_4x2_automatic",
+          "striker_extreme_mildhybridg140_4x2_automatic",
+          "striker_journey_hybrid150_4x4_automatic",
+          "striker_journey_hybrid155_4x2_automatic",
+          "striker_journey_mildhybridg140_4x2_automatic"
+        ]
+      },
+      {
+        "candidate_id": "ollama_73282092879713a68b16cbe0",
+        "field_label": "trunk floor",
+        "value": "podwójna podłoga bagażnika",
+        "candidate_kind": "technical_specification",
+        "source_quote": "ę 7-calowy ekran\nLightVisio, który wydaje się unosić nad deską\nrozdzielczą. Wyświetla on informacje na temat\njazdy\nz optymalną klarownością bez nadwyrężania\nwzroku. Rozwiązanie to podkreśla trójwymiarowy\ncharakter tej strefy oraz tworzy wrażenie płynnej,\npozbawionej wizualnych granic przestrzeni.\n\n\nKOMFORT\nPrzednie i tylne fotele mają ergonomiczny kształt\ngwarantujący komfort w czasie jazdy. Częściowo\nelektryczna regulacja przedniego fotela ułatwia\nustawienie odpowiedniej pozycji. Tapicerka z\ntkaniny MicroCloud i tkaniny pokrytej powłoką z\ntworzywa sztucznego, ozdobiona dekoracyjnymi\nprzeszyciami, tworzą eleganckie i przytulne\nwnętrze.\n\nFUNKCJONALNOŚĆ\nBagażnik, zaprojektowany z myślą o ułatwieniu\ncodziennego życia, ma pojemność do 600 litrów, a\npomysłowe      rozwiązania    zwiększają     jego\nwszechstronność. Klapa otwierana elektrycznie\nbez użycia rąk ułatwia dostęp do bagażnika, a\nniski próg sprawia, że załadunek i rozładunek to\nbułka z masłem. Sprytna i wszechstronna,\npodwójna podłoga bagażnika może zostać\nprzekształcona      w     pionowe      przegrody,\numożliwiające podział przestrzeni ładunkowej.\n\n\nPRZESTRZEŃ\nNieotwierany panoramiczny szklany dach o\nwymiarach 1,2 m × 0,8 m (0,94 m2) otwiera\nwnętrze Dacii Striker na nowe horyzonty.\nWpuszcza do wnętrza naturalne światło i tworzy\nwrażenie przestronności, a przy tym zapewnia\noptymalny      komfort      termiczny     dzięki\nzastosowaniu filtra blokującego do 99% promieni\nUV. Latem skutecznie chroni przed upałem, a zimą\nzatrzymuje ciepło wewnątrz.\n\n\nPRAKTYCZNE ROZWIĄZANIA\nDacia    Striker   to  mnóstwo     praktycznych\nrozwiązań. Uchwyty na kubki z możliwością\nzmiany położenia, kompatybilne z systemem\nYouClip®, można dostosować do indywidualnych\npotrzeb. Wbudowany przepust kabla i gniazda\nUSBC na desce rozdzielczej ułatwiają podłączanie\nurządzeń,     a   estetycznie   wkomponowana\nskrobaczka do lodu jest łatwo dostępna po\nstronie kierowcy.\n\f",
+        "source_code": "src_pl_striker_price_my26_20261102",
+        "source_sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35",
+        "physical_page": 2,
+        "mapping_policy": "exact_attribute_code_or_name_only",
+        "master_data_mutated": false,
+        "import_spec_created": false,
+        "status": "needs_attribute_review",
+        "attribute_candidates": [],
+        "configuration_candidates": [
+          "striker_essential_mildhybridg140_4x2_manual",
+          "striker_expression_hybrid150_4x4_automatic",
+          "striker_expression_hybrid155_4x2_automatic",
+          "striker_expression_mildhybridg140_4x2_automatic",
+          "striker_expression_mildhybridg140_4x2_manual",
+          "striker_extreme_hybrid150_4x4_automatic",
+          "striker_extreme_hybrid155_4x2_automatic",
+          "striker_extreme_mildhybridg140_4x2_automatic",
+          "striker_journey_hybrid150_4x4_automatic",
+          "striker_journey_hybrid155_4x2_automatic",
+          "striker_journey_mildhybridg140_4x2_automatic"
+        ]
+      },
+      {
+        "candidate_id": "ollama_62c9dcad0c962c43c8d39e75",
+        "field_label": "sunroof dimensions",
+        "value": "1,2 m × 0,8 m (0,94 m2)",
+        "candidate_kind": "technical_specification",
+        "source_quote": "arowy\ncharakter tej strefy oraz tworzy wrażenie płynnej,\npozbawionej wizualnych granic przestrzeni.\n\n\nKOMFORT\nPrzednie i tylne fotele mają ergonomiczny kształt\ngwarantujący komfort w czasie jazdy. Częściowo\nelektryczna regulacja przedniego fotela ułatwia\nustawienie odpowiedniej pozycji. Tapicerka z\ntkaniny MicroCloud i tkaniny pokrytej powłoką z\ntworzywa sztucznego, ozdobiona dekoracyjnymi\nprzeszyciami, tworzą eleganckie i przytulne\nwnętrze.\n\nFUNKCJONALNOŚĆ\nBagażnik, zaprojektowany z myślą o ułatwieniu\ncodziennego życia, ma pojemność do 600 litrów, a\npomysłowe      rozwiązania    zwiększają     jego\nwszechstronność. Klapa otwierana elektrycznie\nbez użycia rąk ułatwia dostęp do bagażnika, a\nniski próg sprawia, że załadunek i rozładunek to\nbułka z masłem. Sprytna i wszechstronna,\npodwójna podłoga bagażnika może zostać\nprzekształcona      w     pionowe      przegrody,\numożliwiające podział przestrzeni ładunkowej.\n\n\nPRZESTRZEŃ\nNieotwierany panoramiczny szklany dach o\nwymiarach 1,2 m × 0,8 m (0,94 m2) otwiera\nwnętrze Dacii Striker na nowe horyzonty.\nWpuszcza do wnętrza naturalne światło i tworzy\nwrażenie przestronności, a przy tym zapewnia\noptymalny      komfort      termiczny     dzięki\nzastosowaniu filtra blokującego do 99% promieni\nUV. Latem skutecznie chroni przed upałem, a zimą\nzatrzymuje ciepło wewnątrz.\n\n\nPRAKTYCZNE ROZWIĄZANIA\nDacia    Striker   to  mnóstwo     praktycznych\nrozwiązań. Uchwyty na kubki z możliwością\nzmiany położenia, kompatybilne z systemem\nYouClip®, można dostosować do indywidualnych\npotrzeb. Wbudowany przepust kabla i gniazda\nUSBC na desce rozdzielczej ułatwiają podłączanie\nurządzeń,     a   estetycznie   wkomponowana\nskrobaczka do lodu jest łatwo dostępna po\nstronie kierowcy.\n\f",
+        "source_code": "src_pl_striker_price_my26_20261102",
+        "source_sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35",
+        "physical_page": 2,
+        "mapping_policy": "exact_attribute_code_or_name_only",
+        "master_data_mutated": false,
+        "import_spec_created": false,
+        "status": "needs_attribute_review",
+        "attribute_candidates": [],
+        "configuration_candidates": [
+          "striker_essential_mildhybridg140_4x2_manual",
+          "striker_expression_hybrid150_4x4_automatic",
+          "striker_expression_hybrid155_4x2_automatic",
+          "striker_expression_mildhybridg140_4x2_automatic",
+          "striker_expression_mildhybridg140_4x2_manual",
+          "striker_extreme_hybrid150_4x4_automatic",
+          "striker_extreme_hybrid155_4x2_automatic",
+          "striker_extreme_mildhybridg140_4x2_automatic",
+          "striker_journey_hybrid150_4x4_automatic",
+          "striker_journey_hybrid155_4x2_automatic",
+          "striker_journey_mildhybridg140_4x2_automatic"
+        ]
+      }
+    ],
+    "safety": {
+      "review_only": true,
+      "human_review_required": true,
+      "artifact_provenance_verified": true,
+      "import_plan_created": false,
+      "import_spec_created": false,
+      "master_data_mutated": false
+    }
+  }
+}
