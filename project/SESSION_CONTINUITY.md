@@ -3073,3 +3073,15 @@ A review of the successfully built 18-file worker package confirmed that the Str
 - Before implementing, inspect the exact result-PR contract emitted by `tools/dkb_ae_github_transport.py` and existing provenance helpers/tests; add negative tests for receipt/task identity, artifact and candidate digests, unexpected files, invalid page inventories, hash/size mismatches, malicious ZIP paths and untrusted PR metadata. Do not execute PR-controlled code with write credentials and do not use `pull_request_target`.
 - Do not requeue or rerun Striker `striker-my26-20261102`, Ollama, PDF extraction, OCR or page rendering. Its 130 candidates are already triaged; zero conflicts, zero importable candidates, zero import specs and zero master writes. Crosswalk them only against retained existing reports/import natural keys if that work is resumed.
 - Do not fabricate an eligible local task while the registry is empty. The next genuine end-to-end worker test must use a newly evidenced source-backed task with a real unresolved fact.
+
+
+---
+
+# Continuation checkpoint — 2026-12-23 21:55 CET
+
+- PR #1247 merged; current main at the start of the next increment was `8c6ce7b90be8faaf879639d0c7cfbff2d02b42e4`.
+- PR #1248 is open: [trusted AE result intake and canonical triage](https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1248). Head currently `5695c7d6b2cda8d7e34aeb7d83da84a07eb3c7cc` plus the current state/docs commits as they are added. It adds a trusted-main read-only intake workflow and canonical triage orchestration. Re-fetch exact current PR head and all six required checks before merge; auto-merge is authorized only when all six pass on that exact head.
+- The intake does not execute or checkout PR code; it reads result PRs through GitHub API, validates one-commit ancestry and exact file allowlist, re-fetches original task/source artifacts, validates GitHub metadata/digests/sizes, ZIP safety, canonical source receipt/registry, full page inventory, hashes and candidate payload bindings, then invokes existing canonical triage from trusted main.
+- Reports are workflow artifacts only. No import specs, master writes, auto-approval or write credentials. Invalid PRs are recorded as rejected. Registry remains empty, so this is not yet a real worker round-trip.
+- Test baseline increased from 2212 to 2217 for five new focused intake tests. Generated documentation and repository-state checks must confirm the baseline refresh.
+- Do not rerun completed Striker, Ollama or PDF extraction/rendering. The next true end-to-end test must be a newly evidenced unresolved source-backed task.
