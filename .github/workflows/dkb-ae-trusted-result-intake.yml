@@ -42,17 +42,17 @@ jobs:
 
       - name: Independently verify result PRs and run canonical review-only triage
         env:
-          GITHUB_TOKEN: \${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python tools/dkb_ae_trusted_result_intake.py \
             --repo-root "$GITHUB_WORKSPACE" \
             --output "$RUNNER_TEMP/dkb-ae-trusted-result-intake"
 
       - name: Retain verified triage reports
-        if: always() && hashFiles('\${{ runner.temp }}/dkb-ae-trusted-result-intake/**') != ''
+        if: always() && hashFiles('${{ runner.temp }}/dkb-ae-trusted-result-intake/**') != ''
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
-          name: dkb-ae-trusted-result-intake-\${{ github.run_id }}
-          path: \${{ runner.temp }}/dkb-ae-trusted-result-intake/
+          name: dkb-ae-trusted-result-intake-${{ github.run_id }}
+          path: ${{ runner.temp }}/dkb-ae-trusted-result-intake/
           if-no-files-found: warn
           retention-days: 90
