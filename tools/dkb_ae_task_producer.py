@@ -28,6 +28,7 @@ except ModuleNotFoundError:
         load_verified_source_text_receipt,
         validate_receipt_source_identity,
         validate_receipt_page_text,
+        validate_receipt_payload,
     )
 
 API_ROOT = "https://api.github.com"
