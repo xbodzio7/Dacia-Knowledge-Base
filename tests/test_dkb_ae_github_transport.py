@@ -96,7 +96,7 @@ class GithubTransportTests(unittest.TestCase):
         with self.assertRaisesRegex(TransportError, "outside"):
             _validate_bundle_file_set({
                 "task.json", "input/manifest.json",
-                "input/page-text/page-01.txt", "unexpected.txt",
+                "input/provenance-receipt.json", "input/page-text/page-01.txt", "unexpected.txt",
             })
 
     def test_archive_rejects_windows_paths_and_symlinks(self) -> None:
@@ -221,13 +221,13 @@ class GithubTransportTests(unittest.TestCase):
             (root / "agent-inbox/unit-test-task.json").write_text("{}", encoding="utf-8")
             (root / "agent-state").mkdir()
             (root / "agent-state/unit-test-task.json").write_text(json.dumps({
-                "task_id": "unit-test-task", "status": "completed"
+                "task_id": "unit-test-task", "status": "completed", "candidate_count": 1
             }), encoding="utf-8")
             (task_root / "candidates/page-01.candidates.json").write_text(json.dumps({
                 "kind": "dkb_ollama_semantic_candidates",
                 "source": {"source_code": "src_test", "source_sha256": "a" * 64, "page": 1},
                 "input_text_sha256": hashlib.sha256(b"retained evidence").hexdigest(),
-                "candidates": [],
+                "candidates": [{"value": "evidence"}],
                 "safety": {"candidate_only": True, "master_data_mutated": True},
             }), encoding="utf-8")
             with self.assertRaisesRegex(TransportError, "review-only/source identity"):
