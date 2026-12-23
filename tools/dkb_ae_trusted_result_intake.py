@@ -266,7 +266,8 @@ def verify_task_archive(task_id: str, result: dict[str, Any], source_receipt: di
 
 def verify_result_receipt(receipt: dict[str, Any], task_id: str,
                           task: dict[str, Any], manifest: dict[str, Any],
-                          files: dict[str, bytes], page_text: dict[str, bytes]) -> list[tuple[int, dict[str, Any]]]:
+                          files: dict[str, bytes], page_text: dict[str, bytes],
+                          source_receipt: dict[str, Any]) -> list[tuple[int, dict[str, Any]]]:
     if (receipt.get("schema_version") != 1
             or receipt.get("kind") != "dkb_ae_local_candidate_transport_receipt"
             or receipt.get("repository") != REPO or receipt.get("task_id") != task_id):
@@ -432,7 +433,7 @@ def inspect_pr(pr: dict[str, Any], token: str, root: Path, output: Path) -> dict
         if not relative.startswith("candidates/"):
             raise IntakeError("Result PR includes a non-candidate payload")
         candidate_bytes[relative] = read_blob(item.get("sha", ""), token)
-    parsed = verify_result_receipt(receipt, task_id, task, manifest, candidate_bytes, task_pages)
+    parsed = verify_result_receipt(receipt, task_id, task, manifest, candidate_bytes, task_pages, source)
     for page, candidate in parsed:
         page_name = f"page-{page:02d}.txt"
         report = build_report(
