@@ -139,10 +139,8 @@ jobs:
           shutil.copy2("Start-DKBLocalOllamaAgent.ps1", package / "Start-DKBLocalOllamaAgent.ps1")
           print("Package assembled; all eight retained page-text files match the verified receipt.")
           PY
-          cp run-striker-ollama.ps1 "${PACKAGE_DIR}/run-striker-ollama.ps1"
-          cp run-striker-triage.ps1 "${PACKAGE_DIR}/run-striker-triage.ps1"
           cat > "${PACKAGE_DIR}/README.txt" <<'EOF'
-          DKB — Striker MY26 / local Ollama candidate extraction
+          DKB — local AE worker and GitHub artifact transport
 
           Requirements: Windows PowerShell 5.1 or newer, Python 3.10+, Ollama running locally,
           and model qwen2.5:7b-instruct already installed.
@@ -155,10 +153,12 @@ jobs:
           .\\agent-inbox every 60 seconds, runs the existing local Ollama batch
           runner, saves retry state, and resumes completed pages. No historical
           task is preloaded or automatically requeued.
-          Progress is recorded in .\\agent-logs\\worker.log. To run once manually instead:
-            powershell -ExecutionPolicy Bypass -File .\\run-striker-ollama.ps1
+          Progress is recorded in .\\agent-logs\\worker.log. No historical task
+          is preloaded. The completed Striker task is intentionally not bundled as
+          a runnable inbox item and must not be re-executed.
 
-          The package reuses retained page text from the verified original artifact.
+          The package retains source text from the verified original artifact for
+          provenance/reuse; it does not automatically queue that historical task.
           It does NOT re-extract or render the PDF, does NOT send text to a remote model,
           and does NOT modify DKB master data. Outputs are review-only candidate JSON files
           in .\\candidates. AE must independently validate and map them before any import.
@@ -173,9 +173,9 @@ jobs:
           source receipt are accepted. Submission creates a result branch/PR; it never writes
           master data or authorizes an importer.
           
-          After the local worker has completed and the seven non-empty-page candidate JSON files
-          exist in .\\candidates, run the canonical, provenance-bound, review-only triage:
-            powershell -ExecutionPolicy Bypass -File .\\run-striker-triage.ps1
+          After a fetched task completes, trusted AE independently validates the
+          returned result PR and runs canonical triage. The transport does not
+          authorize or invoke importers.
 
           The package includes a read-only snapshot of the six canonical master CSV registries plus the source-scoped label alias registry
           and the canonical verified provenance receipt. Triage reports are written to
