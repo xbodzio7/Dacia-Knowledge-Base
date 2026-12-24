@@ -117,16 +117,18 @@
         "Verified that the separate latest-source confirmation-date register already exists at data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json: 16 Duster and 11 Jogger unchanged prices (27 total) are explicitly confirmed against the 2026-11-02 editions, while original effective dates and original source codes remain unchanged. No duplicate price rows were added.",
         "Completed retained-artifact Striker 130-candidate crosswalk without PDF extraction, rendering or Ollama rerun. Page 4: 26 candidate labels map to the existing 682-row equipment availability import; airbag, Rescue Code and passenger-seat-height records are already present; three fragmented upholstery candidates reconcile to the printed Tapicerka row and 11 missing upholstery_variant values are staged in plan-only PR #1253 (rebased onto the current main after the baseline-repair safeguard merged). No master-data writes.",
         "Page 6: the exact Rodzaj napędu row maps to active drive_type enum values for all 11 Striker configurations (8 × 4x2, 3 × 4x4); the exact benzyna + LPG row maps to lpg_petrol for the five mild hybrid-G 140 configurations. Both page-level evidence receipts and manual crosswalks are retained. Hybrid 150/155 benzyna + elektryczny remains deferred because the established exact fuel-type mapping does not cover it.",
-        "PR #1251 manifest staging passed for one page-4 upholstery operation with writes_performed=false. A multi-operation same-table plan was rejected by the canonical importer because each operation validates its first missing ID against the unchanged master; therefore page-6 drive_type and fuel_type imports must be separate sequential packages after each prior protected apply is verified."
+        "PR #1251 manifest staging passed for one page-4 upholstery operation with writes_performed=false. A multi-operation same-table plan was rejected by the canonical importer because each operation validates its first missing ID against the unchanged master; therefore page-6 drive_type and fuel_type imports must be separate sequential packages after each prior protected apply is verified.",
+        "PR #1253 merged as 4ca540312811d49cb61d472f91926c9d168e26ce. It preserves the source-verified Striker page-4 upholstery import plan for 11 values (IDs 9327–9337) and page-6 sequential crosswalk evidence; it performed no master-data writes.",
+        "PR #1246 merged as 74c5854710a40a5e211c434aa39b67710eefa6cc and PR #1248 merged as 95388aa1d83c35bd22e0132f9c7ce09f38271859. Trusted local-task publication and trusted result-PR intake/canonical review-only triage are integrated; the task registry remains intentionally empty and Striker is not requeued.",
+        "Repository cleanup PR #1256 merged as 676dbddf98ece93dde328cabea5adc1e3f7f06eb after all six required checks passed on exact head cb0535956c370b789659dd790b772d862fb5326d. README was shortened, historical notes moved to CHANGELOG, product completion criteria and third-party rights policy added, and Python 3.10 EOL documented without changing branch protection."
       ],
       "outstanding_steps": [
-        "Complete PR #1253 with all six required checks on its exact current head; auto-merge only when the branch is current with main and every required check passes.",
-        "The page-4 upholstery package is plan-only. Obtain explicit approval before exercising the protected apply/write-back gate for its 11 values (IDs 9327–9337); then verify the exact master rows and source provenance.",
+        "The page-4 upholstery package remains plan-only. The owner has already explicitly approved the protected apply for exactly 11 values (IDs 9327–9337); execute the approved manifest through the protected dkb-ae-approved-import workflow, then verify exact master rows and source provenance before any subsequent operation.",
         "Only after the upholstery apply is verified, create and plan a separate page-6 drive_type operation for 11 configurations (next IDs 9338–9348); apply and verify it before planning the next operation.",
         "Only after the drive_type apply is verified, create and plan a separate page-6 fuel_type operation for five mild hybrid-G 140 configurations (next IDs 9349–9353), using the established benzyna + LPG → lpg_petrol mapping.",
         "Keep hybrid 150/155 benzyna + elektryczny fuel mapping, trim colours, passenger-seat lumbar adjustment and AFU deferred until an exact canonical mapping or approved attribute contract exists. Do not repeat PDF extraction, rendering, candidate generation or Ollama."
       ],
-      "next_action": "Finish PR #1253 validation/merge, then obtain explicit approval for the protected page-4 upholstery apply. After verified apply, process the retained page-6 drive_type and LPG/petrol fuel_type crosswalks as separate sequential operations. Preserve the named semantic deferrals and never rerun the completed Striker extraction/triage."
+      "next_action": "Execute the previously owner-approved protected page-4 upholstery apply for exactly 11 Striker MY26 values using the unchanged approved manifest and its SHA-256; verify master rows and provenance. Only then create, plan, apply and verify a separate page-6 drive_type operation for 11 configurations, followed by a separate page-6 fuel_type operation for five mild hybrid-G 140 configurations. Preserve semantic deferrals and never repeat completed PDF extraction, rendering, candidate generation, Ollama or the 75/75 price reconciliation."
     }
   },
   "autonomy": {
@@ -644,7 +646,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Finish PR #1253 validation/merge, then obtain explicit approval for the protected page-4 upholstery apply. After verified apply, process the retained page-6 drive_type and LPG/petrol fuel_type crosswalks as separate sequential operations. Keep all master-data changes behind the protected approval/write-back gate, preserve semantic deferrals, and do not repeat the completed Striker extraction/triage or the 75/75 price reconciliation.",
+  "next_action": "Execute the previously owner-approved protected page-4 upholstery apply for exactly 11 Striker MY26 values using the unchanged approved manifest and its SHA-256; verify master rows and provenance. Only then create, plan, apply and verify a separate page-6 drive_type operation for 11 configurations, followed by a separate page-6 fuel_type operation for five mild hybrid-G 140 configurations. Preserve semantic deferrals and never repeat completed PDF extraction, rendering, candidate generation, Ollama or the 75/75 price reconciliation.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -681,5 +683,27 @@
     },
     "limitation": "The credential-free local worker and credential-bearing artifact consumer/result-PR publisher are merged. PR #1246 adds the trusted main-only task producer and explicit registry, but its exact-head CI and production no-op run are pending. The registry currently has zero eligible tasks; the completed Striker task is not requeued. Independent AE result-PR intake and canonical-triage orchestration remain outstanding. Results remain review-only.",
     "next": "After PR #1246 passes all six exact-head checks and merges, verify the producer's trusted-main no-op run. Then implement independent result-PR provenance intake and canonical triage orchestration. Register and publish only a genuinely eligible source-backed task; do not requeue Striker."
+  },
+  "repository_cleanup": {
+    "status": "merged_required_checks_passed",
+    "pull_request": 1256,
+    "branch": "docs/product-readiness-and-repository-cleanup-20261224",
+    "tested_head_sha": "cb0535956c370b789659dd790b772d862fb5326d",
+    "merge_commit_sha": "676dbddf98ece93dde328cabea5adc1e3f7f06eb",
+    "required_checks": "6/6 passed on exact PR head",
+    "changes": [
+      "README shortened to product overview, quick start, data principles and canonical documentation links",
+      "Historical work log retained in CHANGELOG.md",
+      "Measurable product completion standard and source-priority/reuse rules added",
+      "Third-party source-material rights and public-release gate documented",
+      "Python 3.10 EOL and coordinated runtime migration constraints documented"
+    ],
+    "remaining": [
+      "GitHub Pages deployment for the buyer shortlist",
+      "Root-level script reference inventory and compatibility-preserving relocation",
+      "Single config-driven batch review interface",
+      "Inventory and rights disposition for existing third-party source files"
+    ],
+    "safeguards": "No master data, source PDFs, release assets or branch protection settings were changed."
   }
 }
