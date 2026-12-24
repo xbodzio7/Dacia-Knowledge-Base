@@ -1,3 +1,15 @@
+# Changelog
+
+Notable repository, data and release changes, newest first. The current milestone and outstanding work are maintained in [project/state.json](project/state.json); this file is historical and is not the project status page.
+
+## 2026-12-24 — documentation and product-readiness baseline
+
+- Replaced the oversized project-diary README with a concise product description, three primary use cases, quick-start instructions, data principles and links to canonical documentation.
+- Added explicit product completion criteria, source-priority/reuse rules and a current-price-list update cadence.
+- Added a third-party source-material rights policy clarifying that MIT does not license Dacia/Renault PDFs, photographs, trademarks or other third-party assets.
+- Existing source files and media are not deleted or relicensed by this change; public-release rights inventory remains a follow-up gate.
+
+---
 ## 2026-12-20
 - Added a deterministic AE manifest builder that compiles package-scoped import plans into strict manifests using canonical importer parsers, source SHA-256 and reviewed evidence receipts. It refuses to overwrite an existing manifest and performs validation only; it does not execute imports or mutate master data. Three focused tests added; canonical automated test baseline: 2,159.
 - Integrated the AE manifest builder into the protected read-only staging workflow. Staging now accepts either a reviewed `import-manifest.json` or a package-scoped `import-plan.json`; plan mode builds and validates the manifest in disposable staging, then records the generated manifest hash in provenance before the trusted plan-only executor. No apply or master-data writes are performed.
