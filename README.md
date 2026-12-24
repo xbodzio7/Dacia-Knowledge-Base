@@ -14,7 +14,7 @@
 
 ### Use the latest documented offline release
 
-Requires Python 3.10 or newer for the download/verification utility (Python 3.14 is recommended for new environments):
+The package currently declares Python 3.10 as its compatibility floor, but that runtime reached end of life in October 2026. Use Python 3.14 for new environments; see the [runtime support policy](project/guides/python-runtime-support.md).
 
 ```bash
 python tools/dkb.py data-product-release-download --version 1.20.0 --output-directory ../dkb-data-products-v1.20.0
