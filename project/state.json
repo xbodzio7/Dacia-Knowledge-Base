@@ -17,8 +17,8 @@
   "baseline": {
     "tests": 2217,
     "csv_files": 49,
-    "rows": 24891,
-    "configuration_values": 9291,
+    "rows": 24902,
+    "configuration_values": 9302,
     "configuration_import_specs": 278,
     "configuration_value_ranges": 490,
     "configuration_range_import_specs": 28,
