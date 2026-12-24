@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-23",
+  "updated_on": "2026-12-24",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -102,7 +102,7 @@
       "residual_scope": "Revalidate the six latest cennik source identities and retained page evidence, update Jogger's temporal priority to the 2026-12-08 edition, verify its two changed pages and reuse identical pages 2–8, and complete current-source price/equipment/technical reconciliation from retained records. Keep only source/semantic gaps unresolved; no brochure or configurator work in this package."
     },
     "progress": {
-      "updated_on": "2026-12-20",
+      "updated_on": "2026-12-24",
       "status": "in_progress",
       "completed_steps": [
         "Reused the 2026-12-10 six-family residual assessment and the 2026-12-15 post-report delta review; did not repeat extraction or rendering.",
@@ -114,13 +114,19 @@
         "Ran the read-only six-family cennik preflight and reconciliation tests: all six current source identities and importer contracts passed, all 51 physical pages have retained evidence, and all 75 retained exact catalogue-price facts matched current master; 27 unchanged Duster/Jogger prices retain explicit latest-source confirmation dates.",
         "Reconciled three Striker page-6 facts that the previous review had left out: eight standing_km observations, eleven source-stated minimum running-order mass observations under a distinct attribute, and eleven maximum folded-seat cargo-volume observations under a distinct attribute. No value was inferred for Hybrid 155 standing-kilometre (source states NC).",
         "Synchronized the aggregate six-family page inventory with retained Bigster pages 2/3/7/8 evidence and Striker pages 2/8 review evidence; all 51 current-cennik pages now have recorded dispositions. No PDF extraction/rendering and no master-data writes.",
-        "Verified that the separate latest-source confirmation-date register already exists at data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json: 16 Duster and 11 Jogger unchanged prices (27 total) are explicitly confirmed against the 2026-11-02 editions, while original effective dates and original source codes remain unchanged. No duplicate price rows were added."
+        "Verified that the separate latest-source confirmation-date register already exists at data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json: 16 Duster and 11 Jogger unchanged prices (27 total) are explicitly confirmed against the 2026-11-02 editions, while original effective dates and original source codes remain unchanged. No duplicate price rows were added.",
+        "Completed retained-artifact Striker 130-candidate crosswalk without PDF extraction, rendering or Ollama rerun. Page 4: 26 candidate labels map to the existing 682-row equipment availability import; airbag, Rescue Code and passenger-seat-height records are already present; three fragmented upholstery candidates reconcile to the printed Tapicerka row and 11 missing upholstery_variant values are staged in plan-only PR #1253 (rebased onto the current main after the baseline-repair safeguard merged). No master-data writes.",
+        "Page 6: the exact Rodzaj napędu row maps to active drive_type enum values for all 11 Striker configurations (8 × 4x2, 3 × 4x4); the exact benzyna + LPG row maps to lpg_petrol for the five mild hybrid-G 140 configurations. Both page-level evidence receipts and manual crosswalks are retained. Hybrid 150/155 benzyna + elektryczny remains deferred because the established exact fuel-type mapping does not cover it.",
+        "PR #1251 manifest staging passed for one page-4 upholstery operation with writes_performed=false. A multi-operation same-table plan was rejected by the canonical importer because each operation validates its first missing ID against the unchanged master; therefore page-6 drive_type and fuel_type imports must be separate sequential packages after each prior protected apply is verified."
       ],
       "outstanding_steps": [
-        "Complete exact-cell checks only where retained evidence identifies a potential missing canonical value; preserve semantic deferrals without inference. Current cennik price reconciliation is already 75/75 exact matches, so do not create duplicate price imports.",
-        "Prove protected AE apply/write-back only when a genuinely new, unambiguous current-cennik fact exists. The completed cennik reviews currently identify no safe new fact for an immediate import; if this remains true, continue AE capability engineering and record the precise missing semantic-extraction runtime instead of fabricating an import."
+        "Complete PR #1253 with all six required checks on its exact current head; auto-merge only when the branch is current with main and every required check passes.",
+        "The page-4 upholstery package is plan-only. Obtain explicit approval before exercising the protected apply/write-back gate for its 11 values (IDs 9327–9337); then verify the exact master rows and source provenance.",
+        "Only after the upholstery apply is verified, create and plan a separate page-6 drive_type operation for 11 configurations (next IDs 9338–9348); apply and verify it before planning the next operation.",
+        "Only after the drive_type apply is verified, create and plan a separate page-6 fuel_type operation for five mild hybrid-G 140 configurations (next IDs 9349–9353), using the established benzyna + LPG → lpg_petrol mapping.",
+        "Keep hybrid 150/155 benzyna + elektryczny fuel mapping, trim colours, passenger-seat lumbar adjustment and AFU deferred until an exact canonical mapping or approved attribute contract exists. Do not repeat PDF extraction, rendering, candidate generation or Ollama."
       ],
-      "next_action": "Keep current-cennik data immutable where all exact facts already match; advance AE by validating the complete protected write-back path with a real, newly evidenced cennik fact only if one is found. Otherwise close the current cennik audit with named semantic deferrals and prioritize the missing semantic extraction capability."
+      "next_action": "Finish PR #1253 validation/merge, then obtain explicit approval for the protected page-4 upholstery apply. After verified apply, process the retained page-6 drive_type and LPG/petrol fuel_type crosswalks as separate sequential operations. Preserve the named semantic deferrals and never rerun the completed Striker extraction/triage."
     }
   },
   "autonomy": {
@@ -638,7 +644,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Prioritize the trusted main-only AE local-task producer and independent result intake/canonical triage, using a fixed allowlist and publishing only a real eligible source-backed task. The Striker local task and 130-candidate canonical triage are complete and must not be repeated; current six-family cennik reconciliation has 75/75 exact price facts already matching and no safe new fact for immediate import. Build the Striker candidate-to-existing-import crosswalk only from retained candidate/report artifacts; do not reparse pages 4–6 or regenerate candidates. Keep all results review-only until existing provenance, semantic review, explicit approval and protected write-back gates pass.",
+  "next_action": "Finish PR #1253 validation/merge, then obtain explicit approval for the protected page-4 upholstery apply. After verified apply, process the retained page-6 drive_type and LPG/petrol fuel_type crosswalks as separate sequential operations. Keep all master-data changes behind the protected approval/write-back gate, preserve semantic deferrals, and do not repeat the completed Striker extraction/triage or the 75/75 price reconciliation.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
