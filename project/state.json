@@ -129,7 +129,7 @@
         "Only after drive_type write-back is separately approved, applied and verified, prepare the separate plan-only page-6 fuel_type package for five mild hybrid-G 140 configurations using the exact benzyna + LPG → lpg_petrol mapping (expected IDs 9349–9353). Do not infer mappings for Hybrid 150/155.",
         "Keep hybrid 150/155 benzyna + elektryczny fuel mapping, trim colours, passenger-seat lumbar adjustment and AFU deferred until an exact canonical mapping or approved attribute contract exists. Do not repeat PDF extraction, rendering, candidate generation, Ollama or the 75/75 price reconciliation."
       ],
-      "next_action": "Await explicit owner approval for the exact Striker MY26 page-6 drive_type protected-writeback manifest SHA-256 f182025d1b3ecd10fb3de59b1f50fd7111837cf63021fc7a82b14e84b7bfac30. After approval, execute the protected write-back and verify all 11 rows and provenance; only then proceed to the separate five-row fuel_type package. No write-back has been performed."
+      "next_action": "Owner approval received for the exact 11-row Striker MY26 drive_type manifest. Merge the exact manifest to main, then dispatch the main-trusted DKB AE Approved Import workflow with the recorded approval. Verify apply receipt and protected write-back PR; do not begin fuel_type until all 11 rows are on main and verified."
     }
   },
   "autonomy": {
@@ -647,7 +647,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Await explicit owner approval for the exact Striker MY26 page-6 drive_type protected-writeback manifest SHA-256 f182025d1b3ecd10fb3de59b1f50fd7111837cf63021fc7a82b14e84b7bfac30. After approval, execute the protected write-back and verify all 11 rows and provenance; only then proceed to the separate five-row fuel_type package. No write-back has been performed.",
+  "next_action": "Owner approval received for the exact 11-row Striker MY26 drive_type manifest. Merge the exact manifest to main, then dispatch the main-trusted DKB AE Approved Import workflow with the recorded approval. Verify apply receipt and protected write-back PR; do not begin fuel_type until all 11 rows are on main and verified.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -745,7 +745,14 @@
     "writes_performed": false,
     "master_rows_before_after": 24902,
     "configuration_values_before_after": 9302,
-    "approval_required": true,
-    "next_action": "Await explicit owner approval for the exact manifest SHA-256 before protected apply."
+    "approval_required": false,
+    "next_action": "Manifest content has been committed to the package branch and must merge to main unchanged. Then dispatch DKB AE Approved Import from main with the exact manifest path, package ID, expected SHA-256 and approval string; verify successful apply receipt before protected publisher dispatches.",
+    "owner_approval": {
+      "status": "received",
+      "approved_at": "2026-12-25",
+      "exact_approval": "APPLY:striker_my26_page6_drive_type_20261225_001:f182025d1b3ecd10fb3de59b1f50fd7111837cf63021fc7a82b14e84b7bfac30",
+      "manifest_sha256": "f182025d1b3ecd10fb3de59b1f50fd7111837cf63021fc7a82b14e84b7bfac30",
+      "scope": "Exactly 11 drive_type values for Striker MY26; no other attributes or data."
+    }
   }
 }
