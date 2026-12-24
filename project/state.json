@@ -120,15 +120,15 @@
         "PR #1251 manifest staging passed for one page-4 upholstery operation with writes_performed=false. A multi-operation same-table plan was rejected by the canonical importer because each operation validates its first missing ID against the unchanged master; therefore page-6 drive_type and fuel_type imports must be separate sequential packages after each prior protected apply is verified.",
         "PR #1253 merged as 4ca540312811d49cb61d472f91926c9d168e26ce. It preserves the source-verified Striker page-4 upholstery import plan for 11 values (IDs 9327–9337) and page-6 sequential crosswalk evidence; it performed no master-data writes.",
         "PR #1246 merged as 74c5854710a40a5e211c434aa39b67710eefa6cc and PR #1248 merged as 95388aa1d83c35bd22e0132f9c7ce09f38271859. Trusted local-task publication and trusted result-PR intake/canonical review-only triage are integrated; the task registry remains intentionally empty and Striker is not requeued.",
-        "Repository cleanup PR #1256 merged as 676dbddf98ece93dde328cabea5adc1e3f7f06eb after all six required checks passed on exact head cb0535956c370b789659dd790b772d862fb5326d. README was shortened, historical notes moved to CHANGELOG, product completion criteria and third-party rights policy added, and Python 3.10 EOL documented without changing branch protection."
+        "Repository cleanup PR #1256 merged as 676dbddf98ece93dde328cabea5adc1e3f7f06eb after all six required checks passed on exact head cb0535956c370b789659dd790b772d862fb5326d. README was shortened, historical notes moved to CHANGELOG, product completion criteria and third-party rights policy added, and Python 3.10 EOL documented without changing branch protection.",
+        "PR #1258 merged as 2c802ec81cc9d34a096d56616b15afccd3103f64 after the Quality run 51681647054 completed successfully on exact head b5fb584491d79b7aefd663a58f214fe10eaff191. The protected Striker MY26 page-4 upholstery write-back is now on main: exactly 11 approved upholstery_variant rows (IDs 9327–9337), with baseline 24,902 total rows and 9,302 configuration values. No additional page-6 values were applied."
       ],
       "outstanding_steps": [
-        "The page-4 upholstery package remains plan-only. The owner has already explicitly approved the protected apply for exactly 11 values (IDs 9327–9337); execute the approved manifest through the protected dkb-ae-approved-import workflow, then verify exact master rows and source provenance before any subsequent operation.",
-        "Only after the upholstery apply is verified, create and plan a separate page-6 drive_type operation for 11 configurations (next IDs 9338–9348); apply and verify it before planning the next operation.",
-        "Only after the drive_type apply is verified, create and plan a separate page-6 fuel_type operation for five mild hybrid-G 140 configurations (next IDs 9349–9353), using the established benzyna + LPG → lpg_petrol mapping.",
-        "Keep hybrid 150/155 benzyna + elektryczny fuel mapping, trim colours, passenger-seat lumbar adjustment and AFU deferred until an exact canonical mapping or approved attribute contract exists. Do not repeat PDF extraction, rendering, candidate generation or Ollama."
+        "Create and validate a separate plan-only page-6 drive_type package for 11 Striker MY26 configurations (8 × 4x2, 3 × 4x4; expected next IDs 9338–9348). Do not execute protected master-data write-back until the owner explicitly approves the exact manifest and SHA-256.",
+        "After drive_type has been separately approved, applied and verified, create a separate plan-only page-6 fuel_type package for five mild hybrid-G 140 configurations using the exact benzyna + LPG → lpg_petrol mapping (expected next IDs 9349–9353). Do not infer mappings for Hybrid 150/155.",
+        "Keep hybrid 150/155 benzyna + elektryczny fuel mapping, trim colours, passenger-seat lumbar adjustment and AFU deferred until an exact canonical mapping or approved attribute contract exists. Do not repeat PDF extraction, rendering, candidate generation, Ollama or the 75/75 price reconciliation."
       ],
-      "next_action": "Execute the previously owner-approved protected page-4 upholstery apply for exactly 11 Striker MY26 values using the unchanged approved manifest and its SHA-256; verify master rows and provenance. Only then create, plan, apply and verify a separate page-6 drive_type operation for 11 configurations, followed by a separate page-6 fuel_type operation for five mild hybrid-G 140 configurations. Preserve semantic deferrals and never repeat completed PDF extraction, rendering, candidate generation, Ollama or the 75/75 price reconciliation."
+      "next_action": "Prepare and validate the separate plan-only Striker MY26 page-6 drive_type package for 11 configurations using retained page-6 evidence. Stop before protected apply and obtain explicit owner approval for the exact manifest SHA-256. After that write-back is approved and verified, proceed sequentially to the five mild hybrid-G 140 fuel_type values. Preserve semantic deferrals and do not repeat completed source extraction or analysis."
     }
   },
   "autonomy": {
@@ -646,7 +646,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Execute the previously owner-approved protected page-4 upholstery apply for exactly 11 Striker MY26 values using the unchanged approved manifest and its SHA-256; verify master rows and provenance. Only then create, plan, apply and verify a separate page-6 drive_type operation for 11 configurations, followed by a separate page-6 fuel_type operation for five mild hybrid-G 140 configurations. Preserve semantic deferrals and never repeat completed PDF extraction, rendering, candidate generation, Ollama or the 75/75 price reconciliation.",
+  "next_action": "Prepare and validate the separate plan-only Striker MY26 page-6 drive_type package for 11 configurations using retained page-6 evidence. Stop before protected apply and obtain explicit owner approval for the exact manifest SHA-256. After that write-back is approved and verified, proceed sequentially to the five mild hybrid-G 140 fuel_type values. Preserve semantic deferrals and do not repeat completed source extraction or analysis.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -705,5 +705,20 @@
       "Inventory and rights disposition for existing third-party source files"
     ],
     "safeguards": "No master data, source PDFs, release assets or branch protection settings were changed."
+  },
+  "striker_page4_upholstery_writeback": {
+    "status": "merged_to_main",
+    "package_id": "striker_my26_page4_upholstery_variant_20261224_001",
+    "pull_request": 1258,
+    "apply_workflow_run": 51679638759,
+    "protected_writeback_workflow_run": 51679706318,
+    "quality_workflow_run": 51681647054,
+    "tested_head_sha": "b5fb584491d79b7aefd663a58f214fe10eaff191",
+    "merge_commit_sha": "2c802ec81cc9d34a096d56616b15afccd3103f64",
+    "approved_values": 11,
+    "id_range": "9327–9337",
+    "master_data_mutation": "exactly 11 approved upholstery_variant rows",
+    "required_checks": "all six required checks passed on exact PR head",
+    "follow_up": "page-6 drive_type and fuel_type remain separate plan-only packages; each protected apply requires explicit approval"
   }
 }
