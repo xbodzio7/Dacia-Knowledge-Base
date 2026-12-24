@@ -76,10 +76,10 @@ The MIT License applies to the project's original software and documentation onl
 DKB is an actively maintained data project, not a certified vehicle specification or a live dealer-price service. Completion is measured against the explicit product criteria in [PRODUCT_COMPLETION_STANDARD.md](project/PRODUCT_COMPLETION_STANDARD.md), not by the number of tools or commits. The canonical, changing project state is maintained in [project/state.json](project/state.json).
 
 <!-- dkb:documentation-baseline:readme:start -->
-Zweryfikowany model obejmuje 2217 testów, 49 pliki CSV, 24891 rekordów
-danych, 51 relacje między tabelami, 9291 wartości konfiguracji, 278 skalarnych specyfikacji importu, 490 zakresów konfiguracji i 28
+Zweryfikowany model obejmuje 2217 testów, 49 pliki CSV, 24902 rekordów
+danych, 51 relacje między tabelami, 9302 wartości konfiguracji, 278 skalarnych specyfikacji importu, 490 zakresów konfiguracji i 28
 specyfikacji zakresów oraz 11387 rekordów dostępności wyposażenia.
 Katalog zawiera 422 kanonicznych atrybutów i 30 kategorii atrybutów. Baza
-SQLite obejmuje 49 tabele i 24891 rekordów, pozostaje zgodna z CSV, a wszystkie
+SQLite obejmuje 49 tabele i 24902 rekordów, pozostaje zgodna z CSV, a wszystkie
 źródłowe pliki CSV są zapisane jako UTF-8.
 <!-- dkb:documentation-baseline:readme:end -->
