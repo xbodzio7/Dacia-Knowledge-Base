@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Build docs/index.html, the buyer page for the current offer, from data/master.
+
+Usage: python tools/offer_page.py
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MODELS = {"sandero_iii": "Sandero", "sandero_stepway_iii": "Sandero Stepway",
+          "duster_iii": "Duster", "jogger": "Jogger", "bigster": "Bigster",
+          "spring": "Spring", "striker": "Striker"}
+# key: (attributes in order of preference, unit)
+FIELDS = {
+    "power": (("hybrid_system_power_total", "engine_power", "electric_motor_power"), "kW"),
+    "consumption": (("fuel_consumption_combined",), "l/100 km"),
+    "energy": (("electric_energy_consumption",), "kWh/100 km"),
+    "boot": (("cargo_volume_vda", "boot_capacity"), "l"),
+    "length": (("overall_length",), "mm"),
+    "mass": (("minimum_kerb_weight", "minimum_mass_running_order_without_options",
+              "kerb_weight"), "kg"),
+    "trailer": (("braked_trailer_weight",), "kg"),
+    "seats": (("number_of_seats",), ""),
+}
+FUELS = {"": "", "petrol": "benzyna", "lpg": "LPG"}
+
+
+def rows(path: str) -> list[dict[str, str]]:
+    with (ROOT / path).open(encoding="utf-8-sig", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def fuel_of(label: str) -> str:
+    if label.startswith("electric"):
+        return "prąd"
+    if "Eco-G" in label or "-G " in label or label.startswith("tribrid"):
+        return "benzyna + LPG"
+    if label.startswith("hybrid 155"):
+        return "hybryda"
+    return "benzyna"
+
+
+def numbers_in(text: str, unit: str) -> list[float]:
+    """Figures in a display text, ignoring units and the KM conversion."""
+    for noise in (unit, "(VDA)"):
+        if noise:
+            text = text.replace(noise, " ")
+    return [float(v.replace(",", ".")) for v in re.findall(r"\d+(?:,\d+)?", text)]
+
+
+def number(text: str) -> str:
+    return text.replace(".", ",")
+
+
+def commercial() -> tuple[dict, dict, dict]:
+    """Return equipment status, priced options/packages and paints per configuration."""
+    status: dict[str, dict[str, tuple[str, str]]] = {}
+    for row in sorted(rows("data/master/configuration_attribute_availability.csv"),
+                      key=lambda r: r["observation_date"]):
+        status.setdefault(row["configuration_code"], {})[row["attribute_code"]] = (
+            row["availability_status"], row["observation_date"])
+    items = {r["code"]: r for r in rows("data/master/commercial_items.csv")}
+    content: dict[str, set[str]] = {}
+    for row in rows("data/master/commercial_item_attributes.csv"):
+        content.setdefault(row["commercial_item_code"], set()).add(row["attribute_code"])
+    history: dict[tuple[str, str], list[dict[str, str]]] = {}
+    for row in rows("data/master/commercial_item_configurations.csv"):
+        key = (row["configuration_code"], row["commercial_item_code"])
+        history.setdefault(key, []).append(row)
+    options: dict[str, list] = {}
+    paints: dict[str, list] = {}
+    for (config, code), found in sorted(history.items()):
+        found.sort(key=lambda r: r["price_date"])
+        if found[-1]["availability_status"] not in ("optional", "standard"):
+            continue
+        priced = [r for r in found if r["amount"]
+                  and r["availability_status"] in ("optional", "standard")]
+        entry = {"name": items[code]["name"],
+                 "price": int(float(priced[-1]["amount"])) if priced else None,
+                 "date": priced[-1]["price_date"] if priced else found[-1]["price_date"],
+                 "attrs": sorted(content.get(code, ()))}
+        if any(word in code for word in ("colour", "paint", "two_tone")):
+            paints.setdefault(config, []).append(entry)
+        elif found[-1]["availability_status"] == "optional":
+            options.setdefault(config, []).append(entry)
+    return status, options, paints
+
+
+def main() -> None:
+    excluded = {r["configuration_code"]
+                for r in rows("data/reporting/current_offer_exclusions.csv")}
+    unpublished = {(r["configuration_code"], r["key"])
+                   for r in rows("data/reporting/key_data_not_published.csv")}
+    versions = {r["code"]: r for r in rows("data/master/versions.csv")}
+    prices: dict[str, dict[str, str]] = {}
+    for row in rows("data/master/configuration_prices.csv"):
+        old = prices.get(row["configuration_code"])
+        if old is None or row["price_date"] > old["price_date"]:
+            prices[row["configuration_code"]] = row
+
+    observed: dict[tuple[str, str], list[tuple[str, str, str]]] = {}
+    for row in rows("data/master/configuration_attribute_values.csv"):
+        key = (row["configuration_code"], row["attribute_code"])
+        observed.setdefault(key, []).append(
+            (row["observation_date"], row["fuel_type_code"], number(row["value"])))
+    for row in rows("data/master/configuration_attribute_value_ranges.csv"):
+        key = (row["configuration_code"], row["attribute_code"])
+        text = f'{number(row["minimum_value"])}–{number(row["maximum_value"])}'
+        observed.setdefault(key, []).append(
+            (row["observation_date"], row["fuel_type_code"], text))
+
+    def describe(code: str, name: str) -> str | None:
+        attributes, unit = FIELDS[name]
+        for attribute in attributes:
+            found = observed.get((code, attribute))
+            if not found:
+                continue
+            newest = {fuel: max(d for d, f, _ in found if f == fuel)
+                      for _, fuel, _ in found}
+            # An unqualified figure and fuel-specific ones describe the same slot:
+            # keep whichever is newer.
+            if "" in newest and len(newest) > 1:
+                specific = max(d for f, d in newest.items() if f)
+                for fuel in list(newest):
+                    if (fuel == "") == (specific >= newest.get("", "")):
+                        del newest[fuel]
+            texts = {}
+            for fuel, latest in sorted(newest.items(), reverse=True):
+                values = sorted({v for d, f, v in found if f == fuel and d == latest})
+                if name == "boot" and len(values) > 1:
+                    return "kilka pomiarów, sprawdź w cenniku"
+                suffix = f" {unit}" if unit else ""
+                if name == "boot" and attribute == "cargo_volume_vda":
+                    suffix += " (VDA)"
+                texts[fuel] = " lub ".join(values) + suffix
+            if len(set(texts.values())) == 1:
+                return next(iter(texts.values()))
+            parts = [f"{FUELS.get(f, f)}: {t}" for f, t in texts.items()]
+            return ", ".join(parts)
+        return None
+
+    status, options, paints = commercial()
+    cars = []
+    for config in rows("data/master/configurations.csv"):
+        code = config["code"]
+        if config["status"] != "active" or code in excluded:
+            continue
+        version = versions[config["version_code"]]
+        price = prices[code]
+        car = {"model": MODELS[version["model_code"]], "version": version["name"],
+               "fuel": fuel_of(config["powertrain_label"]),
+               "drive": config["powertrain_label"],
+               "gearbox": "manualna" if config["transmission_type"] == "manual"
+               else "automatyczna",
+               "price": int(float(price["amount"])), "date": price["price_date"],
+               "n": {}}
+        for name, (_, unit) in FIELDS.items():
+            car[name] = describe(code, name)
+            if car[name] and not car[name].startswith("kilka"):
+                car["n"][name] = numbers_in(car[name], unit)
+            if car[name] is None and (code, "braked_trailer" if name == "trailer"
+                                      else name) in unpublished:
+                car[name] = "producent nie podaje"
+        car["id"] = code
+        car["eq"] = {a: {"standard": "s", "optional": "o", "package": "o",
+                         "not_available": "n"}.get(v, "?")
+                     for a, (v, _) in status.get(code, {}).items()}
+        car["items"] = options.get(code, [])
+        # Named colours without a price are covered by the priced paint entries.
+        own = paints.get(code, [])
+        car["paints"] = [p for p in own if p["price"] is not None] or own
+        cars.append(car)
+    cars.sort(key=lambda c: (c["price"], c["model"], c["version"], c["drive"]))
+
+    data = json.dumps(cars, ensure_ascii=False).replace("<", "\\u003c")
+    template = (ROOT / "tools/offer_page_template.html").read_text(encoding="utf-8")
+    target = ROOT / "docs/index.html"
+    target.parent.mkdir(exist_ok=True)
+    target.write_text(template.replace("__DATA__", data).replace(
+        "__EQUIPMENT__", (ROOT / "tools/offer_page_equipment_pl.json").read_text(
+            encoding="utf-8").replace("<", "\\u003c")), encoding="utf-8",
+                      newline="\n")
+    print(f"{target.relative_to(ROOT)}: {len(cars)} configurations")
+
+
+if __name__ == "__main__":
+    main()
