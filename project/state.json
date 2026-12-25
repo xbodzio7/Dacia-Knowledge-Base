@@ -654,7 +654,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Verify the remaining original audit findings against live main and record a finding-by-finding matrix; do not repeat work already completed by PR #1256 or PR #1271.",
+  "next_action": "Build the tested exact-fact reconciliation layer over retained current-source reports/import specifications and current master natural keys; keep non-machine-comparable evidence and semantic deferrals explicit.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -829,6 +829,7 @@
       "Do not change main branch protection or its six required checks.",
       "Never write master data except through the existing protected importer after explicit approval of the exact package ID and manifest SHA-256."
     ],
-    "immediate_next_action": "Verify the remaining original audit findings against live main and record a finding-by-finding matrix; do not repeat work already completed by PR #1256 or PR #1271."
+    "immediate_next_action": "Build the tested exact-fact reconciliation layer over retained current-source reports/import specifications and current master natural keys; keep non-machine-comparable evidence and semantic deferrals explicit.",
+    "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md"
   }
 }
