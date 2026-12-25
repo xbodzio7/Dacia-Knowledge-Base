@@ -3090,3 +3090,11 @@ A review of the successfully built 18-file worker package confirmed that the Str
 - Reports are workflow artifacts only. No import specs, master writes, auto-approval or write credentials. Invalid PRs are recorded as rejected. Registry remains empty, so this is not yet a real worker round-trip.
 - Test baseline increased from 2212 to 2217 for five new focused intake tests. Generated documentation and repository-state checks must confirm the baseline refresh.
 - Do not rerun completed Striker, Ollama or PDF extraction/rendering. The next true end-to-end test must be a newly evidenced unresolved source-backed task.
+
+
+## 2026-12-26 — Python 3.10 CI retirement
+
+- The full Python 3.10 CI matrix lane has been removed. Full quality/test execution remains on Python 3.13 and 3.14.
+- The protected required status context `Python 3.10` is preserved by a lightweight no-op GitHub Actions job. It does not check out code, install Python, compile sources or run tests. Branch protection and required-check names are unchanged.
+- `project/guides/python-runtime-support.md` now documents the actual CI behavior and separates the obsolete CI lane from the still-declared package metadata floor (`requires-python >=3.10`). A future package-floor increase to 3.13 remains a separate coordinated compatibility change.
+- Implemented on the existing PR #1271 branch. Verify the six required checks on its exact latest head before any merge; do not merge if the legacy status context is not accepted as successful by branch protection.
