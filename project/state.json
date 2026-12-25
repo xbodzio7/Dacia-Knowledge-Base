@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-25",
+  "updated_on": "2026-12-26",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -646,15 +646,15 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; audit remaining named semantic residuals without repeating source extraction.",
     "rationale": "All remaining Bigster current-cennik pages now have page-specific evidence; proceed to current-main six-family residual reconciliation. Page-7 paired dimension semantics remain deferred and non-blocking."
   },
-  "next_package_selection": "Current official Polish MY26 cennik reconciliation for six model families; Jogger 2026-12-08 is the latest current source. No brochure/configurator scope.",
-  "rationale": "Current cennik coverage is the owner's explicit priority. Jogger 2026-12-08 is the newest registered cennik; the 2026-11-02 edition is retained only for unchanged page evidence and historical comparison. Remaining cennik gaps are semantic/source-bound and must not be filled by inference.",
+  "next_package_selection": "Accepted DKB product-closure plan: verify original review findings, then complete exact-fact reconciliation and ranked six-model data gaps using retained evidence.",
+  "rationale": "The Project Owner accepted the durable product-closure plan on 2026-12-26. DKB is now in controlled product-completion mode: verify old audit findings, reconcile retained exact facts, rank and fill genuine data gaps, complete only necessary AE automation, then publish the browser shortlist and final release.",
   "package_replanning": {
     "from_package_id": "jogger_brochure_20251217_source_wide_residual_inventory_20261218_001",
     "to_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Obtain owner approval for the exact five-row Striker MY26 fuel_type manifest (SHA-256 16e56a01436e5e9ff32a582342e3b3b45d863c5d5992ac69721f8c40106f17f0), then execute the protected DKB AE approved-import workflow. Do not infer Hybrid 150/155 fuel mappings.",
+  "next_action": "Build the tested exact-fact reconciliation layer over retained current-source reports/import specifications and current master natural keys; keep non-machine-comparable evidence and semantic deferrals explicit.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -799,5 +799,37 @@
     "approval_required": true,
     "approval_string": "APPLY:striker_my26_page6_fuel_type_20261225_001:16e56a01436e5e9ff32a582342e3b3b45d863c5d5992ac69721f8c40106f17f0",
     "exclusions": "Six Hybrid 150/155 Benzyna + elektryczny configurations remain deferred; no inference."
+  },
+  "product_closure_plan": {
+    "accepted_on": "2026-12-26",
+    "status": "active",
+    "goal": "Close DKB as a reliable buyer-facing product; prioritize current, source-backed six-model data and usability over new infrastructure.",
+    "sequence": [
+      "Verify the status of every original audit finding against the live repository; reuse completed fixes and close only findings proven resolved.",
+      "Build a truthful exact-fact reconciliation over retained source reports/import specifications and current master natural keys; do not repeat PDF extraction, OCR or rendering.",
+      "Produce a ranked six-model missing-data backlog and complete eligible facts in bulk, prioritizing prices, powertrain, transmission, drive, consumption, performance, dimensions and equipment.",
+      "Complete AE only where it directly automates source-backed gap detection, duplicate checks, package preparation and validation; preserve the protected importer and exact-manifest approval gate.",
+      "Publish a buyer-facing GitHub Pages shortlist/comparator with filters, prices, equipment, snapshot date and visible unresolved gaps.",
+      "Prepare a stable final release and a repeatable update process after each new official Polish price list."
+    ],
+    "definition_of_done": [
+      "All active configurations in scope have current catalogue prices or explicit unresolved status.",
+      "Purchase-critical technical facts are source-backed or explicitly marked with a reason.",
+      "Equipment coverage is source-backed and missing evidence is never converted to not_available.",
+      "No unresolved duplicate semantic attributes or duplicate configuration observations remain.",
+      "Every fact has traceable source identity, date and page/evidence reference.",
+      "A non-technical buyer can compare configurations in a browser without installing Python and can see the data snapshot date.",
+      "The update process is repeatable and the exact release commit passes required validation."
+    ],
+    "operating_constraints": [
+      "Do not repeat verified extraction, OCR, rendering, candidate generation or completed analyses.",
+      "Do not invent values, transfer values between variants or infer equipment applicability.",
+      "Use latest official Polish price lists first; brochures only for appropriate missing fields; configurator only when no suitable official document exists.",
+      "Do not use TinyFish, local repository synchronization, terminal, Work or Codex.",
+      "Do not change main branch protection or its six required checks.",
+      "Never write master data except through the existing protected importer after explicit approval of the exact package ID and manifest SHA-256."
+    ],
+    "immediate_next_action": "Build the tested exact-fact reconciliation layer over retained current-source reports/import specifications and current master natural keys; keep non-machine-comparable evidence and semantic deferrals explicit.",
+    "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md"
   }
 }
