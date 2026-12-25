@@ -30,7 +30,6 @@ Definition of done: current prices or explicit unresolved status for every in-sc
 
 Original audit findings were checked and recorded in `project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md`. The next engineering task is the tested exact-fact reconciliation layer over retained current-source evidence. No TinyFish, no local repository/terminal/Work/Codex, no branch-protection changes, and no bypass of the protected exact-hash import approval.
 
-## Highest-priority unfinished work
 ## Explicitly completed — do not repeat
 
 - PRs #1258, #1260, #1261, #1262, #1263, #1265, #1266, #1267, #1268, #1269 and #1270 are merged. PR #1268 added exactly five approved `fuel_type=lpg_petrol` values (IDs 9349–9353); PR #1262 added eleven `drive_type` values (IDs 9338–9348).
