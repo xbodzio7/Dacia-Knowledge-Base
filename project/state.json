@@ -123,10 +123,11 @@
         "Repository cleanup PR #1256 merged as 676dbddf98ece93dde328cabea5adc1e3f7f06eb after all six required checks passed on exact head cb0535956c370b789659dd790b772d862fb5326d. README was shortened, historical notes moved to CHANGELOG, product completion criteria and third-party rights policy added, and Python 3.10 EOL documented without changing branch protection.",
         "PR #1258 merged as 2c802ec81cc9d34a096d56616b15afccd3103f64 after the Quality run 51681647054 completed successfully on exact head b5fb584491d79b7aefd663a58f214fe10eaff191. The protected Striker MY26 page-4 upholstery write-back is now on main: exactly 11 approved upholstery_variant rows (IDs 9327–9337), with baseline 24,902 total rows and 9,302 configuration values. No additional page-6 values were applied.",
         "Prepared and validated the separate plan-only Striker MY26 page-6 drive_type package in PR #1260. PR #1260 merged as 58941030d29500250f1b493a6069088335913399 after all six required checks passed on exact head 590782276844bdc26b624aad313f8102bf49c6e7. AE staging run 51683520750 passed with writes_performed=false; 11 rows (8 × 4x2, 3 × 4x4), manifest SHA-256 f182025d1b3ecd10fb3de59b1f50fd7111837cf63021fc7a82b14e84b7bfac30. Master CSV remained unchanged at 9,302 configuration values / 24,902 total rows; no protected write-back was performed.",
-        "Owner-approved Striker MY26 page-6 drive_type import completed through the trusted AE path. PR #1262 merged as 185470de3a10979e6e0ec8109dcfd4fe1bb5c78f after all six required checks passed on exact head 5129e8d85f9af821c6e50c2c10df5fe36359341d. Apply run 51689917174 and protected write-back run 51689984332 succeeded; published PR #1262 added exactly 11 drive_type values (IDs 9338–9348; 8 × 4x2, 3 × 4x4). Main now has 9,313 configuration values and 24,913 master rows. Source code src_pl_striker_price_my26_20261102; page 6; no PDF/OCR/rendering rerun and no unrelated attribute writes."
+        "Owner-approved Striker MY26 page-6 drive_type import completed through the trusted AE path. PR #1262 merged as 185470de3a10979e6e0ec8109dcfd4fe1bb5c78f after all six required checks passed on exact head 5129e8d85f9af821c6e50c2c10df5fe36359341d. Apply run 51689917174 and protected write-back run 51689984332 succeeded; published PR #1262 added exactly 11 drive_type values (IDs 9338–9348; 8 × 4x2, 3 × 4x4). Main now has 9,313 configuration values and 24,913 master rows. Source code src_pl_striker_price_my26_20261102; page 6; no PDF/OCR/rendering rerun and no unrelated attribute writes.",
+        "Prepared and merged the separate plan-only Striker MY26 page-6 fuel_type package in PR #1265 (merge commit f7f9f94446c462a7239e1220d54491acc2940d20) after all six required checks passed on exact head a9967b2bcc76126f714e8a0f6dae5adc52fd2517. AE staging run 51795692089 passed with writes_performed=false; exactly five mild hybrid-G 140 rows (Benzyna + LPG → lpg_petrol), proposed IDs 9349–9353. Manifest SHA-256 16e56a01436e5e9ff32a582342e3b3b45d863c5d5992ac69721f8c40106f17f0. Master CSV SHA remained b05ed9635b456ae2f2053be277695a254e79b51768088d5f92a4a3e95f32f654; no master writes. Hybrid 150/155 benzyna + elektryczny remains excluded."
       ],
       "outstanding_steps": [
-        "Prepare a separate plan-only Striker MY26 page-6 fuel_type package for exactly five mild hybrid-G 140 configurations (IDs expected 9349–9353), using the source-exact benzyna + LPG → lpg_petrol mapping. Do not infer Hybrid 150/155 benzyna + elektryczny.",
+        "Obtain explicit owner approval for the exact five-row Striker MY26 page-6 fuel_type manifest SHA-256 16e56a01436e5e9ff32a582342e3b3b45d863c5d5992ac69721f8c40106f17f0; only then run protected apply and verify the resulting write-back PR.",
         "Keep Hybrid 150/155 fuel mapping, trim colours, passenger-seat lumbar adjustment and AFU deferred until an exact canonical mapping or approved attribute contract exists. Do not repeat PDF extraction, rendering, candidate generation, Ollama or the 75/75 price reconciliation."
       ],
       "next_action": "Owner approval received for the exact 11-row Striker MY26 drive_type manifest. Merge the exact manifest to main, then dispatch the main-trusted DKB AE Approved Import workflow with the recorded approval. Verify apply receipt and protected write-back PR; do not begin fuel_type until all 11 rows are on main and verified."
@@ -647,7 +648,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Prepare the separate Striker MY26 page-6 fuel_type plan-only package for the five mild hybrid-G 140 configurations using the exact benzyna + LPG → lpg_petrol mapping. Do not infer hybrid 150/155 fuel mapping. Preserve all retained evidence and avoid PDF/Ollama reruns.",
+  "next_action": "Obtain owner approval for the exact five-row Striker MY26 fuel_type manifest (SHA-256 16e56a01436e5e9ff32a582342e3b3b45d863c5d5992ac69721f8c40106f17f0), then execute the protected DKB AE approved-import workflow. Do not infer Hybrid 150/155 fuel mappings.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -762,5 +763,35 @@
     "writeback_merge_commit_sha": "185470de3a10979e6e0ec8109dcfd4fe1bb5c78f",
     "master_rows_after": 24913,
     "configuration_values_after": 9313
+  },
+  "striker_page6_fuel_type_plan": {
+    "status": "plan_only_merged_approval_required",
+    "package_id": "striker_my26_page6_fuel_type_20261225_001",
+    "pull_request": 1265,
+    "pull_request_url": "https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1265",
+    "pull_request_head_sha": "a9967b2bcc76126f714e8a0f6dae5adc52fd2517",
+    "merge_commit_sha": "f7f9f94446c462a7239e1220d54491acc2940d20",
+    "required_checks": "6/6 passed on exact PR head",
+    "staging_run_id": 51795692089,
+    "staging_artifact_id": 17852622581,
+    "staging_artifact_sha256": "fbc50a565be50e2e2327e9d9815d69eae7c2038bd6223f2496237555d77e6d2d",
+    "manifest_sha256": "16e56a01436e5e9ff32a582342e3b3b45d863c5d5992ac69721f8c40106f17f0",
+    "rows": 5,
+    "configurations": [
+      "striker_essential_mildhybridg140_4x2_manual",
+      "striker_expression_mildhybridg140_4x2_manual",
+      "striker_expression_mildhybridg140_4x2_automatic",
+      "striker_extreme_mildhybridg140_4x2_automatic",
+      "striker_journey_mildhybridg140_4x2_automatic"
+    ],
+    "source_text": "Benzyna + LPG",
+    "canonical_value": "lpg_petrol",
+    "proposed_ids": "9349–9353",
+    "mode": "plan_only",
+    "writes_performed": false,
+    "master_sha256_before_after": "b05ed9635b456ae2f2053be277695a254e79b51768088d5f92a4a3e95f32f654",
+    "approval_required": true,
+    "approval_string": "APPLY:striker_my26_page6_fuel_type_20261225_001:16e56a01436e5e9ff32a582342e3b3b45d863c5d5992ac69721f8c40106f17f0",
+    "exclusions": "Six Hybrid 150/155 Benzyna + elektryczny configurations remain deferred; no inference."
   }
 }
