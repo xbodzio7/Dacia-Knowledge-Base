@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "package_id": "striker_my26_page6_drive_type_20261225_001",
+  "operations": [
+    {
+      "id": "page6_drive_type",
+      "importer_type": "configuration_values",
+      "spec_path": "project/packages/striker_my26_page6_drive_type_20261225_001/proposed_import_specs/drive_type.json",
+      "source_code": "src_pl_striker_price_my26_20261102",
+      "source_path": "PDF/Cenniki/striker-price.pdf",
+      "source_sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35",
+      "evidence_receipt": "project/packages/striker_my26_page6_drive_type_20261225_001/evidence/page6-drive-type-review.json",
+      "page_numbers": [
+        6
+      ],
+      "configuration_codes": [
+        "striker_essential_mildhybridg140_4x2_manual",
+        "striker_expression_hybrid150_4x4_automatic",
+        "striker_expression_hybrid155_4x2_automatic",
+        "striker_expression_mildhybridg140_4x2_automatic",
+        "striker_expression_mildhybridg140_4x2_manual",
+        "striker_extreme_hybrid150_4x4_automatic",
+        "striker_extreme_hybrid155_4x2_automatic",
+        "striker_extreme_mildhybridg140_4x2_automatic",
+        "striker_journey_hybrid150_4x4_automatic",
+        "striker_journey_hybrid155_4x2_automatic",
+        "striker_journey_mildhybridg140_4x2_automatic"
+      ],
+      "natural_key_fields": [
+        "configuration_code",
+        "attribute_code",
+        "source_code"
+      ],
+      "target_tables": [
+        "data/master/configuration_attribute_values.csv"
+      ],
+      "candidate_origin": "ollama_semantic_extraction",
+      "artifact_provenance_receipt": "data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json",
+      "provenance_receipt_sha256": "da4a63f7c6a7d309bb78fc828825df508c3132d401bc065e9434a473d639cdc6"
+    }
+  ]
+}

@@ -1,64 +1,38 @@
 # Python Runtime Support
 
-Date: 2026-07-21
+Date: 2026-12-24
 
-## Current minimum
+## Declared package minimum
 
-Dacia Knowledge Base currently declares Python 3.10 or newer through:
+The package metadata currently declares Python 3.10 or newer (pyproject.toml: requires-python = >=3.10) and Ruff targets Python 3.10. This is the repository's declared compatibility floor, not a recommendation for new deployments.
 
-```toml
-requires-python = ">=3.10"
-```
+## Upstream lifecycle
 
-Python 3.10 remains supported during the deprecation period. The repository continues to compile its sources, run the complete unit-test suite, execute orchestration contracts and validate canonical project state on Python 3.10.
+Python 3.10 reached upstream end of support in October 2026. It no longer receives upstream security fixes. DKB must not describe Python 3.10 as a currently supported upstream runtime or recommend it for new installations.
 
-## Verified runtime lanes
+## Current CI and migration constraint
 
-The repository-wide quality workflow directly verifies:
+The required repository quality matrix still contains Python 3.10, 3.13 and 3.14. Python 3.10 is therefore currently a legacy compatibility lane. The required status context is part of the repository's protected-main policy; this documentation change does not remove or rename that check and does not change branch protection.
 
-| Runtime | Validation role |
-| --- | --- |
-| Python 3.10 | Temporary lower-bound compatibility lane |
-| Python 3.13 | Intended next minimum and compatibility lane |
-| Python 3.14 | Primary complete quality, reporting and artifact lane |
-| Python 3.14 on Windows | Package publishing and canonical-state validation |
+Raising the package minimum to Python 3.13 requires one coordinated change to package metadata, Ruff target, runtime tests, installer/consumer documentation and the required-check policy. The project owner has explicitly required that main branch protection not be changed. Therefore the Python 3.10 required context must not be silently removed or renamed as part of this cleanup. Until the protected-check migration is explicitly resolved, retain the current CI context as a temporary compatibility check while making clear that Python 3.10 is end-of-life.
 
-Python versions allowed by package metadata but not listed above are not separate CI lanes.
+## Recommended runtimes
 
-## Deprecation notice
+- **Python 3.14:** recommended for new environments and the primary complete quality/reporting lane.
+- **Python 3.13:** validated lower-bound candidate for the next supported minimum.
+- **Python 3.10:** end-of-life legacy CI compatibility only; do not use for new long-lived installations.
 
-Support for Python 3.10 is deprecated.
+## Coordinated retirement checklist
 
-Python 3.10 is in upstream security-fixes-only maintenance and reaches end of support in October 2026. The repository plans to raise its minimum supported runtime to Python 3.13 no later than that upstream boundary.
+When the owner authorizes the required-check migration, a single PR must update all applicable surfaces together:
 
-This notice does not change the current minimum version. Python 3.10 remains supported until a separate retirement Pull Request is merged.
+1. Set requires-python to >=3.13.
+2. Set Ruff target-version to py313.
+3. Replace the Python 3.10 matrix lane with Python 3.13 while preserving the 3.14 full-quality lane and Windows validation.
+4. Migrate the protected required status context without weakening the six-check merge policy; branch protection must be updated deliberately by the owner, not bypassed by automation.
+5. Update installers, package documentation, release metadata and runtime tests.
+6. Run the full required quality matrix on the exact PR head and verify published package installation on Python 3.13 and 3.14.
 
-## Planned retirement package
+## Immutable historical releases
 
-The later coordinated retirement package must change all support surfaces together:
-
-- `requires-python` from `>=3.10` to `>=3.13`;
-- Ruff `target-version` from `py310` to `py313`;
-- the repository-wide quality matrix by removing Python 3.10;
-- README and this support guide;
-- any package or consumer documentation that states the minimum runtime.
-
-The package must retain:
-
-- Python 3.13 as the lower-bound compatibility lane;
-- Python 3.14 as the complete quality, reporting and artifact lane;
-- Windows package-state validation on Python 3.14;
-- the complete fifteen-workflow Pull Request validation portfolio;
-- independent verification of immutable public `data-products-v1.0.0`.
-
-## Recommendation for new environments
-
-Use Python 3.14 for new local environments. It is the repository's primary fully validated runtime.
-
-Use Python 3.13 when a conservative lower-bound environment is required.
-
-Do not start new long-lived integrations on Python 3.10, because its support is scheduled for removal before or at the upstream October 2026 end-of-support boundary.
-
-## Release boundary
-
-The runtime-support policy applies to repository tools and automation. The existing offline assets in `data-products-v1.0.0` remain immutable and are not rebuilt or altered by this notice.
+Existing offline data-product releases are immutable snapshots. A runtime policy change must not rewrite or silently replace previously published release assets.

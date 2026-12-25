@@ -366,11 +366,12 @@
       }
     ],
     "scope": "Jogger MY26 current Polish cennik effective 2026-12-08: source identity, all nine page dispositions, exact catalogue prices, current grade equipment/commercial mappings, and technical/equipment completeness for the two new Expression Eco-G 120 automatic configurations. Pages 2–8 reuse text-identical 2026-11-02 evidence; four elasticity fuel slots remain explicitly unresolved.",
-    "status": "current",
+    "status": "needs_review",
     "provenance_refresh": {
       "refreshed_at": "2026-12-19T14:29:00+01:00",
       "reason": "The master configuration_attribute_values.csv gained 30 Striker-only observations in the same repository change. The updated Git blob and SHA-256 fingerprints are recorded; none of those rows belong to Jogger configurations, so Jogger-specific values and conclusions are unchanged.",
       "scope_impact": "none"
-    }
+    },
+    "review_required_reason": "The approved Striker upholstery write-back changed data/master/configuration_attribute_values.csv after this report's recorded fingerprint. Jogger conclusions have not yet been re-evaluated against the new master snapshot; preserve original fingerprints and analysed commit until review."
   }
 }

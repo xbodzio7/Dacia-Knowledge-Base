@@ -19,7 +19,7 @@ class StrikerMy26TechnicalDataReviewTests(unittest.TestCase):
   links=[r for r in self.links if r["source_code"]==SOURCE];self.assertEqual({r["configuration_code"] for r in links},CONFIGS);self.assertEqual(len(links),11);self.assertTrue(all(r["relationship"]=="documents" for r in links))
  def test_exact_import_spec_counts_and_master_totals(self):
   self.assertEqual(len(list(VALUE_DIR.glob("striker_my26_technical_*_20261102.json"))),45);self.assertEqual(len(list(RANGE_DIR.glob("striker_my26_technical_*_20261102.json"))),3)
-  self.assertEqual(len(self.sv),453);self.assertEqual(len(self.sr),21);self.assertEqual({r["configuration_code"] for r in self.sv},CONFIGS);self.assertEqual({r["configuration_code"] for r in self.sr},CONFIGS);self.assertEqual(len({r["id"] for r in self.sv}),453);self.assertEqual(len({r["code"] for r in self.sv}),453);self.assertEqual(len({r["id"] for r in self.sr}),21);self.assertEqual(len({r["code"] for r in self.sr}),21)
+  self.assertEqual(len(self.sv),475);self.assertEqual(len(self.sr),21);self.assertEqual({r["configuration_code"] for r in self.sv},CONFIGS);self.assertEqual({r["configuration_code"] for r in self.sr},CONFIGS);self.assertEqual(len({r["id"] for r in self.sv}),475);self.assertEqual(len({r["code"] for r in self.sv}),475);self.assertEqual(len({r["id"] for r in self.sr}),21);self.assertEqual(len({r["code"] for r in self.sr}),21)
  def test_every_scalar_and_range_spec_verifies_against_master(self):
   for p in sorted(VALUE_DIR.glob("striker_my26_technical_*_20261102.json")):self.assertFalse(verify_value_import(ROOT,load_value_spec(p)).missing_rows,p.name)
   for p in sorted(RANGE_DIR.glob("striker_my26_technical_*_20261102.json")):self.assertFalse(verify_range_import(ROOT,load_range_spec(p)).missing_rows,p.name)

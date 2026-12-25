@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-23",
+  "updated_on": "2026-12-24",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -17,8 +17,8 @@
   "baseline": {
     "tests": 2217,
     "csv_files": 49,
-    "rows": 24891,
-    "configuration_values": 9291,
+    "rows": 24913,
+    "configuration_values": 9313,
     "configuration_import_specs": 278,
     "configuration_value_ranges": 490,
     "configuration_range_import_specs": 28,
@@ -102,7 +102,7 @@
       "residual_scope": "Revalidate the six latest cennik source identities and retained page evidence, update Jogger's temporal priority to the 2026-12-08 edition, verify its two changed pages and reuse identical pages 2–8, and complete current-source price/equipment/technical reconciliation from retained records. Keep only source/semantic gaps unresolved; no brochure or configurator work in this package."
     },
     "progress": {
-      "updated_on": "2026-12-20",
+      "updated_on": "2026-12-24",
       "status": "in_progress",
       "completed_steps": [
         "Reused the 2026-12-10 six-family residual assessment and the 2026-12-15 post-report delta review; did not repeat extraction or rendering.",
@@ -114,13 +114,22 @@
         "Ran the read-only six-family cennik preflight and reconciliation tests: all six current source identities and importer contracts passed, all 51 physical pages have retained evidence, and all 75 retained exact catalogue-price facts matched current master; 27 unchanged Duster/Jogger prices retain explicit latest-source confirmation dates.",
         "Reconciled three Striker page-6 facts that the previous review had left out: eight standing_km observations, eleven source-stated minimum running-order mass observations under a distinct attribute, and eleven maximum folded-seat cargo-volume observations under a distinct attribute. No value was inferred for Hybrid 155 standing-kilometre (source states NC).",
         "Synchronized the aggregate six-family page inventory with retained Bigster pages 2/3/7/8 evidence and Striker pages 2/8 review evidence; all 51 current-cennik pages now have recorded dispositions. No PDF extraction/rendering and no master-data writes.",
-        "Verified that the separate latest-source confirmation-date register already exists at data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json: 16 Duster and 11 Jogger unchanged prices (27 total) are explicitly confirmed against the 2026-11-02 editions, while original effective dates and original source codes remain unchanged. No duplicate price rows were added."
+        "Verified that the separate latest-source confirmation-date register already exists at data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json: 16 Duster and 11 Jogger unchanged prices (27 total) are explicitly confirmed against the 2026-11-02 editions, while original effective dates and original source codes remain unchanged. No duplicate price rows were added.",
+        "Completed retained-artifact Striker 130-candidate crosswalk without PDF extraction, rendering or Ollama rerun. Page 4: 26 candidate labels map to the existing 682-row equipment availability import; airbag, Rescue Code and passenger-seat-height records are already present; three fragmented upholstery candidates reconcile to the printed Tapicerka row and 11 missing upholstery_variant values are staged in plan-only PR #1253 (rebased onto the current main after the baseline-repair safeguard merged). No master-data writes.",
+        "Page 6: the exact Rodzaj napędu row maps to active drive_type enum values for all 11 Striker configurations (8 × 4x2, 3 × 4x4); the exact benzyna + LPG row maps to lpg_petrol for the five mild hybrid-G 140 configurations. Both page-level evidence receipts and manual crosswalks are retained. Hybrid 150/155 benzyna + elektryczny remains deferred because the established exact fuel-type mapping does not cover it.",
+        "PR #1251 manifest staging passed for one page-4 upholstery operation with writes_performed=false. A multi-operation same-table plan was rejected by the canonical importer because each operation validates its first missing ID against the unchanged master; therefore page-6 drive_type and fuel_type imports must be separate sequential packages after each prior protected apply is verified.",
+        "PR #1253 merged as 4ca540312811d49cb61d472f91926c9d168e26ce. It preserves the source-verified Striker page-4 upholstery import plan for 11 values (IDs 9327–9337) and page-6 sequential crosswalk evidence; it performed no master-data writes.",
+        "PR #1246 merged as 74c5854710a40a5e211c434aa39b67710eefa6cc and PR #1248 merged as 95388aa1d83c35bd22e0132f9c7ce09f38271859. Trusted local-task publication and trusted result-PR intake/canonical review-only triage are integrated; the task registry remains intentionally empty and Striker is not requeued.",
+        "Repository cleanup PR #1256 merged as 676dbddf98ece93dde328cabea5adc1e3f7f06eb after all six required checks passed on exact head cb0535956c370b789659dd790b772d862fb5326d. README was shortened, historical notes moved to CHANGELOG, product completion criteria and third-party rights policy added, and Python 3.10 EOL documented without changing branch protection.",
+        "PR #1258 merged as 2c802ec81cc9d34a096d56616b15afccd3103f64 after the Quality run 51681647054 completed successfully on exact head b5fb584491d79b7aefd663a58f214fe10eaff191. The protected Striker MY26 page-4 upholstery write-back is now on main: exactly 11 approved upholstery_variant rows (IDs 9327–9337), with baseline 24,902 total rows and 9,302 configuration values. No additional page-6 values were applied.",
+        "Prepared and validated the separate plan-only Striker MY26 page-6 drive_type package in PR #1260. PR #1260 merged as 58941030d29500250f1b493a6069088335913399 after all six required checks passed on exact head 590782276844bdc26b624aad313f8102bf49c6e7. AE staging run 51683520750 passed with writes_performed=false; 11 rows (8 × 4x2, 3 × 4x4), manifest SHA-256 f182025d1b3ecd10fb3de59b1f50fd7111837cf63021fc7a82b14e84b7bfac30. Master CSV remained unchanged at 9,302 configuration values / 24,902 total rows; no protected write-back was performed."
       ],
       "outstanding_steps": [
-        "Complete exact-cell checks only where retained evidence identifies a potential missing canonical value; preserve semantic deferrals without inference. Current cennik price reconciliation is already 75/75 exact matches, so do not create duplicate price imports.",
-        "Prove protected AE apply/write-back only when a genuinely new, unambiguous current-cennik fact exists. The completed cennik reviews currently identify no safe new fact for an immediate import; if this remains true, continue AE capability engineering and record the precise missing semantic-extraction runtime instead of fabricating an import."
+        "Obtain explicit owner approval for the exact protected Striker MY26 page-6 drive_type manifest SHA-256 f182025d1b3ecd10fb3de59b1f50fd7111837cf63021fc7a82b14e84b7bfac30, then execute the protected write-back and verify the resulting master rows and provenance. Do not treat the plan-only PR merge as approval.",
+        "Only after drive_type write-back is separately approved, applied and verified, prepare the separate plan-only page-6 fuel_type package for five mild hybrid-G 140 configurations using the exact benzyna + LPG → lpg_petrol mapping (expected IDs 9349–9353). Do not infer mappings for Hybrid 150/155.",
+        "Keep hybrid 150/155 benzyna + elektryczny fuel mapping, trim colours, passenger-seat lumbar adjustment and AFU deferred until an exact canonical mapping or approved attribute contract exists. Do not repeat PDF extraction, rendering, candidate generation, Ollama or the 75/75 price reconciliation."
       ],
-      "next_action": "Keep current-cennik data immutable where all exact facts already match; advance AE by validating the complete protected write-back path with a real, newly evidenced cennik fact only if one is found. Otherwise close the current cennik audit with named semantic deferrals and prioritize the missing semantic extraction capability."
+      "next_action": "Owner approval received for the exact 11-row Striker MY26 drive_type manifest. Merge the exact manifest to main, then dispatch the main-trusted DKB AE Approved Import workflow with the recorded approval. Verify apply receipt and protected write-back PR; do not begin fuel_type until all 11 rows are on main and verified."
     }
   },
   "autonomy": {
@@ -638,7 +647,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Prioritize the trusted main-only AE local-task producer and independent result intake/canonical triage, using a fixed allowlist and publishing only a real eligible source-backed task. The Striker local task and 130-candidate canonical triage are complete and must not be repeated; current six-family cennik reconciliation has 75/75 exact price facts already matching and no safe new fact for immediate import. Build the Striker candidate-to-existing-import crosswalk only from retained candidate/report artifacts; do not reparse pages 4–6 or regenerate candidates. Keep all results review-only until existing provenance, semantic review, explicit approval and protected write-back gates pass.",
+  "next_action": "Owner approval received for the exact 11-row Striker MY26 drive_type manifest. Merge the exact manifest to main, then dispatch the main-trusted DKB AE Approved Import workflow with the recorded approval. Verify apply receipt and protected write-back PR; do not begin fuel_type until all 11 rows are on main and verified.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -675,5 +684,75 @@
     },
     "limitation": "The credential-free local worker and credential-bearing artifact consumer/result-PR publisher are merged. PR #1246 adds the trusted main-only task producer and explicit registry, but its exact-head CI and production no-op run are pending. The registry currently has zero eligible tasks; the completed Striker task is not requeued. Independent AE result-PR intake and canonical-triage orchestration remain outstanding. Results remain review-only.",
     "next": "After PR #1246 passes all six exact-head checks and merges, verify the producer's trusted-main no-op run. Then implement independent result-PR provenance intake and canonical triage orchestration. Register and publish only a genuinely eligible source-backed task; do not requeue Striker."
+  },
+  "repository_cleanup": {
+    "status": "merged_required_checks_passed",
+    "pull_request": 1256,
+    "branch": "docs/product-readiness-and-repository-cleanup-20261224",
+    "tested_head_sha": "cb0535956c370b789659dd790b772d862fb5326d",
+    "merge_commit_sha": "676dbddf98ece93dde328cabea5adc1e3f7f06eb",
+    "required_checks": "6/6 passed on exact PR head",
+    "changes": [
+      "README shortened to product overview, quick start, data principles and canonical documentation links",
+      "Historical work log retained in CHANGELOG.md",
+      "Measurable product completion standard and source-priority/reuse rules added",
+      "Third-party source-material rights and public-release gate documented",
+      "Python 3.10 EOL and coordinated runtime migration constraints documented"
+    ],
+    "remaining": [
+      "GitHub Pages deployment for the buyer shortlist",
+      "Root-level script reference inventory and compatibility-preserving relocation",
+      "Single config-driven batch review interface",
+      "Inventory and rights disposition for existing third-party source files"
+    ],
+    "safeguards": "No master data, source PDFs, release assets or branch protection settings were changed."
+  },
+  "striker_page4_upholstery_writeback": {
+    "status": "merged_to_main",
+    "package_id": "striker_my26_page4_upholstery_variant_20261224_001",
+    "pull_request": 1258,
+    "apply_workflow_run": 51679638759,
+    "protected_writeback_workflow_run": 51679706318,
+    "quality_workflow_run": 51681647054,
+    "tested_head_sha": "b5fb584491d79b7aefd663a58f214fe10eaff191",
+    "merge_commit_sha": "2c802ec81cc9d34a096d56616b15afccd3103f64",
+    "approved_values": 11,
+    "id_range": "9327–9337",
+    "master_data_mutation": "exactly 11 approved upholstery_variant rows",
+    "required_checks": "all six required checks passed on exact PR head",
+    "follow_up": "page-6 drive_type and fuel_type remain separate plan-only packages; each protected apply requires explicit approval"
+  },
+  "striker_page6_drive_type_plan": {
+    "status": "merged_plan_only_staging_passed",
+    "package_id": "striker_my26_page6_drive_type_20261225_001",
+    "pull_request": 1260,
+    "pull_request_url": "https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1260",
+    "pull_request_head_sha": "590782276844bdc26b624aad313f8102bf49c6e7",
+    "merge_commit_sha": "58941030d29500250f1b493a6069088335913399",
+    "required_checks": "6/6 passed on exact PR head",
+    "quality_run_id": 51683520757,
+    "repository_baselines_run_id": 51683520776,
+    "staging_run_id": 51683520750,
+    "staging_artifact_id": 17808067432,
+    "staging_artifact_sha256": "0494156516ac24ddd06137a18b7c503524d3d03960d0bb843ef3fb05d8121ee0",
+    "manifest_sha256": "f182025d1b3ecd10fb3de59b1f50fd7111837cf63021fc7a82b14e84b7bfac30",
+    "rows": 11,
+    "values": {
+      "4x2": 8,
+      "4x4": 3
+    },
+    "mode": "plan_only",
+    "writes_performed": false,
+    "master_rows_before_after": 24902,
+    "configuration_values_before_after": 9302,
+    "approval_required": false,
+    "next_action": "Manifest content has been committed to the package branch and must merge to main unchanged. Then dispatch DKB AE Approved Import from main with the exact manifest path, package ID, expected SHA-256 and approval string; verify successful apply receipt before protected publisher dispatches.",
+    "owner_approval": {
+      "status": "received",
+      "approved_at": "2026-12-25",
+      "exact_approval": "APPLY:striker_my26_page6_drive_type_20261225_001:f182025d1b3ecd10fb3de59b1f50fd7111837cf63021fc7a82b14e84b7bfac30",
+      "manifest_sha256": "f182025d1b3ecd10fb3de59b1f50fd7111837cf63021fc7a82b14e84b7bfac30",
+      "scope": "Exactly 11 drive_type values for Striker MY26; no other attributes or data."
+    }
   }
 }
