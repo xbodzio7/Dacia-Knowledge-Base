@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dacia w Polsce: wersje i ceny</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef0eb;--card:#fff;--ink:#1f2a24;--mute:#5c685f;--line:#cfd5cc;--accent:#4f5b3a}
+@media(prefers-color-scheme:dark){:root{--bg:#161b18;--card:#1f2622;--ink:#e8ece6;--mute:#a3afa5;--line:#38423b;--accent:#b7c48f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:64rem;margin:auto;padding:1.5rem 1rem 4rem}
+h1{font-size:2rem;margin:0 0 .25rem;color:var(--accent)}
+p{color:var(--mute);max-width:70ch}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.75rem;margin:1.25rem 0}
+label{font-size:.875rem;color:var(--mute)}
+select,input{width:100%;font:inherit;padding:.5rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+article{background:var(--card);border-top:1px solid var(--line);padding:1rem}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+h2{font-size:1.125rem;margin:0}
+.sub,.date{color:var(--mute);font-size:.875rem}
+.price{font-size:1.5rem;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.scale{height:4px;background:var(--line);margin:.5rem 0}
+.scale span{display:block;height:100%;background:var(--accent)}
+summary{cursor:pointer;color:var(--accent)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.5rem 1.5rem;margin:.75rem 0 0}
+dt{font-size:.875rem;color:var(--mute)}dd{margin:0}
+.none{color:var(--mute);font-style:italic}
+button{font:inherit;padding:.4rem .9rem;background:var(--card);color:var(--accent);border:1px solid var(--accent);border-radius:4px;cursor:pointer}
+.param{background:var(--card);padding:.75rem;border:1px solid var(--line);border-radius:4px}
+.param legend{font-size:.875rem;color:var(--mute);padding:0 .25rem}
+.param label{display:inline-block;margin-right:.75rem;color:var(--ink)}
+.param input[type=number]{width:47%;margin-right:2%}
+.param input[type=checkbox],.pick input,.only input{width:auto;margin-right:.35rem}
+.params{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.75rem;margin:.75rem 0}
+.pick{display:inline-block;margin-right:1rem}
+#compare{background:var(--card);border:2px solid var(--accent);border-radius:4px;padding:1rem;margin:1rem 0}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.875rem}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top;min-width:8rem}
+#eqlist{max-height:18rem;overflow:auto;background:var(--card);border:1px solid var(--line);padding:.75rem;columns:16rem}
+#eqlist label{display:block;color:var(--ink)}
+#eqlist input,.opts input{width:auto;margin-right:.35rem}
+.opts label{display:block;color:var(--ink);margin:.25rem 0}
+.extra{font-size:.875rem;margin:.25rem 0}
+td{white-space:pre-line}
+#bar{position:sticky;bottom:0;background:var(--accent);color:var(--bg);padding:.6rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:space-between}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Dacia w Polsce: wersje i ceny</h1>
+<p>Nieoficjalne zestawienie na podstawie dokumentów producenta. Ceny katalogowe brutto, bez opcji; każda ma datę, z której pochodzi. Przed zakupem potwierdź cenę i dane w salonie.</p>
+<div class="filters">
+<label>Model<select id="model"></select></label>
+<label>Paliwo<select id="fuel"></select></label>
+<label>Napęd<select id="drive"></select></label>
+<label>Skrzynia<select id="gearbox"></select></label>
+<label>Cena do (zł)<input id="max" type="number" min="0" step="1000" inputmode="numeric"></label>
+</div>
+<details id="eq"><summary>Wymagane wyposażenie (dolicz dopłaty do ceny)</summary>
+<p>Zaznacz, co auto ma mieć. Pokażę te, w których jest seryjne albo do dokupienia, i doliczę najtańszą opcję lub pakiet. Cena z dopłatami to szacunek: nie sprawdzam, czy opcje się wykluczają lub wymagają innych.</p>
+<input id="find" type="search" placeholder="Szukaj, np. klimatyzacja" aria-label="Szukaj wyposażenia">
+<div id="eqlist"></div></details>
+<details id="more"><summary>Filtruj po parametrach</summary>
+<p>Zaznacz wartości albo wpisz zakres. Auta bez danych w filtrowanym parametrze są ukrywane. Przy benzynie i LPG wystarczy, że pasuje jedna z wartości.</p>
+<div class="params" id="params"></div></details>
+<button type="button" id="reset">Wyczyść filtry</button>
+<section id="compare" hidden><h2 id="cmpTitle" tabindex="-1">Porównanie</h2>
+<p><label class="only"><input type="checkbox" id="diff">Tylko różnice</label> <button type="button" id="unpick">Usuń wszystkie z porównania</button></p>
+<div class="wide"><table id="table"></table></div></section>
+<p id="count" aria-live="polite"></p>
+<div id="list"></div>
+<p>Bagażnik i masa mogą być u producenta mierzone lub opisane różnymi metodami, więc porównuj je ostrożnie.</p>
+<div id="bar" hidden><span id="barText" aria-live="polite"></span><button type="button" id="go">Pokaż porównanie</button></div>
+</main>
+<script>
+const cars = __DATA__;
+const labels = {power:"Moc",consumption:"Zużycie paliwa",energy:"Zużycie energii",boot:"Bagażnik",length:"Długość",mass:"Masa pojazdu",trailer:"Przyczepa hamowana",seats:"Liczba miejsc"};
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const fill = (id, values) => { const old = $(id).value; $(id).replaceChildren(new Option("wszystkie", "")); [...new Set(values)].sort().forEach(v => $(id).add(new Option(v, v))); $(id).value = values.includes(old) ? old : ""; };
+for (const key of ["model","fuel","drive","gearbox"]) fill(key, cars.map(c => c[key]));
+const units = {power:"kW",consumption:"l/100 km",energy:"kWh/100 km",boot:"l",length:"mm",mass:"kg",trailer:"kg",seats:""};
+const filters = [];
+for (const [key, label] of Object.entries(labels)) {
+  const values = [...new Set(cars.flatMap(c => c.n[key] ?? []))].sort((a, b) => a - b);
+  if (!values.length) continue;
+  const box = el("fieldset", null, "param"), show = v => v.toLocaleString("pl-PL");
+  box.append(el("legend", units[key] ? `${label} (${units[key]})` : label));
+  if (values.length <= 12) {
+    const checks = values.map(v => { const l = el("label"), i = el("input"); i.type = "checkbox"; i.value = v; l.append(i, show(v)); box.append(l); return i; });
+    filters.push({key, test: () => { const on = checks.filter(i => i.checked).map(i => Number(i.value)); return on.length ? x => on.includes(x) : null; }});
+  } else {
+    const [lo, hi] = [["od", values[0]], ["do", values.at(-1)]].map(([word, v]) => { const i = el("input"); i.type = "number"; i.step = "any"; i.placeholder = `${word} ${show(v)}`; i.setAttribute("aria-label", `${label} ${word}`); box.append(i); return i; });
+    filters.push({key, test: () => lo.value || hi.value ? x => x >= (lo.value ? Number(lo.value) : -Infinity) && x <= (hi.value ? Number(hi.value) : Infinity) : null});
+  }
+  $("params").append(box);
+}
+const eqNames = __EQUIPMENT__;
+const eqLabel = a => eqNames[a] ?? a;
+const picked = new Set(), extras = new Map(), paint = new Map(), open = new Set();
+const money = v => v.toLocaleString("pl-PL") + " zł";
+const day = d => d ? d.split("-").reverse().join(".") : "brak daty";
+const relevant = c => Object.entries(labels).filter(([key]) => key !== (c.fuel === "prąd" ? "consumption" : "energy"));
+const need = new Set();
+for (const a of [...new Set(cars.flatMap(c => [...Object.keys(c.eq), ...c.items.flatMap(i => i.attrs)]))].sort((a, b) => eqLabel(a).localeCompare(eqLabel(b), "pl"))) {
+  const l = el("label"), i = el("input"); i.type = "checkbox"; i.value = a;
+  i.addEventListener("change", () => { i.checked ? need.add(a) : need.delete(a); render(); });
+  l.append(i, eqLabel(a)); $("eqlist").append(l);
+}
+$("find").addEventListener("input", () => { for (const l of $("eqlist").children) l.hidden = !l.textContent.toLowerCase().includes($("find").value.toLowerCase()); });
+
+// Cheapest set of priced options covering the wanted equipment (exact search over subsets).
+function cheapest(items, wanted) {
+  let best = new Map([[0, {cost: 0, used: []}]]);
+  for (const item of items) {
+    const mask = wanted.reduce((m, a, n) => item.attrs.includes(a) ? m | (1 << n) : m, 0);
+    if (!mask) continue;
+    for (const [m, v] of [...best]) {
+      const next = m | mask, cost = v.cost + item.price;
+      if (next !== m && (!best.has(next) || cost < best.get(next).cost)) best.set(next, {cost, used: [...v.used, item]});
+    }
+  }
+  return best.get((1 << wanted.length) - 1);
+}
+function quote(c) {
+  const chosen = c.items.filter(i => extras.get(c)?.has(i.name));
+  const lines = [...chosen], unknown = [];
+  if (paint.has(c)) lines.push(paint.get(c));
+  const wanted = [];
+  for (const a of need) {
+    if (c.eq[a] === "s" || chosen.some(i => i.attrs.includes(a))) continue;
+    if (c.items.some(i => i.price != null && i.attrs.includes(a))) wanted.push(a);
+    else if (c.eq[a] === "o") unknown.push(eqLabel(a));
+    else return null;
+  }
+  if (wanted.length) lines.push(...cheapest(c.items.filter(i => i.price != null), wanted).used);
+  for (const i of lines) if (i.price == null) unknown.push(i.name);
+  const doubt = [...need].filter(a => c.eq[a] === "n").map(eqLabel);
+  return {lines, unknown, doubt, total: c.price + lines.reduce((s, i) => s + (i.price ?? 0), 0)};
+}
+const itemText = i => `${i.name}: ${i.price == null ? "cena nieznana" : i.price ? "+" + money(i.price) : "bez dopłaty"}`;
+function equipmentText(c, a) {
+  if (c.eq[a] === "s") return "seryjne";
+  const ways = c.items.filter(i => i.attrs.includes(a)).map(itemText);
+  if (ways.length) return (c.eq[a] === "n" ? "dane sprzeczne, potwierdź w salonie\n" : "") + ways.join("\n");
+  return {o: "za dopłatą, cena nieznana", n: "niedostępne"}[c.eq[a]] ?? "brak danych";
+}
+function renderCompare() {
+  const chosen = [...picked];
+  $("bar").hidden = !chosen.length;
+  $("barText").textContent = chosen.length < 2 ? "Wybrano 1 auto. Zaznacz jeszcze co najmniej jedno." : `Wybrano do porównania: ${chosen.length} z 4.`;
+  $("go").hidden = chosen.length < 2;
+  $("compare").hidden = chosen.length < 2;
+  if (chosen.length < 2) return;
+  const list = v => v.join("\n") || "brak danych";
+  const attrs = [...new Set(chosen.flatMap(c => [...Object.keys(c.eq), ...c.items.flatMap(i => i.attrs)]))].sort((a, b) => eqLabel(a).localeCompare(eqLabel(b), "pl"));
+  const groups = [
+    ["Cena i napęd", [["Cena bazowa", c => money(c.price)], ["Wybrane dopłaty", c => quote(c)?.lines.map(itemText).join("\n") || "brak"],
+      ["Cena końcowa", c => { const q = quote(c); return !q ? "wymaganego wyposażenia nie ma" : money(q.total) + (q.unknown.length ? "\nplus nieznane: " + q.unknown.join(", ") : ""); }],
+      ["Cena z dnia", c => day(c.date)], ["Paliwo", c => c.fuel], ["Napęd", c => c.drive], ["Skrzynia", c => c.gearbox]]],
+    ["Dane techniczne", Object.entries(labels).map(([key, label]) => [label, c => relevant(c).some(([k]) => k === key) ? c[key] ?? "brak danych" : "nie dotyczy"])],
+    ["Kolory i dodatki", [["Lakiery", c => list(c.paints.map(itemText))],
+      ["Pakiety i opcje", c => list(c.items.map(i => itemText(i) + (i.attrs.length ? ` (${i.attrs.map(eqLabel).join(", ")})` : "")))]]],
+    ["Wyposażenie", attrs.map(a => [eqLabel(a), c => equipmentText(c, a)])]];
+  const head = el("tr"); head.append(el("th", "Parametr"), ...chosen.map(c => el("th", `${c.model} ${c.version}, ${c.drive}`)));
+  const body = [head];
+  for (const [title, rows] of groups) {
+    const found = rows.map(([label, get]) => [label, chosen.map(get)])
+      .filter(([, v]) => !v.every(x => x === "nie dotyczy"))
+      // Unknown values are never treated as equal.
+      .filter(([, v]) => !$("diff").checked || new Set(v).size > 1 || /brak danych|nieznan|kilka/.test(v[0]));
+    if (!found.length) continue;
+    const t = el("tr"), th = el("th", title); th.colSpan = chosen.length + 1; t.append(th); body.push(t);
+    for (const [label, v] of found) { const tr = el("tr"); tr.append(el("th", label), ...v.map(x => el("td", x))); body.push(tr); }
+  }
+  $("table").replaceChildren(...body);
+}
+function folder(key, title, ...content) {
+  const d = el("details"); d.open = open.has(key);
+  d.addEventListener("toggle", () => d.open ? open.add(key) : open.delete(key));
+  d.append(el("summary", title), ...content); return d;
+}
+function card(c, q) {
+  const box = el("article"), head = el("div", null, "head"), name = el("div"), price = el("div", money(q.total), "price");
+  name.append(el("h2", `${c.model} ${c.version}`), el("div", `${c.drive}, ${c.fuel}, skrzynia ${c.gearbox}`, "sub"));
+  price.append(el("div", (q.lines.length ? `bazowa ${money(c.price)}, ` : "") + "cena z " + day(c.date), "date"));
+  head.append(name, price); box.append(head);
+  for (const i of q.lines) box.append(el("div", itemText(i), "extra"));
+  if (q.unknown.length) box.append(el("div", "Do ceny trzeba doliczyć nieznaną kwotę: " + q.unknown.join(", "), "extra none"));
+  if (q.doubt.length) box.append(el("div", "Potwierdź w salonie, dane są sprzeczne (raz niedostępne, raz w opcji lub pakiecie): " + q.doubt.join(", "), "extra none"));
+  const pick = el("label", null, "pick"), check = el("input"); check.type = "checkbox"; check.checked = picked.has(c); check.disabled = !check.checked && picked.size >= 4;
+  check.addEventListener("change", () => { check.checked ? picked.add(c) : picked.delete(c); render(); });
+  pick.append(check, "Porównaj"); box.append(pick);
+  const opts = el("div", null, "opts");
+  if (c.paints.length) {
+    const label = el("label", "Lakier"), select = el("select");
+    select.add(new Option("nie wybrano", ""));
+    c.paints.forEach((p, n) => select.add(new Option(itemText(p), n)));
+    select.value = paint.has(c) ? c.paints.indexOf(paint.get(c)) : "";
+    select.addEventListener("change", () => { select.value === "" ? paint.delete(c) : paint.set(c, c.paints[select.value]); render(); });
+    label.append(select); opts.append(label);
+  }
+  for (const item of c.items) {
+    const l = el("label"), i = el("input"); i.type = "checkbox"; i.checked = extras.get(c)?.has(item.name) ?? false;
+    i.addEventListener("change", () => { const set = extras.get(c) ?? new Set(); i.checked ? set.add(item.name) : set.delete(item.name); extras.set(c, set); render(); });
+    l.append(i, itemText(item) + (item.attrs.length ? ` (${item.attrs.map(eqLabel).join(", ")})` : "")); opts.append(l);
+  }
+  box.append(folder(c.id + "o", "Lakier, opcje i pakiety", opts));
+  const dl = el("dl");
+  for (const [key, label] of relevant(c)) { const item = el("div"); item.append(el("dt", label), el("dd", c[key] ?? "brak danych", c[key] ? "" : "none")); dl.append(item); }
+  box.append(folder(c.id + "t", "Dane techniczne", dl));
+  const std = Object.keys(c.eq).filter(a => c.eq[a] === "s").map(eqLabel).sort((a, b) => a.localeCompare(b, "pl"));
+  box.append(folder(c.id + "s", `Wyposażenie seryjne (${std.length})`, el("p", std.join(", "))));
+  return box;
+}
+function render() {
+  fill("drive", cars.filter(c => !$("fuel").value || c.fuel === $("fuel").value).map(c => c.drive));
+  const max = Number($("max").value) || Infinity;
+  const active = filters.map(f => [f.key, f.test()]).filter(([, t]) => t);
+  const shown = cars.filter(c => ["model","fuel","drive","gearbox"].every(k => !$(k).value || c[k] === $(k).value) && active.every(([k, t]) => (c.n[k] ?? []).some(t)))
+    .map(c => [c, quote(c)]).filter(([, q]) => q && q.total <= max).sort((a, b) => a[1].total - b[1].total);
+  $("count").textContent = shown.length ? `Pasujące konfiguracje: ${shown.length} z ${cars.length}, od najtańszej.` : "Nic nie pasuje. Poluzuj filtry albo je wyczyść.";
+  $("list").replaceChildren(...shown.map(([c, q]) => card(c, q)));
+  renderCompare();
+}
+for (const node of [document.querySelector(".filters"), $("params")]) node.addEventListener("input", render);
+$("diff").addEventListener("change", renderCompare);
+$("unpick").addEventListener("click", () => { picked.clear(); render(); });
+$("reset").addEventListener("click", () => { document.querySelectorAll(".filters input, .filters select, #params input, #eqlist input, #find").forEach(i => i.type === "checkbox" ? i.checked = false : i.value = ""); need.clear(); extras.clear(); paint.clear(); $("find").dispatchEvent(new Event("input")); render(); });
+$("go").addEventListener("click", () => { $("compare").scrollIntoView(); $("cmpTitle").focus(); });
+render();
+</script>
+</body>
+</html>
