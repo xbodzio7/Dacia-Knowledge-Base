@@ -4,10 +4,10 @@
 
 ## Latest verified position
 
-- Current `main`: `6861ae25907b87d324161474e08ff44d4ea4698a` (2026-12-26), verified directly from the live `main` branch ref.
+- Current `main`: `c7dc270bab95ebf97b1dea11fc6c218df475b030` (2026-12-26), verified directly from the live `main` branch ref.
 - PR #1270 is merged as `f5ff8d51f338f50093c7166e9a0f1635f9e3a7b6`; its six required checks passed on exact head `c3d1ef772f705614d2363d2f8f975cc9ca8b6b82`. It recorded the live six-family source-scoped master audit and corrected stale page-review tasks.
 - PR #1271 is merged as `6861ae25907b87d324161474e08ff44d4ea4698a`. The full Python 3.10 CI lane was removed, full tests remain on Python 3.13/3.14, and the required `Python 3.10` context is retained as a no-op; all six required checks passed on exact head `3d3a3d7394110e4068c8a5a529042950a56bc555`.
-- PR #1272 is the only open PR at the latest live search; it persists this accepted plan and the original audit findings matrix. Re-fetch its exact head and six required checks before merge.
+- PR #1272 was merged as `c7dc270bab95ebf97b1dea11fc6c218df475b030` after all six required checks passed on exact head `3caee1d600f57d7c5279cca2185de8cc0459db50`. It persists the accepted plan and original audit findings matrix. No open PRs remained immediately after merge.
 - Post-merge runs on current main: DKB Autonomous Engine #51856534307, Quality #51856534308 and Repository Baselines #51856534366 all completed successfully. The AE execution-report artifact is retained (artifact #17876041456; digest `sha256:3704261124d3eae767124c9edc241d8a236b9c3486f4f6b279f5155d455832f1`). Do not claim details from that artifact unless it is actually inspected.
 - Current canonical baseline from `project/state.json`: 2,217 tests; 49 CSV files; 24,918 master rows; 9,318 configuration values; 278 configuration import specs; 490 value ranges; 28 range import specs; 11,387 availability records; 422 attributes; 30 attribute categories.
 - Current active package remains `latest_official_cennik_current_state_reconciliation_20261215_001`, as recorded in canonical `project/state.json`. All six latest Polish MY26 cennik source identities and all 51 physical pages have retained evidence; the 75 retained exact catalogue-price facts were already compared and matched. The 27 unchanged Duster/Jogger prices have explicit later-source confirmations. Do not repeat these checks or duplicate price rows.
@@ -56,7 +56,7 @@ Original audit findings were checked and recorded in `project/reviews/ORIGINAL_A
 
 ## Resume instruction
 
-Start from live `main`, canonical `project/state.json` and `project/PRODUCT_CLOSURE_PLAN.md`. First verify the original audit findings against live repository evidence. Then build the tested exact-fact reconciliation layer—not a blind Jogger package, another price comparison, a PDF rerun, or a manual rewrite of generated reports.
+Start from live `main`, canonical `project/state.json` and `project/PRODUCT_CLOSURE_PLAN.md`. PR #1272 is merged. Build the tested exact-fact reconciliation layer—not a blind Jogger package, another price comparison, a PDF rerun, or a manual rewrite of generated reports.
 ---
 
 # Latest durable checkpoint — 2026-12-20 (AE scheduled preflight deduplication merged)
