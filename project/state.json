@@ -646,15 +646,15 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; audit remaining named semantic residuals without repeating source extraction.",
     "rationale": "All remaining Bigster current-cennik pages now have page-specific evidence; proceed to current-main six-family residual reconciliation. Page-7 paired dimension semantics remain deferred and non-blocking."
   },
-  "next_package_selection": "Accepted DKB product-closure plan: verify original review findings, then complete exact-fact reconciliation and ranked six-model data gaps using retained evidence.",
-  "rationale": "The Project Owner accepted the durable product-closure plan on 2026-12-26. DKB is now in controlled product-completion mode: verify old audit findings, reconcile retained exact facts, rank and fill genuine data gaps, complete only necessary AE automation, then publish the browser shortlist and final release.",
+  "next_package_selection": "Accepted DKB product-closure plan: exact-fact reconciliation layer over retained current MY26 cennik evidence; initial implementation must remain read-only and fail closed on unsupported report schemas.",
+  "rationale": "PR #1272 merged as c7dc270bab95ebf97b1dea11fc6c218df475b030 after all six required checks passed on exact head 3caee1d600f57d7c5279cca2185de8cc0459db50. The accepted product-closure plan is now canonical. The next step is a tested exact-fact ledger; existing price-only reconciliation (75/75) and six importer contract checks are not a full cell-level audit.",
   "package_replanning": {
     "from_package_id": "jogger_brochure_20251217_source_wide_residual_inventory_20261218_001",
     "to_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Build the tested exact-fact reconciliation layer over retained current-source reports/import specifications and current master natural keys; keep non-machine-comparable evidence and semantic deferrals explicit.",
+  "next_action": "Implement a tested exact-fact reconciliation ledger over retained current-cennik import specifications and report facts; compare only exact machine-readable cells to current master natural keys, fingerprint all inputs, and explicitly classify all other reviewed pages as not machine-comparable/manual review. Do not repeat PDF extraction, OCR or rendering.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -829,7 +829,8 @@
       "Do not change main branch protection or its six required checks.",
       "Never write master data except through the existing protected importer after explicit approval of the exact package ID and manifest SHA-256."
     ],
-    "immediate_next_action": "Build the tested exact-fact reconciliation layer over retained current-source reports/import specifications and current master natural keys; keep non-machine-comparable evidence and semantic deferrals explicit.",
-    "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md"
+    "immediate_next_action": "Implement a tested exact-fact reconciliation ledger over retained current-cennik import specifications and report facts; compare only exact machine-readable cells to current master natural keys, fingerprint all inputs, and explicitly classify all other reviewed pages as not machine-comparable/manual review. Do not repeat PDF extraction, OCR or rendering.",
+    "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md",
+    "last_verified_commit": "c7dc270bab95ebf97b1dea11fc6c218df475b030"
   }
 }
