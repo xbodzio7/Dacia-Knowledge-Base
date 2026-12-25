@@ -1,49 +1,54 @@
-# Cross-chat operational resume plan — 2026-12-23
+# Cross-chat operational resume plan — 2026-12-25 (refreshed)
 
-> **Mandatory entry point for every new DKB chat.** On "kontynuuj", read this checkpoint and canonical `project/state.json`, then refresh live GitHub main, open PRs and exact-head checks. Resume the highest-priority unfinished item without repeating completed extraction, analysis or validation.
+> **Mandatory entry point for every new DKB chat.** On “kontynuuj”, read this checkpoint and canonical `project/state.json`, then refresh live GitHub main, open PRs and exact-head checks. Resume the highest-priority unfinished item without repeating completed extraction, analysis or validation.
 
 ## Latest verified position
 
-- Current `main` SHA: `c4ae61e4f146d1297c25a4b44c3f0d57556f16b8` (2026-12-23), including merged PR #1244 (continuity checkpoint refresh).
-- PR #1244 is merged as `c4ae61e4f146d1297c25a4b44c3f0d57556f16b8`; its six required PR-head checks passed. Post-merge Quality run #51392372870 and Repository Baselines run #51392372703 were still running at the last check.
-- Latest exact-main post-merge runs on that SHA all completed successfully: Quality #51355303371, Repository Baselines #51355303420, DKB Autonomous Engine #51355303384, and Striker local package build #51355303481.
-- PR #1238 (GitHub App Device Flow) and PR #1243 (credential-isolated local AE artifact transport) are merged. PR #1243's transport is a separate credential-bearing process; the Ollama worker remains credential-free. It verifies successful-main task artifact origin, GitHub artifact ZIP digest, safe archive members, canonical source receipt, page-text hashes/sizes, and submits candidate-only results as an isolated review PR. It never writes master data or creates import specs.
-- PR #1217's persistent local Ollama worker is merged as `2d9a1585aa82c434261126b4e12cdeb7ea1a7c6a`. It polls the local inbox and runs bounded retries; it has no GitHub credentials or master-write capability. The owner-confirmed Striker task completed (2 attempts, 130 candidates), so the worker/package must not be rerun or rebuilt for that task.
-- Device Flow was enabled by the owner. Authentication foundation and App token mint were previously confirmed; do not request credentials or broaden App permissions.
-- **The local transport loop is not yet end-to-end:** no trusted AE producer currently publishes `DKB_AE_Local_Task_*` artifacts. The consumer/result publisher exists, but producer and independent AE result intake/canonical-triage orchestration remain to be integrated.
-- Striker task `striker-my26-20261102` is complete (2 attempts, 130 candidates). Canonical provenance-verified triage is complete: 130 candidates, zero conflicts, zero importable candidates, zero import specs and zero master writes. Candidate reconstruction used retained reports and page text; reconstructed files are not byte-identical to the original owner-side candidate files. **Do not rerun Ollama, requeue Striker, regenerate candidates, or repeat PDF extraction/rendering.**
-- Striker pages 4–6 must not be re-parsed: existing master/report coverage already includes 682 availability observations, 11 commercial items with 121 configuration mappings, 453 scalar technical observations and 21 ranges. The remaining useful Striker action is a candidate-ID-to-existing-report/import crosswalk, not new extraction.
-- Six-family current Polish MY26 cennik reconciliation remains read-only: 51 physical pages covered, all 75 retained exact catalogue-price facts match current master, and six semantic deferrals remain. No safe new cennik fact has been identified for immediate import. Do not fabricate tasks, imports or duplicate prices.
-- The latest pre-checkpoint AE run #51355303384 passed all jobs. PR #1244's post-merge baseline and quality runs are pending production completion. Its merge-supervisor job ran successfully, but there was no eligible open PR to merge; therefore first eligible production merge supervision remains unobserved. Baseline-recovery automation likewise awaits its first real eligible failure event. No branch protection or required check was changed.
+- Current `main`: `f5ff8d51f338f50093c7166e9a0f1635f9e3a7b6` (2026-12-25), verified directly from the live `main` branch ref.
+- PR #1270 is merged as `f5ff8d51f338f50093c7166e9a0f1635f9e3a7b6`; its six required checks passed on exact head `c3d1ef772f705614d2363d2f8f975cc9ca8b6b82`. It recorded the live six-family source-scoped master audit and corrected stale page-review tasks.
+- No open PRs were present at the latest live search.
+- Post-merge runs on current main: DKB Autonomous Engine #51856534307, Quality #51856534308 and Repository Baselines #51856534366 all completed successfully. The AE execution-report artifact is retained (artifact #17876041456; digest `sha256:3704261124d3eae767124c9edc241d8a236b9c3486f4f6b279f5155d455832f1`). Do not claim details from that artifact unless it is actually inspected.
+- Current canonical baseline from `project/state.json`: 2,217 tests; 49 CSV files; 24,918 master rows; 9,318 configuration values; 278 configuration import specs; 490 value ranges; 28 range import specs; 11,387 availability records; 422 attributes; 30 attribute categories.
+- Current active package remains `latest_official_cennik_current_state_reconciliation_20261215_001`, as recorded in canonical `project/state.json`. All six latest Polish MY26 cennik source identities and all 51 physical pages have retained evidence; the 75 retained exact catalogue-price facts were already compared and matched. The 27 unchanged Duster/Jogger prices have explicit later-source confirmations. Do not repeat these checks or duplicate price rows.
+- The latest live source-scoped audit was recorded in PR #1270: Sandero 19 links/15 prices/209 commercial mappings/111 scalar/27 availability; Duster 16/0 new current-source prices/64/18; Jogger 13/2/16/2 seat-count/151 availability; Bigster 3/13/86/3 voltage scalar (technical table reuses October evidence); Spring 3/3/10/2 scalar; Striker 11/11/121/480 scalar/682 availability/21 ranges. These are source-code row counts, not a complete printed-cell comparison.
+- Striker page-4 upholstery, page-6 drive_type and page-6 fuel_type imports are completed and merged. The five fuel_type rows (IDs 9349–9353) and eleven drive_type rows (9338–9348) are already in master. Never repeat those imports or their PDF work.
+- No master-data writes were performed during the latest cennik audit or diagnostics.
 
-## Ordered unfinished work
+## Highest-priority unfinished work
 
-1. **Complete the trusted AE task producer and result intake.** Add a main-trusted, idempotent producer that selects only an explicitly eligible package from a fixed registry, bundles its canonical receipt and retained page text, and uploads the exact `DKB_AE_Local_Task_<task_id>` contract. The Striker task is ineligible because it is already complete. The six-family cennik package currently has no safe new semantic fact, so do not publish a fabricated/no-op task merely to exercise the transport. Add independent AE validation of returned result PR provenance and canonical triage before any import consideration.
-2. **Build the Striker candidate-to-existing-import crosswalk** from the preserved 130-candidate triage reports and existing canonical import/report natural keys. Count only exact source-backed facts that resolve to one configuration/attribute and are absent from the correct natural key. If none remain, close the batch with zero additional safe imports. Do not rerun candidate generation or parse pages 4–6 again.
-3. **Prove one genuine protected AE apply/write-back end-to-end** only when a newly evidenced, unambiguous current-source fact exists: plan → explicit package+manifest-hash approval → apply → verify → immutable artifact → protected PR → exact six checks → squash merge. Existing importer/executor/write-back gates are implemented; do not build a duplicate importer or bypass approval.
-4. **Observe automatic merge supervision and baseline recovery in production** on their first eligible PR and first eligible canonical-baseline failure. Until then retain their implemented/pending-observation status; a successful no-op AE run is not proof of a real merge/recovery.
-5. **Resume portfolio missing-data completion** from exact residual evidence after the crosswalk. Keep current official cenniks as the source boundary; no PDF extraction/rendering or duplicate imports. Preserve all six named semantic deferrals.
-6. **Deferred product/data cleanup:** five canonical attribute aliases and historical observation migration; Jogger missing-entry diagnosis; fuel-before-engine filtering; Striker thumbnail/offline fallback. Revisit UI/report changes only after the v1.21.0 release decision. Duster Mini remains deferred, not cancelled.
-7. Keep canonical state/docs synchronized after meaningful changes. `project/state.json` remains canonical; generated counters must come from repository generators, not hand edits.
+1. **Build a truthful current-source printed-cell reconciliation layer.** The existing `tools/official_cennik_current_state_reconciliation.py` is read-only and verifies source identity, 51 page dispositions, retained report fingerprints, six importer contracts and retained catalogue-price facts. It explicitly does *not* independently parse or reconcile every printed equipment/technical cell; its PASS is not a full cell-level reconciliation. Do not re-label its output or the stale reports as complete.
+2. Inspect retained source-specific page reports and their exact schemas, then implement a canonical generator that compares only exact cell facts actually represented in those retained artifacts against current master natural keys. For pages/reports without machine-readable fact ledgers, emit an explicit “not machine-comparable / manual semantic review” disposition; never fabricate a cell inventory. Include current main SHA, source archive SHA-256, page/evidence references, master input fingerprints, duplicate/missing/conflict counts and named deferrals. Generate successor reports through the generator and tests, not manual edits to generated JSON/Markdown.
+3. Refresh the stale six-family residual and post-2026-12-10 delta reporting only after the generator’s scope and tests prove what is and is not compared. Keep overall status `needs_review` while any printed-cell coverage is not machine-verifiable or semantic deferrals remain.
+4. Resume source-backed data completion from exact current-cennik gaps only. Preserve these deferrals without inference: Sandero injection/LPG capacity and interior/trim semantics; Jogger metallic-paint applicability and four Eco-G 120 automatic elasticity slots; Bigster HDC applicability and dimension pairing; Spring Electric 70 power/battery conflict and dimension semantics; Striker Hybrid 150/155 fuel/CO₂ applicability, tyre fitment and interior dimensions; plus any Duster 230/260 V issue recorded in current canonical state. Do not transfer values between powertrain/transmission variants.
+5. After the cell-ledger work, continue the durable AE/portfolio backlog: complete the trusted AE task producer and independent result intake only when a real eligible source-backed task exists; finish the retained Striker candidate-to-existing-import crosswalk without rerunning Ollama or pages 4–6; observe automatic merge supervision and baseline recovery on their first genuine eligible events. Existing protected import/write-back gates are implemented; do not build a duplicate importer or bypass exact-hash approval.
+
+## Explicitly completed — do not repeat
+
+- PRs #1258, #1260, #1261, #1262, #1263, #1265, #1266, #1267, #1268, #1269 and #1270 are merged. PR #1268 added exactly five approved `fuel_type=lpg_petrol` values (IDs 9349–9353); PR #1262 added eleven `drive_type` values (IDs 9338–9348).
+- Six-family cennik page inventory: 51/51 pages already have retained dispositions.
+- Exact catalogue-price reconciliation: 75/75 retained facts matched; 27 unchanged Duster/Jogger price rows reused with separate confirmation dates.
+- Bigster pages 2–3 were reviewed as no-import; Jogger pages 2–8 were verified text-identical and reused. Jogger pages 1 and 9 have their current-edition review.
+- No PDF extraction, OCR, rendering, candidate generation, or Ollama rerun for any completed source/page/task.
+- The generic diagnostic’s Jogger 17-gap ranking is historical-scope analysis, not a current-cennik import queue. Do not import those 17 items blindly.
 
 ## Mandatory operating rules
 
 - GitHub-first; no local clone/sync, Git Bash/terminal, Work, Codex or TinyFish.
+- `project/state.json` is canonical and overrides stale narrative in this checkpoint or older session notes. Refresh live GitHub main/PR/CI state before work.
 - No changes to `main` branch protection or its six required checks: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check.
-- Auto-merge by squash is authorized only after all six checks pass on the exact current PR head and the PR is current/clean.
+- Auto-merge by squash only after all six checks pass on the exact current PR head and the PR is current/clean.
 - Never execute PR-controlled code with write credentials; do not use `pull_request_target` as an approval workaround.
 - Never request or accept private keys/tokens in chat. Do not increase App permissions without explicit owner approval.
+- Never write master data without explicit approval for the exact package ID and manifest SHA-256 through the existing protected apply/write-back path.
 - Never repeat PDF extraction, OCR, rendering, candidate generation or triage when retained verified results already exist.
 - Keep local Ollama loopback-only and credential-free. GitHub credentials belong only in the separate protected transport process.
-- Keep all candidate results review-only until canonical provenance validation, semantic/configuration review, explicit approval and existing protected import/write-back gates pass.
+- Keep candidate results review-only until canonical provenance validation, semantic/configuration review, explicit approval and existing protected import/write-back gates pass.
 - Distinguish `action_required` from failed checks; report exact live status and SHA.
-- At each handoff record verified main SHA, active PR/head, last completed step, exact next action and any required owner action.
+- Update this checkpoint after meaningful progress and before ending a work session.
 
 ## Resume instruction
 
-Start from current main and live PR/run state. The highest-priority engineering task is the trusted AE task producer plus independent result intake, but only publish a package when the fixed eligibility registry contains a real, source-backed task. In parallel, complete the Striker candidate-to-existing-import crosswalk from retained artifacts. Do not rerun the completed Striker worker or repeat any PDF work.
-
-
+Start from live `main` and canonical `project/state.json`. The next concrete engineering task is the tested exact-fact reconciliation layer described above—not a blind Jogger package, another price comparison, a PDF rerun, or a manual rewrite of generated reports.
 ---
 
 # Latest durable checkpoint — 2026-12-20 (AE scheduled preflight deduplication merged)
@@ -3085,3 +3090,11 @@ A review of the successfully built 18-file worker package confirmed that the Str
 - Reports are workflow artifacts only. No import specs, master writes, auto-approval or write credentials. Invalid PRs are recorded as rejected. Registry remains empty, so this is not yet a real worker round-trip.
 - Test baseline increased from 2212 to 2217 for five new focused intake tests. Generated documentation and repository-state checks must confirm the baseline refresh.
 - Do not rerun completed Striker, Ollama or PDF extraction/rendering. The next true end-to-end test must be a newly evidenced unresolved source-backed task.
+
+
+## 2026-12-26 — Python 3.10 CI retirement
+
+- The full Python 3.10 CI matrix lane has been removed. Full quality/test execution remains on Python 3.13 and 3.14.
+- The protected required status context `Python 3.10` is preserved by a lightweight no-op GitHub Actions job. It does not check out code, install Python, compile sources or run tests. Branch protection and required-check names are unchanged.
+- `project/guides/python-runtime-support.md` now documents the actual CI behavior and separates the obsolete CI lane from the still-declared package metadata floor (`requires-python >=3.10`). A future package-floor increase to 3.13 remains a separate coordinated compatibility change.
+- Implemented on the existing PR #1271 branch. Verify the six required checks on its exact latest head before any merge; do not merge if the legacy status context is not accepted as successful by branch protection.
