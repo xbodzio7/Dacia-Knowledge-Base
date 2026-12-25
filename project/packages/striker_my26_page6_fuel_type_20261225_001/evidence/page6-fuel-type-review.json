@@ -1,0 +1,66 @@
+{
+  "source_code": "src_pl_striker_price_my26_20261102",
+  "source_sha256": "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35",
+  "source_path": "PDF/Cenniki/striker-price.pdf",
+  "document_date": "2026-11-02",
+  "market": "PL",
+  "page_count": 8,
+  "origin_artifact_id": 14963738199,
+  "origin_artifact_sha256": "058dd3f3708ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c",
+  "candidate_origin": "ollama_semantic_extraction",
+  "artifact_provenance_receipt": "data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json",
+  "provenance_receipt_sha256": "da4a63f7c6a7d309bb78fc828825df508c3132d401bc065e9434a473d639cdc6",
+  "candidate_ids": [
+    "ollama_00964cc19db535c2a47e8f3c"
+  ],
+  "pages": [
+    {
+      "page": 6,
+      "disposition": "reviewed",
+      "page_text_sha256": "50993f2e10e3b6d7306d3f2afeaca13b1eb5fb27a16667ce05349ec6e42d3be9",
+      "page_text_size_bytes": 6050,
+      "render_sha256": "3e9510cd0e1c8322fd1340f40948ded7bfa38f25ad45dd08b86c75d62d0397ca",
+      "render_size_bytes": 190213
+    }
+  ],
+  "visual_review": {
+    "method": "Existing verified page-6 text/render and retained manual crosswalk reused; no PDF extraction or rendering repeated.",
+    "printed_row_label": "Rodzaj paliwa",
+    "source_value": "Benzyna + LPG",
+    "canonical_value": "lpg_petrol",
+    "alias": {
+      "source_label": "rodzaj paliwa",
+      "attribute_code": "fuel_type",
+      "status": "verified",
+      "rationale": "Exact source wording Benzyna + LPG matches the established active canonical LPG/petrol bi-fuel enum."
+    },
+    "assignment": "Exactly the five existing mild hybrid-G 140 configurations (manual and automatic) are covered by this source column. Hybrid 150/155 descriptions are excluded because benzyna + elektryczny has no approved exact canonical mapping."
+  },
+  "target_configurations": [
+    {
+      "configuration_code": "striker_essential_mildhybridg140_4x2_manual",
+      "value": "lpg_petrol",
+      "source_text": "Benzyna + LPG"
+    },
+    {
+      "configuration_code": "striker_expression_mildhybridg140_4x2_manual",
+      "value": "lpg_petrol",
+      "source_text": "Benzyna + LPG"
+    },
+    {
+      "configuration_code": "striker_expression_mildhybridg140_4x2_automatic",
+      "value": "lpg_petrol",
+      "source_text": "Benzyna + LPG"
+    },
+    {
+      "configuration_code": "striker_extreme_mildhybridg140_4x2_automatic",
+      "value": "lpg_petrol",
+      "source_text": "Benzyna + LPG"
+    },
+    {
+      "configuration_code": "striker_journey_mildhybridg140_4x2_automatic",
+      "value": "lpg_petrol",
+      "source_text": "Benzyna + LPG"
+    }
+  ]
+}
