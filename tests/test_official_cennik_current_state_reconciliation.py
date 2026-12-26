@@ -64,7 +64,7 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
         self.assertEqual(ledger["current_source_count"], 6)
         self.assertEqual(
             set(ledger["reused_technical_source_codes"]),
-            {"src_pl_jogger_price_my26_20261102", "src_pl_bigster_price_my26_20261001"},
+            {"src_pl_duster_price_my26_20260901", "src_pl_jogger_price_my26_20261102", "src_pl_bigster_price_my26_20261001"},
         )
         self.assertTrue(all(item["sha256_verified"] for item in ledger["reused_technical_source_checks"]))
         self.assertTrue(ledger["read_only"])
