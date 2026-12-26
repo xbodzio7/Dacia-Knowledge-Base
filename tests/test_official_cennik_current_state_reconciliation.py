@@ -58,7 +58,7 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
             [1, 9],
         )
 
-    def test_every_page_points_to_existing_retained_evidence(self) -> None:
+    def test_exact_fact_ledger_is_read_only_and_preserves_existing_price_comparison(self) -> None:
         ledger = build_exact_fact_ledger(ROOT, self.manifest)
         prices = compare_retained_catalogue_prices(ROOT)
         self.assertEqual(ledger["current_source_count"], 6)
@@ -67,6 +67,8 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
         self.assertEqual(ledger["pdf_operations"], 0)
         self.assertEqual(prices["facts_compared"], 75)
         self.assertEqual(prices["disposition_counts"], {"already_correct": 75})
+
+    def test_every_page_points_to_existing_retained_evidence(self) -> None:
         for code, pages in PAGE_EVIDENCE.items():
             for page, (_disposition, report_paths) in pages.items():
                 with self.subTest(source_code=code, page=page):
