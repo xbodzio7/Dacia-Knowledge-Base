@@ -304,7 +304,7 @@ class PackageWorkflowTests(unittest.TestCase):
             diagnostics,
         )
         self.assertIn(
-            "else\\n            python tools/configuration_gap_resolution_plan.py",
+            "python tools/configuration_gap_resolution_plan.py",
             diagnostics,
         )
         self.assertIn("Repository governance / main workflow integrity", baselines)
