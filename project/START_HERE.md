@@ -293,3 +293,17 @@ A task is not fully closed while its durable record is stale or contradictory. I
 ## Autonomous Engine work
 
 When changing or diagnosing the DKB Autonomous Engine, also read `project/DKB_AUTONOMOUS_ENGINE_PHASE_1.md` and `project/DKB_AUTONOMOUS_ENGINE_PHASE_2.md`. These documents distinguish verified runtime capabilities from planned capabilities and define the boundary between ChatGPT-session tools, GitHub Actions and external browser/model services.
+
+
+## Single-active-task completion rule (mandatory for every session)
+
+The Project Owner requires tasks to be finished before new tasks are started. This rule overrides any generic tendency to create a fresh workstream at the start of a conversation.
+
+- `project/state.json` is the only task queue and must identify exactly one active task through `next_action` and `next_package.progress.next_action`.
+- At session start, resume that exact task. Do not select a different task, open a parallel package, or expand scope merely because a new session began.
+- First inspect the active task's completion criteria and existing evidence. Do not repeat completed substeps.
+- Continue until the task is complete, or record the precise external blocker and keep the same task active. A blocked task is not permission to switch to unrelated work.
+- Close a task only after its deliverable is saved, its repository/CI state is verified, and `state.json`, `SESSION_CONTINUITY.md`, and the relevant report/receipt are updated.
+- Only after closure may the next task be selected. Record one next action, not a list of simultaneous starts.
+- Maintain one repository writer at a time. A PR merge is a checkpoint, not proof that the larger active task is complete.
+- `SESSION_HISTORY.md` is evidence history, never a competing queue. Never restart completed work recorded there.
