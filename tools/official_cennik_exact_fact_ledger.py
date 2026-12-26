@@ -293,7 +293,11 @@ def build_exact_fact_ledger(root: Path, manifest: dict[str, Any]) -> dict[str, A
             "expected_sha256": expected_sha,
             "actual_sha256": actual_sha,
             "sha256_verified": bool(expected_sha and actual_sha == expected_sha),
-            "status": "verified" if expected_sha and actual_sha == expected_sha else "archive_or_hash_unverified",
+            "status": (
+                "verified" if expected_sha and actual_sha == expected_sha
+                else "sha256_recorded_archive_not_local" if expected_sha and not archive.is_file()
+                else "archive_or_hash_unverified"
+            ),
         })
 
     master_fingerprints = {}
