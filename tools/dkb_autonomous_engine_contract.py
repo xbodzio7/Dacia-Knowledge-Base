@@ -247,7 +247,6 @@ def _check_cennik_preflight_contract() -> None:
 CI_EFFICIENCY_WORKFLOWS = (
     ".github/workflows/sandero-stepway-ecog120-automatic-reporting.yml",
     ".github/workflows/jogger-hybrid155-automatic-reporting.yml",
-    ".github/workflows/jogger-tce110-manual-reporting.yml",
     ".github/workflows/jogger-ecog120-automatic-reporting.yml",
     ".github/workflows/jogger-ecog120-manual-reporting.yml",
     ".github/workflows/configuration-selection-export.yml",

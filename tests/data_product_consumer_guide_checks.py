@@ -100,7 +100,6 @@ class DataProductConsumerGuideChecks(unittest.TestCase):
             "jogger-hybrid155-automatic-reporting.yml",
             "sandero-stepway-ecog120-automatic-reporting.yml",
             "jogger-ecog120-automatic-reporting.yml",
-            "jogger-tce110-manual-reporting.yml",
             "jogger-ecog120-manual-reporting.yml",
             "sandero-ecog120-manual-reporting.yml",
             "configuration-selection-export.yml",
@@ -112,6 +111,9 @@ class DataProductConsumerGuideChecks(unittest.TestCase):
             "data-product-release.yml",
             "data-product-release-download.yml",
         )
+        manual_only_historical_workflows = (
+            "jogger-tce110-manual-reporting.yml",
+        )
         for filename in reporting_workflows:
             with self.subTest(workflow=filename):
                 candidate = (
@@ -122,6 +124,14 @@ class DataProductConsumerGuideChecks(unittest.TestCase):
                 self.assertIn(f'      - ".github/workflows/{filename}"\n', candidate)
                 for expected in expected_paths:
                     self.assertIn(f"      - {expected}\n", candidate)
+                self.assertIn("  workflow_dispatch:", candidate)
+
+        for filename in manual_only_historical_workflows:
+            with self.subTest(manual_only_workflow=filename):
+                candidate = (
+                    REPOSITORY / ".github" / "workflows" / filename
+                ).read_text(encoding="utf-8")
+                self.assertNotIn("  pull_request:\n", candidate)
                 self.assertIn("  workflow_dispatch:", candidate)
 
         for filename in ("quality.yml", "repository-baselines.yml"):
