@@ -18,6 +18,7 @@ from typing import Any
 # source. These two source codes are retained technical evidence, not current
 # price-edition selectors.
 REUSED_TECHNICAL_SOURCE_CODES = {
+    "src_pl_duster_price_my26_20260901",
     "src_pl_jogger_price_my26_20261102",
     "src_pl_bigster_price_my26_20261001",
 }
