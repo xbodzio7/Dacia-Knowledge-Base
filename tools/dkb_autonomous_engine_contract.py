@@ -374,22 +374,22 @@ def _check_trusted_result_intake_contract() -> None:
         raise SystemExit("Trusted result-intake trigger contract failed: " + "; ".join(missing))
 
     try:
-        from dkb_ae_github_transport import TransportError, dispatch_trusted_intake
+        import dkb_ae_github_transport as transport_module
     except ModuleNotFoundError:
-        from tools.dkb_ae_github_transport import TransportError, dispatch_trusted_intake
-    with patch("dkb_ae_github_transport._request", return_value=b"") as request:
-        dispatched = dispatch_trusted_intake("test-token", "sample-task", 123, "a" * 40)
+        from tools import dkb_ae_github_transport as transport_module
+    with patch.object(transport_module, "_request", return_value=b"") as request:
+        dispatched = transport_module.dispatch_trusted_intake("test-token", "sample-task", 123, "a" * 40)
         assert dispatched == {"status": "dispatched"}
         request.assert_called_once()
         args, kwargs = request.call_args
-        assert args == (f"/repos/{'xbodzio7/Dacia-Knowledge-Base'}/dispatches", "test-token")
+        assert args == ("/repos/xbodzio7/Dacia-Knowledge-Base/dispatches", "test-token")
         assert kwargs["method"] == "POST"
         assert kwargs["payload"]["event_type"] == "dkb_ae_result_pr_submitted"
         assert kwargs["payload"]["client_payload"] == {
             "task_id": "sample-task", "pull_request_number": 123, "head_sha": "a" * 40,
         }
-    with patch("dkb_ae_github_transport._request", side_effect=TransportError("dispatch unavailable")):
-        failed = dispatch_trusted_intake("test-token", "sample-task", 123, "a" * 40)
+    with patch.object(transport_module, "_request", side_effect=transport_module.TransportError("dispatch unavailable")):
+        failed = transport_module.dispatch_trusted_intake("test-token", "sample-task", 123, "a" * 40)
         assert failed["status"] == "failed"
         assert "dispatch unavailable" in failed["error"]
 
