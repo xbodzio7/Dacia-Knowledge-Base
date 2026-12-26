@@ -13,6 +13,15 @@ import json
 from pathlib import Path
 from typing import Any
 
+# The current Jogger edition reuses pages 2–8 from November; the current
+# Bigster cennik explicitly dates its technical table to the verified October
+# source. These two source codes are retained technical evidence, not current
+# price-edition selectors.
+REUSED_TECHNICAL_SOURCE_CODES = {
+    "src_pl_jogger_price_my26_20261102",
+    "src_pl_bigster_price_my26_20261001",
+}
+
 MASTER_PATHS = {
     "configuration_attribute_values": "data/master/configuration_attribute_values.csv",
     "configuration_attribute_value_ranges": "data/master/configuration_attribute_value_ranges.csv",
@@ -50,7 +59,8 @@ def _normal(value: Any) -> str:
 def _fact(kind: str, row: dict[str, Any], spec: dict[str, Any], path: str,
           source_dates: dict[str, str]) -> dict[str, Any] | None:
     source = _normal(row.get("source_code") or spec.get("source_code"))
-    if not source or source not in source_dates:
+    allowed_sources = set(source_dates["current"]) | (set(source_dates) - {"current"})
+    if not source or source not in allowed_sources:
         return None
     config = _normal(row.get("configuration_code"))
     if not config:
@@ -59,7 +69,8 @@ def _fact(kind: str, row: dict[str, Any], spec: dict[str, Any], path: str,
         "kind": kind,
         "configuration_code": config,
         "source_code": source,
-        "observation_date": _normal(row.get("observation_date") or spec.get("observation_date") or source_dates[source]),
+        "source_role": "current" if source in source_dates["current"] else "reused_technical",
+        "observation_date": _normal(row.get("observation_date") or spec.get("observation_date") or source_dates.get(source) or source_dates["current"].get(source)),
         "source_page": row.get("source_page") or spec.get("source_page"),
         "source_text": _normal(row.get("source_text") or row.get("source_label") or row.get("notes")),
         "spec_path": path,
@@ -145,7 +156,13 @@ def _master_payload(kind: str, row: dict[str, str]) -> tuple[str, ...]:
 def build_exact_fact_ledger(root: Path, manifest: dict[str, Any]) -> dict[str, Any]:
     """Compare retained import-spec facts with current master natural keys."""
     current_sources = manifest.get("current_sources", [])
-    source_dates = {item["source_code"]: item["document_date"] for item in current_sources}
+    current_dates = {item["source_code"]: item["document_date"] for item in current_sources}
+    reused_dates = {
+        item["source_code"]: item["document_date"]
+        for item in manifest.get("historical_sources", [])
+        if item.get("source_code") in REUSED_TECHNICAL_SOURCE_CODES
+    }
+    source_dates = {"current": current_dates, **reused_dates}
     facts: list[dict[str, Any]] = []
     fingerprints: dict[str, dict[str, str]] = {}
 
@@ -262,8 +279,10 @@ def build_exact_fact_ledger(root: Path, manifest: dict[str, Any]) -> dict[str, A
     return {
         "status": "review_required" if any(key != "already_correct" for key in counts) else "pass",
         "scope": "exact rows from retained import specifications tied to the six manifest-selected current cennik source codes; not an independent OCR/printed-cell extraction",
-        "current_source_codes": sorted(source_dates),
-        "current_source_count": len(source_dates),
+        "current_source_codes": sorted(current_dates),
+        "current_source_count": len(current_dates),
+        "reused_technical_source_codes": sorted(reused_dates),
+        "eligible_source_codes": sorted(set(current_dates) | set(reused_dates)),
         "spec_files_with_current_source_rows": len(fingerprints),
         "spec_fingerprints": fingerprints,
         "master_fingerprints": master_fingerprints,
