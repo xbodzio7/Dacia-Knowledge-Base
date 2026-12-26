@@ -1,5 +1,14 @@
 # Repository Handoff Package
 
+## Live update — 2026-12-26 after PR #1276
+
+- PR #1275, containing this handoff package, is merged. PR #1276 is also merged as `847a10f3bff9a3531d302284d0d62db5841ed65a`; it fixes the multiline Python CI matrix parser. Its six required PR checks passed on exact head `a9cf0e402282b5f09d2b9702ac03b198c54214d2`, and the trusted-main workflow-integrity check passed on the merge commit.
+- Current `main` checkpoint: `847a10f3bff9a3531d302284d0d62db5841ed65a`. No open PRs were observed at the time of this update. Remaining main Quality jobs were still running; re-check before claiming all post-merge CI has completed.
+- Pages audit found an existing generated buyer page (`docs/index.html`), generator (`tools/offer_page.py`) and a CI freshness warning (`.github/workflows/quality.yml`). It is not published: repository metadata says `has_pages=false`, no Pages deployment workflow/configuration was found, and the intended URL is unverified. The page contains 82 active configurations across seven displayed model labels. Duster's original displayed price dates do not surface its separate latest-source confirmation dates. Pages publication remains deferred until exact-fact reconciliation and high-impact data completion.
+- Per owner instruction, the third-party rights audit is deferred to the final public-release stage. This does not authorize publication of unverified third-party material before that review.
+- Handoff has not been accepted by an incoming executor. The single-writer rule remains active; all branches and pending write/import operations still require a complete owner/status inventory.
+
+
 **Prepared:** 2026-12-26  
 **Repository:** [xbodzio7/Dacia-Knowledge-Base](https://github.com/xbodzio7/Dacia-Knowledge-Base)  
 **Canonical branch:** `main`  
@@ -22,7 +31,7 @@ At preparation time:
 1. Read `project/state.json`. It is canonical and overrides this document if state has advanced.
 2. Read `project/PRODUCT_CLOSURE_PLAN.md`, `project/SESSION_CONTINUITY.md`, `project/AUTONOMOUS_MAINTAINER.md`, `project/QUALITY_AND_SOURCE_VALIDATION_PROTOCOL.md`, `project/START_HERE.md`, and `project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md`.
 3. Fetch live GitHub `main`, all open PRs, the exact head/base of each PR, required checks and recent workflow runs. Never rely on the SHAs/statuses in a stale handoff.
-4. PR #1273 has already been retired as superseded by PR #1275. Verify that #1273 remains closed and use #1275 as the single handoff/state PR.
+4. PR #1273 remains closed without merge. PR #1275 (this handoff package) and PR #1276 (workflow-integrity parser fix) are merged; do not reopen either PR.
 5. Run the canonical repository state and report freshness checks using the repository's documented execution path. If local execution is unavailable, use supported trusted-main workflows; do not claim a check ran unless an exact run/result is recorded.
 6. Continue the next package from `project/state.json`, not from a guessed task or this prose.
 
@@ -175,7 +184,7 @@ The transfer is operationally complete when:
 - [ ] No stale/open PR is mistaken for merged work; every open PR has an owner and next step.
 - [ ] The incoming executor can identify canonical data, source evidence, import gates and required checks from repository docs alone.
 - [ ] The incoming executor confirms access to the repository and required read/write permissions without sharing secrets.
-- [ ] The first resumed task is the P0 baseline/PR cleanup followed by the P1 exact-fact reconciliation.
+- [ ] The first resumed product task is the read-only exact-fact reconciliation using retained reports/import specs only; Pages publication follows data reconciliation and high-impact data completion.
 - [ ] No completed extraction/import/review is scheduled for repetition.
 
 **Owner handoff note:** Merging this package alone does not transfer repository responsibility. Transfer is complete only after the handoff package is merged, every open PR/branch/workflow/write-import operation and its owner is accounted for, exact `main` SHA and next task are recorded, the incoming executor confirms repository access/permissions and accepts that exact starting point, and the outgoing executor stops all writes. Until that explicit acceptance is recorded, the current executor remains the sole repository writer.
