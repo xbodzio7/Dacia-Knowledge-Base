@@ -2,6 +2,11 @@
 
 Notable repository, data and release changes, newest first. The current milestone and outstanding work are maintained in [project/state.json](project/state.json); this file is historical and is not the project status page.
 
+## 2026-12-26 — README i poradnik
+
+- README po polsku, wydanie v1.21.0, poprawiony przykład `configuration-shortlist`.
+- Opis narzędzi przeniesiony do `project/guides/cli-reference.md`.
+
 ## 2026-12-24 — documentation and product-readiness baseline
 
 - Replaced the oversized project-diary README with a concise product description, three primary use cases, quick-start instructions, data principles and links to canonical documentation.
