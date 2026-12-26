@@ -19,7 +19,7 @@ Narzędzia nie tworzą rekomendacji zakupowych, nie uzupełniają brakujących w
 ## Wymagania
 
 - lokalna kopia repozytorium Dacia Knowledge Base,
-- Python zgodny z bramką projektu (3.10 lub 3.13),
+- Python zgodny z bramką projektu (zalecany 3.14, testowany także 3.13),
 - dostęp do internetu podczas pobierania publicznego wydania; później opcjonalnie także do wyświetlenia oficjalnych zdjęć modeli w shortliście,
 - pusty albo nieistniejący katalog docelowy.
 
@@ -31,15 +31,15 @@ Z katalogu repozytorium uruchom:
 
 ```bash
 python tools/dkb.py data-product-release-download \
-  --version 1.20.0 \
-  --output-directory ../dkb-data-products-v1.20.0
+  --version 1.21.0 \
+  --output-directory ../dkb-data-products-v1.21.0
 ```
 
 Komenda wymaga dokładnej wersji `MAJOR.MINOR.PATCH`. Nie obsługuje mutowalnego aliasu `latest`.
 
 Przed opublikowaniem workspace komenda:
 
-- odczytuje publiczny GitHub Release dla tagu `data-products-v1.20.0`,
+- odczytuje publiczny GitHub Release dla tagu `data-products-v1.21.0`,
 - rozwiązuje tag do konkretnego commita,
 - wymaga dokładnie trzech kanonicznych assetów,
 - sprawdza `data-product-release-manifest.json` i `SHA256SUMS`,
@@ -55,7 +55,7 @@ Po sukcesie podsumowanie terminalowe pokazuje zweryfikowane punkty wejścia. Dla
 Po sukcesie otwórz:
 
 ```text
-../dkb-data-products-v1.20.0/index.html
+../dkb-data-products-v1.21.0/index.html
 ```
 
 Strona działa bez serwera, JavaScriptu, zewnętrznych stylów i fontów. Zawiera:
@@ -89,7 +89,7 @@ Z przeglądarki można pobrać deterministyczny plik JSON z wyborem konfiguracji
 contents/comparison-bundle/configuration-comparison-workbook.xlsx
 ```
 
-Skoroszyt zawiera sześć arkuszy: `Overview`, `Scopes`, `Configurations`, `Comparisons`, `Sources` i `Artifacts`. Nie zawiera formuł, makr, rankingów ani rekomendacji.
+Skoroszyt zawiera osiem arkuszy: `Overview`, `Scopes`, `Configurations`, `Equipment`, `Commercial Offers`, `Comparisons`, `Sources` i `Artifacts`. Nie zawiera formuł, makr, rankingów ani rekomendacji.
 
 ### Manifest bundle
 
@@ -147,7 +147,7 @@ Generator:
 - nie generuje par między zakresami,
 - tworzy JSON, Markdown, CSV i HTML dla grup porównywalnych,
 - zachowuje singletony w manifeście,
-- tworzy deterministyczny sześciarkuszowy XLSX,
+- tworzy deterministyczny ośmioarkuszowy XLSX,
 - publikuje wynik transakcyjnie.
 
 Można też wskazać kody bez pliku shortlisty:
@@ -167,7 +167,7 @@ Po skopiowaniu, synchronizacji albo archiwizacji workspace uruchom kontrolę ca�
 
 ```bash
 python tools/dkb.py data-product-workspace-verify \
-  --workspace-directory ../dkb-data-products-v1.20.0
+  --workspace-directory ../dkb-data-products-v1.21.0
 ```
 
 Weryfikator tylko odczytuje pliki. Ponownie sprawdza:
@@ -184,7 +184,7 @@ Dla automatyzacji użyj stabilnego raportu JSON:
 
 ```bash
 python tools/dkb.py data-product-workspace-verify \
-  --workspace-directory ../dkb-data-products-v1.20.0 \
+  --workspace-directory ../dkb-data-products-v1.21.0 \
   --json
 ```
 
@@ -206,8 +206,8 @@ Przykład ponownego pobrania:
 
 ```bash
 python tools/dkb.py data-product-release-download \
-  --version 1.20.0 \
-  --output-directory ../dkb-data-products-v1.20.0-fresh
+  --version 1.21.0 \
+  --output-directory ../dkb-data-products-v1.21.0-fresh
 ```
 
 ## 7. Proweniencja i niezależna kontrola
@@ -220,7 +220,7 @@ assets/
 
 Katalog zawiera:
 
-- `data-products-v1.20.0.zip`,
+- `dacia-knowledge-base-data-products-v1.21.0.zip`,
 - `data-product-release-manifest.json`,
 - `SHA256SUMS`.
 
@@ -243,7 +243,7 @@ Produkty zachowują następujące zasady:
 
 | Zadanie | Polecenie lub plik |
 |---|---|
-| Pobranie wydania | `data-product-release-download --version 1.20.0` |
+| Pobranie wydania | `data-product-release-download --version 1.21.0` |
 | Główna nawigacja | `index.html` |
 | Filtrowanie konfiguracji | `contents/shortlist/configuration-shortlist.html` |
 | Nawigacja modeli i zakresów | `contents/cross-model/cross-model-comparison-view.html` |
@@ -255,6 +255,6 @@ Produkty zachowują następujące zasady:
 
 ## 10. Kontrakt wersji
 
-Zawsze zapisuj używaną wersję w skryptach, instrukcjach i wynikach automatyzacji. Dla tego przewodnika wersją referencyjną jest `1.20.0`, tag `data-products-v1.20.0`.
+Zawsze zapisuj używaną wersję w skryptach, instrukcjach i wynikach automatyzacji. Dla tego przewodnika wersją referencyjną jest `1.21.0`, tag `data-products-v1.21.0`.
 
 Nowa wersja wydania jest osobnym, niezmiennym snapshotem. Nie zakładaj, że katalog wcześniejszej wersji można bezpiecznie aktualizować przez kopiowanie wybranych plików z nowszej wersji.
