@@ -21,6 +21,7 @@ from typing import Any
 
 from official_cennik_current_master_contract_audit import audit
 from official_cennik_current_source_preflight import validate as validate_source_preflight
+from official_cennik_exact_fact_ledger import build_exact_fact_ledger
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path("data/source_intake/official_cennik_source_priority_20261215.json")
@@ -470,6 +471,7 @@ def run(root: Path = ROOT) -> dict[str, Any]:
     page_evidence = validate_page_evidence(root, manifest)
     contract_audit = audit(root)
     source_to_master_price_comparison = compare_retained_catalogue_prices(root)
+    exact_fact_ledger = build_exact_fact_ledger(root, manifest)
     input_fingerprints = []
     for relative in (str(MANIFEST), *MASTER_INPUTS):
         path = root / relative
@@ -512,6 +514,7 @@ def run(root: Path = ROOT) -> dict[str, Any]:
         "page_evidence_reconciliation": page_evidence,
         "six_model_importer_contract_audit": contract_audit,
         "source_to_master_price_comparison": source_to_master_price_comparison,
+        "exact_fact_ledger": exact_fact_ledger,
         "current_master_input_fingerprints": input_fingerprints,
         "named_non_blocking_deferrals": NAMED_DEFERRALS,
         "scope_boundary": [
