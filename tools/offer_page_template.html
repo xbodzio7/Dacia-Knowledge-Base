@@ -72,17 +72,17 @@ td{white-space:pre-line}
 <div class="wide"><table id="table"></table></div></section>
 <p id="count" aria-live="polite"></p>
 <div id="list"></div>
-<p>Bagażnik i masa mogą być u producenta mierzone lub opisane różnymi metodami, więc porównuj je ostrożnie.</p>
+<p>Bagażnik: „l VDA” to pomiar według normy VDA/ISO 3832; innych liczb nie porównuj z nim bezpośrednio. Filtr używa VDA, a gdy go brak, dostępnej wartości. Masy mogą być opisane różnymi metodami.</p>
 <div id="bar" hidden><span id="barText" aria-live="polite"></span><button type="button" id="go">Pokaż porównanie</button></div>
 </main>
 <script>
 const cars = __DATA__;
-const labels = {power:"Moc",consumption:"Zużycie paliwa",energy:"Zużycie energii",boot:"Bagażnik",length:"Długość",mass:"Masa pojazdu",trailer:"Przyczepa hamowana",seats:"Liczba miejsc"};
+const labels = {power:"Moc",consumption:"Zużycie paliwa",energy:"Zużycie energii",boot:"Bagażnik",boot_folded:"Bagażnik po złożeniu siedzeń",length:"Długość",mass:"Masa pojazdu",trailer:"Przyczepa hamowana",seats:"Liczba miejsc"};
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 const fill = (id, values) => { const old = $(id).value; $(id).replaceChildren(new Option("wszystkie", "")); [...new Set(values)].sort().forEach(v => $(id).add(new Option(v, v))); $(id).value = values.includes(old) ? old : ""; };
 for (const key of ["model","fuel","drive","gearbox"]) fill(key, cars.map(c => c[key]));
-const units = {power:"kW",consumption:"l/100 km",energy:"kWh/100 km",boot:"l",length:"mm",mass:"kg",trailer:"kg",seats:""};
+const units = {power:"kW",consumption:"l/100 km",energy:"kWh/100 km",boot:"l",boot_folded:"l",length:"mm",mass:"kg",trailer:"kg",seats:""};
 const filters = [];
 for (const [key, label] of Object.entries(labels)) {
   const values = [...new Set(cars.flatMap(c => c.n[key] ?? []))].sort((a, b) => a - b);
