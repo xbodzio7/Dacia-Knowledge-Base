@@ -293,7 +293,7 @@ class PackageWorkflowTests(unittest.TestCase):
             "- name: Upload source-gap diagnostic reports", 1
         )[0]
         self.assertIn("missing-data-analysis-json-copy.exit-code", diagnostics)
-        self.assertIn("configuration-gap-resolution-plan-json-copy.exit-code", diagnostics)
+        self.assertIn("configuration-gap-resolution-plan-copy.exit-code", diagnostics)
         self.assertIn(
             '${RUNNER_TEMP}/configuration-gap-resolution-plan/configuration-gap-resolution-plan.json',
             diagnostics,
