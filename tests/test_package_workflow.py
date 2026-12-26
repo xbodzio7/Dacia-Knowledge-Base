@@ -295,7 +295,11 @@ class PackageWorkflowTests(unittest.TestCase):
         self.assertIn("missing-data-analysis-json-copy.exit-code", diagnostics)
         self.assertIn("configuration-gap-resolution-plan-copy.exit-code", diagnostics)
         self.assertIn(
-            '${RUNNER_TEMP}/configuration-gap-resolution-plan/configuration-gap-resolution-plan.json',
+            '"${RUNNER_TEMP}/configuration-gap-resolution-plan.json"',
+            diagnostics,
+        )
+        self.assertIn(
+            '"${RUNNER_TEMP}/configuration-gap-resolution-plan.md"',
             diagnostics,
         )
         self.assertNotIn("existing_configuration_missing_data_analysis.py", diagnostics)
