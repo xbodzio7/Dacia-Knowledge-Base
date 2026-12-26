@@ -1,6 +1,6 @@
 # Original DKB Audit Findings — Status as of 2026-12-26
 
-**Purpose:** Prevent old review findings from being lost or reworked. This is a live status matrix, not a claim that every issue is closed. Evidence below was checked against the live `main` tree at `6861ae25907b87d324161474e08ff44d4ea4698a`.
+**Purpose:** Prevent old review findings from being lost or reworked. This is a live status matrix, not a claim that every issue is closed. Evidence below was originally checked against `main` at `6861ae25907b87d324161474e08ff44d4ea4698a`; handoff refresh on 2026-12-26 also verified the live `main` at `1d4e052de68de2eb845c5c198bfdfe7ed2393a3b`.
 
 | Original finding | Current status | Verified evidence | Remaining action |
 |---|---|---|---|
@@ -12,10 +12,13 @@
 | Many one-off page-review commands should become one config-driven batch command | **Unresolved** | `tools/dkb.py` still registers separate page-specific ambiguity-review commands (Bigster, Duster Mini, Jogger, Sandero and Stepway). `tools/residual_review_bundle.py` selects one package ID and extracts/renders one page; it is not a config-driven multi-package review runner. | Do not add another one-off command. If still needed after the exact-fact audit, define a declarative review manifest and one bounded batch entry point with per-item provenance, failure isolation and no implicit imports. |
 | MIT licence could be mistaken as covering Dacia PDFs/photos/marks | **Policy resolved; asset inventory remains open** | PR #1256 added `project/SOURCE_MATERIAL_RIGHTS.md`; `LICENSE` and README explicitly exclude third-party source materials. The policy says permission-unverified assets must be excluded from public release. | Inventory assets proposed for public release and record rights disposition; exclude unverified PDFs/photos/logos from Pages/release bundles. |
 | Root directory contains operational scripts and transient page files | **Unresolved** | Live root still contains `Pull.bat`, `Install-DKBLocalOllamaAgent.ps1`, `Start-DKBLocalOllamaAgent.ps1`, `run-striker-ollama.ps1`, `run-striker-triage.ps1` and `page-*.triage.json` files. `scripts/` currently contains only `validate_data.py`. | Classify each file as supported entry point, retained evidence or obsolete artifact. Move maintained scripts into appropriate subdirectories and preserve required compatibility wrappers; archive/remove transient files only with provenance and dependency checks. |
-| Publish a browser shortlist via GitHub Pages | **Not yet implemented** | Repository metadata currently reports `has_pages=false`; no Pages publication is configured. | Defer until current-data coverage and public asset rights are verified. Then publish a snapshot-dated, browser-only shortlist/comparator. |
+| Publish a browser shortlist via GitHub Pages | **Implemented; operational verification outstanding** | PR #1274 is merged. Live repository metadata now reports Pages enabled and the published URL is https://xbodzio7.github.io/Dacia-Knowledge-Base/. | Verify deployment health, current data snapshot/date warnings, and public asset rights. Pages being enabled does not prove that every asset is rights-cleared or the deployed data is current. |
 | Final release and simple update cadence | **Partially resolved** | `PRODUCT_COMPLETION_STANDARD.md` documents completion criteria and reconciliation after each new official Polish price list. The latest documented public offline release remains v1.20.0 (2026-10-01 snapshot). | Prepare a new stable release only after data, rights, Pages/consumer usability and exact-commit validation gates pass. |
 
 ## Verified decisions
+
+- The original Pages status is superseded: PR #1274 is merged and repository metadata now reports Pages enabled; live deployment and rights review remain required.
+- The repository handoff instructions are being consolidated in `project/REPOSITORY_HANDOFF.md`; this document remains the audit-finding matrix, not the sole handoff source.
 
 - PR #1256 is reused as evidence for README/history, product-completion criteria and third-party rights policy; these changes must not be repeated.
 - PR #1271 is reused as evidence for removal of full Python 3.10 CI execution; branch protection and required status names were not changed.
