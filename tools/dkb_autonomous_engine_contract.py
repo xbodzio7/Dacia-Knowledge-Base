@@ -5,6 +5,7 @@ import hashlib
 import json
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 from dkb_autonomous_engine_planner import build_plan, planner_exit_code
 from dkb_autonomous_engine_executor import EXECUTOR_REGISTRY, _markdown, execution_spec, preflight_spec
@@ -343,7 +344,58 @@ def _check_baseline_repair_contract(content: str) -> None:
         )
 
 
+def _check_trusted_result_intake_contract() -> None:
+    workflow = (ROOT / ".github" / "workflows" / "dkb-ae-trusted-result-intake.yml").read_text(encoding="utf-8")
+    transport = (ROOT / "tools" / "dkb_ae_github_transport.py").read_text(encoding="utf-8")
+    required_workflow = (
+        '    - cron: "3 * * * *"',
+        "  repository_dispatch:",
+        "    types: [dkb_ae_result_pr_submitted]",
+        "  workflow_dispatch:",
+        "if: github.ref == 'refs/heads/main'",
+        "          ref: main",
+        "          persist-credentials: false",
+        "  actions: read",
+        "  contents: read",
+        "  pull-requests: read",
+    )
+    missing = [marker for marker in required_workflow if marker not in workflow]
+    if "pull_request_target:" in workflow or "pull_request:" in workflow:
+        missing.append("intake must not run from pull-request event context")
+    required_transport = (
+        "def dispatch_trusted_intake(",
+        'f"/repos/{REPOSITORY}/dispatches"',
+        '"event_type": "dkb_ae_result_pr_submitted"',
+        '"pull_request_number": pr_number',
+        "intake_dispatch = dispatch_trusted_intake(token, task_id, pr.get(\"number\"), commit_sha)",
+    )
+    missing.extend(marker for marker in required_transport if marker not in transport)
+    if missing:
+        raise SystemExit("Trusted result-intake trigger contract failed: " + "; ".join(missing))
+
+    try:
+        from dkb_ae_github_transport import TransportError, dispatch_trusted_intake
+    except ModuleNotFoundError:
+        from tools.dkb_ae_github_transport import TransportError, dispatch_trusted_intake
+    with patch("dkb_ae_github_transport._request", return_value=b"") as request:
+        dispatched = dispatch_trusted_intake("test-token", "sample-task", 123, "a" * 40)
+        assert dispatched == {"status": "dispatched"}
+        request.assert_called_once()
+        args, kwargs = request.call_args
+        assert args == (f"/repos/{'xbodzio7/Dacia-Knowledge-Base'}/dispatches", "test-token")
+        assert kwargs["method"] == "POST"
+        assert kwargs["payload"]["event_type"] == "dkb_ae_result_pr_submitted"
+        assert kwargs["payload"]["client_payload"] == {
+            "task_id": "sample-task", "pull_request_number": 123, "head_sha": "a" * 40,
+        }
+    with patch("dkb_ae_github_transport._request", side_effect=TransportError("dispatch unavailable")):
+        failed = dispatch_trusted_intake("test-token", "sample-task", 123, "a" * 40)
+        assert failed["status"] == "failed"
+        assert "dispatch unavailable" in failed["error"]
+
+
 def check() -> None:
+    _check_trusted_result_intake_contract()
     content = WORKFLOW.read_text(encoding="utf-8")
     producer_path = ROOT / ".github" / "workflows" / "dkb-ae-local-task-producer.yml"
     producer_content = producer_path.read_text(encoding="utf-8")
