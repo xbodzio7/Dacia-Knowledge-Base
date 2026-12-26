@@ -345,6 +345,23 @@ def _check_baseline_repair_contract(content: str) -> None:
 
 def check() -> None:
     content = WORKFLOW.read_text(encoding="utf-8")
+    producer_path = ROOT / ".github" / "workflows" / "dkb-ae-local-task-producer.yml"
+    producer_content = producer_path.read_text(encoding="utf-8")
+    producer_required = (
+        "  workflow_dispatch:",
+        "  push:",
+        '      - ".github/workflows/dkb-ae-local-task-producer.yml"',
+        '      - "tools/dkb_ae_task_producer.py"',
+        '      - "data/source_intake/dkb_ae_local_task_registry.json"',
+        '      - "data/source_intake/verified_input_bundle_receipts/**"',
+    )
+    missing_producer = [marker for marker in producer_required if marker not in producer_content]
+    if "  schedule:" in producer_content:
+        missing_producer.append("scheduled producer polling must remain disabled while registry changes are event-triggered")
+    if missing_producer:
+        raise SystemExit(
+            "DKB AE task-producer trigger contract failed: " + "; ".join(missing_producer)
+        )
     executor_content = EXECUTOR.read_text(encoding="utf-8") if EXECUTOR.is_file() else ""
     required = (
         'cron: "7,17,27,37,47,57 * * * *"',
