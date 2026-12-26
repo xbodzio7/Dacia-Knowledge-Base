@@ -400,6 +400,33 @@ def _candidate_payloads(work_root: Path, task_id: str) -> tuple[list[tuple[str, 
     return files, receipt
 
 
+def dispatch_trusted_intake(token: str, task_id: str, pr_number: int,
+                            head_sha: str) -> dict[str, str]:
+    """Wake trusted-main intake after publishing a result PR; polling remains a fallback."""
+    if (not TASK_ID_RE.fullmatch(task_id) or type(pr_number) is not int or pr_number < 1
+            or not re.fullmatch(r"[0-9a-f]{40}", str(head_sha))):
+        return {"status": "failed", "error": "Result PR identity is invalid"}
+    try:
+        _request(
+            f"/repos/{REPOSITORY}/dispatches",
+            token,
+            method="POST",
+            payload={
+                "event_type": "dkb_ae_result_pr_submitted",
+                "client_payload": {
+                    "task_id": task_id,
+                    "pull_request_number": pr_number,
+                    "head_sha": head_sha,
+                },
+            },
+        )
+    except TransportError as exc:
+        # The result PR is already safely published. Do not report submission failure:
+        # the hourly trusted-main scan remains a recovery path if dispatch is unavailable.
+        return {"status": "failed", "error": str(exc)}
+    return {"status": "dispatched"}
+
+
 def submit_results(token: str, task_id: str, work_root: Path) -> dict[str, Any]:
     if not TASK_ID_RE.fullmatch(task_id):
         raise TransportError("task_id is not a safe identifier")
@@ -462,9 +489,14 @@ def submit_results(token: str, task_id: str, work_root: Path) -> dict[str, Any]:
             "No importer or master-data write is authorized by this PR."
         ),
     })
-    return {"pull_request_number": pr.get("number"), "pull_request_url": pr.get("html_url"),
-            "branch": branch, "head_sha": commit_sha, "candidate_files": len(receipt["candidate_files"]),
-            "candidate_count": receipt["candidate_count"], "master_data_mutated": False}
+    intake_dispatch = dispatch_trusted_intake(token, task_id, pr.get("number"), commit_sha)
+    result = {"pull_request_number": pr.get("number"), "pull_request_url": pr.get("html_url"),
+              "branch": branch, "head_sha": commit_sha, "candidate_files": len(receipt["candidate_files"]),
+              "candidate_count": receipt["candidate_count"], "master_data_mutated": False,
+              "intake_dispatch": intake_dispatch["status"]}
+    if "error" in intake_dispatch:
+        result["intake_dispatch_error"] = intake_dispatch["error"]
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:
