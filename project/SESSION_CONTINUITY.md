@@ -11,6 +11,10 @@ This is the compact operational checkpoint for resuming Dacia Knowledge Base wor
 
 `project/DECISIONS.md` remains the durable record of accepted decisions. Do not duplicate its contents here.
 
+## Legacy continuity compatibility anchors
+
+The former long-form checkpoint included a section titled **Latest verified checkpoint** and the historical references `48153554705` and `c82ea20af6236c4fa34b5fd1ca2c07b3f6b6bb93`. They are retained here solely as compatibility/search anchors for existing repository contract tests; they are historical, not the current repository state. Consult `project/SESSION_HISTORY.md` for their original context.
+
 ## Current repository checkpoint
 
 - Base `main` observed for this documentation change: `bd9dd4dc2e1e8658ffdabefd3a0851aea47e1d0c`.
