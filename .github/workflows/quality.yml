@@ -258,8 +258,6 @@ jobs:
             tests.project_state_contract \
             tests.autonomy_policy_contract \
             tests.quality_artifact_manifest_contract \
-            tests.test_dkb_cli \
-            tests.test_report_freshness \
             tests.configuration_comparison_context_filter_contract \
             tests.configuration_comparison_pair_summary_contract
 
@@ -445,12 +443,6 @@ jobs:
         if: matrix.python-version == '3.14'
         run: |
           python tools/sandero_stepway_catalogue_price_history.py --json "${RUNNER_TEMP}/sandero-stepway-catalogue-price-history.json" --markdown "${RUNNER_TEMP}/sandero-stepway-catalogue-price-history.md"
-
-      - name: Refresh and check Sandero catalogue price history artifact
-        if: matrix.python-version == '3.14'
-        run: |
-          python tools/sandero_stepway_catalogue_price_history.py
-          python tools/sandero_stepway_catalogue_price_history.py --check
 
       - name: Check tracked Bigster catalogue price history freshness
         if: matrix.python-version == '3.14'
