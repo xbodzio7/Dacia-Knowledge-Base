@@ -1,3 +1,15 @@
+# Latest continuation checkpoint — 2026-12-26 (after PR #1276 merge)
+
+- Live `main` checkpoint: `847a10f3bff9a3531d302284d0d62db5841ed65a`. PR #1275 (handoff package) and PR #1276 (Python matrix parser correction) are merged. No open PRs were observed at this checkpoint.
+- PR #1276 passed all six required PR checks on exact head `a9cf0e402282b5f09d2b9702ac03b198c54214d2`. On the resulting main commit, `Repository governance / main workflow integrity` passed, confirming the corrected parser against the trusted-main workflow. Main Quality jobs were still running when this checkpoint was recorded; re-fetch their status before claiming a complete main validation.
+- Pages audit: `docs/index.html` already exists and is built by `tools/offer_page.py` from current master CSVs. The Quality workflow regenerates it and emits a warning when the committed page is stale. It contains 82 active configurations across seven displayed model labels. Displayed latest price dates: Sandero 2026-11-02; Sandero Stepway 2026-11-02; Duster 2026-09-01; Jogger 2026-12-08; Bigster 2026-11-02; Spring 2026-07-31; Striker 2026-11-02. Duster's unchanged prices have separate 2026-11-02 latest-source confirmations, but those confirmation dates are not separately surfaced in the buyer page.
+- Pages remains unpublished: repository metadata says `has_pages=false`; no Pages deployment workflow/configuration was found and the intended URL is not verified. The README's old top buyer link is being replaced with an accurate in-preparation notice.
+- Per owner instruction, the third-party source-material rights audit is deferred until final public release. Do not publish unverified third-party material before that final review. Pages implementation/publication remains after exact-fact reconciliation and high-impact data completion, as required by the accepted product-closure plan.
+- Immediate next substantive task: extend `tools/official_cennik_current_state_reconciliation.py` with a tested, read-only exact-fact ledger over retained reports/import specifications and current master natural keys. Keep source/page/archive/report/master fingerprints, exact/missing/non-comparable/duplicate/conflict dispositions and semantic deferrals. Do not repeat PDF extraction, OCR, rendering or the 75/75 price comparison; do not write master data.
+- Handoff is not accepted by an incoming executor. Single-writer rule remains in force. PR merges alone do not transfer repository ownership; account for branches and pending write/import operations, record exact SHA/next task, obtain explicit incoming acceptance, then stop writes.
+
+---
+
 # Latest handoff-preparation checkpoint — 2026-12-26
 
 > This checkpoint supersedes older main-SHA/open-PR statements below. Always re-fetch live GitHub state before acting.
