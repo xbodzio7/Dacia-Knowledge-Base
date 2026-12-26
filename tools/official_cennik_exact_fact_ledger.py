@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build a read-only exact-fact ledger from retained current-cennik import specs.
 
-Only rows explicitly tied to one of the six manifest-selected current sources are
-considered. Existing PDFs, page reviews and source extracts are reused; this
-module never extracts/renders source files or writes to master data.
+Only rows tied to the six manifest-selected current sources or three explicitly
+retained technical sources reused by current editions are considered. Existing
+PDFs, page reviews and source extracts are reused; this module never extracts or
+renders source files or writes to master data.
 """
 from __future__ import annotations
 
@@ -319,7 +320,7 @@ def build_exact_fact_ledger(root: Path, manifest: dict[str, Any]) -> dict[str, A
         "reused_technical_source_codes": sorted(reused_dates),
         "reused_technical_source_checks": reused_source_checks,
         "eligible_source_codes": sorted(set(current_dates) | set(reused_dates)),
-        "spec_files_with_current_source_rows": len(fingerprints),
+        "spec_files_with_eligible_source_rows": len(fingerprints),
         "spec_fingerprints": fingerprints,
         "master_fingerprints": master_fingerprints,
         "facts_compared": len(dispositions),
