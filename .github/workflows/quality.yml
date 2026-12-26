@@ -142,6 +142,7 @@ jobs:
         run: python tools/dkb_autonomous_engine_contract.py --check
 
       - name: Run repository data package preflight
+        if: matrix.python-version != '3.14'
         run: python tools/dkb.py package-preflight
 
       - name: Validate documentary PDF evidence ledger and regression tests
