@@ -1,4 +1,4 @@
-name: Build Striker local Ollama package
+name: Build DKB local Ollama AE worker package
 
 on:
   push:
@@ -20,20 +20,15 @@ on:
       - "data/master/configuration_attribute_values.csv"
       - "data/master/attribute_aliases.csv"
       - "data/source_intake/attribute_label_aliases.csv"
-      - "data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json"
-      - "run-striker-triage.ps1"
-      - "tools/templates/striker-my26-local-ollama-task.json"
       - "Install-DKBLocalOllamaAgent.ps1"
       - "Start-DKBLocalOllamaAgent.ps1"
-      - "run-striker-ollama.ps1"
   workflow_dispatch:
 
 permissions:
-  actions: read
   contents: read
 
 concurrency:
-  group: build-striker-ollama-package
+  group: build-dkb-local-ollama-ae-worker-package
   cancel-in-progress: false
 
 jobs:
@@ -44,146 +39,90 @@ jobs:
       - name: Checkout the exact main revision
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
 
-      - name: Download original retained source-text artifact
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          repository: ${{ github.repository }}
-          run-id: 45487054378
-          artifact-ids: 14963738199
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/origin
-
-      - name: Verify retained page text and assemble ready-to-run package
+      - name: Assemble reusable local AE worker package
         shell: bash
         env:
-          ORIGIN_DIR: ${{ runner.temp }}/origin
           PACKAGE_DIR: ${{ runner.temp }}/package
         run: |
           set -euo pipefail
           python - <<'PY'
-          import hashlib, json, os, pathlib, shutil
-          origin = pathlib.Path(os.environ["ORIGIN_DIR"])
+          import os, pathlib, shutil
           package = pathlib.Path(os.environ["PACKAGE_DIR"])
-          page_dirs = [p for p in origin.rglob("page-text") if p.is_dir()]
-          receipt_path = pathlib.Path("data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json")
-          if len(page_dirs) != 1 or not receipt_path.is_file():
-              raise SystemExit("Expected one extracted page-text directory and the canonical verified provenance receipt.")
-          page_dir = page_dirs[0]
-          receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-          expected_digest = "sha256:058dd3f3708ab4f887d4f0d0997837dae3952fbc6e093db147482fb448b09a5c"
-          if receipt.get("origin_artifact_digest") != expected_digest:
-              raise SystemExit("Provenance receipt does not identify the expected verified source artifact.")
-          if receipt.get("origin_artifact_id") != 14963738199 or receipt.get("source_code") != "src_pl_striker_price_my26_20261102":
-              raise SystemExit("Provenance receipt identifies a different source artifact.")
-          if receipt.get("source_sha256") != "d9e1e874ceaf2b65faf37650ad7be4b9a7c9710ee1d09cbdee5856c286e62d35":
-              raise SystemExit("Provenance receipt identifies a different source PDF.")
-          pages = receipt.get("page_text_files", [])
-          if len(pages) != 8 or len({item.get("file") for item in pages}) != 8:
-              raise SystemExit("Provenance receipt does not contain eight unique physical pages.")
           package.mkdir(parents=True, exist_ok=True)
-          receipt_output = package / "data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json"
-          receipt_output.parent.mkdir(parents=True, exist_ok=True)
-          shutil.copy2(receipt_path, receipt_output)
-          input_dir = package / "input"
-          page_output = input_dir / "page-text"
-          page_output.mkdir(parents=True)
-          shutil.copy2(receipt_path, input_dir / "provenance-receipt.json")
-          for item in pages:
-              name = item["file"]
-              if pathlib.PurePath(name).name != name or name in {".", ".."}:
-                  raise SystemExit("Unsafe page-text filename in provenance receipt.")
-              source = page_dir / name
-              if not source.is_file():
-                  raise SystemExit(f"Missing retained page text: {name}")
-              data = source.read_bytes()
-              if len(data) != item["size_bytes"] or hashlib.sha256(data).hexdigest() != item["sha256"]:
-                  raise SystemExit(f"Retained page-text hash/size mismatch: {name}")
-              shutil.copy2(source, page_output / name)
-          manifest = {
-              "kind": "dkb_existing_page_text_input_bundle",
-              "source_code": receipt["source_code"],
-              "source_sha256": receipt["source_sha256"],
-              "source_path": receipt["source_path"],
-              "document_date": receipt["document_date"],
-              "market": receipt["market"],
-              "page_count": receipt["page_count"],
-              "pages": [item["file"] for item in pages],
-              "extraction_reused": True,
-              "pdf_reextracted": False,
-              "origin_artifact_id": receipt["origin_artifact_id"],
-              "artifact_sha256": expected_digest.removeprefix("sha256:"),
-              "provenance_receipt_path": "data/source_intake/verified_input_bundle_receipts/striker_my26_20261102_artifact_14963738199.json",
-              "provenance_receipt_sha256": receipt["receipt_sha256"]
-          }
-          (input_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
           tools = package / "tools"
           tools.mkdir()
-          shutil.copy2("tools/dkb_ollama_batch_runner.py", tools / "dkb_ollama_batch_runner.py")
-          shutil.copy2("tools/dkb_ollama_semantic_extractor.py", tools / "dkb_ollama_semantic_extractor.py")
-          shutil.copy2("tools/dkb_local_ollama_agent.py", tools / "dkb_local_ollama_agent.py")
-          shutil.copy2("tools/dkb_ollama_candidate_canonical_triage.py", tools / "dkb_ollama_candidate_canonical_triage.py")
-          shutil.copy2("tools/dkb_ollama_candidate_batch_triage.py", tools / "dkb_ollama_candidate_batch_triage.py")
-          shutil.copy2("tools/dkb_ae_artifact_provenance.py", tools / "dkb_ae_artifact_provenance.py")
-          shutil.copy2("tools/dkb_github_device_auth.py", tools / "dkb_github_device_auth.py")
-          shutil.copy2("tools/dkb_ae_github_transport.py", tools / "dkb_ae_github_transport.py")
+          for name in (
+              "dkb_ollama_batch_runner.py",
+              "dkb_ollama_semantic_extractor.py",
+              "dkb_local_ollama_agent.py",
+              "dkb_ollama_candidate_canonical_triage.py",
+              "dkb_ollama_candidate_batch_triage.py",
+              "dkb_ae_artifact_provenance.py",
+              "dkb_github_device_auth.py",
+              "dkb_ae_github_transport.py",
+          ):
+              shutil.copy2(pathlib.Path("tools") / name, tools / name)
+
           master = package / "data/master"
           master.mkdir(parents=True)
-          for name in ("sources.csv", "attributes.csv", "configurations.csv",
-                       "source_configurations.csv", "configuration_attribute_values.csv",
-                       "attribute_aliases.csv"):
+          for name in (
+              "sources.csv",
+              "attributes.csv",
+              "configurations.csv",
+              "source_configurations.csv",
+              "configuration_attribute_values.csv",
+              "attribute_aliases.csv",
+          ):
               shutil.copy2(pathlib.Path("data/master") / name, master / name)
-          label_alias_output = package / "data/source_intake/attribute_label_aliases.csv"
-          label_alias_output.parent.mkdir(parents=True, exist_ok=True)
-          shutil.copy2("data/source_intake/attribute_label_aliases.csv", label_alias_output)
-          shutil.copy2("Install-DKBLocalOllamaAgent.ps1", package / "Install-DKBLocalOllamaAgent.ps1")
-          shutil.copy2("Start-DKBLocalOllamaAgent.ps1", package / "Start-DKBLocalOllamaAgent.ps1")
-          print("Package assembled; all eight retained page-text files match the verified receipt.")
+
+          aliases = package / "data/source_intake/attribute_label_aliases.csv"
+          aliases.parent.mkdir(parents=True, exist_ok=True)
+          shutil.copy2("data/source_intake/attribute_label_aliases.csv", aliases)
+
+          for name in ("Install-DKBLocalOllamaAgent.ps1", "Start-DKBLocalOllamaAgent.ps1"):
+              shutil.copy2(name, package / name)
+          print("Reusable local AE worker package assembled; no task or historical source artifact is embedded.")
           PY
+
           cat > "${PACKAGE_DIR}/README.txt" <<'EOF'
-          DKB — local AE worker and GitHub artifact transport
+          DKB — reusable local Autonomous Engine worker
 
-          Requirements: Windows PowerShell 5.1 or newer, Python 3.10+, Ollama running locally,
-          and model qwen2.5:7b-instruct already installed.
+          Requirements:
+          - Windows PowerShell 5.1 or newer
+          - Python 3.10+
+          - Ollama running locally
+          - qwen2.5:7b-instruct already installed in Ollama
 
-          One-time persistent worker installation from this extracted folder:
-            powershell -ExecutionPolicy Bypass -File .\\Install-DKBLocalOllamaAgent.ps1
+          Install the persistent per-user worker:
+            powershell -ExecutionPolicy Bypass -File .\Install-DKBLocalOllamaAgent.ps1
 
-          The installer registers a per-user Windows scheduled task. It polls
-          only tasks explicitly fetched by the separate GitHub transport into
-          .\\agent-inbox every 60 seconds, runs the existing local Ollama batch
-          runner, saves retry state, and resumes completed pages. No historical
-          task is preloaded or automatically requeued.
-          Progress is recorded in .\\agent-logs\\worker.log. The completed Striker
-          task is intentionally not bundled as a runnable inbox item and must not
-          be re-executed. The package retains its verified source text and receipt
-          for provenance/reuse, but does not automatically queue that historical task.
-          It does NOT re-extract or render the PDF, does NOT send text to a remote model,
-          and does NOT modify DKB master data. Outputs are review-only candidate JSON files
-          in .\\remote-tasks\\TASK_ID\\candidates. AE must independently validate
-          and map them before any import.
-          GitHub task transport (the transport process owns the DPAPI token; Ollama does not):
-            python .\\tools\\dkb_github_device_auth.py login
-            python .\\tools\\dkb_ae_github_transport.py list
-            python .\\tools\\dkb_ae_github_transport.py fetch --task-id TASK_ID --work-root .
-          The worker then consumes the fetched task from .\\agent-inbox. After it reports
-          completed, submit candidate-only results as an isolated PR:
-            python .\\tools\\dkb_ae_github_transport.py submit --task-id TASK_ID --work-root .
-          Only trusted main-run task artifacts with a matching GitHub ZIP digest and canonical
-          source receipt are accepted. Submission creates a result branch/PR; it never writes
-          master data or authorizes an importer.
-          
-          After a fetched task completes, trusted AE independently validates the
-          returned result PR and runs canonical triage. The transport does not
-          authorize or invoke importers.
+          The worker polls .\agent-inbox every 60 seconds, resumes from saved page
+          outputs, and writes review-only candidate JSON. No task is preloaded.
+          The worker does not receive GitHub credentials and cannot write DKB master data.
 
-          The package includes a read-only snapshot of the six canonical master CSV registries,
-          the source-scoped label alias registry and the canonical verified provenance receipt.
+          Use the separate transport process (which owns the DPAPI-protected token):
+            python .\tools\dkb_github_device_auth.py login
+            python .\tools\dkb_ae_github_transport.py list
+            python .\tools\dkb_ae_github_transport.py fetch --task-id TASK_ID --work-root .
+            python .\tools\dkb_ae_github_transport.py submit --task-id TASK_ID --work-root .
+
+          Only tasks published by the trusted-main AE producer are eligible.
+          The transport verifies the GitHub artifact digest, canonical source receipt,
+          and retained page-text hashes before placing a task in the worker inbox.
+          Submission creates a candidate-only result PR. Trusted AE independently
+          validates the result and runs canonical review-only triage. Neither the
+          worker nor transport authorizes an importer or changes master data.
+
+          This package contains reusable worker code and a read-only master-data
+          snapshot. It intentionally contains no source PDF, extracted page text,
+          historical task, task registry entry, or preloaded work item.
           EOF
 
-      - name: Upload ready-to-run package
+      - name: Upload reusable local AE worker package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: DKB_Striker_Ollama_Ready_Package
+          name: DKB_Local_Ollama_AE_Worker_Package
           path: ${{ runner.temp }}/package/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
