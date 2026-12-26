@@ -18,6 +18,7 @@ on:
       - "project/state.json"
       - "tools/dkb_autonomous_engine_*.py"
       - "tools/official_cennik_current_state_reconciliation.py"
+      - "tools/official_cennik_exact_fact_ledger.py"
       - "tools/official_cennik_current_master_contract_audit.py"
       - "tools/official_cennik_current_source_preflight.py"
       - "data/source_intake/official_cennik_source_priority_20261215.json"
