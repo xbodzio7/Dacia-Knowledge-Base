@@ -57,10 +57,9 @@ def _normal(value: Any) -> str:
 
 
 def _fact(kind: str, row: dict[str, Any], spec: dict[str, Any], path: str,
-          source_dates: dict[str, str]) -> dict[str, Any] | None:
+          source_dates: dict[str, str], current_source_codes: set[str]) -> dict[str, Any] | None:
     source = _normal(row.get("source_code") or spec.get("source_code"))
-    allowed_sources = set(source_dates["current"]) | (set(source_dates) - {"current"})
-    if not source or source not in allowed_sources:
+    if not source or source not in source_dates:
         return None
     config = _normal(row.get("configuration_code"))
     if not config:
@@ -69,8 +68,8 @@ def _fact(kind: str, row: dict[str, Any], spec: dict[str, Any], path: str,
         "kind": kind,
         "configuration_code": config,
         "source_code": source,
-        "source_role": "current" if source in source_dates["current"] else "reused_technical",
-        "observation_date": _normal(row.get("observation_date") or spec.get("observation_date") or source_dates.get(source) or source_dates["current"].get(source)),
+        "source_role": "current" if source in current_source_codes else "reused_technical",
+        "observation_date": _normal(row.get("observation_date") or spec.get("observation_date") or source_dates[source]),
         "source_page": row.get("source_page") or spec.get("source_page"),
         "source_text": _normal(row.get("source_text") or row.get("source_label") or row.get("notes")),
         "spec_path": path,
@@ -162,7 +161,8 @@ def build_exact_fact_ledger(root: Path, manifest: dict[str, Any]) -> dict[str, A
         for item in manifest.get("historical_sources", [])
         if item.get("source_code") in REUSED_TECHNICAL_SOURCE_CODES
     }
-    source_dates = {"current": current_dates, **reused_dates}
+    source_dates = {**current_dates, **reused_dates}
+    current_source_codes = set(current_dates)
     facts: list[dict[str, Any]] = []
     fingerprints: dict[str, dict[str, str]] = {}
 
@@ -179,7 +179,7 @@ def build_exact_fact_ledger(root: Path, manifest: dict[str, Any]) -> dict[str, A
                 continue
             rows = spec.get("rows", [])
             selected = [
-                _fact(kind, row, spec, path.relative_to(root).as_posix(), source_dates)
+                _fact(kind, row, spec, path.relative_to(root).as_posix(), source_dates, current_source_codes)
                 for row in rows if isinstance(row, dict)
             ]
             selected = [item for item in selected if item is not None]
@@ -208,7 +208,7 @@ def build_exact_fact_ledger(root: Path, manifest: dict[str, Any]) -> dict[str, A
                 kind = "configuration_attribute_availability"
             else:
                 continue
-            item = _fact(kind, row, {}, path.relative_to(root).as_posix(), source_dates)
+            item = _fact(kind, row, {}, path.relative_to(root).as_posix(), source_dates, current_source_codes)
             if item is not None:
                 selected.append(item)
         if selected:
@@ -269,6 +269,32 @@ def build_exact_fact_ledger(root: Path, manifest: dict[str, Any]) -> dict[str, A
         group = by_kind.setdefault(item["kind"], {})
         group[disposition] = group.get(disposition, 0) + 1
 
+    # Reused technical sources must remain immutable and hash-verified even
+    # though their price/commercial edition is historical.
+    source_registry = _read_csv(root / "data/master/sources.csv")
+    reused_source_checks = []
+    for code in sorted(reused_dates):
+        matches = [row for row in source_registry if row.get("code") == code]
+        if len(matches) != 1:
+            reused_source_checks.append({
+                "source_code": code, "registry_match_count": len(matches),
+                "sha256_verified": False, "status": "missing_or_ambiguous_registry_record",
+            })
+            continue
+        row = matches[0]
+        archive = root / _normal(row.get("file_path"))
+        expected_sha = _normal(row.get("sha256"))
+        actual_sha = _sha256(archive) if archive.is_file() else ""
+        reused_source_checks.append({
+            "source_code": code,
+            "document_date": row.get("document_date"),
+            "file_path": row.get("file_path"),
+            "expected_sha256": expected_sha,
+            "actual_sha256": actual_sha,
+            "sha256_verified": bool(expected_sha and actual_sha == expected_sha),
+            "status": "verified" if expected_sha and actual_sha == expected_sha else "archive_or_hash_unverified",
+        })
+
     master_fingerprints = {}
     for kind, relative in MASTER_PATHS.items():
         path = root / relative
@@ -282,6 +308,7 @@ def build_exact_fact_ledger(root: Path, manifest: dict[str, Any]) -> dict[str, A
         "current_source_codes": sorted(current_dates),
         "current_source_count": len(current_dates),
         "reused_technical_source_codes": sorted(reused_dates),
+        "reused_technical_source_checks": reused_source_checks,
         "eligible_source_codes": sorted(set(current_dates) | set(reused_dates)),
         "spec_files_with_current_source_rows": len(fingerprints),
         "spec_fingerprints": fingerprints,
