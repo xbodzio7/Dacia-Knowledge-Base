@@ -1,5 +1,7 @@
 # Dacia Knowledge Base
 
+**Dla kupujących:** [wersje, ceny, wyposażenie i porównanie aut](https://xbodzio7.github.io/Dacia-Knowledge-Base/)
+
 **Dacia Knowledge Base (DKB)** is an evidence-backed, open-source reference dataset and toolkit for comparing Dacia vehicle models and configurations. It stores normalized vehicle, equipment, technical and catalogue-price observations in CSV files, with source dates and provenance.
 
 > **Data freshness:** the latest verified public offline release currently documented here is **v1.20.0**, built from a **2026-10-01** data snapshot. It is not a statement of today's prices or current dealer availability. Check the release date and each observation's source/effective date before making a purchase decision.
