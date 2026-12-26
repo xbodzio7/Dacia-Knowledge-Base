@@ -103,7 +103,7 @@
     },
     "progress": {
       "updated_on": "2026-12-25",
-      "status": "in_progress",
+      "status": "handoff_baseline_then_exact_fact_reconciliation",
       "completed_steps": [
         "Reused the 2026-12-10 six-family residual assessment and the 2026-12-15 post-report delta review; did not repeat extraction or rendering.",
         "Promoted the archived and hash-verified Jogger 2026-12-08 cennik to the current temporal source; moved the 2026-11-02 Jogger edition to historical reuse status.",
@@ -136,7 +136,7 @@
         "Keep other named source/semantic conflicts deferred unless exact retained evidence resolves them: Duster 230/260 V; Jogger metallic-paint applicability and four Eco-G 120 automatic elasticity slots; Bigster HDC/dimension semantics; Spring power/battery and dimension semantics; Sandero injection/LPG-capacity and interior/trim semantics; Striker CO2 applicability, tyre fitment and interior dimensions.",
         "Retain the 27-row Duster/Jogger latest-source price confirmation register as separate from original price effective/change dates; do not duplicate unchanged price rows."
       ],
-      "next_action": "Run the canonical six-family current-cennik residual/source-to-master report refresh against the current main master fingerprints, using all retained page reviews and the verified live source counts. Re-evaluate only residual candidate-to-master matches; no PDF/OCR/rendering and no repeat of the 75/75 price comparison, Bigster pages 2–3, Jogger identical pages 2–8 or completed Striker imports. Keep full printed-cell reconciliation status open until the canonical refreshed report demonstrates closure. If it finds no exact missing_importable facts, close the cennik package as a verified no-op with explicit named deferrals, then select the next coherent high-yield source-backed batch under the active owner scope."
+      "next_action": "After the handoff PR is merged and live state is reconciled, extend tools/official_cennik_current_state_reconciliation.py with a tested read-only exact-fact ledger over retained current-cennik report/import-spec facts and current master natural keys. Fingerprint source archives, pages/evidence, reports/specs and master inputs; count exact matches, missing/importable, missing/not-comparable, duplicates and conflicts; retain semantic deferrals. Do not repeat PDF/OCR/rendering or the 75/75 price comparison; do not write master."
     }
   },
   "autonomy": {
@@ -593,7 +593,8 @@
       "next": "Worker PR #1217, trusted task producer PR #1246 and documentation checkpoint PR #1247 are merged. PR #1248 implements independent trusted-main result-PR provenance intake and canonical triage; verify all six exact-head checks before merge. The registry remains empty until a genuinely source-backed unresolved task is identified. Striker task striker-my26-20261102 (130 candidates) is complete; do not rebuild, requeue, rerun Ollama or repeat PDF extraction/rendering. Results remain review-only with no import specs or master writes.",
       "merged_pr": 1217,
       "merge_commit_sha": "2d9a1585aa82c434261126b4e12cdeb7ea1a7c6a"
-    }
+    },
+    "last_checkpoint_commit": "1d4e052de68de2eb845c5c198bfdfe7ed2393a3b"
   },
   "github_actions_automation": {
     "trusted_ae_workflow_dispatch": "repository-scoped GitHub App installation token required",
@@ -646,8 +647,8 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; audit remaining named semantic residuals without repeating source extraction.",
     "rationale": "All remaining Bigster current-cennik pages now have page-specific evidence; proceed to current-main six-family residual reconciliation. Page-7 paired dimension semantics remain deferred and non-blocking."
   },
-  "next_package_selection": "Accepted DKB product-closure plan: verify original review findings, then complete exact-fact reconciliation and ranked six-model data gaps using retained evidence.",
-  "rationale": "The Project Owner accepted the durable product-closure plan on 2026-12-26. DKB is now in controlled product-completion mode: verify old audit findings, reconcile retained exact facts, rank and fill genuine data gaps, complete only necessary AE automation, then publish the browser shortlist and final release.",
+  "next_package_selection": "Repository handoff baseline, followed by tested exact-fact reconciliation over retained current MY26 cennik evidence.",
+  "rationale": "The accepted product-closure plan is active. The repository handoff must be merged and canonical continuity reconciled first; the substantive data task remains exact-fact reconciliation, not a repeated price check or PDF rerun.",
   "package_replanning": {
     "from_package_id": "jogger_brochure_20251217_source_wide_residual_inventory_20261218_001",
     "to_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
@@ -829,12 +830,12 @@
       "Do not change main branch protection or its six required checks.",
       "Never write master data except through the existing protected importer after explicit approval of the exact package ID and manifest SHA-256."
     ],
-    "immediate_next_action": "Complete the repository handoff baseline: reconcile/retire PR #1273 against live main, merge the handoff package, and then continue the exact-fact reconciliation layer from retained current-cennik evidence. No PDF/OCR/rendering and no master writes.",
+    "immediate_next_action": "Merge and validate project/REPOSITORY_HANDOFF.md plus its canonical state/continuity updates; resolve the superseded PR #1273. Then continue the read-only exact-fact ledger described in next_package.progress.next_action.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md"
   },
   "repository_handoff": {
     "prepared_on": "2026-12-26",
-    "status": "in_preparation",
+    "status": "handoff_package_pr_pending",
     "document": "project/REPOSITORY_HANDOFF.md",
     "preparation_base_sha": "1d4e052de68de2eb845c5c198bfdfe7ed2393a3b",
     "latest_main_sha_at_preparation": "1d4e052de68de2eb845c5c198bfdfe7ed2393a3b",
@@ -854,7 +855,7 @@
         "action": "Re-fetch exact head/checks; merge only if all six required checks pass and PR is current/clean/mergeable; otherwise repair or supersede."
       }
     ],
-    "transfer_readiness": "handoff instructions prepared; transfer package must be merged and canonical state/continuity reconciled before declaring ready",
+    "transfer_readiness": "not_yet_ready: handoff PR must pass six exact-head checks and merge; live state/continuity must then be refreshed",
     "first_incoming_task": "Resolve P0 handoff baseline, then P1 exact-fact reconciliation using retained reports/import specs only."
   }
 }
