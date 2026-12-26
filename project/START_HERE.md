@@ -51,6 +51,14 @@ When narrative documents disagree about the current phase or package, the canoni
 
 ## Fast resume for “kontynuuj” (mandatory)
 
+1. Read the compact `project/SESSION_CONTINUITY.md` checkpoint.
+2. Read `project/state.json` for the canonical active package and progress; it overrides narrative status.
+3. Refresh live GitHub `main`, open PRs and relevant exact-head CI state.
+4. Open `project/SESSION_HISTORY.md` only when a specific historical result, decision or implementation detail is needed. It is the preserved archive of the former large continuity log; do not read it end-to-end by default.
+5. Continue from the checkpoint's next action without repeating completed analysis, extraction or checks whose evidence remains valid.
+
+## Fast resume for “kontynuuj” (mandatory)
+
 A new chat started with “kontynuuj” is a continuation request, not a full-audit request. Follow `project/SESSION_CONTINUITY.md` first: read the canonical `state.json`, reconcile the latest durable checkpoint against current GitHub main/PR/CI state, inspect only changes since that checkpoint, and continue with its next action when valid. Do not repeat completed analysis, extraction or checks whose exact evidence remains valid.
 
 Apply `project/SESSION_FAILURE_PREVENTION.md` and `project/RELIABILITY_AND_THROUGHPUT_GUARDS.md` to every continuation and repository action. Its Section 17 source-edition slot-parity, historical-cutoff and idempotency contract is mandatory whenever completeness/source-coverage generators or their tests are changed. Apply the matching and batching procedure in `project/DATA_COMPLETION_ACCELERATION.md` before selecting or grouping data work; reuse its existing candidate, disposition and report layers rather than creating duplicate tracking artifacts. For current Polish Dacia price-list work, the temporal-role authority is `data/source_intake/official_cennik_source_priority_20261215.json`: use its current sources first and historical sources only for chronology/change analysis. In particular, revalidate exact PR head/check evidence, merge authorization, checkpoint freshness, generated-report consistency and actual tool capabilities. A stale checkpoint or contradictory autonomy text must be reconciled against current GitHub and the latest explicit Project Owner instruction before acting.
