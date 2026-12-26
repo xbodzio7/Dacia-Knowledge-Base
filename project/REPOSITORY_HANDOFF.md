@@ -13,7 +13,7 @@ This document is an operational handoff, not a declaration that DKB is finished.
 At preparation time:
 - `main` is at `1d4e052de68de2eb845c5c198bfdfe7ed2393a3b`.
 - PR #1272 (accepted product-closure plan and original audit matrix) is merged.
-- PR #1274 (buyer-facing website changes) is merged. Repository metadata reports GitHub Pages enabled; the published site is https://xbodzio7.github.io/Dacia-Knowledge-Base/.
+- PR #1274 (buyer-facing website changes) is merged, but current repository metadata reports `has_pages=false`. The Pages API did not provide usable configuration/deployment metadata, and the site has not been verified as published or healthy. Treat https://xbodzio7.github.io/Dacia-Knowledge-Base/ only as the intended URL, not as a confirmed live site.
 - PR #1273 (canonical state/continuity refresh) was closed without merging on 2026-12-26 because its documentation/state scope is superseded by this consolidated handoff PR #1275. Its last observed head was `777004a01f207f004dcf6e48eb0aa50049d200dd`; do not reopen or merge it.
 - No changes in this handoff package modify master data, source records, import specifications, credentials, workflow permissions or branch protection.
 
@@ -68,7 +68,7 @@ Definition of done:
 - PR #1256: README/history cleanup, product completion standard and third-party rights policy.
 - PR #1271: full Python 3.10 CI lane removed; required `Python 3.10` context remains as a no-op; full CI runs on Python 3.13 and 3.14. Package metadata floor remains a separate compatibility decision.
 - PR #1272: accepted product-closure plan and original audit matrix.
-- PR #1274: buyer-facing site updates; Pages now appears enabled. Verify the live deployment and its asset scope before making broader publication claims.
+- PR #1274: buyer-facing site updates; current API metadata says `has_pages=false`, and no healthy deployment has been verified. Do not claim Pages is enabled or the site is live.
 
 ## 5. Immediate work queue — in order
 
@@ -134,7 +134,7 @@ The precise current list must be reconciled with the latest retained review repo
   - `Package workflow / Windows`
   - `Generated documentation / documentation-baseline --check`
   - `Repository state / project-state --check`
-- Auto-squash only when all six checks pass on the exact current PR head, PR is current/zero commits behind, mergeable and clean; re-fetch immediately before merge and use expected-head protection.
+- Auto-squash only when all six checks pass on the exact current PR head, PR is current/zero commits behind, mergeable and clean; re-fetch immediately before merge and use expected-head protection. Repository-level `allow_auto_merge=true` is intentional and must remain aligned with the accepted automatic-merge policy.
 - Never write master data except through the existing protected importer after explicit approval for the exact package ID and manifest SHA-256.
 - Never execute PR-controlled code with write credentials. Do not use `pull_request_target` as a workaround.
 - Never request private keys, tokens, passwords or secrets in chat. Do not expand App permissions without explicit owner approval.
@@ -178,4 +178,4 @@ The transfer is operationally complete when:
 - [ ] The first resumed task is the P0 baseline/PR cleanup followed by the P1 exact-fact reconciliation.
 - [ ] No completed extraction/import/review is scheduled for repetition.
 
-**Owner handoff note:** The repository is ready for a new executor to continue the remaining work once this package and its state/continuity updates are merged. The new executor does not need prior chat history; it must still verify live GitHub state before acting.
+**Owner handoff note:** Merging this package alone does not transfer repository responsibility. Transfer is complete only after the handoff package is merged, every open PR/branch/workflow/write-import operation and its owner is accounted for, exact `main` SHA and next task are recorded, the incoming executor confirms repository access/permissions and accepts that exact starting point, and the outgoing executor stops all writes. Until that explicit acceptance is recorded, the current executor remains the sole repository writer.
