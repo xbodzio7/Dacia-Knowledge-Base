@@ -131,7 +131,7 @@ class DataProductConsumerGuideChecks(unittest.TestCase):
                 candidate = (
                     REPOSITORY / ".github" / "workflows" / filename
                 ).read_text(encoding="utf-8")
-                self.assertNotIn("  pull_request:\\n", candidate)
+                self.assertNotIn("  pull_request:\n", candidate)
                 self.assertIn("  workflow_dispatch:", candidate)
 
         for filename in ("quality.yml", "repository-baselines.yml"):
