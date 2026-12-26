@@ -3,6 +3,9 @@
 ## Mandatory resume rule
 There is exactly one active DKB task at a time. A new session must resume that task and work it to its explicit completion criteria before selecting, planning or starting another task/package. Do not treat a new conversation as permission to restart the roadmap or open a fresh workstream.
 
+## Latest verified checkpoint
+Compatibility anchor retained for established release-contract tests. Current live checkpoint details are recorded below; this heading is not a separate task queue. The current task and source snapshot are the ones under **Current package and single active task**.
+
 ## Read and verify
 1. Read this checkpoint.
 2. Read `project/state.json`; it is the canonical selector and its `next_action` / `next_package.progress.next_action` are the single active task.
@@ -55,7 +58,6 @@ Completion criteria:
 - No inferred values; preserve semantic deferrals.
 - No master-data writes outside the existing protected importer with exact package/manifest approval.
 - Source-material rights review remains a final public-release gate, not a blocker to internal reconciliation.
-
 
 ## Continuity repair PR status
 - PR #1297: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1297
