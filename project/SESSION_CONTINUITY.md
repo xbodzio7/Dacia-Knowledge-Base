@@ -55,3 +55,9 @@ Completion criteria:
 - No inferred values; preserve semantic deferrals.
 - No master-data writes outside the existing protected importer with exact package/manifest approval.
 - Source-material rights review remains a final public-release gate, not a blocker to internal reconciliation.
+
+
+## Continuity repair PR status
+- PR #1297: https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1297
+- The continuity/state/decision changes are under exact-head CI validation; squash auto-merge is enabled and will merge only when all six required checks pass on the latest PR head.
+- The current active task remains the six-family canonical residual-report refresh. Do not start it on a parallel branch while this continuity PR is open; wait for its merge and then resume the same active task.
