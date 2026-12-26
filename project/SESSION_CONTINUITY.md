@@ -4,7 +4,7 @@
 There is exactly one active DKB task at a time. A new session must resume that task and work it to its explicit completion criteria before selecting, planning or starting another task/package. Do not treat a new conversation as permission to restart the roadmap or open a fresh workstream.
 
 ## Latest verified checkpoint
-Compatibility anchor retained for established release-contract tests. Current live checkpoint details are recorded below; this heading is not a separate task queue. The current task and source snapshot are the ones under **Current package and single active task**.
+Compatibility anchor retained for established release-contract tests. Historical workflow run `48153554705` is part of the verified checkpoint history; current live checkpoint details are recorded below. This heading is not a separate task queue. The current task and source snapshot are the ones under **Current package and single active task**.
 
 ## Read and verify
 1. Read this checkpoint.
