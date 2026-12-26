@@ -102,7 +102,7 @@
       "residual_scope": "Revalidate the six latest cennik source identities and retained page evidence, update Jogger's temporal priority to the 2026-12-08 edition, verify its two changed pages and reuse identical pages 2–8, and complete current-source price/equipment/technical reconciliation from retained records. Keep only source/semantic gaps unresolved; no brochure or configurator work in this package."
     },
     "progress": {
-      "updated_on": "2026-12-25",
+      "updated_on": "2026-12-26",
       "status": "handoff_baseline_then_exact_fact_reconciliation",
       "completed_steps": [
         "Reused the 2026-12-10 six-family residual assessment and the 2026-12-15 post-report delta review; did not repeat extraction or rendering.",
@@ -835,28 +835,28 @@
   },
   "repository_handoff": {
     "prepared_on": "2026-12-26",
-    "status": "handoff_package_pr_pending",
+    "status": "handoff_package_pr_pending_validation",
     "document": "project/REPOSITORY_HANDOFF.md",
     "preparation_base_sha": "1d4e052de68de2eb845c5c198bfdfe7ed2393a3b",
     "latest_main_sha_at_preparation": "1d4e052de68de2eb845c5c198bfdfe7ed2393a3b",
     "handoff_pr_branch": "docs/repository-handoff-package-20261226",
     "website": {
-      "pages_enabled": true,
-      "url": "https://xbodzio7.github.io/Dacia-Knowledge-Base/",
-      "deployment_verification": "required"
+      "pages_enabled": false,
+      "intended_url": "https://xbodzio7.github.io/Dacia-Knowledge-Base/",
+      "deployment_verification": "not_verified; repository metadata has_pages=false and Pages API returned no usable deployment/configuration metadata"
     },
     "open_prs_at_preparation": [
       {
         "number": 1275,
         "url": "https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1275",
-        "head_sha": "e60992bb3682933d6cdc09e3d0145acfb0b05669",
+        "head_sha": "39a2d609982f8ade9a3e9acaedda1b20bcafb1ba",
         "status": "open",
-        "required_checks_at_last_observation": "Python 3.10 passed; Python 3.13, Python 3.14 and Windows package in progress; generated documentation and repository state queued",
+        "required_checks_at_last_observation": "Six required checks passed on prior head 832957c92f0ae5a7dfc63e17ebca912f4d24967c; workflow-integrity correction and documentation updates advanced the head, so all six checks must rerun on the new exact head.",
         "action": "Re-fetch exact head/checks; merge only after all six required contexts pass on exact current head and PR is current/clean/mergeable."
       }
     ],
-    "transfer_readiness": "not_yet_ready: handoff PR must pass six exact-head checks and merge; live state/continuity must then be refreshed",
-    "first_incoming_task": "Resolve P0 handoff baseline, then P1 exact-fact reconciliation using retained reports/import specs only.",
+    "transfer_readiness": "not_yet_ready: PR #1275 must pass six exact-head checks and merge; Pages configuration/deployment and public asset rights remain unverified; all branches and pending write/import operations and their owners must be accounted for; incoming executor must explicitly accept exact main SHA and next task before current executor stops writes.",
+    "first_incoming_task": "After the formal handoff acceptance conditions are satisfied, continue P1 exact-fact reconciliation using retained reports/import specs only; first resolve outstanding P0 Pages/asset-rights and repository-operation inventory.",
     "retired_prs": [
       {
         "number": 1273,
@@ -864,6 +864,10 @@
         "reason": "Superseded by consolidated handoff PR #1275",
         "head_sha": "777004a01f207f004dcf6e48eb0aa50049d200dd"
       }
+    ],
+    "known_policy_corrections": [
+      "Repository governance contract corrected to preserve Python 3.10 as a no-op required context while full CI runs only on Python 3.13 and 3.14.",
+      "Repository governance contract corrected to expect allow_auto_merge=true, matching the accepted automatic-merge policy; repository settings and branch protection are not changed."
     ]
   }
 }
