@@ -40,7 +40,11 @@ def _read_csv(path: Path) -> list[dict[str, str]]:
 
 
 def _normal(value: Any) -> str:
-    return "" if value is None else str(value).strip()
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return str(value).strip()
 
 
 def _fact(kind: str, row: dict[str, Any], spec: dict[str, Any], path: str,
