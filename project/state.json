@@ -829,7 +829,32 @@
       "Do not change main branch protection or its six required checks.",
       "Never write master data except through the existing protected importer after explicit approval of the exact package ID and manifest SHA-256."
     ],
-    "immediate_next_action": "Build the tested exact-fact reconciliation layer over retained current-source reports/import specifications and current master natural keys; keep non-machine-comparable evidence and semantic deferrals explicit.",
+    "immediate_next_action": "Complete the repository handoff baseline: reconcile/retire PR #1273 against live main, merge the handoff package, and then continue the exact-fact reconciliation layer from retained current-cennik evidence. No PDF/OCR/rendering and no master writes.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md"
+  },
+  "repository_handoff": {
+    "prepared_on": "2026-12-26",
+    "status": "in_preparation",
+    "document": "project/REPOSITORY_HANDOFF.md",
+    "preparation_base_sha": "1d4e052de68de2eb845c5c198bfdfe7ed2393a3b",
+    "latest_main_sha_at_preparation": "1d4e052de68de2eb845c5c198bfdfe7ed2393a3b",
+    "handoff_pr_branch": "docs/repository-handoff-package-20261226",
+    "website": {
+      "pages_enabled": true,
+      "url": "https://xbodzio7.github.io/Dacia-Knowledge-Base/",
+      "deployment_verification": "required"
+    },
+    "open_prs_at_preparation": [
+      {
+        "number": 1273,
+        "url": "https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1273",
+        "head_sha": "777004a01f207f004dcf6e48eb0aa50049d200dd",
+        "status": "open",
+        "required_checks_at_last_observation": "4/6 passed; Python 3.13 and Python 3.14 in progress",
+        "action": "Re-fetch exact head/checks; merge only if all six required checks pass and PR is current/clean/mergeable; otherwise repair or supersede."
+      }
+    ],
+    "transfer_readiness": "handoff instructions prepared; transfer package must be merged and canonical state/continuity reconciled before declaring ready",
+    "first_incoming_task": "Resolve P0 handoff baseline, then P1 exact-fact reconciliation using retained reports/import specs only."
   }
 }
