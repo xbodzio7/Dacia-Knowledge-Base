@@ -24,6 +24,14 @@ REUSED_TECHNICAL_SOURCE_CODES = {
     "src_pl_bigster_price_my26_20261001",
 }
 
+# These retained cennik equipment matrices predate the source_code column.
+# Their provenance is fixed by the exact source-specific filename and is
+# independently checked against the source registry and master natural keys.
+CSV_SOURCE_CODE_BY_PATH = {
+    "data/imports/bigster_equipment_availability_20261001.csv": "src_pl_bigster_price_my26_20261001",
+    "data/imports/striker_my26_equipment_page3_5_20261102.csv": "src_pl_striker_price_my26_20261102",
+}
+
 MASTER_PATHS = {
     "configuration_attribute_values": "data/master/configuration_attribute_values.csv",
     "configuration_attribute_value_ranges": "data/master/configuration_attribute_value_ranges.csv",
@@ -197,13 +205,20 @@ def build_exact_fact_ledger(root: Path, manifest: dict[str, Any]) -> dict[str, A
             rows = _read_csv(path)
         except (OSError, csv.Error, UnicodeError):
             continue
-        if not rows or "source_code" not in rows[0]:
+        if not rows:
+            continue
+        relative = path.relative_to(root).as_posix()
+        fixed_source = CSV_SOURCE_CODE_BY_PATH.get(relative)
+        if "source_code" not in rows[0] and fixed_source is None:
             continue
         selected: list[dict[str, Any]] = []
-        for row in rows:
-            source = _normal(row.get("source_code"))
+        for original_row in rows:
+            row = original_row
+            source = _normal(row.get("source_code") or fixed_source)
             if source not in source_dates:
                 continue
+            if not row.get("source_code") and fixed_source:
+                row = {**row, "source_code": fixed_source}
             if "commercial_item_code" in row:
                 # Historical technical sources are reused only for technical
                 # values/ranges/equipment, never for superseded price mappings.
