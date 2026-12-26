@@ -204,6 +204,10 @@ def build_exact_fact_ledger(root: Path, manifest: dict[str, Any]) -> dict[str, A
             if source not in source_dates:
                 continue
             if "commercial_item_code" in row:
+                # Historical technical sources are reused only for technical
+                # values/ranges/equipment, never for superseded price mappings.
+                if source not in current_source_codes:
+                    continue
                 kind = "commercial_item_configurations"
             elif "attribute_code" in row and "availability_status" in row:
                 kind = "configuration_attribute_availability"
