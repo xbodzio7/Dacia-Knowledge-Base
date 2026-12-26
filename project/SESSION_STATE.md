@@ -4,7 +4,7 @@ Ten dokument przechowuje trwały kontekst operacyjny potrzebny do rozpoczęcia k
 
 ## Fast Resume Entry Point
 
-For a new chat started with “kontynuuj”, read the compact `project/SESSION_CONTINUITY.md` checkpoint first. Consult `project/SESSION_HISTORY.md` only when a specific past decision, result or implementation detail is needed. The history file preserves the former full continuity log; do not read it end-to-end by default. Verify current GitHub main/PR/CI state and continue from the checkpoint. Do not repeat completed work or checks whose exact-head evidence remains valid. Verify current GitHub main/PR/CI state and continue from its next action. Do not repeat completed work or checks whose exact-head evidence remains valid. Escalate to the full startup/recovery procedure only when the checkpoint is missing, inconsistent, stale in a material way, or a documented risk trigger is present.
+For a new chat started with “kontynuuj”, read the compact `project/SESSION_CONTINUITY.md` checkpoint first. Consult `project/SESSION_HISTORY.md` only when a specific past decision, result or implementation detail is needed. The history file preserves the former full continuity log; do not read it end-to-end by default. Verify current GitHub main/PR/CI state and continue from the checkpoint. Do not repeat completed work or checks whose exact-head evidence remains valid. Escalate to the full startup/recovery procedure only when the checkpoint is missing, inconsistent, stale in a material way, or a documented risk trigger is present.
 
 The checkpoint never overrides `project/state.json`, GitHub or source evidence. Update it after meaningful progress and before ending a work session.
 
