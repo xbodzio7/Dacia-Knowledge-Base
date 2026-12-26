@@ -14,7 +14,7 @@ At preparation time:
 - `main` is at `1d4e052de68de2eb845c5c198bfdfe7ed2393a3b`.
 - PR #1272 (accepted product-closure plan and original audit matrix) is merged.
 - PR #1274 (buyer-facing website changes) is merged. Repository metadata reports GitHub Pages enabled; the published site is https://xbodzio7.github.io/Dacia-Knowledge-Base/.
-- PR #1273 (canonical state/continuity refresh) remains open at head `777004a01f207f004dcf6e48eb0aa50049d200dd`. At the last exact-head check, Python 3.10, Windows package, generated documentation and repository-state checks passed; Python 3.13 and 3.14 were still running. Re-fetch before acting. Do not merge until all six required checks pass on the exact current head and the PR is current, clean and mergeable.
+- PR #1273 (canonical state/continuity refresh) was closed without merging on 2026-12-26 because its documentation/state scope is superseded by this consolidated handoff PR #1275. Its last observed head was `777004a01f207f004dcf6e48eb0aa50049d200dd`; do not reopen or merge it.
 - No changes in this handoff package modify master data, source records, import specifications, credentials, workflow permissions or branch protection.
 
 ## 2. First actions for the incoming executor
@@ -22,7 +22,7 @@ At preparation time:
 1. Read `project/state.json`. It is canonical and overrides this document if state has advanced.
 2. Read `project/PRODUCT_CLOSURE_PLAN.md`, `project/SESSION_CONTINUITY.md`, `project/AUTONOMOUS_MAINTAINER.md`, `project/QUALITY_AND_SOURCE_VALIDATION_PROTOCOL.md`, `project/START_HERE.md`, and `project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md`.
 3. Fetch live GitHub `main`, all open PRs, the exact head/base of each PR, required checks and recent workflow runs. Never rely on the SHAs/statuses in a stale handoff.
-4. Resolve PR #1273 first: re-check its six required checks, inspect any failed logs, repair only in-scope issues, and merge only under the repository's exact-head rules. If superseded by a later state-sync PR, close/retire it with a recorded reason rather than merging stale state.
+4. PR #1273 has already been retired as superseded by PR #1275. Verify that #1273 remains closed and use #1275 as the single handoff/state PR.
 5. Run the canonical repository state and report freshness checks using the repository's documented execution path. If local execution is unavailable, use supported trusted-main workflows; do not claim a check ran unless an exact run/result is recorded.
 6. Continue the next package from `project/state.json`, not from a guessed task or this prose.
 
@@ -73,7 +73,7 @@ Definition of done:
 ## 5. Immediate work queue — in order
 
 ### P0 — Establish a clean transfer baseline
-- Complete/retire PR #1273 based on live checks and state. Ensure `state.json` and `SESSION_CONTINUITY.md` refer to the current main SHA and actual open PRs.
+- Verify PR #1273 remains closed as superseded by #1275. Ensure `state.json` and `SESSION_CONTINUITY.md` refer to the current main SHA and actual open PRs.
 - Verify canonical state/documentation checks and ensure generated `STATE_SUMMARY.md` is regenerated only by its canonical generator.
 - Confirm GitHub Pages deployment is successful and inspect the published site against current source freshness and rights constraints.
 
