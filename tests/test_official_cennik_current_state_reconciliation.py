@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+from official_cennik_exact_fact_ledger import build_exact_fact_ledger  # noqa: E402
 from official_cennik_current_state_reconciliation import (  # noqa: E402
     EXPECTED_PAGE_COUNTS,
     NAMED_DEFERRALS,
@@ -56,6 +57,27 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
             [page["page"] for page in jogger["pages"] if page["disposition"] != "reused_text_identical_page_from_20261102_source"],
             [1, 9],
         )
+
+    def test_exact_fact_ledger_is_read_only_and_preserves_existing_price_comparison(self) -> None:
+        ledger = build_exact_fact_ledger(ROOT, self.manifest)
+        prices = compare_retained_catalogue_prices(ROOT)
+        self.assertEqual(ledger["current_source_count"], 6)
+        self.assertEqual(
+            set(ledger["reused_technical_source_codes"]),
+            {"src_pl_duster_price_my26_20260901", "src_pl_jogger_price_my26_20261102", "src_pl_bigster_price_my26_20261001"},
+        )
+        checks = {item["source_code"]: item for item in ledger["reused_technical_source_checks"]}
+        self.assertTrue(checks["src_pl_jogger_price_my26_20261102"]["sha256_verified"])
+        self.assertTrue(checks["src_pl_bigster_price_my26_20261001"]["sha256_verified"])
+        self.assertEqual(
+            checks["src_pl_duster_price_my26_20260901"]["status"],
+            "sha256_recorded_archive_not_local",
+        )
+        self.assertTrue(ledger["read_only"])
+        self.assertEqual(ledger["master_mutations"], 0)
+        self.assertEqual(ledger["pdf_operations"], 0)
+        self.assertEqual(prices["facts_compared"], 75)
+        self.assertEqual(prices["disposition_counts"], {"already_correct": 75})
 
     def test_every_page_points_to_existing_retained_evidence(self) -> None:
         for code, pages in PAGE_EVIDENCE.items():
