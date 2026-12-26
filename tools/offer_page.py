@@ -20,7 +20,6 @@ FIELDS = {
     "power": (("hybrid_system_power_total", "engine_power", "electric_motor_power"), "kW"),
     "consumption": (("fuel_consumption_combined",), "l/100 km"),
     "energy": (("electric_energy_consumption",), "kWh/100 km"),
-    "boot": (("cargo_volume_vda", "boot_capacity"), "l"),
     "length": (("overall_length",), "mm"),
     "mass": (("minimum_kerb_weight", "minimum_mass_running_order_without_options",
               "kerb_weight"), "kg"),
@@ -91,6 +90,74 @@ def commercial() -> tuple[dict, dict, dict]:
     return status, options, paints
 
 
+def cargo() -> dict[tuple[str, str], tuple[str, list[float]]]:
+    """Boot volume by seat position, with the measuring norm spelled out.
+
+    Returns (configuration, "boot" | "boot_folded") -> (text, figures for filtering).
+    VDA and plain litres are never mixed; filtering uses VDA where it exists.
+    """
+    context = {r["configuration_attribute_value_code"]: r
+               for r in rows("data/master/configuration_cargo_volume_contexts.csv")}
+    third = {"upright": "3. rząd rozłożony", "folded": "3. rząd złożony",
+             "removed": "3. rząd wymontowany", "": ""}
+    norms = {"vda_iso_3832": "l VDA", "ordinary_litre": "l (inna miara)", "": "l"}
+    found: dict[tuple, list[tuple[str, float]]] = {}
+    for row in rows("data/master/configuration_attribute_values.csv"):
+        attribute = row["attribute_code"]
+        if attribute not in ("boot_capacity", "cargo_volume_vda",
+                             "maximum_cargo_volume_rear_seats_folded"):
+            continue
+        meta = context.get(row["code"])
+        if meta and meta["compartment_code"] == "underfloor_compartment":
+            continue
+        folded = attribute.startswith("maximum_") or bool(
+            meta and meta["second_row_state_code"] == "folded")
+        basis = meta["measurement_basis_code"] if meta else (
+            "vda_iso_3832" if attribute == "cargo_volume_vda" else "")
+        key = (row["configuration_code"], "boot_folded" if folded else "boot",
+               meta["third_row_state_code"] if meta else "", basis,
+               "z kołem zapasowym" if meta and meta["spare_wheel_state_code"] == "present"
+               else "z zestawem naprawczym"
+               if meta and meta["tyre_repair_kit_state_code"] == "present" else "")
+        found.setdefault(key, []).append((row["observation_date"], float(row["value"])))
+
+    slots: dict[tuple[str, str], list] = {}
+    for (config, name, row3, basis, wheel), values in sorted(found.items()):
+        latest = max(date for date, _ in values)
+        figures = sorted({v for date, v in values if date == latest})
+        slots.setdefault((config, name), []).append((row3, basis, wheel, latest, figures))
+    result = {}
+    for slot, entries in slots.items():
+        # Values without a stated context only fill gaps.
+        if any(e[1] for e in entries):
+            entries = [e for e in entries if e[1]]
+        # Spare-wheel labels explain an unlabelled figure only when they cover it;
+        # otherwise the newer of the two wins.
+        for row3, basis, wheel, date, figures in list(entries):
+            if wheel:
+                continue
+            labelled = [e for e in entries if e[:2] == (row3, basis) and e[2]]
+            if not labelled:
+                continue
+            covered = set(figures) <= {v for e in labelled for v in e[4]}
+            if covered or date <= max(e[3] for e in labelled):
+                entries = [e for e in entries if e != (row3, basis, wheel, date, figures)]
+            else:
+                entries = [e for e in entries if e not in labelled]
+        lines, numbers = [], {}
+        for row3, basis, wheel, _, figures in sorted(
+                entries, key=lambda e: (e[0], e[1] != "vda_iso_3832", e[2])):
+            text = "–".join(f"{v:g}".replace(".", ",") for v in (
+                figures if len(figures) == 1 else (figures[0], figures[-1])))
+            prefix = f"{third[row3]}: " if row3 else ""
+            suffix = f" {wheel}" if wheel else ""
+            lines.append(f"{prefix}{text} {norms[basis]}{suffix}")
+            numbers.setdefault(basis, []).extend(figures)
+        best = numbers.get("vda_iso_3832") or next(iter(numbers.values()))
+        result[slot] = ("; ".join(lines), best)
+    return result
+
+
 def main() -> None:
     excluded = {r["configuration_code"]
                 for r in rows("data/reporting/current_offer_exclusions.csv")}
@@ -132,11 +199,7 @@ def main() -> None:
             texts = {}
             for fuel, latest in sorted(newest.items(), reverse=True):
                 values = sorted({v for d, f, v in found if f == fuel and d == latest})
-                if name == "boot" and len(values) > 1:
-                    return "kilka pomiarów, sprawdź w cenniku"
                 suffix = f" {unit}" if unit else ""
-                if name == "boot" and attribute == "cargo_volume_vda":
-                    suffix += " (VDA)"
                 texts[fuel] = " lub ".join(values) + suffix
             if len(set(texts.values())) == 1:
                 return next(iter(texts.values()))
@@ -145,6 +208,7 @@ def main() -> None:
         return None
 
     status, options, paints = commercial()
+    volumes = cargo()
     cars = []
     for config in rows("data/master/configurations.csv"):
         code = config["code"]
@@ -161,11 +225,15 @@ def main() -> None:
                "n": {}}
         for name, (_, unit) in FIELDS.items():
             car[name] = describe(code, name)
-            if car[name] and not car[name].startswith("kilka"):
+            if car[name]:
                 car["n"][name] = numbers_in(car[name], unit)
             if car[name] is None and (code, "braked_trailer" if name == "trailer"
                                       else name) in unpublished:
                 car[name] = "producent nie podaje"
+        for name in ("boot", "boot_folded"):
+            car[name] = None
+            if (code, name) in volumes:
+                car[name], car["n"][name] = volumes[code, name]
         car["id"] = code
         car["eq"] = {a: {"standard": "s", "optional": "o", "package": "o",
                          "not_available": "n"}.get(v, "?")
