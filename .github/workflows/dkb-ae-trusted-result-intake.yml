@@ -2,8 +2,10 @@ name: DKB AE — Trusted Result Intake and Canonical Triage
 
 on:
   schedule:
-    - cron: "3,13,23,33,43,53 * * * *"
+    - cron: "3 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [dkb_ae_result_pr_submitted]
   push:
     branches: [main]
     paths:
