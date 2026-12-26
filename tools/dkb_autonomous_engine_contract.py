@@ -401,6 +401,7 @@ def check() -> None:
         "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
         "duster_mini_brochure_residual_source_wide_inventory_20261215_001",
         "bigster_my26_20261102_pages_2_3_7_8_operation_receipt.json",
+        "tools/sandero_residual_pages_render_only.py",
         "pull_request_target:",
         "github.rest.repos.updateBranchProtection(",
         '>> "$GITHUB_STEP_SUMMARY"',
