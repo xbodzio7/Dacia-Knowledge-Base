@@ -285,7 +285,7 @@ class PackageWorkflowTests(unittest.TestCase):
         )
         self.assertEqual(
             quality.count("python tools/configuration_gap_resolution_plan.py"),
-            1,
+            2,
         )
         diagnostics = quality.split(
             "- name: Prepare source-gap diagnostic reports", 1
@@ -293,13 +293,24 @@ class PackageWorkflowTests(unittest.TestCase):
             "- name: Upload source-gap diagnostic reports", 1
         )[0]
         self.assertIn("missing-data-analysis-json-copy.exit-code", diagnostics)
-        self.assertIn("configuration-gap-resolution-plan-json-copy.exit-code", diagnostics)
+        self.assertIn("configuration-gap-resolution-plan-copy.exit-code", diagnostics)
         self.assertIn(
-            '${RUNNER_TEMP}/configuration-gap-resolution-plan/configuration-gap-resolution-plan.json',
+            '"${RUNNER_TEMP}/configuration-gap-resolution-plan.json"',
+            diagnostics,
+        )
+        self.assertIn(
+            '"${RUNNER_TEMP}/configuration-gap-resolution-plan.md"',
             diagnostics,
         )
         self.assertNotIn("existing_configuration_missing_data_analysis.py", diagnostics)
-        self.assertNotIn("python tools/configuration_gap_resolution_plan.py", diagnostics)
+        self.assertIn(
+            'if [ -s "${RUNNER_TEMP}/configuration-gap-resolution-plan.json" ]',
+            diagnostics,
+        )
+        self.assertIn(
+            "python tools/configuration_gap_resolution_plan.py",
+            diagnostics,
+        )
         self.assertIn("Repository governance / main workflow integrity", baselines)
         self.assertIn("github.event_name == 'push'", baselines)
         self.assertIn("github.event_name == 'workflow_dispatch'", baselines)
