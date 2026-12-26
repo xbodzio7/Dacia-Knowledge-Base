@@ -21,14 +21,15 @@ Do not create a second cross-repository Gap Ledger while these layers can provid
 
 ## 2. Build the work queue from current evidence
 
-Before selecting work:
+Before selecting work, use this fast path:
 
-- read `project/state.json` and use its current/next package selector;
-- verify the current `main` SHA and open PRs;
-- inspect the source registry, report registry, source receipt, relevant completion reports and prior merged PRs;
-- verify report metadata, dependency fingerprints, source identity/hash/date and declared scope;
-- exclude already completed/imported facts and prior dispositions from duplicate work;
-- distinguish historical completeness scopes from current active configurations.
+- read `project/state.json` and follow its active package/next action;
+- verify the current `main` SHA and check for an actually conflicting open PR;
+- open only the exact retained source evidence, reconciliation/import spec and master tables needed for the selected residual batch;
+- reuse prior verified source hashes, page evidence, dispositions and merged-import receipts without re-auditing their registries;
+- compare exact natural keys against current master and exclude completed/imported facts;
+- inspect broader source/report registries or refresh provenance only when the selected artifact is stale, its declared inputs changed, or a concrete integrity conflict requires it;
+- do not let unrelated historical-source gaps, repository-wide coverage audits or infrastructure backlog block a current-source data batch.
 
 For each candidate, compare the exact slot key against current master data: configuration, attribute, fuel type and gear number where applicable. Check scalar values, ranges and availability separately. An existing value from another source/date is not automatically equivalent to the target observation; retain provenance and validity context.
 
@@ -67,11 +68,11 @@ After any master-data or declared report-input change:
 1. regenerate affected analytical reports with their canonical generator, not manual edits;
 2. freeze the complete dependency set before report generation: finish edits to source registries, triage/disposition inputs and their review-status metadata first; then generate the dependent report and provenance fingerprints;
 3. regenerate provenance metadata and verify all declared input fingerprints. If a declared input changes afterward, preserve the original fingerprints and mark the dependent report `needs_review` until it is genuinely re-evaluated; never rewrite hashes merely to make the gate pass;
-4. run report freshness and focused impact tests;
-5. recalculate which candidates are now `already_correct`, `missing_importable` or still unresolved;
-6. inspect the complete JSON/Markdown pair and registry dependency diff;
-7. independently compare proposed/imported records to the original source;
-8. run the full six required checks on the final PR head.
+4. run report freshness and focused impact tests for changed report inputs;
+5. recalculate dispositions only for the affected candidates;
+6. inspect only generated artifacts and registry entries changed by this package; do not reopen unchanged reports;
+7. independently compare this package's proposed/imported records to retained original source evidence;
+8. run the full six required checks once on the final exact PR head.
 
 A successful CI run proves technical contracts only. It does not replace visual review when PDF layout, symbols, footnotes or column alignment determine meaning.
 
