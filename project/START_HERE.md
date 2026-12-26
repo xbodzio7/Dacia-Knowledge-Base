@@ -6,6 +6,10 @@
 
 This document defines the mandatory startup procedure for every AI session.
 
+## External executor handoff
+
+When repository responsibility is transferred to a new executor, start with [REPOSITORY_HANDOFF.md](REPOSITORY_HANDOFF.md). It is the operational handoff entry point and contains the verified reuse map, ordered work queue, exact validation/merge gates, data-write approval boundary and handoff acceptance checklist. The handoff does not override `project/state.json`: refresh live GitHub state and follow the canonical next action before doing work.
+
 ---
 
 # Full Bootstrap / Recovery Reading Order

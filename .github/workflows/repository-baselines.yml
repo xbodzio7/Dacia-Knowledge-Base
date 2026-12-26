@@ -121,28 +121,35 @@ jobs:
             if (JSON.stringify(declared) !== JSON.stringify(expected)) {
               throw new Error("Canonical state no longer declares the exact six owner-required checks.");
             }
-            const contracts = [
-              [workflow[paths[0]], [
-                "name: Python ${{ matrix.python-version }}",
-                "name: Package workflow / Windows",
-                '- "3.10"', '- "3.13"', '- "3.14"'
-              ]],
-              [workflow[paths[1]], [
-                "name: Repository state / project-state --check",
-                "name: Generated documentation / documentation-baseline --check"
-              ]]
+            const baselineMarkers = [
+              "name: Repository state / project-state --check",
+              "name: Generated documentation / documentation-baseline --check"
             ];
-            for (const [content, markers] of contracts) {
-              for (const marker of markers) {
-                if (!content.includes(marker)) throw new Error(`Missing required check contract marker: ${marker}`);
+            for (const marker of baselineMarkers) {
+              if (!workflow[paths[1]].includes(marker)) {
+                throw new Error(`Missing required check contract marker: ${marker}`);
               }
+            }
+            const quality = workflow[paths[0]];
+            if (!quality.includes("python-310-legacy-status:") ||
+                !quality.includes("name: Python 3.10") ||
+                !quality.includes("name: Python ${{ matrix.python-version }}") ||
+                !quality.includes("name: Package workflow / Windows")) {
+              throw new Error("Quality workflow must preserve the Python 3.10 legacy status and required package context.");
+            }
+            const matrix = quality.match(/matrix:\s*python-version:\s*((?:\s+-\s+"[^"]+"\s*)+)/);
+            const matrixVersions = matrix
+              ? [...matrix[1].matchAll(/-\s+"([^"]+)"/g)].map(match => match[1]).sort()
+              : [];
+            if (JSON.stringify(matrixVersions) !== JSON.stringify(["3.13", "3.14"])) {
+              throw new Error(`Full CI matrix must contain only Python 3.13 and 3.14; received: ${matrixVersions.join(", ")}.`);
             }
             const { data: settings } = await github.rest.repos.get({ owner, repo });
             const expectedSettings = {
               allow_squash_merge: true,
               allow_merge_commit: true,
               allow_rebase_merge: true,
-              allow_auto_merge: false,
+              allow_auto_merge: true,
               delete_branch_on_merge: false
             };
             for (const [key, value] of Object.entries(expectedSettings)) {

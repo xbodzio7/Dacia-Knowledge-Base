@@ -1,3 +1,23 @@
+# Latest handoff-preparation checkpoint — 2026-12-26
+
+> This checkpoint supersedes older main-SHA/open-PR statements below. Always re-fetch live GitHub state before acting.
+
+- Verified `main`: `1d4e052de68de2eb845c5c198bfdfe7ed2393a3b`. This includes merged PR #1274; current GitHub repository metadata reports `has_pages=false`. The Pages API did not return usable configuration/deployment metadata, and no healthy public deployment is verified. Treat https://xbodzio7.github.io/Dacia-Knowledge-Base/ as an intended URL only until a real deployment is confirmed.
+- PR #1272 is merged as `c7dc270bab95ebf97b1dea11fc6c218df475b030`; the accepted product-closure plan and original audit matrix are in main.
+- PR #1273 was closed without merging on 2026-12-26 as superseded by this consolidated handoff PR #1275. Its last head was `777004a01f207f004dcf6e48eb0aa50049d200dd`; do not reopen or merge it.
+- A dedicated handoff package is under review on branch `docs/repository-handoff-package-20261226`, based on the verified main SHA above. Its workflow-integrity correction now aligns the guard with the Python 3.10 no-op context, the 3.13/3.14 full CI matrix, and the accepted `allow_auto_merge=true` setting. Its main artifact is `project/REPOSITORY_HANDOFF.md`; it also updates this checkpoint, `project/state.json`, `project/START_HERE.md` and the stale Pages row in the original audit matrix.
+- Handoff is not the same as product completion. The new executor must continue the accepted `project/PRODUCT_CLOSURE_PLAN.md` and use the exact-fact reconciliation task below.
+- Reuse: six current MY26 Polish cennik source identities checked; all 51 physical pages have retained dispositions; 75/75 retained exact catalogue-price facts matched; 27 unchanged Duster/Jogger prices have separate latest-source confirmations; Bigster pages 2–3 and Jogger identical pages 2–8 were already reviewed/reused; Striker page-4 upholstery and page-6 drive/fuel imports are complete. Do not repeat their extraction/OCR/rendering, candidate generation or imports.
+- The existing `tools/official_cennik_current_state_reconciliation.py` is read-only and currently covers source preflight, retained page evidence, six importer contracts and a price-only 75/75 comparison. It is not a full technical/equipment printed-cell audit. Next substantive engineering task is the tested exact-fact ledger over retained report/import-spec facts and current master natural keys, with source/page/hash/input fingerprints, duplicate/missing/conflict counts and explicit non-comparable/manual-review dispositions.
+- Preserve all named semantic deferrals; no inference. No master writes without explicit approval for exact package ID and manifest SHA-256 through the existing protected importer.
+- Repository constraints remain: GitHub-first; no local sync/terminal/Git Bash/Work/Codex/TinyFish; do not change main branch protection or its six required checks; never execute PR-controlled code with write credentials.
+
+## Handoff resume instruction
+
+Read `project/state.json`, `project/REPOSITORY_HANDOFF.md`, `project/PRODUCT_CLOSURE_PLAN.md` and this checkpoint. Refresh live main/PR/CI state. Keep PR #1273 closed as superseded. Merge PR #1275 only after all six exact-head checks pass and the PR is current/clean/mergeable. The PR merge does not itself transfer repository responsibility. Pages remains a separate unresolved P0 item; verify the Pages configuration/deployment and public asset rights before claiming publication. Transfer requires explicit incoming-executor acceptance and accounting for all branches and pending write/import operations. Do not re-run completed PDF or price work.
+
+---
+
 # Cross-chat operational resume plan — 2026-12-26 (product-closure direction accepted)
 
 > **Mandatory entry point for every new DKB chat.** On “kontynuuj”, read this checkpoint, `project/state.json` and `project/PRODUCT_CLOSURE_PLAN.md`, then refresh live GitHub main, open PRs and exact-head checks. The Project Owner accepted the product-closure plan on 2026-12-26. Resume its immediate next action without repeating completed extraction, analysis or validation.
