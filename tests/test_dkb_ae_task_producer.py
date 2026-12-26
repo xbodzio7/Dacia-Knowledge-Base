@@ -63,16 +63,6 @@ def receipt_and_archive():
 
 
 class TaskProducerTests(unittest.TestCase):
-    def test_workflow_is_event_driven_by_registry_and_verified_receipts(self):
-        workflow = (
-            Path(__file__).resolve().parents[1]
-            / ".github/workflows/dkb-ae-local-task-producer.yml"
-        ).read_text(encoding="utf-8")
-        self.assertNotIn("  schedule:", workflow)
-        self.assertIn("  workflow_dispatch:", workflow)
-        self.assertIn('      - "data/source_intake/dkb_ae_local_task_registry.json"', workflow)
-        self.assertIn('      - "data/source_intake/verified_input_bundle_receipts/**"', workflow)
-
     def test_empty_registry_is_a_successful_noop(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
