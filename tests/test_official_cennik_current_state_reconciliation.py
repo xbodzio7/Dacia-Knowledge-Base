@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from official_cennik_exact_fact_ledger import build_exact_fact_ledger  # noqa: E402
+from official_cennik_current_master_inventory_report import build_report, render_markdown  # noqa: E402
 from official_cennik_current_state_reconciliation import (  # noqa: E402
     EXPECTED_PAGE_COUNTS,
     NAMED_DEFERRALS,
@@ -100,6 +101,18 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
         for item in fingerprints:
             self.assertEqual(len(item["sha256"]), 64)
             self.assertEqual(len(item["git_blob_sha"]), 40)
+
+        inventory = build_report(ROOT, base_commit_sha="a" * 40, generated_at="2026-12-26T19:00:00+00:00")
+        self.assertEqual(inventory["coverage"]["model_families"], 6)
+        self.assertEqual(inventory["coverage"]["source_configuration_links"], 65)
+        self.assertEqual(inventory["coverage"]["catalogue_price_rows"], 44)
+        self.assertEqual(inventory["coverage"]["commercial_mappings"], 506)
+        self.assertEqual(inventory["coverage"]["scalar_observations"], 616)
+        self.assertEqual(inventory["coverage"]["availability_observations"], 860)
+        self.assertEqual(inventory["coverage"]["value_ranges"], 21)
+        self.assertFalse(inventory["prior_completed_evidence"]["exact_fact_ledger"]["recomputed"])
+        self.assertFalse(inventory["prior_completed_evidence"]["catalogue_price_comparison"]["recomputed"])
+        self.assertIn("2,278/2,278", render_markdown(inventory))
 
 
     def test_semantic_deferrals_are_explicit_and_non_blocking(self) -> None:
