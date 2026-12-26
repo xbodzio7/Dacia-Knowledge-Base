@@ -847,15 +847,23 @@
     },
     "open_prs_at_preparation": [
       {
-        "number": 1273,
-        "url": "https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1273",
-        "head_sha": "777004a01f207f004dcf6e48eb0aa50049d200dd",
+        "number": 1275,
+        "url": "https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1275",
+        "head_sha": "e60992bb3682933d6cdc09e3d0145acfb0b05669",
         "status": "open",
-        "required_checks_at_last_observation": "4/6 passed; Python 3.13 and Python 3.14 in progress",
-        "action": "Re-fetch exact head/checks; merge only if all six required checks pass and PR is current/clean/mergeable; otherwise repair or supersede."
+        "required_checks_at_last_observation": "Python 3.10 passed; Python 3.13, Python 3.14 and Windows package in progress; generated documentation and repository state queued",
+        "action": "Re-fetch exact head/checks; merge only after all six required contexts pass on exact current head and PR is current/clean/mergeable."
       }
     ],
     "transfer_readiness": "not_yet_ready: handoff PR must pass six exact-head checks and merge; live state/continuity must then be refreshed",
-    "first_incoming_task": "Resolve P0 handoff baseline, then P1 exact-fact reconciliation using retained reports/import specs only."
+    "first_incoming_task": "Resolve P0 handoff baseline, then P1 exact-fact reconciliation using retained reports/import specs only.",
+    "retired_prs": [
+      {
+        "number": 1273,
+        "status": "closed_without_merge",
+        "reason": "Superseded by consolidated handoff PR #1275",
+        "head_sha": "777004a01f207f004dcf6e48eb0aa50049d200dd"
+      }
+    ]
   }
 }
