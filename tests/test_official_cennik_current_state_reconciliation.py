@@ -62,6 +62,11 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
         ledger = build_exact_fact_ledger(ROOT, self.manifest)
         prices = compare_retained_catalogue_prices(ROOT)
         self.assertEqual(ledger["current_source_count"], 6)
+        self.assertEqual(
+            set(ledger["reused_technical_source_codes"]),
+            {"src_pl_jogger_price_my26_20261102", "src_pl_bigster_price_my26_20261001"},
+        )
+        self.assertTrue(all(item["sha256_verified"] for item in ledger["reused_technical_source_checks"]))
         self.assertTrue(ledger["read_only"])
         self.assertEqual(ledger["master_mutations"], 0)
         self.assertEqual(ledger["pdf_operations"], 0)
