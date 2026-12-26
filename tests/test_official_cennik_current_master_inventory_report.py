@@ -26,7 +26,7 @@ class CurrentCennikMasterInventoryReportTests(unittest.TestCase):
         self.assertEqual(report["report_metadata"]["status"], "needs_review")
         coverage = report["coverage"]
         self.assertEqual(coverage["model_families"], 6)
-        self.assertEqual(coverage["source_configuration_links"], 64)
+        self.assertEqual(coverage["source_configuration_links"], 65)
         self.assertEqual(coverage["catalogue_price_rows"], 44)
         self.assertEqual(coverage["commercial_mappings"], 506)
         self.assertEqual(coverage["scalar_observations"], 616)
