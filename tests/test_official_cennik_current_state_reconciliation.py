@@ -76,6 +76,12 @@ class OfficialCennikCurrentStateReconciliationTests(unittest.TestCase):
         self.assertTrue(ledger["read_only"])
         self.assertEqual(ledger["master_mutations"], 0)
         self.assertEqual(ledger["pdf_operations"], 0)
+        # These two retained cennik equipment matrices omit source_code;
+        # their exact filenames provide fixed, reviewed provenance.
+        availability = ledger["disposition_counts_by_kind"]["configuration_attribute_availability"]
+        self.assertEqual(availability, {"already_correct": 1246})
+        self.assertEqual(ledger["facts_compared"], 2278)
+        self.assertEqual(ledger["duplicate_spec_declarations_collapsed"], 0)
         self.assertEqual(prices["facts_compared"], 75)
         self.assertEqual(prices["disposition_counts"], {"already_correct": 75})
 
