@@ -21,7 +21,6 @@ on:
       - "tools/official_cennik_current_master_contract_audit.py"
       - "tools/official_cennik_current_source_preflight.py"
       - "data/source_intake/official_cennik_source_priority_20261215.json"
-      - "tools/sandero_residual_pages_render_only.py"
 
 permissions:
   actions: write
