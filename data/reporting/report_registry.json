@@ -424,6 +424,13 @@
       "depends_on_paths": [
         "data/reporting/jogger_expression_ecog120_automatic_completeness.json"
       ]
+    },
+    {
+      "report_id": "dacia_my26_current_cennik_live_master_inventory_20261226_001",
+      "json_path": "data/reporting/dacia_my26_current_cennik_live_master_inventory_20261226_001.json",
+      "markdown_path": "data/reporting/dacia_my26_current_cennik_live_master_inventory_20261226_001.md",
+      "depends_on": [],
+      "depends_on_paths": []
     }
   ]
 }

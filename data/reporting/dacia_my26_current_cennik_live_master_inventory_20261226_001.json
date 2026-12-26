@@ -1,0 +1,310 @@
+{
+  "report_metadata": {
+    "schema_version": 1,
+    "report_id": "dacia_my26_current_cennik_live_master_inventory_20261226_001",
+    "generated_at": "2026-12-26T22:57:07.277730+00:00",
+    "reviewed_on": "2026-12-26",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "base_commit_sha": "1bda3b9befd840137087f87e8ce085d57b48cd8b",
+    "input_files": [
+      {
+        "path": "data/source_intake/official_cennik_source_priority_20261215.json",
+        "git_blob_sha": "4de8d36c19845798c00e5a7e86fc706577cf56c3",
+        "sha256": "d772344ed2ab8b911f1450dad64546486467e9eb8f212513fdc0833e2ccff6cb"
+      },
+      {
+        "path": "data/master/sources.csv",
+        "git_blob_sha": "67c37eaf1a264af0eb491bbfb43d9ac3580777d6",
+        "sha256": "8c1dc3298b88f4a7bc7f2dd96804952d9ef2473186620ec1a49a57a79ad966df"
+      },
+      {
+        "path": "data/master/configurations.csv",
+        "git_blob_sha": "f7362aa32557479efca155079eeb07d7610df9cb",
+        "sha256": "f0a7989bd5ee9927753bcda8e2483f33b820d820d75368cdc91be5606bb4d8b7"
+      },
+      {
+        "path": "data/master/source_configurations.csv",
+        "git_blob_sha": "4ba909ae8ea65b12b358384dd92016da43808c9b",
+        "sha256": "290b88bceb4c833a5565083eff31fb181eedf19c1abd6c3cb4fbf7364963ec45"
+      },
+      {
+        "path": "data/master/configuration_prices.csv",
+        "git_blob_sha": "ef0b91beae0028db54a870301525087788c18d73",
+        "sha256": "5f387b9c5b61fa8e8c5deec723c76f61e74c8e93c690bbe2835b8ce8b1ee74de"
+      },
+      {
+        "path": "data/master/commercial_item_configurations.csv",
+        "git_blob_sha": "68add729d861bb96aa62f00a3b9d4618d2e7e0ba",
+        "sha256": "e2ff6602ce341796b8457ce05eedf11c968d1339ec932888abf9eb0c9052e0ee"
+      },
+      {
+        "path": "data/master/configuration_attribute_values.csv",
+        "git_blob_sha": "fd2fe90cb2c489872d4ac3ace4ef3bcee057fafa",
+        "sha256": "7315fe6616ae0848861ed535a811f792d7130d6d6127a4576f8fb54463041624"
+      },
+      {
+        "path": "data/master/configuration_attribute_availability.csv",
+        "git_blob_sha": "0ab7d73354da2825c47c75d77d1f80decf760f40",
+        "sha256": "0858841c289df4d47b2f7137ce0b677923963a1fbb91cc7f5a5cb8b23b2c71c2"
+      },
+      {
+        "path": "data/master/configuration_attribute_value_ranges.csv",
+        "git_blob_sha": "584d5f509db656568acab53dfcecdbe41622fd56",
+        "sha256": "b24b8840514092b78d50d313fb17131aed97acbb2c5c7ee1cf64c687f2d95f74"
+      }
+    ],
+    "scope": "Live inventory of source-linked master rows for the six manifest-selected Polish MY26 cennik families. Carries forward completed ledger and price receipts without rebuilding them; named residuals remain explicit.",
+    "status": "needs_review"
+  },
+  "coverage": {
+    "model_families": 6,
+    "source_configuration_links": 65,
+    "catalogue_price_rows": 44,
+    "commercial_mappings": 506,
+    "scalar_observations": 616,
+    "availability_observations": 860,
+    "value_ranges": 21,
+    "by_source": [
+      {
+        "model": "Sandero / Sandero Stepway",
+        "document_date": "2026-11-02",
+        "source_code": "src_pl_sandero_stepway_price_my26_20261102",
+        "source_configuration_links": 19,
+        "catalogue_price_rows": 15,
+        "commercial_mappings": 209,
+        "scalar_observations": 111,
+        "availability_observations": 27,
+        "value_ranges": 0
+      },
+      {
+        "model": "Duster",
+        "document_date": "2026-11-02",
+        "source_code": "src_pl_duster_price_my26_20261102",
+        "source_configuration_links": 16,
+        "catalogue_price_rows": 0,
+        "commercial_mappings": 64,
+        "scalar_observations": 18,
+        "availability_observations": 0,
+        "value_ranges": 0
+      },
+      {
+        "model": "Jogger",
+        "document_date": "2026-12-08",
+        "source_code": "src_pl_jogger_price_my26_20261208",
+        "source_configuration_links": 13,
+        "catalogue_price_rows": 2,
+        "commercial_mappings": 16,
+        "scalar_observations": 2,
+        "availability_observations": 151,
+        "value_ranges": 0
+      },
+      {
+        "model": "Bigster",
+        "document_date": "2026-11-02",
+        "source_code": "src_pl_bigster_price_my26_20261102",
+        "source_configuration_links": 3,
+        "catalogue_price_rows": 13,
+        "commercial_mappings": 86,
+        "scalar_observations": 3,
+        "availability_observations": 0,
+        "value_ranges": 0
+      },
+      {
+        "model": "Spring",
+        "document_date": "2026-02-06",
+        "source_code": "src_pl_spring_price_my26_20260206",
+        "source_configuration_links": 3,
+        "catalogue_price_rows": 3,
+        "commercial_mappings": 10,
+        "scalar_observations": 2,
+        "availability_observations": 0,
+        "value_ranges": 0
+      },
+      {
+        "model": "Striker",
+        "document_date": "2026-11-02",
+        "source_code": "src_pl_striker_price_my26_20261102",
+        "source_configuration_links": 11,
+        "catalogue_price_rows": 11,
+        "commercial_mappings": 121,
+        "scalar_observations": 480,
+        "availability_observations": 682,
+        "value_ranges": 21
+      }
+    ]
+  },
+  "prior_completed_evidence": {
+    "exact_fact_ledger": {
+      "run_id": 51999034361,
+      "facts": 2278,
+      "already_correct": 2278,
+      "duplicate_declarations": 0,
+      "master_writes": 0,
+      "recomputed": false
+    },
+    "catalogue_price_comparison": {
+      "facts": 75,
+      "matched": 75,
+      "recomputed": false
+    },
+    "dimension_followups": {
+      "bigster_hybrid155_slots_already_present": 18,
+      "striker_page7_observations_already_present": 121
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "retained-exact-fact-ledger",
+      "status": "resolved",
+      "evidence_refs": [
+        "GitHub Actions run 51999034361"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "2,278 retained import-spec facts were already_correct; no duplicate declarations or master writes."
+    },
+    {
+      "finding_id": "retained-catalogue-price-comparison",
+      "status": "resolved",
+      "evidence_refs": [
+        "verified prior result 75/75"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "75 retained exact catalogue-price facts matched; comparison was not rerun."
+    },
+    {
+      "finding_id": "bigster-dimensions-already-present",
+      "status": "resolved",
+      "evidence_refs": [
+        "retained Bigster Hybrid 155 dimension follow-up"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "18 selected Bigster Hybrid 155 dimension slots were already present."
+    },
+    {
+      "finding_id": "striker-page7-dimensions-already-present",
+      "status": "resolved",
+      "evidence_refs": [
+        "data/reporting/striker_my26_technical_data_review_20261124_001.json"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "121 Striker page-7 dimension observations were already present."
+    },
+    {
+      "finding_id": "bigster-paired-dimensions",
+      "status": "needs_review",
+      "evidence_refs": [
+        "data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "Bigster — page 7: Paired 4x2/4x4 dimensions lack exact drivetrain pairing.",
+      "disposition": "semantic_deferral"
+    },
+    {
+      "finding_id": "sandero-ecog120-capacity",
+      "status": "needs_review",
+      "evidence_refs": [
+        "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "Sandero / Sandero Stepway — technical table: Injection and LPG-capacity semantics remain ambiguous.",
+      "disposition": "semantic_deferral"
+    },
+    {
+      "finding_id": "jogger-ecog120-elasticity",
+      "status": "needs_review",
+      "evidence_refs": [
+        "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "Jogger — page 9: Four Eco-G 120 automatic elasticity slots are not stated in the current cennik.",
+      "disposition": "semantic_deferral"
+    },
+    {
+      "finding_id": "spring-p-marker",
+      "status": "needs_review",
+      "evidence_refs": [
+        "data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.json"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "Spring — page 4: P marker applicability has no authoritative legend.",
+      "disposition": "semantic_deferral"
+    },
+    {
+      "finding_id": "striker-hybrid155-co2",
+      "status": "needs_review",
+      "evidence_refs": [
+        "data/reporting/striker_my26_technical_data_review_20261124_001.json"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "Striker — page 6: Hybrid 155 CO2 pair lacks exact grade/wheel applicability.",
+      "disposition": "semantic_deferral"
+    },
+    {
+      "finding_id": "duster-voltage",
+      "status": "needs_review",
+      "evidence_refs": [
+        "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "Duster — technical table: 230/260 V conflict remains unresolved.",
+      "disposition": "conflict"
+    },
+    {
+      "finding_id": "jogger-metallic-paint",
+      "status": "needs_review",
+      "evidence_refs": [
+        "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "Jogger — commercial matrix: Metallic-paint applicability remains unresolved.",
+      "disposition": "needs_review"
+    },
+    {
+      "finding_id": "bigster-hdc",
+      "status": "needs_review",
+      "evidence_refs": [
+        "data/reporting/bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.json"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "Bigster — equipment matrix: Hill-descent-control grade/drivetrain applicability remains unresolved.",
+      "disposition": "needs_review"
+    },
+    {
+      "finding_id": "spring-power-battery",
+      "status": "needs_review",
+      "evidence_refs": [
+        "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "Spring — technical table: Power/battery source conflict remains unresolved.",
+      "disposition": "conflict"
+    },
+    {
+      "finding_id": "striker-tyre-interior",
+      "status": "needs_review",
+      "evidence_refs": [
+        "data/reporting/striker_my26_technical_data_review_20261124_001.json"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "Striker — technical table: Tyre fitment and interior-dimension applicability remain unresolved.",
+      "disposition": "needs_review"
+    },
+    {
+      "finding_id": "sandero-interior-trim",
+      "status": "needs_review",
+      "evidence_refs": [
+        "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json"
+      ],
+      "last_verified_at": "2026-12-26T22:57:07.277730+00:00",
+      "summary": "Sandero / Sandero Stepway — technical/equipment pages: Interior dimensions and trim semantics remain unresolved.",
+      "disposition": "needs_review"
+    }
+  ],
+  "scope_boundary": [
+    "Read-only inventory of existing master rows by the six current source codes; no master writes or import operations.",
+    "Does not rerun the 2,278-fact ledger or the 75/75 catalogue-price comparison.",
+    "Does not extract, render, OCR or recount PDFs and does not claim complete printed-cell reconciliation.",
+    "Source-linked counts are inventory totals, not proof that every printed source cell has a correct natural-key mapping.",
+    "Named conflicts and semantic deferrals remain open for exact evidence or approved attribute contracts."
+  ]
+}
