@@ -177,6 +177,29 @@ def render_markdown(report: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def register_report(root: Path = ROOT) -> None:
+    registry_path = root / "data/reporting/report_registry.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    entry = {
+        "report_id": REPORT_ID,
+        "json_path": f"data/reporting/{REPORT_ID}.json",
+        "markdown_path": f"data/reporting/{REPORT_ID}.md",
+        "depends_on": [],
+        "depends_on_paths": [],
+    }
+    reports = registry.get("reports")
+    if not isinstance(reports, list):
+        raise ValueError("report registry must contain a reports list")
+    matches = [index for index, item in enumerate(reports) if item.get("report_id") == REPORT_ID]
+    if len(matches) > 1:
+        raise ValueError(f"duplicate registry entries for {REPORT_ID}")
+    if matches:
+        reports[matches[0]] = entry
+    else:
+        reports.append(entry)
+    registry_path.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json-output", default=f"data/reporting/{REPORT_ID}.json")
@@ -189,7 +212,8 @@ def main() -> int:
     markdown_path.parent.mkdir(parents=True, exist_ok=True)
     json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     markdown_path.write_text(render_markdown(report), encoding="utf-8")
-    print(f"Generated {json_path.relative_to(ROOT)} and {markdown_path.relative_to(ROOT)}")
+    register_report(ROOT)
+    print(f"Generated {json_path.relative_to(ROOT)}, {markdown_path.relative_to(ROOT)} and report registry")
     return 0
 
 
