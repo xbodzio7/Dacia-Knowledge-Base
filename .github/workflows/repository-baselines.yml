@@ -137,9 +137,9 @@ jobs:
                 !quality.includes("name: Package workflow / Windows")) {
               throw new Error("Quality workflow must preserve the Python 3.10 legacy status and required package context.");
             }
-            const matrix = quality.match(/matrix:\s*python-version:\s*((?:\s+-\s+"[^"]+"\s*)+)/);
+            const matrix = quality.match(/matrix:\r?\n[ \t]+python-version:[ \t]*\r?\n((?:[ \t]+-[ \t]+"[^"]+"[ \t]*(?:\r?\n|$))+)/);
             const matrixVersions = matrix
-              ? [...matrix[1].matchAll(/-\s+"([^"]+)"/g)].map(match => match[1]).sort()
+              ? [...matrix[1].matchAll(/^\s*-[ \t]+"([^"]+)"[ \t]*$/gm)].map(match => match[1]).sort()
               : [];
             if (JSON.stringify(matrixVersions) !== JSON.stringify(["3.13", "3.14"])) {
               throw new Error(`Full CI matrix must contain only Python 3.13 and 3.14; received: ${matrixVersions.join(", ")}.`);
