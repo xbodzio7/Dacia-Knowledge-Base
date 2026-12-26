@@ -1509,3 +1509,36 @@ The Project Owner supplied an explicit interpretation to resolve the previously 
 - Keep their amounts empty; retain the three Journey mappings as `optional` at 1,000 PLN and the Essential dash as `not_available`.
 - Update the importer, regression tests, source report and project documentation.
 - Do not add equipment-component rows or infer a specific named package for the heated washer nozzles/windscreen item.
+
+
+## D-036 — Single active task and mandatory task closure before reselection
+
+Status: Accepted  
+Date: 2026-12-26
+
+### Decision
+
+DKB execution uses a strict single-active-task rule. The current task must be completed before another task or package is selected or started. A new chat/session is only a context boundary; it is not a task boundary and does not authorize replanning.
+
+`project/state.json` is the sole canonical task selector. Its `next_action` and the active package's `progress.next_action` must describe the same one task. `project/SESSION_CONTINUITY.md` is the concise operational handoff for that task. `project/SESSION_HISTORY.md` preserves historical evidence and must never be treated as an alternative task queue. `project/DECISIONS.md` stores this durable rule.
+
+### Required execution cycle
+
+1. Resume the exact active task from the canonical state; inspect its completion criteria and retained evidence.
+2. Reconcile live GitHub state before writes. Use one repository writer at a time.
+3. Complete the task without opening unrelated workstreams. Reuse valid outputs and skip completed substeps.
+4. If blocked, record the exact blocker, keep the same task active and do not silently substitute another task.
+5. A task may be marked complete only after its deliverable is durably saved, its correctness and repository/CI state are verified, and the canonical state/checkpoint plus relevant report or receipt are updated.
+6. Only after closure may one next task be selected and written into the canonical state.
+
+### Session handoff contract
+
+At every meaningful checkpoint, persist the task/package ID, exact scope, source identity, base/main SHA, completed work, durable artifact/report/PR/run references, unresolved items, blockers and exactly one next action. Update the checkpoint after each material phase, not only at the end of a conversation. Never rely on chat history alone for task continuity.
+
+### Consequences
+
+- No parallel task queues or duplicate continuity reports.
+- No new package selection while the current package/task remains active.
+- A PR merge does not automatically close the larger task.
+- Historical completed work is not repeated unless its evidence is invalidated by a demonstrable source or master change.
+- Product/data completion takes precedence over unrelated infrastructure, reporting or documentation expansion.
