@@ -26,6 +26,7 @@ class ApprovedWritebackRegistryContractTests(unittest.TestCase):
         self.assertIn('MANIFEST_PATH: ${{ steps.approval.outputs.manifest_path }}', workflow)
         self.assertIn('APPROVAL: ${{ steps.approval.outputs.approval }}', workflow)
         self.assertIn('github.ref == \'refs/heads/main\'', workflow)
+        self.assertIn('ref: ${{ github.sha }}', workflow)
         self.assertIn('persist-credentials: false', workflow)
 
     def test_writeback_hash_validation_and_install_paths_come_from_registry(self) -> None:
