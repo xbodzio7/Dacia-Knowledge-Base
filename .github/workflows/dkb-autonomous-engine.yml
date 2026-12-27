@@ -18,6 +18,8 @@ on:
       - "project/state.json"
       - "tools/dkb_autonomous_engine_*.py"
       - "tools/official_cennik_current_state_reconciliation.py"
+      - "tools/prior_analysis_receipt.py"
+      - "data/source_intake/dacia_my26_prior_analysis_receipt_51999034361.json"
       - "tools/official_cennik_exact_fact_ledger.py"
       - "tools/official_cennik_current_master_contract_audit.py"
       - "tools/official_cennik_current_source_preflight.py"
@@ -89,6 +91,8 @@ jobs:
 
       - name: Execute the allowlisted canonical DKB task
         if: github.event_name != 'schedule' && github.event_name != 'workflow_run'
+        env:
+          GITHUB_TOKEN: ${{ steps.dkb-dispatch-token.outputs.token }}
         shell: bash
         run: |
           set -o pipefail

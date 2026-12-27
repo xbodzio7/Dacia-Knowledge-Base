@@ -23,6 +23,7 @@ REQUIRED_AREAS = (
 MATRIX_PREFIX = "project/packages/CHANGE_IMPACT_MATRIX_"
 NON_DATA_INTAKE_CONTROL_PATHS = frozenset({
     "data/source_intake/dkb_ae_local_task_registry.json",
+    "data/source_intake/dacia_my26_prior_analysis_receipt_51999034361.json",
 })
 SENSITIVE_PREFIXES = ("data/imports/", "data/master/", "data/source_intake/", "PDF/", "owner_supplied/")
 REQUIRED_SECTIONS = (

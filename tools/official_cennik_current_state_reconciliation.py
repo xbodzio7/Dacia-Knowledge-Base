@@ -21,7 +21,7 @@ from typing import Any
 
 from official_cennik_current_master_contract_audit import audit
 from official_cennik_current_source_preflight import validate as validate_source_preflight
-from official_cennik_exact_fact_ledger import build_exact_fact_ledger
+from prior_analysis_receipt import load_validated_prior_report, PriorReceiptFingerprintMismatch
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path("data/source_intake/official_cennik_source_priority_20261215.json")
@@ -462,6 +462,24 @@ def compare_retained_catalogue_prices(root: Path = ROOT) -> dict[str, Any]:
 
 
 def run(root: Path = ROOT) -> dict[str, Any]:
+    receipt_path = "data/source_intake/dacia_my26_prior_analysis_receipt_51999034361.json"
+    try:
+        retained_report, reuse_provenance = load_validated_prior_report(root, receipt_path)
+    except PriorReceiptFingerprintMismatch as exc:
+        return {
+            "status": "blocked_prior_receipt_fingerprint_mismatch",
+            "errors": exc.differences,
+            "master_mutations": 0,
+            "pdf_operations": 0,
+        }
+    except (OSError, ValueError, RuntimeError, KeyError) as exc:
+        return {
+            "status": "blocked_prior_receipt_error",
+            "errors": [str(exc)],
+            "master_mutations": 0,
+            "pdf_operations": 0,
+        }
+
     try:
         manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -470,20 +488,10 @@ def run(root: Path = ROOT) -> dict[str, Any]:
     source_preflight = validate_source_preflight(root)
     page_evidence = validate_page_evidence(root, manifest)
     contract_audit = audit(root)
-    source_to_master_price_comparison = compare_retained_catalogue_prices(root)
-    exact_fact_ledger = build_exact_fact_ledger(root, manifest)
-    input_fingerprints = []
-    for relative in (str(MANIFEST), *MASTER_INPUTS):
-        path = root / relative
-        if not path.is_file():
-            input_fingerprints.append({"path": relative, "present": False})
-            continue
-        input_fingerprints.append({
-            "path": relative,
-            "present": True,
-            "sha256": _sha256(path),
-            "git_blob_sha": _blob_sha(path),
-        })
+    # Reuse the exact immutable prior results. Never recompute either analysis.
+    source_to_master_price_comparison = retained_report["source_to_master_price_comparison"]
+    exact_fact_ledger = retained_report["exact_fact_ledger"]
+    input_fingerprints = retained_report["current_master_input_fingerprints"]
 
     errors = []
     if source_preflight.get("status") != "pass":
@@ -510,19 +518,21 @@ def run(root: Path = ROOT) -> dict[str, Any]:
             __import__("datetime").timezone.utc
         ).isoformat(),
         "repository_head_sha": main_sha,
+        "prior_analysis_reuse": reuse_provenance,
         "current_source_preflight": source_preflight,
         "page_evidence_reconciliation": page_evidence,
         "six_model_importer_contract_audit": contract_audit,
         "source_to_master_price_comparison": source_to_master_price_comparison,
         "exact_fact_ledger": exact_fact_ledger,
         "current_master_input_fingerprints": input_fingerprints,
-        "named_non_blocking_deferrals": NAMED_DEFERRALS,
+        "named_non_blocking_deferrals": retained_report.get("named_non_blocking_deferrals", NAMED_DEFERRALS),
         "scope_boundary": [
             "Read-only: no master-data writes, import/apply operations, package activation, PDF extraction or rendering.",
+            "Reuses the immutable prior exact-fact ledger and catalogue-price comparison only after archive SHA-256 and every retained live-input fingerprint match.",
+            "A fingerprint mismatch blocks reuse and lists every differing input; the ledger and price comparison are never recomputed automatically.",
             "Uses retained source-specific page reviews and existing import specifications; it does not re-extract or independently OCR/parse printed cells.",
-            "The importer audit checks existing model master/import contracts. The row-level price comparison consumes retained exact price facts for all six families, including December Jogger additions and reused November prices; it remains a price-only check, not a full equipment/technical cell audit.",
-            "The price comparison is partial and must not be represented as full six-family source-to-master reconciliation.",
-            "A PASS means archive identity, page coverage, retained evidence references and all six importer contracts are valid; it does not claim that every semantic deferral is resolved.",
+            "The importer audit checks existing model master/import contracts. The row-level price comparison consumes retained exact price facts for all six families; it remains a price-only check, not a full equipment/technical cell audit.",
+            "A PASS means archive identity, all retained input fingerprints, page coverage, retained evidence references and all six importer contracts are valid; semantic deferrals remain explicit.",
         ],
         "errors": errors,
     }

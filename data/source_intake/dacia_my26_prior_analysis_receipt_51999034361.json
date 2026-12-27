@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "receipt_id": "dacia_my26_prior_analysis_receipt_51999034361",
+  "status": "retained_artifact_fingerprint_source",
+  "purpose": "Reuse the immutable read-only result of run 51999034361; never recompute its 2,278-fact ledger or 75-price comparison automatically.",
+  "source": {
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "run_id": 51999034361,
+    "artifact_id": 17931069920,
+    "artifact_name": "dkb-ae-execution-report",
+    "archive_file": "dkb-ae-execution-report-51999034361.zip",
+    "archive_sha256": "6d72a4efb497ba3de2b9d947ae7192f92ce78123c29cf07d23c9c564d96e346f",
+    "report_file": "dkb-ae-execution.md",
+    "report_generated_at_utc": "2026-12-26T19:44:49.693753+00:00",
+    "analyzed_commit": "bd9dd4dc2e1e8658ffdabefd3a0851aea47e1d0c",
+    "current_main_at_receipt_creation": "362c7fe85859f1e5cb674623c9a1138ab2834f7b"
+  },
+  "retained_results": {
+    "exact_fact_ledger": {
+      "facts_compared": 2278,
+      "disposition_counts": {
+        "already_correct": 2278
+      },
+      "spec_fingerprints": 95,
+      "master_fingerprints": 4,
+      "master_mutations": 0,
+      "pdf_operations": 0
+    },
+    "catalogue_price_comparison": {
+      "facts_compared": 75,
+      "disposition_counts": {
+        "already_correct": 75
+      },
+      "master_mutations": 0,
+      "pdf_operations": 0
+    },
+    "current_master_input_fingerprints": 9,
+    "current_cennik_families": 6,
+    "physical_pages_with_retained_evidence": 51,
+    "importer_contracts_passed": 6
+  },
+  "fingerprint_source": {
+    "mode": "extract_from_immutable_github_actions_artifact",
+    "required_sections": [
+      "exact_fact_ledger.spec_fingerprints",
+      "exact_fact_ledger.master_fingerprints",
+      "current_master_input_fingerprints",
+      "page_evidence_reconciliation.sources[].pages[].evidence_report_fingerprints"
+    ],
+    "sandero_price_import_spec": {
+      "path": "project/sources/sandero_stepway_price_my26_20261102_import_spec.json",
+      "sha256": null,
+      "git_blob_sha": "0bb4437227fb54d6922a9357ba8ebf26c4c8049e",
+      "baseline_method": "GitHub compare confirmed unchanged between analyzed commit and current main; original run did not emit a SHA-256 for this file."
+    }
+  },
+  "reuse_policy": {
+    "validate_all_required_fingerprints_against_live_main": true,
+    "mismatch_result": "blocked_prior_receipt_fingerprint_mismatch",
+    "mismatch_must_list_every_difference": true,
+    "on_match": "reuse_retained_ledger_and_price_dispositions_from_artifact",
+    "never_automatically_call": [
+      "build_exact_fact_ledger",
+      "compare_retained_catalogue_prices"
+    ],
+    "never_extract_or_render_pdf": true,
+    "never_mutate_master_data": true
+  },
+  "scope_limitations": [
+    "The retained ledger covers exact rows from retained import specifications, not an independent printed-cell audit of all six cenniks.",
+    "The 75-price comparison covers retained exact catalogue-price facts only.",
+    "Six semantic deferrals remain recorded in the immutable artifact."
+  ]
+}
