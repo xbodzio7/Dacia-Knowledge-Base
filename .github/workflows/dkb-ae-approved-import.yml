@@ -27,6 +27,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: dkb-ae-approved-import-${{ inputs.package_id || github.sha }}
@@ -44,6 +45,22 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
 
+      - name: Require owner-merged pull request for pushed approval receipt
+        if: github.event_name == 'push'
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+              owner, repo, commit_sha: context.sha
+            });
+            const eligible = prs.filter(pr => pr.merged_at && pr.base?.ref === "main" &&
+              pr.merged_by?.login === owner &&
+              pr.head?.repo?.full_name === `${owner}/${repo}`);
+            if (eligible.length !== 1) {
+              throw new Error("An exact approval receipt must arrive through one same-repository PR merged by the repository owner into main.");
+            }
+            core.notice(`Verified owner-merged approval PR #${eligible[0].number} for ${context.sha}.`);
       - name: Resolve exact package-bound approval receipt or manual inputs
         id: approval
         shell: bash
