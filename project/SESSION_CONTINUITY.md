@@ -16,7 +16,7 @@ The current task and source snapshot are the ones under **Current package and si
 
 ## Live repository snapshot
 - Verified `main`: `e7f3ce6f76f3e17ce81815fe5a9f888ac7c3391b` (PR #1301 merged on 2026-12-27).
-- Open PR #1303: fingerprint-gated six-family cennik report generation on branch `maintenance/cennik-report-generator-20261227`, based on `e7f3ce6f76f3e17ce81815fe5a9f888ac7c3391b`. Latest observed head `f395b744e3690bf83af5f7609c57c453f28ba96e`; refresh the live head SHA before checking or merging. PR #1302 was closed without merge because its branch did not contain the latest main merge commit.
+- Open PR #1303: fingerprint-gated six-family cennik report generation on branch `maintenance/cennik-report-generator-20261227`, based on `e7f3ce6f76f3e17ce81815fe5a9f888ac7c3391b`. Latest observed bot-repaired head `274a9dd1254a92ee20b135fedc606672f4a8e9bc`; refresh the live head SHA before checking or merging. PR #1302 was closed without merge because its branch did not contain the latest main merge commit.
 - PR #1298, #1299 and #1301 are merged. Do not recreate their work.
 - GitHub-first only. No local repo sync, terminal, Git Bash, Work, Codex or TinyFish.
 - Preserve `main` protection and all six required checks. Auto-merge by squash only after all six pass on the exact current PR head.
