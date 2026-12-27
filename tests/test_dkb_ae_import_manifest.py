@@ -236,6 +236,13 @@ class ImportManifestContractTests(unittest.TestCase):
             evidence["source_sha256"] = digest
             evidence_path.write_text(json.dumps(evidence), encoding="utf-8")
             payload["operations"][0]["source_sha256"] = digest
+            registry = root / "data/master/sources.csv"
+            registry.parent.mkdir(parents=True, exist_ok=True)
+            registry.write_text(
+                "id,code,source_type,title,publisher,market,document_date,external_reference,file_path,sha256,status,notes\\n"
+                f'1,SRC_SAMPLE,brochure_pdf,Sample brochure,Dacia,PL,2026-12-27,,PDF/Broszury/DACIA JOGGER broszura 20251217.pdf,{digest},active,registered fixture\\n',
+                encoding="utf-8",
+            )
             manifest.write_text(json.dumps(payload), encoding="utf-8")
             result = validate_manifest(root, manifest)
             self.assertEqual(result["status"], "manifest_validated_no_import")
