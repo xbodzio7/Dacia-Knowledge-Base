@@ -61,7 +61,14 @@ jobs:
             manifest_sha256="$INPUT_MANIFEST_SHA256"
             approval="$INPUT_APPROVAL"
           elif [[ "$EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" ]]; then
-            mapfile -t approvals < <(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" | grep -E '^project/packages/[a-z0-9][a-z0-9_-]{2,119}/import-approval\.json        run: |
+            mapfile -t approvals < <(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" | grep -E '^project/packages/[a-z0-9][a-z0-9_-]{2,119}/import-approval\.json        id: prepare
+        shell: bash
+        env:
+          MANIFEST_PATH: ${{ steps.approval.outputs.manifest_path }}
+          PACKAGE_ID: ${{ steps.approval.outputs.package_id }}
+          EXPECTED_MANIFEST_SHA256: ${{ steps.approval.outputs.expected_manifest_sha256 }}
+          APPROVAL: ${{ steps.approval.outputs.approval }}
+        run: |
           set -euo pipefail
           [[ "$GITHUB_REF" == "refs/heads/main" ]]
           [[ "$MANIFEST_PATH" =~ ^project/packages/[a-z0-9][a-z0-9_-]{2,119}/import-manifest\.json$ ]]
@@ -97,10 +104,10 @@ jobs:
         shell: bash
         env:
           STAGING: ${{ steps.prepare.outputs.staging }}
-          MANIFEST_PATH: ${{ inputs.manifest_path }}
-          PACKAGE_ID: ${{ inputs.package_id }}
+          MANIFEST_PATH: ${{ steps.approval.outputs.manifest_path }}
+          PACKAGE_ID: ${{ steps.approval.outputs.package_id }}
           EXPECTED_MANIFEST_SHA256: ${{ steps.prepare.outputs.manifest_sha256 }}
-          APPROVAL: ${{ inputs.approval }}
+          APPROVAL: ${{ steps.approval.outputs.approval }}
           DKB_AE_APPROVED_STAGING_ROOT: ${{ steps.prepare.outputs.staging }}
         run: |
           set -euo pipefail
@@ -186,9 +193,7 @@ jobs:
           manifest = receipt["manifest_path"]
           if not isinstance(package_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]{2,119}", package_id):
               raise SystemExit("Approval package ID is invalid.")
-          expected_manifest = f"project/packages/{package_id}/import-manifest.json"
-          expected_receipt = f"project/packages/{package_id}/import-approval.json"
-          if path != expected_receipt or manifest != expected_manifest or not re.fullmatch(r"[0-9a-f]{64}", digest):
+          if path != f"project/packages/{package_id}/import-approval.json" or manifest != f"project/packages/{package_id}/import-manifest.json" or not re.fullmatch(r"[0-9a-f]{64}", digest):
               raise SystemExit("Approval receipt path, manifest path or digest is invalid.")
           if receipt["approval"] != f"APPLY:{package_id}:{digest}":
               raise SystemExit("Approval receipt does not match the exact package and manifest digest.")
@@ -213,10 +218,10 @@ jobs:
         id: prepare
         shell: bash
         env:
-          MANIFEST_PATH: ${{ steps.approval.outputs.manifest_path }}
-          PACKAGE_ID: ${{ steps.approval.outputs.package_id }}
-          EXPECTED_MANIFEST_SHA256: ${{ steps.approval.outputs.expected_manifest_sha256 }}
-          APPROVAL: ${{ steps.approval.outputs.approval }}
+          MANIFEST_PATH: ${{ inputs.manifest_path }}
+          PACKAGE_ID: ${{ inputs.package_id }}
+          EXPECTED_MANIFEST_SHA256: ${{ inputs.expected_manifest_sha256 }}
+          APPROVAL: ${{ inputs.approval }}
         run: |
           set -euo pipefail
           [[ "$GITHUB_REF" == "refs/heads/main" ]]
