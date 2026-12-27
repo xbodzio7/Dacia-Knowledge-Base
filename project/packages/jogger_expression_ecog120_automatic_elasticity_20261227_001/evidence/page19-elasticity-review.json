@@ -98,5 +98,12 @@
     "pdf_rendering": false,
     "master_data_writeback": false,
     "expected_missing_rows": 4
-  }
+  },
+  "pages": [
+    {
+      "page": 19,
+      "disposition": "reviewed",
+      "evidence_basis": "Retained candidate-ledger lines 5, 64–68 and the existing page-19 reviewed fact reconciliation."
+    }
+  ]
 }
