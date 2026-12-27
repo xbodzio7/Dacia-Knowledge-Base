@@ -15,9 +15,9 @@ The current task and source snapshot are the ones under **Current package and si
 5. If checkpoint, state and live GitHub disagree, reconcile the discrepancy first. Do not silently choose a new task.
 
 ## Live repository snapshot
-- Verified `main`: `ea9327e668ccb1dd2461e98060aa662b82de8a09` (PR #1299 merge; rechecked in the 2026-12-27 continuation).
-- Open PR #1300: documentation/state continuity repair on branch `maintenance/continuity-and-prior-receipt-20261227`, based on `ea9327e668ccb1dd2461e98060aa662b82de8a09`. Refresh its live head SHA from GitHub before any check or merge.
-- PR #1298 and #1299 are merged. Do not recreate their work.
+- Verified `main`: `e7f3ce6f76f3e17ce81815fe5a9f888ac7c3391b` (PR #1301 merged on 2026-12-27).
+- Open PR #1303: fingerprint-gated six-family cennik report generation on branch `maintenance/cennik-report-generator-20261227`, based on `e7f3ce6f76f3e17ce81815fe5a9f888ac7c3391b`. Latest observed head `f395b744e3690bf83af5f7609c57c453f28ba96e`; refresh the live head SHA before checking or merging. PR #1302 was closed without merge because its branch did not contain the latest main merge commit.
+- PR #1298, #1299 and #1301 are merged. Do not recreate their work.
 - GitHub-first only. No local repo sync, terminal, Git Bash, Work, Codex or TinyFish.
 - Preserve `main` protection and all six required checks. Auto-merge by squash only after all six pass on the exact current PR head.
 
@@ -47,14 +47,16 @@ Completion criteria:
 - Bigster follow-up: 18 selected Hybrid 155 dimension slots already exist in master.
 - Striker follow-up: 121 page-7 dimension observations already exist in master.
 - Completed Striker imports and the 130-candidate review remain complete; do not requeue the Striker task or repeat its candidate generation/triage.
-- Run `51999034361` artifact was recovered and parsed: artifact ID `17931069920`, name `dkb-ae-execution-report`, SHA-256 `6d72a4efb497ba3de2b9d947ae7192f92ce78123c29cf07d23c9c564d96e346f`, original repository head `bd9dd4dc2e1e8658ffdabefd3a0851aea47e1d0c`. It contains 95 spec fingerprints, 4 master fingerprints, 9 current source/master input fingerprints, the full 2,278-fact ledger and the 75-fact price comparison. No analysis was rerun during recovery.
+- Run `51999034361` artifact was recovered and parsed: artifact ID `17931069920`, name `dkb-ae-execution-report`, SHA-256 `6d72a4efb497ba3de2b9d947ae7192f92ce78123c29cf07d23c9c564d96e346f`, original repository head `bd9dd4dc2e1e8658ffdabefd3a0851aea47e1d0c`. Its exact ZIP digest was independently recomputed from the downloaded archive. It contains 95 spec fingerprints, 4 master fingerprints, 9 current source/master input fingerprints, retained page-evidence fingerprints, the full 2,278-fact ledger and the 75-fact price comparison. No analysis was rerun during recovery.
 - The six-family live inventory report is `data/reporting/dacia_my26_current_cennik_live_master_inventory_20261226_001.json` and its Markdown counterpart. It explicitly retains residual dispositions and does not claim full printed-cell reconciliation.
 
 ## Current blockers / implementation findings
-- The canonical reconciliation generator `tools/official_cennik_current_state_reconciliation.py` still calls `compare_retained_catalogue_prices(root)` and `build_exact_fact_ledger(root, manifest)` unconditionally from `run()`. It must be refactored to consume a fingerprint-verified prior receipt and fail closed on any mismatch; it must never silently recompute those completed analyses.
-- `tests/test_official_cennik_current_state_reconciliation.py` currently exercises those analyses and must be adjusted to prove receipt reuse, mismatch blocking and no calls to the ledger/price functions.
-- The existing workflow `current-cennik-live-report-refresh.yml` cannot create PRs with its current `GITHUB_TOKEN` permissions because repository Actions settings reject PR creation. Run `52021357860` generated report files on exact main snapshot `1bda3b9befd840137087f87e8ce085d57b48cd8b`; the generated files were subsequently published through PR #1299. Do not describe that automation as fully self-service until its token/permission blocker is actually resolved.
-- PR #1300 CI first attempt: Repository Baselines, Residual Review Bundle, Reusable PDF source analysis and Windows package workflow passed; Quality failed because a legacy release-contract test requires historical workflow run `48153554705` to remain in this checkpoint. The historical anchor has been restored. Subsequent checkpoint/state notes advanced the branch head; the current branch head has no CI runs/statuses yet. Trigger the Quality workflow manually for this branch and verify every required check on the resulting exact SHA before merge. The previous failure was a documentation compatibility regression, not a product/data failure.
+- PR #1301 is merged at main commit `e7f3ce6f76f3e17ce81815fe5a9f888ac7c3391b`. The immutable run-51999034361 receipt and `tools/prior_analysis_receipt.py` are now on main.
+- The canonical reconciliation generator now reuses the artifact's exact 2,278-fact ledger and 75-price comparison only after checking the archive SHA-256 and all retained live fingerprints. The original Sandero import spec has only a retained Git blob SHA, not an original SHA-256; it is validated with that explicitly limited baseline.
+- Expected coverage is 122 unique input paths: 95 import-spec fingerprints, four master fingerprints, nine current manifest/master-input fingerprints, all distinct page-evidence report fingerprints, and the Sandero import-spec Git blob baseline. Duplicate paths are consolidated; conflicting fingerprints fail closed.
+- PR #1303 adds JSON/Markdown report generation, a registry entry containing all fingerprinted dependencies, and the current-cennik workflow invocation with an artifact-read token. It is open and exact-head CI is pending; refresh its live head SHA before checking or merging.
+- PR #1302 was closed without merge because its branch was based before PR #1301's merge commit. Its intended changes were reapplied to a fresh branch based on current main as PR #1303.
+- The live workflow has not yet been run against the current main snapshot. After PR #1303 merges, verify its archive/fingerprint validation result and generated report artifacts before claiming this task complete. Any mismatch must block without recomputation or PDF work.
 
 ## Durable operating rules
 - One writer at a time; no concurrent repository changes.
