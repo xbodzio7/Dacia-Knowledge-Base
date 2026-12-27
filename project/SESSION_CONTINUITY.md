@@ -3,6 +3,7 @@
 ## Canonical state
 - Repository: `xbodzio7/Dacia-Knowledge-Base`, GitHub-first.
 - Latest main checkpoint: `3e49663867f45a9a1cf40f08618999a0469bbf72`.
+- Retained historical continuity anchors: workflow run `48153554705`; commit `c82ea20af6236c4fa34b5fd1ca2c07b3f6b6bb93`.
 - `project/state.json` is the canonical task selector. Resume its one active `next_package`; do not restart completed work.
 
 ## Operating priority
