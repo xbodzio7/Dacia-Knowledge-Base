@@ -156,7 +156,7 @@
     },
     "progress": {
       "updated_on": "2026-12-27",
-      "status": "plan_only_staging_passed_awaiting_exact_apply_approval",
+      "status": "policy_fixes_committed_restage_required",
       "completed_steps": [
         "Closed the preceding page-14–17 Jogger equipment task without adding duplicate or unsupported rows; current active Jogger lineup is 13 configurations.",
         "Reused the retained page-19 candidate ledger and reviewed fact reconciliation; no PDF extraction, OCR or rendering was repeated.",
@@ -169,11 +169,12 @@
         "The generated import manifest was committed as the deterministic builder output; its SHA-256 matches the staging provenance receipt."
       ],
       "outstanding_steps": [
-        "Merge PR #1312 after all six required checks pass on its exact final head.",
-        "Obtain explicit approval for the exact package ID and manifest SHA-256 recorded below before protected importer apply.",
-        "Run the existing main-only approved-import workflow and verify exactly four rows; no other master rows or tables may change."
+        "Rerun exact-head quality and read-only staging after fixing the CSV fixture newline and removing the committed manifest that blocked deterministic plan generation.",
+        "Record the builder-generated manifest SHA-256 from the successful staging provenance receipt.",
+        "Merge PR #1312 only after six required exact-head checks pass.",
+        "Obtain explicit approval for exact package ID and generated manifest SHA-256 before protected apply."
       ],
-      "next_action": "ACTION_REQUIRED: after PR #1312 merges, explicitly approve APPLY:jogger_expression_ecog120_automatic_elasticity_20261227_001:22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1 before protected apply."
+      "next_action": "Rerun exact-head validation; the prior staging run correctly refused to overwrite a committed manifest. The builder must generate the manifest from import-plan.json in disposable staging."
     },
     "prepared_branch": "policy/official-brochure-import-source-root-20261227",
     "preparation_pull_request": 1312,
@@ -650,11 +651,10 @@
     },
     "last_checkpoint_commit": "1d4e052de68de2eb845c5c198bfdfe7ed2393a3b",
     "pending_action_required": {
-      "status": "awaiting_exact_apply_approval_after_merge",
-      "reason": "The four-row Jogger import passed read-only plan-only staging; the exact generated manifest is now committed and hash-pinned.",
-      "required_action": "After PR #1312 merges with all six required checks passing, explicitly approve the exact package and manifest using APPLY:jogger_expression_ecog120_automatic_elasticity_20261227_001:22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1.",
-      "options_and_consequences": "Approve the exact package/hash: run the existing main-only protected configuration_values importer and verify four rows. Do not approve: retain all four observations as unresolved; no master data is written.",
-      "resume_stage": "After PR #1312 merges, wait for the exact APPLY:<package_id>:<manifest_sha256> confirmation, then dispatch dkb-ae-approved-import.yml from main with the matching four inputs."
+      "status": "awaiting_restage_and_merge",
+      "reason": "The first PR validation exposed two fixable issues: the test fixture wrote literal backslash-n characters instead of CSV line breaks, and the staging workflow correctly refuses to overwrite a pre-existing import manifest.",
+      "required_action": "After corrected test and removed committed manifest, rerun exact-head CI and plan-only staging. No master-data writes.",
+      "remaining_gate": "After successful merge, require exact APPLY:<package_id>:<builder_generated_manifest_sha256> confirmation before protected apply."
     }
   },
   "github_actions_automation": {
