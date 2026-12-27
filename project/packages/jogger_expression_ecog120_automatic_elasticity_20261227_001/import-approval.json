@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "package_id": "jogger_expression_ecog120_automatic_elasticity_20261227_001",
+  "manifest_path": "project/packages/jogger_expression_ecog120_automatic_elasticity_20261227_001/import-manifest.json",
+  "manifest_sha256": "22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1",
+  "approval": "APPLY:jogger_expression_ecog120_automatic_elasticity_20261227_001:22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1",
+  "approved": true,
+  "approval_basis": "Exact package-and-manifest-hash approval explicitly supplied by the repository owner in ChatGPT on 2026-12-27/28; retained as an auditable receipt for autonomous execution."
+}
