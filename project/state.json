@@ -5,8 +5,7 @@
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
     "source_of_truth": "repository",
-    "main_sha_tracking": "dynamic",
-    "latest_main_sha": "263b0e9b314965526ebaea46a7db60c2a9dc1971"
+    "main_sha_tracking": "dynamic"
   },
   "phase": "Dacia Portfolio Missing-Data Completion",
   "reference_delivery": {
@@ -16,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2220,
+    "tests": 2221,
     "csv_files": 49,
     "rows": 24918,
     "configuration_values": 9318,
@@ -175,7 +174,7 @@
       "next_action": "Run the package-scoped read-only staging workflow after the narrow source-root policy PR merges; do not apply master data until the exact package ID and generated manifest SHA-256 are explicitly approved."
     },
     "prepared_branch": "policy/official-brochure-import-source-root-20261227",
-    "preparation_pull_request": null
+    "preparation_pull_request": 1312
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
