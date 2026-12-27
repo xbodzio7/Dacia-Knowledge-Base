@@ -217,5 +217,38 @@ class ImportManifestContractTests(unittest.TestCase):
                 validate_manifest(root, manifest)
 
 
+    def test_registered_official_brochure_archive_path_is_an_approved_source_root(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root, manifest, payload = self._fixture(temporary)
+            source = root / "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf"
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"registered official brochure bytes")
+            payload["operations"][0]["source_path"] = "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf"
+            payload["operations"][0]["source_code"] = "SRC_SAMPLE"
+            spec_path = root / payload["operations"][0]["spec_path"]
+            spec = json.loads(spec_path.read_text(encoding="utf-8"))
+            for row in spec["rows"]:
+                row["source_code"] = "SRC_SAMPLE"
+            spec_path.write_text(json.dumps(spec), encoding="utf-8")
+            evidence_path = root / payload["operations"][0]["evidence_receipt"]
+            evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+            digest = hashlib.sha256(source.read_bytes()).hexdigest()
+            evidence["source_sha256"] = digest
+            evidence_path.write_text(json.dumps(evidence), encoding="utf-8")
+            payload["operations"][0]["source_sha256"] = digest
+            registry = root / "data/master/sources.csv"
+            registry.parent.mkdir(parents=True, exist_ok=True)
+            registry.write_text(
+                "id,code,source_type,title,publisher,market,document_date,external_reference,file_path,sha256,status,notes\n"
+                f'1,SRC_SAMPLE,brochure_pdf,Sample brochure,Dacia,PL,2026-12-27,,PDF/Broszury/DACIA JOGGER broszura 20251217.pdf,{digest},active,registered fixture\\n',
+                encoding="utf-8",
+            )
+            manifest.write_text(json.dumps(payload), encoding="utf-8")
+            result = validate_manifest(root, manifest)
+            self.assertEqual(result["status"], "manifest_validated_no_import")
+            self.assertFalse(result["writes_performed"])
+            self.assertEqual(result["operations"][0]["source_path"], "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf")
+
+
 if __name__ == "__main__":
     unittest.main()

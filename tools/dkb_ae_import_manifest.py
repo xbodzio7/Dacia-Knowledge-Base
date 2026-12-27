@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -27,7 +28,35 @@ IMPORTER_REGISTRY: dict[str, frozenset[str]] = {
     for importer_type, (_, target_path) in TRUSTED_IMPORTERS.items()
 }
 
-SOURCE_ROOTS = ("sources/", "project/sources/", "data/source_intake/", "PDF/Cenniki/", "owner_supplied/")
+# Official brochure PDFs are accepted only through registered source identity in sources.csv,
+# package/spec source_code matching and the exact SHA-256 verified below.
+SOURCE_ROOTS = ("sources/", "project/sources/", "data/source_intake/", "PDF/Cenniki/", "PDF/Broszury/", "owner_supplied/")
+
+def _validate_registered_brochure_source(
+    root: Path, source_code: str, source_path: str, source_sha256: str
+) -> None:
+    """Require brochure sources to match one active official row in sources.csv."""
+    registry = root / "data" / "master" / "sources.csv"
+    if not registry.is_file():
+        raise ManifestError("official brochure source registry is missing")
+    with registry.open("r", encoding="utf-8-sig", newline="") as handle:
+        matches = [
+            row for row in csv.DictReader(handle)
+            if row.get("code") == source_code
+        ]
+    if len(matches) != 1:
+        raise ManifestError("official brochure source_code must match exactly one sources.csv record")
+    row = matches[0]
+    if (
+        row.get("source_type") != "brochure_pdf"
+        or row.get("publisher") != "Dacia"
+        or row.get("market") != "PL"
+        or row.get("status") != "active"
+        or row.get("file_path") != source_path
+        or row.get("sha256") != source_sha256
+    ):
+        raise ManifestError("official brochure source identity/path/SHA-256 differs from sources.csv")
+
 
 
 class ManifestError(ValueError):
@@ -156,6 +185,8 @@ def validate_manifest(root: Path, manifest_path: Path) -> dict[str, Any]:
         actual_hash = hashlib.sha256(source.read_bytes()).hexdigest()
         if actual_hash != source_hash:
             raise ManifestError(f"operation {op_id}: source SHA-256 mismatch")
+        if operation["source_path"].startswith("PDF/Broszury/"):
+            _validate_registered_brochure_source(root, operation["source_code"], operation["source_path"], actual_hash)
 
         evidence_path = _safe_file(root, operation["evidence_receipt"], allowed_roots=(package_root,))
         evidence = json.loads(evidence_path.read_text(encoding="utf-8"))

@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2220,
+    "tests": 2221,
     "csv_files": 49,
     "rows": 24918,
     "configuration_values": 9318,
@@ -54,7 +54,7 @@
     "package_id": "jogger_expression_ecog120_automatic_elasticity_20261227_001",
     "kind": "source_configuration_value_import",
     "name": "Jogger Expression Eco-G 120 Automatic 80–120 km/h Elasticity Completion",
-    "status": "blocked",
+    "status": "active",
     "goal": "Stage exactly four missing source-backed elasticity_80_120 observations for the two active Expression Eco-G 120 automatic configurations. Reuse the retained 2025-12-17 brochure page-19 evidence: it explicitly labels Eco-G 120 auto, LPG/Benzyna subcolumns, five-/seven-seat rows and fourth gear. Do not import any TCe, manual Eco-G or Hybrid values.",
     "source_paths": [
       "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf",
@@ -156,23 +156,46 @@
     },
     "progress": {
       "updated_on": "2026-12-27",
-      "status": "blocked_source_path_allowlist",
+      "status": "plan_only_staging_passed_awaiting_exact_apply_approval",
       "completed_steps": [
         "Closed the preceding page-14–17 Jogger equipment task without adding duplicate or unsupported rows; current active Jogger lineup is 13 configurations.",
         "Reused the retained page-19 candidate ledger and reviewed fact reconciliation; no PDF extraction, OCR or rendering was repeated.",
         "Confirmed the two active Expression Eco-G 120 automatic configurations have exactly four missing elasticity_80_120 slots with fourth-gear context.",
-        "Prepared a four-row declarative spec, exact evidence receipt, package import plan and regression test; no master data has been changed."
+        "Prepared a four-row declarative spec, exact evidence receipt, package import plan and regression test; no master data has been changed.",
+        "Owner approved the narrow official-brochure source-root extension; validator now requires an exact active sources.csv record (source code, brochure type, Dacia publisher, PL market, path and SHA-256) for PDF/Broszury/ sources.",
+        "Restored the package-scoped import-plan.json for read-only plan-only staging; no importer apply or master-data writes are authorized by this step.",
+        "Narrow brochure source-root policy was staged with an exact active sources.csv identity/path/SHA-256 check and regression test.",
+        "Disposable AE plan-only staging run 52181840772 passed for exactly one configuration_values operation: 4 missing, 0 existing, no writes; master CSV SHA-256 remained unchanged.",
+        "The generated import manifest was committed as the deterministic builder output; its SHA-256 matches the staging provenance receipt.",
+        "Fixed the brochure-source regression fixture so it writes actual CSV line breaks; the active sources.csv registration is now exercised by the test.",
+        "Removed the prebuilt import-manifest.json so the disposable staging workflow can generate it from import-plan.json without overwriting an existing file.",
+        "Exact-head read-only staging run 52187225879 passed: one configuration_values operation, four missing rows, zero existing, zero writes. Artifact 18007071244.",
+        "The builder-generated manifest SHA-256 is 22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1; the master CSV remained unchanged at SHA-256 7315fe6616ae0848861ed535a811f792d7130d6d6127a4576f8fb54463041624."
       ],
       "outstanding_steps": [
-        "Owner approval is required to extend the trusted manifest source allowlist to registered official brochure files under PDF/Broszury/, while retaining exact source-registry identity and SHA-256 checks.",
-        "After approval, restore the package-scoped import-plan.json and rerun disposable plan-only staging; record the exact generated manifest SHA-256.",
-        "Obtain separate explicit owner approval for this exact package ID and manifest SHA-256 before protected importer apply.",
-        "After approval, apply through the existing configuration-values importer and verify exactly four rows."
+        "Complete all six required PR checks on the final exact head and merge PR #1312.",
+        "After merge, obtain explicit approval for exact package ID and builder-generated manifest SHA-256 before protected importer apply.",
+        "Run the existing main-only approved-import workflow and verify exactly four rows; no other master rows or tables may change."
       ],
-      "next_action": "ACTION_REQUIRED: approve or decline a narrow trusted-import source-root extension for registered official brochure PDFs. The manifest builder currently rejects PDF/Broszury/ before importer execution. No master data has been changed. Resume by restoring import-plan.json and rerunning plan-only staging only after approval."
+      "next_action": "After PR #1312 merges, request exact confirmation: APPLY:jogger_expression_ecog120_automatic_elasticity_20261227_001:22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1. Then dispatch the protected importer; no writes before that exact confirmation."
     },
-    "prepared_branch": "package/jogger-expression-ecog120-automatic-elasticity-20261227",
-    "preparation_pull_request": 1311
+    "prepared_branch": "policy/official-brochure-import-source-root-20261227",
+    "preparation_pull_request": 1312,
+    "plan_only_staging": {
+      "workflow_run_id": 52187225879,
+      "artifact_id": 18007071244,
+      "artifact_name": "dkb-ae-manifest-plan-1312",
+      "status": "trusted_import_plan_passed",
+      "mode": "plan_only",
+      "operation_count": 1,
+      "rows": 4,
+      "existing": 0,
+      "missing": 4,
+      "writes_performed": false,
+      "manifest_path": "project/packages/jogger_expression_ecog120_automatic_elasticity_20261227_001/import-manifest.json",
+      "manifest_sha256": "22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1",
+      "master_csv_sha256_before_after": "7315fe6616ae0848861ed535a811f792d7130d6d6127a4576f8fb54463041624"
+    }
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -631,10 +654,11 @@
     },
     "last_checkpoint_commit": "1d4e052de68de2eb845c5c198bfdfe7ed2393a3b",
     "pending_action_required": {
-      "reason": "The trusted manifest builder SOURCE_ROOTS allowlist excludes PDF/Broszury/, so the four-row Jogger brochure import cannot pass plan-only staging.",
-      "required_action": "Approve a narrow extension to allow registered official brochure files under PDF/Broszury/ as manifest sources, while retaining exact source registry identity and SHA-256 verification; otherwise leave the four values unresolved.",
-      "options_and_consequences": "Approve: add the narrowly scoped allowlist entry and proceed to plan-only staging, then request exact package/manifest-hash approval before apply. Decline: do not import the four brochure-only values; keep the package blocked and continue with other source paths.",
-      "resume_stage": "Restore project/packages/jogger_expression_ecog120_automatic_elasticity_20261227_001/import-plan.json, rerun DKB AE Manifest Staging, record the manifest SHA-256, then wait for exact apply approval."
+      "status": "awaiting_exact_apply_approval_after_merge",
+      "reason": "Read-only staging passed on exact PR head with four missing values, zero existing and no master-data writes.",
+      "required_action": "After PR #1312 merges, explicitly approve the exact package and manifest using APPLY:jogger_expression_ecog120_automatic_elasticity_20261227_001:22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1.",
+      "remaining_gate": "No master-data apply until exact package ID and generated manifest SHA-256 are approved.",
+      "resume_stage": "After exact approval, dispatch dkb-ae-approved-import.yml from main and verify exactly four imported rows."
     }
   },
   "github_actions_automation": {
@@ -696,7 +720,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "ACTION_REQUIRED: approve or decline a narrow trusted-import source-root extension for registered official brochure PDFs. The manifest builder currently rejects PDF/Broszury/ before importer execution. No master data has been changed. Resume by restoring import-plan.json and rerunning plan-only staging only after approval.",
+  "next_action": "Continue the active Jogger page-19 task: complete final exact-head CI and merge PR #1312; then require exact package/hash approval before protected importer apply.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -981,5 +1005,8 @@
       "pdf_operations": 0
     },
     "scope_note": "The 134 fragments are not 134 missing facts. Existing page-14–17 import evidence and the current 2026-12-08 Jogger cennik cover the defined equipment contract for the active lineup. The live catalogue has 13 active Jogger configurations, not the historical 22-config brochure denominator. For the two new Expression Eco-G 120 automatic configurations, the current cennik completeness report has 119/119 applicable equipment slots present and one not-applicable five-seat third-row window slot. The retained brochure mapping restricts additional page-14–15 use; no unsupported extension or new master row was justified."
-  }
+  },
+  "prepared_branch": "policy/official-brochure-import-source-root-20261227",
+  "preparation_pull_request": 1312,
+  "expected_manifest_sha256": "22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1"
 }
