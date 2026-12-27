@@ -87,6 +87,17 @@ def validate_live_fingerprints(root: Path, expected: dict[str, dict[str, str]]) 
     return differences
 
 
+class _StripAuthorizationRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Do not forward the GitHub API bearer token to artifact blob storage."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if redirected is not None:
+            redirected.remove_header("Authorization")
+            redirected.unredirected_hdrs.pop("Authorization", None)
+        return redirected
+
+
 def download_artifact(receipt: dict[str, Any]) -> bytes:
     source = receipt["source"]
     repository = source["repository"]
@@ -102,7 +113,8 @@ def download_artifact(receipt: dict[str, Any]) -> bytes:
             "X-GitHub-Api-Version": "2022-11-28",
         },
     )
-    with urllib.request.urlopen(request, timeout=90) as response:
+    opener = urllib.request.build_opener(_StripAuthorizationRedirectHandler())
+    with opener.open(request, timeout=90) as response:
         return response.read()
 
 
