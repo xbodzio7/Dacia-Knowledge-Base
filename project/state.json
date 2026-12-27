@@ -52,9 +52,9 @@
   },
   "next_package": {
     "package_id": "jogger_expression_ecog120_automatic_elasticity_20261227_001",
-    "kind": "configuration_value_import",
+    "kind": "source_configuration_value_import",
     "name": "Jogger Expression Eco-G 120 Automatic 80–120 km/h Elasticity Completion",
-    "status": "blocked_action_required",
+    "status": "blocked",
     "goal": "Stage exactly four missing source-backed elasticity_80_120 observations for the two active Expression Eco-G 120 automatic configurations. Reuse the retained 2025-12-17 brochure page-19 evidence: it explicitly labels Eco-G 120 auto, LPG/Benzyna subcolumns, five-/seven-seat rows and fourth gear. Do not import any TCe, manual Eco-G or Hybrid values.",
     "source_paths": [
       "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf",
@@ -107,9 +107,8 @@
     "expected_manifest_path": "project/packages/jogger_expression_ecog120_automatic_elasticity_20261227_001/import-manifest.json",
     "selection_evidence": {
       "reviewed_report_ids": [
-        "jogger_technical_page19_reviewed_fact_reconciliation",
-        "jogger_page19_range_context_follow_up_review",
-        "jogger_current_cennik_20261208_reconciliation_20261218_001"
+        "jogger_current_cennik_20261208_reconciliation_20261218_001",
+        "jogger_brochure_residual_reconciliation_20261218_001"
       ],
       "reviewed_evidence_paths": [
         "data/reporting/official_dacia_pdf_candidate_ledger.json",
@@ -131,10 +130,16 @@
       "residual_scope": "Only four missing elasticity_80_120 slots on the two active Expression Eco-G 120 automatic configurations, using the exact Eco-G 120 auto LPG/Benzyna columns and matching five-/seven-seat rows on printed page 19. Existing 32 page-19 elasticity observations are unchanged. No source values are transferred between powertrains or transmissions.",
       "scope_resolutions": [
         {
-          "report_id": "jogger_technical_page19_reviewed_fact_reconciliation",
-          "overlap_basis": "Page 19 was already reviewed; this package reuses that review and adds only two configurations introduced in the 2026-12-08 cennik that were absent from the earlier 22-configuration import spec.",
-          "excluded_scope": "All existing TCe 110, Eco-G 120 manual, Extreme/Journey Eco-G 120 automatic and Hybrid 155 observations; no acceleration or RPM values; no PDF extraction or rendering.",
-          "residual_scope": "Four exact 80–120 km/h fourth-gear observations: LPG 8.3/8.7 s and petrol 9.2/9.5 s for the five-/seven-seat Expression Eco-G 120 automatic configurations."
+          "report_id": "jogger_current_cennik_20261208_reconciliation_20261218_001",
+          "overlap_basis": "The package overlaps the Jogger current-cennik completeness report because both concern the active Jogger lineup; this package uses only the four missing page-19 elasticity slots identified for the two newly active Expression Eco-G 120 automatic configurations.",
+          "excluded_scope": "All already-complete cennik price and equipment slots, all other technical values, and all values for TCe 110, Eco-G manual, Extreme/Journey automatic or Hybrid powertrains are excluded.",
+          "residual_scope": "Only the four missing 80–120 km/h fourth-gear values for Expression Eco-G 120 automatic, separated by LPG/Benzyna and five-/seven-seat body."
+        },
+        {
+          "report_id": "jogger_brochure_residual_reconciliation_20261218_001",
+          "overlap_basis": "The package intentionally overlaps the earlier Jogger brochure residual review; it reuses the already-reviewed page-19 evidence and adds only four values for two configurations introduced after the earlier 22-configuration import spec.",
+          "excluded_scope": "The existing 32 page-19 elasticity observations, the completed page-14–17 equipment work, acceleration values, RPM ranges and all nonmatching powertrain columns remain untouched.",
+          "residual_scope": "Four page-19 Eco-G 120 auto cells only: 5-seat LPG 8.3, 5-seat petrol 9.2, 7-seat LPG 8.7 and 7-seat petrol 9.5 seconds in fourth gear."
         }
       ],
       "current_master_check": {
