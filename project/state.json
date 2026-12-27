@@ -54,7 +54,7 @@
     "package_id": "jogger_expression_ecog120_automatic_elasticity_20261227_001",
     "kind": "configuration_value_import",
     "name": "Jogger Expression Eco-G 120 Automatic 80–120 km/h Elasticity Completion",
-    "status": "active",
+    "status": "blocked_action_required",
     "goal": "Stage exactly four missing source-backed elasticity_80_120 observations for the two active Expression Eco-G 120 automatic configurations. Reuse the retained 2025-12-17 brochure page-19 evidence: it explicitly labels Eco-G 120 auto, LPG/Benzyna subcolumns, five-/seven-seat rows and fourth gear. Do not import any TCe, manual Eco-G or Hybrid values.",
     "source_paths": [
       "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf",
@@ -151,7 +151,7 @@
     },
     "progress": {
       "updated_on": "2026-12-27",
-      "status": "plan_only_staged_pending_exact_manifest_approval",
+      "status": "blocked_source_path_allowlist",
       "completed_steps": [
         "Closed the preceding page-14–17 Jogger equipment task without adding duplicate or unsupported rows; current active Jogger lineup is 13 configurations.",
         "Reused the retained page-19 candidate ledger and reviewed fact reconciliation; no PDF extraction, OCR or rendering was repeated.",
@@ -159,12 +159,15 @@
         "Prepared a four-row declarative spec, exact evidence receipt, package import plan and regression test; no master data has been changed."
       ],
       "outstanding_steps": [
-        "Validate the package import plan in disposable read-only staging and record the exact manifest SHA-256.",
-        "Wait for explicit owner approval of this package ID and exact manifest SHA-256 before protected importer apply.",
-        "After approval, execute the existing configuration-values importer and verify exactly four rows; then refresh the canonical baseline and project state."
+        "Owner approval is required to extend the trusted manifest source allowlist to registered official brochure files under PDF/Broszury/, while retaining exact source-registry identity and SHA-256 checks.",
+        "After approval, restore the package-scoped import-plan.json and rerun disposable plan-only staging; record the exact generated manifest SHA-256.",
+        "Obtain separate explicit owner approval for this exact package ID and manifest SHA-256 before protected importer apply.",
+        "After approval, apply through the existing configuration-values importer and verify exactly four rows."
       ],
-      "next_action": "Finish PR validation and plan-only staging, record the exact manifest SHA-256, and request approval for this exact four-row import. Do not run importer --apply before that approval."
-    }
+      "next_action": "ACTION_REQUIRED: approve or decline a narrow trusted-import source-root extension for registered official brochure PDFs. The manifest builder currently rejects PDF/Broszury/ before importer execution. No master data has been changed. Resume by restoring import-plan.json and rerunning plan-only staging only after approval."
+    },
+    "prepared_branch": "package/jogger-expression-ecog120-automatic-elasticity-20261227",
+    "preparation_pull_request": 1311
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -621,7 +624,13 @@
       "merged_pr": 1217,
       "merge_commit_sha": "2d9a1585aa82c434261126b4e12cdeb7ea1a7c6a"
     },
-    "last_checkpoint_commit": "1d4e052de68de2eb845c5c198bfdfe7ed2393a3b"
+    "last_checkpoint_commit": "1d4e052de68de2eb845c5c198bfdfe7ed2393a3b",
+    "pending_action_required": {
+      "reason": "The trusted manifest builder SOURCE_ROOTS allowlist excludes PDF/Broszury/, so the four-row Jogger brochure import cannot pass plan-only staging.",
+      "required_action": "Approve a narrow extension to allow registered official brochure files under PDF/Broszury/ as manifest sources, while retaining exact source registry identity and SHA-256 verification; otherwise leave the four values unresolved.",
+      "options_and_consequences": "Approve: add the narrowly scoped allowlist entry and proceed to plan-only staging, then request exact package/manifest-hash approval before apply. Decline: do not import the four brochure-only values; keep the package blocked and continue with other source paths.",
+      "resume_stage": "Restore project/packages/jogger_expression_ecog120_automatic_elasticity_20261227_001/import-plan.json, rerun DKB AE Manifest Staging, record the manifest SHA-256, then wait for exact apply approval."
+    }
   },
   "github_actions_automation": {
     "trusted_ae_workflow_dispatch": "repository-scoped GitHub App installation token required",
@@ -682,7 +691,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Start the page 14–17 crosswalk from the retained candidate ledger and current master data. Do not repeat PDF extraction/OCR/rendering or re-review completed pages 18–23.",
+  "next_action": "ACTION_REQUIRED: approve or decline a narrow trusted-import source-root extension for registered official brochure PDFs. The manifest builder currently rejects PDF/Broszury/ before importer execution. No master data has been changed. Resume by restoring import-plan.json and rerunning plan-only staging only after approval.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -859,7 +868,7 @@
       "Defer minor errors until after the bulk data-completion pass; fix immediately only safety/integrity blockers.",
       "Do not use TinyFish."
     ],
-    "immediate_next_action": "Finish PR validation and plan-only staging, record the exact manifest SHA-256, and request approval for this exact four-row import. Do not run importer --apply before that approval.",
+    "immediate_next_action": "ACTION_REQUIRED: approve or decline a narrow trusted-import source-root extension for registered official brochure PDFs. The manifest builder currently rejects PDF/Broszury/ before importer execution. No master data has been changed. Resume by restoring import-plan.json and rerunning plan-only staging only after approval.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md",
     "priority_order": [
       "Bulk-complete source-backed missing data across active configurations.",
