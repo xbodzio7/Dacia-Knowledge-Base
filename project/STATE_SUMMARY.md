@@ -42,9 +42,9 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 ## Next package
 
-**Latest Official Polish Cennik Current-State Reconciliation** — `active`
+**Jogger Brochure Pages 14–17 Equipment Data Completion** — `active`
 
-Complete the current-source-to-master reconciliation for the six Polish Dacia model families using only the latest official MY26 cenniks. Reuse all existing page reviews and imports; do not repeat PDF extraction or rendering. Treat earlier editions as historical and non-blocking.
+Use the already retained 2025-12-17 Jogger brochure text/candidate ledger and existing master/import evidence to crosswalk pages 14–17 against the 22 exact active Jogger configurations, then bulk-stage only genuinely missing, source-backed equipment observations. Reuse existing work; do not extract, OCR or render the PDF again.
 
 ## Autonomy
 
