@@ -23,7 +23,7 @@
 
 ## Verified baseline
 
-- Tests: 2219
+- Tests: 2220
 - Master CSV files: 49
 - Master rows: 24918
 - Configuration values: 9318
@@ -42,9 +42,9 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 ## Next package
 
-**Jogger Brochure Pages 14–17 Equipment Data Completion** — `active`
+**Jogger Expression Eco-G 120 Automatic 80–120 km/h Elasticity Completion** — `blocked`
 
-Use the already retained 2025-12-17 Jogger brochure text/candidate ledger and existing master/import evidence to crosswalk the reported 134 residual feature candidates on pages 14–17 against 22 exact active Jogger configurations, then bulk-stage only genuinely missing, source-backed equipment observations. The raw candidate ledger contains 189 page lines including headings and unclassified/layout fragments; candidate counts are not missing master values. Reuse existing work; do not extract, OCR or render the PDF again.
+Stage exactly four missing source-backed elasticity_80_120 observations for the two active Expression Eco-G 120 automatic configurations. Reuse the retained 2025-12-17 brochure page-19 evidence: it explicitly labels Eco-G 120 auto, LPG/Benzyna subcolumns, five-/seven-seat rows and fourth gear. Do not import any TCe, manual Eco-G or Hybrid values.
 
 ## Autonomy
 

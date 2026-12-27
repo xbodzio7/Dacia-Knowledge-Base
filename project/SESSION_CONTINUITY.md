@@ -2,52 +2,49 @@
 
 ## Canonical state
 - Repository: `xbodzio7/Dacia-Knowledge-Base`, GitHub-first.
-- Current main at the latest completed data refresh: `855aceddfa62a08526944bee4e7eace8b9df1982`.
-- `project/state.json` is the canonical task selector. Resume its one active `next_package`; do not start parallel tasks.
+- Latest main checkpoint: `3e49663867f45a9a1cf40f08618999a0469bbf72`.
+- Retained historical continuity anchors: workflow run `48153554705`; commit `c82ea20af6236c4fa34b5fd1ca2c07b3f6b6bb93`.
+- `project/state.json` is the canonical task selector. Resume its one active `next_package`; do not restart completed work.
 
 ## Operating priority
-1. Simplify the work and complete missing data as quickly and in bulk as possible.
+1. Simplify the work and complete missing data in bulk as quickly as possible.
 2. Reuse existing source evidence, analyses and imports. Never repeat completed PDF extraction, OCR, rendering or comparisons.
-3. Defer minor/non-blocking defects and semantic questions until after the bulk data-completion pass.
+3. Defer minor/non-blocking defects until the bulk data-completion pass is finished.
 4. Fix immediately only blockers to safe data entry or threats to master-data/repository integrity.
-5. Measure progress by source-backed data added and product completion, not reports or workflow count.
+5. Measure progress by source-backed data added and product completion, not report or workflow count.
 
 ## Latest verified checkpoint
+- PR #1310 merged to main as `3e49663867f45a9a1cf40f08618999a0469bbf72`; exact-head Quality run #52152457354 passed and all six required PR checks passed.
+- The six-family current-cennik refresh is complete within its retained-evidence scope.
+- The Jogger page-14–17 residual task is complete with no additional master rows. The 134 reported feature fragments are not 134 missing facts. Current Jogger catalogue has 13 active configurations; the two new Expression Eco-G 120 automatic configurations have 119/119 applicable slots present in the defined current-cennik equipment contract, with one five-seat third-row window slot not applicable. No PDF operations or master writes.
 
-## Latest completed task
-Six-family current Polish MY26 cennik reconciliation is complete within its retained-evidence scope.
-- PR #1308 merged: generator dependency declarations corrected.
-- PR #1309 merged: refreshed six-family current-cennik report.
-- Main report merge: `855aceddfa62a08526944bee4e7eace8b9df1982`.
-- Exact-head Quality run #52147828029: PASS.
-- Six current sources, 51 pages with retained evidence, 243 validated input fingerprints.
-- Reused 2,278/2,278 exact-fact ledger entries already_correct and 75/75 catalogue-price matches.
-- No master-data writes and no PDF operations.
-- Six semantic/source questions remain explicitly deferred and non-blocking. This is not a new independent cell-by-cell audit of every printed cennik fact.
+## One active task — blocked pending owner action
+Package: `jogger_expression_ecog120_automatic_elasticity_20261227_001`.
 
-## One active task — resume this
-Package: `jogger_brochure_pages14_17_equipment_crosswalk_20261227_001`.
+Four exact missing observations have been identified from retained official Jogger brochure page 19:
+- Expression 5-seat, LPG: 8.3 s, fourth gear.
+- Expression 5-seat, petrol: 9.2 s, fourth gear.
+- Expression 7-seat, LPG: 8.7 s, fourth gear.
+- Expression 7-seat, petrol: 9.5 s, fourth gear.
 
-Use the retained Jogger brochure (2025-12-17), not a new extraction:
-- Source: `PDF/Broszury/DACIA JOGGER broszura 20251217.pdf`.
-- Source SHA-256: `eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6`.
-- Candidate ledger: `data/reporting/official_dacia_pdf_candidate_ledger.json`.
-- Prior residual report: `data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json`.
-- Prior page 14–18/22–23 reconciliation: `data/reporting/jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.json`.
-- Scope: 22 exact active Jogger configurations.
-- Prior report counts 134 residual candidate fragments on pages 14–17. The raw ledger filter returns 189 rows including headings/unclassified/layout fragments; these are not 189 missing data points.
-- Already completed: 22 `steering_type` observations imported; prior work also covers USB-C counts, wireless charging, front 12 V socket, third-row folding, cargo-cover statuses, spare-wheel optionality, roof rails and modular roof rails. Reuse those findings; do not repeat them.
-- Remaining: crosswalk the residual page 14–17 feature candidates against current Jogger configuration availability and canonical attributes. Classify already present, duplicate, non-import, or genuinely missing. Bulk-stage only exact source-backed missing facts.
-- Page 18 accessory-only facts and pages 19–23 reviews are excluded from re-review.
+The retained page-19 header explicitly says `Eco-G 120 auto`; fuel subcolumns are LPG/Benzyna and rows distinguish five-/seven-seat versions. This is a direct powertrain/fuel/seat match, not a transfer from Eco-G manual, TCe or Hybrid. Existing current completeness evidence identifies exactly these four slots as missing.
 
-## Current PR for state/continuity
-- PR #1310: `Prioritize bulk data completion after cennik reconciliation`.
-- It updates only `project/state.json` and `project/SESSION_CONTINUITY.md`; no master data is changed.
-- Exact-head checks are being rerun after aligning the state transition and generated summary.
+Source:
+- `PDF/Broszury/DACIA JOGGER broszura 20251217.pdf`
+- SHA-256: `eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6`
+- Reuse `data/reporting/official_dacia_pdf_candidate_ledger.json` and `data/reporting/jogger_technical_page19_reviewed_fact_reconciliation.json`; do not re-extract or render the PDF.
+
+Package preparation is on branch `package/jogger-expression-ecog120-automatic-elasticity-20261227`, PR #1311. The branch contains the proposed spec, page-19 evidence receipt and regression test. The `import-plan.json` was removed from the PR branch after staging exposed the blocker below; restore it only after owner approval.
+
+## ACTION_REQUIRED — trusted source-path allowlist
+- Plan-only staging run #52153826111 failed before importer execution: `PDF/Broszury/DACIA JOGGER broszura 20251217.pdf` is outside `SOURCE_ROOTS` in `tools/dkb_ae_import_manifest.py`.
+- The PR was closed to prevent auto-merge while staging is blocked. No master data changed.
+- Required owner decision: approve or decline adding a narrow `PDF/Broszury/` source root for registered official brochure files, retaining exact source registry identity and SHA-256 checks.
+- If approved: add the allowlist entry and regression test, restore the package `import-plan.json`, rerun disposable plan-only staging, record the exact manifest SHA-256, then obtain separate explicit approval for that exact package ID and manifest SHA-256 before apply.
+- If declined: leave these four observations unresolved and continue only with data supported by already approved source roots.
 
 ## Guardrails
 - Preserve `main` protection and its six required checks; squash auto-merge only after exact-head PASS.
 - No local repository sync, terminal/Git Bash, Work, Codex or TinyFish.
 - Never write master data outside the existing protected importer and exact package/manifest approval.
-- Do not revisit completed Striker imports, Jogger pages 18–23, the 2,278-fact ledger or the 75-price comparison.
-- Historical CI compatibility anchor: workflow run `48153554705`; historical baseline commit `c82ea20af6236c4fa34b5fd1ca2c07b3f6b6bb93`.
+- Do not revisit completed Striker imports, Jogger pages 14–17, already populated page-19 observations, the 2,278-fact ledger or the 75-price comparison.
