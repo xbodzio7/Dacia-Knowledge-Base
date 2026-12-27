@@ -607,14 +607,14 @@ def register_report(root: Path, report_id: str, report: dict[str, Any]) -> None:
         "json_path": f"data/reporting/{report_id}.json",
         "markdown_path": f"data/reporting/{report_id}.md",
         "depends_on": [],
-        "depends_on_paths": [
+        "depends_on_paths": sorted({
             str(MANIFEST),
             "data/source_intake/dacia_my26_prior_analysis_receipt_51999034361.json",
             "tools/official_cennik_current_state_reconciliation.py",
             "tools/prior_analysis_receipt.py",
             *MASTER_INPUTS,
-            *sorted(fingerprint_paths),
-        ],
+            *fingerprint_paths,
+        }),
     }
     reports = registry.get("reports")
     if not isinstance(reports, list):
