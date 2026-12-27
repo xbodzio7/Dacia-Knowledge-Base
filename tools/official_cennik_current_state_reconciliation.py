@@ -16,6 +16,7 @@ import json
 import subprocess
 import sys
 import shutil
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -514,9 +515,7 @@ def run(root: Path = ROOT) -> dict[str, Any]:
         "report_id": "dacia_my26_current_cennik_page_evidence_reconciliation",
         "kind": "read_only_current_cennik_source_to_master_evidence_reconciliation",
         "status": "pass" if not errors else "fail",
-        "generated_at_utc": __import__("datetime").datetime.now(
-            __import__("datetime").timezone.utc
-        ).isoformat(),
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "repository_head_sha": main_sha,
         "prior_analysis_reuse": reuse_provenance,
         "current_source_preflight": source_preflight,
@@ -538,11 +537,113 @@ def run(root: Path = ROOT) -> dict[str, Any]:
     }
 
 
+def render_markdown(report: dict[str, Any]) -> str:
+    page = report.get("page_evidence_reconciliation", {})
+    lines = [
+        "# Dacia MY26 Current Cennik — Six-Family Source-to-Master Reconciliation",
+        "",
+        f"- **Status:** {report.get('status', 'unknown')}",
+        f"- **Generated:** {report.get('generated_at_utc', 'unknown')}",
+        f"- **Main snapshot:** {report.get('repository_head_sha') or 'unavailable'}",
+        f"- **Prior analysis run:** {report.get('prior_analysis_reuse', {}).get('run_id', 'not reused')}",
+        f"- **Validated fingerprinted paths:** {report.get('prior_analysis_reuse', {}).get('fingerprinted_paths', 0)}",
+        "",
+        "## Current cennik page coverage",
+        "",
+        "| Family | Source code | Physical pages | Dispositioned pages | Status |",
+        "|---|---|---:|---:|---|",
+    ]
+    for source in page.get("sources", []):
+        lines.append(
+            f"| {source.get('model', source.get('source_code', ''))} | {source.get('source_code', '')} | "
+            f"{source.get('actual_page_count', 0)} | {len(source.get('pages', []))} | {source.get('status', 'unknown')} |"
+        )
+    ledger = report.get("exact_fact_ledger", {})
+    price = report.get("source_to_master_price_comparison", {})
+    lines += [
+        "",
+        "## Reused exact-fact and price results",
+        "",
+        f"- Exact-fact ledger: **{ledger.get('facts_compared', 0)}** facts; dispositions {json.dumps(ledger.get('disposition_counts', {}), ensure_ascii=False)}.",
+        f"- Catalogue prices: **{price.get('facts_compared', 0)}** facts; dispositions {json.dumps(price.get('disposition_counts', {}), ensure_ascii=False)}.",
+        "- Both analyses are reused from the immutable artifact after archive and live-input fingerprint validation; neither is recomputed.",
+        "",
+        "## Semantic deferrals",
+        "",
+    ]
+    for item in report.get("named_non_blocking_deferrals", []):
+        page_label = f" (page {item['page']})" if item.get("page") else ""
+        lines.append(f"- **{item.get('model', 'Unassigned')} — {item.get('item', 'Unspecified')}**{page_label}: {item.get('reason', '')}")
+    lines += ["", "## Scope and safeguards", ""]
+    lines.extend(f"- {item}" for item in report.get("scope_boundary", []))
+    if report.get("errors"):
+        lines += ["", "## Blocking errors", ""]
+        lines.extend(f"- {item}" for item in report["errors"])
+    return "\n".join(lines) + "\n"
+
+
+def register_report(root: Path, report_id: str, report: dict[str, Any]) -> None:
+    registry_path = root / "data/reporting/report_registry.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    fingerprint_paths = set()
+    ledger = report.get("exact_fact_ledger", {})
+    fingerprint_paths.update(ledger.get("spec_fingerprints", {}).keys())
+    fingerprint_paths.update(ledger.get("master_fingerprints", {}).keys())
+    fingerprint_paths.update(
+        item["path"] for item in report.get("current_master_input_fingerprints", [])
+        if item.get("path")
+    )
+    for source in report.get("page_evidence_reconciliation", {}).get("sources", []):
+        if source.get("repository_path"):
+            fingerprint_paths.add(source["repository_path"])
+        for page in source.get("pages", []):
+            fingerprint_paths.update(
+                item["path"] for item in page.get("evidence_report_fingerprints", [])
+                if item.get("path")
+            )
+    fingerprint_paths.add(
+        "project/sources/sandero_stepway_price_my26_20261102_import_spec.json"
+    )
+    entry = {
+        "report_id": report_id,
+        "json_path": f"data/reporting/{report_id}.json",
+        "markdown_path": f"data/reporting/{report_id}.md",
+        "depends_on": [],
+        "depends_on_paths": sorted({
+            str(MANIFEST),
+            "data/source_intake/dacia_my26_prior_analysis_receipt_51999034361.json",
+            "tools/official_cennik_current_state_reconciliation.py",
+            "tools/prior_analysis_receipt.py",
+            *MASTER_INPUTS,
+            *fingerprint_paths,
+        }),
+    }
+    reports = registry.get("reports")
+    if not isinstance(reports, list):
+        raise ValueError("report registry must contain a reports list")
+    matches = [index for index, item in enumerate(reports) if item.get("report_id") == report_id]
+    if len(matches) > 1:
+        raise ValueError(f"duplicate registry entries for {report_id}")
+    if matches:
+        reports[matches[0]] = entry
+    else:
+        reports.append(entry)
+    registry_path.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    parser.add_argument("--json-output", default="data/reporting/dacia_my26_current_cennik_page_evidence_reconciliation.json")
+    parser.add_argument("--markdown-output", default="data/reporting/dacia_my26_current_cennik_page_evidence_reconciliation.md")
     args = parser.parse_args()
     result = run()
+    if result.get("status") == "pass":
+        json_path, markdown_path = ROOT / args.json_output, ROOT / args.markdown_output
+        json_path.parent.mkdir(parents=True, exist_ok=True)
+        markdown_path.parent.mkdir(parents=True, exist_ok=True)
+        json_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        markdown_path.write_text(render_markdown(result), encoding="utf-8")
+        register_report(ROOT, "dacia_my26_current_cennik_page_evidence_reconciliation", result)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:

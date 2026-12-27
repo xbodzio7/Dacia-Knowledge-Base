@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2218,
+    "tests": 2219,
     "csv_files": 49,
     "rows": 24918,
     "configuration_values": 9318,
@@ -103,7 +103,7 @@
     },
     "progress": {
       "updated_on": "2026-12-27",
-      "status": "exact_fact_reconciliation_pending",
+      "status": "receipt_reuse_implementation_pending_exact_head_ci",
       "completed_steps": [
         "Reused the 2026-12-10 six-family residual assessment and the 2026-12-15 post-report delta review; did not repeat extraction or rendering.",
         "Promoted the archived and hash-verified Jogger 2026-12-08 cennik to the current temporal source; moved the 2026-11-02 Jogger edition to historical reuse status.",
@@ -145,7 +145,7 @@
         "Keep other named source/semantic conflicts deferred unless exact retained evidence resolves them: Duster 230/260 V; Jogger metallic-paint applicability and four Eco-G 120 automatic elasticity slots; Bigster HDC/dimension semantics; Spring power/battery and dimension semantics; Sandero injection/LPG-capacity and interior/trim semantics; Striker CO2 applicability, tyre fitment and interior dimensions.",
         "Retain the 27-row Duster/Jogger latest-source price confirmation register as separate from original price effective/change dates; do not duplicate unchanged price rows."
       ],
-      "next_action": "Re-run all six required PR checks on the latest PR #1300 head after restoring historical compatibility anchor. Then persist the run-51999034361 receipt with all 95 specification fingerprints, four master fingerprints, nine current source/master input fingerprints and six price-evidence fingerprints; refactor generator/tests to verify all fingerprints and fail closed without rerunning the 2,278-fact ledger or 75-price comparison. Continue the same six-family report-refresh task."
+      "next_action": "Validate all six required checks on exact PR #1303 head and merge only after PASS. Then verify the post-merge current-cennik workflow validates all retained fingerprints and generates/registers the canonical six-family page-evidence/source-to-master report on one main snapshot. Do not repeat the 2,278-fact ledger, 75-price comparison or PDF extraction/rendering."
     }
   },
   "autonomy": {
@@ -652,9 +652,9 @@
     "updated_on": "2026-12-27",
     "policy": "current-edition-first-cennik-priority",
     "result": "in_progress",
-    "current_main_reconciliation": "main remains ea9327e668ccb1dd2461e98060aa662b82de8a09. PR #1300 is open on branch maintenance/continuity-and-prior-receipt-20261227; initial Quality failure was a missing historical workflow-run compatibility anchor, now restored. Latest PR head is 12a993e8fde44e83edcd1dc38b785766f6f21a09 before the latest checkpoint note update; latest branch head must be refreshed and checks rerun.",
-    "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; finish PR #1300 validation, then persist the run-51999034361 receipt and refactor generator reuse.",
-    "rationale": "Continuity docs/state were synchronized. Initial CI caught a legacy test's historical-anchor dependency; the anchor was restored. The latest commit needs exact-head CI before merge. The main work remains receipt reuse and six-family report refresh."
+    "current_main_reconciliation": "Main is e7f3ce6f76f3e17ce81815fe5a9f888ac7c3391b (PR #1301 merged). PR #1303 is open on maintenance/cennik-report-generator-20261227. Canonical baseline-repair automation has synchronized project summary in bot commit 274a9dd1254a92ee20b135fedc606672f4a8e9bc and then refreshed the generated state summary in bot commit b2f11e1b9a18709a438b3290bd7f25ffdbda7819. Workflow runs on the bot-generated head conclude action_required with no jobs; a fresh user-authored checkpoint commit is required to trigger exact-head validation.",
+    "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; validate and merge PR #1303, then verify the post-merge canonical six-family report-refresh workflow and generated report registry.",
+    "rationale": "The run-51999034361 receipt consumer and canonical report generation are implemented. The canonical baseline-repair automation synchronized the state summary after the state checkpoint update. GitHub marks workflow runs on the latest bot-generated commit action_required; the branch must receive a user-authored checkpoint commit and then complete all six exact-head checks before merge."
   },
   "next_package_selection": "Repository handoff baseline, followed by tested exact-fact reconciliation over retained current MY26 cennik evidence.",
   "rationale": "The accepted product-closure plan is active. The repository handoff must be merged and canonical continuity reconciled first; the substantive data task remains exact-fact reconciliation, not a repeated price check or PDF rerun.",
@@ -664,7 +664,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "ACTIVE TASK (do not switch): validate and merge PR #1300 continuity repair on its exact latest head; then persist the fingerprint-complete receipt for run 51999034361 and refactor the canonical reconciliation generator/tests for receipt reuse/fail-closed mismatch. Do not rebuild the 2,278-fact ledger, repeat the 75/75 price comparison, re-extract/render PDFs or write master data. After verified reuse, refresh the six-family canonical residual/source-to-master reports on one live main snapshot.",
+  "next_action": "ACTIVE TASK (do not switch): validate all six required checks on the exact current head of PR #1303, merge only after they pass, then let the trusted current-cennik workflow run both canonical six-family generators against that exact main snapshot. The reconciliation generator must verify the immutable run-51999034361 archive SHA and all 122 retained input paths (including the Sandero Git-blob-only baseline) before reusing the 2,278-fact ledger and 75-price comparison. On any mismatch, fail closed and report every difference. Do not recompute either analysis, re-extract/render PDFs or write master data.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -839,7 +839,7 @@
       "Do not change main branch protection or its six required checks.",
       "Never write master data except through the existing protected importer after explicit approval of the exact package ID and manifest SHA-256."
     ],
-    "immediate_next_action": "Build the tested read-only exact-fact ledger over retained current-cennik reports/import specifications and current master natural keys. Preserve source/page/archive/report/master fingerprints, exact/missing/non-comparable/duplicate/conflict dispositions and semantic deferrals. Do not repeat PDF/OCR/rendering or the 75/75 price comparison; do not write master data.",
+    "immediate_next_action": "Complete the current six-family cennik report refresh through the canonical fingerprint-gated generators. Reuse run 51999034361 only after validating its archive SHA-256 and every retained input fingerprint; refresh residual/source-to-master reports and registry against one live main snapshot. Then continue the same package's explicitly classified residual closure. Do not recompute completed analyses, repeat PDF/OCR/rendering or write master data.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md"
   },
   "repository_handoff": {
