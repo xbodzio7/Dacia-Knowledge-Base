@@ -582,9 +582,8 @@ def render_markdown(report: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def register_report(root: Path, report_id: str, report: dict[str, Any]) -> None:
-    registry_path = root / "data/reporting/report_registry.json"
-    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+def report_dependency_paths(report: dict[str, Any]) -> list[str]:
+    """Return every live input used by this report, in stable order."""
     fingerprint_paths = set()
     ledger = report.get("exact_fact_ledger", {})
     fingerprint_paths.update(ledger.get("spec_fingerprints", {}).keys())
@@ -604,19 +603,69 @@ def register_report(root: Path, report_id: str, report: dict[str, Any]) -> None:
     fingerprint_paths.add(
         "project/sources/sandero_stepway_price_my26_20261102_import_spec.json"
     )
+    return sorted({
+        str(MANIFEST),
+        "data/source_intake/dacia_my26_prior_analysis_receipt_51999034361.json",
+        "tools/official_cennik_current_state_reconciliation.py",
+        "tools/prior_analysis_receipt.py",
+        *MASTER_INPUTS,
+        *fingerprint_paths,
+    })
+
+
+def attach_report_metadata(root: Path, report_id: str, report: dict[str, Any]) -> None:
+    """Embed reproducible provenance for every registered input."""
+    base_sha = report.get("repository_head_sha")
+    if not isinstance(base_sha, str) or len(base_sha) != 40:
+        raise ValueError("report cannot be registered without the exact repository HEAD SHA")
+    input_files = []
+    for relative in report_dependency_paths(report):
+        path = root / relative
+        if not path.is_file():
+            raise ValueError(f"report input is missing: {relative}")
+        input_files.append({
+            "path": relative,
+            "git_blob_sha": _blob_sha(path),
+            "sha256": _sha256(path),
+        })
+    report["report_metadata"] = {
+        "schema_version": 1,
+        "report_id": report_id,
+        "generated_at": report["generated_at_utc"],
+        "repository": "xbodzio7/Dacia-Knowledge-Base",
+        "base_commit_sha": base_sha,
+        "input_files": input_files,
+        "scope": (
+            "Read-only current Polish MY26 cennik evidence reconciliation for "
+            "Sandero/Stepway, Duster, Jogger, Bigster, Spring and Striker. "
+            "Uses retained source/page evidence and fingerprint-verified prior "
+            "ledger/price receipts; no PDF extraction/rendering or master writes."
+        ),
+        "status": "current",
+    }
+
+
+def register_report(root: Path, report_id: str, report: dict[str, Any]) -> None:
+    registry_path = root / "data/reporting/report_registry.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    dependency_paths = report_dependency_paths(report)
+    path_to_report_id = {
+        item.get("json_path"): item.get("report_id")
+        for item in registry.get("reports", [])
+        if isinstance(item, dict) and item.get("json_path") and item.get("report_id")
+    }
+    depends_on = sorted({
+        path_to_report_id[path]
+        for path in dependency_paths
+        if path in path_to_report_id and path_to_report_id[path] != report_id
+    })
+    depends_on_paths = sorted(path for path in dependency_paths if path not in path_to_report_id)
     entry = {
         "report_id": report_id,
         "json_path": f"data/reporting/{report_id}.json",
         "markdown_path": f"data/reporting/{report_id}.md",
-        "depends_on": [],
-        "depends_on_paths": sorted({
-            str(MANIFEST),
-            "data/source_intake/dacia_my26_prior_analysis_receipt_51999034361.json",
-            "tools/official_cennik_current_state_reconciliation.py",
-            "tools/prior_analysis_receipt.py",
-            *MASTER_INPUTS,
-            *fingerprint_paths,
-        }),
+        "depends_on": depends_on,
+        "depends_on_paths": depends_on_paths,
     }
     reports = registry.get("reports")
     if not isinstance(reports, list):
@@ -641,9 +690,11 @@ def main() -> int:
         json_path, markdown_path = ROOT / args.json_output, ROOT / args.markdown_output
         json_path.parent.mkdir(parents=True, exist_ok=True)
         markdown_path.parent.mkdir(parents=True, exist_ok=True)
+        report_id = "dacia_my26_current_cennik_page_evidence_reconciliation"
+        attach_report_metadata(ROOT, report_id, result)
+        register_report(ROOT, report_id, result)
         json_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         markdown_path.write_text(render_markdown(result), encoding="utf-8")
-        register_report(ROOT, "dacia_my26_current_cennik_page_evidence_reconciliation", result)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
