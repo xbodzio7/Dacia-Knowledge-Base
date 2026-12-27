@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "package_id": "jogger_expression_ecog120_automatic_elasticity_20261227_001",
+  "operations": [
+    {
+      "id": "page19_elasticity_80_120",
+      "importer_type": "configuration_values",
+      "spec_path": "project/packages/jogger_expression_ecog120_automatic_elasticity_20261227_001/proposed_import_specs/elasticity_80_120.json",
+      "source_code": "src_pl_jogger_brochure_20251217",
+      "source_path": "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf",
+      "source_sha256": "eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6",
+      "evidence_receipt": "project/packages/jogger_expression_ecog120_automatic_elasticity_20261227_001/evidence/page19-elasticity-review.json",
+      "page_numbers": [
+        19
+      ],
+      "configuration_codes": [
+        "jogger_expression_5seat_ecog120_automatic",
+        "jogger_expression_7seat_ecog120_automatic"
+      ],
+      "natural_key_fields": [
+        "configuration_code",
+        "attribute_code",
+        "source_code"
+      ],
+      "target_tables": [
+        "data/master/configuration_attribute_values.csv"
+      ]
+    }
+  ]
+}
