@@ -649,19 +649,21 @@ def register_report(root: Path, report_id: str, report: dict[str, Any]) -> None:
         "scope": "Six-family current MY26 Polish cennik source-to-master evidence reconciliation; read-only, with retained analyses reused after fingerprint validation.",
         "status": "current",
     }
+    direct_report_paths = {
+        path for path in input_paths
+        if path.startswith("data/reporting/") and path.endswith(".json")
+    }
     entry = {
         "report_id": report_id,
         "json_path": f"data/reporting/{report_id}.json",
         "markdown_path": f"data/reporting/{report_id}.md",
         "depends_on": sorted(set(registered_report_paths.values())),
-        "depends_on_paths": sorted({
-            str(MANIFEST),
-            "data/source_intake/dacia_my26_prior_analysis_receipt_51999034361.json",
-            "tools/official_cennik_current_state_reconciliation.py",
-            "tools/prior_analysis_receipt.py",
-            *MASTER_INPUTS,
-            *(path for path in fingerprint_paths if path not in registered_report_paths),
-        }),
+        # Registry paths are reserved for direct report JSON inputs only.
+        # Source files, master CSVs, PDFs and tools are fingerprinted in
+        # report_metadata.input_files, not declared as report dependencies.
+        "depends_on_paths": sorted(
+            direct_report_paths - set(registered_report_paths)
+        ),
     }
     reports = registry.get("reports")
     if not isinstance(reports, list):
