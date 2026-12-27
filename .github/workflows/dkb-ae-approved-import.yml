@@ -60,8 +60,9 @@ jobs:
             package_id="$INPUT_PACKAGE_ID"
             manifest_sha256="$INPUT_MANIFEST_SHA256"
             approval="$INPUT_APPROVAL"
+            printf 'manifest_path=%s\npackage_id=%s\nexpected_manifest_sha256=%s\napproval=%s\n' "$manifest_path" "$package_id" "$manifest_sha256" "$approval" >> "$GITHUB_OUTPUT"
           elif [[ "$EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" ]]; then
-            mapfile -t approvals < <(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" | grep -E '^project/packages/[a-z0-9][a-z0-9_-]{2,119}/import-approval\.json        id: prepare
+            mapfile -t approvals < <(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" | grep -E '^project/packages/[a-z0-9][a-z0-9_-]{2,119}/import-approval[.]json        id: prepare
         shell: bash
         env:
           MANIFEST_PATH: ${{ steps.approval.outputs.manifest_path }}
@@ -188,32 +189,20 @@ jobs:
           required = {"schema_version", "package_id", "manifest_path", "manifest_sha256", "approval", "approved", "approval_basis"}
           if not isinstance(receipt, dict) or set(receipt) != required or receipt["schema_version"] != 1 or receipt["approved"] is not True:
               raise SystemExit("Approval receipt schema/status is invalid.")
-          package_id = receipt["package_id"]
-          digest = receipt["manifest_sha256"]
-          manifest = receipt["manifest_path"]
+          package_id, digest, manifest = receipt["package_id"], receipt["manifest_sha256"], receipt["manifest_path"]
           if not isinstance(package_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]{2,119}", package_id):
               raise SystemExit("Approval package ID is invalid.")
           if path != f"project/packages/{package_id}/import-approval.json" or manifest != f"project/packages/{package_id}/import-manifest.json" or not re.fullmatch(r"[0-9a-f]{64}", digest):
               raise SystemExit("Approval receipt path, manifest path or digest is invalid.")
-          if receipt["approval"] != f"APPLY:{package_id}:{digest}":
-              raise SystemExit("Approval receipt does not match the exact package and manifest digest.")
-          if not isinstance(receipt["approval_basis"], str) or not receipt["approval_basis"].strip():
-              raise SystemExit("Approval basis is missing.")
+          if receipt["approval"] != f"APPLY:{package_id}:{digest}" or not isinstance(receipt["approval_basis"], str) or not receipt["approval_basis"].strip():
+              raise SystemExit("Exact approval or approval basis is invalid.")
           with open(output, "a", encoding="utf-8") as handle:
-              handle.write(f"manifest_path={manifest}\\n")
-              handle.write(f"package_id={package_id}\\n")
-              handle.write(f"expected_manifest_sha256={digest}\\n")
-              handle.write(f"approval={receipt['approval']}\\n")
+              handle.write(f"manifest_path={manifest}\npackage_id={package_id}\nexpected_manifest_sha256={digest}\napproval={receipt['approval']}\n")
           PY
-            exit 0
           else
             echo "Unsupported event/ref for approved import." >&2
             exit 1
           fi
-          [[ -n "$manifest_path" && -n "$package_id" && -n "$manifest_sha256" && -n "$approval" ]]
-          printf 'manifest_path=%s\\npackage_id=%s\\nexpected_manifest_sha256=%s\\napproval=%s\\n' \
-            "$manifest_path" "$package_id" "$manifest_sha256" "$approval" >> "$GITHUB_OUTPUT"
-
       - name: Validate explicit approval and prepare isolated staging
         id: prepare
         shell: bash
