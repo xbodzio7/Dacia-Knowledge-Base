@@ -542,6 +542,11 @@ def render_markdown(report: dict[str, Any]) -> str:
     lines = [
         "# Dacia MY26 Current Cennik — Six-Family Source-to-Master Reconciliation",
         "",
+        f"Report ID: {report.get('report_metadata', {}).get('report_id', report.get('report_id', 'unknown'))}",
+        f"Generated: {report.get('report_metadata', {}).get('generated_at', report.get('generated_at_utc', 'unknown'))}",
+        f"Analysed commit: {report.get('report_metadata', {}).get('base_commit_sha', report.get('repository_head_sha') or 'unavailable')}",
+        f"Status: {report.get('report_metadata', {}).get('status', report.get('status', 'unknown'))}",
+        f"Scope: {report.get('report_metadata', {}).get('scope', 'unavailable')}",
         f"- **Status:** {report.get('status', 'unknown')}",
         f"- **Generated:** {report.get('generated_at_utc', 'unknown')}",
         f"- **Main snapshot:** {report.get('repository_head_sha') or 'unavailable'}",
@@ -604,18 +609,58 @@ def register_report(root: Path, report_id: str, report: dict[str, Any]) -> None:
     fingerprint_paths.add(
         "project/sources/sandero_stepway_price_my26_20261102_import_spec.json"
     )
+    registered_report_paths = {
+        "data/reporting/bigster_my26_20261102_hybrid155_voltage_import_20261212_001.json": "bigster_my26_20261102_hybrid155_voltage_import_20261212_001",
+        "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json": "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
+        "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json": "jogger_current_cennik_20261208_reconciliation_20261218_001",
+        "data/reporting/jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001.json": "jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001",
+        "data/reporting/striker_my26_equipment_page3_5_matrix_import_20261209_001.json": "striker_my26_equipment_page3_5_matrix_import_20261209_001",
+        "data/reporting/striker_my26_priced_options_packages_matrix_20261124_001.json": "striker_my26_priced_options_packages_matrix_20261124_001",
+        "data/reporting/striker_my26_technical_data_review_20261124_001.json": "striker_my26_technical_data_review_20261124_001",
+    }
+    input_paths = sorted({
+        str(MANIFEST),
+        "data/source_intake/dacia_my26_prior_analysis_receipt_51999034361.json",
+        "tools/official_cennik_current_state_reconciliation.py",
+        "tools/prior_analysis_receipt.py",
+        *MASTER_INPUTS,
+        *fingerprint_paths,
+    })
+    input_files = []
+    for relative in input_paths:
+        path = root / relative
+        if not path.is_file():
+            raise ValueError(f"cannot fingerprint missing report input: {relative}")
+        input_files.append({
+            "path": relative,
+            "sha256": _sha256(path),
+            "git_blob_sha": _blob_sha(path),
+        })
+    base_commit = report.get("repository_head_sha")
+    if not isinstance(base_commit, str) or len(base_commit) != 40:
+        raise ValueError("report snapshot must contain a full base commit SHA")
+    report["report_metadata"] = {
+        "schema_version": 1,
+        "report_id": report_id,
+        "generated_at": report["generated_at_utc"],
+        "repository": "xbodzio7/Dacia-Knowledge-Base",
+        "base_commit_sha": base_commit,
+        "input_files": input_files,
+        "scope": "Six-family current MY26 Polish cennik source-to-master evidence reconciliation; read-only, with retained analyses reused after fingerprint validation.",
+        "status": "current",
+    }
     entry = {
         "report_id": report_id,
         "json_path": f"data/reporting/{report_id}.json",
         "markdown_path": f"data/reporting/{report_id}.md",
-        "depends_on": [],
+        "depends_on": sorted(set(registered_report_paths.values())),
         "depends_on_paths": sorted({
             str(MANIFEST),
             "data/source_intake/dacia_my26_prior_analysis_receipt_51999034361.json",
             "tools/official_cennik_current_state_reconciliation.py",
             "tools/prior_analysis_receipt.py",
             *MASTER_INPUTS,
-            *fingerprint_paths,
+            *(path for path in fingerprint_paths if path not in registered_report_paths),
         }),
     }
     reports = registry.get("reports")
@@ -641,9 +686,9 @@ def main() -> int:
         json_path, markdown_path = ROOT / args.json_output, ROOT / args.markdown_output
         json_path.parent.mkdir(parents=True, exist_ok=True)
         markdown_path.parent.mkdir(parents=True, exist_ok=True)
+        register_report(ROOT, "dacia_my26_current_cennik_page_evidence_reconciliation", result)
         json_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         markdown_path.write_text(render_markdown(result), encoding="utf-8")
-        register_report(ROOT, "dacia_my26_current_cennik_page_evidence_reconciliation", result)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
