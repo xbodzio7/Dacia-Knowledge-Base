@@ -594,6 +594,8 @@ def register_report(root: Path, report_id: str, report: dict[str, Any]) -> None:
         if item.get("path")
     )
     for source in report.get("page_evidence_reconciliation", {}).get("sources", []):
+        if source.get("repository_path"):
+            fingerprint_paths.add(source["repository_path"])
         for page in source.get("pages", []):
             fingerprint_paths.update(
                 item["path"] for item in page.get("evidence_report_fingerprints", [])
