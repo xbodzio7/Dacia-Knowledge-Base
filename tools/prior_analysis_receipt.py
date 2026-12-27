@@ -22,7 +22,7 @@ def _sha256(data: bytes) -> str:
 
 
 def _blob_sha(data: bytes) -> str:
-    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\\0" + data).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
 
 
 def parse_report_archive(archive: bytes, report_file: str) -> dict[str, Any]:
@@ -31,7 +31,7 @@ def parse_report_archive(archive: bytes, report_file: str) -> dict[str, Any]:
             text = bundle.read(report_file).decode("utf-8")
         except KeyError as exc:
             raise ValueError(f"prior artifact is missing {report_file}") from exc
-    matches = re.findall(r"```text\\s*(.*?)\\s*```", text, flags=re.DOTALL)
+    matches = re.findall(r"```text\s*(.*?)\s*```", text, flags=re.DOTALL)
     if len(matches) != 1:
         raise ValueError("prior artifact must contain exactly one fenced text report")
     report = json.loads(matches[0])
