@@ -15,9 +15,6 @@ class ApprovedWritebackRegistryContractTests(unittest.TestCase):
         self.assertIn('IMPORTER_REGISTRY["configuration_values"][1]', workflow)
         self.assertIn("for _, target in IMPORTER_REGISTRY.values()", workflow)
         self.assertNotIn('"data/master/configuration_attribute_values.csv"', workflow)
-
-    def test_approved_import_accepts_only_exact_main_approval_receipt_push(self) -> None:
-        workflow = (ROOT / ".github/workflows/dkb-ae-approved-import.yml").read_text(encoding="utf-8")
         self.assertIn('  push:', workflow)
         self.assertIn('      - "project/packages/**/import-approval.json"', workflow)
         self.assertIn('EVENT_NAME: ${{ github.event_name }}', workflow)
