@@ -27,7 +27,9 @@ IMPORTER_REGISTRY: dict[str, frozenset[str]] = {
     for importer_type, (_, target_path) in TRUSTED_IMPORTERS.items()
 }
 
-SOURCE_ROOTS = ("sources/", "project/sources/", "data/source_intake/", "PDF/Cenniki/", "owner_supplied/")
+# Official brochure PDFs are accepted only through registered source identity in sources.csv,
+# package/spec source_code matching and the exact SHA-256 verified below.
+SOURCE_ROOTS = ("sources/", "project/sources/", "data/source_intake/", "PDF/Cenniki/", "PDF/Broszury/", "owner_supplied/")
 
 
 class ManifestError(ValueError):
