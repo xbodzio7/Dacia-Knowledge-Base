@@ -1,7 +1,7 @@
 from __future__ import annotations
 import io, json, tempfile, unittest, zipfile
 from pathlib import Path
-from tools.prior_analysis_receipt import _blob_sha, _sha256, expected_fingerprints, parse_report_archive, validate_live_fingerprints
+from tools.prior_analysis_receipt import _StripAuthorizationRedirectHandler, _blob_sha, _sha256, expected_fingerprints, parse_report_archive, validate_live_fingerprints
 
 class PriorAnalysisReceiptTests(unittest.TestCase):
     def make_archive(self, report):
@@ -10,6 +10,14 @@ class PriorAnalysisReceiptTests(unittest.TestCase):
         with zipfile.ZipFile(stream, "w") as bundle:
             bundle.writestr("retained.md", fence + "text\n" + json.dumps(report) + "\n" + fence)
         return stream.getvalue()
+
+    def test_artifact_redirect_does_not_forward_github_bearer_token(self):
+        import urllib.request
+        request = urllib.request.Request("https://api.github.com/artifact", headers={"Authorization": "Bearer secret"})
+        redirected = _StripAuthorizationRedirectHandler().redirect_request(
+            request, None, 302, "Found", {}, "https://blob.example/artifact.zip"
+        )
+        self.assertFalse(redirected.has_header("Authorization"))
 
     def test_extracts_successful_report(self):
         report = {"status": "pass", "facts": 12}
