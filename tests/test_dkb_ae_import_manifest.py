@@ -239,7 +239,7 @@ class ImportManifestContractTests(unittest.TestCase):
             registry = root / "data/master/sources.csv"
             registry.parent.mkdir(parents=True, exist_ok=True)
             registry.write_text(
-                "id,code,source_type,title,publisher,market,document_date,external_reference,file_path,sha256,status,notes\\n"
+                "id,code,source_type,title,publisher,market,document_date,external_reference,file_path,sha256,status,notes\n"
                 f'1,SRC_SAMPLE,brochure_pdf,Sample brochure,Dacia,PL,2026-12-27,,PDF/Broszury/DACIA JOGGER broszura 20251217.pdf,{digest},active,registered fixture\\n',
                 encoding="utf-8",
             )
