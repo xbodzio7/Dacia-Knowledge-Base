@@ -12,6 +12,8 @@
 4. Fix immediately only blockers to safe data entry or threats to master-data/repository integrity.
 5. Measure progress by source-backed data added and product completion, not reports or workflow count.
 
+## Latest verified checkpoint
+
 ## Latest completed task
 Six-family current Polish MY26 cennik reconciliation is complete within its retained-evidence scope.
 - PR #1308 merged: generator dependency declarations corrected.
