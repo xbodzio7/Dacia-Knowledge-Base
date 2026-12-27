@@ -16,32 +16,38 @@
       {
         "candidate_id": "e933c1027e224c482b4fdab447f1b9b70af91b4dc333dfc22feb7fd2ea069411",
         "line": 5,
-        "text": "TCe 110 | Eco-G 120 | Eco-G 120 auto | hybrid 155"
+        "text": "TCe 110 | Eco-G 120 | Eco-G 120 auto | hybrid 155",
+        "exact_text": "                                           TCe 110            Eco-G 120                 Eco-G 120 auto              hybrid 155"
       },
       {
         "candidate_id": "68b565410f123cf8f6c0c10b5edbdffe7005eb3deca524ce772982ed7b395483",
         "line": 64,
-        "text": "Elastyczność w zakresie średnich"
+        "text": "Elastyczność w zakresie średnich",
+        "exact_text": "Elastyczność w zakresie średnich"
       },
       {
         "candidate_id": "c01b0a806af674cb8d2ac37c8408eafa5b9722fa9d83e55f2bf0ad8211494f34",
         "line": 65,
-        "text": "prędkości: od 80 do 120 km/h (s) na"
+        "text": "prędkości: od 80 do 120 km/h (s) na",
+        "exact_text": "prędkości: od 80 do 120 km/h (s) na"
       },
       {
         "candidate_id": "a0cbb98f25343b869652c76e194350f7ee9bfb6cd2c5bcf0830e9cdc0d0fa411",
         "line": 66,
-        "text": "IV biegu"
+        "text": "IV biegu",
+        "exact_text": "IV biegu"
       },
       {
         "candidate_id": "a9cbecb27287715ea402b4ae8ba2754e10b0b994bea11d48e2eae3c2051d56e5",
         "line": 67,
-        "text": "Wersja 5-miejscowa 11,4 | 8,1 | 9,1 | 8,3 | 9,2 | 6,4"
+        "text": "Wersja 5-miejscowa 11,4 | 8,1 | 9,1 | 8,3 | 9,2 | 6,4",
+        "exact_text": "                  Wersja 5-miejscowa          11,4          8,1             9,1          8,3             9,2                 6,4"
       },
       {
         "candidate_id": "3e57e1eae5d0f58acf0756a50ff74047cc45c30cd1efe0729d8be2f920ae1315",
         "line": 68,
-        "text": "Wersja 7-miejscowa 12,3 | 8,2 | 9,2 | 8,7 | 9,5 | 6,5"
+        "text": "Wersja 7-miejscowa 12,3 | 8,2 | 9,2 | 8,7 | 9,5 | 6,5",
+        "exact_text": "                  Wersja 7-miejscowa          12,3          8,2             9,2          8,7             9,5                 6,5"
       }
     ]
   },
