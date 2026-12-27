@@ -41,12 +41,12 @@ Package evidence/spec were merged in PR #1311. The separate policy branch `polic
 - The owner explicitly authorized all necessary approvals to continue on 2026-12-27.
 - PR #1311 merged as `263b0e9b314965526ebaea46a7db60c2a9dc1971`; all six required checks passed on that exact merge commit. It contains no master-data writes.
 - The policy branch adds `PDF/Broszury/` to the trusted source roots and, specifically for that root, validates exactly one active `data/master/sources.csv` record matching source code, `brochure_pdf`, Dacia, PL, exact path and SHA-256. A regression test covers the registered brochure path and source identity. Existing source SHA-256 validation remains in force.
-- The package-scoped `import-plan.json` has been restored for read-only staging. This branch does not execute importer apply and does not change master data.
+- The package-scoped `import-plan.json` is present; the committed `import-manifest.json` was removed so the staging builder can generate the manifest deterministically without overwriting. This branch does not execute importer apply and does not change master data.
 - After this policy PR passes all six exact-head checks and merges, run disposable plan-only staging and record the generated manifest SHA-256.
 - **Master-data apply is still gated:** obtain explicit approval naming both `jogger_expression_ecog120_automatic_elasticity_20261227_001` and the exact generated manifest SHA-256. The general approval above does not replace that exact-hash confirmation.
 
 - PR #1312 contains the narrow source-root validator, regression test, restored `import-plan.json` and exact deterministic `import-manifest.json`; exact manifest SHA-256: `22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1`.
-- Read-only staging run #52181840772 passed for exactly four missing rows (0 existing); artifact #18004408280. Master CSV SHA-256 before/after is unchanged: `7315fe6616ae0848861ed535a811f792d7130d6d6127a4576f8fb54463041624`.
+- Read-only staging run #52187225879 passed for exactly four missing rows (0 existing); artifact #18007071244. The builder generated the manifest from the package plan; SHA-256 `22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1`. Master CSV SHA-256 before/after is unchanged: `7315fe6616ae0848861ed535a811f792d7130d6d6127a4576f8fb54463041624`.
 - The generic owner approval authorized the allowlist extension and continuation, not protected apply. After PR #1312 merges, exact apply approval must be `APPLY:jogger_expression_ecog120_automatic_elasticity_20261227_001:22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1`.
 
 ## Guardrails
