@@ -156,7 +156,7 @@
     },
     "progress": {
       "updated_on": "2026-12-27",
-      "status": "policy_fixes_committed_restage_required",
+      "status": "plan_only_staging_passed_awaiting_exact_apply_approval",
       "completed_steps": [
         "Closed the preceding page-14–17 Jogger equipment task without adding duplicate or unsupported rows; current active Jogger lineup is 13 configurations.",
         "Reused the retained page-19 candidate ledger and reviewed fact reconciliation; no PDF extraction, OCR or rendering was repeated.",
@@ -166,21 +166,24 @@
         "Restored the package-scoped import-plan.json for read-only plan-only staging; no importer apply or master-data writes are authorized by this step.",
         "Narrow brochure source-root policy was staged with an exact active sources.csv identity/path/SHA-256 check and regression test.",
         "Disposable AE plan-only staging run 52181840772 passed for exactly one configuration_values operation: 4 missing, 0 existing, no writes; master CSV SHA-256 remained unchanged.",
-        "The generated import manifest was committed as the deterministic builder output; its SHA-256 matches the staging provenance receipt."
+        "The generated import manifest was committed as the deterministic builder output; its SHA-256 matches the staging provenance receipt.",
+        "Fixed the brochure-source regression fixture so it writes actual CSV line breaks; the active sources.csv registration is now exercised by the test.",
+        "Removed the prebuilt import-manifest.json so the disposable staging workflow can generate it from import-plan.json without overwriting an existing file.",
+        "Exact-head read-only staging run 52187225879 passed: one configuration_values operation, four missing rows, zero existing, zero writes. Artifact 18007071244.",
+        "The builder-generated manifest SHA-256 is 22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1; the master CSV remained unchanged at SHA-256 7315fe6616ae0848861ed535a811f792d7130d6d6127a4576f8fb54463041624."
       ],
       "outstanding_steps": [
-        "Rerun exact-head quality and read-only staging after fixing the CSV fixture newline and removing the committed manifest that blocked deterministic plan generation.",
-        "Record the builder-generated manifest SHA-256 from the successful staging provenance receipt.",
-        "Merge PR #1312 only after six required exact-head checks pass.",
-        "Obtain explicit approval for exact package ID and generated manifest SHA-256 before protected apply."
+        "Complete all six required PR checks on the final exact head and merge PR #1312.",
+        "After merge, obtain explicit approval for exact package ID and builder-generated manifest SHA-256 before protected importer apply.",
+        "Run the existing main-only approved-import workflow and verify exactly four rows; no other master rows or tables may change."
       ],
-      "next_action": "Rerun exact-head validation; the prior staging run correctly refused to overwrite a committed manifest. The builder must generate the manifest from import-plan.json in disposable staging."
+      "next_action": "After PR #1312 merges, request exact confirmation: APPLY:jogger_expression_ecog120_automatic_elasticity_20261227_001:22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1. Then dispatch the protected importer; no writes before that exact confirmation."
     },
     "prepared_branch": "policy/official-brochure-import-source-root-20261227",
     "preparation_pull_request": 1312,
     "plan_only_staging": {
-      "workflow_run_id": 52181840772,
-      "artifact_id": 18004408280,
+      "workflow_run_id": 52187225879,
+      "artifact_id": 18007071244,
       "artifact_name": "dkb-ae-manifest-plan-1312",
       "status": "trusted_import_plan_passed",
       "mode": "plan_only",
@@ -651,10 +654,11 @@
     },
     "last_checkpoint_commit": "1d4e052de68de2eb845c5c198bfdfe7ed2393a3b",
     "pending_action_required": {
-      "status": "awaiting_restage_and_merge",
-      "reason": "The first PR validation exposed two fixable issues: the test fixture wrote literal backslash-n characters instead of CSV line breaks, and the staging workflow correctly refuses to overwrite a pre-existing import manifest.",
-      "required_action": "After corrected test and removed committed manifest, rerun exact-head CI and plan-only staging. No master-data writes.",
-      "remaining_gate": "After successful merge, require exact APPLY:<package_id>:<builder_generated_manifest_sha256> confirmation before protected apply."
+      "status": "awaiting_exact_apply_approval_after_merge",
+      "reason": "Read-only staging passed on exact PR head with four missing values, zero existing and no master-data writes.",
+      "required_action": "After PR #1312 merges, explicitly approve the exact package and manifest using APPLY:jogger_expression_ecog120_automatic_elasticity_20261227_001:22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1.",
+      "remaining_gate": "No master-data apply until exact package ID and generated manifest SHA-256 are approved.",
+      "resume_stage": "After exact approval, dispatch dkb-ae-approved-import.yml from main and verify exactly four imported rows."
     }
   },
   "github_actions_automation": {
@@ -716,7 +720,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Continue the approved Jogger page-19 task: complete PR #1312 exact-head validation and merge; then request the exact package/manifest-hash approval before protected importer apply.",
+  "next_action": "Continue the active Jogger page-19 task: complete final exact-head CI and merge PR #1312; then require exact package/hash approval before protected importer apply.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
