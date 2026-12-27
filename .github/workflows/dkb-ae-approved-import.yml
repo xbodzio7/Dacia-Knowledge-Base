@@ -41,7 +41,7 @@ jobs:
       - name: Check out trusted main code without write credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: main
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Resolve exact package-bound approval receipt or manual inputs
