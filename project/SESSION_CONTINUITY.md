@@ -45,6 +45,10 @@ Package evidence/spec were merged in PR #1311. The separate policy branch `polic
 - After this policy PR passes all six exact-head checks and merges, run disposable plan-only staging and record the generated manifest SHA-256.
 - **Master-data apply is still gated:** obtain explicit approval naming both `jogger_expression_ecog120_automatic_elasticity_20261227_001` and the exact generated manifest SHA-256. The general approval above does not replace that exact-hash confirmation.
 
+- PR #1312 contains the narrow source-root validator, regression test, restored `import-plan.json` and exact deterministic `import-manifest.json`; exact manifest SHA-256: `22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1`.
+- Read-only staging run #52181840772 passed for exactly four missing rows (0 existing); artifact #18004408280. Master CSV SHA-256 before/after is unchanged: `7315fe6616ae0848861ed535a811f792d7130d6d6127a4576f8fb54463041624`.
+- The generic owner approval authorized the allowlist extension and continuation, not protected apply. After PR #1312 merges, exact apply approval must be `APPLY:jogger_expression_ecog120_automatic_elasticity_20261227_001:22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1`.
+
 ## Guardrails
 - Preserve `main` protection and its six required checks; squash auto-merge only after exact-head PASS.
 - No local repository sync, terminal/Git Bash, Work, Codex or TinyFish.
