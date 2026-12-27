@@ -51,101 +51,68 @@
     }
   },
   "next_package": {
-    "package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
-    "kind": "current_cennik_reconciliation",
-    "name": "Latest Official Polish Cennik Current-State Reconciliation",
+    "package_id": "jogger_brochure_pages14_17_equipment_crosswalk_20261227_001",
+    "kind": "source_brochure_data_import",
+    "name": "Jogger Brochure Pages 14–17 Equipment Data Completion",
     "status": "active",
-    "goal": "Complete the current-source-to-master reconciliation for the six Polish Dacia model families using only the latest official MY26 cenniks. Reuse all existing page reviews and imports; do not repeat PDF extraction or rendering. Treat earlier editions as historical and non-blocking.",
+    "goal": "Use the already retained 2025-12-17 Jogger brochure text/candidate ledger and existing master/import evidence to crosswalk the reported 134 residual feature candidates on pages 14–17 against 22 exact active Jogger configurations, then bulk-stage only genuinely missing, source-backed equipment observations. The raw candidate ledger contains 189 page lines including headings and unclassified/layout fragments; candidate counts are not missing master values. Reuse existing work; do not extract, OCR or render the PDF again.",
     "source_paths": [
-      "owner_supplied/2026-11-02/3b4618d7da.pdf",
-      "PDF/Cenniki/DACIA DUSTER cennik MY26 20261102.pdf",
-      "PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf",
-      "PDF/Cenniki/DACIA BIGSTER cennik MY26 20261102.pdf",
-      "PDF/Cenniki/DACIA SPRING cennik MY26 20260206.pdf",
-      "PDF/Cenniki/striker-price.pdf"
+      "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf",
+      "data/reporting/official_dacia_pdf_candidate_ledger.json",
+      "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json",
+      "data/reporting/jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.json",
+      "data/master/configuration_attribute_availability.csv",
+      "data/master/source_configurations.csv"
     ],
-    "source_code": "src_pl_jogger_price_my26_20261208",
-    "source_path": "PDF/Cenniki/DACIA JOGGER cennik MY26 20261208.pdf",
-    "source_sha256": "80ec9c34596011521d115ce32345615fdd19902fb3b0541c88e7f7fef48824da",
-    "page_count": 9,
+    "source_code": "src_pl_jogger_brochure_20251217",
+    "source_path": "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf",
+    "source_sha256": "eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6",
+    "page_count": 23,
     "residual_pages": [
-      1,
-      9
+      14,
+      15,
+      16,
+      17
     ],
     "selection_evidence": {
       "reviewed_report_ids": [
-        "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
-        "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
-        "official_polish_cennik_cross_model_residual_review_20261114_001",
-        "jogger_current_cennik_20261208_reconciliation_20261218_001"
+        "jogger_brochure_residual_reconciliation_20261218_001"
       ],
       "reviewed_evidence_paths": [
-        "data/source_intake/official_cennik_source_priority_20261215.json",
-        "data/reporting/dacia_my26_cennik_post_20261210_delta_review_20261215_001.json",
-        "data/reporting/dacia_my26_cennik_post_20261210_delta_review_20261215_001.md",
-        "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json",
-        "data/source_intake/jogger_my26_20261208_capture.json",
-        "data/source_intake/jogger_my26_20261208.sha256",
-        "tools/official_cennik_current_source_preflight.py",
-        "tools/official_cennik_current_state_reconciliation.py",
-        "tools/official_cennik_current_master_contract_audit.py",
-        "tests/test_official_cennik_current_state_reconciliation.py",
-        "project/packages/latest-official-cennik-current-state-reconciliation-20261215.md",
-        "data/master/sources.csv",
-        "data/master/source_configurations.csv",
-        "data/master/configuration_prices.csv",
-        "data/master/commercial_item_configurations.csv",
-        "data/master/configuration_attribute_values.csv",
+        "data/reporting/official_dacia_pdf_candidate_ledger.json",
+        "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json",
+        "data/reporting/jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.json",
         "data/master/configuration_attribute_availability.csv",
-        "data/master/configuration_attribute_value_ranges.csv"
+        "data/master/source_configurations.csv"
       ],
-      "residual_scope": "Revalidate the six latest cennik source identities and retained page evidence, update Jogger's temporal priority to the 2026-12-08 edition, verify its two changed pages and reuse identical pages 2–8, and complete current-source price/equipment/technical reconciliation from retained records. Keep only source/semantic gaps unresolved; no brochure or configurator work in this package."
+      "residual_scope": "Only the 189 retained candidate-ledger lines on printed pages 14–17 of the 2025-12-17 Jogger brochure, crosswalked against 22 exact active Jogger configurations and current master availability. Reuse prior 22 steering_type imports and all existing page evidence. Exclude pages 1–13 and 18–23 from re-review; accessory-level page-18 items remain deferred.",
+      "scope_resolutions": [
+        {
+          "report_id": "jogger_brochure_residual_reconciliation_20261218_001",
+          "overlap_basis": "Jogger model overlap is intentional: this package continues the exact residual scope identified by the prior Jogger brochure reconciliation.",
+          "excluded_scope": "The prior report's completed 22 steering_type observations, duplicate cargo mention, page 18 accessory-only facts, pages 19–23 reviews, and all previously closed pages are excluded from reprocessing.",
+          "residual_scope": "This package handles only the remaining page 14–17 equipment candidate-to-master crosswalk for 22 active Jogger configurations."
+        }
+      ],
+      "raw_candidate_ledger_rows": 189,
+      "reported_residual_candidate_fragments": 134,
+      "count_note": "The raw ledger query yields 189 rows (10 headings, 58 unclassified text, 119 table rows, one scalar candidate and one availability marker). The prior residual reconciliation reports 134 page 14–17 candidate fragments. These are source-text candidates, not missing master values; reuse prior dispositions and crosswalk only residual feature facts."
     },
     "progress": {
       "updated_on": "2026-12-27",
-      "status": "receipt_reuse_implementation_pending_exact_head_ci",
+      "status": "active",
       "completed_steps": [
-        "Reused the 2026-12-10 six-family residual assessment and the 2026-12-15 post-report delta review; did not repeat extraction or rendering.",
-        "Promoted the archived and hash-verified Jogger 2026-12-08 cennik to the current temporal source; moved the 2026-11-02 Jogger edition to historical reuse status.",
-        "Recorded that Jogger pages 2–8 are text-identical to the 2026-11-02 edition and reused the retained evidence; only pages 1 and 9 are new-source scope.",
-        "Updated the read-only cennik evidence runner and regression test to verify the December Jogger price confirmation, two new prices and page evidence.",
-        "Registered the completed Jogger 2026-12-08 source-to-master reconciliation report.",
-        "PR #1149 was merged to main after all six required checks passed on exact head 96d7fe9cf99a2c213559c204565348d3b4180481; Jogger's December current-cennik data and the two new Expression Eco-G 120 automatic configurations are now in main.",
-        "Ran the read-only six-family cennik preflight and reconciliation tests: all six current source identities and importer contracts passed, all 51 physical pages have retained evidence, and all 75 retained exact catalogue-price facts matched current master; 27 unchanged Duster/Jogger prices retain explicit latest-source confirmation dates.",
-        "Reconciled three Striker page-6 facts that the previous review had left out: eight standing_km observations, eleven source-stated minimum running-order mass observations under a distinct attribute, and eleven maximum folded-seat cargo-volume observations under a distinct attribute. No value was inferred for Hybrid 155 standing-kilometre (source states NC).",
-        "Synchronized the aggregate six-family page inventory with retained Bigster pages 2/3/7/8 evidence and Striker pages 2/8 review evidence; all 51 current-cennik pages now have recorded dispositions. No PDF extraction/rendering and no master-data writes.",
-        "Verified that the separate latest-source confirmation-date register already exists at data/reporting/dacia_my26_reused_catalogue_price_confirmations_20261216.json: 16 Duster and 11 Jogger unchanged prices (27 total) are explicitly confirmed against the 2026-11-02 editions, while original effective dates and original source codes remain unchanged. No duplicate price rows were added.",
-        "Completed retained-artifact Striker 130-candidate crosswalk without PDF extraction, rendering or Ollama rerun. Page 4: 26 candidate labels map to the existing 682-row equipment availability import; airbag, Rescue Code and passenger-seat-height records are already present; three fragmented upholstery candidates reconcile to the printed Tapicerka row and 11 missing upholstery_variant values are staged in plan-only PR #1253 (rebased onto the current main after the baseline-repair safeguard merged). No master-data writes.",
-        "Page 6: the exact Rodzaj napędu row maps to active drive_type enum values for all 11 Striker configurations (8 × 4x2, 3 × 4x4); the exact benzyna + LPG row maps to lpg_petrol for the five mild hybrid-G 140 configurations. Both page-level evidence receipts and manual crosswalks are retained. Hybrid 150/155 benzyna + elektryczny remains deferred because the established exact fuel-type mapping does not cover it.",
-        "PR #1251 manifest staging passed for one page-4 upholstery operation with writes_performed=false. A multi-operation same-table plan was rejected by the canonical importer because each operation validates its first missing ID against the unchanged master; therefore page-6 drive_type and fuel_type imports must be separate sequential packages after each prior protected apply is verified.",
-        "PR #1253 merged as 4ca540312811d49cb61d472f91926c9d168e26ce. It preserves the source-verified Striker page-4 upholstery import plan for 11 values (IDs 9327–9337) and page-6 sequential crosswalk evidence; it performed no master-data writes.",
-        "PR #1246 merged as 74c5854710a40a5e211c434aa39b67710eefa6cc and PR #1248 merged as 95388aa1d83c35bd22e0132f9c7ce09f38271859. Trusted local-task publication and trusted result-PR intake/canonical review-only triage are integrated; the task registry remains intentionally empty and Striker is not requeued.",
-        "Repository cleanup PR #1256 merged as 676dbddf98ece93dde328cabea5adc1e3f7f06eb after all six required checks passed on exact head cb0535956c370b789659dd790b772d862fb5326d. README was shortened, historical notes moved to CHANGELOG, product completion criteria and third-party rights policy added, and Python 3.10 EOL documented without changing branch protection.",
-        "PR #1258 merged as 2c802ec81cc9d34a096d56616b15afccd3103f64 after the Quality run 51681647054 completed successfully on exact head b5fb584491d79b7aefd663a58f214fe10eaff191. The protected Striker MY26 page-4 upholstery write-back is now on main: exactly 11 approved upholstery_variant rows (IDs 9327–9337), with baseline 24,902 total rows and 9,302 configuration values. No additional page-6 values were applied.",
-        "Prepared and validated the separate plan-only Striker MY26 page-6 drive_type package in PR #1260. PR #1260 merged as 58941030d29500250f1b493a6069088335913399 after all six required checks passed on exact head 590782276844bdc26b624aad313f8102bf49c6e7. AE staging run 51683520750 passed with writes_performed=false; 11 rows (8 × 4x2, 3 × 4x4), manifest SHA-256 f182025d1b3ecd10fb3de59b1f50fd7111837cf63021fc7a82b14e84b7bfac30. Master CSV remained unchanged at 9,302 configuration values / 24,902 total rows; no protected write-back was performed.",
-        "Owner-approved Striker MY26 page-6 drive_type import completed through the trusted AE path. PR #1262 merged as 185470de3a10979e6e0ec8109dcfd4fe1bb5c78f after all six required checks passed on exact head 5129e8d85f9af821c6e50c2c10df5fe36359341d. Apply run 51689917174 and protected write-back run 51689984332 succeeded; published PR #1262 added exactly 11 drive_type values (IDs 9338–9348; 8 × 4x2, 3 × 4x4). Main now has 9,313 configuration values and 24,913 master rows. Source code src_pl_striker_price_my26_20261102; page 6; no PDF/OCR/rendering rerun and no unrelated attribute writes.",
-        "Prepared and merged the separate plan-only Striker MY26 page-6 fuel_type package in PR #1265 (merge commit f7f9f94446c462a7239e1220d54491acc2940d20) after all six required checks passed on exact head a9967b2bcc76126f714e8a0f6dae5adc52fd2517. AE staging run 51795692089 passed with writes_performed=false; exactly five mild hybrid-G 140 rows (Benzyna + LPG → lpg_petrol), proposed IDs 9349–9353. Manifest SHA-256 16e56a01436e5e9ff32a582342e3b3b45d863c5d5992ac69721f8c40106f17f0. Master CSV SHA remained b05ed9635b456ae2f2053be277695a254e79b51768088d5f92a4a3e95f32f654; no master writes. Hybrid 150/155 benzyna + elektryczny remains excluded.",
-        "Completed the separate owner-approved Striker MY26 page-6 fuel_type protected write-back. PR #1268 merged as c5069cb6c3480ca202aaf783964bafd38c426094 after all six required checks passed on exact final head ae8f571e532f719905a2beb6e5fb519588cff8f9. Exactly five fuel_type=lpg_petrol observations (IDs 9349–9353) were added for the five mild hybrid-G 140 configurations from the printed page-6 wording “Benzyna + LPG”. Apply run 51842317978 and independently verified protected publication succeeded. Main baseline is 24,918 master rows and 9,318 configuration values. No PDF extraction, rendering, candidate generation or Ollama rerun.",
-        "After the Striker protected imports and PR #1269 state sync, audited the exact live main master CSVs by source_code. Current source-linked counts: Sandero 19 source/configuration links, 15 prices, 209 commercial mappings, 111 scalar values and 27 availability rows; Duster 16 links, 64 commercial mappings and 18 scalar values, with all 16 current catalogue prices reused from history; Jogger 2026-12-08 13 links, 2 prices, 16 commercial mappings, 2 seat-count scalars and 151 availability rows, while 11 unchanged prices remain sourced from the 2026-10-01 historical price edition; Bigster 2026-11-02 13 prices, 86 commercial mappings and 3 voltage scalars, while the 2026-10-01 technical source retains 222 scalar values and 564 availability rows; Spring 3 links, 3 prices, 10 commercial mappings and 2 scalar values; Striker 11 links, 11 prices, 121 commercial mappings, 480 scalar values, 682 availability rows and 21 ranges. Live main totals remain 24,918 master rows, 9,318 configuration values, 11,387 availability rows and 490 ranges.",
-        "Reused the existing 27-row latest-source price confirmation register: all 16 Duster and 11 Jogger unchanged price amounts match exactly; 27 master price rows reused, zero duplicate price rows and zero master mutations.",
-        "Resolved the stale SESSION_STATE instruction to review current-cennik pages 2–3 for 13 configurations: Bigster pages 2–3 already have retained visual review and explicit no-import dispositions (marketing context and non-authoritative trim summary) in bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001; Jogger pages 2–8 are text-identical and reused, with current-edition changes on pages 1 and 9 already reconciled. Do not repeat these page reviews or create imports from their summaries.",
-        "PR #1276 merged as 847a10f3bff9a3531d302284d0d62db5841ed65a after all six required PR checks passed on exact head a9cf0e402282b5f09d2b9702ac03b198c54214d2. The corrected multiline Python CI-matrix parser was then exercised by the trusted-main Repository governance / main workflow integrity check on main SHA 847a10f3bff9a3531d302284d0d62db5841ed65a; that check passed. The other main Quality jobs were still in progress at the time of this checkpoint.",
-        "Read-only buyer-page/Pages audit: docs/index.html already exists and is generated from current data/master by tools/offer_page.py; Quality runs that generator and warns if the committed page is stale. The page currently contains 82 active configurations across seven displayed model labels. Latest displayed price observation dates are Sandero 2026-11-02, Sandero Stepway 2026-11-02, Duster 2026-09-01, Jogger 2026-12-08, Bigster 2026-11-02, Spring 2026-07-31 and Striker 2026-11-02. Duster's 16 unchanged prices have separate 2026-11-02 latest-source confirmations, but the buyer page displays original effective dates; expose confirmation/snapshot context before publication. Repository metadata still has has_pages=false, no Pages deployment workflow/configuration was found, and the intended public URL is unverified. README's top buyer link is therefore not currently valid and should not be presented as a live site. Pages publication remains ordered after exact-fact reconciliation and high-impact data completion. Per owner instruction, source-material rights review is deferred to final public release; this does not authorize premature publication of unverified third-party materials.",
-        "2026-12-26 read-only aggregate inventory against main 314f1f8fd3a4b329f09b9da8476ce8f17319473e: current-source rows in master are 616 configuration_attribute_values, 860 configuration_attribute_availability, 21 configuration_attribute_value_ranges, and 506 commercial_item_configurations. Per current source, scalar rows: Sandero 111, Duster 18, Jogger 2026-12-08 2, Bigster 2026-11-02 3, Spring 2, Striker 480; availability: Sandero 27, Jogger 2026-12-08 151, Striker 682; ranges: Striker 21; commercial mappings: Sandero 209, Duster 64, Jogger 2026-12-08 16, Bigster 86, Spring 10, Striker 121. This differs from the 2026-12-15 delta report aggregates (557 scalars, 709 availability, 21 ranges, 502 commercial mappings) by +59, +151, 0, +4 respectively. The differences are accounted for by later retained master additions: Striker scalar rows now 480 (the 423 baseline plus 30 page-6 technical observations and 27 page-4/page-6 upholstery/drive/fuel observations) and Jogger 2026-12-08 now contributes 2 scalar, 151 availability and 16 commercial rows. This is aggregate source-code row inventory only, not the required exact printed-cell-to-master natural-key ledger; it does not establish per-fact correctness or close P1. No PDF/OCR/rendering, no master-data writes.",
-        "2026-12-26: Completed read-only exact-fact reconciliation run 51999034361 against retained current-cennik import specifications: 2,278 facts classified already_correct (714 configuration_attribute_values, 21 configuration_attribute_value_ranges, 297 commercial_item_configurations, 1,246 configuration_attribute_availability); zero duplicate declarations and zero master writes. The run did not constitute full printed-cell reconciliation of all six cenniks. Follow-up retained-evidence checks found the 18 selected Bigster Hybrid 155 dimension slots already populated and the 121 Striker page-7 dimension observations already populated; no PDF extraction/rendering and no master writes.",
-        "2026-12-27 continuation: verified live main ea9327e668ccb1dd2461e98060aa662b82de8a09 after PR #1298 and #1299; no open PRs; main-push Repository Baselines and Quality passed. PR #1298 added the read-only six-family inventory generator/workflow; PR #1299 published its inventory JSON/Markdown and registry entry.",
-        "Recovered and parsed the existing run 51999034361 artifact (ID 17931069920; SHA-256 6d72a4efb497ba3de2b9d947ae7192f92ce78123c29cf07d23c9c564d96e346f; original head bd9dd4dc2e1e8658ffdabefd3a0851aea47e1d0c) without rerunning its analysis. Confirmed 2,278/2,278 ledger facts already_correct, 75/75 prices already_correct, 95 specification fingerprints, four master fingerprints, nine current source/master input fingerprints, zero master writes and zero PDF operations.",
-        "Found that tools/official_cennik_current_state_reconciliation.py still calls compare_retained_catalogue_prices(root) and build_exact_fact_ledger(root, manifest) unconditionally in run(); regression tests also exercise those functions. This is the next code change: fingerprint-verified receipt reuse and fail-closed mismatch, never automatic recomputation.",
-        "Updated project/SESSION_CONTINUITY.md on branch maintenance/continuity-and-prior-receipt-20261227 to correct its stale main/PR checkpoint and record current blockers. Canonical state synchronization is being committed in the same continuity repair.",
-        "PR #1300 continuity repair validation: initial exact-head Quality run failed only because tests/test_data_products_v1_10_0_release_contract.py requires historical workflow run 48153554705 to remain in project/SESSION_CONTINUITY.md. Restored that historical compatibility anchor in the PR branch; the latest head must be revalidated before merge."
+        "Closed the six-family current-cennik report refresh on main; all six current source identities and all 51 pages have retained evidence.",
+        "Reused the verified 2,278-fact ledger and 75/75 price comparison; no PDF work and no master writes were repeated.",
+        "Recovered the existing Jogger brochure residual review: 22 exact steering_type observations were already imported; pages 14–17 have 134 reported residual feature candidates (189 raw ledger lines including headings/unclassified fragments) for crosswalk."
       ],
       "outstanding_steps": [
-        "After the active report-refresh task is closed, review only residual source-backed facts that remain unaccounted for; preserve explicit semantic deferrals and require exact source/page/configuration evidence before any import.",
-        "Keep Striker Hybrid 150/155 fuel_type for the source wording “Benzyna + elektryczny”, trim colours, passenger-seat lumbar adjustment and AFU deferred until an exact canonical mapping or approved attribute contract exists. Do not infer values.",
-        "Keep other named source/semantic conflicts deferred unless exact retained evidence resolves them: Duster 230/260 V; Jogger metallic-paint applicability and four Eco-G 120 automatic elasticity slots; Bigster HDC/dimension semantics; Spring power/battery and dimension semantics; Sandero injection/LPG-capacity and interior/trim semantics; Striker CO2 applicability, tyre fitment and interior dimensions.",
-        "Retain the 27-row Duster/Jogger latest-source price confirmation register as separate from original price effective/change dates; do not duplicate unchanged price rows."
+        "Reuse the 2026-12-18 reconciliation findings and crosswalk the reported 134 residual feature candidates on pages 14–17 against existing Jogger availability attributes and the 22 current configurations; distinguish feature facts from headings/layout fragments.",
+        "Classify each relevant fact as already present, duplicate, non-import or genuinely missing; candidate counts must not be treated as missing master rows.",
+        "Bulk-stage only exact missing observations supported by retained source text and explicit configuration inheritance.",
+        "Use the existing protected importer; do not write master data outside its exact package/manifest approval gate."
       ],
-      "next_action": "Validate all six required checks on exact PR #1303 head and merge only after PASS. Then verify the post-merge current-cennik workflow validates all retained fingerprints and generates/registers the canonical six-family page-evidence/source-to-master report on one main snapshot. Do not repeat the 2,278-fact ledger, 75-price comparison or PDF extraction/rendering."
+      "next_action": "Start the pages 14–17 crosswalk from the retained candidate ledger and current master data, reusing the 2026-12-18 findings. Do not repeat PDF extraction/OCR/rendering or re-review completed pages 18–23."
     }
   },
   "autonomy": {
@@ -656,15 +623,15 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; validate and merge PR #1303, then verify the post-merge canonical six-family report-refresh workflow and generated report registry.",
     "rationale": "The run-51999034361 receipt consumer and canonical report generation are implemented. The canonical baseline-repair automation synchronized the state summary after the state checkpoint update. GitHub marks workflow runs on the latest bot-generated commit action_required; the branch must receive a user-authored checkpoint commit and then complete all six exact-head checks before merge."
   },
-  "next_package_selection": "Repository handoff baseline, followed by tested exact-fact reconciliation over retained current MY26 cennik evidence.",
-  "rationale": "The accepted product-closure plan is active. The repository handoff must be merged and canonical continuity reconciled first; the substantive data task remains exact-fact reconciliation, not a repeated price check or PDF rerun.",
+  "next_package_selection": "Select the retained Jogger brochure pages 14–17 residual crosswalk as the next bulk data-completion package. The prior reconciliation reports 134 residual feature candidates across four pages and a 22-configuration scope; the raw ledger has 189 rows including non-feature layout fragments. Reuse all existing dispositions and do not repeat extraction or completed page reviews.",
+  "rationale": "The current six-family cennik reconciliation is complete within its retained-evidence scope. The next concrete data-completion task is to crosswalk already captured Jogger brochure equipment facts to the current master and bulk-stage only genuinely missing source-backed observations. This follows the owner's priority to simplify work and complete data quickly while deferring non-blocking issues.",
   "package_replanning": {
     "from_package_id": "jogger_brochure_20251217_source_wide_residual_inventory_20261218_001",
     "to_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "ACTIVE TASK (do not switch): validate all six required checks on the exact current head of PR #1303, merge only after they pass, then let the trusted current-cennik workflow run both canonical six-family generators against that exact main snapshot. The reconciliation generator must verify the immutable run-51999034361 archive SHA and all 122 retained input paths (including the Sandero Git-blob-only baseline) before reusing the 2,278-fact ledger and 75-price comparison. On any mismatch, fail closed and report every difference. Do not recompute either analysis, re-extract/render PDFs or write master data.",
+  "next_action": "Start the page 14–17 crosswalk from the retained candidate ledger and current master data. Do not repeat PDF extraction/OCR/rendering or re-review completed pages 18–23.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -835,12 +802,21 @@
       "Do not repeat verified extraction, OCR, rendering, candidate generation or completed analyses.",
       "Do not invent values, transfer values between variants or infer equipment applicability.",
       "Use latest official Polish price lists first; brochures only for appropriate missing fields; configurator only when no suitable official document exists.",
-      "Do not use TinyFish, local repository synchronization, terminal, Work or Codex.",
       "Do not change main branch protection or its six required checks.",
-      "Never write master data except through the existing protected importer after explicit approval of the exact package ID and manifest SHA-256."
+      "Never write master data except through the existing protected importer after explicit approval of the exact package ID and manifest SHA-256.",
+      "Simplify work: data completion takes priority over new infrastructure, report polish and non-blocking defects.",
+      "Defer minor errors until after the bulk data-completion pass; fix immediately only safety/integrity blockers.",
+      "Do not use TinyFish."
     ],
-    "immediate_next_action": "Complete the current six-family cennik report refresh through the canonical fingerprint-gated generators. Reuse run 51999034361 only after validating its archive SHA-256 and every retained input fingerprint; refresh residual/source-to-master reports and registry against one live main snapshot. Then continue the same package's explicitly classified residual closure. Do not recompute completed analyses, repeat PDF/OCR/rendering or write master data.",
-    "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md"
+    "immediate_next_action": "Start the page 14–17 crosswalk from the retained candidate ledger and current master data. Do not repeat PDF extraction/OCR/rendering or re-review completed pages 18–23.",
+    "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md",
+    "priority_order": [
+      "Bulk-complete source-backed missing data across active configurations.",
+      "Reuse retained source evidence and analyses; do not repeat extraction, OCR, rendering or completed comparisons.",
+      "Defer minor defects and non-blocking semantic questions until after the main data-completion pass.",
+      "Repair immediately only blockers that prevent safe data entry or threaten master-data integrity.",
+      "Finish the buyer-facing comparator and final release after the data-completion pass."
+    ]
   },
   "repository_handoff": {
     "prepared_on": "2026-12-26",
@@ -921,6 +897,34 @@
         "merge_commit_sha": "847a10f3bff9a3531d302284d0d62db5841ed65a",
         "head_sha": "a9cf0e402282b5f09d2b9702ac03b198c54214d2"
       }
+    ]
+  },
+  "last_completed_package": {
+    "package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
+    "status": "complete",
+    "completed_on": "2026-12-27",
+    "main_snapshot_sha": "91959a9a547c5d8f2ed90247042bd0035d38e7f1",
+    "generator_fix_pr": 1308,
+    "report_pr": 1309,
+    "report_merge_sha": "855aceddfa62a08526944bee4e7eace8b9df1982",
+    "quality_run": 52147828029,
+    "result": {
+      "current_sources": 6,
+      "physical_pages_with_retained_evidence": 51,
+      "validated_input_fingerprints": 243,
+      "reused_exact_fact_ledger": "2278/2278 already_correct",
+      "retained_catalogue_prices": "75/75 matched",
+      "master_mutations": 0,
+      "pdf_operations": 0
+    },
+    "scope_note": "This closes the retained-evidence/current-source reconciliation only; it is not represented as a new independent cell-by-cell audit of every printed cennik fact.",
+    "non_blocking_deferrals": [
+      "Bigster page 7 paired 4x2/4x4 dimensions",
+      "Sandero/Sandero Stepway Eco-G 120 injection and LPG-capacity semantics",
+      "Jogger historical October paint text-layer delta",
+      "Jogger Eco-G 120 automatic 80–120 km/h LPG/petrol slots",
+      "Spring page 4 P marker applicability",
+      "Striker Hybrid 155 CO2 95/96 applicability"
     ]
   }
 }
