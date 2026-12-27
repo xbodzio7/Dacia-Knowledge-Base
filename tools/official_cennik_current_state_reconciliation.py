@@ -582,9 +582,26 @@ def render_markdown(report: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def register_report(root: Path, report_id: str) -> None:
+def register_report(root: Path, report_id: str, report: dict[str, Any]) -> None:
     registry_path = root / "data/reporting/report_registry.json"
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    fingerprint_paths = set()
+    ledger = report.get("exact_fact_ledger", {})
+    fingerprint_paths.update(ledger.get("spec_fingerprints", {}).keys())
+    fingerprint_paths.update(ledger.get("master_fingerprints", {}).keys())
+    fingerprint_paths.update(
+        item["path"] for item in report.get("current_master_input_fingerprints", [])
+        if item.get("path")
+    )
+    for source in report.get("page_evidence_reconciliation", {}).get("sources", []):
+        for page in source.get("pages", []):
+            fingerprint_paths.update(
+                item["path"] for item in page.get("evidence_report_fingerprints", [])
+                if item.get("path")
+            )
+    fingerprint_paths.add(
+        "project/sources/sandero_stepway_price_my26_20261102_import_spec.json"
+    )
     entry = {
         "report_id": report_id,
         "json_path": f"data/reporting/{report_id}.json",
@@ -596,6 +613,7 @@ def register_report(root: Path, report_id: str) -> None:
             "tools/official_cennik_current_state_reconciliation.py",
             "tools/prior_analysis_receipt.py",
             *MASTER_INPUTS,
+            *sorted(fingerprint_paths),
         ],
     }
     reports = registry.get("reports")
@@ -623,7 +641,7 @@ def main() -> int:
         markdown_path.parent.mkdir(parents=True, exist_ok=True)
         json_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         markdown_path.write_text(render_markdown(result), encoding="utf-8")
-        register_report(ROOT, "dacia_my26_current_cennik_page_evidence_reconciliation")
+        register_report(ROOT, "dacia_my26_current_cennik_page_evidence_reconciliation", result)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
