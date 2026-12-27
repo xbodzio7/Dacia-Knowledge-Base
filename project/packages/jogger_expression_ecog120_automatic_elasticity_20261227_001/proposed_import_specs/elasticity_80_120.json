@@ -11,7 +11,7 @@
   "observation_date": "2025-12-17",
   "fuel_type_code": "",
   "source_page": 19,
-  "source_section": "06. SILNIKI — OSIĄGI — Elastyczność 80–120 km/h, IV biegu",
+  "source_section": "06. SILNIKI — OSIĄGI — Elastyczność 80–120 km/h (IV biegu), kolumna Eco-G 120 auto",
   "notes_template": "Official Dacia Jogger brochure, page {page}, {section}; gear {gear_number}, fuel {fuel_type_code}: {source_text}",
   "rows": [
     {
@@ -20,7 +20,7 @@
       "fuel_type_code": "lpg",
       "gear_number": "4",
       "value": "8.3",
-      "source_text": "Wersja 5-miejscowa; kolumna Eco-G 120 auto / LPG: 8,3 s; IV biegu."
+      "source_text": "Wersja 5-miejscowa          11,4          8,1             9,1          8,3             9,2                 6,4"
     },
     {
       "configuration_code": "jogger_expression_5seat_ecog120_automatic",
@@ -28,7 +28,7 @@
       "fuel_type_code": "petrol",
       "gear_number": "4",
       "value": "9.2",
-      "source_text": "Wersja 5-miejscowa; kolumna Eco-G 120 auto / Benzyna: 9,2 s; IV biegu."
+      "source_text": "Wersja 5-miejscowa          11,4          8,1             9,1          8,3             9,2                 6,4"
     },
     {
       "configuration_code": "jogger_expression_7seat_ecog120_automatic",
@@ -36,7 +36,7 @@
       "fuel_type_code": "lpg",
       "gear_number": "4",
       "value": "8.7",
-      "source_text": "Wersja 7-miejscowa; kolumna Eco-G 120 auto / LPG: 8,7 s; IV biegu."
+      "source_text": "Wersja 7-miejscowa          12,3          8,2             9,2          8,7             9,5                 6,5"
     },
     {
       "configuration_code": "jogger_expression_7seat_ecog120_automatic",
@@ -44,7 +44,7 @@
       "fuel_type_code": "petrol",
       "gear_number": "4",
       "value": "9.5",
-      "source_text": "Wersja 7-miejscowa; kolumna Eco-G 120 auto / Benzyna: 9,5 s; IV biegu."
+      "source_text": "Wersja 7-miejscowa          12,3          8,2             9,2          8,7             9,5                 6,5"
     }
   ]
 }
