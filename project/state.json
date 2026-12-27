@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-26",
+  "updated_on": "2026-12-27",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -102,7 +102,7 @@
       "residual_scope": "Revalidate the six latest cennik source identities and retained page evidence, update Jogger's temporal priority to the 2026-12-08 edition, verify its two changed pages and reuse identical pages 2–8, and complete current-source price/equipment/technical reconciliation from retained records. Keep only source/semantic gaps unresolved; no brochure or configurator work in this package."
     },
     "progress": {
-      "updated_on": "2026-12-26",
+      "updated_on": "2026-12-27",
       "status": "exact_fact_reconciliation_pending",
       "completed_steps": [
         "Reused the 2026-12-10 six-family residual assessment and the 2026-12-15 post-report delta review; did not repeat extraction or rendering.",
@@ -132,7 +132,11 @@
         "PR #1276 merged as 847a10f3bff9a3531d302284d0d62db5841ed65a after all six required PR checks passed on exact head a9cf0e402282b5f09d2b9702ac03b198c54214d2. The corrected multiline Python CI-matrix parser was then exercised by the trusted-main Repository governance / main workflow integrity check on main SHA 847a10f3bff9a3531d302284d0d62db5841ed65a; that check passed. The other main Quality jobs were still in progress at the time of this checkpoint.",
         "Read-only buyer-page/Pages audit: docs/index.html already exists and is generated from current data/master by tools/offer_page.py; Quality runs that generator and warns if the committed page is stale. The page currently contains 82 active configurations across seven displayed model labels. Latest displayed price observation dates are Sandero 2026-11-02, Sandero Stepway 2026-11-02, Duster 2026-09-01, Jogger 2026-12-08, Bigster 2026-11-02, Spring 2026-07-31 and Striker 2026-11-02. Duster's 16 unchanged prices have separate 2026-11-02 latest-source confirmations, but the buyer page displays original effective dates; expose confirmation/snapshot context before publication. Repository metadata still has has_pages=false, no Pages deployment workflow/configuration was found, and the intended public URL is unverified. README's top buyer link is therefore not currently valid and should not be presented as a live site. Pages publication remains ordered after exact-fact reconciliation and high-impact data completion. Per owner instruction, source-material rights review is deferred to final public release; this does not authorize premature publication of unverified third-party materials.",
         "2026-12-26 read-only aggregate inventory against main 314f1f8fd3a4b329f09b9da8476ce8f17319473e: current-source rows in master are 616 configuration_attribute_values, 860 configuration_attribute_availability, 21 configuration_attribute_value_ranges, and 506 commercial_item_configurations. Per current source, scalar rows: Sandero 111, Duster 18, Jogger 2026-12-08 2, Bigster 2026-11-02 3, Spring 2, Striker 480; availability: Sandero 27, Jogger 2026-12-08 151, Striker 682; ranges: Striker 21; commercial mappings: Sandero 209, Duster 64, Jogger 2026-12-08 16, Bigster 86, Spring 10, Striker 121. This differs from the 2026-12-15 delta report aggregates (557 scalars, 709 availability, 21 ranges, 502 commercial mappings) by +59, +151, 0, +4 respectively. The differences are accounted for by later retained master additions: Striker scalar rows now 480 (the 423 baseline plus 30 page-6 technical observations and 27 page-4/page-6 upholstery/drive/fuel observations) and Jogger 2026-12-08 now contributes 2 scalar, 151 availability and 16 commercial rows. This is aggregate source-code row inventory only, not the required exact printed-cell-to-master natural-key ledger; it does not establish per-fact correctness or close P1. No PDF/OCR/rendering, no master-data writes.",
-        "2026-12-26: Completed read-only exact-fact reconciliation run 51999034361 against retained current-cennik import specifications: 2,278 facts classified already_correct (714 configuration_attribute_values, 21 configuration_attribute_value_ranges, 297 commercial_item_configurations, 1,246 configuration_attribute_availability); zero duplicate declarations and zero master writes. The run did not constitute full printed-cell reconciliation of all six cenniks. Follow-up retained-evidence checks found the 18 selected Bigster Hybrid 155 dimension slots already populated and the 121 Striker page-7 dimension observations already populated; no PDF extraction/rendering and no master writes."
+        "2026-12-26: Completed read-only exact-fact reconciliation run 51999034361 against retained current-cennik import specifications: 2,278 facts classified already_correct (714 configuration_attribute_values, 21 configuration_attribute_value_ranges, 297 commercial_item_configurations, 1,246 configuration_attribute_availability); zero duplicate declarations and zero master writes. The run did not constitute full printed-cell reconciliation of all six cenniks. Follow-up retained-evidence checks found the 18 selected Bigster Hybrid 155 dimension slots already populated and the 121 Striker page-7 dimension observations already populated; no PDF extraction/rendering and no master writes.",
+        "2026-12-27 continuation: verified live main ea9327e668ccb1dd2461e98060aa662b82de8a09 after PR #1298 and #1299; no open PRs; main-push Repository Baselines and Quality passed. PR #1298 added the read-only six-family inventory generator/workflow; PR #1299 published its inventory JSON/Markdown and registry entry.",
+        "Recovered and parsed the existing run 51999034361 artifact (ID 17931069920; SHA-256 6d72a4efb497ba3de2b9d947ae7192f92ce78123c29cf07d23c9c564d96e346f; original head bd9dd4dc2e1e8658ffdabefd3a0851aea47e1d0c) without rerunning its analysis. Confirmed 2,278/2,278 ledger facts already_correct, 75/75 prices already_correct, 95 specification fingerprints, four master fingerprints, nine current source/master input fingerprints, zero master writes and zero PDF operations.",
+        "Found that tools/official_cennik_current_state_reconciliation.py still calls compare_retained_catalogue_prices(root) and build_exact_fact_ledger(root, manifest) unconditionally in run(); regression tests also exercise those functions. This is the next code change: fingerprint-verified receipt reuse and fail-closed mismatch, never automatic recomputation.",
+        "Updated project/SESSION_CONTINUITY.md on branch maintenance/continuity-and-prior-receipt-20261227 to correct its stale main/PR checkpoint and record current blockers. Canonical state synchronization is being committed in the same continuity repair."
       ],
       "outstanding_steps": [
         "After the active report-refresh task is closed, review only residual source-backed facts that remain unaccounted for; preserve explicit semantic deferrals and require exact source/page/configuration evidence before any import.",
@@ -140,7 +144,7 @@
         "Keep other named source/semantic conflicts deferred unless exact retained evidence resolves them: Duster 230/260 V; Jogger metallic-paint applicability and four Eco-G 120 automatic elasticity slots; Bigster HDC/dimension semantics; Spring power/battery and dimension semantics; Sandero injection/LPG-capacity and interior/trim semantics; Striker CO2 applicability, tyre fitment and interior dimensions.",
         "Retain the 27-row Duster/Jogger latest-source price confirmation register as separate from original price effective/change dates; do not duplicate unchanged price rows."
       ],
-      "next_action": "ACTIVE TASK (do not switch): regenerate the six-family current-cennik residual/source-to-master reports using their canonical generators against the live main/master fingerprints. The 2,278-fact read-only ledger (run 51999034361) is already complete and must not be rebuilt. Refresh stale reports only; do not re-extract/render PDFs, repeat the 75/75 price comparison, or write master data. Close this task only when every generated report and registry entry is fresh against the same main snapshot, all residual dispositions are accounted for, and the canonical state/checkpoint are updated. Only then select the next task."
+      "next_action": "Persist the complete reusable run-51999034361 receipt (all 95 spec fingerprints, 4 master fingerprints, 9 source/master input fingerprints, price evidence fingerprints and reusable result summaries), then refactor the canonical reconciliation generator/tests to verify every fingerprint and fail closed without rerunning the 2,278-fact ledger or 75-price comparison. Continue the same six-family report-refresh task; do not switch tasks."
     }
   },
   "autonomy": {
@@ -644,12 +648,12 @@
     "active_profile": null
   },
   "recovery_checkpoint": {
-    "updated_on": "2026-12-19",
+    "updated_on": "2026-12-27",
     "policy": "current-edition-first-cennik-priority",
     "result": "in_progress",
-    "current_main_reconciliation": "PR #1149 merged as main merge commit 2bbaccb7f961bdca53646bc14c54bdedc719b89d after all six required checks passed on exact PR head 96d7fe9cf99a2c213559c204565348d3b4180481. Post-merge Repository Baselines run 50495478024 and Quality run 50495477945 completed SUCCESS. The next Striker technical residual package adds 30 exact observations across three attributes.",
-    "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; audit remaining named semantic residuals without repeating source extraction.",
-    "rationale": "All remaining Bigster current-cennik pages now have page-specific evidence; proceed to current-main six-family residual reconciliation. Page-7 paired dimension semantics remain deferred and non-blocking."
+    "current_main_reconciliation": "PR #1298 merged as 1bda3b9befd840137087f87e8ce085d57b48cd8b; PR #1299 merged as ea9327e668ccb1dd2461e98060aa662b82de8a09. Main-push Repository Baselines and Quality passed. Current task remains six-family canonical residual/source-to-master report refresh.",
+    "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; first persist and validate the run-51999034361 prior receipt, then refactor the generator to reuse it without recalculation.",
+    "rationale": "The 2,278-fact ledger and 75/75 price comparison are completed, artifact-backed results and fingerprints have been recovered. Do not rerun them; current generator still invokes both unconditionally and must be fixed before refreshing reports."
   },
   "next_package_selection": "Repository handoff baseline, followed by tested exact-fact reconciliation over retained current MY26 cennik evidence.",
   "rationale": "The accepted product-closure plan is active. The repository handoff must be merged and canonical continuity reconciled first; the substantive data task remains exact-fact reconciliation, not a repeated price check or PDF rerun.",
@@ -659,7 +663,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "ACTIVE TASK (do not switch): regenerate the six-family current-cennik residual/source-to-master reports using their canonical generators against the live main/master fingerprints. The 2,278-fact read-only ledger (run 51999034361) is already complete and must not be rebuilt. Refresh stale reports only; do not re-extract/render PDFs, repeat the 75/75 price comparison, or write master data. Close this task only when every generated report and registry entry is fresh against the same main snapshot, all residual dispositions are accounted for, and the canonical state/checkpoint are updated. Only then select the next task.",
+  "next_action": "ACTIVE TASK (do not switch): persist and consume a fingerprint-verified receipt for run 51999034361, then regenerate the six-family current-cennik residual/source-to-master reports through canonical generators against one live main/master snapshot. Do not rebuild the 2,278-fact ledger, repeat the 75/75 price comparison, re-extract/render PDFs or write master data. Block reuse on any missing/mismatched fingerprint. Close only when reports/registry are fresh on the same main snapshot and all residual dispositions are explicit.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
