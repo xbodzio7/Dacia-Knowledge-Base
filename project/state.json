@@ -75,12 +75,25 @@
       17
     ],
     "selection_evidence": {
-      "candidate_ledger_path": "data/reporting/official_dacia_pdf_candidate_ledger.json",
-      "candidate_ledger_blob_sha": "5214f1323e2d3be2a2acde949145e13b9b8bb552",
-      "retained_page_candidates": 189,
-      "exact_configuration_scope": 22,
-      "prior_reconciliation": "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json",
-      "prior_result": "22 steering_type observations already imported; one duplicate cargo mention avoided; page 14–17 remaining feature rows still need a fact-to-master crosswalk."
+      "reviewed_report_ids": [
+        "jogger_brochure_residual_reconciliation_20261218_001"
+      ],
+      "reviewed_evidence_paths": [
+        "data/reporting/official_dacia_pdf_candidate_ledger.json",
+        "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json",
+        "data/reporting/jogger_brochure_pages14_18_22_23_reconciliation_20261218_001.json",
+        "data/master/configuration_attribute_availability.csv",
+        "data/master/source_configurations.csv"
+      ],
+      "residual_scope": "Only the 189 retained candidate-ledger lines on printed pages 14–17 of the 2025-12-17 Jogger brochure, crosswalked against 22 exact active Jogger configurations and current master availability. Reuse prior 22 steering_type imports and all existing page evidence. Exclude pages 1–13 and 18–23 from re-review; accessory-level page-18 items remain deferred.",
+      "scope_resolutions": [
+        {
+          "report_id": "jogger_brochure_residual_reconciliation_20261218_001",
+          "overlap_basis": "Jogger model overlap is intentional: this package continues the exact residual scope identified by the prior Jogger brochure reconciliation.",
+          "excluded_scope": "The prior report's completed 22 steering_type observations, duplicate cargo mention, page 18 accessory-only facts, pages 19–23 reviews, and all previously closed pages are excluded from reprocessing.",
+          "residual_scope": "This package handles only the remaining page 14–17 equipment candidate-to-master crosswalk for 22 active Jogger configurations."
+        }
+      ]
     },
     "progress": {
       "updated_on": "2026-12-27",
@@ -606,8 +619,8 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; validate and merge PR #1303, then verify the post-merge canonical six-family report-refresh workflow and generated report registry.",
     "rationale": "The run-51999034361 receipt consumer and canonical report generation are implemented. The canonical baseline-repair automation synchronized the state summary after the state checkpoint update. GitHub marks workflow runs on the latest bot-generated commit action_required; the branch must receive a user-authored checkpoint commit and then complete all six exact-head checks before merge."
   },
-  "next_package_selection": "Repository handoff baseline, followed by tested exact-fact reconciliation over retained current MY26 cennik evidence.",
-  "rationale": "The accepted product-closure plan is active. The repository handoff must be merged and canonical continuity reconciled first; the substantive data task remains exact-fact reconciliation, not a repeated price check or PDF rerun.",
+  "next_package_selection": "Select the retained Jogger brochure pages 14–17 residual crosswalk as the next bulk data-completion package. The prior residual review identifies 189 retained text candidates across four pages and a 22-configuration scope; reuse its evidence and do not repeat extraction or completed page reviews.",
+  "rationale": "The current six-family cennik reconciliation is complete within its retained-evidence scope. The next highest-value concrete data task is to crosswalk already captured Jogger brochure equipment facts to the current master and bulk-stage only genuinely missing source-backed observations. This follows the owner's priority to simplify work and complete data quickly while deferring non-blocking issues.",
   "package_replanning": {
     "from_package_id": "jogger_brochure_20251217_source_wide_residual_inventory_20261218_001",
     "to_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
