@@ -4,6 +4,7 @@
 There is exactly one active DKB task at a time. A new session must resume that task and work it to its explicit completion criteria before selecting, planning or starting another task/package. Do not treat a new conversation as permission to restart the roadmap or open a fresh workstream.
 
 ## Latest verified checkpoint
+Compatibility anchor retained for established release-contract tests: historical workflow run `48153554705` and historical accelerated-policy baseline commit `c82ea20af6236c4fa34b5fd1ca2c07b3f6b6bb93`. These are historical references, not active task selectors.
 The current task and source snapshot are the ones under **Current package and single active task**. `project/state.json` remains the canonical task selector.
 
 ## Read and verify
