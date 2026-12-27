@@ -16,7 +16,7 @@ The current task and source snapshot are the ones under **Current package and si
 
 ## Live repository snapshot
 - Verified `main`: `ea9327e668ccb1dd2461e98060aa662b82de8a09` (PR #1299 merge; rechecked in the 2026-12-27 continuation).
-- Open PRs: 0 at the latest verified check.
+- Open PR #1300: documentation/state continuity repair; current head `12a993e8fde44e83edcd1dc38b785766f6f21a09`, based on `ea9327e668ccb1dd2461e98060aa662b82de8a09`.
 - PR #1298 and #1299 are merged. Do not recreate their work.
 - GitHub-first only. No local repo sync, terminal, Git Bash, Work, Codex or TinyFish.
 - Preserve `main` protection and all six required checks. Auto-merge by squash only after all six pass on the exact current PR head.
@@ -54,7 +54,7 @@ Completion criteria:
 - The canonical reconciliation generator `tools/official_cennik_current_state_reconciliation.py` still calls `compare_retained_catalogue_prices(root)` and `build_exact_fact_ledger(root, manifest)` unconditionally from `run()`. It must be refactored to consume a fingerprint-verified prior receipt and fail closed on any mismatch; it must never silently recompute those completed analyses.
 - `tests/test_official_cennik_current_state_reconciliation.py` currently exercises those analyses and must be adjusted to prove receipt reuse, mismatch blocking and no calls to the ledger/price functions.
 - The existing workflow `current-cennik-live-report-refresh.yml` cannot create PRs with its current `GITHUB_TOKEN` permissions because repository Actions settings reject PR creation. Run `52021357860` generated report files on exact main snapshot `1bda3b9befd840137087f87e8ce085d57b48cd8b`; the generated files were subsequently published through PR #1299. Do not describe that automation as fully self-service until its token/permission blocker is actually resolved.
-- `SESSION_CONTINUITY.md` had been stale at main SHA `4bc4434dd3accd72553cfb1393652d0d79b18989` and incorrectly described PR #1297 as pending. This checkpoint corrects that. The canonical `state.json` still needs its own synchronized update.
+- PR #1300 CI first attempt: Repository Baselines, Residual Review Bundle, Reusable PDF source analysis and Windows package workflow passed; Quality failed because a legacy release-contract test requires historical workflow run `48153554705` to remain in this checkpoint. The historical anchor has been restored in the latest PR head `12a993e8fde44e83edcd1dc38b785766f6f21a09`. That latest head has no CI runs/statuses yet; re-run all required checks on this exact SHA before merge. The previous failure was a documentation compatibility regression, not a product/data failure.
 
 ## Durable operating rules
 - One writer at a time; no concurrent repository changes.
