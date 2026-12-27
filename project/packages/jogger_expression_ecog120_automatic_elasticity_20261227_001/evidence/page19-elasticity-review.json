@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "kind": "official_brochure_fact_review",
+  "package_id": "jogger_expression_ecog120_automatic_elasticity_20261227_001",
+  "source_code": "src_pl_jogger_brochure_20251217",
+  "source_path": "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf",
+  "source_sha256": "eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6",
+  "observation_date": "2025-12-17",
+  "printed_page": 19,
+  "section": "06. SILNIKI — OSIĄGI",
+  "retained_evidence": {
+    "candidate_ledger": "data/reporting/official_dacia_pdf_candidate_ledger.json",
+    "reviewed_fact_report": "data/reporting/jogger_technical_page19_reviewed_fact_reconciliation.json",
+    "current_configuration_gap_report": "data/reporting/jogger_expression_ecog120_automatic_completeness.json",
+    "relevant_candidates": [
+      {
+        "candidate_id": "e933c1027e224c482b4fdab447f1b9b70af91b4dc333dfc22feb7fd2ea069411",
+        "line": 5,
+        "text": "TCe 110 | Eco-G 120 | Eco-G 120 auto | hybrid 155"
+      },
+      {
+        "candidate_id": "68b565410f123cf8f6c0c10b5edbdffe7005eb3deca524ce772982ed7b395483",
+        "line": 64,
+        "text": "Elastyczność w zakresie średnich"
+      },
+      {
+        "candidate_id": "c01b0a806af674cb8d2ac37c8408eafa5b9722fa9d83e55f2bf0ad8211494f34",
+        "line": 65,
+        "text": "prędkości: od 80 do 120 km/h (s) na"
+      },
+      {
+        "candidate_id": "a0cbb98f25343b869652c76e194350f7ee9bfb6cd2c5bcf0830e9cdc0d0fa411",
+        "line": 66,
+        "text": "IV biegu"
+      },
+      {
+        "candidate_id": "a9cbecb27287715ea402b4ae8ba2754e10b0b994bea11d48e2eae3c2051d56e5",
+        "line": 67,
+        "text": "Wersja 5-miejscowa 11,4 | 8,1 | 9,1 | 8,3 | 9,2 | 6,4"
+      },
+      {
+        "candidate_id": "3e57e1eae5d0f58acf0756a50ff74047cc45c30cd1efe0729d8be2f920ae1315",
+        "line": 68,
+        "text": "Wersja 7-miejscowa 12,3 | 8,2 | 9,2 | 8,7 | 9,5 | 6,5"
+      }
+    ]
+  },
+  "column_interpretation": {
+    "powertrain": "The page-19 header explicitly identifies the third powertrain group as Eco-G 120 auto.",
+    "fuels": "The retained page layout places LPG and Benzyna as the two Eco-G 120 auto subcolumns.",
+    "seat_scope": "The two rows explicitly distinguish 5-seat and 7-seat versions.",
+    "gear": "The printed label states the 80–120 km/h test is in fourth gear.",
+    "no_transfer": "Only the exact Eco-G 120 automatic fuel/seat cells are selected. No TCe, Eco-G manual or Hybrid values are transferred."
+  },
+  "target_observations": [
+    {
+      "configuration_code": "jogger_expression_5seat_ecog120_automatic",
+      "fuel_type_code": "lpg",
+      "gear_number": "4",
+      "value": "8.3",
+      "unit": "s"
+    },
+    {
+      "configuration_code": "jogger_expression_5seat_ecog120_automatic",
+      "fuel_type_code": "petrol",
+      "gear_number": "4",
+      "value": "9.2",
+      "unit": "s"
+    },
+    {
+      "configuration_code": "jogger_expression_7seat_ecog120_automatic",
+      "fuel_type_code": "lpg",
+      "gear_number": "4",
+      "value": "8.7",
+      "unit": "s"
+    },
+    {
+      "configuration_code": "jogger_expression_7seat_ecog120_automatic",
+      "fuel_type_code": "petrol",
+      "gear_number": "4",
+      "value": "9.5",
+      "unit": "s"
+    }
+  ],
+  "current_master_check": {
+    "configuration_values_blob_sha": "fd2fe90cb2c489872d4ac3ace4ef3bcee057fafa",
+    "maximum_existing_id": 9353,
+    "exact_target_observations_present": 0,
+    "missing_slots_confirmed_by": "data/reporting/jogger_expression_ecog120_automatic_completeness.json"
+  },
+  "source_scope_note_correction": {
+    "prior_note": "The source_configurations rows for the two new Expression automatic configurations describe page-19 values as Eco-G100 elasticity.",
+    "correction": "The retained page-19 header explicitly says Eco-G 120 auto. The four proposed values are taken from its LPG/Benzyna subcolumns and exact 5-/7-seat rows. This is not a transfer from Eco-G100 or manual transmission.",
+    "master_note_update": "No source_configurations.csv note is changed in this plan-only package; the discrepancy is recorded here for controlled correction if required."
+  },
+  "safety": {
+    "pdf_reextraction": false,
+    "pdf_rendering": false,
+    "master_data_writeback": false,
+    "expected_missing_rows": 4
+  }
+}
