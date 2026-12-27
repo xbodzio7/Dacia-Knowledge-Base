@@ -431,6 +431,31 @@
       "markdown_path": "data/reporting/dacia_my26_current_cennik_live_master_inventory_20261226_001.md",
       "depends_on": [],
       "depends_on_paths": []
+    },
+    {
+      "report_id": "dacia_my26_current_cennik_page_evidence_reconciliation",
+      "json_path": "data/reporting/dacia_my26_current_cennik_page_evidence_reconciliation.json",
+      "markdown_path": "data/reporting/dacia_my26_current_cennik_page_evidence_reconciliation.md",
+      "depends_on": [
+        "bigster_my26_20261102_hybrid155_voltage_import_20261212_001",
+        "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
+        "jogger_current_cennik_20261208_reconciliation_20261218_001",
+        "jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001",
+        "striker_my26_equipment_page3_5_matrix_import_20261209_001",
+        "striker_my26_priced_options_packages_matrix_20261124_001",
+        "striker_my26_technical_data_review_20261124_001"
+      ],
+      "depends_on_paths": [
+        "data/reporting/bigster_my26_20261102_hybrid155_voltage_impact_revalidation_20261216_001.json",
+        "data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json",
+        "data/reporting/bigster_price_list_20261001_20261102_commercial_matrix_reconciliation.json",
+        "data/reporting/bigster_price_list_20261102_price_import.json",
+        "data/reporting/duster_price_list_20261102_commercial_reconciliation.json",
+        "data/reporting/sandero_stepway_price_my26_20261102_reconciliation.json",
+        "data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.json",
+        "data/reporting/striker_my26_catalogue_price_import_20261122_001.json",
+        "data/reporting/striker_my26_pages_2_8_existing_text_artifact_review_20261216_001.json"
+      ]
     }
   ]
 }

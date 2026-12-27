@@ -1,8 +1,8 @@
 # Dacia MY26 Current Cennik — Live Master Inventory and Residual Dispositions
 
 Report ID: dacia_my26_current_cennik_live_master_inventory_20261226_001
-Generated: 2026-12-26T22:57:07.277730+00:00
-Analysed commit: 1bda3b9befd840137087f87e8ce085d57b48cd8b
+Generated: 2026-12-27T17:50:27.108349+00:00
+Analysed commit: 91959a9a547c5d8f2ed90247042bd0035d38e7f1
 Status: needs_review
 Scope: Live inventory of source-linked master rows for the six manifest-selected Polish MY26 cennik families. Carries forward completed ledger and price receipts without rebuilding them; named residuals remain explicit.
 
