@@ -26,12 +26,12 @@
       "sandero_stepway_iii_extreme_hybrid155_automatic"
     ],
     "unique_scoped_configuration_count": 92,
-    "unique_missing_technical_slot_count": 36,
+    "unique_missing_technical_slot_count": 32,
     "unique_missing_equipment_slot_count": 10,
     "active_configuration_count": 92,
     "completeness_scope_count": 26,
     "scoped_configuration_count": 99,
-    "missing_technical_count": 36,
+    "missing_technical_count": 32,
     "missing_equipment_count": 12,
     "classified_not_applicable_count": 32,
     "candidate_count": 8,
@@ -936,19 +936,8 @@
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_expression_ecog120_automatic_completeness.json",
       "expected_technical": 54,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -960,19 +949,8 @@
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_expression_ecog120_automatic_completeness.json",
       "expected_technical": 54,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1549,9 +1527,9 @@
       "model_code": "jogger",
       "source_code": "src_pl_jogger_price_my26_20261208",
       "configuration_count": 13,
-      "missing_technical": 17,
+      "missing_technical": 13,
       "missing_equipment": 0,
-      "weighted_impact": 51,
+      "weighted_impact": 39,
       "selection_status": "eligible",
       "source_review_path": ""
     },
@@ -1774,9 +1752,9 @@
     "model_code": "jogger",
     "source_code": "src_pl_jogger_price_my26_20261208",
     "configuration_count": 13,
-    "missing_technical": 17,
+    "missing_technical": 13,
     "missing_equipment": 0,
-    "weighted_impact": 51,
+    "weighted_impact": 39,
     "selection_status": "eligible",
     "source_review_path": ""
   }
