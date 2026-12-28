@@ -25,7 +25,7 @@ class ApprovedWritebackRegistryContractTests(unittest.TestCase):
         self.assertIn('github.ref == \'refs/heads/main\'', workflow)
         self.assertIn('ref: ${{ github.sha }}', workflow)
         self.assertIn('pull-requests: read', workflow)
-        self.assertIn('listPullRequestsAssociatedWithCommit', workflow)
+        self.assertIn('pulls.list', workflow)
         self.assertIn('pr.merged_by?.login === owner', workflow)
         self.assertIn('persist-credentials: false', workflow)
 
