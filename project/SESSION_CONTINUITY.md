@@ -6,6 +6,10 @@
 - Latest confirmed data completion: Jogger Expression Eco-G 120 automatic elasticity package, PR #1327, merge commit 1f284913e5d57a144467f1409e2bc991acbdd0b2.
 - Four approved observations were imported to data/master/configuration_attribute_values.csv, IDs 9354–9357. Do not revisit or re-import them.
 
+## Latest verified checkpoint
+- The four Jogger Expression Eco-G 120 automatic elasticity observations were imported and merged in PR #1327 (merge commit `1f284913e5d57a144467f1409e2bc991acbdd0b2`).
+- PR #1328 records the owner-approved reduced project scope; it must pass the required checks before that scope update is considered published.
+
 ## Accepted scope change — 2026-12-29
 The project owner explicitly removed groups D, R and C:
 - D: infrastructure/automation expansion.
