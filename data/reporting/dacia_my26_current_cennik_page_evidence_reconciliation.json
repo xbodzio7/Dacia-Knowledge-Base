@@ -2,7 +2,7 @@
   "schema_version": 1,
   "report_id": "dacia_my26_current_cennik_page_evidence_reconciliation",
   "kind": "read_only_current_cennik_source_to_master_evidence_reconciliation",
-  "status": "pass",
+  "status": "needs_review",
   "generated_at_utc": "2026-12-27T17:50:28.954229+00:00",
   "repository_head_sha": "91959a9a547c5d8f2ed90247042bd0035d38e7f1",
   "prior_analysis_reuse": {
@@ -53517,6 +53517,12 @@
       "item": "Hybrid 155 CO2 95/96",
       "reason": "The printed pair has no exact grade/wheel applicability crosswalk.",
       "blocking": false
+    },
+    {
+      "model": "Portfolio-wide reconciliation",
+      "issue": "Input fingerprint changed after the approved Jogger Expression Eco-G 120 automatic elasticity import.",
+      "disposition": "needs_review",
+      "note": "Retain the six-family source-page evidence; rerun this read-only fingerprint reconciliation after PR #1327 closes. No PDF re-extraction is required."
     }
   ],
   "scope_boundary": [
@@ -54192,6 +54198,7 @@
       }
     ],
     "scope": "Six-family current MY26 Polish cennik source-to-master evidence reconciliation; read-only, with retained analyses reused after fingerprint validation.",
-    "status": "current"
+    "status": "needs_review",
+    "review_note": "The 2026-12-28 Jogger import changed configuration_attribute_values.csv after this six-family read-only reconciliation was generated. The report's retained source-page evidence and archived source checks are not reinterpreted here; rerun the six-family fingerprint reconciliation after the active Jogger publication closes. This deferral does not block the scoped Jogger facts or authorize unrelated imports."
   }
 }
