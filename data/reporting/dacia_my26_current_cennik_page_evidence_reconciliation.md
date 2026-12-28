@@ -3,7 +3,7 @@
 Report ID: dacia_my26_current_cennik_page_evidence_reconciliation
 Generated: 2026-12-27T17:50:28.954229+00:00
 Analysed commit: 91959a9a547c5d8f2ed90247042bd0035d38e7f1
-Status: current
+Status: needs_review
 Scope: Six-family current MY26 Polish cennik source-to-master evidence reconciliation; read-only, with retained analyses reused after fingerprint validation.
 - **Status:** pass
 - **Generated:** 2026-12-27T17:50:28.954229+00:00
@@ -45,3 +45,8 @@ Scope: Six-family current MY26 Polish cennik source-to-master evidence reconcili
 - Uses retained source-specific page reviews and existing import specifications; it does not re-extract or independently OCR/parse printed cells.
 - The importer audit checks existing model master/import contracts. The row-level price comparison consumes retained exact price facts for all six families; it remains a price-only check, not a full equipment/technical cell audit.
 - A PASS means archive identity, all retained input fingerprints, page coverage, retained evidence references and all six importer contracts are valid; semantic deferrals remain explicit.
+
+
+## Deferred fingerprint refresh — 2026-12-28
+
+This six-family read-only reconciliation is marked `needs_review` because the active Jogger Expression Eco-G 120 automatic package changed `data/master/configuration_attribute_values.csv` after this report's input fingerprints were generated. Existing archived-source and page-evidence reviews are retained; no PDF pages need to be re-extracted. Re-run the fingerprint reconciliation after PR #1327 closes. This deferral does not invalidate the scoped Jogger brochure observations or authorize unrelated imports.
