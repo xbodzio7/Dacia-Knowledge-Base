@@ -56,15 +56,24 @@ jobs:
             const prs = await github.paginate(github.rest.pulls.list, {
               owner, repo, state: "closed", per_page: 100
             });
-            const eligible = prs.filter(pr => pr.merged_at &&
+            const candidates = prs.filter(pr => pr.merged_at &&
               pr.merge_commit_sha === context.sha &&
               pr.base?.ref === "main" &&
+              pr.head?.repo?.full_name === `${owner}/${repo}`);
+            // The PR-list endpoint may omit merged_by; fetch full details.
+            const details = await Promise.all(candidates.map(pr =>
+              github.rest.pulls.get({ owner, repo, pull_number: pr.number })
+            ));
+            const eligible = details.filter(({ data: pr }) =>
               pr.merged_by?.login === owner &&
+              pr.merged_at &&
+              pr.merge_commit_sha === context.sha &&
+              pr.base?.ref === "main" &&
               pr.head?.repo?.full_name === `${owner}/${repo}`);
             if (eligible.length !== 1) {
               throw new Error("An exact approval receipt must arrive through one same-repository PR merged by the repository owner into main.");
             }
-            core.notice(`Verified owner-merged approval PR #${eligible[0].number} for ${context.sha}.`);
+            core.notice(`Verified owner-merged approval PR #${eligible[0].data.number} for ${context.sha}.`);
       - name: Resolve exact package-bound approval receipt or manual inputs
         id: approval
         shell: bash
