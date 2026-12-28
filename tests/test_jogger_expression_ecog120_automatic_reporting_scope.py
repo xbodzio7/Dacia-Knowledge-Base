@@ -76,11 +76,10 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(sections["source_missing"], 0)
         technical = self.coverage["records"]["technical"]
         self.assertEqual(technical["present"] + technical["missing"], technical["expected"])
-        # Source coverage counts the now-published master records. The four
-        # elasticity observations are present, so no technical records remain
-        # missing in this reporting scope.
-        self.assertEqual(technical["present"], 114)
-        self.assertEqual(technical["missing"], 0)
+        # This report is deliberately bounded to the current cennik source;
+        # the four brochure-backed elasticity facts do not rewrite cennik coverage.
+        self.assertEqual(technical["present"], 110)
+        self.assertEqual(technical["missing"], 4)
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 119)
         self.assertEqual(self.coverage["records"]["equipment"]["missing"], 0)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 2)
@@ -90,7 +89,12 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
                 (gap["configuration_code"], gap["attribute_code"], gap["fuel_type_code"])
                 for gap in self.coverage["gaps"]
             },
-            set(),
+            {
+                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "lpg"),
+                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "petrol"),
+                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "lpg"),
+                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "petrol"),
+            },
         )
         self.assertTrue(
             all(gap["area"] == "technical" and gap["state"] == "record_missing"
