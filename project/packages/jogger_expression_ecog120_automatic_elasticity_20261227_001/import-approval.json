@@ -5,5 +5,5 @@
   "manifest_sha256": "22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1",
   "approval": "APPLY:jogger_expression_ecog120_automatic_elasticity_20261227_001:22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1",
   "approved": true,
-  "approval_basis": "Exact package-and-manifest-hash approval explicitly supplied by the repository owner in ChatGPT on 2026-12-27/28; retained as an auditable receipt for autonomous execution. Automatic retry after correction of the AE merge-commit approval lookup; the exact previously approved package and manifest hash remain unchanged."
+  "approval_basis": "Exact package-and-manifest-hash approval explicitly supplied by the repository owner in ChatGPT on 2026-12-27/28; retained as an auditable receipt for autonomous execution. Automatic retry after correction of the AE merge-commit approval lookup; the exact previously approved package and manifest hash remain unchanged.; The owner-merged approval lookup pagination was corrected in PR #1316; retrigger the exact same approved package/hash against current main."
 }
