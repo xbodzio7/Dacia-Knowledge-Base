@@ -51,7 +51,9 @@ jobs:
         with:
           script: |
             const { owner, repo } = context.repo;
-            const { data: prs } = await github.rest.pulls.list({
+            // Search every closed PR page: the exact merge may be older than
+            // the first 100 recently closed PRs.
+            const prs = await github.paginate(github.rest.pulls.list, {
               owner, repo, state: "closed", per_page: 100
             });
             const eligible = prs.filter(pr => pr.merged_at &&
