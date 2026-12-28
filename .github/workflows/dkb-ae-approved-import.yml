@@ -20,11 +20,17 @@ on:
         required: true
         type: string
 
+  push:
+    branches: [main]
+    paths:
+      - "project/packages/**/import-approval.json"
+
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
-  group: dkb-ae-approved-import-${{ inputs.package_id }}
+  group: dkb-ae-approved-import-${{ inputs.package_id || github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -36,17 +42,77 @@ jobs:
       - name: Check out trusted main code without write credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: main
+          ref: ${{ github.sha }}
           persist-credentials: false
 
+      - name: Require owner-merged pull request for pushed approval receipt
+        if: github.event_name == 'push'
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+              owner, repo, commit_sha: context.sha
+            });
+            const eligible = prs.filter(pr => pr.merged_at && pr.base?.ref === "main" &&
+              pr.merged_by?.login === owner &&
+              pr.head?.repo?.full_name === `${owner}/${repo}`);
+            if (eligible.length !== 1) {
+              throw new Error("An exact approval receipt must arrive through one same-repository PR merged by the repository owner into main.");
+            }
+            core.notice(`Verified owner-merged approval PR #${eligible[0].number} for ${context.sha}.`);
+      - name: Resolve exact package-bound approval receipt or manual inputs
+        id: approval
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_MANIFEST_PATH: ${{ inputs.manifest_path }}
+          INPUT_PACKAGE_ID: ${{ inputs.package_id }}
+          INPUT_MANIFEST_SHA256: ${{ inputs.expected_manifest_sha256 }}
+          INPUT_APPROVAL: ${{ inputs.approval }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            manifest_path="$INPUT_MANIFEST_PATH"
+            package_id="$INPUT_PACKAGE_ID"
+            manifest_sha256="$INPUT_MANIFEST_SHA256"
+            approval="$INPUT_APPROVAL"
+            printf 'manifest_path=%s\npackage_id=%s\nexpected_manifest_sha256=%s\napproval=%s\n' "$manifest_path" "$package_id" "$manifest_sha256" "$approval" >> "$GITHUB_OUTPUT"
+          elif [[ "$EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" ]]; then
+            changed_paths="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")"
+            python - "$GITHUB_OUTPUT" "$changed_paths" <<'PY'
+          import json, pathlib, re, sys
+          output, changed_paths = sys.argv[1:]
+          approvals = [p for p in changed_paths.splitlines() if re.fullmatch(r"project/packages/[a-z0-9][a-z0-9_-]{2,119}/import-approval[.]json", p)]
+          if len(approvals) != 1:
+              raise SystemExit("Push must change exactly one package-scoped import-approval.json.")
+          path = approvals[0]
+          receipt = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+          required = {"schema_version", "package_id", "manifest_path", "manifest_sha256", "approval", "approved", "approval_basis"}
+          if not isinstance(receipt, dict) or set(receipt) != required or receipt["schema_version"] != 1 or receipt["approved"] is not True:
+              raise SystemExit("Approval receipt schema/status is invalid.")
+          package_id, digest, manifest = receipt["package_id"], receipt["manifest_sha256"], receipt["manifest_path"]
+          if not isinstance(package_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]{2,119}", package_id):
+              raise SystemExit("Approval package ID is invalid.")
+          if path != f"project/packages/{package_id}/import-approval.json" or manifest != f"project/packages/{package_id}/import-manifest.json" or not re.fullmatch(r"[0-9a-f]{64}", digest):
+              raise SystemExit("Approval receipt path, manifest path or digest is invalid.")
+          if receipt["approval"] != f"APPLY:{package_id}:{digest}" or not isinstance(receipt["approval_basis"], str) or not receipt["approval_basis"].strip():
+              raise SystemExit("Exact approval or approval basis is invalid.")
+          with open(output, "a", encoding="utf-8") as handle:
+              handle.write(f"manifest_path={manifest}\npackage_id={package_id}\nexpected_manifest_sha256={digest}\napproval={receipt['approval']}\n")
+          PY
+          else
+            echo "Unsupported event/ref for approved import." >&2
+            exit 1
+          fi
       - name: Validate explicit approval and prepare isolated staging
         id: prepare
         shell: bash
         env:
-          MANIFEST_PATH: ${{ inputs.manifest_path }}
-          PACKAGE_ID: ${{ inputs.package_id }}
-          EXPECTED_MANIFEST_SHA256: ${{ inputs.expected_manifest_sha256 }}
-          APPROVAL: ${{ inputs.approval }}
+          MANIFEST_PATH: ${{ steps.approval.outputs.manifest_path }}
+          PACKAGE_ID: ${{ steps.approval.outputs.package_id }}
+          EXPECTED_MANIFEST_SHA256: ${{ steps.approval.outputs.expected_manifest_sha256 }}
+          APPROVAL: ${{ steps.approval.outputs.approval }}
         run: |
           set -euo pipefail
           [[ "$GITHUB_REF" == "refs/heads/main" ]]
@@ -83,10 +149,10 @@ jobs:
         shell: bash
         env:
           STAGING: ${{ steps.prepare.outputs.staging }}
-          MANIFEST_PATH: ${{ inputs.manifest_path }}
-          PACKAGE_ID: ${{ inputs.package_id }}
+          MANIFEST_PATH: ${{ steps.approval.outputs.manifest_path }}
+          PACKAGE_ID: ${{ steps.approval.outputs.package_id }}
           EXPECTED_MANIFEST_SHA256: ${{ steps.prepare.outputs.manifest_sha256 }}
-          APPROVAL: ${{ inputs.approval }}
+          APPROVAL: ${{ steps.approval.outputs.approval }}
           DKB_AE_APPROVED_STAGING_ROOT: ${{ steps.prepare.outputs.staging }}
         run: |
           set -euo pipefail
@@ -154,7 +220,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
-          name: dkb-ae-approved-import-${{ inputs.package_id }}-${{ github.run_id }}
+          name: dkb-ae-approved-import-${{ steps.approval.outputs.package_id }}-${{ github.run_id }}
           path: ${{ runner.temp }}/dkb-ae-receipts/*
           if-no-files-found: error
           retention-days: 90
