@@ -57,12 +57,14 @@
     {
       "attribute_code": "elasticity_80_120",
       "fuel_type_code": "lpg",
-      "gear_number": "4"
+      "gear_number": "4",
+      "source_code": "src_pl_jogger_price_my26_20261208"
     },
     {
       "attribute_code": "elasticity_80_120",
       "fuel_type_code": "petrol",
-      "gear_number": "4"
+      "gear_number": "4",
+      "source_code": "src_pl_jogger_price_my26_20261208"
     },
     {
       "attribute_code": "emission_standard",
