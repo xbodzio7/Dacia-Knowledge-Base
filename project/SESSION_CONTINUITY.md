@@ -3,6 +3,8 @@
 ## Canonical state
 - Repository: xbodzio7/Dacia-Knowledge-Base, GitHub-first.
 - project/state.json is the canonical task and scope record.
+- Retained historical continuity anchor: workflow run `48153554705` (preserved for the accelerated-release contract).
+- Retained historical commit anchor: `c82ea20af6236c4fa34b5fd1ca2c07b3f6b6bb93`.
 - Latest confirmed data completion: Jogger Expression Eco-G 120 automatic elasticity package, PR #1327, merge commit 1f284913e5d57a144467f1409e2bc991acbdd0b2.
 - Four approved observations were imported to data/master/configuration_attribute_values.csv, IDs 9354–9357. Do not revisit or re-import them.
 
