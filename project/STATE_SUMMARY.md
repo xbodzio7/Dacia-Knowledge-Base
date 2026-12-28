@@ -8,7 +8,7 @@
 - Default branch: `main`
 - Source of truth: repository
 - Main SHA tracking: dynamic
-- State updated: 2026-12-27
+- State updated: 2026-12-28
 
 ## Phase
 
@@ -25,8 +25,8 @@
 
 - Tests: 2221
 - Master CSV files: 49
-- Master rows: 24918
-- Configuration values: 9318
+- Master rows: 24922
+- Configuration values: 9322
 - Configuration import specifications: 278
 - Configuration value ranges: 490
 - Configuration range import specifications: 28

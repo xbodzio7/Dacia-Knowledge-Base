@@ -53460,8 +53460,8 @@
     {
       "path": "data/master/configuration_attribute_values.csv",
       "present": true,
-      "sha256": "7315fe6616ae0848861ed535a811f792d7130d6d6127a4576f8fb54463041624",
-      "git_blob_sha": "fd2fe90cb2c489872d4ac3ace4ef3bcee057fafa"
+      "sha256": "bbb5b86fdd2d19bfa89e298a222631e82457280208cc3408683b722409d35f22",
+      "git_blob_sha": "3289e14da934dd2c7f0fe8c4e530ef35a0b2b01a"
     },
     {
       "path": "data/master/configuration_attribute_availability.csv",
@@ -54052,8 +54052,8 @@
       },
       {
         "path": "data/master/configuration_attribute_values.csv",
-        "sha256": "7315fe6616ae0848861ed535a811f792d7130d6d6127a4576f8fb54463041624",
-        "git_blob_sha": "fd2fe90cb2c489872d4ac3ace4ef3bcee057fafa"
+        "sha256": "bbb5b86fdd2d19bfa89e298a222631e82457280208cc3408683b722409d35f22",
+        "git_blob_sha": "3289e14da934dd2c7f0fe8c4e530ef35a0b2b01a"
       },
       {
         "path": "data/master/configuration_prices.csv",
