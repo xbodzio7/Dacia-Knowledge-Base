@@ -85,19 +85,7 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.coverage["records"]["equipment"]["missing"], 0)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 2)
         self.assertEqual(self.coverage["records"]["prices"]["missing"], 0)
-        self.assertEqual(
-            {
-                (gap["configuration_code"], gap["attribute_code"], gap["fuel_type_code"])
-                for gap in self.coverage["gaps"]
-            },
-            {
-                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "lpg"),
-                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "petrol"),
-                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "lpg"),
-                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "petrol"),
-            },
-        )
-        self.assertTrue(all(gap["area"] == "technical" and gap["state"] == "record_missing" for gap in self.coverage["gaps"]))
+        self.assertEqual(self.coverage["gaps"], [])
 
     def test_current_catalogue_rows_and_equipment_states_are_exact(self) -> None:
         with (REPOSITORY / "data/master/configurations.csv").open(encoding="utf-8", newline="") as stream:
