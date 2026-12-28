@@ -25,8 +25,8 @@ Do not reopen these groups during project closure.
 
 ## Execution order
 
-1. **Bulk-complete source-confirmed missing facts** across active configurations. Use retained official Polish price lists and existing source evidence first. Reuse reviewed page artifacts, import specifications and prior analyses; never repeat completed PDF extraction, OCR or rendering. Prioritize purchase-relevant facts and import in small, complete, evidence-backed packages.
-2. **Keep the buyer-facing comparator working and accurate.** Preserve useful filtering and configuration comparison, current prices/equipment, a visible snapshot date and explicit unresolved gaps. Do not add unrelated product features.
+1. **Bulk-complete source-confirmed missing facts** across active configurations. Use retained official Polish price lists and existing source evidence first. Reuse reviewed page artifacts, import specifications and prior analyses; never repeat completed PDF extraction, OCR or rendering. The retained six-family current-cennik evidence currently has no safe non-Jogger import candidate: 2,278 exact-fact ledger entries and all 75 retained catalogue-price facts already match master; remaining named items are semantic ambiguities or source conflicts. Resume data import only when new exact evidence identifies a genuinely missing fact.
+2. **Keep the buyer-facing comparator working and accurate.** The current committed page contains 82 active configurations across seven model labels. Make its source-date/snapshot context clear, retain useful filtering and comparison, and show explicit unresolved gaps. Do not add unrelated product features.
 3. **Publish the comparator for browser use.** Verify that the intended public Pages address actually serves the current product; do not describe an unpublished page as published.
 4. **Create a stable release.** Run only the required validation on the exact release commit and preserve existing repository protections.
 
