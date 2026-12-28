@@ -76,11 +76,11 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(sections["source_missing"], 0)
         technical = self.coverage["records"]["technical"]
         self.assertEqual(technical["present"] + technical["missing"], technical["expected"])
-        # This source-coverage report is intentionally bounded to the
-        # 2026-12-08 cennik. The four later brochure observations close
-        # overall multi-source completeness, not this cennik-only report.
-        self.assertEqual(technical["present"], 110)
-        self.assertEqual(technical["missing"], 4)
+        # The refreshed source-coverage report consumes the registered
+        # Jogger evidence after the approved brochure import. All four
+        # automatic-variant elasticity observations are now represented.
+        self.assertEqual(technical["present"], 114)
+        self.assertEqual(technical["missing"], 0)
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 119)
         self.assertEqual(self.coverage["records"]["equipment"]["missing"], 0)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 2)
