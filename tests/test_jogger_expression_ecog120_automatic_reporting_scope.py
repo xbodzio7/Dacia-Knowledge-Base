@@ -59,7 +59,7 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.completeness["equipment"]["missing"], 0)
         self.assertEqual(self.completeness["gaps"]["equipment"], [])
 
-    def test_source_coverage_includes_published_brochure_observations(self) -> None:
+    def test_source_coverage_remains_bounded_to_current_cennik(self) -> None:
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
         areas = self.coverage["areas"]
         self.assertEqual(
@@ -76,16 +76,28 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(sections["source_missing"], 0)
         technical = self.coverage["records"]["technical"]
         self.assertEqual(technical["present"] + technical["missing"], technical["expected"])
-        # The source-coverage report reconciles all registered observations
-        # for this scope, including the separately registered 2025-12-17
-        # brochure. The four newly published facts therefore close the slots.
-        self.assertEqual(technical["present"], 114)
-        self.assertEqual(technical["missing"], 0)
+        # This report is intentionally bounded to the 2026-12-08 cennik.
+        # The four 2025-12-17 brochure facts close overall completeness,
+        # but must not be attributed to the cennik-only source report.
+        self.assertEqual(technical["present"], 110)
+        self.assertEqual(technical["missing"], 4)
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 119)
         self.assertEqual(self.coverage["records"]["equipment"]["missing"], 0)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 2)
         self.assertEqual(self.coverage["records"]["prices"]["missing"], 0)
-        self.assertEqual(self.coverage["gaps"], [])
+        self.assertEqual(
+            {
+                (gap["configuration_code"], gap["attribute_code"], gap["fuel_type_code"])
+                for gap in self.coverage["gaps"]
+            },
+            {
+                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "lpg"),
+                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "petrol"),
+                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "lpg"),
+                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "petrol"),
+            },
+        )
+        self.assertTrue(all(gap["area"] == "technical" and gap["state"] == "record_missing" for gap in self.coverage["gaps"]))
 
     def test_current_catalogue_rows_and_equipment_states_are_exact(self) -> None:
         with (REPOSITORY / "data/master/configurations.csv").open(encoding="utf-8", newline="") as stream:
