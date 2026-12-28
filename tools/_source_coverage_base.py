@@ -694,18 +694,20 @@ def collect_report(
         # Several dated definitions (or source editions) can describe the
         # same semantic slot. Count that slot once for this configuration,
         # after applying both the as-of and source-registration boundaries.
-        applicable_technical_slots: set[tuple[str, str]] = set()
+        applicable_technical_slots: dict[tuple[str, str], str] = {}
         for attribute_code, fuel_type_code, slot_source, effective_from in technical_slots:
             if effective_from and iso_date(effective_from, "technical slot effective_from") > as_of:
                 continue
             if slot_source and slot_source != source_code:
                 continue
-            applicable_technical_slots.add((attribute_code, fuel_type_code))
+            slot_key = (attribute_code, fuel_type_code)
+            if slot_source or slot_key not in applicable_technical_slots:
+                applicable_technical_slots[slot_key] = slot_source
 
-        technical_categories: dict[str, list[tuple[str, str]]] = defaultdict(list)
-        for attribute_code, fuel_type_code in sorted(applicable_technical_slots):
+        technical_categories: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
+        for (attribute_code, fuel_type_code), slot_source in sorted(applicable_technical_slots.items()):
             technical_categories[attribute_rows[attribute_code]["category"]].append(
-                (attribute_code, fuel_type_code)
+                (attribute_code, fuel_type_code, slot_source)
             )
 
         technical_expected = 0
@@ -714,7 +716,7 @@ def collect_report(
         for category in sorted(technical_categories):
             expected = 0
             present = 0
-            for attribute_code, fuel_type_code in technical_categories[category]:
+            for attribute_code, fuel_type_code, slot_source in technical_categories[category]:
                 key = (
                     configuration_code,
                     attribute_code,
