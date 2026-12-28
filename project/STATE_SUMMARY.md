@@ -42,9 +42,9 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 ## Next package
 
-**Next Non-Jogger Source-Confirmed Missing Data Package** — `planned`
+**Buyer Comparator Freshness and Browser Publication** — `planned`
 
-Select and complete the next eligible source-confirmed missing-data package outside the previously deferred Jogger work, reusing retained official evidence and avoiding new reports or repeated extraction.
+Make the existing 82-configuration buyer comparator accurately communicate its data snapshot and current source dates, then publish and verify it in a browser without requiring Python.
 
 ## Autonomy
 
