@@ -51,11 +51,11 @@
     }
   },
   "next_package": {
-    "package_id": "non_jogger_source_backed_missing_data_completion_20261229_001",
-    "kind": "source_backed_data_completion",
-    "name": "Next Non-Jogger Source-Confirmed Missing Data Package",
+    "package_id": "buyer_comparator_snapshot_and_publication_20261229_001",
+    "kind": "buyer_facing_product_delivery",
+    "name": "Buyer Comparator Freshness and Browser Publication",
     "status": "planned",
-    "goal": "Select and complete the next eligible source-confirmed missing-data package outside the previously deferred Jogger work, reusing retained official evidence and avoiding new reports or repeated extraction."
+    "goal": "Make the existing 82-configuration buyer comparator accurately communicate its data snapshot and current source dates, then publish and verify it in a browser without requiring Python."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -572,15 +572,15 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; validate and merge PR #1303, then verify the post-merge canonical six-family report-refresh workflow and generated report registry.",
     "rationale": "The run-51999034361 receipt consumer and canonical report generation are implemented. The canonical baseline-repair automation synchronized the state summary after the state checkpoint update. GitHub marks workflow runs on the latest bot-generated commit action_required; the branch must receive a user-authored checkpoint commit and then complete all six exact-head checks before merge."
   },
-  "next_package_selection": "The prior Jogger package selection is superseded: its four observations were already imported and merged in PR #1327, and the owner has excluded further Jogger work. The accepted scope change on 2026-12-29 invalidates that selection. Select the next non-Jogger source-backed package only after matching retained official evidence to exact active configuration natural keys and confirming the target facts are absent from master; do not create an import package or master write until the exact facts and manifest are verified.",
-  "rationale": "The previously selected Jogger task is complete and merged, and the owner has explicitly excluded further Jogger work. The next eligible task must be selected from non-Jogger retained official source evidence, with exact active-configuration matching and absence from current master verified before any import is prepared.",
+  "next_package_selection": "The retained six-family current-cennik reconciliation found 2,278 exact-fact ledger entries already_correct and all 75 retained catalogue-price facts already_correct. The named remaining cennik findings are semantic ambiguities or source conflicts, not safe import candidates; no non-Jogger source-backed row package is currently authorized by the retained evidence. Therefore advance to the next owner-approved product priority: correct the buyer comparator's freshness/snapshot presentation and complete browser publication. Existing buyer page docs/index.html contains 82 active configurations across seven model labels; the recorded repository state says GitHub Pages is disabled and the intended public URL is unverified.",
+  "rationale": "Data-first review is complete for the retained exact-fact and catalogue-price evidence, with zero missing/changed price facts and no safe exact import among the remaining named cennik deferrals. Do not invent values or reopen Jogger. The next actionable closure item is the existing buyer comparator, whose snapshot/freshness presentation and public deployment are not yet verified.",
   "package_replanning": {
     "from_package_id": "jogger_brochure_20251217_source_wide_residual_inventory_20261218_001",
     "to_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Continue bulk completion of source-confirmed missing data using retained evidence. The Jogger Expression Eco-G 120 automatic elasticity package has been applied and merged; do not repeat it. Do not resume groups D, R or C.",
+  "next_action": "Improve the existing buyer-facing comparator's source-date/snapshot clarity, then enable and verify its browser publication. Do not create additional reports, infrastructure or cleanup outside the minimum required for publication.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
