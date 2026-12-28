@@ -32,5 +32,10 @@ Do not reopen D, R or C. Do not substitute planning, reports or infrastructure w
 - Preserve main branch protection and all six required checks.
 - GitHub-first; no local repo sync, terminal/Git Bash, Work, Codex or TinyFish.
 
+## Latest data disposition
+- The retained six-family current-cennik reconciliation found 2,278 exact-fact ledger entries already correct and all 75 retained catalogue-price facts already correct.
+- Remaining named cennik items are semantic ambiguities or source conflicts, not safe exact import candidates. Do not invent values or reopen Jogger.
+- The current buyer page contains 82 active configurations across seven model labels; the canonical handoff records Pages as disabled and the intended public URL as unverified.
+
 ## Next action
-Resume the next eligible source-backed missing-data package from current retained evidence. Exclude the already merged Jogger elasticity package and do not resume groups D, R or C.
+Continue with buyer comparator freshness/snapshot clarity and browser publication. Do not resume groups D, R or C.
