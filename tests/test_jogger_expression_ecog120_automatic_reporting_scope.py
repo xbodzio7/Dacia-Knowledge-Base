@@ -76,16 +76,32 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(sections["source_missing"], 0)
         technical = self.coverage["records"]["technical"]
         self.assertEqual(technical["present"] + technical["missing"], technical["expected"])
-        # The refreshed source-coverage report consumes the registered
-        # Jogger evidence after the approved brochure import. All four
-        # automatic-variant elasticity observations are now represented.
-        self.assertEqual(technical["present"], 114)
-        self.assertEqual(technical["missing"], 0)
+        # This report is intentionally bounded to the current Polish cennik.
+        # The four new elasticity facts come from the brochure, not the cennik,
+        # so they close the technical completeness gaps without changing this
+        # cennik-only source-coverage result.
+        self.assertEqual(technical["present"], 110)
+        self.assertEqual(technical["missing"], 4)
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 119)
         self.assertEqual(self.coverage["records"]["equipment"]["missing"], 0)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 2)
         self.assertEqual(self.coverage["records"]["prices"]["missing"], 0)
-        self.assertEqual(self.coverage["gaps"], [])
+        self.assertEqual(
+            {
+                (gap["configuration_code"], gap["attribute_code"], gap["fuel_type_code"])
+                for gap in self.coverage["gaps"]
+            },
+            {
+                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "lpg"),
+                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "petrol"),
+                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "lpg"),
+                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "petrol"),
+            },
+        )
+        self.assertTrue(
+            all(gap["area"] == "technical" and gap["state"] == "record_missing"
+                for gap in self.coverage["gaps"])
+        )
 
     def test_current_catalogue_rows_and_equipment_states_are_exact(self) -> None:
         with (REPOSITORY / "data/master/configurations.csv").open(encoding="utf-8", newline="") as stream:
