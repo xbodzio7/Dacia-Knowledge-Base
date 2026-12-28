@@ -76,9 +76,11 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(sections["source_missing"], 0)
         technical = self.coverage["records"]["technical"]
         self.assertEqual(technical["present"] + technical["missing"], technical["expected"])
-        # This report is deliberately bounded to the current cennik source;
-        # the four brochure-backed elasticity facts do not rewrite cennik coverage.
-        self.assertEqual(technical["present"], 110)
+        # This report is deliberately bounded to the current cennik source.
+        # Four slots explicitly owned by other brochure sources are outside this
+        # denominator; the four cennik-owned elasticity slots remain unresolved.
+        self.assertEqual(technical["expected"], 110)
+        self.assertEqual(technical["present"], 106)
         self.assertEqual(technical["missing"], 4)
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 119)
         self.assertEqual(self.coverage["records"]["equipment"]["missing"], 0)
