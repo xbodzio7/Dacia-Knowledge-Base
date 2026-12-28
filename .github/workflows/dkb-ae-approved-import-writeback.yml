@@ -76,7 +76,7 @@ jobs:
               throw new Error("GitHub artifact API did not provide a valid SHA-256 digest; refusing publication.");
             }
             if (run.status !== "completed" || run.conclusion !== "success" ||
-                run.event !== "workflow_dispatch" || run.head_branch !== "main" ||
+                !["workflow_dispatch", "push"].includes(run.event) || run.head_branch !== "main" ||
                 run.head_sha !== mainSha || !run.path.endsWith("dkb-ae-approved-import.yml") ||
                 artifact.name !== expectedName || artifact.expired ||
                 artifact.workflow_run.id !== Number(runId) ||
