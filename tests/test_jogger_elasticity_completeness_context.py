@@ -55,19 +55,36 @@ class JoggerElasticityCompletenessContextTest(unittest.TestCase):
             encoding="utf-8-sig", newline=""
         ) as handle:
             all_rows = list(csv.DictReader(handle))
-        unsupported_later_variants = [
+        later_variant_observations = [
             row for row in all_rows
             if row["source_code"] == source_code
             and row["attribute_code"] == "elasticity_80_120"
             and row["configuration_code"] in later_configurations
         ]
-        self.assertEqual(unsupported_later_variants, [])
+        self.assertEqual(
+            {
+                (row["configuration_code"], row["fuel_type_code"], row["value"])
+                for row in later_variant_observations
+            },
+            {
+                ("jogger_expression_5seat_ecog120_automatic", "lpg", "8.3"),
+                ("jogger_expression_5seat_ecog120_automatic", "petrol", "9.2"),
+                ("jogger_expression_7seat_ecog120_automatic", "lpg", "8.7"),
+                ("jogger_expression_7seat_ecog120_automatic", "petrol", "9.5"),
+            },
+        )
+        self.assertTrue(all(row["observation_date"] == source_date for row in later_variant_observations))
         observations = [
             row for row in all_rows
             if row["source_code"] == source_code
             and row["attribute_code"] == "elasticity_80_120"
         ]
-        self.assertEqual(len(observations), 32)
+        self.assertEqual(len(observations), 36)
+        historical_observations = [
+            row for row in observations
+            if row["configuration_code"] not in later_configurations
+        ]
+        self.assertEqual(len(historical_observations), 32)
 
         with (ROOT / "data/master/configurations.csv").open(
             encoding="utf-8-sig", newline=""
@@ -87,7 +104,7 @@ class JoggerElasticityCompletenessContextTest(unittest.TestCase):
             if code in configurations
             and is_available_on_source_date(configurations[code], source_date)
         }
-        observed_configurations = {row["configuration_code"] for row in observations}
+        observed_configurations = {row["configuration_code"] for row in historical_observations}
         self.assertEqual(len(observed_configurations), 22)
         self.assertTrue(observed_configurations <= historically_available)
         self.assertTrue(
