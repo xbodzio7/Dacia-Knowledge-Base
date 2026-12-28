@@ -8,7 +8,7 @@
 - Default branch: `main`
 - Source of truth: repository
 - Main SHA tracking: dynamic
-- State updated: 2026-12-27
+- State updated: 2026-12-29
 
 ## Phase
 
@@ -42,9 +42,9 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 ## Next package
 
-**Jogger Expression Eco-G 120 Automatic 80–120 km/h Elasticity Completion** — `active`
+**Next Non-Jogger Source-Confirmed Missing Data Package** — `planned`
 
-Stage exactly four missing source-backed elasticity_80_120 observations for the two active Expression Eco-G 120 automatic configurations. Reuse the retained 2025-12-17 brochure page-19 evidence: it explicitly labels Eco-G 120 auto, LPG/Benzyna subcolumns, five-/seven-seat rows and fourth gear. Do not import any TCe, manual Eco-G or Hybrid values.
+Select and complete the next eligible source-confirmed missing-data package outside the previously deferred Jogger work, reusing retained official evidence and avoiding new reports or repeated extraction.
 
 ## Autonomy
 
