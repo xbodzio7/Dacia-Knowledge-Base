@@ -458,11 +458,50 @@ def collect_report(
         current_scalar_values, current_range_values, SourceCoverageError
     )
     current_value_groups: dict[
-        tuple[str, str, str], dict[str, dict[str, Any]]
+        tuple[str, str, str, str], dict[str, dict[str, Any]]
     ] = {}
-    for current_key, current_row in current_values.items():
-        base_key = (current_key[0], current_key[1], current_key[2])
-        signature = observation_signature(current_key[3], current_key[4])
+    # Source coverage must be evaluated against observations supplied by the
+    # source currently being reported, not a later observation from another
+    # registered source (for example, a brochure filling a cennik gap).
+    source_scalar_values = latest_records(
+        scoped_values,
+        (
+            "source_code",
+            "configuration_code",
+            "attribute_code",
+            "fuel_type_code",
+            "gear_number",
+            "_cargo_context_signature",
+        ),
+        "observation_date",
+        as_of,
+        "source-specific configuration values",
+    )
+    source_range_values = latest_records(
+        scoped_ranges,
+        (
+            "source_code",
+            "configuration_code",
+            "attribute_code",
+            "fuel_type_code",
+            "gear_number",
+            "_cargo_context_signature",
+        ),
+        "observation_date",
+        as_of,
+        "source-specific configuration value ranges",
+    )
+    source_current_values = combine_latest_observations(
+        source_scalar_values, source_range_values, SourceCoverageError
+    )
+    for current_key, current_row in source_current_values.items():
+        base_key = (
+            current_key[0],
+            current_key[1],
+            current_key[2],
+            current_key[3],
+        )
+        signature = observation_signature(current_key[4], current_key[5])
         current_value_groups.setdefault(base_key, {})[signature] = current_row
     current_availability = latest_records(
         scoped_availability,
@@ -684,7 +723,8 @@ def collect_report(
                 if not registered:
                     record_summary["technical"]["source_missing"] += 1
                     continue
-                if key in current_value_groups:
+                source_key = (source_code, *key)
+                if source_key in current_value_groups:
                     present += 1
                     technical_present += 1
                     record_summary["technical"]["present"] += 1
