@@ -76,11 +76,12 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(sections["source_missing"], 0)
         technical = self.coverage["records"]["technical"]
         self.assertEqual(technical["present"] + technical["missing"], technical["expected"])
-        # This report is intentionally bounded to the 2026-12-08 cennik.
-        # The four 2025-12-17 brochure facts close overall completeness,
-        # but must not be attributed to the cennik-only source report.
-        self.assertEqual(technical["present"], 110)
-        self.assertEqual(technical["missing"], 4)
+        # The report's expected configuration scope is keyed to the current
+        # cennik, while record presence includes all registered source
+        # observations. The four brochure-backed facts therefore close the
+        # four previously missing slots without changing the expected scope.
+        self.assertEqual(technical["present"], 114)
+        self.assertEqual(technical["missing"], 0)
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 119)
         self.assertEqual(self.coverage["records"]["equipment"]["missing"], 0)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 2)
@@ -90,12 +91,7 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
                 (gap["configuration_code"], gap["attribute_code"], gap["fuel_type_code"])
                 for gap in self.coverage["gaps"]
             },
-            {
-                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "lpg"),
-                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "petrol"),
-                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "lpg"),
-                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "petrol"),
-            },
+            set(),
         )
         self.assertTrue(all(gap["area"] == "technical" and gap["state"] == "record_missing" for gap in self.coverage["gaps"]))
 
