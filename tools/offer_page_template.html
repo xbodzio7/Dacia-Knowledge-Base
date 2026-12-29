@@ -45,6 +45,10 @@ th,td{border-bottom:1px solid var(--line);padding:.4rem .6rem;text-align:left;ve
 .extra{font-size:.875rem;margin:.25rem 0}
 td{white-space:pre-line}
 #bar{position:sticky;bottom:0;background:var(--accent);color:var(--bg);padding:.6rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:space-between}
+.interface-switch{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0;padding:.5rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.interface-switch button{min-height:42px;padding:.55rem 1.1rem;border-radius:6px}
+.interface-switch button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:700}
+#chatgpt-interface{display:block;width:100%;height:calc(100vh - 8rem);min-height:780px;border:1px solid var(--line);border-radius:8px;background:#111513}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -52,6 +56,11 @@ td{white-space:pre-line}
 <main>
 <h1>Dacia w Polsce: wersje i ceny</h1>
 <p>Nieoficjalne zestawienie na podstawie dokumentów producenta. Ceny katalogowe brutto, bez opcji; każda ma datę, z której pochodzi. Przed zakupem potwierdź cenę i dane w salonie.</p>
+<nav class="interface-switch" aria-label="Wariant interfejsu">
+<button id="show-claude" type="button" aria-pressed="true">Claude</button>
+<button id="show-chatgpt" type="button" aria-pressed="false">ChatGPT</button>
+</nav>
+<div id="claude-interface">
 __FRESHNESS__
 <div class="filters">
 <label>Model<select id="model"></select></label>
@@ -75,9 +84,27 @@ __FRESHNESS__
 <div id="list"></div>
 <p>Bagażnik: „l VDA” to pomiar według normy VDA/ISO 3832; innych liczb nie porównuj z nim bezpośrednio. Filtr używa VDA, a gdy go brak, dostępnej wartości. Masy mogą być opisane różnymi metodami.</p>
 <div id="bar" hidden><span id="barText" aria-live="polite"></span><button type="button" id="go">Pokaż porównanie</button></div>
+</div>
+<iframe id="chatgpt-interface" title="Interaktywna porównywarka ChatGPT" data-src="chatgpt.html" loading="lazy" hidden></iframe>
 </main>
 <script>
 const cars = __DATA__;
+const claudeButton = document.getElementById("show-claude");
+const chatgptButton = document.getElementById("show-chatgpt");
+const chatgptFrame = document.getElementById("chatgpt-interface");
+function showInterface(name) {
+  const useChatGPT = name === "chatgpt";
+  document.getElementById("claude-interface").hidden = useChatGPT;
+  chatgptFrame.hidden = !useChatGPT;
+  claudeButton.setAttribute("aria-pressed", String(!useChatGPT));
+  chatgptButton.setAttribute("aria-pressed", String(useChatGPT));
+  if (useChatGPT && !chatgptFrame.dataset.loaded) {
+    chatgptFrame.src = chatgptFrame.dataset.src;
+    chatgptFrame.dataset.loaded = "true";
+  }
+}
+claudeButton.addEventListener("click", () => showInterface("claude"));
+chatgptButton.addEventListener("click", () => showInterface("chatgpt"));
 const labels = {power:"Moc",consumption:"Zużycie paliwa",energy:"Zużycie energii",boot:"Bagażnik",boot_folded:"Bagażnik po złożeniu siedzeń",length:"Długość",mass:"Masa pojazdu",trailer:"Przyczepa hamowana",seats:"Liczba miejsc"};
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };

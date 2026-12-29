@@ -28,14 +28,15 @@ Groups D, R and C remain out of scope except for the minimum publication work:
 - R: additional reports and report polish.
 - C: repository cleanup and unrelated maintenance.
 
-## Existing comparator and publication checkpoint
-- Existing buyer page: `docs/index.html`.
-- Generator: `tools/offer_page.py`; template: `tools/offer_page_template.html`.
-- The page currently contains 82 configurations across seven model labels.
-- Generator currently carries individual price/option dates into the page, but does not state an overall source-data snapshot or explain the date coverage.
-- Intended URL: https://xbodzio7.github.io/Dacia-Knowledge-Base/
-- Pages was previously recorded as disabled; public deployment has not been verified.
-- No new data may be added to make the comparator appear more current. Dates and gaps must be derived only from existing repository records and presented honestly.
+## Existing comparator and dual-interface publication checkpoint
+- Current Claude buyer page: `docs/index.html`; generator: `tools/offer_page.py`; template: `tools/offer_page_template.html`.
+- PR #1331 merged as `044673c888abac24fa51b7e701c88da460c13e9b`: existing-data source-date ranges and explicit data-gap explanations were added; no records were added.
+- PR #1332 merged as `dd70a356a2ba6109a7a43fd65ca8968227183da6`; GitHub Pages deployment workflow is enabled.
+- Pages run `52419462657`, attempt 2, completed successfully. Intended URL: https://xbodzio7.github.io/Dacia-Knowledge-Base/. Public browser rendering still needs independent verification.
+- Historical ChatGPT UI recovered from the existing repository implementation present in release snapshot `data-products-v1.21.0` (commit `1603423a86f2e4168f1d2bca14a795bc4de63b9b`): `tools/reporting/configuration_shortlist_html.py`, `tools/reporting/configuration_shortlist_selection_html.py`, `tools/reporting/configuration_shortlist_equipment_groups.js` and `.css`, plus the existing shortlist/configurator scripts.
+- Its preserved features include the task-first entry (configure, compare, browse, sources), eight configurator steps, model/version/powertrain/fuel/price/seats/equipment filters, configuration cards, multi-configuration comparison, differences-only view, and source-bounded observations. The task-first entry was added in PR #622.
+- The Claude page currently represents 82 current-offer configurations across seven model labels. The historical ChatGPT shortlist is generated from active master configurations and may intentionally expose a broader scope; do not silently rewrite its historical filtering semantics to force identical counts. Both variants must use only the same current repository master data and must not add records.
+- Intended delivery: one published page with a visible Claude/ChatGPT switch. The Claude page remains the default; the ChatGPT variant is generated as `docs/chatgpt.html` by the Pages workflow from existing master data.
 
 ## Execution guardrails
 - GitHub-first; no local repository sync, terminal/Git Bash, Work, Codex or TinyFish.
@@ -45,4 +46,4 @@ Groups D, R and C remain out of scope except for the minimum publication work:
 - Merge only after all six required checks pass on the exact PR head.
 
 ## Next action
-Finish the existing comparator's snapshot/date and unresolved-gap presentation, then enable and verify browser publication. No new data or imports.
+Publish the recovered ChatGPT shortlist alongside the existing Claude comparator with a visible interface switch, verify both variants in a browser, then complete the stable release. No new data or imports.
