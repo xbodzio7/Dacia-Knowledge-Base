@@ -243,13 +243,17 @@ _WHEEL_FINISH_LABELS_PL = {
 }
 
 
-def normalize_comparison_attribute_rows(rows: list[Mapping[str, str]]) -> list[dict[str, str]]:
+def normalize_comparison_attribute_rows(
+    rows: list[Mapping[str, str]],
+) -> list[dict[str, str]]:
     """Normalize legacy wheel-material aliases for display without mutating master data."""
     normalized: list[dict[str, str]] = []
     for source_row in rows:
         row = dict(source_row)
         source_attribute_code = row.get("attribute_code", "")
-        canonical_code = _ATTRIBUTE_CODE_DISPLAY_ALIASES.get(source_attribute_code, source_attribute_code)
+        canonical_code = _ATTRIBUTE_CODE_DISPLAY_ALIASES.get(
+            source_attribute_code, source_attribute_code
+        )
         if canonical_code != source_attribute_code:
             row["_source_attribute_code"] = source_attribute_code
             row["attribute_code"] = canonical_code
@@ -289,7 +293,10 @@ def _technical_value_state(
     attribute_code = row.get("attribute_code", "")
     fuel_type_code = row.get("fuel_type_code", "")
     unit = _unit_label(attribute.get("unit", ""))
-    value = str(row.get("_display_value_override") or _scalar_display(row.get("value", ""), attribute, enum_labels))
+    value = str(
+        row.get("_display_value_override")
+        or _scalar_display(row.get("value", ""), attribute, enum_labels)
+    )
     display_value = f"{value} {unit}".strip()
     cargo_context = row.get("_cargo_context")
     context_payload = (
