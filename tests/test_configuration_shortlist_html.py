@@ -533,6 +533,21 @@ process.stdout.write(JSON.stringify({either, minimum}));
         )
 
 
+    def test_lpg_petrol_filter_keeps_existing_mild_hybrid_g_configurations(self) -> None:
+        catalog = collect_browser_catalog(REPOSITORY, ShortlistCriteria())
+        result = html_report.core  # keep the assertion against the shared browser filtering contract
+        del result
+        target = next(
+            item for item in catalog["configurations"]
+            if item["configuration_code"] == "striker_essential_mildhybridg140_4x2_manual"
+        )
+        self.assertEqual(target["fuel_type_code"], "lpg_petrol")
+        from reporting.configuration_shortlist_browser_contract import filter_catalog
+        filtered = filter_catalog(catalog, {"fuel_types": ["lpg_petrol"]})
+        self.assertIn(target["configuration_code"], {
+            item["configuration_code"] for item in filtered["results"]
+        })
+
     def test_jogger_injection_records_are_present_in_browser_comparison_catalog(self) -> None:
         catalog = collect_browser_catalog(REPOSITORY, ShortlistCriteria())
         configuration = next(
