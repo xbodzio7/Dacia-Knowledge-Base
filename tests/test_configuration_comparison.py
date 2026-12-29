@@ -484,7 +484,7 @@ class ConfigurationComparisonTests(unittest.TestCase):
             self.assertNotIn("approach_angle", by_code)
 
             # A compound source description states both material and finish.
-            values[-2][6] = "czarne aluminiowe"
+            next(row for row in values if row[1] == "b_wheel_finish")[6] = "czarne aluminiowe"
             self.write_csv(values_path, value_header, values)
             compound_report = comparison.collect_report(repository, completeness, evidence)
             compound_items = {
