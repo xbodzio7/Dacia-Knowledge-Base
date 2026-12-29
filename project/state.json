@@ -51,12 +51,12 @@
     }
   },
   "next_package": {
-    "package_id": "buyer_comparator_snapshot_and_publication_20261229_001",
+    "package_id": "buyer_comparator_interface_finalization_20261229_001",
     "kind": "buyer_facing_product_delivery",
-    "name": "Buyer Comparator Freshness and Browser Publication",
+    "name": "Buyer Comparator Interface Corrections and Final Publication",
     "status": "active",
-    "goal": "Finish the existing buyer-facing comparator, publish it for browser use, verify public operation, and create a stable release. Do not add or import any new data.",
-    "next_action": "Add a visible Claude/ChatGPT interface switch to the published buyer page, generate the recovered ChatGPT shortlist from the existing active master data during Pages deployment, then verify both variants in a browser and complete the stable release. No new master-data records, source-data additions, or imports."
+    "goal": "Apply the previously requested fuel-first compatible engine selection and official Striker thumbnail to the existing comparator, then complete publication and browser verification. Use only existing data; no new master records, sources for data assimilation, or imports.",
+    "next_action": "Finish regression coverage for fuel/model/version-dependent engine choices and Striker's official Dacia thumbnail with deterministic offline SVG fallback; pass all six required PR checks, deploy, verify both published interfaces, and close the project."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
