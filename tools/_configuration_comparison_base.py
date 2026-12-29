@@ -450,9 +450,21 @@ def recorded_technical_state(
     display_value = value
     attribute_code = str(attribute.get("attribute_code", ""))
     if attribute_code == "wheel_material":
-        display_value = {"steel": "stalowe", "alloy": "aluminiowe", "stalowe": "stalowe", "aluminiowe": "aluminiowe"}.get(value.casefold(), value)
+        display_value = {
+            "steel": "stalowe",
+            "alloy": "aluminiowe",
+            "stalowe": "stalowe",
+            "aluminiowe": "aluminiowe",
+        }.get(value.casefold(), value)
     elif attribute_code == "wheel_finish":
-        display_value = {"black": "czarne", "dark": "ciemne", "bi-tone": "dwukolorowe", "diamond-cut": "diamentowane", "machined": "toczone", "painted": "lakierowane"}.get(value.casefold(), value)
+        display_value = {
+            "black": "czarne",
+            "dark": "ciemne",
+            "bi-tone": "dwukolorowe",
+            "diamond-cut": "diamentowane",
+            "machined": "toczone",
+            "painted": "lakierowane",
+        }.get(value.casefold(), value)
     result: dict[str, Any] = {
         "state": "recorded",
         "value": value,
@@ -1072,7 +1084,9 @@ def collect_report(
                 )
                 technical_item: dict[str, Any] = {
                     "attribute_code": attribute_code,
-                    "attribute_name": COMPARISON_ATTRIBUTE_LABELS_PL.get(attribute_code, attribute["name"]),
+                    "attribute_name": COMPARISON_ATTRIBUTE_LABELS_PL.get(
+                        attribute_code, attribute["name"]
+                    ),
                     "category": attribute["category"],
                     "fuel_type_code": fuel,
                     "unit": attribute["unit"],
