@@ -722,7 +722,14 @@ def render_html(catalog: Mapping[str, Any]) -> str:
       </label>
     </div>
     <label>Liczba miejsc
-      <select id="seats"></select>
+      <select id="seats" multiple size="3" aria-describedby="seats-help"></select>
+      <small id="seats-help">Możesz zaznaczyć kilka wartości — zostaną uwzględnione alternatywnie.</small>
+    </label>
+    <label>Warunek liczby miejsc
+      <select id="seats-mode">
+        <option value="any">Jedna z zaznaczonych wartości</option>
+        <option value="minimum">Co najmniej najmniejsza zaznaczona wartość</option>
+      </select>
     </label>
     <label class="full equipment-field">Wyposażenie
       <select id="required-equipment" multiple size="8"></select>
