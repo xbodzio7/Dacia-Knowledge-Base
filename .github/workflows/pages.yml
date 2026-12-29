@@ -25,7 +25,9 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Generate comparator from existing repository data
-        run: python tools/offer_page.py
+        run: |
+          python tools/offer_page.py
+          python tools/dkb.py configuration-shortlist --html docs/chatgpt.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
