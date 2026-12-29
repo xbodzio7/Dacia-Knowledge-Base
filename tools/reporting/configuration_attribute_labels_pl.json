@@ -24,7 +24,7 @@
   "gross_train_weight": "Dopuszczalna masa całkowita zespołu pojazdów",
   "gross_vehicle_weight": "Dopuszczalna masa całkowita pojazdu",
   "ground_clearance": "Prześwit",
-  "hybrid_battery_capacity_source_stated": "Pojemność akumulatora układu hybrydowego",
+  "hybrid_battery_capacity_source_stated": "Pojemność akumulatora układu hybrydowego według źródła",
   "hybrid_battery_type": "Typ akumulatora układu hybrydowego",
   "hybrid_battery_voltage": "Napięcie akumulatora układu hybrydowego",
   "hybrid_system_power_total": "Łączna moc układu hybrydowego",
