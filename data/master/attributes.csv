@@ -1,7 +1,7 @@
 id,code,category,name,data_type,unit,description,status
 1,engine_power,Engine,Power,integer,kW,Maximum engine power,active
 2,engine_torque,Engine,Torque,integer,Nm,Maximum engine torque,active
-3,fuel_type,Engine,Fuel type,enum,,Primary fuel type,active
+3,fuel_type,Engine,Rodzaj paliwa,enum,,Primary fuel type,active
 4,vehicle_length,Dimensions,Length,integer,mm,Overall vehicle length,active
 5,vehicle_width,Dimensions,Width,integer,mm,Overall vehicle width,active
 6,vehicle_height,Dimensions,Height,integer,mm,Overall vehicle height,active
@@ -20,7 +20,7 @@ id,code,category,name,data_type,unit,description,status
 19,cylinder_count,Engine,Cylinder count,integer,,Number of cylinders,active
 20,cylinder_configuration,Engine,Cylinder configuration,enum,,"Inline, V, Boxer etc.",active
 21,valves_per_cylinder,Engine,Valves per cylinder,integer,,Number of valves per cylinder,active
-22,aspiration_type,Engine,Aspiration,enum,,Naturally aspirated or turbocharged,active
+22,aspiration_type,Engine,Rodzaj doładowania silnika,enum,,Naturally aspirated or turbocharged,active
 23,injection_type,Engine,Rodzaj wtrysku paliwa,enum,,Fuel injection system,active
 24,compression_ratio,Engine,Compression ratio,decimal,,Engine compression ratio,active
 25,max_power_rpm,Engine,Maximum power RPM,integer,rpm,Engine speed at maximum power,active
@@ -52,7 +52,7 @@ id,code,category,name,data_type,unit,description,status
 51,awd_control_type,Drivetrain,AWD control type,enum,,All-wheel drive control strategy,active
 52,traction_control,Drivetrain,Traction control,boolean,,Traction control system availability,active
 53,electronic_differential_lock,Drivetrain,Electronic differential lock,boolean,,Electronic differential lock functionality,active
-54,gearbox_code,Transmission,Gearbox code,string,,Manufacturer gearbox designation,active
+54,gearbox_code,Transmission,Kod skrzyni biegów,string,,Manufacturer gearbox designation,active
 55,gearbox_manufacturer,Transmission,Gearbox manufacturer,string,,Gearbox manufacturer,active
 56,gearbox_type,Transmission,Gearbox type,enum,,Manual automatic CVT or dual clutch,active
 57,gear_count,Transmission,Liczba biegów,integer,,Number of forward gears,active
@@ -72,31 +72,31 @@ id,code,category,name,data_type,unit,description,status
 71,paddle_shifters,Transmission,Paddle shifters,boolean,,Steering wheel paddle shifters available,active
 72,start_gear,Transmission,Default start gear,integer,,Default gear used for vehicle launch,active
 73,gearbox_cooling,Transmission,Gearbox cooling,enum,,Gearbox cooling method,active
-74,hybrid_system_type,Hybrid System,Hybrid system type,enum,,MHEV HEV or PHEV architecture,active
+74,hybrid_system_type,Hybrid System,Rodzaj układu hybrydowego,enum,,MHEV HEV or PHEV architecture,active
 75,traction_motor_count,Hybrid System,Traction motor count,integer,,Number of traction electric motors,active
 76,traction_motor_power,Hybrid System,Traction motor power,decimal,kW,Combined traction motor power,active
 77,traction_motor_torque,Hybrid System,Traction motor torque,decimal,Nm,Combined traction motor torque,active
 78,starter_generator_type,Hybrid System,Starter generator type,enum,,Integrated starter generator architecture,active
 79,starter_generator_power,Hybrid System,Starter generator power,decimal,kW,Starter generator maximum power,active
-80,starter_generator_voltage,Hybrid System,Starter generator voltage,integer,V,Starter generator operating voltage,active
+80,starter_generator_voltage,Hybrid System,Napięcie rozruszniko-generatora,integer,V,Starter generator operating voltage,active
 81,hybrid_battery_type,Hybrid System,Hybrid battery type,enum,,Battery chemistry used by hybrid system,active
-82,hybrid_battery_capacity,Hybrid System,Hybrid battery capacity,decimal,kWh,Usable hybrid battery capacity,active
+82,hybrid_battery_capacity,Hybrid System,Pojemność akumulatora układu hybrydowego,decimal,kWh,Usable hybrid battery capacity,active
 83,hybrid_battery_voltage,Hybrid System,Hybrid battery voltage,integer,V,Nominal hybrid battery voltage,active
 84,hybrid_battery_location,Hybrid System,Hybrid battery location,string,,Installation location of hybrid battery,active
 85,regenerative_braking,Hybrid System,Regenerative braking,boolean,,Regenerative braking capability,active
 86,ev_mode_support,Hybrid System,EV mode support,boolean,,Vehicle can operate in electric mode,active
 87,ev_mode_max_speed,Hybrid System,EV mode max speed,integer,km/h,Maximum EV mode speed,active
 88,automatic_energy_recovery,Hybrid System,Automatic energy recovery,boolean,,Automatic energy recovery management,active
-89,electric_motor_type,Electric System,Electric motor type,enum,,Traction motor technology,active
+89,electric_motor_type,Electric System,Typ silnika elektrycznego,enum,,Traction motor technology,active
 90,electric_motor_count,Electric System,Electric motor count,integer,,Number of traction motors,active
-91,electric_motor_power,Electric System,Electric motor power,decimal,kW,Combined electric motor power,active
-92,electric_motor_torque,Electric System,Electric motor torque,decimal,Nm,Combined electric motor torque,active
-93,traction_battery_type,Electric System,Traction battery type,enum,,Traction battery chemistry,active
+91,electric_motor_power,Electric System,Moc silnika elektrycznego,decimal,kW,Combined electric motor power,active
+92,electric_motor_torque,Electric System,Moment obrotowy silnika elektrycznego,decimal,Nm,Combined electric motor torque,active
+93,traction_battery_type,Electric System,Typ akumulatora trakcyjnego,enum,,Traction battery chemistry,active
 94,traction_battery_capacity_gross,Electric System,Traction battery gross capacity,decimal,kWh,Gross battery capacity,active
 95,traction_battery_capacity_net,Electric System,Traction battery net capacity,decimal,kWh,Usable battery capacity,active
-96,traction_battery_voltage,Electric System,Traction battery voltage,integer,V,Nominal battery voltage,active
+96,traction_battery_voltage,Electric System,Napięcie akumulatora trakcyjnego,integer,V,Nominal battery voltage,active
 97,traction_battery_location,Electric System,Traction battery location,string,,Battery installation location,active
-98,onboard_charger_power,Electric System,On-board charger power,decimal,kW,Maximum AC charging power,active
+98,onboard_charger_power,Electric System,Moc ładowarki pokładowej,decimal,kW,Maximum AC charging power,active
 99,dc_charging_supported,Electric System,DC charging support,boolean,,Support for DC fast charging,active
 100,dc_charging_power_max,Electric System,Maximum DC charging power,decimal,kW,Maximum DC charging power,active
 101,charging_connector_type,Electric System,Charging connector type,enum,,Charging connector standard,active
@@ -104,7 +104,7 @@ id,code,category,name,data_type,unit,description,status
 103,vehicle_to_grid,Electric System,Vehicle-to-grid support,boolean,,Bidirectional charging capability,active
 104,top_speed,Performance,Top speed,integer,km/h,Maximum vehicle speed,active
 105,acceleration_0_100,Performance,0-100 km/h acceleration,decimal,s,Acceleration from 0 to 100 km/h,active
-106,acceleration_0_50,Performance,0-50 km/h acceleration,decimal,s,Acceleration from 0 to 50 km/h,active
+106,acceleration_0_50,Performance,Przyspieszenie 0–50 km/h,decimal,s,Acceleration from 0 to 50 km/h,active
 107,standing_km,Performance,Standing kilometre,decimal,s,Time required to cover one kilometre from standstill,active
 108,elasticity_80_120,Performance,Elastyczność 80–120 km/h,decimal,s,Acceleration from 80 to 120 km/h,active
 109,power_to_weight_ratio,Performance,Power-to-weight ratio,decimal,kW/t,Power to vehicle mass ratio,active
@@ -119,7 +119,7 @@ id,code,category,name,data_type,unit,description,status
 118,maximum_fording_depth,Performance,Maximum fording depth,integer,mm,Maximum water fording depth,active
 119,ground_clearance,Dimensions,Ground clearance,integer,mm,Minimum ground clearance,active
 120,cargo_volume_vda,Capacities,Cargo volume (VDA),integer,L,Luggage compartment volume measured according to VDA standard,active
-121,roof_load,Capacities,Maximum roof load,integer,kg,Maximum permitted roof load,active
+121,roof_load,Capacities,Maksymalne obciążenie dachu,integer,kg,Maximum permitted roof load,active
 122,braked_trailer_weight,Towing,Maximum braked trailer weight,integer,kg,Maximum permitted trailer weight with brakes,active
 123,unbraked_trailer_weight,Towing,Maximum unbraked trailer weight,integer,kg,Maximum permitted trailer weight without brakes,active
 124,tongue_weight,Towing,Maximum tow ball load,integer,kg,Maximum permitted vertical load on the tow ball,active
@@ -129,16 +129,16 @@ id,code,category,name,data_type,unit,description,status
 128,fuel_tank_capacity,Capacities,Fuel tank capacity,decimal,L,Fuel tank capacity,active
 129,adblue_tank_capacity,Capacities,AdBlue tank capacity,decimal,L,AdBlue tank capacity for diesel SCR systems,active
 130,washer_fluid_capacity,Capacities,Washer fluid reservoir capacity,decimal,L,Windscreen washer fluid reservoir capacity,active
-132,combined_range,Performance,Combined range,integer,km,Maximum driving range under standard test cycle,active
-133,electric_energy_consumption,Efficiency,Electric energy consumption,decimal,kWh/100 km,Average electrical energy consumption under standard test cycle,active
-135,drive_layout,Drivetrain,Drive layout,string,,"Vehicle drive configuration (e.g. FWD, RWD, AWD)",active
+132,combined_range,Performance,Łączny zasięg,integer,km,Maximum driving range under standard test cycle,active
+133,electric_energy_consumption,Efficiency,Zużycie energii elektrycznej,decimal,kWh/100 km,Average electrical energy consumption under standard test cycle,active
+135,drive_layout,Drivetrain,Historyczny alias układu napędowego,string,,"Vehicle drive configuration (e.g. FWD, RWD, AWD)",active
 136,differential_lock,Drivetrain,Differential lock,boolean,,Vehicle equipped with a differential lock,active
-137,steering_type,Steering,Steering type,string,,"Type of steering system (e.g. hydraulic, electric power steering)",active
-138,front_suspension,Suspension,Front suspension,string,,Front suspension design,active
-139,rear_suspension,Suspension,Rear suspension,string,,Rear suspension design,active
-140,front_brake_type,Brakes,Front brake type,string,,"Front brake design (e.g. ventilated disc, solid disc)",active
-141,rear_brake_type,Brakes,Rear brake type,string,,"Rear brake design (e.g. disc, drum)",active
-142,parking_brake_type,Brakes,Parking brake type,string,,Type of parking brake (manual or electric),active
+137,steering_type,Steering,Rodzaj układu kierowniczego,string,,"Type of steering system (e.g. hydraulic, electric power steering)",active
+138,front_suspension,Suspension,Zawieszenie przednie,string,,Front suspension design,active
+139,rear_suspension,Suspension,Zawieszenie tylne,string,,Rear suspension design,active
+140,front_brake_type,Brakes,Rodzaj hamulców przednich,string,,"Front brake design (e.g. ventilated disc, solid disc)",active
+141,rear_brake_type,Brakes,Rodzaj hamulców tylnych,string,,"Rear brake design (e.g. disc, drum)",active
+142,parking_brake_type,Brakes,Rodzaj hamulca postojowego,string,,Type of parking brake (manual or electric),active
 143,front_tyre_size,Wheels,Front tyre size,string,,Front tyre size specification (e.g. 215/60 R17),active
 144,rear_tyre_size,Wheels,Rear tyre size,string,,Rear tyre size specification (e.g. 215/60 R17),active
 145,wheel_size,Wheels,Wheel size,string,,Wheel rim size specification (e.g. 17x7J),active
@@ -150,7 +150,7 @@ id,code,category,name,data_type,unit,description,status
 151,locking_wheel_bolts,Wheels,Locking wheel bolts,boolean,,Vehicle equipped with locking wheel bolts,active
 152,self_sealing_tyres,Wheels,Self-sealing tyres,boolean,,Vehicle equipped with self-sealing tyres,active
 153,run_flat_tyres,Wheels,Run-flat tyres,boolean,,Vehicle equipped with run-flat tyres,active
-154,seasonal_tyre_type,Wheels,Seasonal tyre type,string,,"Factory supplied tyre season (summer, winter or all-season)",active
+154,seasonal_tyre_type,Wheels,Rodzaj ogumienia sezonowego,string,,"Factory supplied tyre season (summer, winter or all-season)",active
 155,recommended_front_tyre_pressure,Wheels,Recommended front tyre pressure,decimal,bar,Recommended cold inflation pressure for front tyres,active
 156,recommended_rear_tyre_pressure,Wheels,Recommended rear tyre pressure,decimal,bar,Recommended cold inflation pressure for rear tyres,active
 157,minimum_wheel_size,Wheels,Minimum wheel size,string,,Minimum approved wheel size for the vehicle,active
@@ -178,8 +178,8 @@ id,code,category,name,data_type,unit,description,status
 180,approach_angle,Dimensions,Historyczny alias kąta natarcia,decimal,deg,Maximum approach angle,active
 181,departure_angle,Dimensions,Historyczny alias kąta zejścia,decimal,deg,Maximum departure angle,active
 182,ramp_breakover_angle,Dimensions,Ramp breakover angle,decimal,deg,Maximum ramp breakover angle,active
-183,ground_clearance_unladen,Dimensions,Ground clearance (unladen),decimal,mm,Ground clearance with no payload,active
-184,ground_clearance_laden,Dimensions,Ground clearance (laden),decimal,mm,Ground clearance at maximum authorised mass,active
+183,ground_clearance_unladen,Dimensions,Prześwit bez obciążenia,decimal,mm,Ground clearance with no payload,active
+184,ground_clearance_laden,Dimensions,Prześwit z obciążeniem,decimal,mm,Ground clearance at maximum authorised mass,active
 185,maximum_wading_depth,Dimensions,Maximum wading depth,integer,mm,Maximum water fording depth,active
 186,load_sill_height,Dimensions,Load sill height,integer,mm,Height of luggage compartment loading sill,active
 187,cargo_opening_width,Dimensions,Cargo opening width,integer,mm,Width of luggage compartment opening,active
@@ -188,7 +188,7 @@ id,code,category,name,data_type,unit,description,status
 190,interior_width,Dimensions,Interior width,integer,mm,Maximum usable interior width,active
 191,interior_height,Dimensions,Interior height,integer,mm,Maximum usable interior height,active
 192,roof_load_capacity,Dimensions,Roof load capacity,integer,kg,Maximum permitted roof load,active
-193,roof_height_with_rails,Dimensions,Roof height with rails,integer,mm,Vehicle height including roof rails,active
+193,roof_height_with_rails,Dimensions,Wysokość z relingami dachowymi,integer,mm,Vehicle height including roof rails,active
 194,number_of_doors,Doors,Number of doors,integer,,Total number of vehicle doors,active
 195,number_of_side_doors,Doors,Number of side doors,integer,,Number of passenger side doors excluding tailgate,active
 196,tailgate_type,Doors,Tailgate type,string,,"Type of rear opening (tailgate, barn doors, sedan boot)",active
@@ -203,17 +203,17 @@ id,code,category,name,data_type,unit,description,status
 205,fuel_filler_locking,Doors,Locking fuel filler,boolean,,Fuel filler protected by central locking,active
 206,number_of_seats,Seats,Number of seats,integer,,Total number of seating positions,active
 207,seat_configuration,Seats,Seat configuration,string,,Seating layout (e.g. 2+3 or 2+3+2),active
-208,front_seat_type,Seats,Front seat type,string,,Type of front seats,active
+208,front_seat_type,Seats,Typ foteli przednich,string,,Type of front seats,active
 209,rear_seat_type,Seats,Rear seat type,string,,Type of rear seats,active
-210,driver_seat_adjustment,Seats,Driver seat adjustment,string,,Driver seat adjustment type,active
+210,driver_seat_adjustment,Seats,Zakres regulacji fotela kierowcy,string,,Driver seat adjustment type,active
 211,passenger_seat_adjustment,Seats,Passenger seat adjustment,string,,Front passenger seat adjustment type,active
-212,driver_seat_height_adjustment,Seats,Driver seat height adjustment,boolean,,Driver seat height adjustment available,active
+212,driver_seat_height_adjustment,Seats,Regulacja wysokości fotela kierowcy,boolean,,Driver seat height adjustment available,active
 213,driver_seat_lumbar_adjustment,Seats,Driver seat lumbar adjustment,boolean,,Driver seat lumbar adjustment available,active
 214,heated_front_seats,Seats,Heated front seats,boolean,,Front seats equipped with heating,active
 215,heated_rear_seats,Seats,Heated rear seats,boolean,,Rear seats equipped with heating,active
 216,ventilated_front_seats,Seats,Ventilated front seats,boolean,,Front seats equipped with ventilation,active
 217,massaging_front_seats,Seats,Massaging front seats,boolean,,Front seats equipped with massage function,active
-218,rear_seat_folding,Seats,Rear seat folding,string,,Rear seat folding configuration (e.g. 60:40 or 40:20:40),active
+218,rear_seat_folding,Seats,Sposób składania tylnej kanapy,string,,Rear seat folding configuration (e.g. 60:40 or 40:20:40),active
 219,rear_seat_sliding,Seats,Rear seat sliding,boolean,,Rear seats can slide longitudinally,active
 220,rear_seat_reclining,Seats,Rear seat reclining,boolean,,Rear seat backrest angle adjustable,active
 221,fold_flat_front_passenger_seat,Seats,Fold-flat front passenger seat,boolean,,Front passenger seat can fold flat,active
@@ -223,11 +223,11 @@ id,code,category,name,data_type,unit,description,status
 225,isofix_rear,Seats,ISOFIX rear,boolean,,ISOFIX anchor points available on rear seats,active
 226,top_tether_anchor_points,Seats,Top tether anchor points,integer,,Number of top tether anchor points,active
 227,third_row_seats,Seats,Third-row seats,boolean,,Vehicle equipped with third-row seating,active
-228,third_row_folding,Seats,Third-row seat folding,string,,Third-row seat folding configuration,active
+228,third_row_folding,Seats,Sposób składania trzeciego rzędu siedzeń,string,,Third-row seat folding configuration,active
 229,easy_entry_second_row,Seats,Easy entry second row,boolean,,Easy-entry mechanism for access to rear seats,active
 230,window_type,Windows,Window type,string,,"Type of vehicle windows (fixed, sliding, etc.)",active
 231,front_windows_power,Windows,Front power windows,boolean,,Front windows electrically operated,active
-232,rear_windows_power,Windows,Rear power windows,boolean,,Rear windows electrically operated,active
+232,rear_windows_power,Windows,Elektryczne szyby tylne,boolean,,Rear windows electrically operated,active
 233,one_touch_windows,Windows,One-touch windows,boolean,,One-touch up/down window control,active
 234,heated_front_windscreen,Windows,Heated front windscreen,boolean,,Heated front windscreen available,active
 235,heated_rear_window,Windows,Heated rear window,boolean,,Heated rear window with defrost,active
@@ -237,7 +237,7 @@ id,code,category,name,data_type,unit,description,status
 239,intermittent_wiper_control,Windows,Intermittent wiper control,boolean,,Adjustable intermittent wiper speed,active
 240,rear_wiper,Windows,Rear wiper,boolean,,Rear window wiper present,active
 241,windshield_washer_heated,Windows,Heated windshield washer nozzles,boolean,,Heated washer nozzles for windshield,active
-242,side_mirrors_electric_adjustment,Mirrors,Electric side mirror adjustment,boolean,,Electric adjustment of side mirrors,active
+242,side_mirrors_electric_adjustment,Mirrors,Elektryczna regulacja lusterek bocznych,boolean,,Electric adjustment of side mirrors,active
 243,side_mirrors_heated,Mirrors,Heated side mirrors,boolean,,Side mirrors with heating function,active
 244,side_mirrors_folding,Mirrors,Power folding side mirrors,boolean,,Electrically folding side mirrors,active
 245,auto_dimming_side_mirrors,Mirrors,Auto-dimming side mirrors,boolean,,Electrochromatic side mirrors,active
@@ -273,7 +273,7 @@ id,code,category,name,data_type,unit,description,status
 276,rear_cross_traffic_alert,ADAS,Rear cross traffic alert,boolean,,Warns of crossing traffic when reversing,active
 277,rear_cross_traffic_braking,ADAS,Rear cross traffic braking,boolean,,Automatically brakes when rear cross traffic detected,active
 278,parking_collision_avoidance,ADAS,Parking collision avoidance,boolean,,Prevents collisions during parking maneuvers,active
-279,infotainment_screen_size,Infotainment,Screen size,decimal,in,Central display screen size,active
+279,infotainment_screen_size,Infotainment,Przekątna ekranu multimediów,decimal,in,Central display screen size,active
 280,touchscreen,Infotainment,Touchscreen,boolean,,Touch-sensitive infotainment display,active
 281,digital_instrument_cluster,Infotainment,Digital instrument cluster,boolean,,Fully digital driver display,active
 282,head_up_display,Infotainment,Head-up display,boolean,,Projected driving information on windshield,active
@@ -281,7 +281,7 @@ id,code,category,name,data_type,unit,description,status
 284,live_traffic_information,Infotainment,Live traffic information,boolean,,Real-time traffic data integration,active
 285,voice_control,Infotainment,Voice control,boolean,,Voice-operated vehicle systems,active
 288,bluetooth_connectivity,Infotainment,Bluetooth connectivity,boolean,,Wireless phone connection via Bluetooth,active
-289,usb_ports_count,Infotainment,USB ports count,integer,,Number of USB charging/data ports,active
+289,usb_ports_count,Infotainment,Liczba portów USB,integer,,Number of USB charging/data ports,active
 290,wireless_charging,Infotainment,Wireless charging,boolean,,Wireless smartphone charging pad,active
 291,premium_sound_system,Infotainment,Premium sound system,boolean,,Upgraded audio system,active
 292,connected_services,Infotainment,Connected services,boolean,,Online connected vehicle services,active
@@ -361,12 +361,12 @@ id,code,category,name,data_type,unit,description,status
 367,modular_roof_rails,Exterior,Modular roof rails,boolean,,Roof rails convertible for transverse load carrying.,active
 368,shark_fin_antenna,Exterior,Shark-fin antenna,boolean,,Shark-fin roof antenna.,active
 369,driver_seat_electric_adjustment,Seats,Electric driver seat adjustment,boolean,,Electric adjustment of the driver seat.,active
-370,passenger_seat_height_adjustment,Seats,Passenger seat height adjustment,boolean,,Height adjustment for the front passenger seat.,active
+370,passenger_seat_height_adjustment,Seats,Regulacja wysokości fotela pasażera,boolean,,Height adjustment for the front passenger seat.,active
 371,hill_descent_control,Driving Systems,Hill descent control,boolean,,Electronic hill descent control.,active
 372,my_safety_button,ADAS,My Safety button,boolean,,Dedicated control for selected driver-assistance systems.,active
 373,rescue_code,Safety,Rescue Code,boolean,,Vehicle rescue QR code marking.,active
 374,door_open_warning,Safety,Door-open warning,boolean,,Warning for an incompletely closed door.,active
-375,eco_mode,Driving Systems,ECO driving mode,boolean,,Selectable economy driving mode.,active
+375,eco_mode,Driving Systems,Tryb jazdy ECO,boolean,,Selectable economy driving mode.,active
 376,eco_leather_steering_wheel,Steering,Eco-leather steering wheel,boolean,,Steering wheel covered with synthetic eco leather.,active
 377,youclip_phone_holder,Infotainment,YouClip phone holder,boolean,,YouClip-compatible smartphone holder.,active
 378,rear_seat_easy_fold,Seats,Rear-seat Easy Fold system,boolean,,Easy Fold mechanism for the split rear seat backrest.,active
@@ -386,38 +386,38 @@ id,code,category,name,data_type,unit,description,status
 392,payload,Weights,Payload,integer,kg,Source-stated payload observation. Exact values use the scalar table and bounded intervals use the range table; distinct from an explicitly stated maximum payload.,active
 393,type2_charging_cable_supplied,Electric System,Type 2 charging cable supplied,boolean,,Physical Type 2 charging cable supplied with the vehicle for wallbox and public-terminal charging; distinct from the vehicle charging-connector standard.,active
 394,domestic_socket_charging_cable,Electric System,Domestic-socket charging cable,boolean,,Charging cable enabling vehicle charging from a domestic mains socket; represented independently from the supplied Type 2 cable.,active
-395,standing_400m,Performance,Standing 400 metres,decimal,s,Time required to cover 400 metres from standstill as stated by the source.,active
-396,body_style_source_stated,Exterior,Source-stated body style,string,,Body-style wording exactly as stated by the source without remapping to a project taxonomy.,active
-397,technical_type_code,Powertrain,Technical type code,string,,Manufacturer or homologation technical type code exactly as stated by the source.,active
-398,gearbox_source_description,Transmission,Source-stated gearbox description,string,,Transmission description exactly as stated by the source.,active
-399,traction_battery_capacity_source_stated,Electric System,Source-stated traction battery capacity,decimal,kWh,"Traction-battery capacity exactly as stated without classifying it as gross, net or usable.",active
-400,cargo_floor_width,Dimensions,Cargo floor width,integer,mm,Width of the lower part of the luggage compartment exactly as stated by the source.,active
-401,height_with_tailgate_open,Dimensions,Height with tailgate open,integer,mm,Overall source-stated vehicle height with the rear tailgate open.,active
-402,overall_height_source_stated,Dimensions,Source-stated overall height,string,,Complete overall-height wording retained when a source gives multiple contextual values in one field.,active
-403,homologation_procedure_code,Emissions,Homologation procedure code,string,,Source-stated homologation procedure identifier.,active
-404,homologation_protocol,Emissions,Homologation protocol,string,,"Source-stated homologation protocol, such as WLTP.",active
-405,ac_charging_time_20_100_source_stated,Electric System,AC charge time 20-100% source-stated,string,,Exact source-stated AC charging duration from 20% to 100%.,active
-406,electric_motor_torque_rpm,Electric System,Electric motor maximum torque RPM,integer,rpm,Source-stated electric-motor speed corresponding to maximum stated torque.,active
-407,reversing_lights_count,Lighting,Reversing lights count,integer,,Number of reversing lamps explicitly stated for the configuration.,active
-408,factory_speed_limit,Performance,Factory speed limit,integer,km/h,Explicit source-stated vehicle speed limitation.,active
-409,second_row_lighting,Lighting,Second-row lighting,boolean,,Dedicated lighting for the second seating row.,active
-410,rear_headrest_count,Seats,Rear headrest count,integer,,Number of rear head restraints explicitly stated by the source.,active
-411,cargo_cover,Capacities,Cargo cover,boolean,,Roller blind or parcel cover for the luggage compartment.,active
-412,factory_lpg_system,Engine,Factory LPG system,boolean,,Factory-installed LPG system explicitly stated by the source.,active
-413,steering_wheel_material,Steering,Steering wheel material,string,,Source-stated steering-wheel covering or material.,active
-414,centre_console_variant,Seats,Centre console variant,string,,Source-stated centre-console construction or storage arrangement.,active
-415,key_count,Doors,Supplied key count,integer,,Number of vehicle keys explicitly stated as supplied.,active
-416,boot_floor_carpet,Capacities,Boot floor carpet,boolean,,Carpet or trim covering on the luggage-compartment floor.,active
-417,roof_type_source_stated,Exterior,Source-stated roof type,string,,Roof construction wording exactly as stated by the source.,active
+395,standing_400m,Performance,400 m ze startu zatrzymanego,decimal,s,Time required to cover 400 metres from standstill as stated by the source.,active
+396,body_style_source_stated,Exterior,Typ nadwozia według źródła,string,,Body-style wording exactly as stated by the source without remapping to a project taxonomy.,active
+397,technical_type_code,Powertrain,Kod typu technicznego,string,,Manufacturer or homologation technical type code exactly as stated by the source.,active
+398,gearbox_source_description,Transmission,Opis skrzyni biegów według źródła,string,,Transmission description exactly as stated by the source.,active
+399,traction_battery_capacity_source_stated,Electric System,Pojemność akumulatora trakcyjnego według źródła,decimal,kWh,"Traction-battery capacity exactly as stated without classifying it as gross, net or usable.",active
+400,cargo_floor_width,Dimensions,Szerokość podłogi bagażnika,integer,mm,Width of the lower part of the luggage compartment exactly as stated by the source.,active
+401,height_with_tailgate_open,Dimensions,Wysokość przy otwartej klapie bagażnika,integer,mm,Overall source-stated vehicle height with the rear tailgate open.,active
+402,overall_height_source_stated,Dimensions,Wysokość całkowita według źródła,string,,Complete overall-height wording retained when a source gives multiple contextual values in one field.,active
+403,homologation_procedure_code,Emissions,Kod procedury homologacyjnej,string,,Source-stated homologation procedure identifier.,active
+404,homologation_protocol,Emissions,Protokół homologacyjny,string,,"Source-stated homologation protocol, such as WLTP.",active
+405,ac_charging_time_20_100_source_stated,Electric System,Czas ładowania prądem przemiennym 20–100% według źródła,string,,Exact source-stated AC charging duration from 20% to 100%.,active
+406,electric_motor_torque_rpm,Electric System,Obroty maksymalnego momentu silnika elektrycznego,integer,rpm,Source-stated electric-motor speed corresponding to maximum stated torque.,active
+407,reversing_lights_count,Lighting,Liczba świateł cofania,integer,,Number of reversing lamps explicitly stated for the configuration.,active
+408,factory_speed_limit,Performance,Fabryczne ograniczenie prędkości,integer,km/h,Explicit source-stated vehicle speed limitation.,active
+409,second_row_lighting,Lighting,Oświetlenie drugiego rzędu siedzeń,boolean,,Dedicated lighting for the second seating row.,active
+410,rear_headrest_count,Seats,Liczba zagłówków tylnej kanapy,integer,,Number of rear head restraints explicitly stated by the source.,active
+411,cargo_cover,Capacities,Roleta bagażnika,boolean,,Roller blind or parcel cover for the luggage compartment.,active
+412,factory_lpg_system,Engine,Fabryczna instalacja LPG,boolean,,Factory-installed LPG system explicitly stated by the source.,active
+413,steering_wheel_material,Steering,Materiał kierownicy,string,,Source-stated steering-wheel covering or material.,active
+414,centre_console_variant,Seats,Wariant konsoli środkowej,string,,Source-stated centre-console construction or storage arrangement.,active
+415,key_count,Doors,Liczba kluczy w zestawie,integer,,Number of vehicle keys explicitly stated as supplied.,active
+416,boot_floor_carpet,Capacities,Wykładzina podłogi bagażnika,boolean,,Carpet or trim covering on the luggage-compartment floor.,active
+417,roof_type_source_stated,Exterior,Rodzaj dachu według źródła,string,,Roof construction wording exactly as stated by the source.,active
 418,cooled_centre_armrest,HVAC,Cooled centre armrest storage,boolean,,Centre armrest or its storage compartment has cooling functionality.,active
-419,dust_seals,Exterior,Dust seals,boolean,,Additional dust seals explicitly stated by the source.,active
-420,seatback_pockets,Seats,Seatback pockets,boolean,,Storage pockets on the rear of seat backs.,active
-421,speaker_count,Infotainment,Speaker count,integer,,Number of loudspeakers explicitly stated for the multimedia system.,active
+419,dust_seals,Exterior,Uszczelnienia przeciwpyłowe,boolean,,Additional dust seals explicitly stated by the source.,active
+420,seatback_pockets,Seats,Kieszenie w oparciach foteli,boolean,,Storage pockets on the rear of seat backs.,active
+421,speaker_count,Infotainment,Liczba głośników,integer,,Number of loudspeakers explicitly stated for the multimedia system.,active
 422,dab_radio,Infotainment,DAB radio,boolean,,Digital Audio Broadcasting radio explicitly stated by the source.,active
-423,interface_language_source_stated,Infotainment,Source-stated interface language,string,,Vehicle interface or message language explicitly stated by the source.,active
-424,youclip_mount_points,Infotainment,YouClip mounting points,integer,,Number of YouClip mounting points explicitly stated for a configuration.,active
-425,overall_width_with_mirrors_folded,Dimensions,Overall width with mirrors folded,integer,mm,Overall vehicle width including exterior mirrors in the folded position.,active
+423,interface_language_source_stated,Infotainment,Język interfejsu według źródła,string,,Vehicle interface or message language explicitly stated by the source.,active
+424,youclip_mount_points,Infotainment,Punkty mocowania YouClip,integer,,Number of YouClip mounting points explicitly stated for a configuration.,active
+425,overall_width_with_mirrors_folded,Dimensions,Szerokość z lusterkami złożonymi,integer,mm,Overall vehicle width including exterior mirrors in the folded position.,active
 426,front_12v_socket,Electric System,Front 12 V socket,boolean,,12-volt power socket located in the front cabin; distinct from the luggage-compartment socket.,active
 427,third_row_opening_window,Windows,Third-row opening window,boolean,,Tilt-opening side window beside the third row; listed for seven-seat Extreme only in the current Polish MY26 cennik.,active
-428,minimum_mass_running_order_without_options,Weights,Minimum mass in running order without options,integer,kg,Minimum mass in running order without optional equipment as explicitly stated by the source; distinct from kerb weight and gross vehicle weight.,active
-429,maximum_cargo_volume_rear_seats_folded,Capacities,Maximum cargo volume with rear seats folded,integer,L,Maximum luggage-compartment volume stated with rear seats folded; preserve the source measurement basis and do not equate to luggage-cover or seat-back VDA volume.,active
+428,minimum_mass_running_order_without_options,Weights,Minimalna masa pojazdu gotowego do jazdy bez wyposażenia opcjonalnego,integer,kg,Minimum mass in running order without optional equipment as explicitly stated by the source; distinct from kerb weight and gross vehicle weight.,active
+429,maximum_cargo_volume_rear_seats_folded,Capacities,Maksymalna pojemność bagażnika po złożeniu tylnej kanapy,integer,L,Maximum luggage-compartment volume stated with rear seats folded; preserve the source measurement basis and do not equate to luggage-cover or seat-back VDA volume.,active
