@@ -285,7 +285,7 @@ def main() -> None:
         "__FRESHNESS__", freshness).replace(
         "__EQUIPMENT__", (ROOT / "tools/offer_page_equipment_pl.json").read_text(
             encoding="utf-8").replace("<", "\\u003c")), encoding="utf-8",
-                      newline="\\n")
+                      newline="\n")
     print(f"{target.relative_to(ROOT)}: {len(cars)} configurations")
 
 
