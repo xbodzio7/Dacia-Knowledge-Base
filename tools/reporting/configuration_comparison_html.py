@@ -8,6 +8,14 @@ from reporting.cargo_context import technical_context
 HTML_REPORT_VERSION = 1
 DOMAINS = (("prices", "Ceny"), ("technical", "Dane techniczne"), ("equipment", "Wyposażenie"))
 LABELS = {"equal": "Równe", "different": "Różne", "not_comparable": "Nieporównywalne"}
+ATTRIBUTE_LABELS_PL = {
+    "wheel_size": "Rozmiar obręczy kół",
+    "wheel_material": "Materiał obręczy kół",
+    "wheel_design": "Wzór obręczy kół",
+    "wheel_finish": "Wykończenie obręczy kół",
+    "offroad_approach_angle": "Kąt natarcia",
+    "offroad_departure_angle": "Kąt zejścia",
+}
 
 
 def _h(value: Any) -> str:
@@ -27,7 +35,7 @@ def _state_value(state: Mapping[str, Any], domain: str) -> str:
         right = "]" if state.get("upper_inclusive") else ")"
         value = f"{left}{state.get('minimum_value', '')}, {state.get('maximum_value', '')}{right}"
     else:
-        value = str(state.get("value", ""))
+        value = str(state.get("display_value", state.get("value", "")))
     return f"{value} {state.get('unit', '')}".strip()
 
 
@@ -52,8 +60,9 @@ def _item(item: Mapping[str, Any], domain: str) -> tuple[str, str]:
         label = f"{item.get('market', '')} / {item.get('price_type', '')} / {item.get('currency_code', '')}"
         delta = str(item.get("amount_delta_right_minus_left", ""))
         return label, f"różnica: {delta}" if delta else ""
-    label = str(item.get("attribute_code", ""))
-    if item.get("attribute_name"):
+    attribute_code = str(item.get("attribute_code", ""))
+    label = ATTRIBUTE_LABELS_PL.get(attribute_code, attribute_code)
+    if attribute_code not in ATTRIBUTE_LABELS_PL and item.get("attribute_name"):
         label += f" — {item['attribute_name']}"
     context = [str(item.get("category", ""))]
     if domain == "technical":
