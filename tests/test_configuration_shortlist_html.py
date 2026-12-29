@@ -562,6 +562,19 @@ process.stdout.write(api.comparisonValueLabel({
         )
         self.assertEqual(completed.stdout, "Elastyczność 80–120 km/h — LPG — 4. bieg")
 
+    def test_active_comparison_attributes_have_unique_polish_master_and_display_names(self) -> None:
+        attributes = cli.read_csv(REPOSITORY / "data" / "master" / "attributes.csv")
+        labels = json.loads(
+            (REPOSITORY / "tools" / "reporting" / "configuration_attribute_labels_pl.json").read_text(encoding="utf-8")
+        )
+        values = cli.read_csv(REPOSITORY / "data" / "master" / "configuration_attribute_values.csv")
+        active_codes = {row["attribute_code"] for row in values}
+        names = [row["name"].strip().casefold() for row in attributes]
+        self.assertEqual(len(names), len(set(names)), "Master attribute names must be unique.")
+        self.assertTrue(active_codes.issubset(labels), "Every active comparison attribute needs a Polish label.")
+        visible_names = [labels[code].casefold() for code in active_codes]
+        self.assertEqual(len(visible_names), len(set(visible_names)), "Active comparison labels must be unique.")
+
     def test_comparison_attribute_identity_unifies_legacy_wheel_material_values(self) -> None:
         for raw in ("stalowe", "steel"):
             self.assertEqual(
@@ -592,6 +605,8 @@ process.stdout.write(api.comparisonValueLabel({
             "vehicle_height": "overall_height",
             "number_of_cylinders": "cylinder_count",
             "number_of_gears": "gear_count",
+            "approach_angle": "offroad_approach_angle",
+            "departure_angle": "offroad_departure_angle",
         }
         for alias, canonical in aliases.items():
             self.assertEqual(
