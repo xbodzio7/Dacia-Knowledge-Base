@@ -590,6 +590,35 @@ def normalize_wheel_comparison_items(
 ) -> list[dict[str, Any]]:
     """Fold legacy wheel-material aliases into the canonical material row."""
     normalized = [dict(item) for item in items]
+    attribute_aliases = {
+        "approach_angle": "offroad_approach_angle",
+        "departure_angle": "offroad_departure_angle",
+    }
+    for alias_code, canonical_code in attribute_aliases.items():
+        alias_item = next(
+            (item for item in normalized if item.get("attribute_code") == alias_code),
+            None,
+        )
+        if alias_item is None:
+            continue
+        canonical_item = next(
+            (item for item in normalized if item.get("attribute_code") == canonical_code),
+            None,
+        )
+        if canonical_item is None:
+            alias_item["attribute_code"] = canonical_code
+            continue
+        for side in ("left", "right"):
+            alias_state = alias_item.get(side, {})
+            if alias_state.get("state") == "recorded":
+                canonical_item[side] = _merge_material_state(
+                    canonical_item.get(side, {}), alias_state
+                )
+        canonical_item["comparison"] = technical_comparison_result(
+            canonical_item.get("left", {}), canonical_item.get("right", {})
+        )[0]
+        normalized.remove(alias_item)
+
     material = next(
         (item for item in normalized if item.get("attribute_code") == "wheel_material"),
         None,
