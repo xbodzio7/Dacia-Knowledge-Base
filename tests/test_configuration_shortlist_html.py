@@ -590,6 +590,24 @@ process.stdout.write(api.comparisonValueLabel({
         visible_names = [labels[code].casefold() for code in active_codes]
         self.assertEqual(len(visible_names), len(set(visible_names)), "Active comparison labels must be unique.")
 
+    def test_cargo_context_labels_are_polish_and_distinguish_measurement_basis(self) -> None:
+        vda = html_report._cargo_context_label({
+            "measurement_basis_code": "vda_iso_3832",
+            "second_row_state_code": "upright",
+            "compartment_code": "main_luggage_compartment",
+        })
+        litres = html_report._cargo_context_label({
+            "measurement_basis_code": "ordinary_litre",
+            "second_row_state_code": "upright",
+            "compartment_code": "main_luggage_compartment",
+        })
+        self.assertIn("VDA / ISO 3832", vda)
+        self.assertIn("litry", litres)
+        self.assertIn("główna przestrzeń bagażowa", vda)
+        self.assertNotEqual(vda, litres)
+        self.assertNotIn("ordinary_litre", litres)
+        self.assertNotIn("main_luggage_compartment", vda)
+
     def test_comparison_attribute_identity_unifies_legacy_wheel_material_values(self) -> None:
         for raw in ("stalowe", "steel"):
             self.assertEqual(
