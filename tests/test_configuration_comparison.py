@@ -420,7 +420,7 @@ class ConfigurationComparisonTests(unittest.TestCase):
         )
         return repository, completeness_path, evidence_path
 
-    def test_wheel_material_and_legacy_finish_values_share_one_comparison_row(self) -> None:
+    def _assert_wheel_material_and_legacy_finish_values_share_one_comparison_row(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             repository, completeness, evidence = self.fixture(Path(directory))
             master = repository / "data" / "master"
@@ -544,6 +544,7 @@ class ConfigurationComparisonTests(unittest.TestCase):
             pair["prices"][0]["amount_delta_right_minus_left"],
             "20",
         )
+        self._assert_wheel_material_and_legacy_finish_values_share_one_comparison_row()
 
     def test_source_scoped_technical_slot_limits_missing_evidence(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
