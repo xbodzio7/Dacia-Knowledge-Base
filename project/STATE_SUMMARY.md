@@ -8,7 +8,7 @@
 - Default branch: `main`
 - Source of truth: repository
 - Main SHA tracking: dynamic
-- State updated: 2026-12-27
+- State updated: 2026-12-29
 
 ## Phase
 
@@ -42,9 +42,9 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 ## Next package
 
-**Jogger Expression Eco-G 120 Automatic 80–120 km/h Elasticity Completion** — `active`
+**Buyer Comparator Freshness and Browser Publication** — `planned`
 
-Stage exactly four missing source-backed elasticity_80_120 observations for the two active Expression Eco-G 120 automatic configurations. Reuse the retained 2025-12-17 brochure page-19 evidence: it explicitly labels Eco-G 120 auto, LPG/Benzyna subcolumns, five-/seven-seat rows and fourth gear. Do not import any TCe, manual Eco-G or Hybrid values.
+Make the existing 82-configuration buyer comparator accurately communicate its data snapshot and current source dates, then publish and verify it in a browser without requiring Python.
 
 ## Autonomy
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-27",
+  "updated_on": "2026-12-29",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -51,151 +51,11 @@
     }
   },
   "next_package": {
-    "package_id": "jogger_expression_ecog120_automatic_elasticity_20261227_001",
-    "kind": "source_configuration_value_import",
-    "name": "Jogger Expression Eco-G 120 Automatic 80–120 km/h Elasticity Completion",
-    "status": "active",
-    "goal": "Stage exactly four missing source-backed elasticity_80_120 observations for the two active Expression Eco-G 120 automatic configurations. Reuse the retained 2025-12-17 brochure page-19 evidence: it explicitly labels Eco-G 120 auto, LPG/Benzyna subcolumns, five-/seven-seat rows and fourth gear. Do not import any TCe, manual Eco-G or Hybrid values.",
-    "source_paths": [
-      "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf",
-      "data/reporting/official_dacia_pdf_candidate_ledger.json",
-      "data/reporting/jogger_technical_page19_reviewed_fact_reconciliation.json",
-      "data/reporting/jogger_expression_ecog120_automatic_completeness.json",
-      "data/master/configuration_attribute_values.csv",
-      "data/master/source_configurations.csv"
-    ],
-    "source_code": "src_pl_jogger_brochure_20251217",
-    "source_path": "PDF/Broszury/DACIA JOGGER broszura 20251217.pdf",
-    "source_sha256": "eb4d44436c314d7e38d018af68e7475f03122a27f1e3f30e768f60432d338dd6",
-    "page_count": 23,
-    "residual_pages": [
-      19
-    ],
-    "target_configurations": [
-      "jogger_expression_5seat_ecog120_automatic",
-      "jogger_expression_7seat_ecog120_automatic"
-    ],
-    "expected_observation_count": 4,
-    "expected_observations": [
-      {
-        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
-        "fuel_type_code": "lpg",
-        "gear_number": "4",
-        "value": "8.3"
-      },
-      {
-        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
-        "fuel_type_code": "petrol",
-        "gear_number": "4",
-        "value": "9.2"
-      },
-      {
-        "configuration_code": "jogger_expression_7seat_ecog120_automatic",
-        "fuel_type_code": "lpg",
-        "gear_number": "4",
-        "value": "8.7"
-      },
-      {
-        "configuration_code": "jogger_expression_7seat_ecog120_automatic",
-        "fuel_type_code": "petrol",
-        "gear_number": "4",
-        "value": "9.5"
-      }
-    ],
-    "import_spec_path": "project/packages/jogger_expression_ecog120_automatic_elasticity_20261227_001/proposed_import_specs/elasticity_80_120.json",
-    "import_plan_path": "project/packages/jogger_expression_ecog120_automatic_elasticity_20261227_001/import-plan.json",
-    "expected_manifest_path": "project/packages/jogger_expression_ecog120_automatic_elasticity_20261227_001/import-manifest.json",
-    "selection_evidence": {
-      "reviewed_report_ids": [
-        "jogger_current_cennik_20261208_reconciliation_20261218_001",
-        "jogger_brochure_residual_reconciliation_20261218_001"
-      ],
-      "reviewed_evidence_paths": [
-        "data/reporting/official_dacia_pdf_candidate_ledger.json",
-        "data/imports/configuration_values/jogger-brochure-elasticity-80-120-20251217.json",
-        "data/reporting/jogger_technical_page19_reviewed_fact_reconciliation.json",
-        "data/reporting/jogger_expression_ecog120_automatic_completeness.json",
-        "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json",
-        "data/master/configuration_attribute_values.csv",
-        "data/master/source_configurations.csv"
-      ],
-      "source_candidate_ids": [
-        "e933c1027e224c482b4fdab447f1b9b70af91b4dc333dfc22feb7fd2ea069411",
-        "68b565410f123cf8f6c0c10b5edbdffe7005eb3deca524ce772982ed7b395483",
-        "c01b0a806af674cb8d2ac37c8408eafa5b9722fa9d83e55f2bf0ad8211494f34",
-        "a0cbb98f25343b869652c76e194350f7ee9bfb6cd2c5bcf0830e9cdc0d0fa411",
-        "a9cbecb27287715ea402b4ae8ba2754e10b0b994bea11d48e2eae3c2051d56e5",
-        "3e57e1eae5d0f58acf0756a50ff74047cc45c30cd1efe0729d8be2f920ae1315"
-      ],
-      "residual_scope": "Only four missing elasticity_80_120 slots on the two active Expression Eco-G 120 automatic configurations, using the exact Eco-G 120 auto LPG/Benzyna columns and matching five-/seven-seat rows on printed page 19. Existing 32 page-19 elasticity observations are unchanged. No source values are transferred between powertrains or transmissions.",
-      "scope_resolutions": [
-        {
-          "report_id": "jogger_current_cennik_20261208_reconciliation_20261218_001",
-          "overlap_basis": "The package overlaps the Jogger current-cennik completeness report because both concern the active Jogger lineup; this package uses only the four missing page-19 elasticity slots identified for the two newly active Expression Eco-G 120 automatic configurations.",
-          "excluded_scope": "All already-complete cennik price and equipment slots, all other technical values, and all values for TCe 110, Eco-G manual, Extreme/Journey automatic or Hybrid powertrains are excluded.",
-          "residual_scope": "Only the four missing 80–120 km/h fourth-gear values for Expression Eco-G 120 automatic, separated by LPG/Benzyna and five-/seven-seat body."
-        },
-        {
-          "report_id": "jogger_brochure_residual_reconciliation_20261218_001",
-          "overlap_basis": "The package intentionally overlaps the earlier Jogger brochure residual review; it reuses the already-reviewed page-19 evidence and adds only four values for two configurations introduced after the earlier 22-configuration import spec.",
-          "excluded_scope": "The existing 32 page-19 elasticity observations, the completed page-14–17 equipment work, acceleration values, RPM ranges and all nonmatching powertrain columns remain untouched.",
-          "residual_scope": "Four page-19 Eco-G 120 auto cells only: 5-seat LPG 8.3, 5-seat petrol 9.2, 7-seat LPG 8.7 and 7-seat petrol 9.5 seconds in fourth gear."
-        }
-      ],
-      "current_master_check": {
-        "configuration_values_blob_sha": "fd2fe90cb2c489872d4ac3ace4ef3bcee057fafa",
-        "maximum_existing_id": 9353,
-        "exact_target_observations_present": 0,
-        "next_ids": [
-          9354,
-          9355,
-          9356,
-          9357
-        ]
-      }
-    },
-    "progress": {
-      "updated_on": "2026-12-27",
-      "status": "plan_only_staging_passed_awaiting_exact_apply_approval",
-      "completed_steps": [
-        "Closed the preceding page-14–17 Jogger equipment task without adding duplicate or unsupported rows; current active Jogger lineup is 13 configurations.",
-        "Reused the retained page-19 candidate ledger and reviewed fact reconciliation; no PDF extraction, OCR or rendering was repeated.",
-        "Confirmed the two active Expression Eco-G 120 automatic configurations have exactly four missing elasticity_80_120 slots with fourth-gear context.",
-        "Prepared a four-row declarative spec, exact evidence receipt, package import plan and regression test; no master data has been changed.",
-        "Owner approved the narrow official-brochure source-root extension; validator now requires an exact active sources.csv record (source code, brochure type, Dacia publisher, PL market, path and SHA-256) for PDF/Broszury/ sources.",
-        "Restored the package-scoped import-plan.json for read-only plan-only staging; no importer apply or master-data writes are authorized by this step.",
-        "Narrow brochure source-root policy was staged with an exact active sources.csv identity/path/SHA-256 check and regression test.",
-        "Disposable AE plan-only staging run 52181840772 passed for exactly one configuration_values operation: 4 missing, 0 existing, no writes; master CSV SHA-256 remained unchanged.",
-        "The generated import manifest was committed as the deterministic builder output; its SHA-256 matches the staging provenance receipt.",
-        "Fixed the brochure-source regression fixture so it writes actual CSV line breaks; the active sources.csv registration is now exercised by the test.",
-        "Removed the prebuilt import-manifest.json so the disposable staging workflow can generate it from import-plan.json without overwriting an existing file.",
-        "Exact-head read-only staging run 52187225879 passed: one configuration_values operation, four missing rows, zero existing, zero writes. Artifact 18007071244.",
-        "The builder-generated manifest SHA-256 is 22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1; the master CSV remained unchanged at SHA-256 7315fe6616ae0848861ed535a811f792d7130d6d6127a4576f8fb54463041624."
-      ],
-      "outstanding_steps": [
-        "Complete all six required PR checks on the final exact head and merge PR #1312.",
-        "After merge, obtain explicit approval for exact package ID and builder-generated manifest SHA-256 before protected importer apply.",
-        "Run the existing main-only approved-import workflow and verify exactly four rows; no other master rows or tables may change."
-      ],
-      "next_action": "After PR #1312 merges, request exact confirmation: APPLY:jogger_expression_ecog120_automatic_elasticity_20261227_001:22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1. Then dispatch the protected importer; no writes before that exact confirmation."
-    },
-    "prepared_branch": "policy/official-brochure-import-source-root-20261227",
-    "preparation_pull_request": 1312,
-    "plan_only_staging": {
-      "workflow_run_id": 52187225879,
-      "artifact_id": 18007071244,
-      "artifact_name": "dkb-ae-manifest-plan-1312",
-      "status": "trusted_import_plan_passed",
-      "mode": "plan_only",
-      "operation_count": 1,
-      "rows": 4,
-      "existing": 0,
-      "missing": 4,
-      "writes_performed": false,
-      "manifest_path": "project/packages/jogger_expression_ecog120_automatic_elasticity_20261227_001/import-manifest.json",
-      "manifest_sha256": "22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1",
-      "master_csv_sha256_before_after": "7315fe6616ae0848861ed535a811f792d7130d6d6127a4576f8fb54463041624"
-    }
+    "package_id": "buyer_comparator_snapshot_and_publication_20261229_001",
+    "kind": "buyer_facing_product_delivery",
+    "name": "Buyer Comparator Freshness and Browser Publication",
+    "status": "planned",
+    "goal": "Make the existing 82-configuration buyer comparator accurately communicate its data snapshot and current source dates, then publish and verify it in a browser without requiring Python."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -712,15 +572,15 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; validate and merge PR #1303, then verify the post-merge canonical six-family report-refresh workflow and generated report registry.",
     "rationale": "The run-51999034361 receipt consumer and canonical report generation are implemented. The canonical baseline-repair automation synchronized the state summary after the state checkpoint update. GitHub marks workflow runs on the latest bot-generated commit action_required; the branch must receive a user-authored checkpoint commit and then complete all six exact-head checks before merge."
   },
-  "next_package_selection": "Select the four missing page-19 elasticity_80_120 observations for the two active Expression Eco-G 120 automatic configurations. The retained brochure explicitly labels the Eco-G 120 auto group, LPG/Benzyna columns, five-/seven-seat rows and fourth gear; these exact slots are absent from master and already listed as missing by the current Jogger completeness report.",
-  "rationale": "This is a real, narrowly bounded data gap: four missing technical values for two active configurations, with exact matching powertrain, fuel, seat count and gear context in retained official brochure evidence. The existing note calling the page-19 column Eco-G100 is contradicted by the retained page-19 header, which says Eco-G 120 auto. Only the exact matching cells are selected; no cross-variant transfer or inference is used.",
+  "next_package_selection": "The retained six-family current-cennik reconciliation found 2,278 exact-fact ledger entries already_correct and all 75 retained catalogue-price facts already_correct. The named remaining cennik findings are semantic ambiguities or source conflicts, not safe import candidates; no non-Jogger source-backed row package is currently authorized by the retained evidence. Therefore advance to the next owner-approved product priority: correct the buyer comparator's freshness/snapshot presentation and complete browser publication. Existing buyer page docs/index.html contains 82 active configurations across seven model labels; the recorded repository state says GitHub Pages is disabled and the intended public URL is unverified.",
+  "rationale": "Data-first review is complete for the retained exact-fact and catalogue-price evidence, with zero missing/changed price facts and no safe exact import among the remaining named cennik deferrals. Do not invent values or reopen Jogger. The next actionable closure item is the existing buyer comparator, whose snapshot/freshness presentation and public deployment are not yet verified.",
   "package_replanning": {
     "from_package_id": "jogger_brochure_20251217_source_wide_residual_inventory_20261218_001",
     "to_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Continue the active Jogger page-19 task: complete final exact-head CI and merge PR #1312; then require exact package/hash approval before protected importer apply.",
+  "next_action": "Improve the existing buyer-facing comparator's source-date/snapshot clarity, then enable and verify its browser publication. Do not create additional reports, infrastructure or cleanup outside the minimum required for publication.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -868,43 +728,38 @@
   },
   "product_closure_plan": {
     "accepted_on": "2026-12-26",
-    "status": "active",
-    "goal": "Close DKB as a reliable buyer-facing product; prioritize current, source-backed six-model data and usability over new infrastructure.",
+    "status": "active — reduced scope accepted 2026-12-29",
+    "goal": "Finish Dacia Knowledge Base as a reliable, published buyer-facing comparison product, prioritizing bulk source-confirmed data completion.",
     "sequence": [
-      "Verify the status of every original audit finding against the live repository; reuse completed fixes and close only findings proven resolved.",
-      "Build a truthful exact-fact reconciliation over retained source reports/import specifications and current master natural keys; do not repeat PDF extraction, OCR or rendering.",
-      "Produce a ranked six-model missing-data backlog and complete eligible facts in bulk, prioritizing prices, powertrain, transmission, drive, consumption, performance, dimensions and equipment.",
-      "Complete AE only where it directly automates source-backed gap detection, duplicate checks, package preparation and validation; preserve the protected importer and exact-manifest approval gate.",
-      "Publish a buyer-facing GitHub Pages shortlist/comparator with filters, prices, equipment, snapshot date and visible unresolved gaps.",
-      "Prepare a stable final release and a repeatable update process after each new official Polish price list."
+      "Bulk-complete eligible missing facts across active configurations using retained official Polish source evidence; reuse existing analyses and never repeat completed PDF extraction, OCR or rendering.",
+      "Keep the existing buyer-facing comparator accurate and functional; show prices, equipment, snapshot date and explicit unresolved gaps.",
+      "Enable and verify browser publication of the comparator.",
+      "Prepare a stable release and run only the required validation on the exact release commit."
     ],
     "definition_of_done": [
-      "All active configurations in scope have current catalogue prices or explicit unresolved status.",
-      "Purchase-critical technical facts are source-backed or explicitly marked with a reason.",
-      "Equipment coverage is source-backed and missing evidence is never converted to not_available.",
-      "No unresolved duplicate semantic attributes or duplicate configuration observations remain.",
-      "Every fact has traceable source identity, date and page/evidence reference.",
-      "A non-technical buyer can compare configurations in a browser without installing Python and can see the data snapshot date.",
-      "The update process is repeatable and the exact release commit passes required validation."
+      "Active configurations have current source-backed catalogue prices or an explicit unresolved status.",
+      "Purchase-critical technical and equipment facts are source-backed or explicitly unresolved; unsupported values are never inferred.",
+      "Every imported fact retains traceable source identity, date and page/evidence reference.",
+      "The buyer-facing comparator works in a browser without Python and clearly shows the data snapshot date and unresolved gaps.",
+      "The published product has a stable, validated release."
     ],
     "operating_constraints": [
-      "Do not repeat verified extraction, OCR, rendering, candidate generation or completed analyses.",
+      "Groups D, R and C are out of scope; do not resume them.",
+      "Use retained source evidence and existing analyses; do not repeat extraction, OCR, rendering or completed comparisons.",
+      "Prioritize actual source-confirmed data entry over planning, reports, automation or documentation.",
+      "Use latest official Polish price lists first and other official documents only for suitable missing facts.",
       "Do not invent values, transfer values between variants or infer equipment applicability.",
-      "Use latest official Polish price lists first; brochures only for appropriate missing fields; configurator only when no suitable official document exists.",
-      "Do not change main branch protection or its six required checks.",
+      "Preserve main branch protection and all six required checks.",
       "Never write master data except through the existing protected importer after explicit approval of the exact package ID and manifest SHA-256.",
-      "Simplify work: data completion takes priority over new infrastructure, report polish and non-blocking defects.",
-      "Defer minor errors until after the bulk data-completion pass; fix immediately only safety/integrity blockers.",
       "Do not use TinyFish."
     ],
-    "immediate_next_action": "ACTION_REQUIRED: approve or decline a narrow trusted-import source-root extension for registered official brochure PDFs. The manifest builder currently rejects PDF/Broszury/ before importer execution. No master data has been changed. Resume by restoring import-plan.json and rerunning plan-only staging only after approval.",
+    "immediate_next_action": "Continue with the next source-confirmed missing-data package using retained evidence; do not resume groups D, R or C.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md",
     "priority_order": [
-      "Bulk-complete source-backed missing data across active configurations.",
-      "Reuse retained source evidence and analyses; do not repeat extraction, OCR, rendering or completed comparisons.",
-      "Defer minor defects and non-blocking semantic questions until after the main data-completion pass.",
-      "Repair immediately only blockers that prevent safe data entry or threaten master-data integrity.",
-      "Finish the buyer-facing comparator and final release after the data-completion pass."
+      "Bulk import of source-confirmed missing data.",
+      "Working buyer-facing comparison tool.",
+      "Browser publication.",
+      "Stable release and required exact-commit validation."
     ]
   },
   "repository_handoff": {
@@ -989,24 +844,48 @@
     ]
   },
   "last_completed_package": {
-    "package_id": "jogger_brochure_pages14_17_equipment_crosswalk_20261227_001",
-    "status": "complete_no_additional_safe_import",
-    "completed_on": "2026-12-27",
+    "package_id": "jogger_expression_ecog120_automatic_elasticity_20261227_001",
+    "status": "complete_applied_and_merged",
+    "completed_on": "2026-12-29",
+    "pull_request": 1327,
+    "merge_commit_sha": "1f284913e5d57a144467f1409e2bc991acbdd0b2",
     "result": {
-      "current_active_jogger_configurations": 13,
-      "reported_residual_feature_fragments": 134,
-      "raw_candidate_ledger_lines": 189,
-      "newly_added_master_rows": 0,
-      "current_expression_automatic_equipment_slots": 120,
-      "current_expression_automatic_equipment_present": 119,
-      "current_expression_automatic_equipment_not_applicable": 1,
-      "current_expression_automatic_equipment_missing": 0,
-      "master_mutations": 0,
-      "pdf_operations": 0
+      "master_file": "data/master/configuration_attribute_values.csv",
+      "imported_rows": 4,
+      "ids": [
+        9354,
+        9355,
+        9356,
+        9357
+      ],
+      "attribute_code": "elasticity_80_120",
+      "master_mutations": 4
     },
-    "scope_note": "The 134 fragments are not 134 missing facts. Existing page-14–17 import evidence and the current 2026-12-08 Jogger cennik cover the defined equipment contract for the active lineup. The live catalogue has 13 active Jogger configurations, not the historical 22-config brochure denominator. For the two new Expression Eco-G 120 automatic configurations, the current cennik completeness report has 119/119 applicable equipment slots present and one not-applicable five-seat third-row window slot. The retained brochure mapping restricts additional page-14–15 use; no unsupported extension or new master row was justified."
+    "scope_note": "The four approved Jogger Expression Eco-G 120 automatic page-19 elasticity values are already in main. Do not re-extract or re-import them."
   },
   "prepared_branch": "policy/official-brochure-import-source-root-20261227",
   "preparation_pull_request": 1312,
-  "expected_manifest_sha256": "22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1"
+  "expected_manifest_sha256": "22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1",
+  "scope_change": {
+    "accepted_on": "2026-12-29",
+    "owner_decision": "Groups D, R and C are removed from the remaining project scope.",
+    "removed_groups": {
+      "D": "Infrastructure and automation expansion, except a narrowly scoped repair strictly necessary for safe import or publication.",
+      "R": "Additional reports, report polish and reporting infrastructure not directly needed to identify or import confirmed missing facts.",
+      "C": "Repository cleanup and cosmetic/non-blocking cleanup."
+    },
+    "retained_priorities": [
+      "Bulk import of source-confirmed missing data across active Dacia configurations.",
+      "A working buyer-facing comparison tool with accurate, current data and visible unresolved gaps.",
+      "Browser publication of the comparison tool.",
+      "A stable, validated release."
+    ],
+    "rule": "Do not reopen removed groups. Perform only the minimum safety/integrity work required to import confirmed facts and publish a reliable product."
+  },
+  "priority_order": [
+    "Bulk import of source-confirmed missing data.",
+    "Working buyer-facing comparison tool.",
+    "Browser publication.",
+    "Stable release and required exact-commit validation."
+  ]
 }
