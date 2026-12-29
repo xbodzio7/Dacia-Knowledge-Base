@@ -245,14 +245,47 @@ def main() -> None:
         cars.append(car)
     cars.sort(key=lambda c: (c["price"], c["model"], c["version"], c["drive"]))
 
+    # Show date coverage for data actually used by this page. These are source
+    # observation dates, not a claim that the manufacturer's offer is current.
+    included = {car["id"] for car in cars}
+
+    def date_span(values: list[str]) -> str:
+        valid = sorted({value for value in values if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", value)})
+        return f"{valid[0]}–{valid[-1]}" if valid else "brak dat w danych"
+
+    price_dates = [car["date"] for car in cars]
+    option_dates = [item["date"] for car in cars for item in car["items"]]
+    paint_dates = [item["date"] for car in cars for item in car["paints"]]
+    equipment_dates = [date for code, attrs in status.items() if code in included
+                       for _, date in attrs.values()]
+    technical_dates = [date for (code, _), entries in observed.items() if code in included
+                       for date, _, _ in entries]
+    freshness = (
+        '<p class="freshness"><strong>Zakres dat źródeł:</strong> '
+        f'ceny bazowe: {date_span(price_dates)}; '
+        f'opcje i pakiety: {date_span(option_dates)}; '
+        f'kolory: {date_span(paint_dates)}; '
+        f'dane techniczne: {date_span(technical_dates)}; '
+        f'statusy wyposażenia: {date_span(equipment_dates)}.</p>'
+        '<p class="freshness-note">Daty oznaczają daty zapisanych obserwacji źródłowych, '
+        'a nie potwierdzenie bieżącej oferty producenta. Poszczególne rodzaje danych '
+        'mogą pochodzić z różnych dokumentów i okresów.</p>'
+        '<p class="freshness-note"><strong>Jak czytać luki:</strong> „brak danych” '
+        'oznacza brak potwierdzonej wartości lub statusu — nie oznacza zera ani braku '
+        'wyposażenia. „Producent nie podaje” oznacza, że producent nie publikuje '
+        'danej wartości. Nieustalony status wyposażenia pozostaje jawnie oznaczony '
+        'jako „brak danych”.</p>'
+    )
+
     data = json.dumps(cars, ensure_ascii=False).replace("<", "\\u003c")
     template = (ROOT / "tools/offer_page_template.html").read_text(encoding="utf-8")
     target = ROOT / "docs/index.html"
     target.parent.mkdir(exist_ok=True)
     target.write_text(template.replace("__DATA__", data).replace(
+        "__FRESHNESS__", freshness).replace(
         "__EQUIPMENT__", (ROOT / "tools/offer_page_equipment_pl.json").read_text(
             encoding="utf-8").replace("<", "\\u003c")), encoding="utf-8",
-                      newline="\n")
+                      newline="\\n")
     print(f"{target.relative_to(ROOT)}: {len(cars)} configurations")
 
 
