@@ -7,6 +7,10 @@
 - Retained historical continuity anchor: workflow run `48153554705`.
 - Retained historical commit anchor: `c82ea20af6236c4fa34b5fd1ca2c07b3f6b6bb93`.
 
+## Latest verified checkpoint
+- PR #1328 merged as `3b3715df0a7eab2e750fd02664e0c968df059ad9`; all six required checks passed on its exact head.
+- The final owner decision and remaining closure scope are recorded immediately below.
+
 ## Final owner decision — 2026-12-29
 The project owner explicitly stopped all further data additions:
 - No new master-data records.
