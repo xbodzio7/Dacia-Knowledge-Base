@@ -8,11 +8,11 @@
 - Default branch: `main`
 - Source of truth: repository
 - Main SHA tracking: dynamic
-- State updated: 2026-12-29
+- State updated: 2026-12-30
 
 ## Phase
 
-**Buyer Comparator Published — Final Release Approval Pending**
+**Buyer Comparator Canonical Parameter and Filter Corrections**
 
 ## Reference delivery
 
@@ -44,7 +44,7 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 **Buyer Comparator Interface Corrections and Final Publication** — `active`
 
-Apply the previously requested fuel-first compatible engine selection and official Striker thumbnail to the existing comparator, then complete publication and browser verification. Use only existing data; no new master records, sources for data assimilation, or imports.
+Correct buyer-comparator parameter identity, Polish naming, duplicate comparison rows, multi-value seat filtering, and visibility of existing technical observations. Reuse existing repository data only; do not add source observations or imports.
 
 ## Autonomy
 
