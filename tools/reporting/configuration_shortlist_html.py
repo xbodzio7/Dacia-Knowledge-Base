@@ -217,6 +217,10 @@ def _scalar_display(
     return value
 
 
+_ATTRIBUTE_CODE_DISPLAY_ALIASES = {
+    "approach_angle": "offroad_approach_angle",
+    "departure_angle": "offroad_departure_angle",
+}
 _WHEEL_FINISH_MATERIAL_ALIASES = {
     "stalowe": ("steel", "stalowe"),
     "steel": ("steel", "stalowe"),
@@ -242,6 +246,11 @@ def normalize_comparison_attribute_rows(rows: list[Mapping[str, str]]) -> list[d
     normalized: list[dict[str, str]] = []
     for source_row in rows:
         row = dict(source_row)
+        source_attribute_code = row.get("attribute_code", "")
+        canonical_code = _ATTRIBUTE_CODE_DISPLAY_ALIASES.get(source_attribute_code, source_attribute_code)
+        if canonical_code != source_attribute_code:
+            row["_source_attribute_code"] = source_attribute_code
+            row["attribute_code"] = canonical_code
         if row.get("attribute_code") != "wheel_finish":
             normalized.append(row)
             continue
@@ -394,6 +403,7 @@ def collect_browser_catalog(
         row for row in core.read_csv(range_path)
         if row.get("configuration_code") in configuration_codes
     ] if range_path.exists() else []
+    range_rows = normalize_comparison_attribute_rows(range_rows)
     seat_rows = [
         row for row in value_rows
         if row.get("attribute_code") == "number_of_seats"
