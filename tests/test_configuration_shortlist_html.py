@@ -531,6 +531,37 @@ process.stdout.write(JSON.stringify({either, minimum}));
         )
 
 
+    def test_jogger_injection_records_are_present_in_browser_comparison_catalog(self) -> None:
+        catalog = collect_browser_catalog(REPOSITORY, ShortlistCriteria())
+        configuration = next(
+            item for item in catalog["configurations"]
+            if item["configuration_code"] == "jogger_expression_5seat_ecog120_automatic"
+        )
+        values = configuration["comparison_values"]
+        self.assertIn("injection_type::petrol", values)
+        self.assertIn("injection_type::lpg", values)
+        self.assertEqual(values["injection_type::petrol"]["display_value"], "bezpośredni")
+        self.assertEqual(values["injection_type::lpg"]["display_value"], "pośredni")
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is required")
+    def test_performance_comparison_label_includes_selected_gear(self) -> None:
+        script = REPOSITORY / "tools" / "reporting" / "configuration_shortlist_selection.js"
+        program = r"""
+const api = require(process.argv[1]);
+process.stdout.write(api.comparisonValueLabel({
+  label: "Elastyczność 80–120 km/h",
+  fuel_type_label: "LPG",
+  gear_number: "4"
+}));
+"""
+        completed = subprocess.run(
+            ["node", "-e", program, str(script)],
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        self.assertEqual(completed.stdout, "Elastyczność 80–120 km/h — LPG — 4. bieg")
+
     def test_comparison_attribute_identity_unifies_legacy_wheel_material_values(self) -> None:
         for raw in ("stalowe", "steel"):
             self.assertEqual(
