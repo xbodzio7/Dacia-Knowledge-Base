@@ -7,7 +7,7 @@
     "source_of_truth": "repository",
     "main_sha_tracking": "dynamic"
   },
-  "phase": "Buyer Comparator Publication and Final Project Closure",
+  "phase": "Buyer Comparator Published — Final Release Approval Pending",
   "reference_delivery": {
     "name": "Sandero Stepway Full Modal Evidence Boundary",
     "pull_request": 638,
@@ -54,9 +54,30 @@
     "package_id": "buyer_comparator_interface_finalization_20261229_001",
     "kind": "buyer_facing_product_delivery",
     "name": "Buyer Comparator Interface Corrections and Final Publication",
-    "status": "active",
+    "status": "complete_browser_verified",
     "goal": "Apply the previously requested fuel-first compatible engine selection and official Striker thumbnail to the existing comparator, then complete publication and browser verification. Use only existing data; no new master records, sources for data assimilation, or imports.",
-    "next_action": "Finish regression coverage for fuel/model/version-dependent engine choices and Striker's official Dacia thumbnail with deterministic offline SVG fallback; pass all six required PR checks, deploy, verify both published interfaces, and close the project."
+    "next_action": "Await owner approval before creating a stable release tag. Do not add data or expand scope.",
+    "completion": {
+      "completed_on": "2026-12-29",
+      "pull_request": 1337,
+      "branch": "fix-canonical-comparison-attribute-rows-20261229",
+      "head_sha": "e952e53e8c6e270ed69504c23b22ff7955ae9b2b",
+      "merge_commit_sha": "09af4518744fb43561452b3801bf3a3c76e041bc",
+      "required_checks": "6/6 passed on exact PR head",
+      "pages_workflow_run": 52613831226,
+      "pages_deployment": "success",
+      "public_urls": [
+        "https://xbodzio7.github.io/Dacia-Knowledge-Base/",
+        "https://xbodzio7.github.io/Dacia-Knowledge-Base/chatgpt.html"
+      ],
+      "browser_verification": "Both public interfaces loaded in Opera. ChatGPT shortlist exposes the Striker model selector and Striker configuration cards using the shared official ONE_DACIA_PP_XLARGE_DENSITY1/d_brandSite_carPicker_1.png endpoint also used by other model families. The obsolete grade_carrousel_thumb_1_small endpoint is absent.",
+      "comparison_mapping": "Regression suite passed for canonical wheel_material rows, Polish/English material aliases, separation of real wheel_finish values, and preservation of source provenance. Published runtime interaction of the comparison table could not be exercised because the available Opera connector exposes no click action.",
+      "data_scope": "No master-data rows, new sources, or imports; existing data only.",
+      "limitations": [
+        "The comparison-table interaction itself was not click-tested in Opera; the connector has no click capability.",
+        "No stable release tag was created; owner approval is required before creating a release tag."
+      ]
+    }
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -581,7 +602,7 @@
     "reason": "The owner explicitly ended further data additions and requested completion of the remaining product, publication and release work only.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-29."
   },
-  "next_action": "Inspect and minimally correct the existing comparator's snapshot/source-date and unresolved-gap presentation, enable browser publication, verify the public site, and complete the stable release. No new master-data records, source-data additions, or imports.",
+  "next_action": "Await owner approval before creating a stable release tag; comparator publication and available browser verification are complete.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -729,7 +750,7 @@
   },
   "product_closure_plan": {
     "accepted_on": "2026-12-29",
-    "status": "active — final closure only; new data additions stopped",
+    "status": "published_and_browser_verified_release_tag_pending_owner_approval",
     "goal": "Finish Dacia Knowledge Base as a reliable, published buyer-facing comparison product using only the data already present in the repository.",
     "sequence": [
       "Finish the existing buyer-facing comparator using only data already present; clearly identify the data snapshot, per-source dates and unresolved gaps.",
@@ -750,7 +771,7 @@
       "Preserve main branch protection and all six required checks.",
       "Do not use TinyFish."
     ],
-    "immediate_next_action": "Finish and publish the existing comparator using repository data only; then verify the public site and stable release.",
+    "immediate_next_action": "Obtain explicit owner approval before creating a stable release tag. The comparator is published and both interfaces load; click-level comparison interaction remains unverified because the available browser connector has no click capability.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md",
     "priority_order": [
       "Finish existing buyer-facing comparator.",
