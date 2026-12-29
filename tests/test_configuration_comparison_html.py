@@ -53,6 +53,25 @@ class ConfigurationComparisonHtmlTests(unittest.TestCase):
         self.assertIn("not_stated", rendered)
         self.assertIn("different_version_different_transmission", rendered)
 
+    def test_render_uses_canonical_polish_wheel_labels_and_values(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            _, _, _, report = self.report(Path(directory))
+        report["pairs"][0]["technical"] = [
+            {
+                "attribute_code": "wheel_material",
+                "attribute_name": "Wheel material",
+                "category": "Wheels",
+                "left": {"state": "recorded", "value": "steel", "display_value": "stalowe", "source_code": "src_a"},
+                "right": {"state": "recorded", "value": "alloy", "display_value": "aluminiowe", "source_code": "src_b"},
+                "comparison": "different",
+            }
+        ]
+        rendered = render_html(report)
+        self.assertIn("Materiał obręczy kół", rendered)
+        self.assertIn("stalowe", rendered)
+        self.assertIn("aluminiowe", rendered)
+        self.assertNotIn("Wheel material", rendered)
+
     def test_render_escapes_labels_and_values(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             _, _, _, report = self.report(Path(directory))
