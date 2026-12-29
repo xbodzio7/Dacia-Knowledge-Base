@@ -112,7 +112,7 @@ SCOPES = {
         "equal_prices": 0,
         "different_prices": 3,
         "equipment_differences": 28,
-        "total_differences": 31,
+        "total_differences": 30,
     },
     "mildhybrid130_4x4": {
         "spec": REPOSITORY / "data" / "reporting" / "duster_mildhybrid130_4x4_completeness.json",
