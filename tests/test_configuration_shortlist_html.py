@@ -21,6 +21,7 @@ from reporting.configuration_shortlist import (  # noqa: E402
 )
 from reporting.configuration_shortlist_html import (  # noqa: E402
     collect_browser_catalog,
+    normalize_comparison_attribute_rows,
     render_html,
 )
 
@@ -84,6 +85,30 @@ class ConfigurationShortlistHtmlTests(unittest.TestCase):
             repository,
             criteria or ShortlistCriteria(),
         )
+
+    def test_legacy_wheel_finish_material_aliases_share_canonical_comparison_row(self) -> None:
+        rows = [
+            {"configuration_code": "steel_en", "attribute_code": "wheel_material", "value": "steel", "source_code": "src_en"},
+            {"configuration_code": "steel_pl", "attribute_code": "wheel_finish", "value": "stalowe", "source_code": "src_pl"},
+            {"configuration_code": "alloy_en", "attribute_code": "wheel_material", "value": "alloy", "source_code": "src_en"},
+            {"configuration_code": "alloy_pl", "attribute_code": "wheel_finish", "value": "aluminiowe", "source_code": "src_pl"},
+            {"configuration_code": "black_alloy", "attribute_code": "wheel_finish", "value": "czarne aluminiowe", "source_code": "src_pl"},
+        ]
+        normalized = normalize_comparison_attribute_rows(rows)
+        by_configuration = {}
+        for row in normalized:
+            by_configuration.setdefault(row["configuration_code"], []).append(row)
+        self.assertEqual(by_configuration["steel_pl"][0]["attribute_code"], "wheel_material")
+        self.assertEqual(by_configuration["steel_pl"][0]["_display_value_override"], "stalowe")
+        self.assertEqual(by_configuration["alloy_pl"][0]["attribute_code"], "wheel_material")
+        self.assertEqual(by_configuration["alloy_pl"][0]["_display_value_override"], "aluminiowe")
+        self.assertEqual(
+            {(row["attribute_code"], row.get("_display_value_override")) for row in by_configuration["black_alloy"]},
+            {("wheel_material", "aluminiowe"), ("wheel_finish", "czarne")},
+        )
+        self.assertEqual(rows[1]["attribute_code"], "wheel_finish")
+        self.assertEqual(rows[1]["value"], "stalowe")
+        self.assertEqual(rows[4]["value"], "czarne aluminiowe")
 
     def test_catalog_contains_complete_snapshot_facets_and_provenance(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
