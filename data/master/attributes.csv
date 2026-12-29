@@ -6,7 +6,7 @@ id,code,category,name,data_type,unit,description,status
 5,vehicle_width,Dimensions,Width,integer,mm,Overall vehicle width,active
 6,vehicle_height,Dimensions,Height,integer,mm,Overall vehicle height,active
 7,wheelbase,Dimensions,Wheelbase,integer,mm,Distance between axles,active
-8,boot_capacity,Capacities,Boot capacity,integer,L,Luggage compartment volume,active
+8,boot_capacity,Capacities,Pojemność bagażnika,integer,L,Luggage compartment volume,active
 9,co2_emissions,Emissions,CO2 emissions,decimal,g/km,Combined WLTP CO2 emissions,active
 10,fuel_consumption_combined,Consumption,Combined fuel consumption,decimal,l/100 km,Combined WLTP fuel consumption,active
 11,android_auto,Infotainment,Android Auto,boolean,,Android Auto support,active
@@ -21,7 +21,7 @@ id,code,category,name,data_type,unit,description,status
 20,cylinder_configuration,Engine,Cylinder configuration,enum,,"Inline, V, Boxer etc.",active
 21,valves_per_cylinder,Engine,Valves per cylinder,integer,,Number of valves per cylinder,active
 22,aspiration_type,Engine,Aspiration,enum,,Naturally aspirated or turbocharged,active
-23,injection_type,Engine,Injection type,enum,,Fuel injection system,active
+23,injection_type,Engine,Rodzaj wtrysku paliwa,enum,,Fuel injection system,active
 24,compression_ratio,Engine,Compression ratio,decimal,,Engine compression ratio,active
 25,max_power_rpm,Engine,Maximum power RPM,integer,rpm,Engine speed at maximum power,active
 26,max_torque_rpm,Engine,Maximum torque RPM,integer,rpm,Engine speed at maximum torque,active
@@ -106,7 +106,7 @@ id,code,category,name,data_type,unit,description,status
 105,acceleration_0_100,Performance,0-100 km/h acceleration,decimal,s,Acceleration from 0 to 100 km/h,active
 106,acceleration_0_50,Performance,0-50 km/h acceleration,decimal,s,Acceleration from 0 to 50 km/h,active
 107,standing_km,Performance,Standing kilometre,decimal,s,Time required to cover one kilometre from standstill,active
-108,elasticity_80_120,Performance,80-120 km/h elasticity,decimal,s,Acceleration from 80 to 120 km/h,active
+108,elasticity_80_120,Performance,Elastyczność 80–120 km/h,decimal,s,Acceleration from 80 to 120 km/h,active
 109,power_to_weight_ratio,Performance,Power-to-weight ratio,decimal,kW/t,Power to vehicle mass ratio,active
 110,torque_to_weight_ratio,Performance,Torque-to-weight ratio,decimal,Nm/t,Torque to vehicle mass ratio,active
 111,maximum_gradeability,Performance,Maximum gradeability,integer,%,Maximum climb capability,active
@@ -145,7 +145,7 @@ id,code,category,name,data_type,unit,description,status
 146,spare_wheel_type,Wheels,Spare wheel type,string,,Type of spare wheel supplied with the vehicle,active
 147,tyre_pressure_monitoring_system,Safety,Tyre pressure monitoring system,boolean,,Vehicle equipped with a tyre pressure monitoring system (TPMS),active
 148,wheel_bolt_pattern,Wheels,Wheel bolt pattern,string,,Wheel bolt pattern specification (e.g. 5x114.3),active
-149,wheel_material,Wheels,Wheel material,string,,Primary wheel material (e.g. steel or alloy),active
+149,wheel_material,Wheels,Materiał obręczy kół,string,,Primary wheel material (e.g. steel or alloy),active
 150,wheel_finish,Wheels,Wheel finish,string,,"Wheel finish (e.g. painted, machined, diamond-cut)",active
 151,locking_wheel_bolts,Wheels,Locking wheel bolts,boolean,,Vehicle equipped with locking wheel bolts,active
 152,self_sealing_tyres,Wheels,Self-sealing tyres,boolean,,Vehicle equipped with self-sealing tyres,active
@@ -380,9 +380,9 @@ id,code,category,name,data_type,unit,description,status
 386,hybrid_battery_capacity_source_stated,Hybrid System,Source-stated hybrid battery capacity,decimal,kWh,"Hybrid battery capacity exactly as stated by the source without classifying it as gross, net or usable.",active
 387,cargo_volume_without_spare_wheel_iso3832,Capacities,Cargo volume without spare wheel (ISO 3832),integer,dm3,Maximum luggage-compartment volume without a spare wheel measured according to ISO 3832.,active
 388,maximum_cargo_volume_iso3832,Capacities,Maximum cargo volume (ISO 3832),integer,dm3,Maximum source-stated luggage-compartment volume measured according to ISO 3832.,active
-389,turning_circle_between_kerbs,Performance,Turning circle between kerbs,decimal,m,Minimum turning-circle diameter explicitly measured between kerbs; distinct from wheel-track and unspecified turning-circle observations.,active
-390,turning_circle_wheel_track,Performance,Turning circle by wheel track,decimal,m,Minimum turning-circle diameter explicitly stated using the wheel-track basis; distinct from between-kerbs and unspecified observations.,active
-391,maximum_kerb_weight,Weights,Maximum kerb weight,integer,kg,Maximum vehicle kerb weight explicitly qualified as maximum by the source; distinct from minimum and unqualified kerb-weight observations.,active
+389,turning_circle_between_kerbs,Performance,Średnica zawracania mierzona między krawężnikami,decimal,m,Minimum turning-circle diameter explicitly measured between kerbs; distinct from wheel-track and unspecified turning-circle observations.,active
+390,turning_circle_wheel_track,Performance,Średnica zawracania według rozstawu kół,decimal,m,Minimum turning-circle diameter explicitly stated using the wheel-track basis; distinct from between-kerbs and unspecified observations.,active
+391,maximum_kerb_weight,Weights,Maksymalna masa własna,integer,kg,Maximum vehicle kerb weight explicitly qualified as maximum by the source; distinct from minimum and unqualified kerb-weight observations.,active
 392,payload,Weights,Payload,integer,kg,Source-stated payload observation. Exact values use the scalar table and bounded intervals use the range table; distinct from an explicitly stated maximum payload.,active
 393,type2_charging_cable_supplied,Electric System,Type 2 charging cable supplied,boolean,,Physical Type 2 charging cable supplied with the vehicle for wallbox and public-terminal charging; distinct from the vehicle charging-connector standard.,active
 394,domestic_socket_charging_cable,Electric System,Domestic-socket charging cable,boolean,,Charging cable enabling vehicle charging from a domestic mains socket; represented independently from the supplied Type 2 cable.,active
