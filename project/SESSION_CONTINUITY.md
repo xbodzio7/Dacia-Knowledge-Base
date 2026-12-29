@@ -2,42 +2,43 @@
 
 ## Canonical state
 - Repository: xbodzio7/Dacia-Knowledge-Base, GitHub-first.
-- project/state.json is the canonical task and scope record.
-- Retained historical continuity anchor: workflow run `48153554705` (preserved for the accelerated-release contract).
+- `project/state.json` is the canonical task and scope record.
+- PR #1328 has merged successfully as `3b3715df0a7eab2e750fd02664e0c968df059ad9`; all six required checks passed on its exact head.
+- Retained historical continuity anchor: workflow run `48153554705`.
 - Retained historical commit anchor: `c82ea20af6236c4fa34b5fd1ca2c07b3f6b6bb93`.
-- Latest confirmed data completion: Jogger Expression Eco-G 120 automatic elasticity package, PR #1327, merge commit 1f284913e5d57a144467f1409e2bc991acbdd0b2.
-- Four approved observations were imported to data/master/configuration_attribute_values.csv, IDs 9354–9357. Do not revisit or re-import them.
 
-## Latest verified checkpoint
-- The four Jogger Expression Eco-G 120 automatic elasticity observations were imported and merged in PR #1327 (merge commit `1f284913e5d57a144467f1409e2bc991acbdd0b2`).
-- PR #1328 records the owner-approved reduced project scope; it must pass the required checks before that scope update is considered published.
+## Final owner decision — 2026-12-29
+The project owner explicitly stopped all further data additions:
+- No new master-data records.
+- No new source-data additions or evidence assimilation.
+- No new imports or write-back operations.
+- Use only data and analyses already present in the repository.
 
-## Accepted scope change — 2026-12-29
-The project owner explicitly removed groups D, R and C:
+The only remaining work is:
+1. Finish the existing buyer-facing comparator using existing data.
+2. Publish it for browser use and verify the public site.
+3. Produce a stable, validated release.
+
+Groups D, R and C remain out of scope except for the minimum publication work:
 - D: infrastructure/automation expansion.
 - R: additional reports and report polish.
 - C: repository cleanup and unrelated maintenance.
 
-Remaining priorities, in order:
-1. Bulk import source-confirmed missing data across active configurations.
-2. Keep the buyer-facing comparison tool working and accurate.
-3. Publish it for browser use.
-4. Produce a stable release with required exact-commit validation.
-
-Do not reopen D, R or C. Do not substitute planning, reports or infrastructure work for actual data completion.
+## Existing comparator and publication checkpoint
+- Existing buyer page: `docs/index.html`.
+- Generator: `tools/offer_page.py`; template: `tools/offer_page_template.html`.
+- The page currently contains 82 configurations across seven model labels.
+- Generator currently carries individual price/option dates into the page, but does not state an overall source-data snapshot or explain the date coverage.
+- Intended URL: https://xbodzio7.github.io/Dacia-Knowledge-Base/
+- Pages was previously recorded as disabled; public deployment has not been verified.
+- No new data may be added to make the comparator appear more current. Dates and gaps must be derived only from existing repository records and presented honestly.
 
 ## Execution guardrails
-- Continue from retained official source evidence and existing analyses; do not repeat PDF extraction, OCR, rendering or completed comparisons.
-- Use latest official Polish price lists first; other official documents only for suitable missing facts.
-- Never infer unsupported values or transfer facts between variants.
-- Master writes only through the protected importer after explicit approval of the exact package ID and manifest SHA-256.
+- GitHub-first; no local repository sync, terminal/Git Bash, Work, Codex or TinyFish.
 - Preserve main branch protection and all six required checks.
-- GitHub-first; no local repo sync, terminal/Git Bash, Work, Codex or TinyFish.
-
-## Latest data disposition
-- The retained six-family current-cennik reconciliation found 2,278 exact-fact ledger entries already correct and all 75 retained catalogue-price facts already correct.
-- Remaining named cennik items are semantic ambiguities or source conflicts, not safe exact import candidates. Do not invent values or reopen Jogger.
-- The current buyer page contains 82 active configurations across seven model labels; the canonical handoff records Pages as disabled and the intended public URL as unverified.
+- Do not repeat completed PDF extraction, OCR, rendering or comparisons.
+- Do not invent dates, values, source status or publication success.
+- Merge only after all six required checks pass on the exact PR head.
 
 ## Next action
-Continue with buyer comparator freshness/snapshot clarity and browser publication. Do not resume groups D, R or C.
+Finish the existing comparator's snapshot/date and unresolved-gap presentation, then enable and verify browser publication. No new data or imports.
