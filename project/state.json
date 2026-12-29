@@ -914,12 +914,15 @@
       "Added distinct Polish names for maximum kerb weight and turning-circle measurement bases.",
       "Added gear number to performance comparison labels.",
       "Changed seat filter to support multiple exact seat counts and an explicit minimum-seat mode.",
-      "Added regression coverage for seat modes, injection values, gear labels, alias identity and unique names."
+      "Added regression coverage for seat modes, injection values, gear labels, alias identity and unique names.",
+      "Added Polish labels for the cargo measurement basis and compartment context values.",
+      "Added a regression test that LPG / benzyna filtering retains the existing Mild Hybrid-G 140 configurations."
     ],
     "findings": [
       "Jogger injection_type observations exist for petrol and LPG across the listed Eco-G configurations; regular Sandero III currently has no injection_type observation in the master values. Sandero Stepway does have fuel-specific injection observations.",
       "Cargo volume records include separate measurement units and loading contexts; preserve distinct VDA/ISO and folded-seat/cover-height observations.",
-      "Turning-circle concepts with different measurement bases must remain distinct; aliases only merge verified equivalent identities."
+      "Turning-circle concepts with different measurement bases must remain distinct; aliases only merge verified equivalent identities.",
+      "The LPG / benzyna fuel enum is lpg_petrol; the existing Mild Hybrid-G 140 configurations use that exact fuel code and are covered by a browser-filter regression test."
     ],
     "restrictions": [
       "No new technical observations or imports.",
