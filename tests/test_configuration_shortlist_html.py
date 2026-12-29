@@ -144,6 +144,7 @@ class ConfigurationShortlistHtmlTests(unittest.TestCase):
         ):
             self.assertIn(f'id="{control}"', rendered)
         self.assertNotIn('id="required-standard-equipment"', rendered)
+        self.assertLess(rendered.index('id="fuel-types"'), rendered.index('id="powertrains"'))
         self.assertIn('>Wyposażenie\n      <select id="required-equipment"', rendered)
         self.assertIn('.filters{display:grid;grid-template-columns:1fr', rendered)
         self.assertIn(':root{color-scheme:dark;', rendered)
