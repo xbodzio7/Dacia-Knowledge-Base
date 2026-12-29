@@ -64,5 +64,7 @@
   "wheel_finish": "Wykończenie obręczy kół",
   "wheel_material": "Materiał obręczy kół",
   "wheel_size": "Rozmiar obręczy kół",
-  "wheelbase": "Rozstaw osi"
+  "wheelbase": "Rozstaw osi",
+  "offroad_approach_angle": "Kąt natarcia",
+  "offroad_departure_angle": "Kąt zejścia"
 }
