@@ -59,3 +59,12 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - No master-data rows, imports, or new data observations were added. The Striker image is an interface asset/source reference only.
 - Validation and deployment are pending the PR checks; do not mark the roadmap items complete until all six required checks pass and the deployed browser output is verified.
 - Continue this same task; do not restart data work or create a new data-product release/tag.
+
+## Comparison attribute identity normalization — 2026-12-29
+- The owner requested that semantically identical comparison parameters always appear in the same row, regardless of model or source language. The active package is `buyer_comparator_attribute_normalization_20261229_001`.
+- Canonical wheel semantics are documented in D-016: `wheel_material` = steel/alloy; `wheel_design` = commercial design (e.g. ERALIA/TAMIA); `wheel_finish` = visual treatment (e.g. bi-tone).
+- The current master CSV contains legacy observations under `wheel_finish` whose values are actually material descriptions: 9 `stalowe`, 3 `aluminiowe`, 1 `ciemne stalowe`, and 2 `czarne aluminiowe`. Two further `wheel_finish=black` rows are legitimate finish observations and remain under `wheel_finish`.
+- Added presentation-layer normalization in `tools/reporting/configuration_shortlist_html.py`: exact Polish/English material aliases map to `wheel_material`; explicit compound descriptors such as “czarne aluminiowe” / “black alloy” produce material and finish display states; existing raw values and source provenance are not changed in master data.
+- The 422-row attribute catalogue has three exact duplicate English display names: `approach_angle` / `offroad_approach_angle`, `departure_angle` / `offroad_departure_angle`, and `gear_count` / `number_of_gears`. The two angle pairs have identical descriptions and units and are mapped to the established off-road canonical codes for comparison. The gear-count pair is deliberately not merged: one definition says forward gears, the other transmission gears, so their semantics are not proven identical.
+- Added Polish labels for the canonical approach/departure angle rows and regression tests for Polish/English wheel aliases, compound values, provenance-preserving in-memory normalization and duplicate angle-code identity.
+- No master CSV, source registry, evidence record, import, or data release was changed or added. Validation and publication are pending.
