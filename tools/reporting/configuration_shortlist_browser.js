@@ -584,21 +584,26 @@ model_codes: []
     };
 
     const models = document.querySelector("#models");
+    const versions = document.querySelector("#versions");
     models.addEventListener("change", () => {
-      const selectedVersions = selectedVersionCodes(document.querySelector("#versions"));
+      const selectedVersions = selectedVersionCodes(versions);
       populateVersions(catalog, selectedValues(models), selectedVersions, selectedValues(document.querySelector("#fuel-types")));
       populatePowertrains(catalog, selectedValues(document.querySelector("#powertrains")));
       update();
     });
     const fuelTypes = document.querySelector("#fuel-types");
     fuelTypes.addEventListener("change", () => {
-      const selectedVersions = selectedVersionCodes(document.querySelector("#versions"));
+      const selectedVersions = selectedVersionCodes(versions);
       populateVersions(catalog, selectedValues(models), selectedVersions, selectedValues(fuelTypes));
       populatePowertrains(catalog, selectedValues(document.querySelector("#powertrains")));
       update();
     });
+    versions.addEventListener("change", () => {
+      populatePowertrains(catalog, selectedValues(document.querySelector("#powertrains")));
+      update();
+    });
     for (const element of document.querySelectorAll("#filters input, #filters select")) {
-      if (element === models || element === fuelTypes) continue;
+      if (element === models || element === fuelTypes || element === versions) continue;
       element.addEventListener(element.tagName === "SELECT" ? "change" : "input", update);
     }
     document.querySelector("#reset").addEventListener("click", () => {
