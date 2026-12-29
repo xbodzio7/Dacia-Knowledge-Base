@@ -96,6 +96,8 @@ class ConfigurationShortlistHtmlTests(unittest.TestCase):
             {"configuration_code": "black_alloy_en", "attribute_code": "wheel_finish", "value": "black alloy", "source_code": "src_en"},
             {"configuration_code": "angle_a", "attribute_code": "approach_angle", "value": "22", "source_code": "src_pl"},
             {"configuration_code": "angle_b", "attribute_code": "offroad_approach_angle", "value": "22", "source_code": "src_en"},
+            {"configuration_code": "departure_a", "attribute_code": "departure_angle", "value": "30", "source_code": "src_pl"},
+            {"configuration_code": "black_finish", "attribute_code": "wheel_finish", "value": "black", "source_code": "src_en"},
         ]
         normalized = normalize_comparison_attribute_rows(rows)
         by_configuration = {}
@@ -119,6 +121,9 @@ class ConfigurationShortlistHtmlTests(unittest.TestCase):
         self.assertEqual(by_configuration["angle_a"][0]["attribute_code"], "offroad_approach_angle")
         self.assertEqual(by_configuration["angle_a"][0]["_source_attribute_code"], "approach_angle")
         self.assertEqual(by_configuration["angle_b"][0]["attribute_code"], "offroad_approach_angle")
+        self.assertEqual(by_configuration["departure_a"][0]["attribute_code"], "offroad_departure_angle")
+        self.assertEqual(by_configuration["black_finish"][0]["attribute_code"], "wheel_finish")
+        self.assertEqual(by_configuration["black_finish"][0]["value"], "black")
 
     def test_catalog_contains_complete_snapshot_facets_and_provenance(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
