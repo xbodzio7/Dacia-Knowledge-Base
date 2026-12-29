@@ -2,10 +2,10 @@
   "report_metadata": {
     "schema_version": 1,
     "report_id": "dacia_my26_current_cennik_live_master_inventory_20261226_001",
-    "generated_at": "2026-12-29T18:54:09.308422+00:00",
+    "generated_at": "2026-12-29T21:06:42.390209+00:00",
     "reviewed_on": "2026-12-29",
     "repository": "xbodzio7/Dacia-Knowledge-Base",
-    "base_commit_sha": "56c5583ddf2948c2531dfd24c723f6ea38792349",
+    "base_commit_sha": "09af4518744fb43561452b3801bf3a3c76e041bc",
     "input_files": [
       {
         "path": "data/source_intake/official_cennik_source_priority_20261215.json",
@@ -159,7 +159,7 @@
       "evidence_refs": [
         "GitHub Actions run 51999034361"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "2,278 retained import-spec facts were already_correct; no duplicate declarations or master writes."
     },
     {
@@ -168,7 +168,7 @@
       "evidence_refs": [
         "verified prior result 75/75"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "75 retained exact catalogue-price facts matched; comparison was not rerun."
     },
     {
@@ -177,7 +177,7 @@
       "evidence_refs": [
         "retained Bigster Hybrid 155 dimension follow-up"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "18 selected Bigster Hybrid 155 dimension slots were already present."
     },
     {
@@ -186,7 +186,7 @@
       "evidence_refs": [
         "data/reporting/striker_my26_technical_data_review_20261124_001.json"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "121 Striker page-7 dimension observations were already present."
     },
     {
@@ -195,7 +195,7 @@
       "evidence_refs": [
         "data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "Bigster — page 7: Paired 4x2/4x4 dimensions lack exact drivetrain pairing.",
       "disposition": "semantic_deferral"
     },
@@ -205,7 +205,7 @@
       "evidence_refs": [
         "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "Sandero / Sandero Stepway — technical table: Injection and LPG-capacity semantics remain ambiguous.",
       "disposition": "semantic_deferral"
     },
@@ -215,7 +215,7 @@
       "evidence_refs": [
         "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "Jogger — page 9: Four Eco-G 120 automatic elasticity slots are not stated in the current cennik.",
       "disposition": "semantic_deferral"
     },
@@ -225,7 +225,7 @@
       "evidence_refs": [
         "data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.json"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "Spring — page 4: P marker applicability has no authoritative legend.",
       "disposition": "semantic_deferral"
     },
@@ -235,7 +235,7 @@
       "evidence_refs": [
         "data/reporting/striker_my26_technical_data_review_20261124_001.json"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "Striker — page 6: Hybrid 155 CO2 pair lacks exact grade/wheel applicability.",
       "disposition": "semantic_deferral"
     },
@@ -245,7 +245,7 @@
       "evidence_refs": [
         "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "Duster — technical table: 230/260 V conflict remains unresolved.",
       "disposition": "conflict"
     },
@@ -255,7 +255,7 @@
       "evidence_refs": [
         "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "Jogger — commercial matrix: Metallic-paint applicability remains unresolved.",
       "disposition": "needs_review"
     },
@@ -265,7 +265,7 @@
       "evidence_refs": [
         "data/reporting/bigster_my26_20261001_hdc_applicability_evidence_review_20261119_001.json"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "Bigster — equipment matrix: Hill-descent-control grade/drivetrain applicability remains unresolved.",
       "disposition": "needs_review"
     },
@@ -275,7 +275,7 @@
       "evidence_refs": [
         "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "Spring — technical table: Power/battery source conflict remains unresolved.",
       "disposition": "conflict"
     },
@@ -285,7 +285,7 @@
       "evidence_refs": [
         "data/reporting/striker_my26_technical_data_review_20261124_001.json"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "Striker — technical table: Tyre fitment and interior-dimension applicability remain unresolved.",
       "disposition": "needs_review"
     },
@@ -295,7 +295,7 @@
       "evidence_refs": [
         "data/reporting/dacia_my26_cennik_technical_equipment_residual_coverage_20261121_001.json"
       ],
-      "last_verified_at": "2026-12-29T18:54:09.308422+00:00",
+      "last_verified_at": "2026-12-29T21:06:42.390209+00:00",
       "summary": "Sandero / Sandero Stepway — technical/equipment pages: Interior dimensions and trim semantics remain unresolved.",
       "disposition": "needs_review"
     }
