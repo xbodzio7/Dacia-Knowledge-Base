@@ -7,7 +7,7 @@
     "source_of_truth": "repository",
     "main_sha_tracking": "dynamic"
   },
-  "phase": "Buyer Comparator Publication and Final Project Closure",
+  "phase": "Buyer Comparator Attribute Normalization and Final Publication",
   "reference_delivery": {
     "name": "Sandero Stepway Full Modal Evidence Boundary",
     "pull_request": 638,
@@ -51,12 +51,13 @@
     }
   },
   "next_package": {
-    "package_id": "buyer_comparator_interface_finalization_20261229_001",
+    "package_id": "buyer_comparator_attribute_normalization_20261229_001",
     "kind": "buyer_facing_product_delivery",
-    "name": "Buyer Comparator Interface Corrections and Final Publication",
+    "name": "Canonical Comparison Attribute Identity and Multilingual Display Normalization",
     "status": "active",
-    "goal": "Apply the previously requested fuel-first compatible engine selection and official Striker thumbnail to the existing comparator, then complete publication and browser verification. Use only existing data; no new master records, sources for data assimilation, or imports.",
-    "next_action": "Finish regression coverage for fuel/model/version-dependent engine choices and Striker's official Dacia thumbnail with deterministic offline SVG fallback; pass all six required PR checks, deploy, verify both published interfaces, and close the project."
+    "goal": "Ensure semantically identical configuration parameters share one comparison row across models and source languages, correcting legacy wheel material observations at presentation time while preserving source values and provenance.",
+    "next_action": "Complete regression validation for wheel material/finish aliases and exact duplicate attribute definitions; review remaining semantically similar catalogue identifiers without merging distinct concepts; pass all six required PR checks, publish GitHub Pages and verify the actual comparison rows in both public interfaces.",
+    "scope_note": "Presentation-layer normalization only. Do not mutate master data, add records or sources, run imports, or create a data release/tag."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -573,15 +574,15 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; validate and merge PR #1303, then verify the post-merge canonical six-family report-refresh workflow and generated report registry.",
     "rationale": "The run-51999034361 receipt consumer and canonical report generation are implemented. The canonical baseline-repair automation synchronized the state summary after the state checkpoint update. GitHub marks workflow runs on the latest bot-generated commit action_required; the branch must receive a user-authored checkpoint commit and then complete all six exact-head checks before merge."
   },
-  "next_package_selection": "On 2026-12-29 the owner restored two previously requested interface corrections to the existing comparator's finalization scope: fuel-first engine selection constrained by existing model/version/fuel compatibility, and the missing official Dacia Striker thumbnail with deterministic offline fallback. This does not reopen data completion: no master-data records, source-data assimilation, or imports are authorized. The only remaining work is to finish these UI corrections, publish and verify the existing Claude/ChatGPT comparator, and complete its stable validated release.",
-  "rationale": "This is a bounded re-selection of the existing buyer-facing product delivery package after recovering the owner's original interface feedback. The package now explicitly includes the fuel-first compatible engine selector and Striker's official thumbnail, which had remained deferred and were visibly incomplete. It uses only existing configuration compatibility and a manufacturer image asset for presentation; it does not add master-data observations or restart the data-completion programme.",
+  "next_package_selection": "On 2026-12-29 the owner explicitly requested correction of inconsistent comparison parameter rows and multilingual naming. This bounded package normalizes display identity for proven semantic aliases using existing observations only; it does not resume data completion or authorize master-data changes.",
+  "rationale": "Repository inspection confirmed that wheel_material is the canonical material attribute and wheel_finish is defined for visual treatments, but legacy rows store 'stalowe', 'aluminiowe', 'ciemne stalowe' and 'czarne aluminiowe' under wheel_finish. The comparison UI currently groups strictly by attribute_code, splitting the same material into separate rows. The catalogue also contains exact duplicate approach/departure angle definitions. The correction belongs in the comparison presentation mapping and regression tests; source records, dates and provenance remain untouched.",
   "package_replanning": {
-    "from_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
-    "to_package_id": "buyer_comparator_snapshot_and_publication_20261229_001",
-    "reason": "The owner explicitly ended further data additions and requested completion of the remaining product, publication and release work only.",
+    "from_package_id": "buyer_comparator_interface_finalization_20261229_001",
+    "to_package_id": "buyer_comparator_attribute_normalization_20261229_001",
+    "reason": "The owner issued a new explicit comparator correction request after the prior interface publication checkpoint.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-29."
   },
-  "next_action": "Inspect and minimally correct the existing comparator's snapshot/source-date and unresolved-gap presentation, enable browser publication, verify the public site, and complete the stable release. No new master-data records, source-data additions, or imports.",
+  "next_action": "Normalize semantically identical comparison attribute identities across models and source languages using presentation-layer aliases only; validate tests, publish and verify the public comparator. No master-data mutations or imports.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -750,7 +751,7 @@
       "Preserve main branch protection and all six required checks.",
       "Do not use TinyFish."
     ],
-    "immediate_next_action": "Finish and publish the existing comparator using repository data only; then verify the public site and stable release.",
+    "immediate_next_action": "Complete the owner-requested comparison attribute identity correction, then verify the published comparator; retain the no-new-data/no-import restriction.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md",
     "priority_order": [
       "Finish existing buyer-facing comparator.",
