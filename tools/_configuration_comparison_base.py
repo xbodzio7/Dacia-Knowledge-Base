@@ -439,9 +439,16 @@ def recorded_technical_state(
 ) -> dict[str, Any]:
     value = str(row.get("value", ""))
     data_type = str(attribute.get("data_type", ""))
+    display_value = value
+    attribute_code = str(attribute.get("attribute_code", ""))
+    if attribute_code == "wheel_material":
+        display_value = {"steel": "stalowe", "alloy": "aluminiowe", "stalowe": "stalowe", "aluminiowe": "aluminiowe"}.get(value.casefold(), value)
+    elif attribute_code == "wheel_finish":
+        display_value = {"black": "czarne", "dark": "ciemne", "bi-tone": "dwukolorowe", "diamond-cut": "diamentowane", "machined": "toczone", "painted": "lakierowane"}.get(value.casefold(), value)
     result: dict[str, Any] = {
         "state": "recorded",
         "value": value,
+        "display_value": display_value,
         "normalized_value": normalize_value(value, data_type),
         "data_type": data_type,
         "unit": str(attribute.get("unit", "")),
@@ -533,6 +540,116 @@ def comparison_result(
         if left.get(comparable_key) == right.get(comparable_key)
         else "different"
     )
+
+
+def _merge_material_state(
+    existing: Mapping[str, Any],
+    candidate: Mapping[str, Any],
+) -> dict[str, Any]:
+    if existing.get("state") != "recorded":
+        return dict(candidate)
+    if existing.get("normalized_value") == candidate.get("normalized_value"):
+        existing_date = str(existing.get("observation_date", ""))
+        candidate_date = str(candidate.get("observation_date", ""))
+        return dict(candidate if candidate_date > existing_date else existing)
+    sources = sorted({
+        str(value)
+        for value in (
+            existing.get("source_code", ""),
+            candidate.get("source_code", ""),
+        )
+        if value
+    })
+    values = sorted({
+        str(value)
+        for value in (
+            existing.get("display_value", existing.get("value", "")),
+            candidate.get("display_value", candidate.get("value", "")),
+        )
+        if value
+    })
+    return {
+        "state": "ambiguous",
+        "value": " / ".join(values),
+        "display_value": "Konflikt: " + " / ".join(values),
+        "source_code": " / ".join(sources),
+        "source_codes": sources,
+        "observation_date": " / ".join(sorted({
+            str(value)
+            for value in (
+                existing.get("observation_date", ""),
+                candidate.get("observation_date", ""),
+            )
+            if value
+        })),
+    }
+
+
+def normalize_wheel_comparison_items(
+    items: Sequence[Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    """Fold legacy wheel-material aliases into the canonical material row."""
+    normalized = [dict(item) for item in items]
+    material = next(
+        (item for item in normalized if item.get("attribute_code") == "wheel_material"),
+        None,
+    )
+    finish = next(
+        (item for item in normalized if item.get("attribute_code") == "wheel_finish"),
+        None,
+    )
+    if material is None or finish is None:
+        return normalized
+
+    material_aliases = {
+        "stalowe": ("steel", "stalowe"),
+        "steel": ("steel", "stalowe"),
+        "aluminiowe": ("alloy", "aluminiowe"),
+        "alloy": ("alloy", "aluminiowe"),
+    }
+    compound_aliases = {
+        "czarne aluminiowe": ("alloy", "aluminiowe", "black", "czarne"),
+        "black alloy": ("alloy", "aluminiowe", "black", "czarne"),
+        "ciemne stalowe": ("steel", "stalowe", "dark", "ciemne"),
+        "dark steel": ("steel", "stalowe", "dark", "ciemne"),
+    }
+    for side in ("left", "right"):
+        state = finish.get(side, {})
+        if state.get("state") != "recorded":
+            continue
+        raw = str(state.get("value", "")).strip()
+        folded = " ".join(raw.casefold().split())
+        material_code = material_aliases.get(folded)
+        compound = compound_aliases.get(folded)
+        if material_code:
+            code, label = material_code
+            candidate = dict(state)
+            candidate.update(value=label, display_value=label, normalized_value=code)
+            material[side] = _merge_material_state(material.get(side, {}), candidate)
+            finish[side] = {"state": "missing"}
+        elif compound:
+            code, label, finish_code, finish_label = compound
+            material_candidate = dict(state)
+            material_candidate.update(value=label, display_value=label, normalized_value=code)
+            material[side] = _merge_material_state(material.get(side, {}), material_candidate)
+            finish_candidate = dict(state)
+            finish_candidate.update(
+                value=finish_label,
+                display_value=finish_label,
+                normalized_value=finish_code,
+            )
+            finish[side] = finish_candidate
+
+    material["comparison"] = technical_comparison_result(
+        material.get("left", {}), material.get("right", {})
+    )[0]
+    if all(finish.get(side, {}).get("state") == "missing" for side in ("left", "right")):
+        normalized.remove(finish)
+    else:
+        finish["comparison"] = technical_comparison_result(
+            finish.get("left", {}), finish.get("right", {})
+        )[0]
+    return normalized
 
 
 def count_results(items: Sequence[Mapping[str, Any]]) -> dict[str, int]:
@@ -1007,6 +1124,7 @@ def collect_report(
                 }
             )
 
+        technical_items = normalize_wheel_comparison_items(technical_items)
         summaries = {
             "prices": count_results(price_items),
             "technical": count_results(technical_items),
