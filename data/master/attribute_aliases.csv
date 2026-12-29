@@ -4,3 +4,5 @@ vehicle_length,overall_length,read_legacy_only,"Duplicate overall vehicle length
 vehicle_height,overall_height,read_legacy_only,"Duplicate overall vehicle height definition; no scalar observations under vehicle_height. Keep historical references readable."
 number_of_cylinders,cylinder_count,read_legacy_only,"Duplicate engine cylinder-count definition; no scalar observations under number_of_cylinders. Keep historical references readable."
 number_of_gears,gear_count,read_legacy_only,"Duplicate gear-count definition; no scalar observations under number_of_gears. Keep historical references readable."
+approach_angle,offroad_approach_angle,read_legacy_only,Same source-stated approach-angle concept; use the canonical off-road attribute identity for comparison.
+departure_angle,offroad_departure_angle,read_legacy_only,Same source-stated departure-angle concept; use the canonical off-road attribute identity for comparison.
