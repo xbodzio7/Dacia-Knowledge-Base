@@ -310,8 +310,13 @@ def _technical_range_state(
     row: Mapping[str, str],
     attribute: Mapping[str, str],
     labels: Mapping[str, str],
+    aliases: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    attribute_code = row.get("attribute_code", "")
+    source_attribute_code = row.get("attribute_code", "")
+    attribute_code = (aliases or {}).get(source_attribute_code, source_attribute_code)
+    attribute = dict(attribute)
+    if attribute_code != source_attribute_code:
+        attribute["code"] = attribute_code
     fuel_type_code = row.get("fuel_type_code", "")
     unit = _unit_label(attribute.get("unit", ""))
     minimum = _number_label(row.get("minimum_value", ""))
@@ -472,7 +477,7 @@ def collect_browser_catalog(
         )}
     for (configuration_code, attribute_code, _), row in latest_ranges.items():
         attribute = attributes.get(attribute_code, {"code": attribute_code, "name": attribute_code})
-        state = _technical_range_state(row, attribute, labels)
+        state = _technical_range_state(row, attribute, labels, attribute_aliases)
         value_index[configuration_code][state["key"]] = state
         comparison_facets[state["key"]] = {key: state[key] for key in (
             "key", "attribute_code", "label", "category", "data_type", "unit",
