@@ -22,6 +22,7 @@ from reporting.configuration_shortlist import (  # noqa: E402
 from reporting.configuration_shortlist_html import (  # noqa: E402
     collect_browser_catalog,
     normalize_comparison_attribute_rows,
+    _technical_value_state,
     render_html,
 )
 
@@ -105,6 +106,12 @@ class ConfigurationShortlistHtmlTests(unittest.TestCase):
             by_configuration.setdefault(row["configuration_code"], []).append(row)
         self.assertEqual(by_configuration["steel_pl"][0]["attribute_code"], "wheel_material")
         self.assertEqual(by_configuration["steel_pl"][0]["_display_value_override"], "stalowe")
+        material_attribute = {"code": "wheel_material", "category": "Wheels", "data_type": "string", "unit": ""}
+        steel_english_state = _technical_value_state(by_configuration["steel_en"][0], material_attribute, {}, {})
+        steel_polish_state = _technical_value_state(by_configuration["steel_pl"][0], material_attribute, {}, {})
+        self.assertEqual(steel_english_state["key"], steel_polish_state["key"])
+        self.assertEqual(steel_english_state["display_value"], "stalowe")
+        self.assertEqual(steel_polish_state["display_value"], "stalowe")
         self.assertEqual(by_configuration["alloy_pl"][0]["attribute_code"], "wheel_material")
         self.assertEqual(by_configuration["alloy_pl"][0]["_display_value_override"], "aluminiowe")
         self.assertEqual(
