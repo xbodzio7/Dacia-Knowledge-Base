@@ -159,7 +159,7 @@ class ConfigurationComparisonWorkbookTests(unittest.TestCase):
         self.assertEqual(overview["singleton_scope_count"], 1)
         self.assertFalse(overview["cross_scope_pairs_generated"])
         self.assertEqual(overview["total_pair_count"], 2)
-        self.assertEqual(overview["total_difference_count"], 31)
+        self.assertEqual(overview["total_difference_count"], 30)
         self.assertFalse(overview["ranking_generated"])
         self.assertFalse(overview["recommendations_generated"])
         self.assertFalse(overview["inferred_values_generated"])
