@@ -56,7 +56,22 @@
     "name": "Buyer Comparator Freshness and Browser Publication",
     "status": "active",
     "goal": "Finish the existing buyer-facing comparator, publish it for browser use, verify public operation, and create a stable release. Do not add or import any new data.",
-    "next_action": "Add a visible Claude/ChatGPT interface switch to the published buyer page, generate the recovered ChatGPT shortlist from the existing active master data during Pages deployment, then verify both variants in a browser and complete the stable release. No new master-data records, source-data additions, or imports."
+    "next_action": "Public Claude and ChatGPT pages have both been opened successfully in Opera. Complete interactive-control verification using an available browser interaction capability, then follow repository release instructions and close the project; do not add data or create a release tag without the approved release procedure.",
+    "browser_verification": {
+      "verified_on": "2026-12-29",
+      "status": "public_pages_loaded_both_variants",
+      "public_url": "https://xbodzio7.github.io/Dacia-Knowledge-Base/",
+      "claude_variant": {
+        "status": "loaded_in_Opera",
+        "evidence": "Public root page opened; Claude/ChatGPT selector visible; Claude is the default selected variant; 82 of 82 configurations displayed."
+      },
+      "chatgpt_variant": {
+        "status": "loaded_in_Opera",
+        "url": "https://xbodzio7.github.io/Dacia-Knowledge-Base/chatgpt.html",
+        "evidence": "Separate public page opened; task-first entry, eight configurator steps, filters and configuration comparison content present; 96 matching configurations displayed."
+      },
+      "interaction_verification": "not_completed; Opera Browser Connector exposes page navigation and accessibility-tree reading but no click/action method in this session. Do not claim interactive controls were tested."
+    }
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
