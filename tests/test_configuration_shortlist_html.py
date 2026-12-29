@@ -15,6 +15,7 @@ sys.path.insert(0, str(REPOSITORY / "tests"))
 
 import configuration_shortlist as cli  # noqa: E402
 import test_configuration_shortlist as shortlist_fixture  # noqa: E402
+from reporting import configuration_shortlist_html as html_report  # noqa: E402
 from reporting.configuration_shortlist import (  # noqa: E402
     ShortlistCriteria,
     collect_report,
@@ -499,6 +500,76 @@ process.stdout.write(JSON.stringify(output));
             result["summary"]["exclusion_reason_counts"],
             {"search": 2},
         )
+
+
+    def test_comparison_attribute_identity_unifies_legacy_wheel_material_values(self) -> None:
+        for raw in ("stalowe", "steel"):
+            self.assertEqual(
+                html_report.comparison_attribute_identity("wheel_finish", raw),
+                ("wheel_material", "stalowe"),
+            )
+        for raw in ("aluminiowe", "alloy"):
+            self.assertEqual(
+                html_report.comparison_attribute_identity("wheel_finish", raw),
+                ("wheel_material", "aluminiowe"),
+            )
+        self.assertEqual(
+            html_report.comparison_attribute_identity("wheel_finish", "czarne aluminiowe"),
+            ("wheel_material", "aluminiowe (czarne)"),
+        )
+
+    def test_real_wheel_finishes_remain_separate_from_material(self) -> None:
+        for raw in ("black", "bi-tone", "diamond-cut"):
+            self.assertEqual(
+                html_report.comparison_attribute_identity("wheel_finish", raw),
+                ("wheel_finish", raw),
+            )
+
+    def test_reviewed_attribute_aliases_share_canonical_comparison_row(self) -> None:
+        aliases = {
+            "drive_layout": "drive_type",
+            "vehicle_length": "overall_length",
+            "vehicle_height": "overall_height",
+            "number_of_cylinders": "cylinder_count",
+            "number_of_gears": "gear_count",
+        }
+        for alias, canonical in aliases.items():
+            self.assertEqual(
+                html_report.comparison_attribute_identity(alias, "source-value", aliases),
+                (canonical, "source-value"),
+            )
+
+    def test_wheel_material_projection_preserves_original_source_identity(self) -> None:
+        state = html_report._technical_value_state(
+            {
+                "attribute_code": "wheel_finish",
+                "value": "stalowe",
+                "fuel_type_code": "",
+                "gear_number": "",
+                "observation_date": "2026-11-02",
+                "source_code": "source-a",
+            },
+            {"code": "wheel_finish", "name": "Wheel finish", "category": "Wheels", "data_type": "string", "unit": ""},
+            {"wheel_material": "Materiał obręczy kół", "wheel_finish": "Wykończenie obręczy kół"},
+            {},
+        )
+        self.assertEqual(state["attribute_code"], "wheel_material")
+        self.assertEqual(state["key"], "wheel_material::all")
+        self.assertEqual(state["display_value"], "stalowe")
+        self.assertEqual(state["source_attribute_code"], "wheel_finish")
+        self.assertEqual(state["source_value"], "stalowe")
+
+
+    def test_striker_uses_the_same_packshot_variant_as_other_model_thumbnails(self) -> None:
+        media_path = REPOSITORY / "project" / "sources" / "dacia-pl-model-media-20260724.json"
+        media = json.loads(media_path.read_text(encoding="utf-8"))["models"]
+        standard_prefix = (
+            "https://www.dacia.pl/agg/vn/unique/"
+            "ONE_DACIA_PP_XLARGE_DENSITY1/d_brandSite_carPicker_1.png?uri="
+        )
+        self.assertTrue(media["striker"]["image_url"].startswith(standard_prefix))
+        self.assertTrue(media["duster_iii"]["image_url"].startswith(standard_prefix))
+        self.assertTrue(media["bigster"]["image_url"].startswith(standard_prefix))
 
 
 if __name__ == "__main__":

@@ -59,3 +59,14 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - No master-data rows, imports, or new data observations were added. The Striker image is an interface asset/source reference only.
 - Validation and deployment are pending the PR checks; do not mark the roadmap items complete until all six required checks pass and the deployed browser output is verified.
 - Continue this same task; do not restart data work or create a new data-product release/tag.
+
+
+## Canonical comparison-row correction — 2026-12-29
+- Owner reported that wheel material values such as “stalowe” appeared under different comparison rows depending on model, and suspected mixed Polish/English attribute naming.
+- Existing evidence confirms that legacy imports placed material-only values under wheel_finish (including stalowe and aluminiowe), while wheel_material already exists. The reviewed data/master/attribute_aliases.csv also contains five high-confidence legacy attribute-code aliases.
+- PR #1337 (fix-canonical-comparison-attribute-rows-20261229) adds a non-destructive display projection in tools/reporting/configuration_shortlist_html.py: reviewed attribute-code aliases resolve to canonical comparison keys; exact material values stored historically under wheel_finish resolve to wheel_material; actual finishes (black, bi-tone, diamond-cut) remain separate.
+- The projection retains source attribute code, raw value, source code and observation date; where canonical and legacy observations collide, the catalog keeps the source observations and presents one comparison row. No master rows, sources or imports are changed.
+- Regression tests cover Polish/English material variants, actual finish separation, reviewed aliases and preservation of original source identity.
+- PR checks, deployed browser verification and merge are pending. Do not mark the task complete until the exact PR head passes all six required checks, deployment is successful, and the published comparison output is inspected.
+
+- Follow-up visual consistency correction: the Striker source record previously used the smaller `grade_carrousel_thumb_1_small` image endpoint, unlike the other families' shared large car-picker packshot variant. PR #1337 now switches only the Striker `image_url` to the same official `ONE_DACIA_PP_XLARGE_DENSITY1/d_brandSite_carPicker_1.png` endpoint pattern. Opera opened the exact new URL successfully; it returned a 489×326 image. A regression test asserts Striker, Duster and Bigster use the same packshot variant. This change standardizes source image framing rather than changing the thumbnail component or scaling rules.

@@ -213,16 +213,66 @@ def _scalar_display(
     return value
 
 
+def comparison_attribute_identity(
+    attribute_code: str,
+    value: str,
+    aliases: Mapping[str, str] | None = None,
+) -> tuple[str, str]:
+    """Return a stable comparison identity without mutating source observations.
+
+    Attribute-code aliases come only from the reviewed legacy alias registry.
+    The wheel compatibility rules are deliberately value-scoped: historical
+    imports stored wheel material under wheel_finish, while actual finishes
+    such as black/bi-tone remain separate.
+    """
+    canonical = (aliases or {}).get(attribute_code, attribute_code)
+    raw = value.strip()
+    if attribute_code == "wheel_finish":
+        wheel_material = {
+            "stalowe": "stalowe",
+            "steel": "stalowe",
+            "aluminiowe": "aluminiowe",
+            "alloy": "aluminiowe",
+            "czarne aluminiowe": "aluminiowe (czarne)",
+            "black alloy": "aluminiowe (czarne)",
+        }
+        normalized = wheel_material.get(raw.casefold())
+        if normalized:
+            return "wheel_material", normalized
+    return canonical, raw
+
+
+def _attribute_aliases(master: Path) -> dict[str, str]:
+    path = master / "attribute_aliases.csv"
+    if not path.exists():
+        return {}
+    return {
+        row["alias_code"]: row["canonical_code"]
+        for row in core.read_csv(path)
+        if row.get("alias_code") and row.get("canonical_code")
+        and row.get("status") == "read_legacy_only"
+    }
+
+
 def _technical_value_state(
     row: Mapping[str, str],
     attribute: Mapping[str, str],
     labels: Mapping[str, str],
     enum_labels: Mapping[str, Mapping[str, str]],
+    aliases: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    attribute_code = row.get("attribute_code", "")
+    source_attribute_code = row.get("attribute_code", "")
+    source_value = row.get("value", "")
+    attribute_code, canonical_value = comparison_attribute_identity(
+        source_attribute_code, source_value, aliases
+    )
+    attribute = dict(attribute)
+    if attribute_code != source_attribute_code:
+        attribute["code"] = attribute_code
+    
     fuel_type_code = row.get("fuel_type_code", "")
     unit = _unit_label(attribute.get("unit", ""))
-    value = _scalar_display(row.get("value", ""), attribute, enum_labels)
+    value = _scalar_display(canonical_value, attribute, enum_labels)
     display_value = f"{value} {unit}".strip()
     cargo_context = row.get("_cargo_context")
     context_payload = (
@@ -247,7 +297,9 @@ def _technical_value_state(
         "cargo_context_label": _cargo_context_label(context_payload),
         "context": technical_context(fuel_type_code, context_payload, gear_number),
         "kind": "value",
-        "value": row.get("value", ""),
+        "value": canonical_value,
+        "source_attribute_code": source_attribute_code,
+        "source_value": source_value,
         "display_value": display_value,
         "observation_date": row.get("observation_date", ""),
         "source_code": row.get("source_code", ""),
@@ -258,8 +310,13 @@ def _technical_range_state(
     row: Mapping[str, str],
     attribute: Mapping[str, str],
     labels: Mapping[str, str],
+    aliases: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    attribute_code = row.get("attribute_code", "")
+    source_attribute_code = row.get("attribute_code", "")
+    attribute_code = (aliases or {}).get(source_attribute_code, source_attribute_code)
+    attribute = dict(attribute)
+    if attribute_code != source_attribute_code:
+        attribute["code"] = attribute_code
     fuel_type_code = row.get("fuel_type_code", "")
     unit = _unit_label(attribute.get("unit", ""))
     minimum = _number_label(row.get("minimum_value", ""))
@@ -296,6 +353,7 @@ def collect_browser_catalog(
     attributes = {row["code"]: row for row in core.read_csv(master / "attributes.csv")}
     labels = _attribute_labels_pl()
     enum_labels = _enum_labels(master)
+    attribute_aliases = _attribute_aliases(master)
     media = _model_media(repository)
     configurations = [
         row for row in core.read_csv(master / "configurations.csv")
@@ -383,8 +441,35 @@ def collect_browser_catalog(
     comparison_facets: dict[str, dict[str, Any]] = {}
     for (configuration_code, attribute_code, _, _, _), row in latest_values.items():
         attribute = attributes.get(attribute_code, {"code": attribute_code, "name": attribute_code})
-        state = _technical_value_state(row, attribute, labels, enum_labels)
-        value_index[configuration_code][state["key"]] = state
+        state = _technical_value_state(row, attribute, labels, enum_labels, attribute_aliases)
+        existing = value_index[configuration_code].get(state["key"])
+        if existing is not None:
+            # Merge equivalent legacy/canonical observations into one row while
+            # retaining every source reference. Never discard a conflicting value.
+            observations = existing.setdefault("source_observations", [{
+                "attribute_code": existing.get("source_attribute_code", existing["attribute_code"]),
+                "value": existing.get("source_value", existing.get("value", "")),
+                "source_code": existing.get("source_code", ""),
+                "observation_date": existing.get("observation_date", ""),
+            }])
+            observations.append({
+                "attribute_code": state.get("source_attribute_code", state["attribute_code"]),
+                "value": state.get("source_value", state.get("value", "")),
+                "source_code": state.get("source_code", ""),
+                "observation_date": state.get("observation_date", ""),
+            })
+            if state["display_value"] not in existing["display_value"].split(" / "):
+                existing["display_value"] = " / ".join(sorted({
+                    *existing["display_value"].split(" / "), state["display_value"]
+                }))
+        else:
+            state["source_observations"] = [{
+                "attribute_code": state.get("source_attribute_code", state["attribute_code"]),
+                "value": state.get("source_value", state.get("value", "")),
+                "source_code": state.get("source_code", ""),
+                "observation_date": state.get("observation_date", ""),
+            }]
+            value_index[configuration_code][state["key"]] = state
         comparison_facets[state["key"]] = {key: state[key] for key in (
             "key", "attribute_code", "label", "category", "data_type", "unit",
             "fuel_type_code", "fuel_type_label", "gear_number", "cargo_context",
@@ -392,7 +477,7 @@ def collect_browser_catalog(
         )}
     for (configuration_code, attribute_code, _), row in latest_ranges.items():
         attribute = attributes.get(attribute_code, {"code": attribute_code, "name": attribute_code})
-        state = _technical_range_state(row, attribute, labels)
+        state = _technical_range_state(row, attribute, labels, attribute_aliases)
         value_index[configuration_code][state["key"]] = state
         comparison_facets[state["key"]] = {key: state[key] for key in (
             "key", "attribute_code", "label", "category", "data_type", "unit",
