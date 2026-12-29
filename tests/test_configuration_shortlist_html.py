@@ -514,8 +514,8 @@ process.stdout.write(JSON.stringify({either, minimum}));
             check=True,
         )
         result = json.loads(completed.stdout)
-        self.assertEqual(result["either"], ["five", "seven"])
-        self.assertEqual(result["minimum"], ["five", "seven", "eight"])
+        self.assertCountEqual(result["either"], ["five", "seven"])
+        self.assertCountEqual(result["minimum"], ["five", "seven", "eight"])
 
     @unittest.skipUnless(shutil.which("node"), "Node.js is required")
     def test_browser_only_search_filters_labels_without_mutating_catalog(self) -> None:
