@@ -70,3 +70,15 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - PR checks, deployed browser verification and merge are pending. Do not mark the task complete until the exact PR head passes all six required checks, deployment is successful, and the published comparison output is inspected.
 
 - Follow-up visual consistency correction: the Striker source record previously used the smaller `grade_carrousel_thumb_1_small` image endpoint, unlike the other families' shared large car-picker packshot variant. PR #1337 now switches only the Striker `image_url` to the same official `ONE_DACIA_PP_XLARGE_DENSITY1/d_brandSite_carPicker_1.png` endpoint pattern. Opera opened the exact new URL successfully; it returned a 489×326 image. A regression test asserts Striker, Duster and Bigster use the same packshot variant. This change standardizes source image framing rather than changing the thumbnail component or scaling rules.
+
+
+## PR #1337 merged — comparator publication verified — 2026-12-29
+- PR #1337 merged to `main` as `09af4518744fb43561452b3801bf3a3c76e041bc`; exact PR head was `e952e53e8c6e270ed69504c23b22ff7955ae9b2b`.
+- All six required checks passed on that exact PR head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check.
+- GitHub Pages workflow `Publish buyer comparator` run `52613831226` completed successfully. The public Claude page and ChatGPT shortlist both loaded in Opera:
+  - https://xbodzio7.github.io/Dacia-Knowledge-Base/
+  - https://xbodzio7.github.io/Dacia-Knowledge-Base/chatgpt.html
+- The published ChatGPT shortlist accessibility tree contains Striker in the model selector and Striker configuration cards. Its image URL uses the same official `ONE_DACIA_PP_XLARGE_DENSITY1/d_brandSite_carPicker_1.png` packshot endpoint pattern as the other model families; the old `grade_carrousel_thumb_1_small` endpoint is absent.
+- Canonical wheel-material mapping and source-provenance behavior passed the exact-head regression suite. The live comparison-table interaction was not click-tested: the available Opera connector has no click action, so do not claim interactive verification.
+- No master data, source data or imports were added. The post-merge DKB Autonomous Engine workflow failed its unrelated dispatch-missing-required-PR-validation job; this was not a required PR check and did not block the successful Pages deployment. Do not expand scope to repair it under the owner's final-closure-only instruction.
+- No stable release tag was created. Obtain explicit owner approval before creating one.
