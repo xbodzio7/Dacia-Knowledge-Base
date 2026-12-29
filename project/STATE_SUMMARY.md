@@ -44,7 +44,7 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 **Buyer Comparator Freshness and Browser Publication** — `active`
 
-Finish the existing buyer-facing comparator, publish it for browser use, verify public operation, and create a stable release. Do not add or import any new data.
+Finish and publish both the existing Claude buyer comparator and the recovered historical ChatGPT interactive shortlist as switchable browser interfaces, verify public operation, and create a stable release. Use only existing repository data; do not add or import data.
 
 ## Autonomy
 
