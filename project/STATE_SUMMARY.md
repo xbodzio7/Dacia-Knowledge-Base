@@ -12,7 +12,7 @@
 
 ## Phase
 
-**Buyer Comparator Publication and Final Project Closure**
+**Buyer Comparator Published — Final Release Approval Pending**
 
 ## Reference delivery
 
