@@ -7,7 +7,7 @@
     "source_of_truth": "repository",
     "main_sha_tracking": "dynamic"
   },
-  "phase": "Dacia Portfolio Missing-Data Completion",
+  "phase": "Buyer Comparator Publication and Final Project Closure",
   "reference_delivery": {
     "name": "Sandero Stepway Full Modal Evidence Boundary",
     "pull_request": 638,
@@ -54,8 +54,9 @@
     "package_id": "buyer_comparator_snapshot_and_publication_20261229_001",
     "kind": "buyer_facing_product_delivery",
     "name": "Buyer Comparator Freshness and Browser Publication",
-    "status": "planned",
-    "goal": "Make the existing 82-configuration buyer comparator accurately communicate its data snapshot and current source dates, then publish and verify it in a browser without requiring Python."
+    "status": "active",
+    "goal": "Finish the existing buyer-facing comparator, publish it for browser use, verify public operation, and create a stable release. Do not add or import any new data.",
+    "next_action": "Inspect and minimally correct the existing comparator's snapshot/source-date and unresolved-gap presentation, enable browser publication, verify the public site, and complete the stable release. No new master-data records, source-data additions, or imports."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -580,7 +581,7 @@
     "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
   },
-  "next_action": "Improve the existing buyer-facing comparator's source-date/snapshot clarity, then enable and verify its browser publication. Do not create additional reports, infrastructure or cleanup outside the minimum required for publication.",
+  "next_action": "Inspect and minimally correct the existing comparator's snapshot/source-date and unresolved-gap presentation, enable browser publication, verify the public site, and complete the stable release. No new master-data records, source-data additions, or imports.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -727,39 +728,34 @@
     "exclusions": "Six Hybrid 150/155 Benzyna + elektryczny configurations remain deferred; no inference."
   },
   "product_closure_plan": {
-    "accepted_on": "2026-12-26",
-    "status": "active — reduced scope accepted 2026-12-29",
-    "goal": "Finish Dacia Knowledge Base as a reliable, published buyer-facing comparison product, prioritizing bulk source-confirmed data completion.",
+    "accepted_on": "2026-12-29",
+    "status": "active — final closure only; new data additions stopped",
+    "goal": "Finish Dacia Knowledge Base as a reliable, published buyer-facing comparison product using only the data already present in the repository.",
     "sequence": [
-      "Bulk-complete eligible missing facts across active configurations using retained official Polish source evidence; reuse existing analyses and never repeat completed PDF extraction, OCR or rendering.",
-      "Keep the existing buyer-facing comparator accurate and functional; show prices, equipment, snapshot date and explicit unresolved gaps.",
-      "Enable and verify browser publication of the comparator.",
-      "Prepare a stable release and run only the required validation on the exact release commit."
+      "Finish the existing buyer-facing comparator using only data already present; clearly identify the data snapshot, per-source dates and unresolved gaps.",
+      "Enable browser publication with the minimum required repository configuration.",
+      "Verify that the public comparator loads and works in a browser.",
+      "Prepare a stable release and run required validation on the exact release commit."
     ],
     "definition_of_done": [
-      "Active configurations have current source-backed catalogue prices or an explicit unresolved status.",
-      "Purchase-critical technical and equipment facts are source-backed or explicitly unresolved; unsupported values are never inferred.",
-      "Every imported fact retains traceable source identity, date and page/evidence reference.",
-      "The buyer-facing comparator works in a browser without Python and clearly shows the data snapshot date and unresolved gaps.",
-      "The published product has a stable, validated release."
+      "The existing buyer-facing comparator works in a browser without Python and clearly identifies its data snapshot, source dates and unresolved gaps.",
+      "The public site is reachable and its main comparison functions work.",
+      "The product has a stable, validated release tied to an exact repository commit."
     ],
     "operating_constraints": [
-      "Groups D, R and C are out of scope; do not resume them.",
-      "Use retained source evidence and existing analyses; do not repeat extraction, OCR, rendering or completed comparisons.",
-      "Prioritize actual source-confirmed data entry over planning, reports, automation or documentation.",
-      "Use latest official Polish price lists first and other official documents only for suitable missing facts.",
-      "Do not invent values, transfer values between variants or infer equipment applicability.",
+      "No new master-data records, source-data additions, evidence assimilation or imports.",
+      "Use only existing repository data and retained analyses; do not repeat completed extraction, OCR, rendering or comparisons.",
+      "Do not infer or fabricate dates, values or source status.",
+      "Groups D, R and C remain out of scope except the minimum publication work.",
       "Preserve main branch protection and all six required checks.",
-      "Never write master data except through the existing protected importer after explicit approval of the exact package ID and manifest SHA-256.",
       "Do not use TinyFish."
     ],
-    "immediate_next_action": "Continue with the next source-confirmed missing-data package using retained evidence; do not resume groups D, R or C.",
+    "immediate_next_action": "Finish and publish the existing comparator using repository data only; then verify the public site and stable release.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md",
     "priority_order": [
-      "Bulk import of source-confirmed missing data.",
-      "Working buyer-facing comparison tool.",
-      "Browser publication.",
-      "Stable release and required exact-commit validation."
+      "Finish existing buyer-facing comparator.",
+      "Browser publication and public verification.",
+      "Stable release and exact-commit validation."
     ]
   },
   "repository_handoff": {
@@ -868,24 +864,22 @@
   "expected_manifest_sha256": "22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1",
   "scope_change": {
     "accepted_on": "2026-12-29",
-    "owner_decision": "Groups D, R and C are removed from the remaining project scope.",
+    "owner_decision": "Stop adding new data. Complete the remaining buyer-facing product, publication, verification and release work only.",
     "removed_groups": {
-      "D": "Infrastructure and automation expansion, except a narrowly scoped repair strictly necessary for safe import or publication.",
-      "R": "Additional reports, report polish and reporting infrastructure not directly needed to identify or import confirmed missing facts.",
+      "D": "Infrastructure and automation expansion, except the minimum changes strictly required to publish the comparator.",
+      "R": "Additional reports, report polish and reporting infrastructure.",
       "C": "Repository cleanup and cosmetic/non-blocking cleanup."
     },
     "retained_priorities": [
-      "Bulk import of source-confirmed missing data across active Dacia configurations.",
-      "A working buyer-facing comparison tool with accurate, current data and visible unresolved gaps.",
-      "Browser publication of the comparison tool.",
-      "A stable, validated release."
+      "Finish the existing buyer-facing comparison tool without adding new data.",
+      "Publish the existing comparator for browser use.",
+      "Verify the public website and create a stable, validated release."
     ],
-    "rule": "Do not reopen removed groups. Perform only the minimum safety/integrity work required to import confirmed facts and publish a reliable product."
+    "rule": "No new master-data records, source-data additions, evidence assimilation or imports. Do only the minimum changes required to finish, publish, verify and release the existing product."
   },
   "priority_order": [
-    "Bulk import of source-confirmed missing data.",
-    "Working buyer-facing comparison tool.",
-    "Browser publication.",
-    "Stable release and required exact-commit validation."
+    "Finish existing buyer-facing comparator.",
+    "Browser publication and public verification.",
+    "Stable release and exact-commit validation."
   ]
 }
