@@ -12,7 +12,7 @@
 
 ## Phase
 
-**Dacia Portfolio Missing-Data Completion**
+**Buyer Comparator Publication and Final Project Closure**
 
 ## Reference delivery
 
@@ -42,9 +42,9 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 ## Next package
 
-**Buyer Comparator Freshness and Browser Publication** — `planned`
+**Buyer Comparator Freshness and Browser Publication** — `active`
 
-Make the existing 82-configuration buyer comparator accurately communicate its data snapshot and current source dates, then publish and verify it in a browser without requiring Python.
+Finish the existing buyer-facing comparator, publish it for browser use, verify public operation, and create a stable release. Do not add or import any new data.
 
 ## Autonomy
 
