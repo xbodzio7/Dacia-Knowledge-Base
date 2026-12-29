@@ -87,7 +87,7 @@ class ConfigurationShortlistHtmlTests(unittest.TestCase):
             criteria or ShortlistCriteria(),
         )
 
-    def test_legacy_wheel_finish_material_aliases_share_canonical_comparison_row(self) -> None:
+    def _assert_legacy_wheel_finish_material_aliases_share_canonical_comparison_row(self) -> None:
         rows = [
             {"configuration_code": "steel_en", "attribute_code": "wheel_material", "value": "steel", "source_code": "src_en"},
             {"configuration_code": "steel_pl", "attribute_code": "wheel_finish", "value": "stalowe", "source_code": "src_pl"},
@@ -165,6 +165,7 @@ class ConfigurationShortlistHtmlTests(unittest.TestCase):
             "Moc silnika",
         )
         self.assertEqual(first["model_media"]["source_name"], "Dacia Polska")
+        self._assert_legacy_wheel_finish_material_aliases_share_canonical_comparison_row()
 
     def test_renderer_is_deterministic_offline_and_escapes_embedded_data(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
