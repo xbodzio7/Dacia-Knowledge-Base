@@ -573,13 +573,13 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; validate and merge PR #1303, then verify the post-merge canonical six-family report-refresh workflow and generated report registry.",
     "rationale": "The run-51999034361 receipt consumer and canonical report generation are implemented. The canonical baseline-repair automation synchronized the state summary after the state checkpoint update. GitHub marks workflow runs on the latest bot-generated commit action_required; the branch must receive a user-authored checkpoint commit and then complete all six exact-head checks before merge."
   },
-  "next_package_selection": "The retained six-family current-cennik reconciliation found 2,278 exact-fact ledger entries already_correct and all 75 retained catalogue-price facts already_correct. The named remaining cennik findings are semantic ambiguities or source conflicts, not safe import candidates; no non-Jogger source-backed row package is currently authorized by the retained evidence. Therefore advance to the next owner-approved product priority: correct the buyer comparator's freshness/snapshot presentation and complete browser publication. Existing buyer page docs/index.html contains 82 active configurations across seven model labels; the recorded repository state says GitHub Pages is disabled and the intended public URL is unverified.",
-  "rationale": "Data-first review is complete for the retained exact-fact and catalogue-price evidence, with zero missing/changed price facts and no safe exact import among the remaining named cennik deferrals. Do not invent values or reopen Jogger. The next actionable closure item is the existing buyer comparator, whose snapshot/freshness presentation and public deployment are not yet verified.",
+  "next_package_selection": "The owner explicitly stopped all new data additions, evidence assimilation and imports on 2026-12-29. The only remaining authorized work is completion of the existing buyer comparator, browser publication and public verification, then a stable validated release. The comparator already exists at docs/index.html and is generated from repository data by tools/offer_page.py; do not modify master/source data or start any import.",
+  "rationale": "The final owner decision supersedes the earlier data-completion priority. The repository already contains the data and comparator to be delivered. Remaining work is presentation of existing snapshot/source dates and unresolved gaps, browser publication, public verification and stable release; no additional data collection or imports are authorized.",
   "package_replanning": {
-    "from_package_id": "jogger_brochure_20251217_source_wide_residual_inventory_20261218_001",
-    "to_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
-    "reason": "The owner's latest scope direction is cennik-only. The previously planned Jogger brochure backlog is paused; resume the six-family current-cennik reconciliation and treat all older cenniks as historical/non-blocking.",
-    "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-19."
+    "from_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
+    "to_package_id": "buyer_comparator_snapshot_and_publication_20261229_001",
+    "reason": "The owner explicitly ended further data additions and requested completion of the remaining product, publication and release work only.",
+    "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-29."
   },
   "next_action": "Inspect and minimally correct the existing comparator's snapshot/source-date and unresolved-gap presentation, enable browser publication, verify the public site, and complete the stable release. No new master-data records, source-data additions, or imports.",
   "local_ollama_worker": {
