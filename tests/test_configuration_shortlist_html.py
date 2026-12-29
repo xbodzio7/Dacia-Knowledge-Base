@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import json
 import shutil
 import subprocess
@@ -564,11 +565,13 @@ process.stdout.write(api.comparisonValueLabel({
         self.assertEqual(completed.stdout, "Elastyczność 80–120 km/h — LPG — 4. bieg")
 
     def test_active_comparison_attributes_have_unique_polish_master_and_display_names(self) -> None:
-        attributes = cli.read_csv(REPOSITORY / "data" / "master" / "attributes.csv")
+        with (REPOSITORY / "data" / "master" / "attributes.csv").open(encoding="utf-8-sig", newline="") as stream:
+            attributes = list(csv.DictReader(stream))
         labels = json.loads(
             (REPOSITORY / "tools" / "reporting" / "configuration_attribute_labels_pl.json").read_text(encoding="utf-8")
         )
-        values = cli.read_csv(REPOSITORY / "data" / "master" / "configuration_attribute_values.csv")
+        with (REPOSITORY / "data" / "master" / "configuration_attribute_values.csv").open(encoding="utf-8-sig", newline="") as stream:
+            values = list(csv.DictReader(stream))
         active_codes = {row["attribute_code"] for row in values}
         names = [row["name"].strip().casefold() for row in attributes]
         self.assertEqual(len(names), len(set(names)), "Master attribute names must be unique.")
