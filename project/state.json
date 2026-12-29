@@ -54,7 +54,7 @@
     "package_id": "buyer_comparator_interface_finalization_20261229_001",
     "kind": "buyer_facing_product_delivery",
     "name": "Buyer Comparator Interface Corrections and Final Publication",
-    "status": "complete_browser_verified",
+    "status": "complete",
     "goal": "Apply the previously requested fuel-first compatible engine selection and official Striker thumbnail to the existing comparator, then complete publication and browser verification. Use only existing data; no new master records, sources for data assimilation, or imports.",
     "next_action": "Await owner approval before creating a stable release tag. Do not add data or expand scope.",
     "completion": {
