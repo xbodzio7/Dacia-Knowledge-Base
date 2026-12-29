@@ -540,8 +540,8 @@ process.stdout.write(JSON.stringify({either, minimum}));
         values = configuration["comparison_values"]
         self.assertIn("injection_type::petrol", values)
         self.assertIn("injection_type::lpg", values)
-        self.assertEqual(values["injection_type::petrol"]["display_value"], "bezpośredni")
-        self.assertEqual(values["injection_type::lpg"]["display_value"], "pośredni")
+        self.assertEqual(values["injection_type::petrol"]["display_value"], "wtrysk bezpośredni")
+        self.assertEqual(values["injection_type::lpg"]["display_value"], "wtrysk pośredni")
 
     @unittest.skipUnless(shutil.which("node"), "Node.js is required")
     def test_performance_comparison_label_includes_selected_gear(self) -> None:
