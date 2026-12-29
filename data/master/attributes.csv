@@ -55,7 +55,7 @@ id,code,category,name,data_type,unit,description,status
 54,gearbox_code,Transmission,Gearbox code,string,,Manufacturer gearbox designation,active
 55,gearbox_manufacturer,Transmission,Gearbox manufacturer,string,,Gearbox manufacturer,active
 56,gearbox_type,Transmission,Gearbox type,enum,,Manual automatic CVT or dual clutch,active
-57,gear_count,Transmission,Number of gears,integer,,Number of forward gears,active
+57,gear_count,Transmission,Liczba biegów,integer,,Number of forward gears,active
 58,reverse_gear_count,Transmission,Reverse gears,integer,,Number of reverse gears,active
 59,gearbox_control,Transmission,Gearbox control,enum,,Mechanical electronic or hydraulic control,active
 60,clutch_type,Transmission,Clutch type,enum,,Dry wet single or dual clutch,active
@@ -113,8 +113,8 @@ id,code,category,name,data_type,unit,description,status
 112,turning_circle,Performance,Turning circle,decimal,m,Minimum turning circle diameter,active
 113,minimum_turning_radius,Performance,Minimum turning radius,decimal,m,Minimum turning radius,active
 114,maximum_towing_speed,Performance,Maximum towing speed,integer,km/h,Recommended maximum speed while towing,active
-115,offroad_approach_angle,Performance,Approach angle,decimal,deg,Maximum approach angle,active
-116,offroad_departure_angle,Performance,Departure angle,decimal,deg,Maximum departure angle,active
+115,offroad_approach_angle,Performance,Kąt natarcia,decimal,deg,Maximum approach angle,active
+116,offroad_departure_angle,Performance,Kąt zejścia,decimal,deg,Maximum departure angle,active
 117,offroad_breakover_angle,Performance,Breakover angle,decimal,deg,Maximum breakover angle,active
 118,maximum_fording_depth,Performance,Maximum fording depth,integer,mm,Maximum water fording depth,active
 119,ground_clearance,Dimensions,Ground clearance,integer,mm,Minimum ground clearance,active
@@ -175,8 +175,8 @@ id,code,category,name,data_type,unit,description,status
 177,rear_track,Dimensions,Rear track width,integer,mm,Distance between the centres of the rear wheels,active
 178,front_overhang,Dimensions,Front overhang,integer,mm,Distance from front axle to front end of vehicle,active
 179,rear_overhang,Dimensions,Rear overhang,integer,mm,Distance from rear axle to rear end of vehicle,active
-180,approach_angle,Dimensions,Approach angle,decimal,deg,Maximum approach angle,active
-181,departure_angle,Dimensions,Departure angle,decimal,deg,Maximum departure angle,active
+180,approach_angle,Dimensions,Historyczny alias kąta natarcia,decimal,deg,Maximum approach angle,active
+181,departure_angle,Dimensions,Historyczny alias kąta zejścia,decimal,deg,Maximum departure angle,active
 182,ramp_breakover_angle,Dimensions,Ramp breakover angle,decimal,deg,Maximum ramp breakover angle,active
 183,ground_clearance_unladen,Dimensions,Ground clearance (unladen),decimal,mm,Ground clearance with no payload,active
 184,ground_clearance_laden,Dimensions,Ground clearance (laden),decimal,mm,Ground clearance at maximum authorised mass,active
@@ -299,7 +299,7 @@ id,code,category,name,data_type,unit,description,status
 304,cooling_glovebox,HVAC,Cooling glovebox,boolean,,Cooled storage compartment,active
 306,number_of_cylinders,Powertrain,Number of cylinders,integer,,Engine cylinder count,active
 307,transmission_type,Powertrain,Transmission type,string,,"Drivetrain configuration (FWD, RWD, AWD)",active
-308,number_of_gears,Powertrain,Number of gears,integer,,Number of transmission gears,active
+308,number_of_gears,Powertrain,Historyczny alias liczby biegów,integer,,Number of transmission gears,active
 309,drivetrain_type,Powertrain,Drivetrain type,string,,"Drivetrain configuration (FWD, RWD, AWD)",active
 310,onboard_computer,Infotainment,On-board computer,boolean,,Vehicle information computer available to the driver,active
 311,media_display_system,Infotainment,Media Display system,boolean,,Dacia Media Display multimedia system,active
