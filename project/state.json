@@ -54,30 +54,9 @@
     "package_id": "buyer_comparator_interface_finalization_20261229_001",
     "kind": "buyer_facing_product_delivery",
     "name": "Buyer Comparator Interface Corrections and Final Publication",
-    "status": "complete",
+    "status": "active",
     "goal": "Apply the previously requested fuel-first compatible engine selection and official Striker thumbnail to the existing comparator, then complete publication and browser verification. Use only existing data; no new master records, sources for data assimilation, or imports.",
-    "next_action": "Await owner approval before creating a stable release tag. Do not add data or expand scope.",
-    "completion": {
-      "completed_on": "2026-12-29",
-      "pull_request": 1337,
-      "branch": "fix-canonical-comparison-attribute-rows-20261229",
-      "head_sha": "e952e53e8c6e270ed69504c23b22ff7955ae9b2b",
-      "merge_commit_sha": "09af4518744fb43561452b3801bf3a3c76e041bc",
-      "required_checks": "6/6 passed on exact PR head",
-      "pages_workflow_run": 52613831226,
-      "pages_deployment": "success",
-      "public_urls": [
-        "https://xbodzio7.github.io/Dacia-Knowledge-Base/",
-        "https://xbodzio7.github.io/Dacia-Knowledge-Base/chatgpt.html"
-      ],
-      "browser_verification": "Both public interfaces loaded in Opera. ChatGPT shortlist exposes the Striker model selector and Striker configuration cards using the shared official ONE_DACIA_PP_XLARGE_DENSITY1/d_brandSite_carPicker_1.png endpoint also used by other model families. The obsolete grade_carrousel_thumb_1_small endpoint is absent.",
-      "comparison_mapping": "Regression suite passed for canonical wheel_material rows, Polish/English material aliases, separation of real wheel_finish values, and preservation of source provenance. Published runtime interaction of the comparison table could not be exercised because the available Opera connector exposes no click action.",
-      "data_scope": "No master-data rows, new sources, or imports; existing data only.",
-      "limitations": [
-        "The comparison-table interaction itself was not click-tested in Opera; the connector has no click capability.",
-        "No stable release tag was created; owner approval is required before creating a release tag."
-      ]
-    }
+    "next_action": "Await owner approval before creating a stable release tag. Do not add data or expand scope."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -602,7 +581,7 @@
     "reason": "The owner explicitly ended further data additions and requested completion of the remaining product, publication and release work only.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-29."
   },
-  "next_action": "Await owner approval before creating a stable release tag; comparator publication and available browser verification are complete.",
+  "next_action": "Obtain explicit owner approval before creating a stable release tag. Comparator publication and available browser verification are complete.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -902,5 +881,25 @@
     "Finish existing buyer-facing comparator.",
     "Browser publication and public verification.",
     "Stable release and exact-commit validation."
-  ]
+  ],
+  "public_delivery_verification": {
+    "date": "2026-12-29",
+    "pull_request": 1337,
+    "head_sha": "e952e53e8c6e270ed69504c23b22ff7955ae9b2b",
+    "merge_commit_sha": "09af4518744fb43561452b3801bf3a3c76e041bc",
+    "required_checks": "6/6 passed on exact PR head",
+    "pages_workflow_run": 52613831226,
+    "pages_deployment": "success",
+    "public_urls": [
+      "https://xbodzio7.github.io/Dacia-Knowledge-Base/",
+      "https://xbodzio7.github.io/Dacia-Knowledge-Base/chatgpt.html"
+    ],
+    "browser_verification": "Both public interfaces loaded in Opera. ChatGPT shortlist exposes Striker in model selector and configuration cards using the shared official ONE_DACIA_PP_XLARGE_DENSITY1/d_brandSite_carPicker_1.png endpoint. Obsolete grade_carrousel_thumb_1_small endpoint absent.",
+    "comparison_mapping": "Canonical wheel_material mapping, Polish/English material aliases, real wheel_finish separation and source provenance passed exact-head regression tests. Live comparison-table interaction not click-tested because available Opera connector has no click action.",
+    "data_scope": "No master-data rows, new sources, or imports.",
+    "limitations": [
+      "Comparison-table interaction was not click-tested because Opera connector has no click action.",
+      "No stable release tag created; explicit owner approval required."
+    ]
+  }
 }
