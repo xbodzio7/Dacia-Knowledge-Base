@@ -201,6 +201,10 @@ def _scalar_display(
     enum_labels: Mapping[str, Mapping[str, str]],
 ) -> str:
     data_type = attribute.get("data_type", "")
+    if attribute.get("code") == "wheel_material":
+        return {"steel": "stalowe", "alloy": "aluminiowe", "stalowe": "stalowe", "aluminiowe": "aluminiowe"}.get(value.casefold(), value)
+    if attribute.get("code") == "wheel_finish":
+        return _WHEEL_FINISH_LABELS_PL.get(value.casefold(), value)
     if data_type == "boolean":
         return {"true": "tak", "false": "nie"}.get(value.lower(), value)
     if data_type == "enum":
@@ -213,6 +217,58 @@ def _scalar_display(
     return value
 
 
+_WHEEL_FINISH_MATERIAL_ALIASES = {
+    "stalowe": ("steel", "stalowe"),
+    "steel": ("steel", "stalowe"),
+    "aluminiowe": ("alloy", "aluminiowe"),
+    "alloy": ("alloy", "aluminiowe"),
+}
+_WHEEL_COMPOUND_DISPLAY_ALIASES = {
+    "czarne aluminiowe": ("alloy", "aluminiowe", "black", "czarne"),
+    "ciemne stalowe": ("steel", "stalowe", "dark", "ciemne"),
+}
+_WHEEL_FINISH_LABELS_PL = {
+    "black": "czarne",
+    "dark": "ciemne",
+    "bi-tone": "dwukolorowe",
+    "diamond-cut": "diamentowane",
+    "machined": "toczone",
+    "painted": "lakierowane",
+}
+
+
+def normalize_comparison_attribute_rows(rows: list[Mapping[str, str]]) -> list[dict[str, str]]:
+    """Normalize legacy wheel-material aliases for display without mutating master data."""
+    normalized: list[dict[str, str]] = []
+    for source_row in rows:
+        row = dict(source_row)
+        if row.get("attribute_code") != "wheel_finish":
+            normalized.append(row)
+            continue
+        raw_value = str(row.get("value", "")).strip()
+        folded = " ".join(raw_value.casefold().split())
+        if folded in _WHEEL_FINISH_MATERIAL_ALIASES:
+            _, display_value = _WHEEL_FINISH_MATERIAL_ALIASES[folded]
+            row["attribute_code"] = "wheel_material"
+            row["_display_value_override"] = display_value
+            normalized.append(row)
+            continue
+        compound = _WHEEL_COMPOUND_DISPLAY_ALIASES.get(folded)
+        if compound:
+            material_code, material_label, finish_code, finish_label = compound
+            material_row = dict(row)
+            material_row["attribute_code"] = "wheel_material"
+            material_row["value"] = material_code
+            material_row["_display_value_override"] = material_label
+            finish_row = dict(row)
+            finish_row["value"] = finish_code
+            finish_row["_display_value_override"] = finish_label
+            normalized.extend((material_row, finish_row))
+            continue
+        normalized.append(row)
+    return normalized
+
+
 def _technical_value_state(
     row: Mapping[str, str],
     attribute: Mapping[str, str],
@@ -222,7 +278,7 @@ def _technical_value_state(
     attribute_code = row.get("attribute_code", "")
     fuel_type_code = row.get("fuel_type_code", "")
     unit = _unit_label(attribute.get("unit", ""))
-    value = _scalar_display(row.get("value", ""), attribute, enum_labels)
+    value = str(row.get("_display_value_override") or _scalar_display(row.get("value", ""), attribute, enum_labels))
     display_value = f"{value} {unit}".strip()
     cargo_context = row.get("_cargo_context")
     context_payload = (
@@ -331,6 +387,8 @@ def collect_browser_catalog(
         )
     except CargoContextError as exc:
         raise core.ShortlistError(str(exc)) from exc
+    value_rows = normalize_comparison_attribute_rows(value_rows)
+
     range_path = master / "configuration_attribute_value_ranges.csv"
     range_rows = [
         row for row in core.read_csv(range_path)
