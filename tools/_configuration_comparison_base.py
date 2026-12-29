@@ -40,6 +40,14 @@ AVAILABILITY_STATES = {
     "not_available",
     "unknown",
 }
+COMPARISON_ATTRIBUTE_LABELS_PL = {
+    "wheel_size": "Rozmiar obręczy kół",
+    "wheel_material": "Materiał obręczy kół",
+    "wheel_design": "Wzór obręczy kół",
+    "wheel_finish": "Wykończenie obręczy kół",
+    "offroad_approach_angle": "Kąt natarcia",
+    "offroad_departure_angle": "Kąt zejścia",
+}
 EVIDENCE_STATES = {
     "ambiguous",
     "found",
@@ -1064,7 +1072,7 @@ def collect_report(
                 )
                 technical_item: dict[str, Any] = {
                     "attribute_code": attribute_code,
-                    "attribute_name": attribute["name"],
+                    "attribute_name": COMPARISON_ATTRIBUTE_LABELS_PL.get(attribute_code, attribute["name"]),
                     "category": attribute["category"],
                     "fuel_type_code": fuel,
                     "unit": attribute["unit"],
