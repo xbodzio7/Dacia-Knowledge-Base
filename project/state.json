@@ -55,7 +55,7 @@
     "kind": "buyer_facing_product_delivery",
     "name": "Buyer Comparator Freshness and Browser Publication",
     "status": "active",
-    "goal": "Finish and publish both the existing Claude buyer comparator and the recovered historical ChatGPT interactive shortlist as switchable browser interfaces, verify public operation, and create a stable release. Use only existing repository data; do not add or import data.",
+    "goal": "Finish the existing buyer-facing comparator, publish it for browser use, verify public operation, and create a stable release. Do not add or import any new data.",
     "next_action": "Add a visible Claude/ChatGPT interface switch to the published buyer page, generate the recovered ChatGPT shortlist from the existing active master data during Pages deployment, then verify both variants in a browser and complete the stable release. No new master-data records, source-data additions, or imports."
   },
   "autonomy": {
