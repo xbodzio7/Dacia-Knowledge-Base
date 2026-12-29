@@ -52,8 +52,9 @@ class ConfigurationComparisonHtmlTests(unittest.TestCase):
         self.assertIn("src_a", rendered)
         self.assertIn("not_stated", rendered)
         self.assertIn("different_version_different_transmission", rendered)
+        self._assert_render_uses_canonical_polish_wheel_labels_and_values()
 
-    def test_render_uses_canonical_polish_wheel_labels_and_values(self) -> None:
+    def _assert_render_uses_canonical_polish_wheel_labels_and_values(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             _, _, _, report = self.report(Path(directory))
         report["pairs"][0]["technical"] = [
