@@ -433,6 +433,8 @@ class ConfigurationComparisonTests(unittest.TestCase):
                 ["6", "wheel_material", "Wheels", "Wheel material", "string", "", "", "active"],
                 ["7", "wheel_finish", "Wheels", "Wheel finish", "string", "", "", "active"],
                 ["8", "wheel_design", "Wheels", "Wheel design", "string", "", "", "active"],
+                ["9", "offroad_approach_angle", "Performance", "Approach angle", "decimal", "deg", "", "active"],
+                ["10", "approach_angle", "Dimensions", "Approach angle", "decimal", "deg", "", "active"],
             ])
             self.write_csv(attributes_path, header, attributes)
 
@@ -448,6 +450,8 @@ class ConfigurationComparisonTests(unittest.TestCase):
                 ["9", "b_wheel_material", "cfg_b", "wheel_material", "", "", "alloy", "2026-06-01", "src_b", ""],
                 ["10", "b_wheel_finish", "cfg_b", "wheel_finish", "", "", "aluminiowe", "2026-06-01", "src_b", ""],
                 ["11", "b_wheel_design", "cfg_b", "wheel_design", "", "", "TAMIA", "2026-06-01", "src_b", ""],
+                ["12", "a_approach", "cfg_a", "offroad_approach_angle", "", "", "22", "2026-06-01", "src_a", ""],
+                ["13", "b_approach", "cfg_b", "approach_angle", "", "", "22", "2026-06-01", "src_b", ""],
             ])
             self.write_csv(values_path, value_header, values)
 
@@ -456,6 +460,8 @@ class ConfigurationComparisonTests(unittest.TestCase):
                 {"attribute_code": "wheel_material", "fuel_type_code": ""},
                 {"attribute_code": "wheel_finish", "fuel_type_code": ""},
                 {"attribute_code": "wheel_design", "fuel_type_code": ""},
+                {"attribute_code": "offroad_approach_angle", "fuel_type_code": "", "source_code": "src_a"},
+                {"attribute_code": "approach_angle", "fuel_type_code": "", "source_code": "src_b"},
             ])
             completeness.write_text(json.dumps(completeness_payload, indent=2) + "\n", encoding="utf-8")
 
@@ -471,6 +477,11 @@ class ConfigurationComparisonTests(unittest.TestCase):
             self.assertEqual(material["left"]["normalized_value"], "steel")
             self.assertEqual(material["right"]["normalized_value"], "alloy")
             self.assertEqual(material["comparison"], "different")
+            angle = by_code["offroad_approach_angle"]
+            self.assertEqual(angle["left"]["value"], "22")
+            self.assertEqual(angle["right"]["value"], "22")
+            self.assertEqual(angle["comparison"], "equal")
+            self.assertNotIn("approach_angle", by_code)
 
             # A compound source description states both material and finish.
             values[-2][6] = "czarne aluminiowe"
