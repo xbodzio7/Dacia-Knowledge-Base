@@ -202,7 +202,12 @@ def _scalar_display(
 ) -> str:
     data_type = attribute.get("data_type", "")
     if attribute.get("code") == "wheel_material":
-        return {"steel": "stalowe", "alloy": "aluminiowe", "stalowe": "stalowe", "aluminiowe": "aluminiowe"}.get(value.casefold(), value)
+        return {
+            "steel": "stalowe",
+            "alloy": "aluminiowe",
+            "stalowe": "stalowe",
+            "aluminiowe": "aluminiowe",
+        }.get(value.casefold(), value)
     if attribute.get("code") == "wheel_finish":
         return _WHEEL_FINISH_LABELS_PL.get(value.casefold(), value)
     if data_type == "boolean":
