@@ -420,6 +420,71 @@ class ConfigurationComparisonTests(unittest.TestCase):
         )
         return repository, completeness_path, evidence_path
 
+    def test_wheel_material_and_legacy_finish_values_share_one_comparison_row(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repository, completeness, evidence = self.fixture(Path(directory))
+            master = repository / "data" / "master"
+            attributes_path = master / "attributes.csv"
+            with attributes_path.open("r", encoding="utf-8", newline="") as handle:
+                reader = csv.reader(handle)
+                header = next(reader)
+                attributes = list(reader)
+            attributes.extend([
+                ["6", "wheel_material", "Wheels", "Wheel material", "string", "", "", "active"],
+                ["7", "wheel_finish", "Wheels", "Wheel finish", "string", "", "", "active"],
+                ["8", "wheel_design", "Wheels", "Wheel design", "string", "", "", "active"],
+            ])
+            self.write_csv(attributes_path, header, attributes)
+
+            values_path = master / "configuration_attribute_values.csv"
+            with values_path.open("r", encoding="utf-8", newline="") as handle:
+                reader = csv.reader(handle)
+                value_header = next(reader)
+                values = list(reader)
+            values.extend([
+                ["6", "a_wheel_material", "cfg_a", "wheel_material", "", "", "steel", "2026-06-01", "src_a", ""],
+                ["7", "a_wheel_finish", "cfg_a", "wheel_finish", "", "", "stalowe", "2026-06-01", "src_a", ""],
+                ["8", "a_wheel_design", "cfg_a", "wheel_design", "", "", "ATARA", "2026-06-01", "src_a", ""],
+                ["9", "b_wheel_material", "cfg_b", "wheel_material", "", "", "alloy", "2026-06-01", "src_b", ""],
+                ["10", "b_wheel_finish", "cfg_b", "wheel_finish", "", "", "aluminiowe", "2026-06-01", "src_b", ""],
+                ["11", "b_wheel_design", "cfg_b", "wheel_design", "", "", "TAMIA", "2026-06-01", "src_b", ""],
+            ])
+            self.write_csv(values_path, value_header, values)
+
+            completeness_payload = json.loads(completeness.read_text(encoding="utf-8"))
+            completeness_payload["technical_slots"].extend([
+                {"attribute_code": "wheel_material", "fuel_type_code": ""},
+                {"attribute_code": "wheel_finish", "fuel_type_code": ""},
+                {"attribute_code": "wheel_design", "fuel_type_code": ""},
+            ])
+            completeness.write_text(json.dumps(completeness_payload, indent=2) + "\n", encoding="utf-8")
+
+            report = comparison.collect_report(repository, completeness, evidence)
+            technical = report["pairs"][0]["technical"]
+            by_code = {item["attribute_code"]: item for item in technical}
+            self.assertIn("wheel_material", by_code)
+            self.assertIn("wheel_design", by_code)
+            self.assertNotIn("wheel_finish", by_code)
+            material = by_code["wheel_material"]
+            self.assertEqual(material["left"]["display_value"], "stalowe")
+            self.assertEqual(material["right"]["display_value"], "aluminiowe")
+            self.assertEqual(material["left"]["normalized_value"], "steel")
+            self.assertEqual(material["right"]["normalized_value"], "alloy")
+            self.assertEqual(material["comparison"], "different")
+
+            # A compound source description states both material and finish.
+            values[-2][6] = "czarne aluminiowe"
+            self.write_csv(values_path, value_header, values)
+            compound_report = comparison.collect_report(repository, completeness, evidence)
+            compound_items = {
+                item["attribute_code"]: item
+                for item in compound_report["pairs"][0]["technical"]
+            }
+            self.assertEqual(compound_items["wheel_material"]["right"]["display_value"], "aluminiowe")
+            self.assertEqual(compound_items["wheel_finish"]["right"]["display_value"], "czarne")
+            self.assertEqual(compound_items["wheel_finish"]["right"]["source_code"], "src_b")
+            self.assertEqual(compound_items["wheel_finish"]["left"]["state"], "missing")
+
     def test_distinguishes_recorded_differences_and_evidence_states(
         self,
     ) -> None:
