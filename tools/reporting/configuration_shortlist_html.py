@@ -229,7 +229,9 @@ _WHEEL_FINISH_MATERIAL_ALIASES = {
 }
 _WHEEL_COMPOUND_DISPLAY_ALIASES = {
     "czarne aluminiowe": ("alloy", "aluminiowe", "black", "czarne"),
+    "black alloy": ("alloy", "aluminiowe", "black", "czarne"),
     "ciemne stalowe": ("steel", "stalowe", "dark", "ciemne"),
+    "dark steel": ("steel", "stalowe", "dark", "ciemne"),
 }
 _WHEEL_FINISH_LABELS_PL = {
     "black": "czarne",
