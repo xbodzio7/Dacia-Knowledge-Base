@@ -47,3 +47,15 @@ Groups D, R and C remain out of scope except for the minimum publication work:
 
 ## Next action
 Publish the recovered ChatGPT shortlist alongside the existing Claude comparator with a visible interface switch, verify both variants in a browser, then complete the stable release. No new data or imports.
+
+
+## Restored comparator interface corrections — 2026-12-29
+- The owner asked to recover and apply the previously requested interface corrections. The current scoped work is the fuel-first selector with engine options filtered from canonical configuration compatibility, plus the missing Striker model thumbnail.
+- Implemented on branch `finish-comparator-interface-fixes-20261229`:
+  - Fuel selector now precedes the engine selector in the shortlist form.
+  - Engine choices are derived from existing configuration records and constrained by selected model, grade/version and fuel. Incompatible engine selections are cleared when the available choices refresh; reset and initial filter restoration use the same path.
+  - Registered the official Dacia Polska Striker grade packshot URL from the official Striker page. The shortlist renderer shows that image when available and retains a deterministic inline SVG fallback for offline/error cases; the historical v1.2 picker already supports official image URLs with a fallback.
+  - Added regression assertions for fuel-to-engine compatibility, thumbnail fallback and selector order.
+- No master-data rows, imports, or new data observations were added. The Striker image is an interface asset/source reference only.
+- Validation and deployment are pending the PR checks; do not mark the roadmap items complete until all six required checks pass and the deployed browser output is verified.
+- Continue this same task; do not restart data work or create a new data-product release/tag.

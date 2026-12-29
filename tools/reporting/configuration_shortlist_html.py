@@ -622,11 +622,11 @@ def render_html(catalog: Mapping[str, Any]) -> str:
     <label>Skrzynia
       <select id="transmissions"></select>
     </label>
-    <label>Napędy / silniki
-      <select id="powertrains" multiple size="5"></select>
-    </label>
     <label>Paliwo
       <select id="fuel-types"><option value="">Dowolne paliwo</option></select>
+    </label>
+    <label>Napędy / silniki
+      <select id="powertrains" multiple size="5"></select>
     </label>
     <div class="price-range-row">
       <label>Cena minimalna PLN

@@ -144,6 +144,7 @@ class ConfigurationShortlistHtmlTests(unittest.TestCase):
         ):
             self.assertIn(f'id="{control}"', rendered)
         self.assertNotIn('id="required-standard-equipment"', rendered)
+        self.assertLess(rendered.index('id="fuel-types"'), rendered.index('id="powertrains"'))
         self.assertIn('>Wyposażenie\n      <select id="required-equipment"', rendered)
         self.assertIn('.filters{display:grid;grid-template-columns:1fr', rendered)
         self.assertIn(':root{color-scheme:dark;', rendered)
@@ -338,9 +339,9 @@ const versions = [
   {code: "b_one", name: "One", model_code: "model_b"}
 ];
 const configurations = [
-  {model_code: "model_a", version_code: "a_one", fuel_type_code: "petrol"},
-  {model_code: "model_a", version_code: "a_two", fuel_type_code: "lpg_petrol"},
-  {model_code: "model_b", version_code: "b_one", fuel_type_code: "hybrid"}
+  {model_code: "model_a", version_code: "a_one", fuel_type_code: "petrol", powertrain_label: "TCe 100"},
+  {model_code: "model_a", version_code: "a_two", fuel_type_code: "lpg_petrol", powertrain_label: "Eco-G 120"},
+  {model_code: "model_b", version_code: "b_one", fuel_type_code: "hybrid", powertrain_label: "Hybrid 155"}
 ];
 process.stdout.write(JSON.stringify({
   model: api.modelOptionLabel({code: "model_a", name: "Model A"}),
@@ -349,6 +350,11 @@ process.stdout.write(JSON.stringify({
   modelA: api.versionsForModels(versions, ["model_a"]).map((item) => item.code),
   both: api.versionsForModels(versions, ["model_a", "model_b"]).map((item) => item.code),
   fuelFiltered: api.versionsForModels(versions, ["model_a"], configurations, ["lpg_petrol"]).map((item) => item.code),
+  petrolEngines: api.powertrainsForSelection(configurations, ["model_a"], [], ["petrol"]),
+  lpgEngines: api.powertrainsForSelection(configurations, ["model_a"], [], ["lpg_petrol"]),
+  hybridEngines: api.powertrainsForSelection(configurations, [], [], ["hybrid"]),
+  allEngines: api.powertrainsForSelection(configurations, [], [], []),
+  strikerThumbnail: api.modelThumbnailMarkup({model_code: "striker", model_name: "Striker", model_media: {image_url: "https://www.dacia.pl/striker.png"}}),
   groups: api.versionGroupsForModels(versions, ["model_a", "model_b"]).map((item) => ({name: item.name, codes: item.version_codes}))
 }));
 """
@@ -366,6 +372,13 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(result["modelA"], ["a_one", "a_two"])
         self.assertEqual(result["both"], ["a_one", "a_two", "b_one"])
         self.assertEqual(result["fuelFiltered"], ["a_two"])
+        self.assertEqual(result["petrolEngines"], ["TCe 100"])
+        self.assertEqual(result["lpgEngines"], ["Eco-G 120"])
+        self.assertEqual(result["hybridEngines"], ["Hybrid 155"])
+        self.assertEqual(result["allEngines"], ["Eco-G 120", "Hybrid 155", "TCe 100"])
+        self.assertIn('src="https://www.dacia.pl/striker.png"', result["strikerThumbnail"])
+        self.assertIn('class="model-photo-fallback"', result["strikerThumbnail"])
+        self.assertIn("<svg", result["strikerThumbnail"])
         self.assertEqual(
   result["groups"],
   [
