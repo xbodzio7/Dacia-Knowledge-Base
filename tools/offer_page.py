@@ -250,7 +250,7 @@ def main() -> None:
     included = {car["id"] for car in cars}
 
     def date_span(values: list[str]) -> str:
-        valid = sorted({value for value in values if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", value)})
+        valid = sorted({value for value in values if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value)})
         return f"{valid[0]}–{valid[-1]}" if valid else "brak dat w danych"
 
     price_dates = [car["date"] for car in cars]
