@@ -487,6 +487,35 @@ process.stdout.write(JSON.stringify(output));
             )
 
     @unittest.skipUnless(shutil.which("node"), "Node.js is required")
+    @unittest.skipUnless(shutil.which("node"), "Node.js is required")
+    def test_browser_seat_filter_supports_multiple_values_and_minimum_mode(self) -> None:
+        script = REPOSITORY / "tools" / "reporting" / "configuration_shortlist_browser.js"
+        program = r"""
+const api = require(process.argv[1]);
+const base = {
+  model_code: "m", version_code: "v", transmission_type: "manual",
+  powertrain_label: "p", catalog_price: {state: "missing"},
+  equipment: {}
+};
+const catalog = {configurations: [
+  {...base, configuration_code: "five", number_of_seats: {state: "recorded", value: "5"}},
+  {...base, configuration_code: "seven", number_of_seats: {state: "recorded", value: "7"}},
+  {...base, configuration_code: "four", number_of_seats: {state: "recorded", value: "4"}}
+]};
+const either = api.filterCatalog(catalog, {seats: ["5", "7"]}).results.map(x => x.configuration_code);
+const minimum = api.filterCatalog(catalog, {seats: ["5", "7"], seats_mode: "minimum"}).results.map(x => x.configuration_code);
+process.stdout.write(JSON.stringify({either, minimum}));
+"""
+        completed = subprocess.run(
+            ["node", "-e", program, str(script)],
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        result = json.loads(completed.stdout)
+        self.assertEqual(result["either"], ["five", "seven"])
+        self.assertEqual(result["minimum"], ["five", "seven"])
+
     def test_browser_only_search_filters_labels_without_mutating_catalog(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             _, catalog = self.catalog(Path(directory))
