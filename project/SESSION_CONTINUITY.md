@@ -47,3 +47,10 @@ Groups D, R and C remain out of scope except for the minimum publication work:
 
 ## Next action
 Publish the recovered ChatGPT shortlist alongside the existing Claude comparator with a visible interface switch, verify both variants in a browser, then complete the stable release. No new data or imports.
+
+
+## Public browser verification — 2026-12-29
+- Opera Browser Connector is connected. The public root page `https://xbodzio7.github.io/Dacia-Knowledge-Base/` opened successfully. Its Claude/ChatGPT switch is visible; Claude is selected by default and the page displays 82/82 configurations.
+- The separate public ChatGPT page `https://xbodzio7.github.io/Dacia-Knowledge-Base/chatgpt.html` also opened successfully. It renders the recovered task-first shortlist, eight-step configurator, filters and configuration cards; the summary shows 96 matching configurations.
+- This confirms public reachability and successful rendering of both variants. It does **not** yet confirm interactive behavior: the connected Opera tool currently provides navigation and accessibility-tree reading but no click/action capability, so the switch and filters have not been exercised.
+- No new data, imports or source evidence were added. Next: use a supported browser interaction capability to verify key controls, then complete the repository-defined stable release and closure without creating an unapproved release tag.
