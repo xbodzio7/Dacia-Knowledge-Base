@@ -8,7 +8,7 @@
 - Default branch: `main`
 - Source of truth: repository
 - Main SHA tracking: dynamic
-- State updated: 2026-12-30
+- State updated: 2026-12-29
 
 ## Phase
 
@@ -23,7 +23,7 @@
 
 ## Verified baseline
 
-- Tests: 2229
+- Tests: 2232
 - Master CSV files: 49
 - Master rows: 24920
 - Configuration values: 9318
@@ -44,7 +44,7 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 **Buyer Comparator Interface Corrections and Final Publication** — `active`
 
-Correct buyer-comparator parameter identity, Polish naming, duplicate comparison rows, multi-value seat filtering, and visibility of existing technical observations. Reuse existing repository data only; do not add source observations or imports.
+Correct all owner-reported buyer-comparator inconsistencies in parameter identity, Polish naming, duplicate comparison rows, multi-value seat filtering, and visibility of existing technical observations. Reuse existing repository data only; do not add source observations or imports.
 
 ## Autonomy
 
