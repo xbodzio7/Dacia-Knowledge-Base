@@ -378,6 +378,31 @@
     );
   }
 
+  function powertrainsForSelection(configurations, modelCodes, versionCodes, fuelTypes) {
+    const models = new Set(modelCodes || []);
+    const versions = new Set(versionCodes || []);
+    const fuels = new Set(fuelTypes || []);
+    return unique((configurations || [])
+      .filter((item) => (!models.size || models.has(item.model_code))
+        && (!versions.size || versions.has(item.version_code))
+        && (!fuels.size || fuels.has(item.fuel_type_code || ""))
+      )
+      .map((item) => item.powertrain_label));
+  }
+
+  function populatePowertrains(catalog, selectedPowertrains) {
+    const select = document.querySelector("#powertrains");
+    const compatible = powertrainsForSelection(
+      catalog.configurations,
+      selectedValues(document.querySelector("#models")),
+      selectedVersionCodes(document.querySelector("#versions")),
+      selectedValues(document.querySelector("#fuel-types"))
+    );
+    select.innerHTML = optionMarkup(compatible, "", (item) => item);
+    setSelected(select, (selectedPowertrains || []).filter((item) => compatible.includes(item)));
+    select.disabled = compatible.length === 0;
+  }
+
   function versionGroupKey(item) {
     return String(item && (item.name || item.code) || "")
       .trim().toLocaleLowerCase("pl");
@@ -458,9 +483,9 @@ model_codes: []
     populateVersions(catalog, [], []);
     document.querySelector("#transmissions").innerHTML = '<option value="">Dowolna</option>'
       + optionMarkup(catalog.facets.transmissions, "", (item) => item);
-    document.querySelector("#powertrains").innerHTML = optionMarkup(catalog.facets.powertrains, "", (item) => item);
     document.querySelector("#fuel-types").innerHTML = '<option value="">Dowolne paliwo</option>'
       + optionMarkup(catalog.facets.fuel_types || [], "code", (item) => item.name);
+    populatePowertrains(catalog, []);
     document.querySelector("#seats").innerHTML = '<option value="">Dowolna / także brak danych</option>'
       + optionMarkup(catalog.facets.seat_counts.map(String), "", (item) => `${item} miejsc`);
     document.querySelector("#required-equipment").innerHTML = optionMarkup(
@@ -498,9 +523,9 @@ model_codes: []
     setSelected(document.querySelector("#models"), modelCodes);
     populateVersions(catalog, modelCodes, selectedVersions);
     document.querySelector("#transmissions").value = (filters.transmissions || [])[0] || "";
-    setSelected(document.querySelector("#powertrains"), filters.powertrains || []);
     document.querySelector("#fuel-types").value = (filters.fuel_types || [])[0] || "";
     populateVersions(catalog, modelCodes, selectedVersions, filters.fuel_types || []);
+    populatePowertrains(catalog, filters.powertrains || []);
     document.querySelector("#minimum-price").value = filters.minimum_price_pln || "";
     document.querySelector("#maximum-price").value = filters.maximum_price_pln || "";
     document.querySelector("#seats").value = filters.seats || "";
@@ -534,12 +559,14 @@ model_codes: []
     models.addEventListener("change", () => {
       const selectedVersions = selectedVersionCodes(document.querySelector("#versions"));
       populateVersions(catalog, selectedValues(models), selectedVersions, selectedValues(document.querySelector("#fuel-types")));
+      populatePowertrains(catalog, selectedValues(document.querySelector("#powertrains")));
       update();
     });
     const fuelTypes = document.querySelector("#fuel-types");
     fuelTypes.addEventListener("change", () => {
       const selectedVersions = selectedVersionCodes(document.querySelector("#versions"));
       populateVersions(catalog, selectedValues(models), selectedVersions, selectedValues(fuelTypes));
+      populatePowertrains(catalog, selectedValues(document.querySelector("#powertrains")));
       update();
     });
     for (const element of document.querySelectorAll("#filters input, #filters select")) {
@@ -551,6 +578,7 @@ model_codes: []
       HTMLFormElement.prototype.reset.call(filters);
       for (const element of document.querySelectorAll("#filters select[multiple]")) setSelected(element, []);
       populateVersions(catalog, [], [], []);
+      populatePowertrains(catalog, []);
       update();
     });
     update();
@@ -569,6 +597,7 @@ model_codes: []
     modelOptionLabel,
     versionOptionLabel,
     versionsForModels,
+    powertrainsForSelection,
     versionGroupsForModels,
     selectedVersionCodes,
     equipmentAvailable,
