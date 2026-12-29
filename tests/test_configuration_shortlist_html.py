@@ -560,5 +560,17 @@ process.stdout.write(JSON.stringify(output));
         self.assertEqual(state["source_value"], "stalowe")
 
 
+    def test_striker_uses_the_same_packshot_variant_as_other_model_thumbnails(self) -> None:
+        media_path = REPOSITORY / "project" / "sources" / "dacia-pl-model-media-20260724.json"
+        media = json.loads(media_path.read_text(encoding="utf-8"))["models"]
+        standard_prefix = (
+            "https://www.dacia.pl/agg/vn/unique/"
+            "ONE_DACIA_PP_XLARGE_DENSITY1/d_brandSite_carPicker_1.png?uri="
+        )
+        self.assertTrue(media["striker"]["image_url"].startswith(standard_prefix))
+        self.assertTrue(media["duster_iii"]["image_url"].startswith(standard_prefix))
+        self.assertTrue(media["bigster"]["image_url"].startswith(standard_prefix))
+
+
 if __name__ == "__main__":
     unittest.main()
