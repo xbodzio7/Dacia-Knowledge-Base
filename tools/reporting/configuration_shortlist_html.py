@@ -175,6 +175,9 @@ def _cargo_context_label(context: Mapping[str, str] | None) -> str:
     }
     value_labels = {
         "vda_iso_3832": "VDA / ISO 3832",
+        "ordinary_litre": "litry",
+        "main_luggage_compartment": "główna przestrzeń bagażowa",
+        "source_stated_total": "łączna pojemność podana przez producenta",
         "underfloor_compartment": "schowek pod podłogą",
         "present": "obecne", "absent": "brak", "folded": "złożony",
         "upright": "rozłożony", "removed": "wymontowane",
