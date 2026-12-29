@@ -291,16 +291,43 @@
   function modelThumbnailMarkup(item) {
     const media = item && item.model_media || {};
     const alt = `${item.model_name || "Dacia"} ${item.version_name || ""}`.trim();
+    const fallback = `<svg viewBox="0 0 800 450" role="img" aria-label="${escapeHtml(alt)}">
+      <rect width="800" height="450" rx="32" fill="#eef2ed"></rect>
+      <path d="M120 292h560l-42-94c-13-29-42-48-74-48H315c-38 0-70 22-83 58l-29 77-83 7z" fill="#cbd5cb"></path>
+      <path d="M267 163h278c24 0 45 14 55 36l25 56H205l30-69c6-14 17-23 32-23z" fill="#83958a"></path>
+      <circle cx="250" cy="303" r="56" fill="#34433a"></circle><circle cx="250" cy="303" r="25" fill="#d9dfd9"></circle>
+      <circle cx="574" cy="303" r="56" fill="#34433a"></circle><circle cx="574" cy="303" r="25" fill="#d9dfd9"></circle>
+      <text x="400" y="405" text-anchor="middle" font-size="28" fill="#34433a">${escapeHtml(item.model_name || "Dacia")}</text>
+    </svg>`;
     if (media.image_data_uri) {
       return `<img src="${escapeHtml(media.image_data_uri)}" alt="${escapeHtml(alt)}" loading="lazy">`;
     }
-    return `<svg viewBox="0 0 800 450" role="img" aria-label="${escapeHtml(alt)}">
-      <rect width="800" height="450" rx="32" fill="#eef2ed"></rect>
-      <path d="M150 292h500l-46-103c-12-27-39-45-69-45H317c-31 0-59 19-70 48l-35 91-62 9z" fill="#cbd5cb"></path>
-      <path d="M281 168h249c21 0 40 12 49 31l28 63H230l29-75c4-11 13-19 22-19z" fill="#83958a"></path>
-      <circle cx="262" cy="301" r="56" fill="#34433a"></circle><circle cx="262" cy="301" r="25" fill="#d9dfd9"></circle>
-      <circle cx="562" cy="301" r="56" fill="#34433a"></circle><circle cx="562" cy="301" r="25" fill="#d9dfd9"></circle>
-    </svg>`;
+    if (media.image_url) {
+      return `<span class="model-photo-frame" data-model-photo>
+        <img class="model-photo" src="${escapeHtml(media.image_url)}" alt="${escapeHtml(alt)}" loading="lazy" referrerpolicy="no-referrer">
+        <span class="model-photo-fallback" hidden>${fallback}</span>
+      </span>`;
+    }
+    return fallback;
+  }
+
+  function activateModelPhotos(root) {
+    if (!root) return;
+    for (const frame of root.querySelectorAll("[data-model-photo]")) {
+      if (frame.dataset.photoBound === "true") continue;
+      frame.dataset.photoBound = "true";
+      const image = frame.querySelector("img.model-photo");
+      const fallback = frame.querySelector(".model-photo-fallback");
+      if (!image || !fallback) continue;
+      const settle = () => {
+        const loaded = image.naturalWidth > 0;
+        image.hidden = !loaded;
+        fallback.hidden = loaded;
+      };
+      image.addEventListener("load", settle);
+      image.addEventListener("error", settle);
+      if (image.complete) settle();
+    }
   }
 
   function renderResults(container, outcome) {
@@ -341,6 +368,7 @@
         </details>
       </article>`;
     }).join("");
+    activateModelPhotos(container);
   }
 
   function setText(selector, value) {
@@ -591,6 +619,8 @@ model_codes: []
 
   return {
     normalizeCriteria,
+    modelThumbnailMarkup,
+    powertrainsForSelection,
     evaluate,
     filterCatalog,
     sortConfigurations,
