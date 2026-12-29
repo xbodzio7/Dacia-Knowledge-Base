@@ -625,7 +625,6 @@ model_codes: []
   return {
     normalizeCriteria,
     modelThumbnailMarkup,
-    powertrainsForSelection,
     evaluate,
     filterCatalog,
     sortConfigurations,
