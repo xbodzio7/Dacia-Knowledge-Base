@@ -398,11 +398,11 @@ process.stdout.write(JSON.stringify({
 const api = require(process.argv[1]);
 const catalog = {
   configurations: [
-    {configuration_code: "a", model_name: "A", version_name: "One", powertrain_label: "Eco-G", transmission_type: "manual", catalog_price: {state: "missing"}, number_of_seats: {state: "missing"}, comparison_values: {"upholstery_variant::all": {display_value: "tapicerka czarna", source_code: "cennik"}}, equipment: {upholstery_variant: {availability_status: "standard"}, particulate_filter: {availability_status: "standard"}}},
+    {configuration_code: "a", model_name: "A", version_name: "One", powertrain_label: "Eco-G", transmission_type: "manual", catalog_price: {state: "missing"}, number_of_seats: {state: "missing"}, comparison_values: {"upholstery_variant::all": {display_value: "tapicerka czarna", source_code: "cennik"}, "particulate_filter::all": {display_value: "tak", source_code: "cennik"}}, equipment: {upholstery_variant: {availability_status: "standard"}, particulate_filter: {availability_status: "standard"}}},
     {configuration_code: "b", model_name: "B", version_name: "Two", powertrain_label: "TCe", transmission_type: "manual", catalog_price: {state: "missing"}, number_of_seats: {state: "missing"}, comparison_values: {}, equipment: {upholstery_variant: {availability_status: "standard"}, particulate_filter: {availability_status: "standard"}}}
   ],
   facets: {
-    comparison_values: [{key: "upholstery_variant::all", attribute_code: "upholstery_variant", label: "Wariant tapicerki", category: "Seats", data_type: "string"}],
+    comparison_values: [{key: "upholstery_variant::all", attribute_code: "upholstery_variant", label: "Wariant tapicerki", category: "Seats", data_type: "string"}, {key: "particulate_filter::all", attribute_code: "particulate_filter", label: "Filtr cząstek stałych", category: "Safety", data_type: "boolean"}],
     equipment: [
       {code: "upholstery_variant", name: "Wariant tapicerki", category: "Seats"},
       {code: "particulate_filter", name: "Filtr cząstek stałych", category: "Safety"}
