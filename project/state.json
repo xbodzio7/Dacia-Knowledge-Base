@@ -7,7 +7,7 @@
     "source_of_truth": "repository",
     "main_sha_tracking": "dynamic"
   },
-  "phase": "Buyer Comparator Final UI Localization — Verification Pending",
+  "phase": "Buyer Comparator Duplicate Parameter Correction — PR validation",
   "reference_delivery": {
     "name": "Sandero Stepway Full Modal Evidence Boundary",
     "pull_request": 638,
@@ -55,8 +55,8 @@
     "kind": "buyer_facing_product_delivery",
     "name": "Buyer Comparator Interface Corrections and Final Publication",
     "status": "active",
-    "goal": "Apply the previously requested fuel-first compatible engine selection and official Striker thumbnail to the existing comparator, then complete publication and browser verification. Use only existing data; no new master records, sources for data assimilation, or imports.",
-    "next_action": "Await owner approval before creating a stable release tag. Do not add data or expand scope."
+    "goal": "Audit and correct duplicate comparison parameters, invalid availability-as-value fallbacks, and Polish/English value conflicts in the existing comparator projection. Preserve source observations and provenance; do not add imports, master records, sources or reports.",
+    "next_action": "PR #1348 is open with comparator projection fixes. Verify all six required checks on its exact final head, merge through protected main, confirm Pages deployment, then inspect the published comparator in Opera."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -581,7 +581,7 @@
     "reason": "The owner explicitly ended further data additions and requested completion of the remaining product, publication and release work only.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-29."
   },
-  "next_action": "Complete PR for the browser-discovered English transmission and powertrain labels; require all six checks on exact head, merge through protected main, confirm the new buyer-comparator deployment, then re-inspect both public pages in Opera. Do not create a release tag without explicit owner approval.",
+  "next_action": "Complete PR #1348 validation and publication: verify six required checks on exact head, merge, confirm buyer-comparator deployment, and inspect public /chatgpt.html in Opera. Do not create a release tag without explicit owner approval.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -972,12 +972,13 @@
       "result": "success",
       "deployment_job_id": 163183525854
     },
-    "next_action": "Merge the focused Polish-label correction after all six required checks pass, verify the comparator deployment, and inspect both public pages again in Opera. The connector has no click action, so do not claim interactive click-testing.",
+    "next_action": "PR #1348 implements the duplicate-parameter and invalid-value correction. Check the exact current head, merge only after all six required checks pass, then verify deployment and inspect the published comparator in Opera.",
     "follow_up_pull_request": {
-      "number": 1343,
-      "branch": "fix-comparator-polish-powertrain-facets-20261230",
-      "status": "open; required checks pending",
-      "scope": "Presentation-only Polish labels for transmission and powertrain facets/cards; no data or source changes."
+      "number": 1348,
+      "branch": "fix-comparator-duplicate-parameter-values-20261230",
+      "status": "open; six required checks passed on head f2dd9e20faf65f8f8e7745176280e4c2dcbf37f7; final publication/browser verification pending",
+      "head_sha": "f2dd9e20faf65f8f8e7745176280e4c2dcbf37f7",
+      "scope": "Canonical comparison projection: one row per attribute identity, scalar-over-availability semantics, source authority ordering, and Polish canonical values; no source/master writes."
     }
   }
 }
