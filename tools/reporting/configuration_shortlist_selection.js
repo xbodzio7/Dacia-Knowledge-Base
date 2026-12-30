@@ -316,6 +316,35 @@
     );
   }
 
+  function comparisonValueOrEquipmentText(configuration, facet) {
+    const valueState = configuration && configuration.comparison_values
+      && configuration.comparison_values[facet.key];
+    if (valueState && valueState.display_value) return valueState.display_value;
+    const equipmentState = configuration && configuration.equipment
+      && configuration.equipment[facet.attribute_code];
+    if (!equipmentState) return "brak wpisu w bazie";
+    const status = equipmentState.availability_status;
+    if (facet.data_type === "boolean") {
+      if (status === "standard") return "tak";
+      if (status === "not_available") return "nie";
+    }
+    // Availability is not a variant/material/design value. Never substitute
+    // "seryjne" for a missing scalar value in string or numeric attributes.
+    if (status === "optional") return "opcjonalne";
+    if (status === "not_available") return "niedostępne";
+    if (status === "unknown") return "status nieustalony";
+    return "brak wpisu w bazie";
+  }
+
+  function comparisonValueOrEquipmentTitle(configuration, facet) {
+    const valueState = configuration && configuration.comparison_values
+      && configuration.comparison_values[facet.key];
+    if (valueState) return sourceTitle(valueState, "");
+    const equipmentState = configuration && configuration.equipment
+      && configuration.equipment[facet.attribute_code];
+    return sourceTitle(equipmentState, "Brak rekordu dostępności wyposażenia w bazie.");
+  }
+
   function equipmentComparisonTitle(configuration, code) {
     const state = configuration && configuration.equipment && configuration.equipment[code];
     return sourceTitle(
@@ -348,18 +377,24 @@
       });
     }
 
-    for (const facet of comparisonValueFacets(catalog, configurations)) {
+    const valueFacets = comparisonValueFacets(catalog, configurations);
+    const valueAttributeCodes = new Set(valueFacets.map((facet) => facet.attribute_code));
+    for (const facet of valueFacets) {
       rows.push({
         key: `value:${facet.key}`,
         category: categoryLabel(facet.category),
         label: comparisonValueLabel(facet),
-        values: configurations.map((item) => comparisonValueText(item, facet.key)),
-        titles: configurations.map((item) => comparisonValueTitle(item, facet.key)),
+        values: configurations.map((item) => comparisonValueOrEquipmentText(item, facet)),
+        titles: configurations.map((item) => comparisonValueOrEquipmentTitle(item, facet)),
         comparison_value_key: facet.key
       });
     }
 
+    // Availability and scalar observations describe the same canonical
+    // parameter. Render one row, using the exact scalar value when present
+    // and only a meaningful availability fallback when no scalar exists.
     for (const facet of comparisonEquipmentFacets(catalog, configurations)) {
+      if (valueAttributeCodes.has(facet.code)) continue;
       rows.push({
         key: `equipment:${facet.code}`,
         category: categoryLabel(facet.category),
