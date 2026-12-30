@@ -421,7 +421,8 @@ process.stdout.write(JSON.stringify({
   particulate: rows.filter(row => row.label === "Filtr cząstek stałych").map(row => row.values),
   upholsteryRows: rows.filter(row => row.label === "Wariant tapicerki").length,
   nonBooleanStatuses,
-  materialStatusOnly: rows.find(row => row.label === "Materiał obręczy kół").values
+  materialStatusOnly: rows.find(row => row.label === "Materiał obręczy kół").values,
+  labels: rows.map(row => row.label)
 }));
 """
         completed = subprocess.run(
@@ -442,8 +443,7 @@ process.stdout.write(JSON.stringify({
             merged["materialStatusOnly"],
             ["brak wpisu w bazie", "brak wpisu w bazie"],
         )
-        labels = [row["label"] for row in rows]
-        self.assertEqual(len(labels), len(set(labels)))
+        self.assertEqual(len(merged["labels"]), len(set(merged["labels"])))
 
         self.assertIn('<fieldset id="seats-fieldset" class="seat-filter"', rendered)
         self.assertIn('<div id="seats" class="seat-options"></div>', rendered)
