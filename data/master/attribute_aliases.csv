@@ -8,3 +8,5 @@ approach_angle,offroad_approach_angle,read_legacy_only,Same source-stated approa
 departure_angle,offroad_departure_angle,read_legacy_only,Same source-stated departure-angle concept; use the canonical off-road attribute identity for comparison.
 payload,maximum_payload,read_legacy_only,Same vehicle payload capacity; retain the canonical maximum-payload definition and source observations.
 turning_circle_between_kerbs,turning_circle,read_legacy_only,Same turning-circle diameter; Polish brochure wording specifies between kerbs while the canonical cennik wording is the general turning diameter. Keep wheel-track diameter separate.
+roof_load_capacity,roof_load,read_legacy_only,Duplicate name for the same maximum permitted roof load; preserve the canonical roof-load identity.
+traction_motor_power,electric_motor_power,read_legacy_only,Same source-stated electric traction motor power; use the generic electric-motor power identity for both hybrid traction motors and battery-electric motors.
