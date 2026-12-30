@@ -393,6 +393,40 @@ process.stdout.write(JSON.stringify({
   ],
         )
 
+        selection_script = REPOSITORY / "tools" / "reporting" / "configuration_shortlist_selection.js"
+        selection_program = r"""
+const api = require(process.argv[1]);
+const catalog = {
+  configurations: [
+    {configuration_code: "a", model_name: "A", version_name: "One", powertrain_label: "Eco-G", transmission_type: "manual", catalog_price: {state: "missing"}, number_of_seats: {state: "missing"}, comparison_values: {"upholstery_variant::all": {display_value: "tapicerka czarna", source_code: "cennik"}}, equipment: {upholstery_variant: {availability_status: "standard"}, particulate_filter: {availability_status: "standard"}}},
+    {configuration_code: "b", model_name: "B", version_name: "Two", powertrain_label: "TCe", transmission_type: "manual", catalog_price: {state: "missing"}, number_of_seats: {state: "missing"}, comparison_values: {}, equipment: {upholstery_variant: {availability_status: "standard"}, particulate_filter: {availability_status: "standard"}}}
+  ],
+  facets: {
+    comparison_values: [{key: "upholstery_variant::all", attribute_code: "upholstery_variant", label: "Wariant tapicerki", category: "Seats", data_type: "string"}],
+    equipment: [
+      {code: "upholstery_variant", name: "Wariant tapicerki", category: "Seats"},
+      {code: "particulate_filter", name: "Filtr cząstek stałych", category: "Safety"}
+    ]
+  }
+};
+const rows = api.comparisonRows(catalog, ["a", "b"], []).rows;
+process.stdout.write(JSON.stringify({
+  upholstery: rows.filter(row => row.label === "Wariant tapicerki").map(row => row.values),
+  particulate: rows.filter(row => row.label === "Filtr cząstek stałych").map(row => row.values),
+  upholsteryRows: rows.filter(row => row.label === "Wariant tapicerki").length
+}));
+"""
+        completed = subprocess.run(
+            ["node", "-e", selection_program, str(selection_script)],
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        merged = json.loads(completed.stdout)
+        self.assertEqual(merged["upholsteryRows"], 1)
+        self.assertEqual(merged["upholstery"], [["tapicerka czarna", "brak wpisu w bazie"]])
+        self.assertEqual(merged["particulate"], [["tak", "tak"]])
+
         self.assertIn('<fieldset id="seats-fieldset" class="seat-filter"', rendered)
         self.assertIn('<div id="seats" class="seat-options"></div>', rendered)
         self.assertIn('type="checkbox" name="seats"', rendered)
@@ -683,10 +717,15 @@ process.stdout.write(api.comparisonValueLabel({
         )
 
     def test_real_wheel_finishes_remain_separate_from_material(self) -> None:
-        for raw in ("black", "bi-tone", "diamond-cut"):
+        expected = {
+            "black": "czarne",
+            "bi-tone": "dwukolorowe",
+            "diamond-cut": "diamentowane",
+        }
+        for raw, normalized in expected.items():
             self.assertEqual(
                 html_report.comparison_attribute_identity("wheel_finish", raw),
-                ("wheel_finish", raw),
+                ("wheel_finish", normalized),
             )
 
     def test_reviewed_attribute_aliases_share_canonical_comparison_row(self) -> None:
