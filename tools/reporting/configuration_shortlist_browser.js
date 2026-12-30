@@ -46,6 +46,7 @@
       configuration.version_code,
       configuration.version_name,
       configuration.powertrain_label,
+      configuration.powertrain_code,
       configuration.transmission_type
     ].join(" ").toLocaleLowerCase("pl");
   }
@@ -62,7 +63,7 @@
     if (criteria.versions.length && !criteria.versions.includes(configuration.version_code)) reasons.add("version");
     if (criteria.transmissions.length && !criteria.transmissions.includes(configuration.transmission_type)) reasons.add("transmission");
     if (criteria.powertrains.length && !criteria.powertrains.some((phrase) =>
-      configuration.powertrain_label.toLocaleLowerCase("pl").includes(phrase.toLocaleLowerCase("pl")))) {
+      String(configuration.powertrain_code || configuration.powertrain_label).toLocaleLowerCase("pl").includes(phrase.toLocaleLowerCase("pl")))) {
       reasons.add("powertrain");
     }
     if (criteria.fuel_types.length && !criteria.fuel_types.includes(configuration.fuel_type_code || "")) {
@@ -418,7 +419,7 @@
         && (!versions.size || versions.has(item.version_code))
         && (!fuels.size || fuels.has(item.fuel_type_code || ""))
       )
-      .map((item) => item.powertrain_label));
+      .map((item) => item.powertrain_code || item.powertrain_label));
   }
 
   function populatePowertrains(catalog, selectedPowertrains) {
@@ -429,7 +430,12 @@
       selectedVersionCodes(document.querySelector("#versions")),
       selectedValues(document.querySelector("#fuel-types"))
     );
-    select.innerHTML = optionMarkup(compatible, "", (item) => item);
+    const labels = new Map((catalog.facets.powertrains || []).map((item) => [item.code, item.name]));
+    select.innerHTML = optionMarkup(
+      compatible.map((code) => ({code, name: labels.get(code) || code})),
+      "code",
+      (item) => item.name
+    );
     setSelected(select, (selectedPowertrains || []).filter((item) => compatible.includes(item)));
     select.disabled = compatible.length === 0;
   }
@@ -513,7 +519,7 @@ model_codes: []
     document.querySelector("#models").innerHTML = optionMarkup(catalog.facets.models, "code", modelOptionLabel);
     populateVersions(catalog, [], []);
     document.querySelector("#transmissions").innerHTML = '<option value="">Dowolna</option>'
-      + optionMarkup(catalog.facets.transmissions, "", (item) => item);
+      + optionMarkup(catalog.facets.transmissions, "code", (item) => item.name);
     document.querySelector("#fuel-types").innerHTML = '<option value="">Dowolne paliwo</option>'
       + optionMarkup(catalog.facets.fuel_types || [], "code", (item) => item.name);
     populatePowertrains(catalog, []);

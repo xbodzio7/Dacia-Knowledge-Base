@@ -7,7 +7,7 @@
     "source_of_truth": "repository",
     "main_sha_tracking": "dynamic"
   },
-  "phase": "Buyer Comparator Published — Final Release Approval Pending",
+  "phase": "Buyer Comparator Final UI Localization — Verification Pending",
   "reference_delivery": {
     "name": "Sandero Stepway Full Modal Evidence Boundary",
     "pull_request": 638,
@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2232,
+    "tests": 2233,
     "csv_files": 49,
     "rows": 24920,
     "configuration_values": 9318,
@@ -581,7 +581,7 @@
     "reason": "The owner explicitly ended further data additions and requested completion of the remaining product, publication and release work only.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-29."
   },
-  "next_action": "Obtain explicit owner approval before creating a stable release tag. Comparator publication and available browser verification are complete.",
+  "next_action": "Complete PR for the browser-discovered English transmission and powertrain labels; require all six checks on exact head, merge through protected main, confirm the new buyer-comparator deployment, then re-inspect both public pages in Opera. Do not create a release tag without explicit owner approval.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -900,7 +900,15 @@
     "limitations": [
       "Comparison-table interaction was not click-tested because Opera connector has no click action.",
       "No stable release tag created; explicit owner approval required."
-    ]
+    ],
+    "latest_browser_inspection": {
+      "date": "2026-12-30",
+      "page": "https://xbodzio7.github.io/Dacia-Knowledge-Base/chatgpt.html",
+      "result": "loaded in Opera; accessibility tree available",
+      "observed": "Polish multi-select seat control with exact/minimum modes and LPG / benzyna fuel option present; transmission selector exposed English automatic/manual and powertrain selector/cards exposed English labels such as mild hybrid-G 140 auto 4x2.",
+      "interaction": "not click-tested; Opera connector exposes no click action.",
+      "status": "presentation correction required before final acceptance"
+    }
   },
   "comparator_correction_followup": {
     "date": "2026-12-30",
@@ -924,13 +932,15 @@
       "Narrowed the Sandero availability regression to the seven exact configurations and their registered source package, preserving the 423-row frozen fixture while satisfying the shared-master test-contract guard.",
       "Marked the affected six-family current cennik reconciliation report needs_review with a documented freshness deferral because its recorded data/master/attributes.csv fingerprint changed; preserved the original analysis and did not regenerate it.",
       "Corrected the remaining accepted chassis-model receipt mismatch: data/reporting/brochure_chassis_measurement_context_model.json now uses the canonical Polish payload label Ładowność, matching data/master/attributes.csv; stable attribute_code and all source evidence remain unchanged.",
-      "Corrected the canonical master catalogue name for payload (attribute ID 392) from the residual English label Payload to Ładowność, matching the accepted chassis model receipt; no IDs, codes, source evidence or observations changed."
+      "Corrected the canonical master catalogue name for payload (attribute ID 392) from the residual English label Payload to Ładowność, matching the accepted chassis model receipt; no IDs, codes, source evidence or observations changed.",
+      "Opera inspection of the deployed chatgpt.html exposed residual English transmission options (automatic/manual) and powertrain filter/card labels; added a presentation-only Polish label map for transmissions and powertrains while preserving raw codes and matching semantics, with regression tests."
     ],
     "findings": [
       "Jogger injection_type observations exist for petrol and LPG across the listed Eco-G configurations; regular Sandero III currently has no injection_type observation in the master values. Sandero Stepway does have fuel-specific injection observations.",
       "Cargo volume records include separate measurement units and loading contexts; preserve distinct VDA/ISO and folded-seat/cover-height observations.",
       "Turning-circle concepts with different measurement bases must remain distinct; aliases only merge verified equivalent identities.",
-      "The LPG / benzyna fuel enum is lpg_petrol; the existing Mild Hybrid-G 140 configurations use that exact fuel code and are covered by a browser-filter regression test."
+      "The LPG / benzyna fuel enum is lpg_petrol; the existing Mild Hybrid-G 140 configurations use that exact fuel code and are covered by a browser-filter regression test.",
+      "The public chatgpt.html loaded in Opera and showed the expected multi-select seat control and LPG / benzyna filter, but transmission options still rendered as automatic/manual and powertrain labels such as mild hybrid-G 140 auto 4x2 remained English. These are presentation defects, not missing or changed source data."
     ],
     "restrictions": [
       "No new technical observations or imports.",
@@ -962,6 +972,12 @@
       "result": "success",
       "deployment_job_id": 163183525854
     },
-    "next_action": "Verify the deployed public comparator pages in Opera Browser Connector. The connector timed out on list_tabs and direct navigation on 2026-12-30; retry browser verification when the connector responds. Do not claim interaction tests unless supported. Do not create a release tag without owner approval."
+    "next_action": "Merge the focused Polish-label correction after all six required checks pass, verify the comparator deployment, and inspect both public pages again in Opera. The connector has no click action, so do not claim interactive click-testing.",
+    "follow_up_pull_request": {
+      "number": 1343,
+      "branch": "fix-comparator-polish-powertrain-facets-20261230",
+      "status": "open; required checks pending",
+      "scope": "Presentation-only Polish labels for transmission and powertrain facets/cards; no data or source changes."
+    }
   }
 }

@@ -56,6 +56,32 @@ _UNIT_LABELS = {
     "l/100 km": "l/100 km",
 }
 
+_POWERTRAIN_PREFIXES_PL = {
+    "mild hybrid-G": "miękka hybryda-G",
+    "mild hybrid": "miękka hybryda",
+    "hybrid-G": "hybryda-G",
+    "hybrid": "pełna hybryda",
+    "tribrid": "hybryda trójtrybowa",
+    "electric": "napęd elektryczny",
+}
+
+
+def _transmission_label_pl(value: str) -> str:
+    return {"manual": "manualna", "automatic": "automatyczna"}.get(value, value)
+
+
+def _powertrain_label_pl(value: str) -> str:
+    raw = str(value).strip()
+    for source, target in _POWERTRAIN_PREFIXES_PL.items():
+        if raw == source or raw.startswith(source + " "):
+            suffix = raw[len(source):].split()
+            suffix = [part for part in suffix if part.casefold() != "auto"]
+            suffix = " ".join(suffix).replace("4x2", "4×2").replace("4x4", "4×4")
+            return " ".join(part for part in (target, suffix) if part)
+    return raw.replace("4x2", "4×2").replace("4x4", "4×4")
+
+
+
 
 def _safe_json(value: Mapping[str, Any]) -> str:
     return (
@@ -524,7 +550,8 @@ def collect_browser_catalog(
                 "source_code": row.get("source_code", ""),
             }
         transmission = configuration.get("transmission_type", "")
-        transmission_label = {"manual": "manualna", "automatic": "automatyczna"}.get(transmission, transmission)
+        transmission_label = _transmission_label_pl(transmission)
+        powertrain_label = configuration.get("powertrain_label", "")
         model_media = media.get(model["code"], {})
         catalog_configurations.append(
             {
@@ -536,9 +563,10 @@ def collect_browser_catalog(
                 "version_name": version.get("name", ""),
                 "display_name": (
                     f"{model.get('name', '')} — {version.get('name', '')} · "
-                    f"{configuration.get('powertrain_label', '')} · skrzynia {transmission_label}"
+                    f"{_powertrain_label_pl(powertrain_label)} · skrzynia {transmission_label}"
                 ),
-                "powertrain_label": configuration.get("powertrain_label", ""),
+                "powertrain_label": _powertrain_label_pl(powertrain_label),
+                "powertrain_code": powertrain_label,
                 "fuel_type_code": configuration_fuels.get(code, ""),
                 "transmission_type": transmission,
                 "catalog_price": core._price_state(prices.get((code,))),
@@ -640,14 +668,20 @@ def collect_browser_catalog(
                 {"code": row["code"], "name": row.get("name", ""), "model_code": row.get("model_code", "")}
                 for row in active_versions
             ],
-            "transmissions": sorted({
-                row.get("transmission_type", "") for row in configurations
-                if row.get("transmission_type", "")
-            }),
-            "powertrains": sorted({
-                row.get("powertrain_label", "") for row in configurations
-                if row.get("powertrain_label", "")
-            }),
+            "transmissions": [
+                {"code": value, "name": _transmission_label_pl(value)}
+                for value in sorted({
+                    row.get("transmission_type", "") for row in configurations
+                    if row.get("transmission_type", "")
+                })
+            ],
+            "powertrains": [
+                {"code": value, "name": _powertrain_label_pl(value)}
+                for value in sorted({
+                    row.get("powertrain_label", "") for row in configurations
+                    if row.get("powertrain_label", "")
+                })
+            ],
             "fuel_types": [
                 {"code": code, "name": _FUEL_LABELS_PL.get(code, code.replace("_", " "))}
                 for code in sorted({

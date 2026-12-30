@@ -124,3 +124,13 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - The `Publish buyer comparator` workflow completed successfully on that main commit (run `52726053179`, deploy job `163183525854`, conclusion `success`).
 - Public browser verification remains outstanding. Opera Browser Connector timed out twice on `list_tabs` and once on direct navigation to the published site; this is a connector availability blocker, not evidence of a site failure. Retry Opera verification of `https://xbodzio7.github.io/Dacia-Knowledge-Base/` and `/chatgpt.html` when the connector responds. Do not claim visual or interactive checks that were not performed.
 - Do not create a release tag without explicit owner approval. No new master observations, sources or imports were added as part of this comparator correction.
+
+
+## Final public UI inspection and localized drivetrain labels — 2026-12-30
+
+- Opera Browser Connector recovered. The public `/chatgpt.html` page loaded and its accessibility tree was readable. It exposed the expected multiple-seat selector with exact/minimum modes and the `LPG / benzyna` fuel option.
+- The same live inspection found a remaining in-scope presentation defect: transmission filter options were rendered as English `automatic` / `manual`; powertrain filter and configuration labels included English phrases such as `mild hybrid-G 140 auto 4x2`. This was a real UI issue, not a source-data defect.
+- Started focused branch `fix-comparator-polish-powertrain-facets-20261230` from main `8cba56c53c264b49e61d5a68a65b629161e4cd60`. Added presentation-only Polish labels in `tools/reporting/configuration_shortlist_html.py` and `tools/reporting/configuration_shortlist_browser.js`, retaining original raw transmission and powertrain codes for filtering and matching. Added regression tests in `tests/test_configuration_shortlist_html.py`.
+- Intended display mapping includes `automatic → automatyczna`, `manual → manualna`, `mild hybrid-G → miękka hybryda-G`, `hybrid → pełna hybryda`, `hybrid-G → hybryda-G`, `electric → napęd elektryczny`; Dacia engine designations such as `Eco-G` and `TCe` remain unchanged. Redundant English `auto` is omitted from the powertrain display because transmission is shown separately.
+- No master data, observations, source evidence, imports or reports changed. The new branch requires the six existing required checks, protected-main merge and a fresh successful comparator deployment before final public inspection.
+- Opera's accessibility tree can inspect rendered content but the connector does not expose a click action; do not claim live filter interactions were click-tested. Do not create a release tag without explicit owner approval.
