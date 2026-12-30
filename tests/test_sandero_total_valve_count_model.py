@@ -96,7 +96,7 @@ class SanderoTotalValveCountModelTests(unittest.TestCase):
         expected = {
             "cylinder_count": ("Liczba cylindrów", "integer", ""),
             "valves_per_cylinder": (
-                "Zawory na cylinder",
+                "Liczba zaworów na cylinder",
                 "integer",
                 "",
             ),
