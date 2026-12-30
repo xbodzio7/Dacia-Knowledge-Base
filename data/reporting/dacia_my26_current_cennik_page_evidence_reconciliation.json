@@ -2,7 +2,7 @@
   "schema_version": 1,
   "report_id": "dacia_my26_current_cennik_page_evidence_reconciliation",
   "kind": "read_only_current_cennik_source_to_master_evidence_reconciliation",
-  "status": "pass",
+  "status": "needs_review",
   "generated_at_utc": "2026-12-29T21:06:43.943769+00:00",
   "repository_head_sha": "09af4518744fb43561452b3801bf3a3c76e041bc",
   "prior_analysis_reuse": {
@@ -54192,6 +54192,7 @@
       }
     ],
     "scope": "Six-family current MY26 Polish cennik source-to-master evidence reconciliation; read-only, with retained analyses reused after fingerprint validation.",
-    "status": "current"
+    "status": "needs_review",
+    "deferral": "The canonical master attribute registry changed as part of PR #1341 to correct Polish parameter labels and preserve stable identities. This report's recorded inputs include data/master/attributes.csv, so its original fingerprints are stale. The comparator-only scope excludes analytical report regeneration; preserve the original evidence and re-evaluate this report before restoring current status."
   }
 }
