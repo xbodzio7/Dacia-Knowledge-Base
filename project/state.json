@@ -573,8 +573,8 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; validate and merge PR #1303, then verify the post-merge canonical six-family report-refresh workflow and generated report registry.",
     "rationale": "The run-51999034361 receipt consumer and canonical report generation are implemented. The canonical baseline-repair automation synchronized the state summary after the state checkpoint update. GitHub marks workflow runs on the latest bot-generated commit action_required; the branch must receive a user-authored checkpoint commit and then complete all six exact-head checks before merge."
   },
-  "next_package_selection": "On 2026-12-29 the owner restored two previously requested interface corrections to the existing comparator's finalization scope: fuel-first engine selection constrained by existing model/version/fuel compatibility, and the missing official Dacia Striker thumbnail with deterministic offline fallback. This does not reopen data completion: no master-data records, source-data assimilation, or imports are authorized. The only remaining work is to finish these UI corrections, publish and verify the existing Claude/ChatGPT comparator, and complete its stable validated release.",
-  "rationale": "This is a bounded re-selection of the existing buyer-facing product delivery package after recovering the owner's original interface feedback. The package now explicitly includes the fuel-first compatible engine selector and Striker's official thumbnail, which had remained deferred and were visibly incomplete. It uses only existing configuration compatibility and a manufacturer image asset for presentation; it does not add master-data observations or restart the data-completion programme.",
+  "next_package_selection": "On 2026-12-30 the owner explicitly replaced the previous comparator-finalization subtask with a focused correction of duplicate comparison parameters, invalid availability-as-value fallbacks, and Polish/English value conflicts. The work is limited to the existing comparator projection, selection logic, regression tests and publication verification. Existing source observations and provenance must be retained; no new sources, master records, observations, imports, reports or infrastructure work are authorized.",
+  "rationale": "The published comparator was found to display duplicate rows and equipment availability states as if they were product properties, including upholstery and wheel material. This is a direct blocker to accepting the buyer-facing comparator, so it supersedes the earlier residual localization/thumbnail task. The source data is already present; the correction must resolve display identity and source authority without expanding data assimilation.",
   "package_replanning": {
     "from_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "to_package_id": "buyer_comparator_snapshot_and_publication_20261229_001",
@@ -976,8 +976,7 @@
     "follow_up_pull_request": {
       "number": 1348,
       "branch": "fix-comparator-duplicate-parameter-values-20261230",
-      "status": "open; six required checks passed on head f2dd9e20faf65f8f8e7745176280e4c2dcbf37f7; final publication/browser verification pending",
-      "head_sha": "f2dd9e20faf65f8f8e7745176280e4c2dcbf37f7",
+      "status": "open; checks rerunning after the state/documentation update and non-boolean availability regression",
       "scope": "Canonical comparison projection: one row per attribute identity, scalar-over-availability semantics, source authority ordering, and Polish canonical values; no source/master writes."
     }
   }
