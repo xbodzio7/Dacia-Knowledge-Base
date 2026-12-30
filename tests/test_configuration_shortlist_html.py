@@ -643,7 +643,10 @@ const codes = catalog.configurations.map(item => item.configuration_code);
 const rows = api.comparisonRows(catalog, codes, []).rows;
 const labels = rows.map(row => row.label);
 const duplicateLabels = [...new Set(labels.filter((label, index) => labels.indexOf(label) !== index))];
-const typeByCode = new Map(catalog.facets.comparison_values.map(facet => [facet.attribute_code, facet.data_type]));
+const typeByCode = new Map([
+  ...catalog.facets.comparison_values,
+  ...catalog.facets.equipment
+].map(facet => [facet.attribute_code || facet.code, facet.data_type]));
 const propertyRows = rows.filter(row => {
   const code = row.comparison_value_key
     ? row.comparison_value_key.split("::")[0]
