@@ -96,6 +96,8 @@ class AttributeEnumDomainTests(unittest.TestCase):
                 "vehicle_height": "overall_height",
                 "number_of_cylinders": "cylinder_count",
                 "number_of_gears": "gear_count",
+                "approach_angle": "offroad_approach_angle",
+                "departure_angle": "offroad_departure_angle",
             },
         )
         for alias, canonical in aliases.items():
