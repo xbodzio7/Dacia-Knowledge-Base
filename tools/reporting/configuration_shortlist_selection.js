@@ -328,11 +328,9 @@
       if (status === "standard") return "tak";
       if (status === "not_available") return "nie";
     }
-    // Availability is not a variant/material/design value. Never substitute
-    // "seryjne" for a missing scalar value in string or numeric attributes.
-    if (status === "optional") return "opcjonalne";
-    if (status === "not_available") return "niedostępne";
-    if (status === "unknown") return "status nieustalony";
+    // Availability is not a variant/material/design value. For every
+    // non-boolean attribute, never substitute any availability state for a
+    // source-backed scalar value; leave the scalar explicitly missing.
     return "brak wpisu w bazie";
   }
 
