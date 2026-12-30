@@ -442,6 +442,8 @@ process.stdout.write(JSON.stringify({
             merged["materialStatusOnly"],
             ["brak wpisu w bazie", "brak wpisu w bazie"],
         )
+        labels = [row["label"] for row in rows]
+        self.assertEqual(len(labels), len(set(labels)))
 
         self.assertIn('<fieldset id="seats-fieldset" class="seat-filter"', rendered)
         self.assertIn('<div id="seats" class="seat-options"></div>', rendered)
@@ -795,6 +797,26 @@ process.stdout.write(api.comparisonValueLabel({
             html_report.comparison_attribute_identity("spare_wheel_type", "tyre repair kit"),
             ("spare_wheel_type", "zestaw do naprawy opon"),
         )
+        sources = {
+            "configurator": {"title": "Dacia configurator", "source_type": "configurator_capture"},
+            "brochure": {"title": "Dacia broszura", "source_type": "brochure_pdf"},
+            "cennik": {"title": "Dacia cennik MY26", "file_path": "PDF/Cenniki/current.pdf", "source_type": "configuration_pdf"},
+        }
+        observations = [
+            {"configuration_code": "cfg", "attribute_code": "upholstery_variant", "fuel_type_code": "", "gear_number": "", "_cargo_context_signature": "", "observation_date": "2026-12-01", "source_code": "configurator", "code": "a"},
+            {"configuration_code": "cfg", "attribute_code": "upholstery_variant", "fuel_type_code": "", "gear_number": "", "_cargo_context_signature": "", "observation_date": "2026-11-01", "source_code": "brochure", "code": "b"},
+            {"configuration_code": "cfg", "attribute_code": "upholstery_variant", "fuel_type_code": "", "gear_number": "", "_cargo_context_signature": "", "observation_date": "2026-10-01", "source_code": "cennik", "code": "c"},
+            {"configuration_code": "cfg", "attribute_code": "upholstery_variant", "fuel_type_code": "", "gear_number": "", "_cargo_context_signature": "", "observation_date": "2026-11-02", "source_code": "cennik", "code": "d"},
+        ]
+        preferred = html_report._latest_source_preferred(
+            observations,
+            ("configuration_code", "attribute_code", "fuel_type_code", "gear_number", "_cargo_context_signature"),
+            "observation_date",
+            "2026-12-30",
+            sources,
+        )
+        self.assertEqual(preferred[("cfg", "upholstery_variant", "", "", "")]["source_code"], "cennik")
+        self.assertEqual(preferred[("cfg", "upholstery_variant", "", "", "")]["code"], "d")
 
 
     def test_striker_uses_the_same_packshot_variant_as_other_model_thumbnails(self) -> None:
