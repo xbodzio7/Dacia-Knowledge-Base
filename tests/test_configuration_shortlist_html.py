@@ -759,7 +759,7 @@ process.stdout.write(api.comparisonValueLabel({
             )
         self.assertEqual(
             html_report.comparison_attribute_identity("wheel_finish", "czarne aluminiowe"),
-            ("wheel_material", "aluminiowe (czarne)"),
+            ("wheel_finish", "czarne"),
         )
 
     def test_real_wheel_finishes_remain_separate_from_material(self) -> None:
