@@ -7,7 +7,7 @@
     "source_of_truth": "repository",
     "main_sha_tracking": "dynamic"
   },
-  "phase": "Buyer Comparator Final UI Localization — Verification Pending",
+  "phase": "Buyer Comparator Duplicate Parameter Correction — PR validation",
   "reference_delivery": {
     "name": "Sandero Stepway Full Modal Evidence Boundary",
     "pull_request": 638,
@@ -55,8 +55,8 @@
     "kind": "buyer_facing_product_delivery",
     "name": "Buyer Comparator Interface Corrections and Final Publication",
     "status": "active",
-    "goal": "Apply the previously requested fuel-first compatible engine selection and official Striker thumbnail to the existing comparator, then complete publication and browser verification. Use only existing data; no new master records, sources for data assimilation, or imports.",
-    "next_action": "Await owner approval before creating a stable release tag. Do not add data or expand scope."
+    "goal": "Audit and correct duplicate comparison parameters, invalid availability-as-value fallbacks, and Polish/English value conflicts in the existing comparator projection. Preserve source observations and provenance; do not add imports, master records, sources or reports.",
+    "next_action": "PR #1348 is open with comparator projection fixes. Verify all six required checks on its exact final head, merge through protected main, confirm Pages deployment, then inspect the published comparator in Opera."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -573,15 +573,15 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; validate and merge PR #1303, then verify the post-merge canonical six-family report-refresh workflow and generated report registry.",
     "rationale": "The run-51999034361 receipt consumer and canonical report generation are implemented. The canonical baseline-repair automation synchronized the state summary after the state checkpoint update. GitHub marks workflow runs on the latest bot-generated commit action_required; the branch must receive a user-authored checkpoint commit and then complete all six exact-head checks before merge."
   },
-  "next_package_selection": "On 2026-12-29 the owner restored two previously requested interface corrections to the existing comparator's finalization scope: fuel-first engine selection constrained by existing model/version/fuel compatibility, and the missing official Dacia Striker thumbnail with deterministic offline fallback. This does not reopen data completion: no master-data records, source-data assimilation, or imports are authorized. The only remaining work is to finish these UI corrections, publish and verify the existing Claude/ChatGPT comparator, and complete its stable validated release.",
-  "rationale": "This is a bounded re-selection of the existing buyer-facing product delivery package after recovering the owner's original interface feedback. The package now explicitly includes the fuel-first compatible engine selector and Striker's official thumbnail, which had remained deferred and were visibly incomplete. It uses only existing configuration compatibility and a manufacturer image asset for presentation; it does not add master-data observations or restart the data-completion programme.",
+  "next_package_selection": "On 2026-12-30 the owner explicitly replaced the previous comparator-finalization subtask with a focused correction of duplicate comparison parameters, invalid availability-as-value fallbacks, and Polish/English value conflicts. The work is limited to the existing comparator projection, selection logic, regression tests and publication verification. Existing source observations and provenance must be retained; no new sources, master records, observations, imports, reports or infrastructure work are authorized.",
+  "rationale": "The published comparator was found to display duplicate rows and equipment availability states as if they were product properties, including upholstery and wheel material. This is a direct blocker to accepting the buyer-facing comparator, so it supersedes the earlier residual localization/thumbnail task. The source data is already present; the correction must resolve display identity and source authority without expanding data assimilation.",
   "package_replanning": {
     "from_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
     "to_package_id": "buyer_comparator_snapshot_and_publication_20261229_001",
     "reason": "The owner explicitly ended further data additions and requested completion of the remaining product, publication and release work only.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-29."
   },
-  "next_action": "Complete PR for the browser-discovered English transmission and powertrain labels; require all six checks on exact head, merge through protected main, confirm the new buyer-comparator deployment, then re-inspect both public pages in Opera. Do not create a release tag without explicit owner approval.",
+  "next_action": "Complete PR #1348 validation and publication: verify six required checks on exact head, merge, confirm buyer-comparator deployment, and inspect public /chatgpt.html in Opera. Do not create a release tag without explicit owner approval.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -912,40 +912,35 @@
   },
   "comparator_correction_followup": {
     "date": "2026-12-30",
-    "branch": "fix-comparator-parameter-identity-polish-seats-20261229",
+    "branch": "fix-comparator-duplicate-parameter-values-20261230",
     "status": "in_progress",
-    "scope": "Canonical Polish parameter names in master and comparison labels; unique parameter labels; verified legacy aliases; fuel/gear/cargo-qualified comparison rows; multi-select exact seat counts plus minimum-seat mode; visibility of existing injection observations.",
+    "scope": "Systematic correction of duplicate comparison identities, availability-as-property errors, source-authority conflicts and incomplete wheel descriptors in the existing ChatGPT comparator projection; no master/source/import/report additions.",
     "completed_in_branch": [
-      "Added Polish labels for all 139 attribute codes used by current scalar comparison observations.",
-      "Aligned the corresponding master attribute names with Polish canonical labels.",
-      "Resolved all duplicate master attribute names; exact duplicate approach/departure angle definitions now use reviewed legacy aliases.",
-      "Added distinct Polish names for maximum kerb weight and turning-circle measurement bases.",
-      "Added gear number to performance comparison labels.",
-      "Changed seat filter to support multiple exact seat counts and an explicit minimum-seat mode.",
-      "Added regression coverage for seat modes, injection values, gear labels, alias identity and unique names.",
-      "Added Polish labels for the cargo measurement basis and compartment context values.",
-      "Added a regression test that LPG / benzyna filtering retains the existing Mild Hybrid-G 140 configurations.",
-      "Corrected stale English regression expectations for cylinder_count and total_valve_count to match their canonical Polish master names.",
-      "Polonized valves_per_cylinder in the master registry and browser label registry without changing its attribute identity or adding observations.",
-      "Aligned the accepted brochure chassis measurement model receipt with the canonical Polish names for its four registered attributes.",
-      "Added the required five-column package change-impact matrix and corrected its CI evidence path to the active quality workflow.",
-      "Narrowed the Sandero availability regression to the seven exact configurations and their registered source package, preserving the 423-row frozen fixture while satisfying the shared-master test-contract guard.",
-      "Marked the affected six-family current cennik reconciliation report needs_review with a documented freshness deferral because its recorded data/master/attributes.csv fingerprint changed; preserved the original analysis and did not regenerate it.",
-      "Corrected the remaining accepted chassis-model receipt mismatch: data/reporting/brochure_chassis_measurement_context_model.json now uses the canonical Polish payload label Ładowność, matching data/master/attributes.csv; stable attribute_code and all source evidence remain unchanged.",
-      "Corrected the canonical master catalogue name for payload (attribute ID 392) from the residual English label Payload to Ładowność, matching the accepted chassis model receipt; no IDs, codes, source evidence or observations changed.",
-      "Opera inspection of the deployed chatgpt.html exposed residual English transmission options (automatic/manual) and powertrain filter/card labels; added a presentation-only Polish label map for transmissions and powertrains while preserving raw codes and matching semantics, with regression tests."
+      "Canonicalized reviewed Polish/English legacy attribute aliases in the comparison projection without changing source observations or provenance.",
+      "Combined scalar values and equipment availability into one comparison row per canonical attribute; boolean availability falls back to tak/nie and non-boolean properties never receive availability status as a scalar value.",
+      "Selected source observations by Polish cennik, official brochure, then configurator authority, with newest observation within the same source class.",
+      "Kept one authoritative value per canonical identity and retained all colliding source observations as provenance instead of joining conflicting values.",
+      "Normalized English wheel-material and spare-wheel repair-kit labels to Polish terminology while keeping material, finish and design distinct.",
+      "Preserved complete wheel-design descriptors when removing an explicit legacy material prefix; size and finish qualifiers are not truncated.",
+      "Added regression assertions for a single upholstery row, unique row labels, boolean fallback, all non-boolean availability states, status-only wheel-material rows, source priority and newest cennik selection.",
+      "Audited the active attribute registry: 422 active attributes have no exact duplicate master names; seven reviewed legacy aliases are registered for canonical comparison identity.",
+      "Added a production-catalog integration audit that builds comparison rows for every active configuration and fails on duplicate displayed parameter labels or availability-status values in every non-boolean property row, not only the named upholstery/wheel/spare-wheel examples.",
+      "Kept wheel material and finish as separate canonical parameters: legacy wheel_finish values that repeat a separately recorded material (czarne aluminiowe, black alloy, ciemne stalowe) now project only the explicit finish term, while wheel_material retains its own source-backed value; all 17 existing wheel_finish observations have a corresponding wheel_material observation for the same configuration."
     ],
     "findings": [
-      "Jogger injection_type observations exist for petrol and LPG across the listed Eco-G configurations; regular Sandero III currently has no injection_type observation in the master values. Sandero Stepway does have fuel-specific injection observations.",
-      "Cargo volume records include separate measurement units and loading contexts; preserve distinct VDA/ISO and folded-seat/cover-height observations.",
-      "Turning-circle concepts with different measurement bases must remain distinct; aliases only merge verified equivalent identities.",
-      "The LPG / benzyna fuel enum is lpg_petrol; the existing Mild Hybrid-G 140 configurations use that exact fuel code and are covered by a browser-filter regression test.",
-      "The public chatgpt.html loaded in Opera and showed the expected multi-select seat control and LPG / benzyna filter, but transmission options still rendered as automatic/manual and powertrain labels such as mild hybrid-G 140 auto 4x2 remained English. These are presentation defects, not missing or changed source data."
+      "Source-priority selection is implemented in the presentation projection only; it does not rewrite master observations or provenance.",
+      "Non-boolean availability-only values must remain visibly missing in a property row rather than display seryjne/opcjonalne/niedostępne as the material or variant.",
+      "Wheel-design values that include size/finish qualifiers retain the full source text after a recognized material prefix is removed.",
+      "Exact active master attribute names are unique in the current audited registry; remaining duplicate rows originate in comparison projection/availability joins or legacy attribute identities, not repeated active master names.",
+      "The public pre-fix comparison table exposed multiple duplicate rows created by joining scalar observations and equipment availability separately; a production-catalog regression now checks the entire active configuration set, not only a small fixture.",
+      "Wheel-finish source audit found 17 existing finish observations, each with a separate same-configuration material observation. Compound finish text is therefore normalized to its explicit finish component rather than merged into the material row.",
+      "The full-catalog regression derives property types from the catalog facets and checks all non-boolean attributes, so future status leakage into any material, variant, numeric or other scalar property is caught without maintaining a hard-coded list of examples."
     ],
     "restrictions": [
-      "No new technical observations or imports.",
-      "Do not infer missing Sandero injection values from Stepway or other engines.",
-      "Do not delete source observations or merge conflicting values."
+      "No new technical observations, master records, sources, imports or reports.",
+      "Do not infer missing values or delete source observations.",
+      "Do not collapse different measurement bases, units, contexts, wheel material/finish/design or other semantically distinct attributes.",
+      "Preserve exact Polish cennik names, including English designations that the Polish cennik itself uses."
     ],
     "required_checks_final_head": {
       "head_sha": "89c06fe0dec2185c01c78dddf94d7a62b9b0dec5",
@@ -972,12 +967,19 @@
       "result": "success",
       "deployment_job_id": 163183525854
     },
-    "next_action": "Merge the focused Polish-label correction after all six required checks pass, verify the comparator deployment, and inspect both public pages again in Opera. The connector has no click action, so do not claim interactive click-testing.",
+    "next_action": "Wait for all six required checks on the latest exact PR #1348 head; then merge through protected main, confirm the Publish buyer comparator deployment, and inspect /chatgpt.html in Opera.",
     "follow_up_pull_request": {
-      "number": 1343,
-      "branch": "fix-comparator-polish-powertrain-facets-20261230",
-      "status": "open; required checks pending",
-      "scope": "Presentation-only Polish labels for transmission and powertrain facets/cards; no data or source changes."
-    }
+      "number": 1348,
+      "branch": "fix-comparator-duplicate-parameter-values-20261230",
+      "status": "open; wheel material/finish semantic separation and full-catalog regression hardening committed; final required checks pending on current exact head",
+      "scope": "One comparison row per canonical parameter, source-priority selection, no availability status in non-boolean property values, and preservation of source descriptors; no master/source writes."
+    },
+    "superseded_pull_requests": [
+      {
+        "number": 1338,
+        "status": "closed_without_merge",
+        "reason": "Stale-base PR extended fixes into the separate comparison HTML/workbook reporting paths, outside the accepted buyer-comparator-only closure scope; relevant canonical aliases are already in main and buyer-comparator projection is handled in PR #1348."
+      }
+    ]
   }
 }

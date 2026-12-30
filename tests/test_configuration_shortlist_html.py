@@ -393,6 +393,58 @@ process.stdout.write(JSON.stringify({
   ],
         )
 
+        selection_script = REPOSITORY / "tools" / "reporting" / "configuration_shortlist_selection.js"
+        selection_program = r"""
+const api = require(process.argv[1]);
+const catalog = {
+  configurations: [
+    {configuration_code: "a", model_name: "A", version_name: "One", powertrain_label: "Eco-G", transmission_type: "manual", catalog_price: {state: "missing"}, number_of_seats: {state: "missing"}, comparison_values: {"upholstery_variant::all": {display_value: "tapicerka czarna", source_code: "cennik"}, "particulate_filter::all": {display_value: "tak", source_code: "cennik"}}, equipment: {upholstery_variant: {availability_status: "standard"}, particulate_filter: {availability_status: "standard"}, wheel_material: {availability_status: "standard"}}},
+    {configuration_code: "b", model_name: "B", version_name: "Two", powertrain_label: "TCe", transmission_type: "manual", catalog_price: {state: "missing"}, number_of_seats: {state: "missing"}, comparison_values: {}, equipment: {upholstery_variant: {availability_status: "standard"}, particulate_filter: {availability_status: "standard"}, wheel_material: {availability_status: "standard"}}}
+  ],
+  facets: {
+    comparison_values: [{key: "upholstery_variant::all", attribute_code: "upholstery_variant", label: "Wariant tapicerki", category: "Seats", data_type: "string"}, {key: "particulate_filter::all", attribute_code: "particulate_filter", label: "Filtr cząstek stałych", category: "Safety", data_type: "boolean"}],
+    equipment: [
+      {code: "upholstery_variant", name: "Wariant tapicerki", category: "Seats", data_type: "string"},
+      {code: "particulate_filter", name: "Filtr cząstek stałych", category: "Safety", data_type: "boolean"},
+      {code: "wheel_material", name: "Materiał obręczy kół", category: "Wheels", data_type: "string"}
+    ]
+  }
+};
+const rows = api.comparisonRows(catalog, ["a", "b"], []).rows;
+const nonBooleanStatuses = ["standard", "optional", "not_available", "unknown"].map(status => {
+  catalog.configurations[1].equipment.upholstery_variant.availability_status = status;
+  const current = api.comparisonRows(catalog, ["a", "b"], []).rows;
+  return current.find(row => row.label === "Wariant tapicerki").values[1];
+});
+process.stdout.write(JSON.stringify({
+  upholstery: rows.filter(row => row.label === "Wariant tapicerki").map(row => row.values),
+  particulate: rows.filter(row => row.label === "Filtr cząstek stałych").map(row => row.values),
+  upholsteryRows: rows.filter(row => row.label === "Wariant tapicerki").length,
+  nonBooleanStatuses,
+  materialStatusOnly: rows.find(row => row.label === "Materiał obręczy kół").values,
+  labels: rows.map(row => row.label)
+}));
+"""
+        completed = subprocess.run(
+            ["node", "-e", selection_program, str(selection_script)],
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        merged = json.loads(completed.stdout)
+        self.assertEqual(merged["upholsteryRows"], 1)
+        self.assertEqual(merged["upholstery"], [["tapicerka czarna", "brak wpisu w bazie"]])
+        self.assertEqual(merged["particulate"], [["tak", "tak"]])
+        self.assertEqual(
+            merged["nonBooleanStatuses"],
+            ["brak wpisu w bazie"] * 4,
+        )
+        self.assertEqual(
+            merged["materialStatusOnly"],
+            ["brak wpisu w bazie", "brak wpisu w bazie"],
+        )
+        self.assertEqual(len(merged["labels"]), len(set(merged["labels"])))
+
         self.assertIn('<fieldset id="seats-fieldset" class="seat-filter"', rendered)
         self.assertIn('<div id="seats" class="seat-options"></div>', rendered)
         self.assertIn('type="checkbox" name="seats"', rendered)
@@ -582,6 +634,40 @@ process.stdout.write(JSON.stringify({either, minimum}));
         result = self.run_node(catalog, [{"fuel_types": ["lpg_petrol"]}])[0]
         self.assertIn(target_code, result["codes"])
 
+        selection_script = REPOSITORY / "tools" / "reporting" / "configuration_shortlist_selection.js"
+        comparison_program = r"""
+const fs = require("fs");
+const api = require(process.argv[1]);
+const catalog = JSON.parse(fs.readFileSync(0, "utf8"));
+const codes = catalog.configurations.map(item => item.configuration_code);
+const rows = api.comparisonRows(catalog, codes, []).rows;
+const labels = rows.map(row => row.label);
+const duplicateLabels = [...new Set(labels.filter((label, index) => labels.indexOf(label) !== index))];
+const typeByCode = new Map([
+  ...catalog.facets.comparison_values,
+  ...catalog.facets.equipment
+].map(facet => [facet.attribute_code || facet.code, facet.data_type]));
+const propertyRows = rows.filter(row => {
+  const code = row.comparison_value_key
+    ? row.comparison_value_key.split("::")[0]
+    : row.equipment_code;
+  return typeByCode.has(code) && typeByCode.get(code) !== "boolean";
+});
+const invalidPropertyValues = propertyRows.flatMap(row => row.values)
+  .filter(value => ["seryjne", "opcjonalne", "niedostępne", "status nieustalony"].includes(String(value).toLocaleLowerCase("pl")));
+process.stdout.write(JSON.stringify({duplicateLabels, invalidPropertyValues, rowCount: rows.length}));
+"""
+        completed = subprocess.run(
+            ["node", "-e", comparison_program, str(selection_script)],
+            input=json.dumps(catalog, ensure_ascii=False),
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        audit = json.loads(completed.stdout)
+        self.assertEqual(audit["duplicateLabels"], [])
+        self.assertEqual(audit["invalidPropertyValues"], [])
+
     def test_jogger_injection_records_are_present_in_browser_comparison_catalog(self) -> None:
         catalog = collect_browser_catalog(REPOSITORY, ShortlistCriteria())
         configuration = next(
@@ -679,14 +765,28 @@ process.stdout.write(api.comparisonValueLabel({
             )
         self.assertEqual(
             html_report.comparison_attribute_identity("wheel_finish", "czarne aluminiowe"),
-            ("wheel_material", "aluminiowe (czarne)"),
+            ("wheel_finish", "czarne"),
         )
 
     def test_real_wheel_finishes_remain_separate_from_material(self) -> None:
-        for raw in ("black", "bi-tone", "diamond-cut"):
+        expected = {
+            "black": "czarne",
+            "bi-tone": "dwukolorowe",
+            "diamond-cut": "diamentowane",
+        }
+        for raw, normalized in expected.items():
             self.assertEqual(
                 html_report.comparison_attribute_identity("wheel_finish", raw),
-                ("wheel_finish", raw),
+                ("wheel_finish", normalized),
+            )
+        for raw, normalized in {
+            "czarne aluminiowe": "czarne",
+            "black alloy": "czarne",
+            "ciemne stalowe": "ciemne",
+        }.items():
+            self.assertEqual(
+                html_report.comparison_attribute_identity("wheel_finish", raw),
+                ("wheel_finish", normalized),
             )
 
     def test_reviewed_attribute_aliases_share_canonical_comparison_row(self) -> None:
@@ -724,6 +824,42 @@ process.stdout.write(api.comparisonValueLabel({
         self.assertEqual(state["display_value"], "stalowe")
         self.assertEqual(state["source_attribute_code"], "wheel_finish")
         self.assertEqual(state["source_value"], "stalowe")
+        self.assertEqual(
+            html_report.comparison_attribute_identity("wheel_material", "steel"),
+            ("wheel_material", "stalowe"),
+        )
+        self.assertEqual(
+            html_report.comparison_attribute_identity("wheel_design", "stalowe"),
+            ("wheel_material", "stalowe"),
+        )
+        self.assertEqual(
+            html_report.comparison_attribute_identity("wheel_design", "aluminiowe, TERGAN 215 diamentowane"),
+            ("wheel_design", "TERGAN 215 diamentowane"),
+        )
+        self.assertEqual(
+            html_report.comparison_attribute_identity("spare_wheel_type", "tyre repair kit"),
+            ("spare_wheel_type", "zestaw do naprawy opon"),
+        )
+        sources = {
+            "configurator": {"title": "Dacia configurator", "source_type": "configurator_capture"},
+            "brochure": {"title": "Dacia broszura", "source_type": "brochure_pdf"},
+            "cennik": {"title": "Dacia cennik MY26", "file_path": "PDF/Cenniki/current.pdf", "source_type": "configuration_pdf"},
+        }
+        observations = [
+            {"configuration_code": "cfg", "attribute_code": "upholstery_variant", "fuel_type_code": "", "gear_number": "", "_cargo_context_signature": "", "observation_date": "2026-12-01", "source_code": "configurator", "code": "a"},
+            {"configuration_code": "cfg", "attribute_code": "upholstery_variant", "fuel_type_code": "", "gear_number": "", "_cargo_context_signature": "", "observation_date": "2026-11-01", "source_code": "brochure", "code": "b"},
+            {"configuration_code": "cfg", "attribute_code": "upholstery_variant", "fuel_type_code": "", "gear_number": "", "_cargo_context_signature": "", "observation_date": "2026-10-01", "source_code": "cennik", "code": "c"},
+            {"configuration_code": "cfg", "attribute_code": "upholstery_variant", "fuel_type_code": "", "gear_number": "", "_cargo_context_signature": "", "observation_date": "2026-11-02", "source_code": "cennik", "code": "d"},
+        ]
+        preferred = html_report._latest_source_preferred(
+            observations,
+            ("configuration_code", "attribute_code", "fuel_type_code", "gear_number", "_cargo_context_signature"),
+            "observation_date",
+            "2026-12-30",
+            sources,
+        )
+        self.assertEqual(preferred[("cfg", "upholstery_variant", "", "", "")]["source_code"], "cennik")
+        self.assertEqual(preferred[("cfg", "upholstery_variant", "", "", "")]["code"], "d")
 
 
     def test_striker_uses_the_same_packshot_variant_as_other_model_thumbnails(self) -> None:
