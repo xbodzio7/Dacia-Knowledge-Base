@@ -389,6 +389,39 @@ process.stdout.write(JSON.stringify({
   ],
         )
 
+    @unittest.skipUnless(shutil.which("node"), "Node.js is required")
+    def test_seat_checkbox_control_and_tribrid_lpg_fuel_compatibility(self) -> None:
+        script = REPOSITORY / "tools" / "reporting" / "configuration_shortlist_browser.js"
+        program = r"""
+const api = require(process.argv[1]);
+const tribrid = {powertrain_code: "tribrid 150 4x4", fuel_type_code: ""};
+const explicitLpg = {powertrain_code: "Eco-G 120", fuel_type_code: "lpg_petrol"};
+const petrol = {powertrain_code: "TCe 100", fuel_type_code: "petrol"};
+process.stdout.write(JSON.stringify({
+  tribridFuel: api.effectiveFuelTypeCode(tribrid),
+  tribridMatchesLpg: api.matchesFuelTypes(tribrid, ["lpg_petrol"]),
+  tribridMatchesPetrolOnly: api.matchesFuelTypes(tribrid, ["petrol"]),
+  lpgMatches: api.matchesFuelTypes(explicitLpg, ["lpg_petrol"]),
+  petrolMatches: api.matchesFuelTypes(petrol, ["petrol"]),
+  markup: api.seatOptionMarkup([5, 7])
+}));
+"""
+        completed = subprocess.run(
+            ["node", "-e", program, str(script)],
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        result = json.loads(completed.stdout)
+        self.assertEqual(result["tribridFuel"], "lpg_petrol")
+        self.assertTrue(result["tribridMatchesLpg"])
+        self.assertFalse(result["tribridMatchesPetrolOnly"])
+        self.assertTrue(result["lpgMatches"])
+        self.assertTrue(result["petrolMatches"])
+        self.assertIn('type="checkbox"', result["markup"])
+        self.assertIn('value="5"', result["markup"])
+        self.assertIn('value="7"', result["markup"])
+
     def run_node(
         self,
         catalog: dict[str, object],
