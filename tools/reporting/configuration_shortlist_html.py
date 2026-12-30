@@ -765,7 +765,7 @@ def render_html(catalog: Mapping[str, Any]) -> str:
     </fieldset>
     <label>Warunek liczby miejsc
       <select id="seats-mode">
-        <option value="any">Dokładnie zaznaczone wartości</option>
+        <option value="any">Jedna z zaznaczonych liczb</option>
         <option value="minimum">Co najmniej najmniejsza zaznaczona wartość</option>
       </select>
     </label>
