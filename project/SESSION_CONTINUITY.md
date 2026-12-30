@@ -142,3 +142,13 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - Existing wheel attributes remain distinct: wheel_material, wheel_finish, and wheel_design; their labels are respectively material, finish/type and design. No source/master observations, imports or reports were changed.
 - No new test method was added; regression assertions were folded into the existing test baseline to preserve the established count.
 - PR checks and deployment verification are pending. Do not mark the correction complete until all six required checks pass on the exact final PR head, the merge is confirmed, the comparator deployment succeeds, and the published comparison is inspected. Preserve exact cennik naming (including Electric 70 and Electric 100).
+
+
+## PR #1346 — comparator UX correction merged and published — 2026-12-30
+- PR #1346 merged to `main` as `72df801cd7b165d914908df4d73567ed83070889`; exact PR head: `a5e23e1eb6f5cc92d0a0fdb8f30bfebb9531b464`.
+- All six required checks passed on that exact head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check.
+- Post-merge workflows on the exact merge commit all succeeded: Quality run `52817617565`, Publish buyer comparator run `52817617609`, Repository Baselines run `52817617611`.
+- Public `/chatgpt.html` was reloaded and inspected in Opera after deployment. The seat filter is a single multi-select checkbox group (4/5/7 places); the redundant separate seat-condition selector is absent. The Wheels and Multimedia category headings each occur once in the rendered accessibility tree.
+- Existing wheel attributes `wheel_material`, `wheel_finish` and `wheel_design` remain separate. No master data, observations, sources, imports or reports changed. The mapping of the Polish cennik term “typ” to `wheel_finish` was not assumed or renamed without verified semantic evidence.
+- Opera connector exposes no click action; filter and comparison interactions were not click-tested. Do not claim click-level verification.
+- The comparator UX correction is complete and published. No stable release tag was created; explicit owner approval remains required before tag/release creation.
