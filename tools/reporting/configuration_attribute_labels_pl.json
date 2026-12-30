@@ -137,5 +137,6 @@
   "youclip_mount_points": "Punkty mocowania YouClip",
   "overall_width_with_mirrors_folded": "Szerokość z lusterkami złożonymi",
   "minimum_mass_running_order_without_options": "Minimalna masa pojazdu gotowego do jazdy bez wyposażenia opcjonalnego",
-  "maximum_cargo_volume_rear_seats_folded": "Maksymalna pojemność bagażnika po złożeniu tylnej kanapy"
+  "maximum_cargo_volume_rear_seats_folded": "Maksymalna pojemność bagażnika po złożeniu tylnej kanapy",
+  "valves_per_cylinder": "Liczba zaworów na cylinder"
 }
