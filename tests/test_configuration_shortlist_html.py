@@ -736,8 +736,6 @@ process.stdout.write(api.comparisonValueLabel({
         self.assertTrue(media["bigster"]["image_url"].startswith(standard_prefix))
 
 
-    unittest.main()
-
     @unittest.skipUnless(shutil.which("node"), "Node.js is required")
     def test_comparison_rows_keep_each_category_in_one_contiguous_section(self) -> None:
         script = REPOSITORY / "tools" / "reporting" / "configuration_shortlist_selection.js"
@@ -776,3 +774,6 @@ process.stdout.write(JSON.stringify(categories));
         categories = json.loads(completed.stdout)
         self.assertEqual(len(categories), len(set(categories)))
 
+
+if __name__ == "__main__":
+    unittest.main()
