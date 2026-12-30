@@ -565,7 +565,8 @@ def collect_browser_catalog(
                     f"{model.get('name', '')} — {version.get('name', '')} · "
                     f"{_powertrain_label_pl(powertrain_label)} · skrzynia {transmission_label}"
                 ),
-                "powertrain_label": powertrain_label,
+                "powertrain_label": _powertrain_label_pl(powertrain_label),
+                "powertrain_code": powertrain_label,
                 "fuel_type_code": configuration_fuels.get(code, ""),
                 "transmission_type": transmission,
                 "catalog_price": core._price_state(prices.get((code,))),
