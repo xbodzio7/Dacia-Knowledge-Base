@@ -572,7 +572,6 @@ model_codes: []
       minimum_price_pln: document.querySelector("#minimum-price").value,
       maximum_price_pln: document.querySelector("#maximum-price").value,
       seats: selectedSeatValues(document.querySelector("#seats")),
-      seats_mode: document.querySelector("#seats-mode").value,
       required_equipment: selectedValues(document.querySelector("#required-equipment")),
       required_standard_equipment: [],
       search: search ? search.value : ""
@@ -597,7 +596,6 @@ model_codes: []
     document.querySelector("#minimum-price").value = filters.minimum_price_pln || "";
     document.querySelector("#maximum-price").value = filters.maximum_price_pln || "";
     setSelectedSeats(document.querySelector("#seats"), Array.isArray(filters.seats) ? filters.seats : (filters.seats ? [filters.seats] : []));
-    document.querySelector("#seats-mode").value = filters.seats_mode === "minimum" ? "minimum" : "any";
     setSelected(document.querySelector("#required-equipment"), unique([
       ...(filters.required_equipment || []),
       ...(filters.required_standard_equipment || [])
