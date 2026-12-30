@@ -369,6 +369,16 @@
         equipment_code: facet.code
       });
     }
+    const categoryOrder = (left, right) => {
+      const leftCategory = String(left.category || "Pozostałe");
+      const rightCategory = String(right.category || "Pozostałe");
+      if (leftCategory === "Dane podstawowe") return rightCategory === "Dane podstawowe" ? 0 : -1;
+      if (rightCategory === "Dane podstawowe") return 1;
+      return categoryLabel(leftCategory).localeCompare(categoryLabel(rightCategory), "pl")
+        || String(left.label || left.key).localeCompare(String(right.label || right.key), "pl")
+        || String(left.key).localeCompare(String(right.key), "pl");
+    };
+    rows.sort(categoryOrder);
     return { configurations, rows };
   }
 
