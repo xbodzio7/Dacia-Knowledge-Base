@@ -1,6 +1,6 @@
 code,name,description,status
-port_injection,Port Injection,Fuel injected into the intake port,active
-direct_injection,Direct Injection,Fuel injected directly into the combustion chamber,active
-multi_point_injection,Multi-point Injection,Fuel injected into multiple intake ports,active
-common_rail,Common Rail,High-pressure common rail fuel injection,active
-not_applicable,Not Applicable,Fuel injection type does not apply,active
+port_injection,Wtrysk pośredni do kanału dolotowego,Paliwo podawane do kanału dolotowego,active
+direct_injection,Wtrysk bezpośredni,Paliwo podawane bezpośrednio do komory spalania,active
+multi_point_injection,Wtrysk wielopunktowy,Paliwo podawane do wielu kanałów dolotowych,active
+common_rail,Wtrysk akumulatorowy typu Common Rail,Wysokociśnieniowy układ wtryskowy z zasobnikiem paliwa,active
+not_applicable,Nie dotyczy,Rodzaj wtrysku nie ma zastosowania,active

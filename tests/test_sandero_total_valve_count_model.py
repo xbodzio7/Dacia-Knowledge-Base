@@ -80,7 +80,7 @@ class SanderoTotalValveCountModelTests(unittest.TestCase):
                 "id": "358",
                 "code": "total_valve_count",
                 "category": "Engine",
-                "name": "Total valve count",
+                "name": "Łączna liczba zaworów",
                 "data_type": "integer",
                 "unit": "",
                 "description": (
@@ -94,14 +94,14 @@ class SanderoTotalValveCountModelTests(unittest.TestCase):
 
     def test_total_count_remains_distinct_from_related_engine_counts(self) -> None:
         expected = {
-            "cylinder_count": ("Cylinder count", "integer", ""),
+            "cylinder_count": ("Liczba cylindrów", "integer", ""),
             "valves_per_cylinder": (
-                "Valves per cylinder",
+                "Liczba zaworów na cylinder",
                 "integer",
                 "",
             ),
             "total_valve_count": (
-                "Total valve count",
+                "Łączna liczba zaworów",
                 "integer",
                 "",
             ),
@@ -125,6 +125,7 @@ class SanderoTotalValveCountModelTests(unittest.TestCase):
             for row in self.values
             if row["attribute_code"] == "total_valve_count"
             and row["configuration_code"] in EXPECTED_MAPPING
+            and row["source_code"] in set(EXPECTED_MAPPING.values())
         ]
         self.assertEqual(len(total_valve_values), 7)
         self.assertEqual(
@@ -177,14 +178,14 @@ class SanderoTotalValveCountModelTests(unittest.TestCase):
         )
 
     def test_availability_prices_and_source_mapping_are_unchanged(self) -> None:
-        self.assertEqual(
-            len([
-                row for row in self.availability
-                if not row["configuration_code"].startswith(("duster_iii_", "jogger_"))
-                and row["observation_date"] == "2026-06-26"
-            ]),
-            423,
-        )
+        sandero_availability = [
+            row
+            for row in self.availability
+            if row["configuration_code"] in EXPECTED_MAPPING
+            and row["source_code"] in set(EXPECTED_MAPPING.values())
+            and row["observation_date"] == "2026-06-26"
+        ]
+        self.assertEqual(len(sandero_availability), 423)
         self.assertEqual(
             len([
                 row for row in self.prices

@@ -59,7 +59,7 @@ class SanderoStandardTyreSpecificationTests(unittest.TestCase):
         attribute = attributes["standard_tyre_specification"]
         self.assertEqual(attribute["id"], "355")
         self.assertEqual(attribute["category"], "Wheels")
-        self.assertEqual(attribute["name"], "Standard tyre specification")
+        self.assertEqual(attribute["name"], "Standardowe ogumienie")
         self.assertEqual(attribute["data_type"], "string")
         self.assertEqual(attribute["unit"], "")
         self.assertEqual(attribute["status"], "active")

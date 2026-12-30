@@ -17,7 +17,7 @@ EXPECTED_SHA = "a03bb2de2cdadd51223e7d1a50aee898729172f39953bf2bfc946613d6e30d7b
 ATTRIBUTES = {
     "cargo_volume_vda_to_luggage_cover": {
         "id": "360",
-        "name": "Cargo volume VDA to luggage-cover height",
+        "name": "Pojemność bagażnika VDA do rolety",
         "description_fragment": "luggage-cover",
         "five_seat": "708",
         "seven_seat": "160",
@@ -26,7 +26,7 @@ ATTRIBUTES = {
     },
     "cargo_volume_vda_to_seatback": {
         "id": "361",
-        "name": "Cargo volume VDA to seat-back height",
+        "name": "Pojemność bagażnika VDA do oparcia kanapy",
         "description_fragment": "seat-back",
         "five_seat": "607",
         "seven_seat": "506",

@@ -3,9 +3,9 @@
 Report ID: dacia_my26_current_cennik_page_evidence_reconciliation
 Generated: 2026-12-29T21:06:43.943769+00:00
 Analysed commit: 09af4518744fb43561452b3801bf3a3c76e041bc
-Status: current
+Status: needs_review
 Scope: Six-family current MY26 Polish cennik source-to-master evidence reconciliation; read-only, with retained analyses reused after fingerprint validation.
-- **Status:** pass
+- **Status:** needs_review
 - **Generated:** 2026-12-29T21:06:43.943769+00:00
 - **Main snapshot:** 09af4518744fb43561452b3801bf3a3c76e041bc
 - **Prior analysis run:** 51999034361
@@ -45,3 +45,7 @@ Scope: Six-family current MY26 Polish cennik source-to-master evidence reconcili
 - Uses retained source-specific page reviews and existing import specifications; it does not re-extract or independently OCR/parse printed cells.
 - The importer audit checks existing model master/import contracts. The row-level price comparison consumes retained exact price facts for all six families; it remains a price-only check, not a full equipment/technical cell audit.
 - A PASS means archive identity, all retained input fingerprints, page coverage, retained evidence references and all six importer contracts are valid; semantic deferrals remain explicit.
+
+## Freshness deferral — PR #1341
+
+This retained report is marked `needs_review` because its recorded input fingerprints include `data/master/attributes.csv`, whose canonical Polish labels and parameter identity metadata were corrected in PR #1341. The original analysis and fingerprints are preserved; the comparator-only scope does not regenerate this analytical report. Re-evaluate the report against current inputs before restoring `current` status.

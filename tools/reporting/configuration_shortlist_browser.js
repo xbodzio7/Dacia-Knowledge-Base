@@ -16,9 +16,9 @@
     const standard = unique(criteria && criteria.required_standard_equipment);
     const standardSet = new Set(standard);
     const seatsValue = criteria && criteria.seats;
-    const seats = seatsValue === null || seatsValue === undefined || seatsValue === ""
-      ? null
-      : Number(seatsValue);
+    const seats = unique(Array.isArray(seatsValue) ? seatsValue : (seatsValue === null || seatsValue === undefined || seatsValue === "" ? [] : [seatsValue]))
+      .map(Number).filter(Number.isFinite);
+    const seatsMode = criteria && criteria.seats_mode === "minimum" ? "minimum" : "any";
     const minimum = criteria && criteria.minimum_price_pln;
     const maximum = criteria && criteria.maximum_price_pln;
     return {
@@ -30,6 +30,7 @@
       minimum_price_pln: minimum === null || minimum === undefined || minimum === "" ? null : Number(minimum),
       maximum_price_pln: maximum === null || maximum === undefined || maximum === "" ? null : Number(maximum),
       seats,
+      seats_mode: seatsMode,
       required_equipment: unique(criteria && criteria.required_equipment).filter((code) => !standardSet.has(code)),
       required_standard_equipment: standard,
       search: String(criteria && criteria.search || "").trim().toLocaleLowerCase("pl")
@@ -81,9 +82,11 @@
     }
 
     const seats = configuration.number_of_seats;
-    if (criteria.seats !== null) {
+    if (criteria.seats.length) {
       if (seats.state !== "recorded") reasons.add("number_of_seats_missing");
-      else if (Number(seats.value) !== criteria.seats) reasons.add("number_of_seats");
+      else if (criteria.seats_mode === "minimum"
+        ? Number(seats.value) < Math.min(...criteria.seats)
+        : !criteria.seats.includes(Number(seats.value))) reasons.add("number_of_seats");
     }
 
     for (const code of criteria.required_equipment) {
@@ -514,8 +517,9 @@ model_codes: []
     document.querySelector("#fuel-types").innerHTML = '<option value="">Dowolne paliwo</option>'
       + optionMarkup(catalog.facets.fuel_types || [], "code", (item) => item.name);
     populatePowertrains(catalog, []);
-    document.querySelector("#seats").innerHTML = '<option value="">Dowolna / także brak danych</option>'
-      + optionMarkup(catalog.facets.seat_counts.map(String), "", (item) => `${item} miejsc`);
+    document.querySelector("#seats").innerHTML = optionMarkup(catalog.facets.seat_counts.map(String), "", (item) => `${item} miejsc`);
+    document.querySelector("#seats").multiple = true;
+    document.querySelector("#seats").size = Math.max(2, Math.min(4, catalog.facets.seat_counts.length));
     document.querySelector("#required-equipment").innerHTML = optionMarkup(
       catalog.facets.equipment, "code", (item) => `${item.name} (${item.code})`
     );
@@ -532,7 +536,8 @@ model_codes: []
       fuel_types: selectedValues(document.querySelector("#fuel-types")),
       minimum_price_pln: document.querySelector("#minimum-price").value,
       maximum_price_pln: document.querySelector("#maximum-price").value,
-      seats: document.querySelector("#seats").value,
+      seats: selectedValues(document.querySelector("#seats")),
+      seats_mode: document.querySelector("#seats-mode").value,
       required_equipment: selectedValues(document.querySelector("#required-equipment")),
       required_standard_equipment: [],
       search: search ? search.value : ""
@@ -556,7 +561,8 @@ model_codes: []
     populatePowertrains(catalog, filters.powertrains || []);
     document.querySelector("#minimum-price").value = filters.minimum_price_pln || "";
     document.querySelector("#maximum-price").value = filters.maximum_price_pln || "";
-    document.querySelector("#seats").value = filters.seats || "";
+    setSelected(document.querySelector("#seats"), Array.isArray(filters.seats) ? filters.seats.map(String) : (filters.seats ? [String(filters.seats)] : []));
+    document.querySelector("#seats-mode").value = filters.seats_mode === "minimum" ? "minimum" : "any";
     setSelected(document.querySelector("#required-equipment"), unique([
       ...(filters.required_equipment || []),
       ...(filters.required_standard_equipment || [])

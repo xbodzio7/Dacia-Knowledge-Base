@@ -175,6 +175,9 @@ def _cargo_context_label(context: Mapping[str, str] | None) -> str:
     }
     value_labels = {
         "vda_iso_3832": "VDA / ISO 3832",
+        "ordinary_litre": "litry",
+        "main_luggage_compartment": "główna przestrzeń bagażowa",
+        "source_stated_total": "łączna pojemność podana przez producenta",
         "underfloor_compartment": "schowek pod podłogą",
         "present": "obecne", "absent": "brak", "folded": "złożony",
         "upright": "rozłożony", "removed": "wymontowane",
@@ -722,7 +725,14 @@ def render_html(catalog: Mapping[str, Any]) -> str:
       </label>
     </div>
     <label>Liczba miejsc
-      <select id="seats"></select>
+      <select id="seats" multiple size="3" aria-describedby="seats-help"></select>
+      <small id="seats-help">Możesz zaznaczyć kilka wartości — zostaną uwzględnione alternatywnie.</small>
+    </label>
+    <label>Warunek liczby miejsc
+      <select id="seats-mode">
+        <option value="any">Jedna z zaznaczonych wartości</option>
+        <option value="minimum">Co najmniej najmniejsza zaznaczona wartość</option>
+      </select>
     </label>
     <label class="full equipment-field">Wyposażenie
       <select id="required-equipment" multiple size="8"></select>

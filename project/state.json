@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_on": "2026-12-29",
+  "updated_on": "2026-12-30",
   "repository": {
     "full_name": "xbodzio7/Dacia-Knowledge-Base",
     "default_branch": "main",
@@ -15,9 +15,9 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2226,
+    "tests": 2232,
     "csv_files": 49,
-    "rows": 24918,
+    "rows": 24920,
     "configuration_values": 9318,
     "configuration_import_specs": 278,
     "configuration_value_ranges": 490,
@@ -900,6 +900,41 @@
     "limitations": [
       "Comparison-table interaction was not click-tested because Opera connector has no click action.",
       "No stable release tag created; explicit owner approval required."
+    ]
+  },
+  "comparator_correction_followup": {
+    "date": "2026-12-30",
+    "branch": "fix-comparator-parameter-identity-polish-seats-20261229",
+    "status": "in_progress",
+    "scope": "Canonical Polish parameter names in master and comparison labels; unique parameter labels; verified legacy aliases; fuel/gear/cargo-qualified comparison rows; multi-select exact seat counts plus minimum-seat mode; visibility of existing injection observations.",
+    "completed_in_branch": [
+      "Added Polish labels for all 139 attribute codes used by current scalar comparison observations.",
+      "Aligned the corresponding master attribute names with Polish canonical labels.",
+      "Resolved all duplicate master attribute names; exact duplicate approach/departure angle definitions now use reviewed legacy aliases.",
+      "Added distinct Polish names for maximum kerb weight and turning-circle measurement bases.",
+      "Added gear number to performance comparison labels.",
+      "Changed seat filter to support multiple exact seat counts and an explicit minimum-seat mode.",
+      "Added regression coverage for seat modes, injection values, gear labels, alias identity and unique names.",
+      "Added Polish labels for the cargo measurement basis and compartment context values.",
+      "Added a regression test that LPG / benzyna filtering retains the existing Mild Hybrid-G 140 configurations.",
+      "Corrected stale English regression expectations for cylinder_count and total_valve_count to match their canonical Polish master names.",
+      "Polonized valves_per_cylinder in the master registry and browser label registry without changing its attribute identity or adding observations.",
+      "Aligned the accepted brochure chassis measurement model receipt with the canonical Polish names for its four registered attributes.",
+      "Added the required five-column package change-impact matrix and corrected its CI evidence path to the active quality workflow.",
+      "Narrowed the Sandero availability regression to the seven exact configurations and their registered source package, preserving the 423-row frozen fixture while satisfying the shared-master test-contract guard.",
+      "Marked the affected six-family current cennik reconciliation report needs_review with a documented freshness deferral because its recorded data/master/attributes.csv fingerprint changed; preserved the original analysis and did not regenerate it.",
+      "Corrected the remaining accepted chassis-model receipt mismatch: data/reporting/brochure_chassis_measurement_context_model.json now uses the canonical Polish payload label Ładowność, matching data/master/attributes.csv; stable attribute_code and all source evidence remain unchanged."
+    ],
+    "findings": [
+      "Jogger injection_type observations exist for petrol and LPG across the listed Eco-G configurations; regular Sandero III currently has no injection_type observation in the master values. Sandero Stepway does have fuel-specific injection observations.",
+      "Cargo volume records include separate measurement units and loading contexts; preserve distinct VDA/ISO and folded-seat/cover-height observations.",
+      "Turning-circle concepts with different measurement bases must remain distinct; aliases only merge verified equivalent identities.",
+      "The LPG / benzyna fuel enum is lpg_petrol; the existing Mild Hybrid-G 140 configurations use that exact fuel code and are covered by a browser-filter regression test."
+    ],
+    "restrictions": [
+      "No new technical observations or imports.",
+      "Do not infer missing Sandero injection values from Stepway or other engines.",
+      "Do not delete source observations or merge conflicting values."
     ]
   }
 }

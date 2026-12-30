@@ -58,7 +58,7 @@ class SanderoEuro6eBisModelTests(unittest.TestCase):
         attribute = attributes["emission_standard"]
         self.assertEqual(attribute["id"], "28")
         self.assertEqual(attribute["category"], "Engine")
-        self.assertEqual(attribute["name"], "Emission standard")
+        self.assertEqual(attribute["name"], "Norma emisji spalin")
         self.assertEqual(attribute["data_type"], "enum")
         self.assertEqual(attribute["unit"], "")
         self.assertEqual(attribute["status"], "active")

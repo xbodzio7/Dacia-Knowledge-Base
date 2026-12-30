@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import json
 import shutil
 import subprocess
@@ -487,6 +488,36 @@ process.stdout.write(JSON.stringify(output));
             )
 
     @unittest.skipUnless(shutil.which("node"), "Node.js is required")
+    def test_browser_seat_filter_supports_multiple_values_and_minimum_mode(self) -> None:
+        script = REPOSITORY / "tools" / "reporting" / "configuration_shortlist_browser.js"
+        program = r"""
+const api = require(process.argv[1]);
+const base = {
+  model_code: "m", version_code: "v", transmission_type: "manual",
+  powertrain_label: "p", catalog_price: {state: "missing"},
+  equipment: {}
+};
+const catalog = {configurations: [
+  {...base, configuration_code: "five", number_of_seats: {state: "recorded", value: "5"}},
+  {...base, configuration_code: "seven", number_of_seats: {state: "recorded", value: "7"}},
+  {...base, configuration_code: "four", number_of_seats: {state: "recorded", value: "4"}},
+  {...base, configuration_code: "eight", number_of_seats: {state: "recorded", value: "8"}}
+]};
+const either = api.filterCatalog(catalog, {seats: ["5", "7"]}).results.map(x => x.configuration_code);
+const minimum = api.filterCatalog(catalog, {seats: ["5", "7"], seats_mode: "minimum"}).results.map(x => x.configuration_code);
+process.stdout.write(JSON.stringify({either, minimum}));
+"""
+        completed = subprocess.run(
+            ["node", "-e", program, str(script)],
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        result = json.loads(completed.stdout)
+        self.assertCountEqual(result["either"], ["five", "seven"])
+        self.assertCountEqual(result["minimum"], ["five", "seven", "eight"])
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is required")
     def test_browser_only_search_filters_labels_without_mutating_catalog(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             _, catalog = self.catalog(Path(directory))
@@ -501,6 +532,81 @@ process.stdout.write(JSON.stringify(output));
             {"search": 2},
         )
 
+
+    def test_lpg_petrol_filter_keeps_existing_mild_hybrid_g_configurations(self) -> None:
+        catalog = collect_browser_catalog(REPOSITORY, ShortlistCriteria())
+        target_code = "striker_essential_mildhybridg140_4x2_manual"
+        target = next(
+            item for item in catalog["configurations"]
+            if item["configuration_code"] == target_code
+        )
+        self.assertEqual(target["fuel_type_code"], "lpg_petrol")
+        result = self.run_node(catalog, [{"fuel_types": ["lpg_petrol"]}])[0]
+        self.assertIn(target_code, result["codes"])
+
+    def test_jogger_injection_records_are_present_in_browser_comparison_catalog(self) -> None:
+        catalog = collect_browser_catalog(REPOSITORY, ShortlistCriteria())
+        configuration = next(
+            item for item in catalog["configurations"]
+            if item["configuration_code"] == "jogger_expression_5seat_ecog120_automatic"
+        )
+        values = configuration["comparison_values"]
+        self.assertIn("injection_type::petrol", values)
+        self.assertIn("injection_type::lpg", values)
+        self.assertEqual(values["injection_type::petrol"]["display_value"], "wtrysk bezpośredni")
+        self.assertEqual(values["injection_type::lpg"]["display_value"], "wtrysk pośredni")
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is required")
+    def test_performance_comparison_label_includes_selected_gear(self) -> None:
+        script = REPOSITORY / "tools" / "reporting" / "configuration_shortlist_selection.js"
+        program = r"""
+const api = require(process.argv[1]);
+process.stdout.write(api.comparisonValueLabel({
+  label: "Elastyczność 80–120 km/h",
+  fuel_type_label: "LPG",
+  gear_number: "4"
+}));
+"""
+        completed = subprocess.run(
+            ["node", "-e", program, str(script)],
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        self.assertEqual(completed.stdout, "Elastyczność 80–120 km/h — LPG — 4. bieg")
+
+    def test_active_comparison_attributes_have_unique_polish_master_and_display_names(self) -> None:
+        with (REPOSITORY / "data" / "master" / "attributes.csv").open(encoding="utf-8-sig", newline="") as stream:
+            attributes = list(csv.DictReader(stream))
+        labels = json.loads(
+            (REPOSITORY / "tools" / "reporting" / "configuration_attribute_labels_pl.json").read_text(encoding="utf-8")
+        )
+        with (REPOSITORY / "data" / "master" / "configuration_attribute_values.csv").open(encoding="utf-8-sig", newline="") as stream:
+            values = list(csv.DictReader(stream))
+        active_codes = {row["attribute_code"] for row in values}
+        names = [row["name"].strip().casefold() for row in attributes]
+        self.assertEqual(len(names), len(set(names)), "Master attribute names must be unique.")
+        self.assertTrue(active_codes.issubset(labels), "Every active comparison attribute needs a Polish label.")
+        visible_names = [labels[code].casefold() for code in active_codes]
+        self.assertEqual(len(visible_names), len(set(visible_names)), "Active comparison labels must be unique.")
+
+    def test_cargo_context_labels_are_polish_and_distinguish_measurement_basis(self) -> None:
+        vda = html_report._cargo_context_label({
+            "measurement_basis_code": "vda_iso_3832",
+            "second_row_state_code": "upright",
+            "compartment_code": "main_luggage_compartment",
+        })
+        litres = html_report._cargo_context_label({
+            "measurement_basis_code": "ordinary_litre",
+            "second_row_state_code": "upright",
+            "compartment_code": "main_luggage_compartment",
+        })
+        self.assertIn("VDA / ISO 3832", vda)
+        self.assertIn("litry", litres)
+        self.assertIn("główna przestrzeń bagażowa", vda)
+        self.assertNotEqual(vda, litres)
+        self.assertNotIn("ordinary_litre", litres)
+        self.assertNotIn("main_luggage_compartment", vda)
 
     def test_comparison_attribute_identity_unifies_legacy_wheel_material_values(self) -> None:
         for raw in ("stalowe", "steel"):
@@ -532,6 +638,8 @@ process.stdout.write(JSON.stringify(output));
             "vehicle_height": "overall_height",
             "number_of_cylinders": "cylinder_count",
             "number_of_gears": "gear_count",
+            "approach_angle": "offroad_approach_angle",
+            "departure_angle": "offroad_departure_angle",
         }
         for alias, canonical in aliases.items():
             self.assertEqual(

@@ -60,7 +60,7 @@ class JoggerTotalHybridSystemPowerTests(unittest.TestCase):
         attribute = self.attributes["hybrid_system_power_total"]
         self.assertEqual(attribute["id"], "364")
         self.assertEqual(attribute["category"], "Hybrid System")
-        self.assertEqual(attribute["name"], "Total hybrid system power")
+        self.assertEqual(attribute["name"], "Łączna moc układu hybrydowego")
         self.assertEqual(attribute["data_type"], "decimal")
         self.assertEqual(attribute["unit"], "kW")
         self.assertEqual(attribute["status"], "active")

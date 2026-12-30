@@ -92,7 +92,7 @@ class SanderoMaximumPayloadModelTests(unittest.TestCase):
                 "id": "357",
                 "code": "maximum_payload",
                 "category": "Weights",
-                "name": "Maximum payload",
+                "name": "Maksymalna ładowność",
                 "data_type": "integer",
                 "unit": "kg",
                 "description": (
@@ -106,25 +106,25 @@ class SanderoMaximumPayloadModelTests(unittest.TestCase):
 
     def test_payload_remains_distinct_from_other_mass_concepts(self) -> None:
         expected = {
-            "roof_load": ("Capacities", "Maximum roof load"),
+            "roof_load": ("Capacities", "Maksymalne obciążenie dachu"),
             "braked_trailer_weight": (
                 "Towing",
-                "Maximum braked trailer weight",
+                "Masa przyczepy z hamulcem",
             ),
             "unbraked_trailer_weight": (
                 "Towing",
-                "Maximum unbraked trailer weight",
+                "Masa przyczepy bez hamulca",
             ),
-            "kerb_weight": ("Weights", "Kerb weight"),
+            "kerb_weight": ("Weights", "Masa własna"),
             "gross_vehicle_weight": (
                 "Weights",
-                "Gross vehicle weight",
+                "Dopuszczalna masa całkowita pojazdu",
             ),
             "gross_train_weight": (
                 "Weights",
-                "Gross train weight",
+                "Dopuszczalna masa całkowita zespołu pojazdów",
             ),
-            "maximum_payload": ("Weights", "Maximum payload"),
+            "maximum_payload": ("Weights", "Maksymalna ładowność"),
         }
         actual = {
             row["code"]: (row["category"], row["name"])

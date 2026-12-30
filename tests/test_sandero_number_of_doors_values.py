@@ -51,7 +51,7 @@ class SanderoNumberOfDoorsValueTests(unittest.TestCase):
         attribute = matches[0]
         self.assertEqual(attribute["id"], "194")
         self.assertEqual(attribute["category"], "Doors")
-        self.assertEqual(attribute["name"], "Number of doors")
+        self.assertEqual(attribute["name"], "Liczba drzwi")
         self.assertEqual(attribute["data_type"], "integer")
         self.assertEqual(attribute["unit"], "")
         self.assertEqual(attribute["status"], "active")

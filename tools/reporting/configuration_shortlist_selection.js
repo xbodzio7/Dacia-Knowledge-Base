@@ -289,7 +289,8 @@
     const label = String(facet.label || facet.attribute_code || facet.key);
     const fuel = String(facet.fuel_type_label || "").trim();
     const cargo = String(facet.cargo_context_label || "").trim();
-    return [label, fuel, cargo].filter(Boolean).join(" — ");
+    const gear = facet.gear_number ? `${facet.gear_number}. bieg` : "";
+    return [label, fuel, gear, cargo].filter(Boolean).join(" — ");
   }
 
   function comparisonValueText(configuration, key) {
