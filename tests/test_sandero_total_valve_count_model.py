@@ -80,7 +80,7 @@ class SanderoTotalValveCountModelTests(unittest.TestCase):
                 "id": "358",
                 "code": "total_valve_count",
                 "category": "Engine",
-                "name": "Total valve count",
+                "name": "Łączna liczba zaworów",
                 "data_type": "integer",
                 "unit": "",
                 "description": (
@@ -94,14 +94,14 @@ class SanderoTotalValveCountModelTests(unittest.TestCase):
 
     def test_total_count_remains_distinct_from_related_engine_counts(self) -> None:
         expected = {
-            "cylinder_count": ("Cylinder count", "integer", ""),
+            "cylinder_count": ("Liczba cylindrów", "integer", ""),
             "valves_per_cylinder": (
-                "Valves per cylinder",
+                "Zawory na cylinder",
                 "integer",
                 "",
             ),
             "total_valve_count": (
-                "Total valve count",
+                "Łączna liczba zaworów",
                 "integer",
                 "",
             ),
