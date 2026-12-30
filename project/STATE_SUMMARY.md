@@ -12,7 +12,7 @@
 
 ## Phase
 
-**Buyer Comparator Duplicate Parameter Correction — PR validation**
+**Buyer Comparator Duplicate Parameter Correction — published and browser verified**
 
 ## Reference delivery
 
@@ -42,9 +42,9 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 ## Next package
 
-**Buyer Comparator Interface Corrections and Final Publication** — `active`
+**Stable Buyer Comparator Release Candidate and Exact-Commit Validation** — `planned`
 
-Audit and correct duplicate comparison parameters, invalid availability-as-value fallbacks, and Polish/English value conflicts in the existing comparator projection. Preserve source observations and provenance; do not add imports, master records, sources or reports.
+Prepare and validate a stable release tied to an exact main commit only after explicit owner approval. Do not create a release tag, publish a stable release, add data, or start unrelated work before that approval.
 
 ## Autonomy
 
