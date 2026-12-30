@@ -436,11 +436,15 @@ def _latest_source_preferred(
             core._iso_date(current.get(date_field, ""), date_field),
             current.get("code", ""),
         ) if current is not None else None
-        if current is None or candidate_rank < (current_rank[0],) + ("", ""):
-            selected[key] = row
-        elif current_rank is not None and (
-            candidate_rank[0] < current_rank[0]
-            or (candidate_rank[0] == current_rank[0] and candidate_rank[1:] > current_rank[1:])
+        if current is None or (
+            current_rank is not None
+            and (
+                candidate_rank[0] < current_rank[0]
+                or (
+                    candidate_rank[0] == current_rank[0]
+                    and candidate_rank[1:] > current_rank[1:]
+                )
+            )
         ):
             selected[key] = row
     return selected
