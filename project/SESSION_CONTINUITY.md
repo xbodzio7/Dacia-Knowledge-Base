@@ -160,3 +160,5 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - Extended regression coverage to assert unique comparison row labels and the source hierarchy (Polish cennik before brochure before configurator, newest cennik within its class).
 - Repository-wide active attribute-name audit on the current correction branch: 422 active attributes, zero exact duplicate active names, and seven reviewed legacy alias codes. No master data or source observations were modified.
 - `project/state.json` and this continuity record now describe PR #1348 as the active correction. All checks must be read again for the latest branch SHA; no earlier green result is transferable to a later commit.
+
+- Added a full production-catalog regression in the existing shortlist test: it builds comparison rows across every active configuration and asserts that displayed parameter labels are unique and that upholstery, wheel material, wheel design and spare-wheel properties never receive availability-state values. This supplements the small fixture tests; final CI must validate this complete-catalog audit.
