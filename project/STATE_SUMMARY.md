@@ -12,7 +12,7 @@
 
 ## Phase
 
-**Buyer Comparator Published — Final Release Approval Pending**
+**Buyer Comparator Final UI Localization — Verification Pending**
 
 ## Reference delivery
 
@@ -23,7 +23,7 @@
 
 ## Verified baseline
 
-- Tests: 2232
+- Tests: 2233
 - Master CSV files: 49
 - Master rows: 24920
 - Configuration values: 9318
