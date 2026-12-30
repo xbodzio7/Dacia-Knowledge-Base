@@ -39,7 +39,7 @@ _DRIVE_PREFIXES_PL = (
     ("mild hybrid", "miękka hybryda"),
     ("hybrid-G", "hybryda-G"),
     ("hybrid", "pełna hybryda"),
-    ("tribrid", "hybryda trójtrybowa"),
+    ("tribrid", "tribrid"),
     ("electric", "napęd elektryczny"),
 )
 
