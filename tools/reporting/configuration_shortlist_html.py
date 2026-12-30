@@ -256,18 +256,45 @@ def comparison_attribute_identity(
     """
     canonical = (aliases or {}).get(attribute_code, attribute_code)
     raw = value.strip()
+    folded = raw.casefold()
+
+    # Polish cennik terminology is the display authority. Older configurator
+    # captures sometimes store the same source fact in English or under a
+    # neighbouring wheel attribute; project it to one canonical parameter.
+    wheel_material = {
+        "stalowe": "stalowe",
+        "steel": "stalowe",
+        "aluminiowe": "aluminiowe",
+        "alloy": "aluminiowe",
+        "czarne aluminiowe": "aluminiowe",
+        "black alloy": "aluminiowe",
+    }
+    if attribute_code in {"wheel_material", "wheel_finish", "wheel_design"}:
+        material = wheel_material.get(folded)
+        if material:
+            return "wheel_material", material
+
     if attribute_code == "wheel_finish":
-        wheel_material = {
-            "stalowe": "stalowe",
-            "steel": "stalowe",
-            "aluminiowe": "aluminiowe",
-            "alloy": "aluminiowe",
-            "czarne aluminiowe": "aluminiowe (czarne)",
-            "black alloy": "aluminiowe (czarne)",
-        }
-        normalized = wheel_material.get(raw.casefold())
-        if normalized:
-            return "wheel_material", normalized
+        finish = {
+            "black": "czarne",
+            "bi-tone": "dwukolorowe",
+            "diamond-cut": "diamentowane",
+        }.get(folded)
+        if finish:
+            return "wheel_finish", finish
+
+    if attribute_code == "wheel_design":
+        if folded in {"czarne", "w kolorze czarnym"}:
+            return "wheel_finish", "czarne"
+        # Some older captures put material before the commercial design name.
+        if folded.startswith("aluminiowe, "):
+            return "wheel_design", raw.split(",", 1)[1].strip()
+
+    if attribute_code == "spare_wheel_type" and folded in {
+        "tyre repair kit", "tire repair kit"
+    }:
+        return "spare_wheel_type", "zestaw do naprawy opon"
+
     return canonical, raw
 
 
@@ -371,6 +398,54 @@ def _technical_range_state(
     }
 
 
+def _source_priority(row: Mapping[str, str], sources: Mapping[str, Mapping[str, str]]) -> int:
+    source = sources.get(str(row.get("source_code", "")), {})
+    title = str(source.get("title", "")).casefold()
+    path = str(source.get("file_path", "")).casefold()
+    source_type = str(source.get("source_type", "")).casefold()
+    if "cennik" in title or "cennik" in path:
+        return 0
+    if source_type == "brochure_pdf" or "broszura" in title or "broszura" in path:
+        return 1
+    return 2
+
+
+def _latest_source_preferred(
+    rows: Sequence[Mapping[str, str]],
+    key_fields: Sequence[str],
+    date_field: str,
+    as_of: str,
+    sources: Mapping[str, Mapping[str, str]],
+) -> dict[tuple[str, ...], dict[str, str]]:
+    """Select one observation per identity: Polish price list, brochure, then configurator."""
+    selected: dict[tuple[str, ...], dict[str, str]] = {}
+    for source_row in rows:
+        row = dict(source_row)
+        current_date = core._iso_date(row.get(date_field, ""), date_field)
+        if current_date > as_of:
+            continue
+        key = tuple(row.get(field, "") for field in key_fields)
+        current = selected.get(key)
+        candidate_rank = (
+            _source_priority(row, sources),
+            current_date,
+            row.get("code", ""),
+        )
+        current_rank = (
+            _source_priority(current, sources),
+            core._iso_date(current.get(date_field, ""), date_field),
+            current.get("code", ""),
+        ) if current is not None else None
+        if current is None or candidate_rank < (current_rank[0],) + ("", ""):
+            selected[key] = row
+        elif current_rank is not None and (
+            candidate_rank[0] < current_rank[0]
+            or (candidate_rank[0] == current_rank[0] and candidate_rank[1:] > current_rank[1:])
+        ):
+            selected[key] = row
+    return selected
+
+
 def collect_browser_catalog(
     repository: Path,
     criteria: core.ShortlistCriteria,
@@ -383,6 +458,11 @@ def collect_browser_catalog(
     labels = _attribute_labels_pl()
     enum_labels = _enum_labels(master)
     attribute_aliases = _attribute_aliases(master)
+    source_registry = {
+        row.get("code", ""): row
+        for row in core.read_csv(master / "sources.csv")
+        if row.get("code")
+    }
     media = _model_media(repository)
     configurations = [
         row for row in core.read_csv(master / "configurations.csv")
@@ -446,7 +526,7 @@ def collect_browser_catalog(
         "observation_date",
         as_of,
     )
-    latest_values = core._latest(
+    latest_values = _latest_source_preferred(
         value_rows,
         (
             "configuration_code",
@@ -457,18 +537,28 @@ def collect_browser_catalog(
         ),
         "observation_date",
         as_of,
+        source_registry,
     )
-    latest_ranges = core._latest(
+    latest_ranges = _latest_source_preferred(
         range_rows,
         ("configuration_code", "attribute_code", "fuel_type_code"),
         "observation_date",
         as_of,
+        source_registry,
     )
     commercial_components = collect_commercial_components(repository, configuration_codes, as_of)
 
     value_index: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
     comparison_facets: dict[str, dict[str, Any]] = {}
-    for (configuration_code, attribute_code, _, _, _), row in latest_values.items():
+    ordered_latest_values = sorted(
+        latest_values.items(),
+        key=lambda item: (
+            _source_priority(item[1], source_registry),
+            -int(str(item[1].get("observation_date", "0")).replace("-", "")),
+            item[1].get("source_code", ""),
+        ),
+    )
+    for (configuration_code, attribute_code, _, _, _), row in ordered_latest_values:
         attribute = attributes.get(attribute_code, {"code": attribute_code, "name": attribute_code})
         state = _technical_value_state(row, attribute, labels, enum_labels, attribute_aliases)
         existing = value_index[configuration_code].get(state["key"])
@@ -487,10 +577,10 @@ def collect_browser_catalog(
                 "source_code": state.get("source_code", ""),
                 "observation_date": state.get("observation_date", ""),
             })
-            if state["display_value"] not in existing["display_value"].split(" / "):
-                existing["display_value"] = " / ".join(sorted({
-                    *existing["display_value"].split(" / "), state["display_value"]
-                }))
+            # Keep one authoritative value. Source observations remain attached
+            # for provenance, but conflicting/translated values are never joined
+            # into a synthetic multi-value result. The ordered loop puts the
+            # cennik-first observation in the canonical slot.
         else:
             state["source_observations"] = [{
                 "attribute_code": state.get("source_attribute_code", state["attribute_code"]),
