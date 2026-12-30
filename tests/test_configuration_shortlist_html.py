@@ -152,6 +152,9 @@ class ConfigurationShortlistHtmlTests(unittest.TestCase):
         self.assertIn('.filters{display:grid;grid-template-columns:1fr', rendered)
         self.assertIn(':root{color-scheme:dark;', rendered)
         self.assertIn('class="price-range-row"', rendered)
+        self.assertIn('id="seats"', rendered)
+        self.assertNotIn('id="seats-mode"', rendered)
+        self.assertIn("Zaznacz jedną lub kilka wartości.", rendered)
         self.assertIn('class="result-card-hero"', rendered)
         self.assertIn('class="configuration-code" hidden', rendered)
 
@@ -733,5 +736,43 @@ process.stdout.write(api.comparisonValueLabel({
         self.assertTrue(media["bigster"]["image_url"].startswith(standard_prefix))
 
 
-if __name__ == "__main__":
     unittest.main()
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is required")
+    def test_comparison_rows_keep_each_category_in_one_contiguous_section(self) -> None:
+        script = REPOSITORY / "tools" / "reporting" / "configuration_shortlist_selection.js"
+        program = r"""
+const api = require(process.argv[1]);
+const catalog = {
+  configurations: [
+    {configuration_code: "a", model_name: "Model A", version_name: "Base", powertrain_label: "Eco-G", transmission_type: "manual", comparison_values: {wheel_material: "stalowe", multimedia: "Radio"}, equipment: {alloy_wheels: {availability_status: "standard"}}},
+    {configuration_code: "b", model_name: "Model B", version_name: "Base", powertrain_label: "Eco-G", transmission_type: "manual", comparison_values: {wheel_material: "aluminiowe", multimedia: "Media"}, equipment: {alloy_wheels: {availability_status: "optional"}}}
+  ],
+  facets: {
+    comparison_values: [
+      {key: "wheel_material", attribute_code: "wheel_material", category: "Wheels", label: "Materiał obręczy kół"},
+      {key: "multimedia", attribute_code: "multimedia", category: "Infotainment", label: "Multimedia"}
+    ],
+    equipment: [{code: "alloy_wheels", category: "Wheels", name: "Obręcze aluminiowe"}]
+  }
+};
+const result = api.comparisonRows(catalog, ["a", "b"], []);
+const categories = result.rows.map(row => row.category);
+const closed = new Set();
+let previous = null;
+for (const category of categories) {
+  if (category !== previous && closed.has(category)) throw new Error("category repeated: " + category);
+  if (previous !== null && category !== previous) closed.add(previous);
+  previous = category;
+}
+process.stdout.write(JSON.stringify(categories));
+"""
+        completed = subprocess.run(
+            ["node", "-e", program, str(script)],
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        categories = json.loads(completed.stdout)
+        self.assertEqual(len(categories), len(set(categories)))
+
