@@ -724,6 +724,22 @@ process.stdout.write(api.comparisonValueLabel({
         self.assertEqual(state["display_value"], "stalowe")
         self.assertEqual(state["source_attribute_code"], "wheel_finish")
         self.assertEqual(state["source_value"], "stalowe")
+        self.assertEqual(
+            html_report.comparison_attribute_identity("wheel_material", "steel"),
+            ("wheel_material", "stalowe"),
+        )
+        self.assertEqual(
+            html_report.comparison_attribute_identity("wheel_design", "stalowe"),
+            ("wheel_material", "stalowe"),
+        )
+        self.assertEqual(
+            html_report.comparison_attribute_identity("wheel_design", "aluminiowe, TERGAN"),
+            ("wheel_design", "TERGAN"),
+        )
+        self.assertEqual(
+            html_report.comparison_attribute_identity("spare_wheel_type", "tyre repair kit"),
+            ("spare_wheel_type", "zestaw do naprawy opon"),
+        )
 
 
     def test_striker_uses_the_same_packshot_variant_as_other_model_thumbnails(self) -> None:
