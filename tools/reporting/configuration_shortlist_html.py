@@ -289,7 +289,9 @@ def comparison_attribute_identity(
         # Some older captures put material before the commercial design name.
         if folded.startswith("aluminiowe, "):
             design_text = raw.split(",", 1)[1].strip()
-            return "wheel_design", design_text.split()[0]
+            # Preserve the complete source-stated design descriptor; do not
+            # discard size/finish qualifiers while removing the material prefix.
+            return "wheel_design", design_text
 
     if attribute_code == "spare_wheel_type" and folded in {
         "tyre repair kit", "tire repair kit"
