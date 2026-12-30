@@ -152,6 +152,9 @@ class ConfigurationShortlistHtmlTests(unittest.TestCase):
         self.assertIn('.filters{display:grid;grid-template-columns:1fr', rendered)
         self.assertIn(':root{color-scheme:dark;', rendered)
         self.assertIn('class="price-range-row"', rendered)
+        self.assertIn('id="seats"', rendered)
+        self.assertNotIn('id="seats-mode"', rendered)
+        self.assertIn("Zaznacz jedną lub kilka wartości.", rendered)
         self.assertIn('class="result-card-hero"', rendered)
         self.assertIn('class="configuration-code" hidden', rendered)
 
@@ -609,6 +612,8 @@ process.stdout.write(api.comparisonValueLabel({
             check=True,
         )
         self.assertEqual(completed.stdout, "Elastyczność 80–120 km/h — LPG — 4. bieg")
+        selection_script = REPOSITORY / "tools" / "reporting" / "configuration_shortlist_selection.js"
+        self.assertIn("rows.sort(categoryOrder);", selection_script.read_text(encoding="utf-8"))
 
     def test_active_comparison_attributes_have_unique_polish_master_and_display_names(self) -> None:
         with (REPOSITORY / "data" / "master" / "attributes.csv").open(encoding="utf-8-sig", newline="") as stream:
@@ -731,6 +736,9 @@ process.stdout.write(api.comparisonValueLabel({
         self.assertTrue(media["striker"]["image_url"].startswith(standard_prefix))
         self.assertTrue(media["duster_iii"]["image_url"].startswith(standard_prefix))
         self.assertTrue(media["bigster"]["image_url"].startswith(standard_prefix))
+
+
+
 
 
 if __name__ == "__main__":
