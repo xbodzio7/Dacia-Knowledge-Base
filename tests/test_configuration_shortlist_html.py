@@ -788,8 +788,8 @@ process.stdout.write(api.comparisonValueLabel({
             ("wheel_material", "stalowe"),
         )
         self.assertEqual(
-            html_report.comparison_attribute_identity("wheel_design", "aluminiowe, TERGAN"),
-            ("wheel_design", "TERGAN"),
+            html_report.comparison_attribute_identity("wheel_design", "aluminiowe, TERGAN 215 diamentowane"),
+            ("wheel_design", "TERGAN 215 diamentowane"),
         )
         self.assertEqual(
             html_report.comparison_attribute_identity("spare_wheel_type", "tyre repair kit"),
