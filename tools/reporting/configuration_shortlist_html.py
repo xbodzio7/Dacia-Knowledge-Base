@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
 from cache_model_media import MediaCacheError, data_uri as model_media_data_uri
 
@@ -288,7 +288,8 @@ def comparison_attribute_identity(
             return "wheel_finish", "czarne"
         # Some older captures put material before the commercial design name.
         if folded.startswith("aluminiowe, "):
-            return "wheel_design", raw.split(",", 1)[1].strip()
+            design_text = raw.split(",", 1)[1].strip()
+            return "wheel_design", design_text.split()[0]
 
     if attribute_code == "spare_wheel_type" and folded in {
         "tyre repair kit", "tire repair kit"
@@ -462,11 +463,12 @@ def collect_browser_catalog(
     labels = _attribute_labels_pl()
     enum_labels = _enum_labels(master)
     attribute_aliases = _attribute_aliases(master)
+    source_registry_path = master / "sources.csv"
     source_registry = {
         row.get("code", ""): row
-        for row in core.read_csv(master / "sources.csv")
+        for row in core.read_csv(source_registry_path)
         if row.get("code")
-    }
+    } if source_registry_path.exists() else {}
     media = _model_media(repository)
     configurations = [
         row for row in core.read_csv(master / "configurations.csv")
