@@ -12,7 +12,7 @@
 
 ## Phase
 
-**Buyer Comparator Final UI Localization — Verification Pending**
+**Buyer Comparator Duplicate Parameter Correction — PR validation**
 
 ## Reference delivery
 
@@ -44,7 +44,7 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 **Buyer Comparator Interface Corrections and Final Publication** — `active`
 
-Apply the previously requested fuel-first compatible engine selection and official Striker thumbnail to the existing comparator, then complete publication and browser verification. Use only existing data; no new master records, sources for data assimilation, or imports.
+Audit and correct duplicate comparison parameters, invalid availability-as-value fallbacks, and Polish/English value conflicts in the existing comparator projection. PR #1348 is open; verify exact-head checks, merge, deploy and inspect in Opera. No new master records, sources or imports.
 
 ## Autonomy
 
