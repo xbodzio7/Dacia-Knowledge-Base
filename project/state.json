@@ -916,7 +916,11 @@
       "Changed seat filter to support multiple exact seat counts and an explicit minimum-seat mode.",
       "Added regression coverage for seat modes, injection values, gear labels, alias identity and unique names.",
       "Added Polish labels for the cargo measurement basis and compartment context values.",
-      "Added a regression test that LPG / benzyna filtering retains the existing Mild Hybrid-G 140 configurations."
+      "Added a regression test that LPG / benzyna filtering retains the existing Mild Hybrid-G 140 configurations.",
+      "Corrected stale English regression expectations for cylinder_count and total_valve_count to match their canonical Polish master names.",
+      "Polonized valves_per_cylinder in the master registry and browser label registry without changing its attribute identity or adding observations.",
+      "Aligned the accepted brochure chassis measurement model receipt with the canonical Polish names for its four registered attributes.",
+      "Added the required five-column package change-impact matrix and corrected its CI evidence path to the active quality workflow."
     ],
     "findings": [
       "Jogger injection_type observations exist for petrol and LPG across the listed Eco-G configurations; regular Sandero III currently has no injection_type observation in the master values. Sandero Stepway does have fuel-specific injection observations.",
