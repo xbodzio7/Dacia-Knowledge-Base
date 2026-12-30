@@ -389,10 +389,11 @@ process.stdout.write(JSON.stringify({
   ],
         )
 
-    @unittest.skipUnless(shutil.which("node"), "Node.js is required")
-    def test_seat_checkbox_control_and_tribrid_lpg_fuel_compatibility(self) -> None:
-        script = REPOSITORY / "tools" / "reporting" / "configuration_shortlist_browser.js"
-        program = r"""
+        self.assertIn('<fieldset id="seats-fieldset" class="seat-filter"', rendered)
+        self.assertIn('<div id="seats" class="seat-options"></div>', rendered)
+        self.assertIn('type="checkbox" name="seats"', rendered)
+
+        fuel_program = r"""
 const api = require(process.argv[1]);
 const tribrid = {powertrain_code: "tribrid 150 4x4", fuel_type_code: ""};
 const explicitLpg = {powertrain_code: "Eco-G 120", fuel_type_code: "lpg_petrol"};
@@ -407,7 +408,7 @@ process.stdout.write(JSON.stringify({
 }));
 """
         completed = subprocess.run(
-            ["node", "-e", program, str(script)],
+            ["node", "-e", fuel_program, str(script)],
             text=True,
             capture_output=True,
             check=True,
