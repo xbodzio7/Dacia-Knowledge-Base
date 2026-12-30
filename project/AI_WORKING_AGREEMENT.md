@@ -818,3 +818,14 @@ For every continuation and every data-completion package, the AI shall:
 10. Continue autonomously within the already approved model/source/package scope. Ask the Project Owner only for a genuine evidence, domain, permission or irreversible-action decision; do not ask for routine confirmation of the standing bulk-import method.
 
 This standing instruction supersedes any earlier default that treated a generic continuation as insufficient authorization for source-verified bulk imports within the current approved project scope. It does not authorize guessed values, unsupported configuration projection, changes to main protection, bypassing required checks, or work outside the approved scope.
+
+## 27. Canonical Polish attribute naming and comparison identity (2026-12-30)
+
+1. Every active master attribute MUST have one canonical Polish name. English attribute names MUST NOT be exposed as the canonical user-facing name.
+2. The canonical Polish name MUST be stored in data/master/attributes.csv; translating only in a renderer is not compliant.
+3. Distinct active attribute codes MUST have distinct Polish names. If two codes describe the same concept, the owner-approved canonicalization process MUST select one writable canonical code and register legacy codes as read-only aliases. If their measurement basis, scope, units or semantics differ, they MUST remain separate and receive distinct Polish names.
+4. Comparison renderers MUST group observations by canonical attribute identity, not by source label, source language or legacy alias. Original source labels and values MUST remain available in provenance fields.
+5. Tests MUST validate the current canonical Polish registry and alias contract. Tests that assert superseded English names MUST be updated; they MUST NOT force the registry back to obsolete English labels.
+6. Generated reports, model receipts, closure verifiers and other downstream contracts that intentionally compare attribute names MUST be regenerated or updated consistently with the canonical registry. Do not weaken unrelated evidence, provenance, source-integrity or state-transition checks.
+7. Parameter values, units, measurement bases and source evidence MUST NOT be merged or rewritten merely to make labels appear consistent.
+8. CI failures caused by stale expectations MUST be repaired at the stale contract. CI failures revealing a real semantic or data-integrity defect MUST be fixed in the implementation.
