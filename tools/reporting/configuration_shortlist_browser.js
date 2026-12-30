@@ -429,7 +429,12 @@
       selectedVersionCodes(document.querySelector("#versions")),
       selectedValues(document.querySelector("#fuel-types"))
     );
-    select.innerHTML = optionMarkup(compatible, "", (item) => item);
+    const labels = new Map((catalog.facets.powertrains || []).map((item) => [item.code, item.name]));
+    select.innerHTML = optionMarkup(
+      compatible.map((code) => ({code, name: labels.get(code) || code})),
+      "code",
+      (item) => item.name
+    );
     setSelected(select, (selectedPowertrains || []).filter((item) => compatible.includes(item)));
     select.disabled = compatible.length === 0;
   }
@@ -513,7 +518,7 @@ model_codes: []
     document.querySelector("#models").innerHTML = optionMarkup(catalog.facets.models, "code", modelOptionLabel);
     populateVersions(catalog, [], []);
     document.querySelector("#transmissions").innerHTML = '<option value="">Dowolna</option>'
-      + optionMarkup(catalog.facets.transmissions, "", (item) => item);
+      + optionMarkup(catalog.facets.transmissions, "code", (item) => item.name);
     document.querySelector("#fuel-types").innerHTML = '<option value="">Dowolne paliwo</option>'
       + optionMarkup(catalog.facets.fuel_types || [], "code", (item) => item.name);
     populatePowertrains(catalog, []);
