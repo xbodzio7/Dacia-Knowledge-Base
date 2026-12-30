@@ -923,7 +923,8 @@
       "Added the required five-column package change-impact matrix and corrected its CI evidence path to the active quality workflow.",
       "Narrowed the Sandero availability regression to the seven exact configurations and their registered source package, preserving the 423-row frozen fixture while satisfying the shared-master test-contract guard.",
       "Marked the affected six-family current cennik reconciliation report needs_review with a documented freshness deferral because its recorded data/master/attributes.csv fingerprint changed; preserved the original analysis and did not regenerate it.",
-      "Corrected the remaining accepted chassis-model receipt mismatch: data/reporting/brochure_chassis_measurement_context_model.json now uses the canonical Polish payload label Ładowność, matching data/master/attributes.csv; stable attribute_code and all source evidence remain unchanged."
+      "Corrected the remaining accepted chassis-model receipt mismatch: data/reporting/brochure_chassis_measurement_context_model.json now uses the canonical Polish payload label Ładowność, matching data/master/attributes.csv; stable attribute_code and all source evidence remain unchanged.",
+      "Corrected the canonical master catalogue name for payload (attribute ID 392) from the residual English label Payload to Ładowność, matching the accepted chassis model receipt; no IDs, codes, source evidence or observations changed."
     ],
     "findings": [
       "Jogger injection_type observations exist for petrol and LPG across the listed Eco-G configurations; regular Sandero III currently has no injection_type observation in the master values. Sandero Stepway does have fuel-specific injection observations.",
@@ -935,6 +936,32 @@
       "No new technical observations or imports.",
       "Do not infer missing Sandero injection values from Stepway or other engines.",
       "Do not delete source observations or merge conflicting values."
-    ]
+    ],
+    "required_checks_final_head": {
+      "head_sha": "89c06fe0dec2185c01c78dddf94d7a62b9b0dec5",
+      "result": "6/6 passed",
+      "checks": [
+        "Python 3.10",
+        "Python 3.13",
+        "Python 3.14",
+        "Package workflow / Windows",
+        "Generated documentation / documentation-baseline --check",
+        "Repository state / project-state --check"
+      ]
+    },
+    "pull_request": {
+      "number": 1341,
+      "status": "merged",
+      "head_sha": "89c06fe0dec2185c01c78dddf94d7a62b9b0dec5",
+      "merge_commit_sha": "c1fb3b4b6574637aff0815e3fc148a155caa4626",
+      "merged_at": "2026-12-30T09:58:10Z"
+    },
+    "publication": {
+      "workflow": "Publish buyer comparator",
+      "run_id": 52726053179,
+      "result": "success",
+      "deployment_job_id": 163183525854
+    },
+    "next_action": "Verify the deployed public comparator pages in Opera Browser Connector. The connector timed out on list_tabs and direct navigation on 2026-12-30; retry browser verification when the connector responds. Do not claim interaction tests unless supported. Do not create a release tag without owner approval."
   }
 }
