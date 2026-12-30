@@ -46,6 +46,7 @@
       configuration.version_code,
       configuration.version_name,
       configuration.powertrain_label,
+      configuration.powertrain_code,
       configuration.transmission_type
     ].join(" ").toLocaleLowerCase("pl");
   }
@@ -62,7 +63,7 @@
     if (criteria.versions.length && !criteria.versions.includes(configuration.version_code)) reasons.add("version");
     if (criteria.transmissions.length && !criteria.transmissions.includes(configuration.transmission_type)) reasons.add("transmission");
     if (criteria.powertrains.length && !criteria.powertrains.some((phrase) =>
-      configuration.powertrain_label.toLocaleLowerCase("pl").includes(phrase.toLocaleLowerCase("pl")))) {
+      String(configuration.powertrain_code || configuration.powertrain_label).toLocaleLowerCase("pl").includes(phrase.toLocaleLowerCase("pl")))) {
       reasons.add("powertrain");
     }
     if (criteria.fuel_types.length && !criteria.fuel_types.includes(configuration.fuel_type_code || "")) {
@@ -418,7 +419,7 @@
         && (!versions.size || versions.has(item.version_code))
         && (!fuels.size || fuels.has(item.fuel_type_code || ""))
       )
-      .map((item) => item.powertrain_label));
+      .map((item) => item.powertrain_code || item.powertrain_label));
   }
 
   function populatePowertrains(catalog, selectedPowertrains) {
