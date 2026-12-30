@@ -25,7 +25,7 @@
 
 - Tests: 2233
 - Master CSV files: 49
-- Master rows: 24924
+- Master rows: 24920
 - Configuration values: 9318
 - Configuration import specifications: 278
 - Configuration value ranges: 490
@@ -60,9 +60,3 @@ Work stops only for a real source, access, authentication, policy, architecture,
 - Milestone review interval: 5 logical packages
 - One logical package per Pull Request: yes
 - Automatic remote-branch deletion: no
-
-### Comparator terminology and semantic-duplicate follow-up — PR #1350
-- Official Tribrid naming restored in the comparator and buyer offer page.
-- Added four read-only canonical aliases for payload, turning-circle diameter, roof load and electric traction motor power.
-- Kept semantically distinct measurements separate; current Polish cennik takes precedence over older brochure/configurator observations.
-- PR #1350 is open with auto-merge enabled; final checks and deployment/browser verification remain pending.
