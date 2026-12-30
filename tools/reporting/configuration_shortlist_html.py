@@ -721,6 +721,7 @@ def collect_browser_catalog(
                 "code": code,
                 "name": attribute.get("name", code),
                 "category": attribute.get("category", ""),
+                "data_type": attribute.get("data_type", ""),
                 "recorded_configurations": sum(counts.values()),
                 "missing_configurations": len(catalog_configurations) - sum(counts.values()),
                 "states": dict(sorted(counts.items())),
