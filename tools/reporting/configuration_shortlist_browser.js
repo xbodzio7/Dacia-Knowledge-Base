@@ -58,7 +58,7 @@
     // hybrid-G 150 4x4 to tribrid 150 4x4; preserve the fuel-filter match
     // without fabricating a missing source observation in the displayed data.
     const powertrain = String(configuration && (configuration.powertrain_code || configuration.powertrain_label) || "");
-    return /^tribrid(?:\\s|$)/i.test(powertrain) ? "lpg_petrol" : "";
+    return /^tribrid(?:\s|$)/i.test(powertrain) ? "lpg_petrol" : "";
   }
 
   function matchesFuelTypes(configuration, fuelTypes) {
