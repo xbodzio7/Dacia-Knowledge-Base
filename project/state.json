@@ -7,7 +7,7 @@
     "source_of_truth": "repository",
     "main_sha_tracking": "dynamic"
   },
-  "phase": "Buyer Comparator Duplicate Parameter Correction — PR validation",
+  "phase": "Buyer Comparator Duplicate Parameter Correction — published and browser verified",
   "reference_delivery": {
     "name": "Sandero Stepway Full Modal Evidence Boundary",
     "pull_request": 638,
@@ -51,12 +51,12 @@
     }
   },
   "next_package": {
-    "package_id": "buyer_comparator_interface_finalization_20261229_001",
-    "kind": "buyer_facing_product_delivery",
-    "name": "Buyer Comparator Interface Corrections and Final Publication",
-    "status": "active",
-    "goal": "Audit and correct duplicate comparison parameters, invalid availability-as-value fallbacks, and Polish/English value conflicts in the existing comparator projection. Preserve source observations and provenance; do not add imports, master records, sources or reports.",
-    "next_action": "PR #1348 is open with comparator projection fixes. Verify all six required checks on its exact final head, merge through protected main, confirm Pages deployment, then inspect the published comparator in Opera."
+    "package_id": "stable_buyer_comparator_release_candidate_20261230_001",
+    "kind": "stable_release_candidate",
+    "name": "Stable Buyer Comparator Release Candidate and Exact-Commit Validation",
+    "status": "planned",
+    "goal": "Prepare and validate a stable release tied to an exact main commit only after explicit owner approval. Do not create a release tag, publish a stable release, add data, or start unrelated work before that approval.",
+    "next_action": "The comparator correction is merged and published. Await explicit owner approval before creating a stable release tag; no new imports or data work."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -573,7 +573,7 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; validate and merge PR #1303, then verify the post-merge canonical six-family report-refresh workflow and generated report registry.",
     "rationale": "The run-51999034361 receipt consumer and canonical report generation are implemented. The canonical baseline-repair automation synchronized the state summary after the state checkpoint update. GitHub marks workflow runs on the latest bot-generated commit action_required; the branch must receive a user-authored checkpoint commit and then complete all six exact-head checks before merge."
   },
-  "next_package_selection": "On 2026-12-30 the owner explicitly replaced the previous comparator-finalization subtask with a focused correction of duplicate comparison parameters, invalid availability-as-value fallbacks, and Polish/English value conflicts. The work is limited to the existing comparator projection, selection logic, regression tests and publication verification. Existing source observations and provenance must be retained; no new sources, master records, observations, imports, reports or infrastructure work are authorized.",
+  "next_package_selection": "On 2026-12-30 the owner-requested duplicate-parameter correction was merged and published. The only remaining planned closure step is a stable release candidate and exact-commit validation, which must not begin until the owner explicitly approves creation of a stable release tag.",
   "rationale": "The published comparator was found to display duplicate rows and equipment availability states as if they were product properties, including upholstery and wheel material. This is a direct blocker to accepting the buyer-facing comparator, so it supersedes the earlier residual localization/thumbnail task. The source data is already present; the correction must resolve display identity and source authority without expanding data assimilation.",
   "package_replanning": {
     "from_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
@@ -581,7 +581,7 @@
     "reason": "The owner explicitly ended further data additions and requested completion of the remaining product, publication and release work only.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-29."
   },
-  "next_action": "Complete PR #1348 validation and publication: verify six required checks on exact head, merge, confirm buyer-comparator deployment, and inspect public /chatgpt.html in Opera. Do not create a release tag without explicit owner approval.",
+  "next_action": "PR #1348 is merged, all six required checks passed on its exact head, the Publish buyer comparator deployment succeeded, and the published ChatGPT comparator loaded in Opera. The correction package is complete. Await explicit owner approval before creating a stable release tag.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -750,7 +750,7 @@
       "Preserve main branch protection and all six required checks.",
       "Do not use TinyFish."
     ],
-    "immediate_next_action": "Obtain explicit owner approval before creating a stable release tag. The comparator is published and both interfaces load; click-level comparison interaction remains unverified because the available browser connector has no click capability.",
+    "immediate_next_action": "The duplicate-parameter correction is complete and deployed. Obtain explicit owner approval before creating a stable release tag; no tag or stable release is authorized yet. Comparison-table click interaction remains unverified because Opera Browser Connector has no click action.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md",
     "priority_order": [
       "Finish existing buyer-facing comparator.",
@@ -883,37 +883,43 @@
     "Stable release and exact-commit validation."
   ],
   "public_delivery_verification": {
-    "date": "2026-12-29",
-    "pull_request": 1337,
-    "head_sha": "e952e53e8c6e270ed69504c23b22ff7955ae9b2b",
-    "merge_commit_sha": "09af4518744fb43561452b3801bf3a3c76e041bc",
+    "date": "2026-12-30",
+    "pull_request": 1348,
+    "head_sha": "d6bdc1ecfe4aeeeed98476e02fcf9ec2c7032329",
+    "merge_commit_sha": "af4ae4bfaff04b77bd5cb40f4e177557a54fd21b",
     "required_checks": "6/6 passed on exact PR head",
-    "pages_workflow_run": 52613831226,
+    "pages_workflow": "Publish buyer comparator",
+    "pages_workflow_run": 52841201026,
+    "deployment_job_id": 163575029197,
     "pages_deployment": "success",
+    "post_merge_quality_run": 52841200916,
+    "post_merge_quality": "success",
+    "post_merge_repository_baselines_run": 52841200945,
+    "post_merge_repository_baselines": "success",
     "public_urls": [
       "https://xbodzio7.github.io/Dacia-Knowledge-Base/",
       "https://xbodzio7.github.io/Dacia-Knowledge-Base/chatgpt.html"
     ],
-    "browser_verification": "Both public interfaces loaded in Opera. ChatGPT shortlist exposes Striker in model selector and configuration cards using the shared official ONE_DACIA_PP_XLARGE_DENSITY1/d_brandSite_carPicker_1.png endpoint. Obsolete grade_carrousel_thumb_1_small endpoint absent.",
-    "comparison_mapping": "Canonical wheel_material mapping, Polish/English material aliases, real wheel_finish separation and source provenance passed exact-head regression tests. Live comparison-table interaction not click-tested because available Opera connector has no click action.",
-    "data_scope": "No master-data rows, new sources, or imports.",
+    "browser_verification": "After PR #1348 deployment, Opera navigated to the cache-busted public /chatgpt.html URL using the exact merge SHA. The page title, main UI, filters and configuration catalogue rendered and the accessibility tree was readable. The default page has no comparison configurations selected, so no comparison rows were visible in this fresh browser state. The production-catalog regression passed for every active configuration, checking unique comparison row labels and no availability status in any non-boolean property row.",
+    "comparison_mapping": "One canonical row per comparison parameter; scalar and availability facets are merged; non-boolean properties never receive availability-state values; boolean availability falls back to tak/nie; current Polish cennik outranks official brochure and configurator, newest within source class; wheel material, finish and design remain distinct; spare-wheel English repair-kit value is normalized to Polish; complete wheel-design descriptors and provenance are preserved.",
+    "data_scope": "No master-data rows, source observations, sources, imports or reports were added, deleted or rewritten.",
     "limitations": [
-      "Comparison-table interaction was not click-tested because Opera connector has no click action.",
-      "No stable release tag created; explicit owner approval required."
+      "Comparison-table click interaction was not tested because the available Opera Browser Connector has no click action.",
+      "No stable release tag was created; explicit owner approval is required."
     ],
     "latest_browser_inspection": {
       "date": "2026-12-30",
-      "page": "https://xbodzio7.github.io/Dacia-Knowledge-Base/chatgpt.html",
-      "result": "loaded in Opera; accessibility tree available",
-      "observed": "Polish multi-select seat control with exact/minimum modes and LPG / benzyna fuel option present; transmission selector exposed English automatic/manual and powertrain selector/cards exposed English labels such as mild hybrid-G 140 auto 4x2.",
+      "page": "https://xbodzio7.github.io/Dacia-Knowledge-Base/chatgpt.html?verify=af4ae4bfaff04b77bd5cb40f4e177557a54fd21b&reload=1",
+      "result": "loaded in Opera after the successful Pages deployment; page title and main UI rendered and accessibility tree was readable",
+      "default_state": "No configurations selected for comparison on the fresh page load; row-level visual inspection therefore remains for the owner's next selection.",
       "interaction": "not click-tested; Opera connector exposes no click action.",
-      "status": "presentation correction required before final acceptance"
+      "status": "published correction verified at page-load level; production-catalog regression passed"
     }
   },
   "comparator_correction_followup": {
     "date": "2026-12-30",
     "branch": "fix-comparator-duplicate-parameter-values-20261230",
-    "status": "in_progress",
+    "status": "completed",
     "scope": "Systematic correction of duplicate comparison identities, availability-as-property errors, source-authority conflicts and incomplete wheel descriptors in the existing ChatGPT comparator projection; no master/source/import/report additions.",
     "completed_in_branch": [
       "Canonicalized reviewed Polish/English legacy attribute aliases in the comparison projection without changing source observations or provenance.",
@@ -943,7 +949,7 @@
       "Preserve exact Polish cennik names, including English designations that the Polish cennik itself uses."
     ],
     "required_checks_final_head": {
-      "head_sha": "89c06fe0dec2185c01c78dddf94d7a62b9b0dec5",
+      "head_sha": "d6bdc1ecfe4aeeeed98476e02fcf9ec2c7032329",
       "result": "6/6 passed",
       "checks": [
         "Python 3.10",
@@ -955,31 +961,83 @@
       ]
     },
     "pull_request": {
-      "number": 1341,
+      "number": 1348,
       "status": "merged",
-      "head_sha": "89c06fe0dec2185c01c78dddf94d7a62b9b0dec5",
-      "merge_commit_sha": "c1fb3b4b6574637aff0815e3fc148a155caa4626",
-      "merged_at": "2026-12-30T09:58:10Z"
+      "head_sha": "d6bdc1ecfe4aeeeed98476e02fcf9ec2c7032329",
+      "merge_commit_sha": "af4ae4bfaff04b77bd5cb40f4e177557a54fd21b",
+      "merged_at": "2026-12-30T21:13:42Z"
     },
     "publication": {
       "workflow": "Publish buyer comparator",
-      "run_id": 52726053179,
+      "run_id": 52841201026,
+      "deployment_job_id": 163575029197,
       "result": "success",
-      "deployment_job_id": 163183525854
+      "merge_commit_sha": "af4ae4bfaff04b77bd5cb40f4e177557a54fd21b",
+      "post_merge_quality_run": 52841200916,
+      "post_merge_quality": "success",
+      "post_merge_repository_baselines_run": 52841200945,
+      "post_merge_repository_baselines": "success"
     },
-    "next_action": "Wait for all six required checks on the latest exact PR #1348 head; then merge through protected main, confirm the Publish buyer comparator deployment, and inspect /chatgpt.html in Opera.",
+    "next_action": "Correction package complete. Await owner reinspection and explicit approval before preparing a stable release tag; do not start data imports or unrelated work.",
     "follow_up_pull_request": {
       "number": 1348,
       "branch": "fix-comparator-duplicate-parameter-values-20261230",
-      "status": "open; wheel material/finish semantic separation and full-catalog regression hardening committed; final required checks pending on current exact head",
+      "status": "merged",
+      "head_sha": "d6bdc1ecfe4aeeeed98476e02fcf9ec2c7032329",
+      "merge_commit_sha": "af4ae4bfaff04b77bd5cb40f4e177557a54fd21b",
+      "merged_at": "2026-12-30T21:13:42Z",
       "scope": "One comparison row per canonical parameter, source-priority selection, no availability status in non-boolean property values, and preservation of source descriptors; no master/source writes."
     },
     "superseded_pull_requests": [
       {
         "number": 1338,
         "status": "closed_without_merge",
-        "reason": "Stale-base PR extended fixes into the separate comparison HTML/workbook reporting paths, outside the accepted buyer-comparator-only closure scope; relevant canonical aliases are already in main and buyer-comparator projection is handled in PR #1348."
+        "reason": "Stale-base PR extended fixes into separate comparison HTML/workbook reporting paths, outside the accepted buyer-comparator-only closure scope."
+      },
+      {
+        "number": 1347,
+        "status": "closed_without_merge",
+        "reason": "Superseded documentation-only closure claim; PR #1348 carried the actual correction and publication."
       }
-    ]
+    ],
+    "audit_summary": {
+      "pre_fix_live_comparison_snapshot": {
+        "duplicate_parameter_labels": 10,
+        "redundant_duplicate_rows": 10,
+        "invalid_status_values": 20,
+        "seryjnie_values": 18,
+        "optional_or_unavailable_values": 2
+      },
+      "active_master_attributes": 422,
+      "exact_duplicate_active_master_names": 0,
+      "reviewed_legacy_alias_codes": 7,
+      "wheel_finish_observations": 17,
+      "wheel_finish_observations_with_same_configuration_material_record": 17,
+      "production_catalog_regression": {
+        "scope": "all active configurations",
+        "duplicate_displayed_parameter_labels": "none",
+        "availability_status_values_in_non_boolean_properties": "none",
+        "result": "passed"
+      }
+    },
+    "source_resolution": {
+      "hierarchy": [
+        "current Polish cennik",
+        "official brochure",
+        "official configurator"
+      ],
+      "within_class_rule": "newest observation wins within the same source class",
+      "cennik_examples": "Current MY26 Polish Sandero/Sandero Stepway and Striker cennik records provide source-backed upholstery, wheel material/finish/design and spare-wheel values where present.",
+      "configurator_fallback": "Existing configurator observations remain the fallback where the applicable cennik has no observation for a configuration; source dates and provenance are retained.",
+      "brochure_use": "No brochure observation was required to resolve the named upholstery/wheel/spare-wheel conflicts in the audited records.",
+      "unresolved_cases": "No conflict requiring manual owner resolution surfaced in this pass. Missing scalar values remain explicitly missing rather than inferred."
+    },
+    "browser_verification": {
+      "page": "https://xbodzio7.github.io/Dacia-Knowledge-Base/chatgpt.html",
+      "loaded_in_opera": true,
+      "accessibility_tree_readable": true,
+      "comparison_click_test": "not performed; connector has no click action",
+      "full_catalog_regression": "passed"
+    }
   }
 }
