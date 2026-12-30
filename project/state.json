@@ -974,9 +974,9 @@
     },
     "next_action": "Merge the focused Polish-label correction after all six required checks pass, verify the comparator deployment, and inspect both public pages again in Opera. The connector has no click action, so do not claim interactive click-testing.",
     "follow_up_pull_request": {
-      "number": null,
+      "number": 1343,
       "branch": "fix-comparator-polish-powertrain-facets-20261230",
-      "status": "in_progress",
+      "status": "open; required checks pending",
       "scope": "Presentation-only Polish labels for transmission and powertrain facets/cards; no data or source changes."
     }
   }
