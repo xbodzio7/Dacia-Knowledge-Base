@@ -306,12 +306,21 @@ def _attribute_aliases(master: Path) -> dict[str, str]:
     path = master / "attribute_aliases.csv"
     if not path.exists():
         return {}
-    return {
+    aliases = {
         row["alias_code"]: row["canonical_code"]
         for row in core.read_csv(path)
         if row.get("alias_code") and row.get("canonical_code")
         and row.get("status") == "read_legacy_only"
     }
+    # Comparator-only semantic aliases: preserve the master registry and all
+    # source observations while rendering one row for equivalent identities.
+    aliases.update({
+        "payload": "maximum_payload",
+        "turning_circle_between_kerbs": "turning_circle",
+        "roof_load_capacity": "roof_load",
+        "traction_motor_power": "electric_motor_power",
+    })
+    return aliases
 
 
 def _technical_value_state(
