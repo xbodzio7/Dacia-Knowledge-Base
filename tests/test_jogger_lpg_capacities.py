@@ -17,14 +17,14 @@ EXPECTED_SHA = "a03bb2de2cdadd51223e7d1a50aee898729172f39953bf2bfc946613d6e30d7b
 ATTRIBUTES = {
     "lpg_vessel_capacity_total": {
         "id": "362",
-        "name": "Total LPG vessel capacity",
+        "name": "Całkowita pojemność zbiornika LPG",
         "value": "50",
         "id_start": 1173,
         "filename": "jogger-page6-lpg-vessel-capacity-total-20260401.json",
     },
     "lpg_vessel_filling_capacity": {
         "id": "363",
-        "name": "LPG vessel filling capacity",
+        "name": "Użytkowa pojemność tankowania LPG",
         "value": "40",
         "id_start": 1183,
         "filename": "jogger-page6-lpg-vessel-filling-capacity-20260401.json",
