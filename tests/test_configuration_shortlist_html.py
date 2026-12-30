@@ -809,6 +809,14 @@ process.stdout.write(api.comparisonValueLabel({
                 html_report.comparison_attribute_identity(alias, "source-value", aliases),
                 (canonical, "source-value"),
             )
+        registered_aliases = html_report._attribute_aliases(REPOSITORY / "data" / "master")
+        for alias, canonical in {
+            "payload": "maximum_payload",
+            "turning_circle_between_kerbs": "turning_circle",
+            "roof_load_capacity": "roof_load",
+            "traction_motor_power": "electric_motor_power",
+        }.items():
+            self.assertEqual(registered_aliases[alias], canonical)
 
     def test_wheel_material_projection_preserves_original_source_identity(self) -> None:
         state = html_report._technical_value_state(
