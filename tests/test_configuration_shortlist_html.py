@@ -398,14 +398,15 @@ process.stdout.write(JSON.stringify({
 const api = require(process.argv[1]);
 const catalog = {
   configurations: [
-    {configuration_code: "a", model_name: "A", version_name: "One", powertrain_label: "Eco-G", transmission_type: "manual", catalog_price: {state: "missing"}, number_of_seats: {state: "missing"}, comparison_values: {"upholstery_variant::all": {display_value: "tapicerka czarna", source_code: "cennik"}, "particulate_filter::all": {display_value: "tak", source_code: "cennik"}}, equipment: {upholstery_variant: {availability_status: "standard"}, particulate_filter: {availability_status: "standard"}}},
-    {configuration_code: "b", model_name: "B", version_name: "Two", powertrain_label: "TCe", transmission_type: "manual", catalog_price: {state: "missing"}, number_of_seats: {state: "missing"}, comparison_values: {}, equipment: {upholstery_variant: {availability_status: "standard"}, particulate_filter: {availability_status: "standard"}}}
+    {configuration_code: "a", model_name: "A", version_name: "One", powertrain_label: "Eco-G", transmission_type: "manual", catalog_price: {state: "missing"}, number_of_seats: {state: "missing"}, comparison_values: {"upholstery_variant::all": {display_value: "tapicerka czarna", source_code: "cennik"}, "particulate_filter::all": {display_value: "tak", source_code: "cennik"}}, equipment: {upholstery_variant: {availability_status: "standard"}, particulate_filter: {availability_status: "standard"}, wheel_material: {availability_status: "standard"}}},
+    {configuration_code: "b", model_name: "B", version_name: "Two", powertrain_label: "TCe", transmission_type: "manual", catalog_price: {state: "missing"}, number_of_seats: {state: "missing"}, comparison_values: {}, equipment: {upholstery_variant: {availability_status: "standard"}, particulate_filter: {availability_status: "standard"}, wheel_material: {availability_status: "standard"}}}
   ],
   facets: {
     comparison_values: [{key: "upholstery_variant::all", attribute_code: "upholstery_variant", label: "Wariant tapicerki", category: "Seats", data_type: "string"}, {key: "particulate_filter::all", attribute_code: "particulate_filter", label: "Filtr cząstek stałych", category: "Safety", data_type: "boolean"}],
     equipment: [
-      {code: "upholstery_variant", name: "Wariant tapicerki", category: "Seats"},
-      {code: "particulate_filter", name: "Filtr cząstek stałych", category: "Safety"}
+      {code: "upholstery_variant", name: "Wariant tapicerki", category: "Seats", data_type: "string"},
+      {code: "particulate_filter", name: "Filtr cząstek stałych", category: "Safety", data_type: "boolean"},
+      {code: "wheel_material", name: "Materiał obręczy kół", category: "Wheels", data_type: "string"}
     ]
   }
 };
@@ -419,7 +420,8 @@ process.stdout.write(JSON.stringify({
   upholstery: rows.filter(row => row.label === "Wariant tapicerki").map(row => row.values),
   particulate: rows.filter(row => row.label === "Filtr cząstek stałych").map(row => row.values),
   upholsteryRows: rows.filter(row => row.label === "Wariant tapicerki").length,
-  nonBooleanStatuses
+  nonBooleanStatuses,
+  materialStatusOnly: rows.find(row => row.label === "Materiał obręczy kół").values
 }));
 """
         completed = subprocess.run(
@@ -435,6 +437,10 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(
             merged["nonBooleanStatuses"],
             ["brak wpisu w bazie"] * 4,
+        )
+        self.assertEqual(
+            merged["materialStatusOnly"],
+            ["brak wpisu w bazie", "brak wpisu w bazie"],
         )
 
         self.assertIn('<fieldset id="seats-fieldset" class="seat-filter"', rendered)
