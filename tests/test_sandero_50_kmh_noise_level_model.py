@@ -82,7 +82,7 @@ class Sandero50KmhNoiseLevelModelTests(unittest.TestCase):
         attribute = matches[0]
         self.assertEqual(attribute["id"], "356")
         self.assertEqual(attribute["category"], "Acoustics")
-        self.assertEqual(attribute["name"], "Noise level at 50 km/h")
+        self.assertEqual(attribute["name"], "Poziom hałasu przy 50 km/h")
         self.assertEqual(attribute["data_type"], "decimal")
         self.assertEqual(attribute["unit"], "dB")
         self.assertEqual(attribute["status"], "active")
