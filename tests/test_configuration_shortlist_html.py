@@ -590,6 +590,16 @@ process.stdout.write(api.comparisonValueLabel({
         visible_names = [labels[code].casefold() for code in active_codes]
         self.assertEqual(len(visible_names), len(set(visible_names)), "Active comparison labels must be unique.")
 
+    def test_powertrain_and_transmission_labels_are_polish(self) -> None:
+        self.assertEqual(html_report._transmission_label_pl("automatic"), "automatyczna")
+        self.assertEqual(html_report._transmission_label_pl("manual"), "manualna")
+        self.assertEqual(html_report._powertrain_label_pl("mild hybrid-G 140 auto 4x2"), "miękka hybryda-G 140 4×2")
+        self.assertEqual(html_report._powertrain_label_pl("hybrid 155 4x2"), "pełna hybryda 155 4×2")
+        self.assertEqual(html_report._powertrain_label_pl("hybrid-G 150 4x4"), "hybryda-G 150 4×4")
+        self.assertEqual(html_report._powertrain_label_pl("electric 70"), "napęd elektryczny 70")
+        self.assertEqual(html_report._powertrain_label_pl("Eco-G 120"), "Eco-G 120")
+        self.assertEqual(html_report._powertrain_label_pl("TCe 100"), "TCe 100")
+
     def test_cargo_context_labels_are_polish_and_distinguish_measurement_basis(self) -> None:
         vda = html_report._cargo_context_label({
             "measurement_basis_code": "vda_iso_3832",
