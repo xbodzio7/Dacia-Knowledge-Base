@@ -181,6 +181,7 @@ class SanderoTotalValveCountModelTests(unittest.TestCase):
             len([
                 row for row in self.availability
                 if row["configuration_code"] in EXPECTED_MAPPING
+                and row["source_code"] in set(EXPECTED_MAPPING.values())
                 and row["observation_date"] == "2026-06-26"
             ]),
             423,
