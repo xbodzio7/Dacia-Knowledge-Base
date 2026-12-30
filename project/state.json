@@ -15,7 +15,7 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2233,
+    "tests": 2234,
     "csv_files": 49,
     "rows": 24920,
     "configuration_values": 9318,
