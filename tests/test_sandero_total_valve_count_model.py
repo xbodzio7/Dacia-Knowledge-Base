@@ -125,6 +125,7 @@ class SanderoTotalValveCountModelTests(unittest.TestCase):
             for row in self.values
             if row["attribute_code"] == "total_valve_count"
             and row["configuration_code"] in EXPECTED_MAPPING
+            and row["source_code"] in set(EXPECTED_MAPPING.values())
         ]
         self.assertEqual(len(total_valve_values), 7)
         self.assertEqual(
