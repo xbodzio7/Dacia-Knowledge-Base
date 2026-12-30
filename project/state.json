@@ -7,7 +7,7 @@
     "source_of_truth": "repository",
     "main_sha_tracking": "dynamic"
   },
-  "phase": "Buyer Comparator Canonical Parameter and Filter Corrections",
+  "phase": "Buyer Comparator Published — Final Release Approval Pending",
   "reference_delivery": {
     "name": "Sandero Stepway Full Modal Evidence Boundary",
     "pull_request": 638,
@@ -15,9 +15,9 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2232,
+    "tests": 2226,
     "csv_files": 49,
-    "rows": 24920,
+    "rows": 24918,
     "configuration_values": 9318,
     "configuration_import_specs": 278,
     "configuration_value_ranges": 490,
@@ -55,8 +55,8 @@
     "kind": "buyer_facing_product_delivery",
     "name": "Buyer Comparator Interface Corrections and Final Publication",
     "status": "active",
-    "goal": "Correct all owner-reported buyer-comparator inconsistencies in parameter identity, Polish naming, duplicate comparison rows, multi-value seat filtering, and visibility of existing technical observations. Reuse existing repository data only; do not add source observations or imports.",
-    "next_action": "Finish the parameter-name and canonical-alias audit, verify existing technical values flow into comparison rows, complete regression tests, then publish and browser-verify the corrected comparator."
+    "goal": "Apply the previously requested fuel-first compatible engine selection and official Striker thumbnail to the existing comparator, then complete publication and browser verification. Use only existing data; no new master records, sources for data assimilation, or imports.",
+    "next_action": "Await owner approval before creating a stable release tag. Do not add data or expand scope."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -581,7 +581,7 @@
     "reason": "The owner explicitly ended further data additions and requested completion of the remaining product, publication and release work only.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-29."
   },
-  "next_action": "Complete the in-progress buyer-comparator parameter identity, Polish master naming, multi-value seat filter, and existing-data visibility corrections; then validate and publish.",
+  "next_action": "Obtain explicit owner approval before creating a stable release tag. Comparator publication and available browser verification are complete.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -750,7 +750,7 @@
       "Preserve main branch protection and all six required checks.",
       "Do not use TinyFish."
     ],
-    "immediate_next_action": "Complete the owner-requested comparator corrections before final release approval; no new source observations or imports.",
+    "immediate_next_action": "Obtain explicit owner approval before creating a stable release tag. The comparator is published and both interfaces load; click-level comparison interaction remains unverified because the available browser connector has no click capability.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md",
     "priority_order": [
       "Finish existing buyer-facing comparator.",
