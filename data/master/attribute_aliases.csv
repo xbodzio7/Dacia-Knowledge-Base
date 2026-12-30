@@ -6,3 +6,5 @@ number_of_cylinders,cylinder_count,read_legacy_only,"Duplicate engine cylinder-c
 number_of_gears,gear_count,read_legacy_only,"Duplicate gear-count definition; no scalar observations under number_of_gears. Keep historical references readable."
 approach_angle,offroad_approach_angle,read_legacy_only,Same source-stated approach-angle concept; use the canonical off-road attribute identity for comparison.
 departure_angle,offroad_departure_angle,read_legacy_only,Same source-stated departure-angle concept; use the canonical off-road attribute identity for comparison.
+payload,maximum_payload,read_legacy_only,Same vehicle payload capacity; retain the canonical maximum-payload definition and source observations.
+turning_circle_between_kerbs,turning_circle,read_legacy_only,Same turning-circle diameter; Polish brochure wording specifies between kerbs while the canonical cennik wording is the general turning diameter. Keep wheel-track diameter separate.
