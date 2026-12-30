@@ -51,6 +51,37 @@
     ].join(" ").toLocaleLowerCase("pl");
   }
 
+  function effectiveFuelTypeCode(configuration) {
+    const explicit = String(configuration && configuration.fuel_type_code || "").trim();
+    if (explicit) return explicit;
+    // The MY26 catalogue renamed the previously documented LPG/petrol
+    // hybrid-G 150 4x4 to tribrid 150 4x4; preserve the fuel-filter match
+    // without fabricating a missing source observation in the displayed data.
+    const powertrain = String(configuration && (configuration.powertrain_code || configuration.powertrain_label) || "");
+    return /^tribrid(?:\\s|$)/i.test(powertrain) ? "lpg_petrol" : "";
+  }
+
+  function matchesFuelTypes(configuration, fuelTypes) {
+    const selected = unique(fuelTypes);
+    return !selected.length || selected.includes(effectiveFuelTypeCode(configuration));
+  }
+
+  function selectedSeatValues(element) {
+    return element ? [...element.querySelectorAll('input[type="checkbox"]:checked')].map((input) => input.value) : [];
+  }
+
+  function setSelectedSeats(element, values) {
+    if (!element) return;
+    const wanted = new Set((values || []).map(String));
+    for (const input of element.querySelectorAll('input[type="checkbox"]')) input.checked = wanted.has(input.value);
+  }
+
+  function seatOptionMarkup(values) {
+    return (values || []).map((value) =>
+      `<label class="seat-choice"><input type="checkbox" name="seats" value="${escapeHtml(value)}"><span>${escapeHtml(value)} miejsc</span></label>`
+    ).join("");
+  }
+
   function equipmentAvailable(configuration, code) {
     const state = configuration && configuration.equipment && configuration.equipment[code];
     return Boolean(state && AVAILABLE.has(state.availability_status));
@@ -66,7 +97,7 @@
       String(configuration.powertrain_code || configuration.powertrain_label).toLocaleLowerCase("pl").includes(phrase.toLocaleLowerCase("pl")))) {
       reasons.add("powertrain");
     }
-    if (criteria.fuel_types.length && !criteria.fuel_types.includes(configuration.fuel_type_code || "")) {
+    if (!matchesFuelTypes(configuration, criteria.fuel_types)) {
       reasons.add("fuel_type");
     }
     if (criteria.search && !configurationSearchText(configuration).includes(criteria.search)) reasons.add("search");
@@ -402,7 +433,7 @@
     const selectedFuels = new Set(fuelTypes || []);
     const compatibleVersions = selectedFuels.size
       ? new Set((configurations || [])
-        .filter((item) => wanted.has(item.model_code) && selectedFuels.has(item.fuel_type_code || ""))
+        .filter((item) => wanted.has(item.model_code) && matchesFuelTypes(item, [...selectedFuels]))
         .map((item) => item.version_code))
       : null;
     return (versions || []).filter((item) =>
@@ -417,7 +448,7 @@
     return unique((configurations || [])
       .filter((item) => (!models.size || models.has(item.model_code))
         && (!versions.size || versions.has(item.version_code))
-        && (!fuels.size || fuels.has(item.fuel_type_code || ""))
+        && matchesFuelTypes(item, [...fuels])
       )
       .map((item) => item.powertrain_code || item.powertrain_label));
   }
@@ -523,9 +554,7 @@ model_codes: []
     document.querySelector("#fuel-types").innerHTML = '<option value="">Dowolne paliwo</option>'
       + optionMarkup(catalog.facets.fuel_types || [], "code", (item) => item.name);
     populatePowertrains(catalog, []);
-    document.querySelector("#seats").innerHTML = optionMarkup(catalog.facets.seat_counts.map(String), "", (item) => `${item} miejsc`);
-    document.querySelector("#seats").multiple = true;
-    document.querySelector("#seats").size = Math.max(2, Math.min(4, catalog.facets.seat_counts.length));
+    document.querySelector("#seats").innerHTML = seatOptionMarkup(catalog.facets.seat_counts.map(String));
     document.querySelector("#required-equipment").innerHTML = optionMarkup(
       catalog.facets.equipment, "code", (item) => `${item.name} (${item.code})`
     );
@@ -542,7 +571,7 @@ model_codes: []
       fuel_types: selectedValues(document.querySelector("#fuel-types")),
       minimum_price_pln: document.querySelector("#minimum-price").value,
       maximum_price_pln: document.querySelector("#maximum-price").value,
-      seats: selectedValues(document.querySelector("#seats")),
+      seats: selectedSeatValues(document.querySelector("#seats")),
       seats_mode: document.querySelector("#seats-mode").value,
       required_equipment: selectedValues(document.querySelector("#required-equipment")),
       required_standard_equipment: [],
@@ -567,7 +596,7 @@ model_codes: []
     populatePowertrains(catalog, filters.powertrains || []);
     document.querySelector("#minimum-price").value = filters.minimum_price_pln || "";
     document.querySelector("#maximum-price").value = filters.maximum_price_pln || "";
-    setSelected(document.querySelector("#seats"), Array.isArray(filters.seats) ? filters.seats.map(String) : (filters.seats ? [String(filters.seats)] : []));
+    setSelectedSeats(document.querySelector("#seats"), Array.isArray(filters.seats) ? filters.seats : (filters.seats ? [filters.seats] : []));
     document.querySelector("#seats-mode").value = filters.seats_mode === "minimum" ? "minimum" : "any";
     setSelected(document.querySelector("#required-equipment"), unique([
       ...(filters.required_equipment || []),
@@ -622,6 +651,7 @@ model_codes: []
       const filters = document.querySelector("#filters");
       HTMLFormElement.prototype.reset.call(filters);
       for (const element of document.querySelectorAll("#filters select[multiple]")) setSelected(element, []);
+      setSelectedSeats(document.querySelector("#seats"), []);
       populateVersions(catalog, [], [], []);
       populatePowertrains(catalog, []);
       update();
@@ -636,6 +666,11 @@ model_codes: []
 
   return {
     normalizeCriteria,
+    effectiveFuelTypeCode,
+    matchesFuelTypes,
+    selectedSeatValues,
+    setSelectedSeats,
+    seatOptionMarkup,
     modelThumbnailMarkup,
     evaluate,
     filterCatalog,
