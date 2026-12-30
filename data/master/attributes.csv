@@ -19,7 +19,7 @@ id,code,category,name,data_type,unit,description,status
 18,engine_displacement,Engine,Pojemność skokowa silnika,integer,cm3,Engine displacement,active
 19,cylinder_count,Engine,Liczba cylindrów,integer,,Number of cylinders,active
 20,cylinder_configuration,Engine,Cylinder configuration,enum,,"Inline, V, Boxer etc.",active
-21,valves_per_cylinder,Engine,Valves per cylinder,integer,,Number of valves per cylinder,active
+21,valves_per_cylinder,Engine,Liczba zaworów na cylinder,integer,,Number of valves per cylinder,active
 22,aspiration_type,Engine,Rodzaj doładowania silnika,enum,,Naturally aspirated or turbocharged,active
 23,injection_type,Engine,Rodzaj wtrysku paliwa,enum,,Fuel injection system,active
 24,compression_ratio,Engine,Compression ratio,decimal,,Engine compression ratio,active
