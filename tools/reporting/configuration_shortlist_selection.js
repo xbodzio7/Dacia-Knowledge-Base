@@ -343,6 +343,17 @@
     return sourceTitle(equipmentState, "Brak rekordu dostępności wyposażenia w bazie.");
   }
 
+  function equipmentComparisonValue(configuration, facet) {
+    const state = configuration && configuration.equipment && configuration.equipment[facet.code];
+    if (!state) return "brak wpisu w bazie";
+    if (facet.data_type !== "boolean") return "brak wpisu w bazie";
+    if (state.availability_status === "standard") return "tak";
+    if (state.availability_status === "not_available") return "nie";
+    if (state.availability_status === "optional") return "opcjonalne";
+    if (state.availability_status === "unknown") return "status nieustalony";
+    return "brak wpisu w bazie";
+  }
+
   function equipmentComparisonTitle(configuration, code) {
     const state = configuration && configuration.equipment && configuration.equipment[code];
     return sourceTitle(
@@ -397,7 +408,7 @@
         key: `equipment:${facet.code}`,
         category: categoryLabel(facet.category),
         label: pricing ? pricing.equipmentLabel(facet.code, facet.name) : String(facet.name || facet.code),
-        values: configurations.map((item) => equipmentComparisonStatus(item, facet.code)),
+        values: configurations.map((item) => equipmentComparisonValue(item, facet)),
         titles: configurations.map((item) => equipmentComparisonTitle(item, facet.code)),
         equipment_code: facet.code
       });
