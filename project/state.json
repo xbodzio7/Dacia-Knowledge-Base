@@ -923,13 +923,15 @@
       "Normalized English wheel-material and spare-wheel repair-kit labels to Polish terminology while keeping material, finish and design distinct.",
       "Preserved complete wheel-design descriptors when removing an explicit legacy material prefix; size and finish qualifiers are not truncated.",
       "Added regression assertions for a single upholstery row, unique row labels, boolean fallback, all non-boolean availability states, status-only wheel-material rows, source priority and newest cennik selection.",
-      "Audited the active attribute registry: 422 active attributes have no exact duplicate master names; seven reviewed legacy aliases are registered for canonical comparison identity."
+      "Audited the active attribute registry: 422 active attributes have no exact duplicate master names; seven reviewed legacy aliases are registered for canonical comparison identity.",
+      "Added a production-catalog integration audit that builds comparison rows for every active configuration and fails on duplicate displayed parameter labels or availability-status values in upholstery, wheel material/design and spare-wheel properties."
     ],
     "findings": [
       "Source-priority selection is implemented in the presentation projection only; it does not rewrite master observations or provenance.",
       "Non-boolean availability-only values must remain visibly missing in a property row rather than display seryjne/opcjonalne/niedostępne as the material or variant.",
       "Wheel-design values that include size/finish qualifiers retain the full source text after a recognized material prefix is removed.",
-      "Exact active master attribute names are unique in the current audited registry; remaining duplicate rows originate in comparison projection/availability joins or legacy attribute identities, not repeated active master names."
+      "Exact active master attribute names are unique in the current audited registry; remaining duplicate rows originate in comparison projection/availability joins or legacy attribute identities, not repeated active master names.",
+      "The public pre-fix comparison table exposed multiple duplicate rows created by joining scalar observations and equipment availability separately; a production-catalog regression now checks the entire active configuration set, not only a small fixture."
     ],
     "restrictions": [
       "No new technical observations, master records, sources, imports or reports.",
@@ -966,7 +968,7 @@
     "follow_up_pull_request": {
       "number": 1348,
       "branch": "fix-comparator-duplicate-parameter-values-20261230",
-      "status": "open; final regression hardening committed; required checks pending on current exact head",
+      "status": "open; production-catalog uniqueness and invalid-property-value integration audit added; final required checks pending on current exact head",
       "scope": "One comparison row per canonical parameter, source-priority selection, no availability status in non-boolean property values, and preservation of source descriptors; no master/source writes."
     }
   }
