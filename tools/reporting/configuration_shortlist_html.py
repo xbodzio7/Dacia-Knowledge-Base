@@ -763,12 +763,6 @@ def render_html(catalog: Mapping[str, Any]) -> str:
       <div id="seats" class="seat-options"></div>
       <small id="seats-help">Zaznacz jedną lub kilka wartości.</small>
     </fieldset>
-    <label>Warunek liczby miejsc
-      <select id="seats-mode">
-        <option value="any">Jedna z zaznaczonych liczb</option>
-        <option value="minimum">Co najmniej najmniejsza zaznaczona wartość</option>
-      </select>
-    </label>
     <label class="full equipment-field">Wyposażenie
       <select id="required-equipment" multiple size="8"></select>
     </label>
