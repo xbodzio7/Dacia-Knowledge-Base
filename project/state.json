@@ -970,6 +970,13 @@
       "branch": "fix-comparator-duplicate-parameter-values-20261230",
       "status": "open; production-catalog uniqueness and invalid-property-value integration audit added; final required checks pending on current exact head",
       "scope": "One comparison row per canonical parameter, source-priority selection, no availability status in non-boolean property values, and preservation of source descriptors; no master/source writes."
-    }
+    },
+    "superseded_pull_requests": [
+      {
+        "number": 1338,
+        "status": "closed_without_merge",
+        "reason": "Stale-base PR extended fixes into the separate comparison HTML/workbook reporting paths, outside the accepted buyer-comparator-only closure scope; relevant canonical aliases are already in main and buyer-comparator projection is handled in PR #1348."
+      }
+    ]
   }
 }
