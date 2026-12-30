@@ -773,6 +773,15 @@ process.stdout.write(api.comparisonValueLabel({
                 html_report.comparison_attribute_identity("wheel_finish", raw),
                 ("wheel_finish", normalized),
             )
+        for raw, normalized in {
+            "czarne aluminiowe": "czarne",
+            "black alloy": "czarne",
+            "ciemne stalowe": "ciemne",
+        }.items():
+            self.assertEqual(
+                html_report.comparison_attribute_identity("wheel_finish", raw),
+                ("wheel_finish", normalized),
+            )
 
     def test_reviewed_attribute_aliases_share_canonical_comparison_row(self) -> None:
         aliases = {
