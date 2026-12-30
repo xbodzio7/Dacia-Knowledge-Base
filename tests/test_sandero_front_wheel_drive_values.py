@@ -62,7 +62,7 @@ class SanderoFrontWheelDriveValueTests(unittest.TestCase):
         attribute = attributes["drive_type"]
         self.assertEqual(attribute["id"], "39")
         self.assertEqual(attribute["category"], "Drivetrain")
-        self.assertEqual(attribute["name"], "Drive type")
+        self.assertEqual(attribute["name"], "Rodzaj napędu")
         self.assertEqual(attribute["data_type"], "enum")
         self.assertEqual(attribute["unit"], "")
         self.assertEqual(attribute["status"], "active")
