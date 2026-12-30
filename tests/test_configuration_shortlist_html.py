@@ -634,6 +634,34 @@ process.stdout.write(JSON.stringify({either, minimum}));
         result = self.run_node(catalog, [{"fuel_types": ["lpg_petrol"]}])[0]
         self.assertIn(target_code, result["codes"])
 
+        selection_script = REPOSITORY / "tools" / "reporting" / "configuration_shortlist_selection.js"
+        comparison_program = r"""
+const fs = require("fs");
+const api = require(process.argv[1]);
+const catalog = JSON.parse(fs.readFileSync(0, "utf8"));
+const codes = catalog.configurations.map(item => item.configuration_code);
+const rows = api.comparisonRows(catalog, codes, []).rows;
+const labels = rows.map(row => row.label);
+const duplicateLabels = [...new Set(labels.filter((label, index) => labels.indexOf(label) !== index))];
+const propertyRows = rows.filter(row => [
+  "Wariant tapicerki", "Materiał obręczy kół",
+  "Rodzaj koła zapasowego", "Wzór obręczy kół"
+].includes(row.label));
+const invalidPropertyValues = propertyRows.flatMap(row => row.values)
+  .filter(value => ["seryjne", "opcjonalne", "niedostępne", "status nieustalony"].includes(String(value).toLocaleLowerCase("pl")));
+process.stdout.write(JSON.stringify({duplicateLabels, invalidPropertyValues, rowCount: rows.length}));
+"""
+        completed = subprocess.run(
+            ["node", "-e", comparison_program, str(selection_script)],
+            input=json.dumps(catalog, ensure_ascii=False),
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        audit = json.loads(completed.stdout)
+        self.assertEqual(audit["duplicateLabels"], [])
+        self.assertEqual(audit["invalidPropertyValues"], [])
+
     def test_jogger_injection_records_are_present_in_browser_comparison_catalog(self) -> None:
         catalog = collect_browser_catalog(REPOSITORY, ShortlistCriteria())
         configuration = next(
