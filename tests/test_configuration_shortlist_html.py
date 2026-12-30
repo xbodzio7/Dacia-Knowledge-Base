@@ -361,7 +361,8 @@ process.stdout.write(JSON.stringify({
   petrolEngines: api.powertrainsForSelection(configurations, ["model_a"], [], ["petrol"]),
   lpgEngines: api.powertrainsForSelection(configurations, ["model_a"], [], ["lpg_petrol"]),
   hybridEngines: api.powertrainsForSelection(configurations, [], [], ["hybrid"]),
-  allEngines: api.powertrainsForSelection(configurations, [], [], []),\n  duplicateLabels: api.powertrainsForSelection(configurations, [], [], ["mhev"]),
+  allEngines: api.powertrainsForSelection(configurations, [], [], []),
+  duplicateLabels: api.powertrainsForSelection(configurations, [], [], ["mhev"]),
   strikerThumbnail: api.modelThumbnailMarkup({model_code: "striker", model_name: "Striker", model_media: {image_url: "https://www.dacia.pl/striker.png"}}),
   groups: api.versionGroupsForModels(versions, ["model_a", "model_b"]).map((item) => ({name: item.name, codes: item.version_codes}))
 }));
