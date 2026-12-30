@@ -410,10 +410,16 @@ const catalog = {
   }
 };
 const rows = api.comparisonRows(catalog, ["a", "b"], []).rows;
+const nonBooleanStatuses = ["standard", "optional", "not_available", "unknown"].map(status => {
+  catalog.configurations[1].equipment.upholstery_variant.availability_status = status;
+  const current = api.comparisonRows(catalog, ["a", "b"], []).rows;
+  return current.find(row => row.label === "Wariant tapicerki").values[1];
+});
 process.stdout.write(JSON.stringify({
   upholstery: rows.filter(row => row.label === "Wariant tapicerki").map(row => row.values),
   particulate: rows.filter(row => row.label === "Filtr cząstek stałych").map(row => row.values),
-  upholsteryRows: rows.filter(row => row.label === "Wariant tapicerki").length
+  upholsteryRows: rows.filter(row => row.label === "Wariant tapicerki").length,
+  nonBooleanStatuses
 }));
 """
         completed = subprocess.run(
@@ -426,6 +432,10 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(merged["upholsteryRows"], 1)
         self.assertEqual(merged["upholstery"], [["tapicerka czarna", "brak wpisu w bazie"]])
         self.assertEqual(merged["particulate"], [["tak", "tak"]])
+        self.assertEqual(
+            merged["nonBooleanStatuses"],
+            ["brak wpisu w bazie"] * 4,
+        )
 
         self.assertIn('<fieldset id="seats-fieldset" class="seat-filter"', rendered)
         self.assertIn('<div id="seats" class="seat-options"></div>', rendered)
