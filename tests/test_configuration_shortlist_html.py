@@ -644,7 +644,7 @@ const rows = api.comparisonRows(catalog, codes, []).rows;
 const labels = rows.map(row => row.label);
 const duplicateLabels = [...new Set(labels.filter((label, index) => labels.indexOf(label) !== index))];
 const propertyRows = rows.filter(row => [
-  "Wariant tapicerki", "Materiał obręczy kół",
+  "Wariant tapicerki", "Materiał obręczy kół", "Wykończenie obręczy kół",
   "Rodzaj koła zapasowego", "Wzór obręczy kół"
 ].includes(row.label));
 const invalidPropertyValues = propertyRows.flatMap(row => row.values)
