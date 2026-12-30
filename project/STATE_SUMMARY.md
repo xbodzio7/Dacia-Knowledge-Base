@@ -44,7 +44,7 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 **Buyer Comparator Interface Corrections and Final Publication** — `active`
 
-Audit and correct duplicate comparison parameters, invalid availability-as-value fallbacks, and Polish/English value conflicts in the existing comparator projection. PR #1348 is open; verify exact-head checks, merge, deploy and inspect in Opera. No new master records, sources or imports.
+Audit and correct duplicate comparison parameters, invalid availability-as-value fallbacks, and Polish/English value conflicts in the existing comparator projection. Preserve source observations and provenance; do not add imports, master records, sources or reports.
 
 ## Autonomy
 
