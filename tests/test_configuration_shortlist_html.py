@@ -722,6 +722,7 @@ process.stdout.write(api.comparisonValueLabel({
         self.assertEqual(html_report._powertrain_label_pl("mild hybrid-G 140 auto 4x2"), "miękka hybryda-G 140 4×2")
         self.assertEqual(html_report._powertrain_label_pl("hybrid 155 4x2"), "pełna hybryda 155 4×2")
         self.assertEqual(html_report._powertrain_label_pl("hybrid-G 150 4x4"), "hybryda-G 150 4×4")
+        self.assertEqual(html_report._powertrain_label_pl("tribrid 150 4x4"), "tribrid 150 4×4")
         self.assertEqual(html_report._powertrain_label_pl("electric 70"), "napęd elektryczny 70")
         self.assertEqual(html_report._powertrain_label_pl("Eco-G 120"), "Eco-G 120")
         self.assertEqual(html_report._powertrain_label_pl("TCe 100"), "TCe 100")
@@ -730,7 +731,7 @@ process.stdout.write(api.comparisonValueLabel({
         self.assertEqual(offer_page.drive_label_pl("hybrid-G 150 4x4"), "hybryda-G 150 4x4")
         self.assertEqual(offer_page.drive_label_pl("mild hybrid 140 4x2"), "miękka hybryda 140 4x2")
         self.assertEqual(offer_page.drive_label_pl("mild hybrid-G 140 4x2"), "miękka hybryda-G 140 4x2")
-        self.assertEqual(offer_page.drive_label_pl("tribrid 150 4x4"), "hybryda trójtrybowa 150 4x4")
+        self.assertEqual(offer_page.drive_label_pl("tribrid 150 4x4"), "tribrid 150 4x4")
         self.assertEqual(offer_page.drive_label_pl("Eco-G 120"), "Eco-G 120")
         self.assertEqual(offer_page.drive_label_pl("TCe 110"), "TCe 110")
 
@@ -798,6 +799,8 @@ process.stdout.write(api.comparisonValueLabel({
             "number_of_gears": "gear_count",
             "approach_angle": "offroad_approach_angle",
             "departure_angle": "offroad_departure_angle",
+            "payload": "maximum_payload",
+            "turning_circle_between_kerbs": "turning_circle",
         }
         for alias, canonical in aliases.items():
             self.assertEqual(
