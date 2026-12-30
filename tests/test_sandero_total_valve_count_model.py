@@ -177,15 +177,14 @@ class SanderoTotalValveCountModelTests(unittest.TestCase):
         )
 
     def test_availability_prices_and_source_mapping_are_unchanged(self) -> None:
-        self.assertEqual(
-            len([
-                row for row in self.availability
-                if row["configuration_code"] in EXPECTED_MAPPING
-                and row["source_code"] in set(EXPECTED_MAPPING.values())
-                and row["observation_date"] == "2026-06-26"
-            ]),
-            423,
-        )
+        sandero_availability = [
+            row
+            for row in self.availability
+            if row["configuration_code"] in EXPECTED_MAPPING
+            and row["source_code"] in set(EXPECTED_MAPPING.values())
+            and row["observation_date"] == "2026-06-26"
+        ]
+        self.assertEqual(len(sandero_availability), 423)
         self.assertEqual(
             len([
                 row for row in self.prices
