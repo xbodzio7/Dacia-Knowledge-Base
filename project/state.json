@@ -7,7 +7,7 @@
     "source_of_truth": "repository",
     "main_sha_tracking": "dynamic"
   },
-  "phase": "Buyer Comparator Duplicate Parameter Correction — published and browser verified",
+  "phase": "Buyer Comparator Terminology and Remaining Parameter Alias Correction — PR #1350 in validation",
   "reference_delivery": {
     "name": "Sandero Stepway Full Modal Evidence Boundary",
     "pull_request": 638,
@@ -581,7 +581,7 @@
     "reason": "The owner explicitly ended further data additions and requested completion of the remaining product, publication and release work only.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-29."
   },
-  "next_action": "PR #1348 is merged, all six required checks passed on its exact head, the Publish buyer comparator deployment succeeded, and the published ChatGPT comparator loaded in Opera. The correction package is complete. Await explicit owner approval before creating a stable release tag.",
+  "next_action": "PR #1350 is open with auto-merge enabled. Wait for all six required checks on its exact final head, then verify merge, Publish buyer comparator deployment and the live comparator in Opera. Keep the existing model-dependent trim selector; it becomes visible after a model is selected. Do not create a release tag without explicit owner approval.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -1039,5 +1039,40 @@
       "comparison_click_test": "not performed; connector has no click action",
       "full_catalog_regression": "passed"
     }
+  },
+  "comparator_terminology_followup": {
+    "date": "2026-12-30",
+    "branch": "fix-comparator-terminology-and-parameter-aliases-20261230",
+    "status": "in_progress",
+    "pull_request": 1350,
+    "scope": "Preserve official Dacia Tribrid naming and merge source-confirmed duplicate technical parameter identities in the existing comparator; no source observations, master records, sources, imports or reports added or deleted.",
+    "completed_in_branch": [
+      "Changed the comparator and buyer offer page label from the incorrect translation 'hybryda trójtrybowa' to the official Dacia designation 'tribrid'.",
+      "Added canonical aliases: payload -> maximum_payload; turning_circle_between_kerbs -> turning_circle; roof_load_capacity -> roof_load; traction_motor_power -> electric_motor_power.",
+      "Kept turning_circle_wheel_track separate because its source explicitly identifies a wheel-track measurement basis.",
+      "Kept overall width without mirrors separate from width with mirrors; VDA boot capacity separate from folded-seat maximum cargo volume; engine power separate from total hybrid-system power; loaded/unloaded ground clearance separate.",
+      "Confirmed the existing model-dependent version/trim selector is placed directly below Models and groups version records by grade name; it is hidden until a model is selected."
+    ],
+    "audit_findings": [
+      "turning_circle and turning_circle_between_kerbs overlap on 51 configurations and all reviewed overlapping values match; current cennik observations outrank older brochure observations.",
+      "payload has no scalar observations while maximum_payload has 91; sources use both 'Ładowność' and 'Maksymalna ładowność' for the same vehicle payload concept.",
+      "roof_load has three observations; roof_load_capacity has none and shares the same definition.",
+      "electric_motor_power and traction_motor_power overlap on six Jogger configurations; the current Polish price list gives 36 kW while older configurator PDFs give 35 kW, so source precedence selects the cennik value.",
+      "The active registry has no exact duplicate attribute names, but semantic duplicate identities exist across distinct codes and are addressed through read-only aliases."
+    ],
+    "restrictions": [
+      "Do not alter source observations or delete provenance.",
+      "Do not merge wheel-track diameter with generic/between-kerbs turning diameter.",
+      "Do not merge distinct measurement bases or contexts.",
+      "Preserve exact Polish cennik terminology, including the designation Tribrid."
+    ],
+    "follow_up_pull_request": {
+      "number": 1350,
+      "branch": "fix-comparator-terminology-and-parameter-aliases-20261230",
+      "status": "open",
+      "head_sha": "ab101e3c62870ef947c16ea32a8298198fd7bc2a",
+      "auto_merge": true
+    },
+    "next_action": "Wait for six required checks on exact head; after merge verify publication and Opera rendering."
   }
 }
