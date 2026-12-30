@@ -801,6 +801,8 @@ process.stdout.write(api.comparisonValueLabel({
             "departure_angle": "offroad_departure_angle",
             "payload": "maximum_payload",
             "turning_circle_between_kerbs": "turning_circle",
+            "roof_load_capacity": "roof_load",
+            "traction_motor_power": "electric_motor_power",
         }
         for alias, canonical in aliases.items():
             self.assertEqual(
