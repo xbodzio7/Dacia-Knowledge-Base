@@ -785,10 +785,10 @@ def collect_browser_catalog(
                 })
             ],
             "powertrains": [
-                {"code": value, "name": _powertrain_label_pl(value)}
-                for value in sorted({
-                    row.get("powertrain_label", "") for row in configurations
-                    if row.get("powertrain_label", "")
+                {"code": label, "name": label}
+                for label in sorted({
+                    _powertrain_label_pl(row.get("powertrain_label", ""))
+                    for row in configurations if row.get("powertrain_label", "")
                 })
             ],
             "fuel_types": [
