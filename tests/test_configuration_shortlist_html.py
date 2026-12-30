@@ -643,10 +643,13 @@ const codes = catalog.configurations.map(item => item.configuration_code);
 const rows = api.comparisonRows(catalog, codes, []).rows;
 const labels = rows.map(row => row.label);
 const duplicateLabels = [...new Set(labels.filter((label, index) => labels.indexOf(label) !== index))];
-const propertyRows = rows.filter(row => [
-  "Wariant tapicerki", "Materiał obręczy kół", "Wykończenie obręczy kół",
-  "Rodzaj koła zapasowego", "Wzór obręczy kół"
-].includes(row.label));
+const typeByCode = new Map(catalog.facets.comparison_values.map(facet => [facet.attribute_code, facet.data_type]));
+const propertyRows = rows.filter(row => {
+  const code = row.comparison_value_key
+    ? row.comparison_value_key.split("::")[0]
+    : row.equipment_code;
+  return typeByCode.has(code) && typeByCode.get(code) !== "boolean";
+});
 const invalidPropertyValues = propertyRows.flatMap(row => row.values)
   .filter(value => ["seryjne", "opcjonalne", "niedostępne", "status nieustalony"].includes(String(value).toLocaleLowerCase("pl")));
 process.stdout.write(JSON.stringify({duplicateLabels, invalidPropertyValues, rowCount: rows.length}));
