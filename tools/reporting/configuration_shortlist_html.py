@@ -266,8 +266,8 @@ def comparison_attribute_identity(
         "steel": "stalowe",
         "aluminiowe": "aluminiowe",
         "alloy": "aluminiowe",
-        "czarne aluminiowe": "aluminiowe",
-        "black alloy": "aluminiowe",
+        "czarne aluminiowe": "aluminiowe (czarne)",
+        "black alloy": "aluminiowe (czarne)",
     }
     if attribute_code in {"wheel_material", "wheel_finish", "wheel_design"}:
         material = wheel_material.get(folded)
