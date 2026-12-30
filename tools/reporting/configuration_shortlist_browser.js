@@ -450,7 +450,7 @@
         && (!versions.size || versions.has(item.version_code))
         && matchesFuelTypes(item, [...fuels])
       )
-      .map((item) => item.powertrain_code || item.powertrain_label));
+      .map((item) => item.powertrain_label || item.powertrain_code));
   }
 
   function populatePowertrains(catalog, selectedPowertrains) {
