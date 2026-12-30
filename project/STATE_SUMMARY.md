@@ -12,7 +12,7 @@
 
 ## Phase
 
-**Buyer Comparator Canonical Parameter and Filter Corrections**
+**Buyer Comparator Published — Final Release Approval Pending**
 
 ## Reference delivery
 
@@ -23,9 +23,9 @@
 
 ## Verified baseline
 
-- Tests: 2232
+- Tests: 2226
 - Master CSV files: 49
-- Master rows: 24920
+- Master rows: 24918
 - Configuration values: 9318
 - Configuration import specifications: 278
 - Configuration value ranges: 490
@@ -44,7 +44,7 @@ Complete remaining rendered-page evidence and source-to-master classification fo
 
 **Buyer Comparator Interface Corrections and Final Publication** — `active`
 
-Correct all owner-reported buyer-comparator inconsistencies in parameter identity, Polish naming, duplicate comparison rows, multi-value seat filtering, and visibility of existing technical observations. Reuse existing repository data only; do not add source observations or imports.
+Apply the previously requested fuel-first compatible engine selection and official Striker thumbnail to the existing comparator, then complete publication and browser verification. Use only existing data; no new master records, sources for data assimilation, or imports.
 
 ## Autonomy
 
