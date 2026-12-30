@@ -347,7 +347,9 @@ const versions = [
 const configurations = [
   {model_code: "model_a", version_code: "a_one", fuel_type_code: "petrol", powertrain_label: "TCe 100"},
   {model_code: "model_a", version_code: "a_two", fuel_type_code: "lpg_petrol", powertrain_label: "Eco-G 120"},
-  {model_code: "model_b", version_code: "b_one", fuel_type_code: "hybrid", powertrain_label: "Hybrid 155"}
+  {model_code: "model_b", version_code: "b_one", fuel_type_code: "hybrid", powertrain_label: "Hybrid 155"},
+  {model_code: "model_b", version_code: "b_two", fuel_type_code: "mhev", powertrain_label: "miękka hybryda-G 140 4×2", powertrain_code: "mild hybrid-G 140 auto 4x2"},
+  {model_code: "model_a", version_code: "a_three", fuel_type_code: "mhev", powertrain_label: "miękka hybryda-G 140 4×2", powertrain_code: "mild hybrid-G 140 4x2"}
 ];
 process.stdout.write(JSON.stringify({
   model: api.modelOptionLabel({code: "model_a", name: "Model A"}),
@@ -359,7 +361,7 @@ process.stdout.write(JSON.stringify({
   petrolEngines: api.powertrainsForSelection(configurations, ["model_a"], [], ["petrol"]),
   lpgEngines: api.powertrainsForSelection(configurations, ["model_a"], [], ["lpg_petrol"]),
   hybridEngines: api.powertrainsForSelection(configurations, [], [], ["hybrid"]),
-  allEngines: api.powertrainsForSelection(configurations, [], [], []),
+  allEngines: api.powertrainsForSelection(configurations, [], [], []),\n  duplicateLabels: api.powertrainsForSelection(configurations, [], [], ["mhev"]),
   strikerThumbnail: api.modelThumbnailMarkup({model_code: "striker", model_name: "Striker", model_media: {image_url: "https://www.dacia.pl/striker.png"}}),
   groups: api.versionGroupsForModels(versions, ["model_a", "model_b"]).map((item) => ({name: item.name, codes: item.version_codes}))
 }));
@@ -381,7 +383,7 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(result["petrolEngines"], ["TCe 100"])
         self.assertEqual(result["lpgEngines"], ["Eco-G 120"])
         self.assertEqual(result["hybridEngines"], ["Hybrid 155"])
-        self.assertEqual(result["allEngines"], ["Eco-G 120", "Hybrid 155", "TCe 100"])
+        self.assertEqual(result["allEngines"], ["Eco-G 120", "Hybrid 155", "TCe 100", "miękka hybryda-G 140 4×2"])\n        self.assertEqual(result["duplicateLabels"], ["miękka hybryda-G 140 4×2"])
         self.assertIn('src="https://www.dacia.pl/striker.png"', result["strikerThumbnail"])
         self.assertIn('class="model-photo-fallback"', result["strikerThumbnail"])
         self.assertIn("<svg", result["strikerThumbnail"])
