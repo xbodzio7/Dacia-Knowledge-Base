@@ -29,7 +29,7 @@ def csv_rows(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-class JoggerTotalHybridSystemMoc silnikaTests(unittest.TestCase):
+class JoggerTotalHybridSystemPowerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.spec = importer.load_spec(SPEC)
