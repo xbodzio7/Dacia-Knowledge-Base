@@ -142,3 +142,15 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - Existing wheel attributes remain distinct: wheel_material, wheel_finish, and wheel_design; their labels are respectively material, finish/type and design. No source/master observations, imports or reports were changed.
 - No new test method was added; regression assertions were folded into the existing test baseline to preserve the established count.
 - PR checks and deployment verification are pending. Do not mark the correction complete until all six required checks pass on the exact final PR head, the merge is confirmed, the comparator deployment succeeds, and the published comparison is inspected. Preserve exact cennik naming (including Electric 70 and Electric 100).
+
+
+## Owner-requested duplicate-parameter correction — PR #1348 — 2026-12-30
+- PR #1347 was closed unmerged as superseded; its documentation-only closure claim was not merged. The comparator correction is tracked in PR #1348.
+- PR #1348 (`fix-comparator-duplicate-parameter-values-20261230`) changes only the existing comparison projection, its selection logic and regression tests. No source observations, master records, source files, imports or reports are added or deleted.
+- The projection combines scalar values and equipment availability under one attribute row. A standard/optional/not-available state is no longer substituted as a variant/material/design value; boolean availability may display `tak`/`nie` when no scalar value exists.
+- Canonical values are selected by source class (Polish cennik, official brochure, configurator) and newest date within that class. Existing source observations and source provenance remain retained; conflicting values are not joined with a slash.
+- Existing wheel-material and spare-wheel repair-kit labels are projected to Polish terminology. Wheel material, finish and design remain distinct unless a source-visible value proves the same identity.
+- Regression coverage includes one-row scalar/availability projection, no duplicate upholstery row, boolean availability fallback, wheel value normalization and spare-wheel label normalization.
+- Exact PR head at this checkpoint: `f2dd9e20faf65f8f8e7745176280e4c2dcbf37f7`. All six required checks have completed successfully on this exact SHA: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. Recheck after any further commit; do not rely on this SHA if the branch moves.
+- Next: final code/data audit, protected-main merge after exact-head checks, successful Publish buyer comparator workflow, and Opera inspection of the deployed `/chatgpt.html`. The available Opera connector has no click action; do not claim click-testing.
+- No stable release tag is created without explicit owner approval.
