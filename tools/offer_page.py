@@ -34,6 +34,26 @@ def rows(path: str) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
+_DRIVE_PREFIXES_PL = (
+    ("mild hybrid-G", "miękka hybryda-G"),
+    ("mild hybrid", "miękka hybryda"),
+    ("hybrid-G", "hybryda-G"),
+    ("hybrid", "pełna hybryda"),
+    ("tribrid", "hybryda trójtrybowa"),
+    ("electric", "napęd elektryczny"),
+)
+
+
+def drive_label_pl(label: str) -> str:
+    """Translate the generic powertrain family while preserving its designation."""
+    raw = str(label).strip()
+    folded = raw.casefold()
+    for prefix, translated in _DRIVE_PREFIXES_PL:
+        if folded.startswith(prefix.casefold()):
+            return translated + raw[len(prefix):]
+    return raw
+
+
 def fuel_of(label: str) -> str:
     if label.startswith("electric"):
         return "prąd"
@@ -218,7 +238,7 @@ def main() -> None:
         price = prices[code]
         car = {"model": MODELS[version["model_code"]], "version": version["name"],
                "fuel": fuel_of(config["powertrain_label"]),
-               "drive": config["powertrain_label"],
+               "drive": drive_label_pl(config["powertrain_label"]),
                "gearbox": "manualna" if config["transmission_type"] == "manual"
                else "automatyczna",
                "price": int(float(price["amount"])), "date": price["price_date"],
