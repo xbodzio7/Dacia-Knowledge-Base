@@ -7,7 +7,7 @@
     "source_of_truth": "repository",
     "main_sha_tracking": "dynamic"
   },
-  "phase": "Buyer Comparator Final UI Localization — Verification Pending",
+  "phase": "Buyer Comparator UX Corrections — Published; Release Pending Owner Approval",
   "reference_delivery": {
     "name": "Sandero Stepway Full Modal Evidence Boundary",
     "pull_request": 638,
@@ -54,9 +54,9 @@
     "package_id": "buyer_comparator_interface_finalization_20261229_001",
     "kind": "buyer_facing_product_delivery",
     "name": "Buyer Comparator Interface Corrections and Final Publication",
-    "status": "active",
-    "goal": "Apply the previously requested fuel-first compatible engine selection and official Striker thumbnail to the existing comparator, then complete publication and browser verification. Use only existing data; no new master records, sources for data assimilation, or imports.",
-    "next_action": "Await owner approval before creating a stable release tag. Do not add data or expand scope."
+    "status": "complete",
+    "goal": "Complete the existing comparator UX corrections, publish the result, and verify the public page using only existing repository data. No new data, sources, imports or reports.",
+    "next_action": "The comparator corrections are merged and published. Stable release/tag creation remains pending explicit owner approval; do not expand scope."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -581,7 +581,7 @@
     "reason": "The owner explicitly ended further data additions and requested completion of the remaining product, publication and release work only.",
     "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-29."
   },
-  "next_action": "Complete PR for the browser-discovered English transmission and powertrain labels; require all six checks on exact head, merge through protected main, confirm the new buyer-comparator deployment, then re-inspect both public pages in Opera. Do not create a release tag without explicit owner approval.",
+  "next_action": "Await explicit owner approval before creating the stable release tag. Do not add data, sources, imports, reports or infrastructure work.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -750,7 +750,7 @@
       "Preserve main branch protection and all six required checks.",
       "Do not use TinyFish."
     ],
-    "immediate_next_action": "Obtain explicit owner approval before creating a stable release tag. The comparator is published and both interfaces load; click-level comparison interaction remains unverified because the available browser connector has no click capability.",
+    "immediate_next_action": "The comparator UX correction PR #1346 is merged, all six required checks passed on its exact head, and the buyer comparator deployment succeeded. Opera inspection confirms the redundant seat-condition selector is absent, the seat multi-select remains, and the Wheels and Multimedia category headings each occur once. Click-level interaction remains unverified because Opera has no click action. Obtain explicit owner approval before creating a stable release tag.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md",
     "priority_order": [
       "Finish existing buyer-facing comparator.",
@@ -904,16 +904,16 @@
     "latest_browser_inspection": {
       "date": "2026-12-30",
       "page": "https://xbodzio7.github.io/Dacia-Knowledge-Base/chatgpt.html",
-      "result": "loaded in Opera; accessibility tree available",
-      "observed": "Polish multi-select seat control with exact/minimum modes and LPG / benzyna fuel option present; transmission selector exposed English automatic/manual and powertrain selector/cards exposed English labels such as mild hybrid-G 140 auto 4x2.",
+      "result": "loaded in Opera after PR #1346 deployment; accessibility tree available",
+      "observed": "Seat selector is a multi-select checkbox group; no separate seat-condition selector is present. Wheels and Multimedia each have one category heading in the comparison output. Existing wheel attributes remain wheel_material, wheel_finish and wheel_design.",
       "interaction": "not click-tested; Opera connector exposes no click action.",
-      "status": "presentation correction required before final acceptance"
+      "status": "published UI structure verified; click-level interaction not verified"
     }
   },
   "comparator_correction_followup": {
     "date": "2026-12-30",
     "branch": "fix-comparator-parameter-identity-polish-seats-20261229",
-    "status": "in_progress",
+    "status": "merged_and_published",
     "scope": "Canonical Polish parameter names in master and comparison labels; unique parameter labels; verified legacy aliases; fuel/gear/cargo-qualified comparison rows; multi-select exact seat counts plus minimum-seat mode; visibility of existing injection observations.",
     "completed_in_branch": [
       "Added Polish labels for all 139 attribute codes used by current scalar comparison observations.",
@@ -974,10 +974,16 @@
     },
     "next_action": "Merge the focused Polish-label correction after all six required checks pass, verify the comparator deployment, and inspect both public pages again in Opera. The connector has no click action, so do not claim interactive click-testing.",
     "follow_up_pull_request": {
-      "number": 1343,
-      "branch": "fix-comparator-polish-powertrain-facets-20261230",
-      "status": "open; required checks pending",
-      "scope": "Presentation-only Polish labels for transmission and powertrain facets/cards; no data or source changes."
+      "number": 1346,
+      "branch": "fix-comparator-seats-and-duplicate-sections-20261230",
+      "status": "merged",
+      "head_sha": "a5e23e1eb6f5cc92d0a0fdb8f30bfebb9531b464",
+      "merge_commit_sha": "72df801cd7b165d914908df4d73567ed83070889",
+      "required_checks": "6/6 passed on exact PR head",
+      "pages_workflow_run": 52817617609,
+      "pages_deployment": "success",
+      "browser_verification": "Published /chatgpt.html inspected in Opera after deployment. Seat filter is one checkbox group for 4/5/7 places; no separate seat-condition selector. Wheels and Multimedia headings each occur once. Click interaction unavailable in connector.",
+      "wheel_attributes": "Existing separate codes wheel_material, wheel_finish and wheel_design retained. No master labels or data changed; exact equivalence of cennik term 'typ' to wheel_finish has not been asserted."
     }
   }
 }
