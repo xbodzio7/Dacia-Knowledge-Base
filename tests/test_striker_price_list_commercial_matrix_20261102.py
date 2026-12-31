@@ -19,8 +19,11 @@ class StrikerCommercialMatrixTests(unittest.TestCase):
   self.assertEqual(len(prices),11);self.assertEqual({r["configuration_code"] for r in prices},set(importer.EXPECTED_CONFIGS))
  def test_exact_item_and_status_distribution(self):
   m=[r for r in rows("commercial_item_configurations.csv") if r["source_code"]==SOURCE]
-  self.assertEqual(len(m),121);self.assertEqual(Counter(r["availability_status"] for r in m),Counter({"optional":60,"standard":3,"not_available":51,"package":7}))
-  self.assertEqual(Counter(r["commercial_item_code"] for r in m),Counter({c:11 for c in {r["commercial_item_code"] for r in m}}))
+  self.assertEqual(len(m),121);self.assertEqual(Counter(r["availability_status"] for r in m),Counter({"optional":60,"standard":3,"not_available":51,"unknown":7}))
+  counts=Counter(r["commercial_item_code"] for r in m)
+  self.assertEqual(counts["striker_heated_washer_nozzles_and_windscreen_option"],4)
+  self.assertEqual(counts["striker_heated_washer_nozzles_option"],7)
+  self.assertEqual({v for k,v in counts.items() if k not in {"striker_heated_washer_nozzles_and_windscreen_option","striker_heated_washer_nozzles_option"}},{11})
   all_mappings=rows("commercial_item_configurations.csv")
   self.assertEqual(len({r["id"] for r in all_mappings}),len(all_mappings))
   self.assertEqual(len({r["code"] for r in all_mappings}),len(all_mappings))
@@ -54,5 +57,5 @@ class StrikerCommercialMatrixTests(unittest.TestCase):
   keys=[(r["commercial_item_code"],r["configuration_code"],r["source_code"],r["price_date"]) for r in source_rows]
   self.assertEqual(len(keys),len(set(keys)))
   source_items=[r for r in rows("commercial_items.csv") if r["source_code"]==SOURCE]
-  self.assertEqual(len(source_items),11)
+  self.assertEqual(len(source_items),12)
 if __name__=="__main__":unittest.main()
