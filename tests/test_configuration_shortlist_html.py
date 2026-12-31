@@ -342,7 +342,8 @@ const api = require(process.argv[1]);
 const versions = [
   {code: "a_one", name: "One", model_code: "model_a"},
   {code: "a_two", name: "Two", model_code: "model_a"},
-  {code: "b_one", name: "One", model_code: "model_b"}
+  {code: "b_one", name: "One", model_code: "model_b"},
+  {code: "b_two", name: "Three", model_code: "model_b"}
 ];
 const configurations = [
   {model_code: "model_a", version_code: "a_one", fuel_type_code: "petrol", powertrain_label: "TCe 100"},
@@ -364,7 +365,7 @@ process.stdout.write(JSON.stringify({
   allEngines: api.powertrainsForSelection(configurations, [], [], []),
   duplicateLabels: api.powertrainsForSelection(configurations, [], [], ["mhev"]),
   strikerThumbnail: api.modelThumbnailMarkup({model_code: "striker", model_name: "Striker", model_media: {image_url: "https://www.dacia.pl/striker.png"}}),
-  groups: api.versionGroupsForModels(versions, ["model_a", "model_b"]).map((item) => ({name: item.name, codes: item.version_codes}))
+  groups: api.versionGroupsForModels(versions, ["model_a"]).map((item) => ({name: item.name, codes: item.version_codes, compatible: item.compatible}))
 }));
 """
         completed = subprocess.run(
@@ -377,10 +378,10 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(result["model"], "Model A")
         self.assertNotIn("(", result["model"])
         self.assertEqual(result["version"], "One")
-        self.assertEqual(result["none"], [])
-        self.assertEqual(result["modelA"], ["a_one", "a_two"])
-        self.assertEqual(result["both"], ["a_one", "a_two", "b_one"])
-        self.assertEqual(result["fuelFiltered"], ["a_two"])
+        self.assertEqual(result["none"], ["a_one", "a_two", "b_one", "b_two"])
+        self.assertEqual(result["modelA"], ["a_one", "a_two", "b_one", "b_two"])
+        self.assertEqual(result["both"], ["a_one", "a_two", "b_one", "b_two"])
+        self.assertEqual(result["fuelFiltered"], ["a_one", "a_two", "b_one", "b_two"])
         self.assertEqual(result["petrolEngines"], ["TCe 100"])
         self.assertEqual(result["lpgEngines"], ["Eco-G 120"])
         self.assertEqual(result["hybridEngines"], ["Hybrid 155"])
@@ -392,8 +393,9 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(
   result["groups"],
   [
-      {"name": "One", "codes": ["a_one", "b_one"]},
-      {"name": "Two", "codes": ["a_two"]},
+      {"name": "One", "codes": ["a_one", "b_one"], "compatible": True},
+      {"name": "Three", "codes": ["b_two"], "compatible": False},
+      {"name": "Two", "codes": ["a_two"], "compatible": True},
   ],
         )
 
