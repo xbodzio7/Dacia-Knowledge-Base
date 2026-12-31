@@ -60,7 +60,7 @@ def verify_source():
  if len(prices)!=11 or {r["configuration_code"] for r in prices}!=set(EXPECTED_CONFIGS):raise ContractError("catalogue price scope mismatch")
 def load_specs():
  items=read_spec(ITEM_SPEC,ITEM_SPEC_FIELDS);maps=read_spec(MAP_SPEC,MAP_SPEC_FIELDS)
- if len(items)!=12 or len({r["code"] for r in items})!=12:raise ContractError("expected 11 commercial items")
+ if len(items)!=12 or len({r["code"] for r in items})!=12:raise ContractError("expected 12 commercial items")
  if len(maps)!=121 or len({r["code"] for r in maps})!=121:raise ContractError("expected 121 mappings")
  if {r["code"] for r in items}!={r["commercial_item_code"] for r in maps}:raise ContractError("item/mapping specs differ")
  if {r["configuration_code"] for r in maps}!=set(EXPECTED_CONFIGS):raise ContractError("configuration scope mismatch")
