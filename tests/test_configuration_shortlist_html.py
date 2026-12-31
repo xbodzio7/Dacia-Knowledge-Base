@@ -394,8 +394,8 @@ process.stdout.write(JSON.stringify({
   result["groups"],
   [
       {"name": "One", "codes": ["a_one", "b_one"], "compatible": True},
-      {"name": "Two", "codes": ["a_two"], "compatible": True},
       {"name": "Three", "codes": ["b_two"], "compatible": False},
+      {"name": "Two", "codes": ["a_two"], "compatible": True},
   ],
         )
 
