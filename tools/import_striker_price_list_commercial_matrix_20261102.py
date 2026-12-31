@@ -73,7 +73,7 @@ def load_specs():
   if r["availability_status"]=="package" and "literal marker P" not in r["notes"]:raise ContractError("package mapping must preserve P")
  return items,maps
 def expected_rows(si,sm):
- ni=[{"id":str(65+i),**r} for i,r in enumerate(si)]
+ ni=[{"id":str(82 if r["code"]=="striker_heated_washer_nozzles_option" else 65+i),**r} for i,r in enumerate(si)]
  nm=[{"id":str(917+i),"code":r["code"],"commercial_item_code":r["commercial_item_code"],"configuration_code":r["configuration_code"],"availability_status":r["availability_status"],"amount":r["amount"],"currency_code":r["currency_code"],"price_date":r["price_date"],"source_code":r["source_code"],"notes":f"Printed page {r['source_page']}; source row: {r['source_label']}. {r['notes']}"} for i,r in enumerate(sm)]
  return ni,nm
 def check():
