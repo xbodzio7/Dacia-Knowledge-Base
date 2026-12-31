@@ -672,6 +672,7 @@
     versionsForModels,
     powertrainsForSelection,
     versionGroupsForModels,
+    versionGroupMarkup,
     selectedVersionCodes,
     equipmentAvailable,
     availableEquipmentCodes,
