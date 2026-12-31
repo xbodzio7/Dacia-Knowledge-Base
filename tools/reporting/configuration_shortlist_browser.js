@@ -427,18 +427,9 @@
     return String(item.name || item.code || "");
   }
 
-  function versionsForModels(versions, modelCodes, configurations, fuelTypes) {
-    const wanted = new Set(modelCodes || []);
-    if (!wanted.size) return [];
-    const selectedFuels = new Set(fuelTypes || []);
-    const compatibleVersions = selectedFuels.size
-      ? new Set((configurations || [])
-        .filter((item) => wanted.has(item.model_code) && matchesFuelTypes(item, [...selectedFuels]))
-        .map((item) => item.version_code))
-      : null;
-    return (versions || []).filter((item) =>
-      wanted.has(item.model_code) && (!compatibleVersions || compatibleVersions.has(item.code))
-    );
+  function versionsForModels(versions) {
+    // Always expose every active grade; model selection affects highlighting only.
+    return versions || [];
   }
 
   function powertrainsForSelection(configurations, modelCodes, versionCodes, fuelTypes) {
@@ -477,27 +468,32 @@
   }
 
   function versionGroupsForModels(versions, modelCodes) {
+    const selectedModels = new Set(modelCodes || []);
     const grouped = new Map();
-    for (const item of versionsForModels(versions, modelCodes)) {
+    for (const item of versionsForModels(versions)) {
       const key = versionGroupKey(item);
       if (!key) continue;
       if (!grouped.has(key)) {
         grouped.set(key, {
-code: `grade:${key}`,
-name: versionOptionLabel(item),
-version_codes: [],
-model_codes: []
+          code: `grade:${key}`,
+          name: versionOptionLabel(item),
+          version_codes: [],
+          model_codes: []
         });
       }
       const group = grouped.get(key);
       group.version_codes.push(String(item.code));
       group.model_codes.push(String(item.model_code));
     }
-    return [...grouped.values()].map((group) => ({
-      ...group,
-      version_codes: unique(group.version_codes),
-      model_codes: unique(group.model_codes)
-    })).sort((left, right) =>
+    return [...grouped.values()].map((group) => {
+      const model_codes = unique(group.model_codes);
+      return {
+        ...group,
+        version_codes: unique(group.version_codes),
+        model_codes,
+        compatible: !selectedModels.size || model_codes.some((code) => selectedModels.has(code))
+      };
+    }).sort((left, right) =>
       left.name.localeCompare(right.name, "pl") || left.code.localeCompare(right.code)
     );
   }
@@ -529,20 +525,21 @@ model_codes: []
   }
 
   function versionGroupMarkup(items) {
-    return items.map((item) =>
-      `<option value="${escapeHtml(item.code)}" data-version-codes="${escapeHtml(JSON.stringify(item.version_codes))}">${escapeHtml(item.name)}</option>`
-    ).join("");
+    return items.map((item) => {
+      const highlight = item.compatible
+        ? ' class="version-compatible" style="font-weight:700;background-color:#e4f3e8"'
+        : "";
+      return `<option value="${escapeHtml(item.code)}" data-version-codes="${escapeHtml(JSON.stringify(item.version_codes))}"${highlight}>${escapeHtml(item.name)}</option>`;
+    }).join("");
   }
 
-  function populateVersions(catalog, modelCodes, selectedVersions, fuelTypes) {
+  function populateVersions(catalog, modelCodes, selectedVersions) {
     const select = document.querySelector("#versions");
     const field = document.querySelector("#versions-field");
-    const versions = versionsForModels(catalog.facets.versions, modelCodes, catalog.configurations,
-      fuelTypes || selectedValues(document.querySelector("#fuel-types")));
-    const items = versionGroupsForModels(versions, modelCodes);
+    const items = versionGroupsForModels(catalog.facets.versions, modelCodes);
     select.innerHTML = versionGroupMarkup(items);
     select.disabled = items.length === 0;
-    if (field) field.hidden = items.length === 0;
+    if (field) field.hidden = false;
     setSelectedVersionCodes(select, selectedVersions || []);
   }
 
