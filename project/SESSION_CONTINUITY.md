@@ -181,3 +181,13 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - No conflict requiring manual owner resolution surfaced in this correction pass. Missing scalar values remain explicitly missing rather than inferred.
 - PR #1338 and PR #1347 were closed without merge; #1338 expanded into separate comparison HTML/workbook reporting outside the accepted buyer-comparator-only scope, while #1347 contained an obsolete documentation-only closure claim.
 - The correction package is complete. The only remaining planned closure step is a stable release candidate and exact-commit validation, which must not begin until the owner explicitly approves creation of a stable release tag. No tag has been created.
+
+
+## Owner-approved Striker heated windscreen / washer-nozzle split — 2026-12-31
+- The owner explicitly approved separating the combined Striker MY26 page-5 line. PR #1354 (`fix-striker-heated-windscreen-nozzle-split-20261231`) is the scoped implementation; validation is pending.
+- The original cennik label and the 1,000 PLN Journey optional price remain attached to the combined source line; no price is allocated between components.
+- For Expression/Extreme, the heated front windscreen is represented as part of the existing Pakiet Zimowy Plus item using existing attribute `heated_windscreen`, because the printed package composition lists it.
+- Heated washer nozzles are represented separately as `unknown` for all seven Expression/Extreme configurations. The package composition does not list the nozzles; do not infer their availability from marker P.
+- Essential remains `not_available` per the printed dash. No new source, technical attribute, configuration observation, analytical report or release asset is added.
+- PR #1354 initially failed the mandatory change-impact-matrix gate; the required single package-specific matrix is now included. Preserve all six required checks and merge only after they pass on the exact final head.
+- After merge, verify the published comparator in Opera; do not claim click-testing. Stable release tagging remains blocked on explicit owner approval.
