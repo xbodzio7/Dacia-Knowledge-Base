@@ -136,4 +136,24 @@ const dispatched = [];
 ui.dispatchSelection({ dispatchEvent: (event) => dispatched.push(event.type) });
 assert.deepEqual(dispatched, ["change"]);
 
+
+const versionGroups = browser.versionGroupsForModels([
+  { code: "sandero_expression", model_code: "sandero", name: "Expression" },
+  { code: "jogger_expression", model_code: "jogger", name: "Expression" },
+  { code: "bigster_journey", model_code: "bigster", name: "Journey" },
+  { code: "striker_extreme", model_code: "striker", name: "Extreme" }
+], ["sandero", "jogger"]);
+assert.deepEqual(versionGroups.map((item) => item.name), ["Expression", "Extreme", "Journey"]);
+const expressionGroup = versionGroups.find((item) => item.name === "Expression");
+assert.deepEqual(expressionGroup.version_codes, ["sandero_expression", "jogger_expression"]);
+assert.deepEqual(expressionGroup.compatible_model_codes, ["sandero", "jogger"]);
+const journeyGroup = versionGroups.find((item) => item.name === "Journey");
+assert.deepEqual(journeyGroup.compatible_model_codes, []);
+assert.match(browser.versionGroupMarkup(versionGroups), /is-model-compatible/);
+assert.match(browser.versionGroupMarkup(versionGroups), /Brak tej wersji w zaznaczonych modelach; nadal można ją wybrać\./);
+assert.equal(browser.versionsForModels([
+  { code: "sandero_expression", model_code: "sandero", name: "Expression" },
+  { code: "jogger_expression", model_code: "jogger", name: "Expression" }
+], ["sandero"]).length, 2);
+
 console.log("Configuration shortlist HTML v1.2 pricing contract passed.");
