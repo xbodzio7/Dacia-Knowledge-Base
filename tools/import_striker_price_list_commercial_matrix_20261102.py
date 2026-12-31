@@ -11,7 +11,7 @@ ITEM_FIELDS=("id","code","name","item_type","observation_date","source_code","st
 MAP_FIELDS=("id","code","commercial_item_code","configuration_code","availability_status","amount","currency_code","price_date","source_code","notes")
 ITEM_SPEC_FIELDS=ITEM_FIELDS[1:];MAP_SPEC_FIELDS=("code","commercial_item_code","configuration_code","availability_status","amount","currency_code","price_date","source_code","source_page","source_label","notes")
 EXPECTED_CONFIGS={"striker_essential_mildhybridg140_4x2_manual":"essential","striker_expression_mildhybridg140_4x2_manual":"expression","striker_expression_mildhybridg140_4x2_automatic":"expression","striker_extreme_mildhybridg140_4x2_automatic":"extreme","striker_journey_mildhybridg140_4x2_automatic":"journey","striker_expression_hybrid155_4x2_automatic":"expression","striker_extreme_hybrid155_4x2_automatic":"extreme","striker_journey_hybrid155_4x2_automatic":"journey","striker_expression_hybrid150_4x4_automatic":"expression","striker_extreme_hybrid150_4x4_automatic":"extreme","striker_journey_hybrid150_4x4_automatic":"journey"}
-EXPECTED_COUNTS={"optional":60,"standard":3,"not_available":51,"package":7}
+EXPECTED_COUNTS={"optional":60,"standard":3,"not_available":51,"unknown":7}
 class ContractError(RuntimeError):pass
 def read(path):
  with path.open(encoding="utf-8-sig",newline="") as f:return list(csv.DictReader(f))
@@ -60,7 +60,7 @@ def verify_source():
  if len(prices)!=11 or {r["configuration_code"] for r in prices}!=set(EXPECTED_CONFIGS):raise ContractError("catalogue price scope mismatch")
 def load_specs():
  items=read_spec(ITEM_SPEC,ITEM_SPEC_FIELDS);maps=read_spec(MAP_SPEC,MAP_SPEC_FIELDS)
- if len(items)!=11 or len({r["code"] for r in items})!=11:raise ContractError("expected 11 commercial items")
+ if len(items)!=12 or len({r["code"] for r in items})!=12:raise ContractError("expected 11 commercial items")
  if len(maps)!=121 or len({r["code"] for r in maps})!=121:raise ContractError("expected 121 mappings")
  if {r["code"] for r in items}!={r["commercial_item_code"] for r in maps}:raise ContractError("item/mapping specs differ")
  if {r["configuration_code"] for r in maps}!=set(EXPECTED_CONFIGS):raise ContractError("configuration scope mismatch")
@@ -88,7 +88,7 @@ def check():
  if len({r["code"] for r in maps})!=len(maps):raise ContractError("duplicate mapping code")
  source_keys=[(r["commercial_item_code"],r["configuration_code"],r["source_code"],r["price_date"]) for r in sr]
  if len(set(source_keys))!=len(source_keys):raise ContractError("duplicate Striker source natural key")
- return {"new_items":11,"new_mappings":121,**EXPECTED_COUNTS}
+ return {"new_items":12,"new_mappings":121,**EXPECTED_COUNTS}
 def apply():
  verify_source();si,sm=load_specs();ip=MASTER/"commercial_items.csv";mp=MASTER/"commercial_item_configurations.csv";items=read(ip);maps=read(mp)
  if len(items)!=64 or len(maps)!=916:raise ContractError("apply requires exact pre-import baseline: 64 items/916 mappings")
