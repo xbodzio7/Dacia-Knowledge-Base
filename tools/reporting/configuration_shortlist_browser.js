@@ -491,7 +491,7 @@
         ...group,
         version_codes: unique(group.version_codes),
         model_codes,
-        compatible: !selectedModels.size || model_codes.some((code) => selectedModels.has(code))
+        compatible: selectedModels.size > 0 && model_codes.some((code) => selectedModels.has(code))
       };
     }).sort((left, right) =>
       left.name.localeCompare(right.name, "pl") || left.code.localeCompare(right.code)
