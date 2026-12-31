@@ -36,7 +36,7 @@ class StrikerCommercialMatrixTests(unittest.TestCase):
   std=[r for r in m if r["commercial_item_code"]=="striker_panoramic_glass_roof_option" and r["availability_status"]=="standard"]
   self.assertEqual(len(std),3);self.assertTrue(all("_extreme_" in r["configuration_code"] for r in std))
  def test_windscreen_and_washer_nozzle_semantics_are_split(self):
-  m=[r for r in rows("commercial_item_configurations.csv") if r["source_code"]==SOURCE and r["commercial_item_code"]=="striker_heated_washer_nozzles_and_windscreen_option"]
+  m=[r for r in rows("commercial_item_configurations.csv") if r["source_code"]==SOURCE and r["commercial_item_code"].startswith("striker_heated_washer_nozzles")]
   combined=[r for r in m if r["commercial_item_code"]=="striker_heated_washer_nozzles_and_windscreen_option"]
   self.assertEqual(Counter(r["availability_status"] for r in combined),Counter({"optional":3,"not_available":1}))
   self.assertEqual({r["amount"] for r in combined if r["availability_status"]=="optional"},{"1000"})
