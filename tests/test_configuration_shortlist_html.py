@@ -342,7 +342,8 @@ const api = require(process.argv[1]);
 const versions = [
   {code: "a_one", name: "One", model_code: "model_a"},
   {code: "a_two", name: "Two", model_code: "model_a"},
-  {code: "b_one", name: "One", model_code: "model_b"}
+  {code: "b_one", name: "One", model_code: "model_b"},
+  {code: "b_two", name: "Three", model_code: "model_b"}
 ];
 const configurations = [
   {model_code: "model_a", version_code: "a_one", fuel_type_code: "petrol", powertrain_label: "TCe 100"},
@@ -377,10 +378,10 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(result["model"], "Model A")
         self.assertNotIn("(", result["model"])
         self.assertEqual(result["version"], "One")
-        self.assertEqual(result["none"], ["a_one", "a_two", "b_one"])
-        self.assertEqual(result["modelA"], ["a_one", "a_two", "b_one"])
-        self.assertEqual(result["both"], ["a_one", "a_two", "b_one"])
-        self.assertEqual(result["fuelFiltered"], ["a_one", "a_two", "b_one"])
+        self.assertEqual(result["none"], ["a_one", "a_two", "b_one", "b_two"])
+        self.assertEqual(result["modelA"], ["a_one", "a_two", "b_one", "b_two"])
+        self.assertEqual(result["both"], ["a_one", "a_two", "b_one", "b_two"])
+        self.assertEqual(result["fuelFiltered"], ["a_one", "a_two", "b_one", "b_two"])
         self.assertEqual(result["petrolEngines"], ["TCe 100"])
         self.assertEqual(result["lpgEngines"], ["Eco-G 120"])
         self.assertEqual(result["hybridEngines"], ["Hybrid 155"])
@@ -394,6 +395,7 @@ process.stdout.write(JSON.stringify({
   [
       {"name": "One", "codes": ["a_one", "b_one"], "compatible": True},
       {"name": "Two", "codes": ["a_two"], "compatible": True},
+      {"name": "Three", "codes": ["b_two"], "compatible": False},
   ],
         )
 
