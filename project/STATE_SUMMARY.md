@@ -25,8 +25,8 @@
 
 - Tests: 2234
 - Master CSV files: 49
-- Master rows: 24952
-- Configuration values: 9331
+- Master rows: 24944
+- Configuration values: 9327
 - Configuration import specifications: 278
 - Configuration value ranges: 490
 - Configuration range import specifications: 28
@@ -42,7 +42,7 @@ Close only the remaining source-confirmed parameter and equipment gaps for the e
 
 ## Next package
 
-**Full Portfolio Missing-Value Audit and Source-Appropriate Gap Closure** — `planned`
+**Full Portfolio Missing-Value Audit and Source-Appropriate Gap Closure** — `active`
 
 Recompute missing comparison values and equipment states for all 96 active comparator configurations using the current canonical master data and retained evidence. Close supported gaps with the best source for each fact type and temporal target; reuse already-read cenniki, brochures, PDFs and configurator evidence without repeating completed extraction. Preserve exact configuration applicability, observation date and provenance. Keep 1.22.0 paused until the audit is complete.
 
