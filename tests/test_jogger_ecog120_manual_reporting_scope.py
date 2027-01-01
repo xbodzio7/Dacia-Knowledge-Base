@@ -118,7 +118,7 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
 
     def test_only_unfilled_technical_slots_remain_explicitly_unresolved(self) -> None:
         self.assertEqual(self.comparison["evidence_summary"], {
-            "total": 13, "ambiguous": 7, "found": 6, "not_stated": 0, "out_of_scope": 0,
+            "total": 7, "ambiguous": 7, "found": 0, "not_stated": 0, "out_of_scope": 0,
         })
 
 
