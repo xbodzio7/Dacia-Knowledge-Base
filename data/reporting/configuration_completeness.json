@@ -548,6 +548,15 @@
   ],
   "not_applicable": {
     "technical": [],
-    "equipment": []
+    "equipment": [
+      {
+        "configuration_code": "sandero_stepway_iii_expression_ecog120_automatic",
+        "attribute_code": "gear_shift_indicator"
+      },
+      {
+        "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
+        "attribute_code": "gear_shift_indicator"
+      }
+    ]
   }
 }
