@@ -10,6 +10,7 @@ VALUE_PATH = MASTER / "configuration_attribute_values.csv"
 AVAILABILITY_PATH = MASTER / "configuration_attribute_availability.csv"
 
 EXPECTED_VALUES = {
+    ("sandero_stepway_iii_extreme_ecog120_manual", "steering_wheel_material"): ("eco_leather", "src_pl_cfgpdf_sandero_stepway_iii_extreme_ecog120_manual_20260809", "Exact saved configurator PDF, page 3: kierownica pokryta skórą ekologiczną"),
     ("sandero_stepway_iii_extreme_ecog120_manual", "centre_console_variant"): ("storage with armrest", "src_pl_cfgpdf_sandero_stepway_iii_extreme_ecog120_manual_20260809", "Exact saved configurator PDF page 3: środkowa konsola ze schowkiem i podłokietnikiem"),
     ("sandero_stepway_iii_extreme_ecog120_manual", "particulate_filter"): ("true", "src_pl_cfgpdf_sandero_stepway_iii_extreme_ecog120_manual_20260809", "Exact saved configurator PDF page 4: filtr cząstek stałych"),
     ("jogger_extreme_5seat_ecog120_manual", "centre_console_variant"): ("storage with armrest", "src_pl_cfgpdf_jogger_extreme_5seat_ecog120_manual_20260809", "Exact saved configurator PDF page 3: środkowa konsola ze schowkiem i podłokietnikiem"),
