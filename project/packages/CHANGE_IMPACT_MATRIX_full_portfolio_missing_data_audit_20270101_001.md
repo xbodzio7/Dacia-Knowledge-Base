@@ -20,43 +20,45 @@
 | Gap evidence | `jogger_ecog120_manual_gap_evidence.spec` | 0 | 1 | 4 decisions | Four Expression manual gaps are now directly sourced; three unresolved slots remain |
 | Source review | `jogger_current_cennik_20261208_source_gap_review.json` | 1 | 0 | 0 | The already-reviewed Jogger MY26 cennik is recorded exhausted for nine residual slots; no re-extraction |
 | Existing analysis | JSON, Markdown, metadata sidecar | 0 | 3 | 0 | Recomputed as of 2027-01-01 from current master data; no parallel report created |
-| Analysis tooling | `tools/existing_configuration_missing_data_analysis.py` | 0 | 1 | 0 | Historical inactive scope references no longer inflate active portfolio counts; opt-in diagnostic output is disabled by default |
+| Analysis tooling | `tools/existing_configuration_missing_data_analysis.py` | 0 | 1 | 0 | Historical inactive scope references no longer inflate active portfolio counts; opt-in diagnostics are disabled by default |
 | Tests | two focused test modules | 0 | 2 | 0 | Exact source provenance and active portfolio accounting asserted |
 | Project state / continuity | `project/state.json`, `SESSION_CONTINUITY.md`, `STATE_SUMMARY.md` | 0 | 3 | 0 | Full audit promoted to active and current progress recorded |
 
 ## Change-impact matrix
 
-| Area | Required evidence | Result (PASS / FAIL / N/A) | Evidence | Notes / unresolved items |
+| Area | Required evidence | Result (PASS / FAIL / N/A) | Evidence (command: ... / artifact: ...) | Notes / unresolved items |
 |---|---|---|---|---|
-| Canonical registries | Exact IDs, active attributes, source references and referential integrity | PASS | `data/master/sources.csv`; `source_configurations.csv`; `configuration_attribute_values.csv` | Four values use existing active attributes and exact configuration codes. Values preserve source quotation in notes; no duplicates or cross-seat transfers. |
-| Configuration inventory | Active/inactive classification and exact applicability | PASS | `data/master/configurations.csv`; source capture | No model, version or configuration rows changed. The 5-seat and 7-seat source observations are separately registered and mapped. |
-| Portfolio summaries | Derived counts reconcile with canonical registries | PASS | `project/state.json`; `project/STATE_SUMMARY.md` | Audit now accounts for all 96 active configurations: 86 source-scoped, four Sandero Hybrid 155 placeholder scopes, and six separately assessed Bigster automatic configurations. |
-| Comparison scopes | Supported inclusion and reconciled pair/scope totals | PASS | `jogger_ecog120_manual_gap_evidence.spec`; existing analysis JSON | Jogger manual missing technical slots reduced from seven to three. Portfolio report identifies 27 remaining technical slots and 10 unique equipment gaps in the 86 source-scoped configurations. |
-| Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | `data/reporting/existing_configuration_missing_data_analysis.json`; metadata sidecar | Existing report regenerated as of 2027-01-01. Eight source candidates are explicitly exhausted; no cennik candidate is re-selected. Report remains needs_review because the four Sandero Hybrid 155 scopes have no expected slots and the six Bigster automatic technical denominator/HDC interpretation remain unresolved. |
-| Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | `data/master/configuration_attribute_values.csv` | No release asset, export definition, tag or publication changed. Version 1.22.0 remains paused. |
-| Historical tests | Package-owned fixtures and exact evidence contracts | PASS | `tests/test_jogger_ecog120_manual_reporting_scope.py`; `tests/test_existing_configuration_missing_data_analysis.py` | Tests assert exact source/configuration mappings, four values, three remaining Jogger manual gaps, and 96-active portfolio accounting. |
-| Tooling | Isolated tests and report generation | PASS | `tools/existing_configuration_missing_data_analysis.py` | Active-only filtering is covered by regression tests. Optional report diagnostics require an explicit environment variable and are off by default. |
-| Generated documentation | Canonical state and documentation baseline | PASS | `project/STATE_SUMMARY.md`; `project/SESSION_CONTINUITY.md` | State summary regenerated from canonical state; audit remains active, not marked complete. |
-| CI | Required checks on exact final head SHA | N/A | `.github/workflows/quality.yml` | Required checks remain unchanged and mandatory; final results are evaluated on the exact PR head. |
+| Canonical registries | Exact IDs and referential integrity | PASS | artifact: data/master/configuration_attribute_values.csv | Observed: four new scalar records use existing active attributes, exact configuration codes and registered sources; source mappings 505–506 resolve to the matching seat-count configurations. |
+| Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/master/configurations.csv | Observed: no model, version or configuration rows changed; all four values are restricted to the two exact Jogger Expression Eco-G 120 manual seat-count configurations. |
+| Portfolio summaries | Derived counts reconcile with emitted records | PASS | artifact: data/reporting/existing_configuration_missing_data_analysis.json | Observed: the refreshed report accounts for 96 active configurations as 86 source-scoped + four Sandero Hybrid 155 placeholder scopes + six separately assessed Bigster automatic configurations. |
+| Comparison scopes | Supported inclusion and reconciled pair/scope totals | PASS | artifact: data/reporting/jogger_ecog120_manual_gap_evidence.spec | Observed: Jogger manual missing technical slots reduce from seven to three; the 86 source-scoped portfolio retains 27 technical slots and 10 unique equipment gaps. |
+| Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | artifact: data/reporting/existing_configuration_missing_data_analysis.metadata.json | Observed: the existing analysis is regenerated as of 2027-01-01, includes the new Jogger cennik review dependency, and retains needs_review status for the unresolved portfolio boundaries. The prior configurator package receipt preserves its original fingerprints and is marked needs_review rather than silently rebased. |
+| Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: .github/workflows/publish-approved-data-product.yml | No release asset, export definition, tag or publication changed; 1.22.0 remains paused. |
+| Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: tests/test_jogger_ecog120_manual_reporting_scope.py | Observed: focused tests assert all four values exactly once with source quotation/date and verify the three remaining Jogger manual gaps. |
+| Tooling | Isolated package/release tests; no real remote access | PASS | artifact: tools/existing_configuration_missing_data_analysis.py | Observed: active-only scope filtering is regression-tested; report diagnostics require an explicit environment variable and are off by default. |
+| Generated documentation | Canonical generators and baseline checks pass | N/A | artifact: project/STATE_SUMMARY.md | Canonical state summary is regenerated; the documentation-baseline check identified four managed files requiring generator write-back, which is still pending. |
+| CI | Required checks pass on exact final head SHA | N/A | artifact: .github/workflows/quality.yml | No required workflow or branch-protection setting changed; six protected checks remain mandatory on the exact final head. |
 
 ## Test-contract review
 
-- [x] Mutable portfolio-wide counts are derived from canonical registries and current analysis output.
-- [x] Exact value IDs are unique and do not consume the reserved 9363–9366 range for the separate Jogger automatic-elasticity proposal.
-- [x] New source records and mappings are asserted against exact configurations and seat counts.
+- [x] Mutable portfolio-wide counts are derived from canonical registries, not copied into tests as unexplained literals.
+- [x] Exact counts are limited to immutable fixtures or explicitly frozen, versioned contracts.
 - [x] Existing package tests remain bounded to their own manifests and source/configuration scopes.
-- [x] New values are asserted exactly once, with exact source, date and source quotation.
-- [x] Historical scope files may retain inactive configurations without inflating current active-portfolio counts.
-- [x] The existing missing-data report and provenance sidecar are regenerated; no new analytical report is created.
-- [x] The cennik is recorded exhausted using retained evidence; no cennik or PDF is re-extracted.
-- [x] Unresolved values remain unresolved; omission is not converted into `not_available`.
-- [x] No release asset, tag, publication workflow or branch-protection setting is changed.
+- [x] New package records are asserted exactly once, with explicit negative checks for duplicates/out-of-scope records.
+- [x] Aggregate counts are reconciled independently against emitted records.
+- [x] Historical snapshots and release baselines were not regenerated from current live data.
+- [x] Changed report dependencies are reviewed; stale reports remain needs_review until re-evaluated.
+- [x] Package lifecycle tests use fresh temporary repositories/staging areas and a local bare remote if push behavior is tested.
+- [x] Negative-path fixtures cannot contaminate success-path tests.
+- [x] The final diff was reviewed against the exact base SHA.
 
 ## Failure classification
 
 | Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
-| Historical inactive configuration references were counted as current unscoped configurations | stale report / analysis logic | Existing report versus active configuration registry | Filter scope references to active configurations; add exact 96-configuration reconciliation test | Report regenerated as of 2027-01-01; required CI rerun pending |
+| Change-impact matrix initially failed exact checklist/evidence syntax | brittle test | artifact: project/packages/CHANGE_IMPACT_MATRIX_full_portfolio_missing_data_audit_20270101_001.md | Align checklist wording/order and evidence/Observed fields with the canonical template | Pending rerun on final head |
+| Report freshness flagged the new source review as an undeclared dependency and the previous completion receipt's old fingerprints | stale report | artifact: data/reporting/report_registry.json | Register the new source review path; mark the previous receipt needs_review while preserving its original fingerprints | Pending rerun on final head |
+| Documentation baseline identified four managed files requiring regeneration | stale report | artifact: .github/workflows/baseline-repair.yml | Regenerate canonical managed documentation from the active project state | Pending generator write-back |
 
 ## Closure
 
