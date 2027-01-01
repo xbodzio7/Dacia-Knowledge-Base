@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 1,
   "configuration_status": "active",
   "scope_methodology": "Exact source-scoped expected slots for the four active Hybrid 155 configurations. Each source/date is assessed independently; only technical facts already materialized with that exact source and equipment attributes explicitly mapped from that source's reviewed equipment matrix are counted. The August 2026 source contributes 16 technical-table slots and its exact per-grade equipment matrix. The November 2026 source contributes four Hybrid 155 technical slots for every grade, plus ten page-6 dimension slots for the two Sandero grades; Stepway does not inherit Sandero dimension slots.",
   "configurations": [
