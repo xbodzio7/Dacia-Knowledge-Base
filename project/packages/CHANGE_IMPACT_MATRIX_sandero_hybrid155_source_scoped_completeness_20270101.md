@@ -55,6 +55,7 @@
 | Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
 | Initial comparison-bundle/release regression runs exposed two legacy scope-contract requirements: non-empty top-level/per-configuration `source_code` and schema `version: 1` | brittle test / compatibility contract | artifact: data/reporting/sandero_hybrid155_automatic_completeness.json | Preserve the legacy `version: 1`, root/per-configuration August `source_code` fields, and the new independent dated `source_scopes` used only by the full-portfolio assessment | Compatibility fixes committed; exact-head reruns pending |
+| Initial change-impact validation treated Markdown code ticks as part of the evidence path, so every referenced artifact appeared missing | brittle test / matrix contract | artifact: project/packages/CHANGE_IMPACT_MATRIX_sandero_hybrid155_source_scoped_completeness_20270101.md | Remove code ticks from all machine-checked `artifact:` evidence paths while retaining inline code formatting in descriptive prose | Plain repository-relative paths committed; exact-head rerun pending |
 
 ## Closure
 
