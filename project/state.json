@@ -17,8 +17,8 @@
   "baseline": {
     "tests": 2235,
     "csv_files": 49,
-    "rows": 24952,
-    "configuration_values": 9331,
+    "rows": 24956,
+    "configuration_values": 9335,
     "configuration_import_specs": 278,
     "configuration_value_ranges": 490,
     "configuration_range_import_specs": 28,
@@ -59,7 +59,7 @@
     "name": "Full Portfolio Missing-Value Audit and Source-Appropriate Gap Closure",
     "status": "active",
     "goal": "Recompute missing comparison values and equipment states for all 96 active comparator configurations using the current canonical master data and retained evidence. Close supported gaps with the best source for each fact type and temporal target; reuse already-read cenniki, brochures, PDFs and configurator evidence without repeating completed extraction. Preserve exact configuration applicability, observation date and provenance. Keep 1.22.0 paused until the audit is complete.",
-    "next_action": "Continue the full 96-configuration audit from the refreshed 2027-01-01 inventory. First establish exact expected-slot scopes and inspect current official configurator evidence for the four Sandero Hybrid 155 configurations and six Bigster automatic configurations; then close the remaining 27 source-scoped technical slots and 10 unique equipment slots using the documented fact-specific source hierarchy. Do not repeat cennik/PDF extraction or infer not_available. Keep 1.22.0 paused.",
+    "next_action": "Continue the full 96-configuration audit from the refreshed 2027-01-01 inventory. First establish exact expected-slot scopes and inspect current official configurator evidence for the four Sandero Hybrid 155 configurations and six Bigster automatic configurations; then close the remaining 23 source-scoped technical slots and 10 unique equipment slots using the documented fact-specific source hierarchy. Do not repeat cennik/PDF extraction or infer not_available. Keep 1.22.0 paused.",
     "selection_evidence": {
       "reviewed_report_ids": [
         "existing_configuration_missing_data_analysis"
@@ -81,7 +81,7 @@
         "data/reporting/jogger_ecog120_manual_gap_evidence.spec",
         "project/sources/dacia-pl-jogger-expression-current-web-evidence-20270101.md"
       ],
-      "residual_scope": "The refreshed 2027-01-01 report accounts for all 96 active configurations: 86 have non-empty source-scoped completeness definitions, four Sandero Hybrid 155 configurations remain in an empty expected-slot placeholder, and six Bigster automatic configurations are separately assessed (94 equipment attributes source-covered, technical denominator undeclared, HDC remains Do sprawdzenia). The 86 source-scoped configurations have 27 remaining technical slots and 10 unique equipment gaps. All eight existing source-selection candidates are now explicitly exhausted; there is no eligible cennik candidate. Do not repeat cennik/PDF extraction. Continue with current official configurator/R-PLUG for current equipment/availability gaps and official brochures/technical documentation for technical facts, preserving exact configuration applicability."
+      "residual_scope": "The refreshed 2027-01-01 report accounts for all 96 active configurations: 86 have non-empty source-scoped completeness definitions, four Sandero Hybrid 155 configurations remain in an empty expected-slot placeholder, and six Bigster automatic configurations are separately assessed (94 equipment attributes source-covered, technical denominator undeclared, HDC remains Do sprawdzenia). The 86 source-scoped configurations have 23 remaining technical slots and 10 unique equipment gaps. All eight existing source-selection candidates are now explicitly exhausted; there is no eligible cennik candidate. Do not repeat cennik/PDF extraction. Continue with current official configurator/R-PLUG for current equipment/availability gaps and official brochures/technical documentation for technical facts, preserving exact configuration applicability. Four Jogger Expression Eco-G 120 automatic elasticity gaps (5/7 seats × LPG/petrol) are now closed from the already-registered 2025-12-17 brochure page 19; the pre-approved import was applied without re-extraction."
     },
     "progress": {
       "as_of": "2027-01-01",
@@ -91,7 +91,7 @@
         "source_scoped_active_configurations": 86,
         "sandero_hybrid155_placeholder_configurations": 4,
         "bigster_automatic_separately_assessed_configurations": 6,
-        "remaining_source_scoped_technical_slots": 27,
+        "remaining_source_scoped_technical_slots": 23,
         "remaining_unique_equipment_slots": 10,
         "eligible_cennik_candidates": 0,
         "exhausted_source_candidates": 8
@@ -101,12 +101,13 @@
         "Registered exact 2027-01-01 official Dacia Poland web evidence for Jogger Expression Eco-G 120 manual 5-seat and 7-seat configurations.",
         "Added four exact configuration values: centre_console_variant and steering_wheel_material for each Jogger Expression manual seat count.",
         "Removed the four resolved Jogger Expression manual slots from the missing-evidence spec; three Jogger manual technical gaps remain in that scope.",
-        "Recorded the already-reviewed Jogger MY26 2026-12-08 cennik as exhausted for nine residual slots; no cennik or PDF extraction was repeated."
+        "Recorded the already-reviewed Jogger MY26 2026-12-08 cennik as exhausted for nine residual slots; no cennik or PDF extraction was repeated.",
+        "Imported four exact Jogger Expression Eco-G 120 automatic 80–120 km/h elasticity observations from the retained 2025-12-17 brochure page 19 (4th gear, LPG/petrol, 5/7 seats) under the previously approved package; no PDF extraction or cennik reread."
       ],
       "remaining": [
         "Define source-backed expected technical and equipment slots for the four active Sandero Hybrid 155 configurations; the current completeness file is only an empty placeholder despite retained source rows.",
         "Resolve technical-scope boundaries for six active Bigster automatic configurations; 94 equipment attributes are source-covered, but technical denominator remains undeclared and HDC applicability is still Do sprawdzenia.",
-        "Resolve the remaining 27 technical and 10 unique equipment gaps in the 86 source-scoped active configurations using current configurator evidence or official technical documentation as appropriate."
+        "Resolve the remaining 23 technical and 10 unique equipment gaps in the 86 source-scoped active configurations using current configurator evidence or official technical documentation as appropriate."
       ]
     }
   },
