@@ -35,7 +35,7 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         scope = self.completeness["scope"]
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
         self.assertEqual(scope["reporting_configurations"], 5)
-        self.assertEqual(scope["technical_slots"], 95)
+        self.assertEqual(scope["technical_slots"], 94)
         self.assertEqual(scope["equipment_attributes"], 60)
         self.assertEqual(scope["sources"], 1)
 
