@@ -7,7 +7,7 @@
     "source_of_truth": "repository",
     "main_sha_tracking": "dynamic"
   },
-  "phase": "Jogger Expression 7-seat Eco-G 120 Automatic — live configurator evidence added",
+  "phase": "Exact Configurator Residual Facts — Sandero Stepway and Jogger Eco-G 120 Manual",
   "reference_delivery": {
     "name": "Sandero Stepway Full Modal Evidence Boundary",
     "pull_request": 638,
@@ -15,39 +15,34 @@
     "quality_run": 35794419607
   },
   "baseline": {
-    "tests": 2233,
+    "tests": 2234,
     "csv_files": 49,
-    "rows": 24926,
-    "configuration_values": 9319,
+    "rows": 24944,
+    "configuration_values": 9327,
     "configuration_import_specs": 278,
     "configuration_value_ranges": 490,
     "configuration_range_import_specs": 28,
-    "availability_records": 11388,
+    "availability_records": 11398,
     "attributes": 422,
     "attribute_categories": 30
   },
   "current_package": {
-    "package_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
-    "kind": "source_brochure_assimilation",
-    "name": "Sandero Brochure Remaining Rendered-Page Inventory and Source-to-Master Closure",
+    "package_id": "exact_configurator_residual_facts_20270101_001",
+    "kind": "source_configurator_residual_assimilation",
+    "name": "Exact Configurator Residual Facts — Sandero Stepway and Jogger Eco-G 120 Manual",
     "status": "complete",
-    "goal": "Complete remaining rendered-page evidence and source-to-master classification for the archived 21-page Sandero hatchback brochure; reuse every valid existing page artifact and review only pages lacking valid evidence, without repeating the 12 completed imports.",
-    "source_paths": [
-      "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf"
+    "goal": "Close only the remaining source-confirmed parameter and equipment gaps for the existing Sandero Stepway Extreme Eco-G 120 manual and Jogger Extreme Eco-G 120 manual 5/7-seat configurations. Reuse retained exact-configuration configurator PDF page text; do not re-extract pages or transfer facts between configurations.",
+    "evidence_path": "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json",
+    "source_codes": [
+      "src_pl_cfgpdf_sandero_stepway_iii_extreme_ecog120_manual_20260809",
+      "src_pl_cfgpdf_jogger_extreme_5seat_ecog120_manual_20260809",
+      "src_pl_cfgpdf_jogger_extreme_7seat_ecog120_manual_20260809"
     ],
-    "source_code": "src_pl_sandero_brochure_20260202",
-    "source_path": "PDF/Broszury/DACIA SANDERO broszura 20260202.pdf",
-    "source_sha256": "adee5017a405a22dffaca0555b47b84b718f2166534652c9863ba2f97f325f97",
-    "page_count": 21,
-    "report_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
-    "report_path": "data/reporting/sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001.json",
     "completion": {
-      "completed_on": "2026-12-15",
-      "report_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
-      "report_path": "data/reporting/sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001.json",
-      "pull_request": 1103,
-      "package_commit_sha": "862cc212c9ea592a77e0cd9ff8d99818d0175ee0",
-      "result": "All 21 physical pages have documented visual-review coverage; pages 1-15 and 20-21 use independently verified retained render receipts, pages 16-19 reuse historical visual-review evidence, and pages 8-10 have explicit source-to-master reconciliation. No new master-data mutation or duplicate import. Named source-context and attribute-contract deferrals remain explicit."
+      "completed_on": "2027-01-01",
+      "configuration_values_added": 8,
+      "availability_records_added": 10,
+      "result": "Added source-backed centre-console, steering-wheel-material and particulate-filter values plus five explicit availability facts for each Jogger Extreme seat-count configuration. Existing source registrations and mappings reused; no new attributes, sources, reports or PDF extraction. Duster remained unchanged because its selected slots were already populated."
     }
   },
   "next_package": {
@@ -55,8 +50,8 @@
     "kind": "stable_release_candidate",
     "name": "Stable Buyer Comparator Release Candidate and Exact-Commit Validation",
     "status": "planned",
-    "goal": "Prepare and validate a stable release tied to an exact main commit only after explicit owner approval. Do not create a release tag, publish a stable release, add data, or start unrelated work before that approval.",
-    "next_action": "The comparator correction is merged and published. Await explicit owner approval before creating a stable release tag; no new imports or data work."
+    "goal": "Prepare and validate a stable release tied to an exact main commit only after explicit owner approval. Do not create a release tag, publish a stable release or start unrelated work before that approval; no further data additions are authorized beyond the completed one-off residual closure.",
+    "next_action": "The narrowly scoped configurator residual closure is complete. Await explicit owner approval before creating a stable release tag; no further data work is authorized."
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -573,15 +568,14 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; validate and merge PR #1303, then verify the post-merge canonical six-family report-refresh workflow and generated report registry.",
     "rationale": "The run-51999034361 receipt consumer and canonical report generation are implemented. The canonical baseline-repair automation synchronized the state summary after the state checkpoint update. GitHub marks workflow runs on the latest bot-generated commit action_required; the branch must receive a user-authored checkpoint commit and then complete all six exact-head checks before merge."
   },
-  "next_package_selection": "On 2026-12-30 the owner-requested duplicate-parameter correction was merged and published. The only remaining planned closure step is a stable release candidate and exact-commit validation, which must not begin until the owner explicitly approves creation of a stable release tag.",
-  "rationale": "The owner-requested buyer-comparator correction is complete: PR #1348 passed all six required checks on its exact head, merged to main, and deployed successfully; Opera confirmed the public page loads. The next planned package is therefore changed from comparator correction to stable-release candidate validation, which remains gated on explicit owner approval before any release tag is created. No data/import scope is added.",
+  "next_package_selection": "On 2027-01-01 the owner authorized a one-off audit and write-back of explicitly missing parameter values for the existing Stepway and Jogger Extreme Eco-G 120 manual configurations, using retained exact-configuration configurator evidence. This narrow exception is complete; the only next package is the stable release candidate, still gated on explicit owner approval.",
+  "rationale": "The owner gave a specific one-off instruction to close residual missing values using cennik, brochure and configurator evidence. The exact configurator page ledger resolved eight scalar values and ten Jogger availability records without adding sources or re-extracting PDFs. This does not reopen general data assimilation; stable release publication remains separately gated on explicit approval.",
   "package_replanning": {
-    "from_package_id": "latest_official_cennik_current_state_reconciliation_20261215_001",
-    "to_package_id": "buyer_comparator_snapshot_and_publication_20261229_001",
-    "reason": "The owner explicitly ended further data additions and requested completion of the remaining product, publication and release work only.",
-    "decision_ref": "Owner instruction in DKB continuation conversation, 2026-12-29."
+    "from_package_id": "stable_buyer_comparator_release_candidate_20261230_001",
+    "to_package_id": "exact_configurator_residual_facts_20270101_001",
+    "reason": "The owner explicitly requested a narrowly scoped audit and write-back of existing missing parameter cells using exact retained configurator evidence before returning to stable-release closure."
   },
-  "next_action": "PR #1348 is merged, all six required checks passed on its exact head, the Publish buyer comparator deployment succeeded, and the published ChatGPT comparator loaded in Opera. The correction package is complete. Await explicit owner approval before creating a stable release tag.",
+  "next_action": "The one-off exact-configurator residual closure is complete in this package. Validate and merge it after all six required checks pass on the exact head; then await explicit owner approval before creating a stable release tag.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -743,14 +737,14 @@
       "The product has a stable, validated release tied to an exact repository commit."
     ],
     "operating_constraints": [
-      "No new master-data records, source-data additions, evidence assimilation or imports.",
-      "Use only existing repository data and retained analyses; do not repeat completed extraction, OCR, rendering or comparisons.",
-      "Do not infer or fabricate dates, values or source status.",
+      "The only data-addition exception is the completed one-off exact-configurator residual closure for the named existing configurations; no general data work is reopened.",
+      "Use only exact source-backed facts and preserve configuration boundaries, dates and provenance.",
+      "Use only the minimum changes required to finish, publish, verify and release the existing comparator.",
       "Groups D, R and C remain out of scope except the minimum publication work.",
       "Preserve main branch protection and all six required checks.",
       "Do not use TinyFish."
     ],
-    "immediate_next_action": "The duplicate-parameter correction is complete and deployed. Obtain explicit owner approval before creating a stable release tag; no tag or stable release is authorized yet. Comparison-table click interaction remains unverified because Opera Browser Connector has no click action.",
+    "immediate_next_action": "Merge the narrowly scoped residual closure only after all six required checks pass on the exact final head. Then await explicit owner approval before creating a stable release tag; no further data work is authorized.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md",
     "priority_order": [
       "Finish existing buyer-facing comparator.",
@@ -840,42 +834,41 @@
     ]
   },
   "last_completed_package": {
-    "package_id": "jogger_expression_ecog120_automatic_elasticity_20261227_001",
-    "status": "complete_applied_and_merged",
-    "completed_on": "2026-12-29",
-    "pull_request": 1327,
-    "merge_commit_sha": "1f284913e5d57a144467f1409e2bc991acbdd0b2",
+    "package_id": "exact_configurator_residual_facts_20270101_001",
+    "status": "complete",
+    "completed_on": "2027-01-01",
     "result": {
-      "master_file": "data/master/configuration_attribute_values.csv",
-      "imported_rows": 4,
-      "ids": [
-        9354,
-        9355,
-        9356,
-        9357
+      "master_file_values": "data/master/configuration_attribute_values.csv",
+      "values_added": 8,
+      "availability_file": "data/master/configuration_attribute_availability.csv",
+      "availability_added": 10,
+      "source_ledger": "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json",
+      "configurations": [
+        "sandero_stepway_iii_extreme_ecog120_manual",
+        "jogger_extreme_5seat_ecog120_manual",
+        "jogger_extreme_7seat_ecog120_manual"
       ],
-      "attribute_code": "elasticity_80_120",
-      "master_mutations": 4
-    },
-    "scope_note": "The four approved Jogger Expression Eco-G 120 automatic page-19 elasticity values are already in main. Do not re-extract or re-import them."
+      "no_new_sources": true,
+      "no_pdf_reextraction": true
+    }
   },
   "prepared_branch": "policy/official-brochure-import-source-root-20261227",
   "preparation_pull_request": 1312,
   "expected_manifest_sha256": "22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1",
   "scope_change": {
-    "accepted_on": "2026-12-29",
-    "owner_decision": "Stop adding new data. Complete the remaining buyer-facing product, publication, verification and release work only.",
+    "accepted_on": "2027-01-01",
+    "owner_decision": "One-off exception: audit and write back only the source-confirmed residual values for the existing Sandero Stepway Extreme Eco-G 120 manual and Jogger Extreme Eco-G 120 manual 5/7-seat configurations. This does not reopen general data additions.",
     "removed_groups": {
       "D": "Infrastructure and automation expansion, except the minimum changes strictly required to publish the comparator.",
       "R": "Additional reports, report polish and reporting infrastructure.",
       "C": "Repository cleanup and cosmetic/non-blocking cleanup."
     },
     "retained_priorities": [
-      "Finish the existing buyer-facing comparison tool without adding new data.",
-      "Publish the existing comparator for browser use.",
-      "Verify the public website and create a stable, validated release."
+      "Complete only the named source-confirmed residual parameter/equipment gaps.",
+      "Return to the stable release candidate and exact-commit validation.",
+      "Do not create a stable release tag before explicit owner approval."
     ],
-    "rule": "No new master-data records, source-data additions, evidence assimilation or imports. Do only the minimum changes required to finish, publish, verify and release the existing product."
+    "rule": "No further master-data records, source additions, evidence assimilation or imports are authorized beyond this one-off residual closure. Do not infer missing values or transfer facts between configurations."
   },
   "priority_order": [
     "Finish existing buyer-facing comparator.",
