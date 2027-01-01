@@ -327,6 +327,21 @@ def portfolio_scope_assessments(
                             "model_code", code.split("_")[0]
                         ),
                         "source_scopes": source_results,
+                        "technical_value_rows": sum(
+                            int(item["source_matched_technical_slots"])
+                            for item in source_results
+                        ),
+                        "distinct_technical_attributes": len({
+                            str(slot.get("attribute_code", ""))
+                            for source_scope in (
+                                ref.get("source_scopes", []) if isinstance(ref, dict) else []
+                            )
+                            for slot in source_scope.get("technical_slots", [])
+                            if (
+                                not source_scope.get("effective_from")
+                                or source_scope.get("effective_from") <= scope_as_of_value
+                            )
+                        }),
                         "expected_technical_slots": sum(
                             int(item["expected_technical_slots"])
                             for item in source_results
