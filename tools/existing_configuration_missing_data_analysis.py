@@ -432,10 +432,12 @@ def portfolio_scope_assessments(
                     key=lambda item: str(item["configuration_code"]),
                 ),
                 "disposition": (
-                    "The declared 37-slot technical scope and 94-attribute equipment "
-                    "scope are checked against exact-source observations for all six "
-                    "configurations. Preserve the unresolved HDC applicability decision "
-                    "as a separate review boundary."
+                    "The 37-slot technical scope (34 distinct attributes, including "
+                    "separate petrol/LPG slots for CO2, combined fuel consumption and "
+                    "fuel-tank capacity) and 94-attribute equipment scope are checked "
+                    "against exact-source observations for all six configurations. "
+                    "All technical and equipment slots are source-matched. Preserve "
+                    "the unresolved HDC applicability decision as a separate review boundary."
                 ),
             }
         )
