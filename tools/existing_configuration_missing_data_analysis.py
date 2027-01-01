@@ -265,6 +265,10 @@ def portfolio_scope_assessments(
                         if row.get("configuration_code") == code
                         and row.get("source_code", "") == source
                         and (
+                            row.get("attribute_code", ""),
+                            row.get("fuel_type_code", ""),
+                        ) in technical_slots
+                        and (
                             not row.get("observation_date")
                             or row.get("observation_date", "") <= scope_as_of_value
                         )
