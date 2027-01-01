@@ -69,22 +69,23 @@ Absence from a cennik, brochure, saved PDF or selected configurator state is not
 
 ## Special rule for price and equipment data
 
-For prices, standard equipment, optional equipment, unavailable equipment, packages and option prices:
+For prices, commercial versions, option prices and equipment facts explicitly stated by the applicable cennik:
 
-- the dated price list/equipment matrix is the historical baseline;
-- the complete documentary matrix must be processed before configurator comparison;
-- configurator option states may reveal current availability or dependencies not represented in the historical matrix;
-- current configurator prices are not historical price-list values unless their effective date is established.
+- use the dated official Polish cennik that covers the relevant market and validity period;
+- retain its exact labels, values, conditions and configuration scope;
+- use current configurator prices only as current-web observations unless their effective date is established.
 
-For equipment availability, absence from one selected configurator state is never by itself evidence of `not_available`.
+For current equipment, packages, option dependencies and availability:
+
+- use the current official Polish configurator/R-PLUG for exact current configuration states that are not stated in the already-reviewed cennik;
+- do not repeat cennik extraction when the relevant cennik has already been checked and contains no value for the gap;
+- use a dated cennik as the historical baseline for the equipment facts it explicitly establishes, without treating it as a blanket source for current configurator-only states.
+
+Absence from a cennik, matrix or selected configurator state is not by itself evidence of `not_available`. That status requires an explicit exclusion or equivalent evidence covering the exact configuration.
 
 ## Special rule for technical specifications
 
-Technical specifications visible in a configurator must first be checked against the assimilated documentary source.
-
-If the cennik/brochure already contains the specification, no additional master record is required merely because the configurator exposes the same field.
-
-If the specification is absent from the documentary source, the configurator may provide the missing observation, provided its applicability and provenance are explicit.
+Prefer an official brochure, technical sheet or homologation document when it gives the most precise value, unit, measurement basis and applicability for the relevant period. Use the current configurator when the technical fact is absent from those documents or when it is the best source for an exact current configuration. If multiple sources provide the same fact, retain the appropriate historical/current observation and avoid duplicate master records.
 
 ## Completion criteria
 
