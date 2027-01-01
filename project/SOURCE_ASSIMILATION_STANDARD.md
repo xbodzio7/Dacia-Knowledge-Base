@@ -14,37 +14,49 @@ Every PDF, brochure, price list, saved configuration, instruction or equivalent 
 
 Reading only the pages needed for the current package is allowed for preliminary triage, but it must be labelled `partial_review` and must not be described as complete source analysis.
 
-## Source priority for vehicle data completion
+## Source selection by information type and temporal target
 
-For a defined model year, market and validity date, source collection follows this order:
+There is no single rigid ranking that applies to every vehicle fact. Select the source that is best suited to the **kind of information**, the **exact configuration**, and the **time period being described**. Reuse verified evidence already retained in the repository; do not repeat completed extraction merely to restate a known fact.
 
-1. **Official dated price list / brochure** — primary source for the historical product state.
-2. **Other official dated documentary sources** — used to complete or clarify the primary source when their scope is explicit.
-3. **Official interactive configurator** — used after documentary extraction and repository gap analysis to fill genuine omissions, resolve configuration dependencies, or record current-web differences whose effective date is not established.
-4. **Other sources** — only when explicitly permitted by the package scope and with provenance.
+### Current configuration state and equipment
 
-The configurator must not become a substitute for complete price-list or brochure extraction.
+For current Polish-market configuration state, standard/optional/package availability, option dependencies and configuration-specific equipment facts that are absent from the already-reviewed applicable cennik, prefer the **current official Dacia Poland configurator (including the R-PLUG configurator where applicable)**, provided the exact model, grade, engine/fuel, transmission, seat count and other relevant selectors can be verified. Record the observation date, exact selected configuration, visible section and the exact displayed evidence. A live configurator observation describes the captured current state; it must not silently overwrite an older dated fact.
 
-A current undated configurator observation must not silently overwrite a dated historical value.
+### Technical specifications
+
+For technical specifications, prefer the official brochure, technical sheet, homologation or other official technical documentation when it provides a clearer, more precise and appropriately dated value with explicit applicability. Use the current configurator when the technical value is genuinely absent from those documents or when it is the best available source for an exact current configuration. Preserve units, measurement basis, date and configuration scope.
+
+### Prices, versions and cennik facts
+
+The applicable official Polish cennik is the authoritative source for prices, commercial versions/grades, option prices and any equipment or technical facts that it explicitly states for the relevant market and validity period. For historical product states, the dated cennik remains the baseline for facts whose validity it establishes. Where the relevant cennik has already been checked and contains no value for a gap, do not repeat its extraction; proceed to the source best suited to that missing fact.
+
+### Reconciliation and other sources
+
+Other official dated documents and manufacturer sources may complete or clarify a fact when their scope is explicit. Resolve apparent conflicts by considering temporal relevance, exact configuration applicability, source precision and the meaning of the field—not by applying a mechanical source ranking. Retain material conflicting observations and their provenance; do not silently discard or overwrite them. Use non-official sources only when explicitly permitted and clearly distinguished from official evidence.
+
+The following rules apply to every source class:
+
+- Match every observation to the exact model, market, version, engine/fuel, transmission, seat count and other applicability dimensions actually supported by the source. Never transfer a value between configurations by analogy.
+- Record source identity, observation/effective date, exact quotation or machine-readable location, and the configuration mapping.
+- Absence of a field or option from a selected configurator state is not evidence of `not_available`. That status requires an explicit exclusion, dash or other unambiguous source statement covering the exact scope.
+- Distinguish current configurator observations from dated historical product facts. A current observation with no established historical validity must not replace a dated historical record.
+- Check current master data and retained source evidence before proposing a new observation. Classify facts already represented correctly as already represented; do not create duplicates.
+- Reuse previously extracted text, page ledgers and rendered evidence. Do not re-render, OCR or re-extract a source unless a specific evidence defect makes that necessary.
 
 ## Mandatory data-completion sequence
 
-For model, version or configuration data-completion work:
+For a bounded missing-value audit:
 
-1. establish the exact official documentary source set;
-2. fully assimilate the applicable price lists and brochures;
-3. compare the complete documentary fact inventory with master data;
-4. identify genuine gaps, contradictions and unresolved applicability;
-5. use the configurator only against those gaps or for explicitly separate current-web evidence;
-6. reconcile configurator observations against the documentary evidence;
-7. import the accepted canonical fact once, with exact provenance.
+1. inspect the current master data, existing gap analyses, source registry, configuration mappings and retained evidence before collecting anything again;
+2. identify the exact configuration/attribute pair and determine whether a scalar value or availability record already exists;
+3. classify the fact type and temporal target, then select the most suitable source using the rules above;
+4. reuse existing verified evidence where available; otherwise inspect only the exact current official configurator state or relevant official documentary section needed to resolve the gap;
+5. compare the candidate fact with all relevant existing observations and classify it as already represented, newly supported, conflicting, explicitly unavailable or unresolved;
+6. add a master observation only when the exact configuration, value/status, date and provenance are supported;
+7. preserve unresolved cases without guessing and update the existing gap ledger/report rather than creating a parallel report without need.
 
-Facts already covered by the assimilated documentary source must not be re-imported merely because the configurator exposes the same field.
-
-For prices, standard equipment, optional equipment, unavailable equipment, packages and option prices, the dated price list/equipment matrix remains the historical baseline. Current configurator prices and availability remain current-web evidence unless their effective date is established.
-
-For technical specifications, a configurator field must first be checked against the assimilated documentary source. If the source already contains the specification, the configurator observation is a cross-check rather than a new master fact. If the specification is genuinely absent, the configurator may supply it when applicability and provenance are explicit.
-
+A full source-assimilation task remains subject to the separate full-document procedure below. A bounded gap check does not by itself promote a source to fully assimilated status.
+ 
 ## Mutable external source URLs
 
 An external source URL is a locator, not an immutable source identity. A publisher or CDN may replace the bytes at the same URL while retaining the same filename or path.
