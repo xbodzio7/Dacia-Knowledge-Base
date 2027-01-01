@@ -1,7 +1,7 @@
 {
   "version": 1,
   "kind": "configuration_attribute_values",
-  "id_start": 9354,
+  "id_start": 9355,
   "attribute_code": "elasticity_80_120",
   "attribute_contract": {
     "data_type": "decimal",
