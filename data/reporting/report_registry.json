@@ -139,7 +139,10 @@
       "report_id": "exact_configurator_residual_facts_20270101_001",
       "json_path": "project/packages/COMPLETION_RECEIPT_exact_configurator_residual_facts_20270101.json",
       "depends_on": [],
-      "depends_on_paths": [],
+      "depends_on_paths": [
+        "data/reporting/configuration_completeness.json",
+        "data/reporting/jogger_ecog120_manual_completeness.json"
+      ],
       "markdown_path": "data/reporting/exact_configurator_residual_facts_completion_20270101.md"
     },
     {
