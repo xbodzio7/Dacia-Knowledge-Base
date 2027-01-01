@@ -23,18 +23,18 @@
 
 ## Portfolio configurations outside the historical scoped queue
 
-### `sandero_hybrid155_empty_scope`
+### `sandero_hybrid155_source_scoped`
 
-- Status: `scope_placeholder_without_expected_slots`
-- Disposition: Observed rows are retained as evidence, but missing counts are undefined until exact expected-slot lists are authored from applicable official sources.
+- Status: `source_scoped_with_deferred_dimension_review`
+- Disposition: The exact 2026-08-11 and 2026-11-02 source scopes are reconciled independently for each Hybrid 155 configuration. All declared source-scoped technical and equipment slots must match observations from the same source. The retained 2026-08-11 page-6 model-level dimension diagrams remain a separate deferred mapping decision; their values are not silently transferred to Hybrid 155 configurations or counted as complete in this mapped-slot assessment.
 - Scope file: `sandero_hybrid155_automatic_completeness.json`
 
-| Configuration | Scalar value rows | Distinct scalar attributes | Equipment availability rows | Value-range rows |
-|---|---:|---:|---:|---:|
-| `sandero_iii_expression_hybrid155_automatic` | 36 | 36 | 72 | 0 |
-| `sandero_iii_journey_hybrid155_automatic` | 36 | 36 | 70 | 0 |
-| `sandero_stepway_iii_expression_hybrid155_automatic` | 26 | 26 | 73 | 0 |
-| `sandero_stepway_iii_extreme_hybrid155_automatic` | 26 | 26 | 70 | 0 |
+| Configuration | Technical slots | Exact-source matches | Missing technical | Technical rows | Distinct attributes | Equipment scope | Equipment matches | Missing equipment |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `sandero_iii_expression_hybrid155_automatic` | 30 | 30 | 0 | 30 | 30 | 72 | 72 | 0 |
+| `sandero_iii_journey_hybrid155_automatic` | 30 | 30 | 0 | 30 | 30 | 70 | 70 | 0 |
+| `sandero_stepway_iii_expression_hybrid155_automatic` | 20 | 20 | 0 | 20 | 20 | 73 | 73 | 0 |
+| `sandero_stepway_iii_extreme_hybrid155_automatic` | 20 | 20 | 0 | 20 | 20 | 70 | 70 | 0 |
 
 ### `bigster_20261001_automatic_exclusions`
 
