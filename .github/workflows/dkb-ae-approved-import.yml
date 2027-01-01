@@ -93,7 +93,7 @@ jobs:
             approval="$INPUT_APPROVAL"
             printf 'manifest_path=%s\npackage_id=%s\nexpected_manifest_sha256=%s\napproval=%s\n' "$manifest_path" "$package_id" "$manifest_sha256" "$approval" >> "$GITHUB_OUTPUT"
           elif [[ "$EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" ]]; then
-            changed_paths="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")"
+            changed_paths="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA^1" "$GITHUB_SHA")"
             python - "$GITHUB_OUTPUT" "$changed_paths" <<'PY'
           import json, pathlib, re, sys
           output, changed_paths = sys.argv[1:]
