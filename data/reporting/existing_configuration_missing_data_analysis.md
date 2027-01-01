@@ -39,18 +39,18 @@
 ### `bigster_20261001_automatic_exclusions`
 
 - Status: `separate_review_only`
-- Disposition: The declared equipment scope is checked against exact-source availability. Keep these configurations separate from the historical scoped queue; preserve the unresolved HDC decision.
+- Disposition: The 37-slot technical scope (34 distinct attributes, including separate petrol/LPG slots for CO2, combined fuel consumption and fuel-tank capacity) and 94-attribute equipment scope are checked against exact-source observations for all six configurations. All technical and equipment slots are source-matched. Preserve the unresolved HDC applicability decision as a separate review boundary.
 - Scope files: `bigster_mildhybridg140_4x2_automatic_completeness.json`, `bigster_tribrid150_4x4_automatic_completeness.json`
 - HDC: Do sprawdzenia; retain all six existing configuration-level values without modification. No Boolean operator or powertrain applicability is inferred.
 
-| Configuration | Technical rows | Distinct technical attributes | Equipment scope | Exact-source matches | Missing equipment |
-|---|---:|---:|---:|---:|---:|
-| `bigster_expression_mildhybridg140_4x2_automatic` | 37 | 34 | 94 | 94 | 0 |
-| `bigster_expression_tribrid150_4x4_automatic` | 37 | 34 | 94 | 94 | 0 |
-| `bigster_extreme_mildhybridg140_4x2_automatic` | 37 | 34 | 94 | 94 | 0 |
-| `bigster_extreme_tribrid150_4x4_automatic` | 37 | 34 | 94 | 94 | 0 |
-| `bigster_journey_mildhybridg140_4x2_automatic` | 37 | 34 | 94 | 94 | 0 |
-| `bigster_journey_tribrid150_4x4_automatic` | 37 | 34 | 94 | 94 | 0 |
+| Configuration | Technical slots | Exact-source matches | Missing technical | Technical rows | Distinct attributes | Equipment scope | Equipment matches | Missing equipment |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `bigster_expression_mildhybridg140_4x2_automatic` | 37 | 37 | 0 | 37 | 34 | 94 | 94 | 0 |
+| `bigster_expression_tribrid150_4x4_automatic` | 37 | 37 | 0 | 37 | 34 | 94 | 94 | 0 |
+| `bigster_extreme_mildhybridg140_4x2_automatic` | 37 | 37 | 0 | 37 | 34 | 94 | 94 | 0 |
+| `bigster_extreme_tribrid150_4x4_automatic` | 37 | 37 | 0 | 37 | 34 | 94 | 94 | 0 |
+| `bigster_journey_mildhybridg140_4x2_automatic` | 37 | 37 | 0 | 37 | 34 | 94 | 94 | 0 |
+| `bigster_journey_tribrid150_4x4_automatic` | 37 | 37 | 0 | 37 | 34 | 94 | 94 | 0 |
 
 ## Ranked source-backed candidates
 
