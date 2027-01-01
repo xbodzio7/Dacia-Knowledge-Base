@@ -12,7 +12,7 @@ import configuration_completeness as completeness  # noqa: E402
 import configuration_comparison as comparison  # noqa: E402
 import source_coverage  # noqa: E402
 
-AS_OF = "2026-12-08"
+AS_OF = "2027-01-01"
 SPEC = REPOSITORY / "data/reporting/jogger_ecog120_manual_completeness.json"
 EVIDENCE = REPOSITORY / "data/reporting/jogger_ecog120_manual_gap_evidence.spec"
 CONFIGURATIONS = {
