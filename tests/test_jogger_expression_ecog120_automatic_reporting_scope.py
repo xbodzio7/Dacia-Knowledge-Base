@@ -36,34 +36,19 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(scope["equipment_attributes"], 60)
         self.assertEqual(scope["sources"], 1)
 
-    def test_technical_coverage_keeps_unverified_automatic_elasticity_unresolved(self) -> None:
+    def test_technical_coverage_includes_the_four_brochure_verified_elasticity_values(self) -> None:
         self.assertEqual(
             self.completeness["technical"],
             {
                 "applicable": 113,
-                "coverage_percent": "96.46",
+                "coverage_percent": "100.00",
                 "denominator": 114,
-                "missing": 4,
+                "missing": 0,
                 "not_applicable": 1,
-                "present": 109,
+                "present": 113,
             },
         )
-        unresolved = {
-            (
-                item["configuration_code"],
-                item["fuel_type_code"],
-            )
-            for item in self.completeness["gaps"]["technical"]
-        }
-        self.assertEqual(
-            unresolved,
-            {
-                ("jogger_expression_5seat_ecog120_automatic", "lpg"),
-                ("jogger_expression_5seat_ecog120_automatic", "petrol"),
-                ("jogger_expression_7seat_ecog120_automatic", "lpg"),
-                ("jogger_expression_7seat_ecog120_automatic", "petrol"),
-            },
-        )
+        self.assertEqual(self.completeness["gaps"]["technical"], [])
         self.assertEqual(
             self.completeness["equipment"]["denominator"], 120
         )
@@ -72,7 +57,7 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.completeness["equipment"]["missing"], 0)
         self.assertEqual(self.completeness["gaps"]["equipment"], [])
 
-    def test_source_coverage_exposes_only_the_four_unresolved_elasticity_slots(self) -> None:
+    def test_source_coverage_has_no_remaining_elasticity_gaps(self) -> None:
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
         areas = self.coverage["areas"]
         self.assertEqual(
@@ -89,21 +74,13 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(sections["source_missing"], 0)
         technical = self.coverage["records"]["technical"]
         self.assertEqual(technical["present"] + technical["missing"], technical["expected"])
-        self.assertEqual(technical["missing"], 4)
+        self.assertEqual(technical["missing"], 0)
+        self.assertEqual(technical["present"], technical["expected"])
         self.assertEqual(self.coverage["records"]["equipment"]["present"], 119)
         self.assertEqual(self.coverage["records"]["equipment"]["missing"], 0)
         self.assertEqual(self.coverage["records"]["prices"]["present"], 2)
         self.assertEqual(self.coverage["records"]["prices"]["missing"], 0)
-        self.assertEqual(
-            {(gap["configuration_code"], gap["attribute_code"], gap["fuel_type_code"]) for gap in self.coverage["gaps"]},
-            {
-                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "lpg"),
-                ("jogger_expression_5seat_ecog120_automatic", "elasticity_80_120", "petrol"),
-                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "lpg"),
-                ("jogger_expression_7seat_ecog120_automatic", "elasticity_80_120", "petrol"),
-            },
-        )
-        self.assertTrue(all(gap["area"] == "technical" and gap["state"] == "record_missing" for gap in self.coverage["gaps"]))
+        self.assertEqual(self.coverage["gaps"], [])
 
 
     def test_current_catalogue_rows_and_equipment_states_are_exact(self) -> None:
@@ -152,7 +129,7 @@ class JoggerExpressionEcoG120AutomaticReportingScopeTests(unittest.TestCase):
         self.assertEqual(pair["pair_type"], "same_version_same_transmission")
         self.assertEqual(pair["summary"]["prices"]["different"], 1)
         self.assertEqual(self.comparison["evidence_summary"], {
-            "total": 4, "ambiguous": 0, "found": 0, "not_stated": 4, "out_of_scope": 0,
+            "total": 0, "ambiguous": 0, "found": 0, "not_stated": 0, "out_of_scope": 0,
         })
 
 
