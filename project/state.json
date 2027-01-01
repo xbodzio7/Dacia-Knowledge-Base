@@ -57,9 +57,9 @@
     "package_id": "full_portfolio_missing_data_audit_20270101_001",
     "kind": "configuration_gap_audit",
     "name": "Full Portfolio Missing-Value Audit and Source-Appropriate Gap Closure",
-    "status": "planned",
+    "status": "active",
     "goal": "Recompute missing comparison values and equipment states for all 96 active comparator configurations using the current canonical master data and retained evidence. Close supported gaps with the best source for each fact type and temporal target; reuse already-read cenniki, brochures, PDFs and configurator evidence without repeating completed extraction. Preserve exact configuration applicability, observation date and provenance. Keep 1.22.0 paused until the audit is complete.",
-    "next_action": "Start from the current main CSVs and the existing missing-data analysis (as_of 2026-12-23, therefore stale). Recompute the gap inventory for all 96 active configurations, then resolve each candidate with current official configurator evidence for current equipment/availability gaps and official brochures/technical documentation where they are better for technical facts. Use cenniki for prices, versions and facts explicitly stated there; do not repeat the already completed cennik extraction.",
+    "next_action": "Continue the full 96-configuration audit from the refreshed 2027-01-01 inventory. First establish exact expected-slot scopes and inspect current official configurator evidence for the four Sandero Hybrid 155 configurations and six Bigster automatic configurations; then close the remaining 27 source-scoped technical slots and 10 unique equipment slots using the documented fact-specific source hierarchy. Do not repeat cennik/PDF extraction or infer not_available. Keep 1.22.0 paused.",
     "selection_evidence": {
       "reviewed_report_ids": [
         "existing_configuration_missing_data_analysis"
@@ -74,9 +74,40 @@
         "data/master/source_configurations.csv",
         "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json",
         "project/SOURCE_ASSIMILATION_STANDARD.md",
-        "project/SOURCE_FIRST_EXTRACTION_WORKFLOW.md"
+        "project/SOURCE_FIRST_EXTRACTION_WORKFLOW.md",
+        "data/reporting/existing_configuration_missing_data_analysis.metadata.json",
+        "data/reporting/jogger_current_cennik_20261208_source_gap_review.json",
+        "data/reporting/jogger_ecog120_manual_completeness.json",
+        "data/reporting/jogger_ecog120_manual_gap_evidence.spec",
+        "project/sources/dacia-pl-jogger-expression-current-web-evidence-20270101.md"
       ],
-      "residual_scope": "The existing missing-data analysis is dated 2026-12-23 and predates the 2027-01-01 Jogger Expression and Stepway/Jogger Extreme residual write-backs. Recompute from current main for all 96 active comparator configurations, including configurations previously unscoped or excluded by the stale report. Identify every comparison cell with no supported value or availability state, reuse retained source evidence, and resolve only with exact configuration evidence. Current configurator is the preferred source for current equipment/availability gaps; brochures/technical documentation are preferred where more precise for technical facts; cenniki remain authoritative for prices, commercial versions and facts they explicitly contain. Do not re-extract already reviewed PDFs/cenniki or infer not_available from omission."
+      "residual_scope": "The refreshed 2027-01-01 report accounts for all 96 active configurations: 86 have non-empty source-scoped completeness definitions, four Sandero Hybrid 155 configurations remain in an empty expected-slot placeholder, and six Bigster automatic configurations are separately assessed (94 equipment attributes source-covered, technical denominator undeclared, HDC remains Do sprawdzenia). The 86 source-scoped configurations have 27 remaining technical slots and 10 unique equipment gaps. All eight existing source-selection candidates are now explicitly exhausted; there is no eligible cennik candidate. Do not repeat cennik/PDF extraction. Continue with current official configurator/R-PLUG for current equipment/availability gaps and official brochures/technical documentation for technical facts, preserving exact configuration applicability."
+    },
+    "progress": {
+      "as_of": "2027-01-01",
+      "status": "in_progress",
+      "portfolio": {
+        "active_configurations": 96,
+        "source_scoped_active_configurations": 86,
+        "sandero_hybrid155_placeholder_configurations": 4,
+        "bigster_automatic_separately_assessed_configurations": 6,
+        "remaining_source_scoped_technical_slots": 27,
+        "remaining_unique_equipment_slots": 10,
+        "eligible_cennik_candidates": 0,
+        "exhausted_source_candidates": 8
+      },
+      "completed": [
+        "Recomputed the existing missing-data analysis from current main at 2027-01-01 and corrected active-only scope accounting; inactive configurations retained in historical scopes no longer count as current portfolio gaps.",
+        "Registered exact 2027-01-01 official Dacia Poland web evidence for Jogger Expression Eco-G 120 manual 5-seat and 7-seat configurations.",
+        "Added four exact configuration values: centre_console_variant and steering_wheel_material for each Jogger Expression manual seat count.",
+        "Removed the four resolved Jogger Expression manual slots from the missing-evidence spec; three Jogger manual technical gaps remain in that scope.",
+        "Recorded the already-reviewed Jogger MY26 2026-12-08 cennik as exhausted for nine residual slots; no cennik or PDF extraction was repeated."
+      ],
+      "remaining": [
+        "Define source-backed expected technical and equipment slots for the four active Sandero Hybrid 155 configurations; the current completeness file is only an empty placeholder despite retained source rows.",
+        "Resolve technical-scope boundaries for six active Bigster automatic configurations; 94 equipment attributes are source-covered, but technical denominator remains undeclared and HDC applicability is still Do sprawdzenia.",
+        "Resolve the remaining 27 technical and 10 unique equipment gaps in the 86 source-scoped active configurations using current configurator evidence or official technical documentation as appropriate."
+      ]
     }
   },
   "autonomy": {
@@ -595,14 +626,14 @@
     "rationale": "The run-51999034361 receipt consumer and canonical report generation are implemented. The canonical baseline-repair automation synchronized the state summary after the state checkpoint update. GitHub marks workflow runs on the latest bot-generated commit action_required; the branch must receive a user-authored checkpoint commit and then complete all six exact-head checks before merge."
   },
   "next_package_selection": "On 2027-01-01 the owner explicitly re-authorized a full missing-value audit and source-backed gap closure for all 96 active comparator configurations. The source hierarchy is fact-specific and temporal: current official configurator for current configuration/equipment gaps, official brochures/technical documentation where more precise for technical specifications, and cenniki for prices, commercial versions and facts explicitly stated. The cennik pass is already complete and must not be repeated.",
-  "rationale": "The current missing-data report is stale (as_of 2026-12-23) and does not include the latest 2027-01-01 write-backs. The owner has now authorized the full portfolio audit before a new 1.22.0 candidate is considered. This supersedes the earlier one-off-only restriction; the latest owner instruction is controlling.",
+  "rationale": "The active portfolio missing-data report has now been recomputed from 2027-01-01 master data. It shows 86 source-scoped active configurations, four Sandero Hybrid 155 placeholder scopes, six Bigster automatic configurations separately assessed, and no eligible cennik candidate. The owner-authorized task is now active; current configurator and official technical documentation are the next source classes.",
   "package_replanning": {
     "from_package_id": "stable_buyer_comparator_release_candidate_20261230_001",
     "to_package_id": "full_portfolio_missing_data_audit_20270101_001",
     "reason": "The owner re-authorized the full 96-configuration missing-value audit and source-backed gap closure before any new release candidate is prepared.",
     "decision_ref": "owner_instruction_2027-01-01_full_portfolio_missing_value_audit_and_fact_specific_source_hierarchy"
   },
-  "next_action": "Begin the full 96-configuration missing-value audit from current main. Recalculate the gap inventory after PR #1356, then use the fact-specific source hierarchy; do not prepare or publish 1.22.0 until the audit is complete.",
+  "next_action": "Continue the active full portfolio audit. Establish exact expected-slot scopes and inspect current official configurator evidence for four Sandero Hybrid 155 and six Bigster automatic configurations, then close the remaining source-scoped gaps. No repeat cennik/PDF extraction; no 1.22.0 publication.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -772,7 +803,7 @@
       "Preserve main branch protection and all six required checks.",
       "Do not use TinyFish."
     ],
-    "immediate_next_action": "Recompute the missing-value inventory for all 96 active configurations from current main and continue the source-backed gap audit. Do not create a release tag or publish 1.22.0 before the audit and separate owner approval.",
+    "immediate_next_action": "Continue the active full 96-configuration gap audit: define exact expected-slot scopes for four Sandero Hybrid 155 and six Bigster automatic configurations, then resolve the remaining source-scoped gaps. Reuse existing cennik/PDF evidence; do not repeat extraction. Do not publish 1.22.0 without separate explicit owner approval.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md",
     "priority_order": [
       "Full missing-value audit and source-backed gap closure across all 96 active configurations.",
