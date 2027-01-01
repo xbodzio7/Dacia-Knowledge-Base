@@ -16,7 +16,7 @@
 | Availability records | 11389–11398 | 10 | 0 | 0 | Exact page-4 equipment wording for Jogger Extreme 5/7-seat manual PDFs |
 | Sources | none | 0 | 0 | 0 | Reused existing source registrations |
 | Source mappings | none | 0 | 0 | 0 | Reused existing source-to-configuration relations |
-| Attributes / configurations | none | 0 | 0 | 0 | Existing canonical attributes and exact configurations only |
+| Completeness scopes | configuration_completeness.json; jogger_ecog120_manual_completeness.json | 0 | 2 | 0 | Add only source/date-scoped particulate_filter technical slots for the three exact configurations |\n| Attributes / configurations | none | 0 | 0 | 0 | Existing canonical attributes and exact configurations only |
 
 ## Change-impact matrix
 
@@ -25,8 +25,8 @@
 | Canonical registries | Exact IDs and referential integrity | PASS | artifact: data/master/configuration_attribute_values.csv | Observed: eight scalar records use existing active attributes, exact configuration codes and existing source codes; ten availability records use existing attributes and allowed statuses. |
 | Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/master/source_configurations.csv | Observed: all three configurations and their source mappings already exist; 5-seat and 7-seat evidence is kept separate. |
 | Portfolio summaries | Derived counts reconcile with emitted records | N/A | artifact: project/state.json | No model, version, configuration lifecycle or portfolio-membership change. |
-| Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: project/state.json | No comparison-scope or pair-definition change. |
-| Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | artifact: data/reporting/existing_configuration_missing_data_analysis.json | Observed: the existing missing-data analysis output now reflects the five resolved technical slots; its metadata remains needs_review. The separate PDF candidate reconciliation is preserved and flagged needs_review because candidate-level classifications were not recomputed. No new report was created. |
+| Comparison scopes | Supported inclusion and reconciled pair/scope totals | PASS | artifact: data/reporting/jogger_ecog120_manual_completeness.json | Observed: source/date-scoped particulate_filter slots are included only for Jogger Extreme 5/7-seat manual and Sandero Stepway Extreme manual; no sibling configuration receives inferred applicability. |
+| Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | artifact: data/reporting/existing_configuration_missing_data_analysis.json | Observed: the existing missing-data analysis output reflects the five resolved technical slots and updated source-scoped expectations; its metadata remains needs_review. The separate PDF candidate reconciliation is preserved and flagged needs_review because candidate-level classifications were not recomputed. No new report was created. |
 | Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: data/master/configuration_attribute_values.csv | No release asset or export definition changed. |
 | Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: tests/test_configurator_residual_facts.py | Observed: one focused regression asserts all 18 records exactly once, including source, date, status/value and verbatim evidence notes. |
 | Tooling | Isolated package/release tests; no real remote access | N/A | artifact: tools/import_current_configurator_pdfs_completion_20260809.py | No importer, validator or workflow code changed; the existing page ledger was reused without re-extraction. |
