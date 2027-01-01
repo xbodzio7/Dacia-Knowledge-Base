@@ -10,16 +10,19 @@ This document defines the mandatory operational order for extracting vehicle dat
 
 The goal is to prevent a live configurator from becoming an accidental replacement for a dated documentary source and to prevent duplicate extraction of facts that are already covered by the primary source.
 
-## Source priority
+## Source selection by fact type
 
-For a defined model year, market and validity date, use the following order:
+Do not apply a rigid global ranking. Select the best official source for the information being established and the time period it describes:
 
-1. **Official dated price list / brochure** — primary source for the historical product state.
-2. **Other official dated documentary sources** — used to complete or clarify the primary source when their scope is explicit.
-3. **Official interactive configurator** — used after documentary extraction and gap analysis to fill genuine omissions, resolve configuration dependencies, or record current-web differences whose effective date is not established.
-4. **Other sources** — only when explicitly permitted by the package scope and with provenance.
+- **Current configuration and equipment state:** use the current official Polish configurator (including R-PLUG where applicable) for exact current availability, packages, option dependencies and configuration-specific facts missing from the already-reviewed cennik. Verify and record the complete selected configuration and observation date.
+- **Technical specifications:** prefer an official brochure, technical sheet or homologation document when it gives a more precise, dated value and clear applicability. Use the configurator for genuine omissions or when it is the best exact-configuration source.
+- **Prices, commercial versions and option prices:** use the applicable official Polish cennik. It also remains authoritative for other facts it explicitly states within its validity period.
+- **Historical facts:** retain the dated source that establishes the historical product state. A current configurator observation must not silently replace it.
+- **Other facts:** use another official source when its scope and date are explicit; non-official sources require explicit package permission and clear labelling.
 
-A current undated configurator observation must not silently overwrite a dated historical value.
+The best source depends on fact type, exact configuration and temporal target. Where sources disagree, reconcile their dates, applicability and precision; retain the conflict and provenance rather than mechanically choosing one source class. Reuse repository evidence and do not repeat completed extraction. If the applicable cennik has already been checked and does not contain the missing fact, proceed to the source best suited to that fact instead of re-reading the cennik.
+
+For every candidate fact, verify the exact model, market, version, engine/fuel, transmission, seat count and other relevant selectors. Record source identity, exact evidence, observation/effective date and configuration mapping. An omitted item is not `not_available`; that status requires an explicit source statement covering the exact configuration.
 
 ## Mandatory extraction sequence
 
