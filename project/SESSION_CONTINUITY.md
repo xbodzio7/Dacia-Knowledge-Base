@@ -223,3 +223,14 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - Keep the 1.22.0 release candidate paused until the full audit is complete. A public stable release still requires separate explicit owner approval. Preserve all six required checks and protected `main`.
 
 - State-transition validation follow-up: PR #1356 was squash-merged, so its original package branch commit `63d45ee1b911651d2bfcdb1fcd2828d42b6aee32` is not an ancestor of current `main`. The canonical completion anchor in `project/state.json` is therefore the actual merge commit `71ee5598dc41fb2313eebc3c6924066968a1c1b7`, which contains the completed package. The package receipt and source evidence remain unchanged.
+
+
+## Full portfolio missing-value audit — progress 2027-01-01
+
+- PR #1358 is the active audit package. The existing missing-data analysis has been recomputed from current master data as of 2027-01-01; it now filters historical scope references to active configurations only.
+- Portfolio accounting is now explicit: **96 active configurations** = 86 with non-empty source-scoped completeness definitions + 4 Sandero Hybrid 155 configurations with empty expected-slot placeholders + 6 Bigster automatic configurations separately assessed.
+- The 86 source-scoped configurations have **27 remaining technical slots** and **10 unique equipment gaps**. The report retains 8 exhausted source candidates and selects no further cennik candidate.
+- Four Jogger Expression Eco-G 120 manual values have been added from exact official Dacia Poland web evidence: centre-console variant and steering-wheel material, separately for 5-seat and 7-seat configurations. The source capture is `project/sources/dacia-pl-jogger-expression-current-web-evidence-20270101.md`.
+- The Jogger MY26 2026-12-08 cennik has been recorded as exhausted for its nine remaining missing slots. Do not repeat cennik or PDF extraction; continue with current configurator/R-PLUG for current equipment and official brochures/technical documents for technical facts.
+- Remaining special scope work: define expected slots for the four Sandero Hybrid 155 configurations; establish technical completeness for six Bigster automatic configurations while preserving the unresolved HDC applicability decision; then continue resolving the 27 technical and 10 unique equipment gaps in the 86 scoped configurations.
+- Keep 1.22.0 paused until the full audit is complete. Public release still requires separate explicit owner approval.
