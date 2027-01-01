@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "as_of": "2027-01-01",
+  "kind": "source_gap_review",
+  "model_code": "jogger",
+  "source_code": "src_pl_jogger_price_my26_20261208",
+  "selected_by": "owner_authorized_full_portfolio_missing_value_audit",
+  "scope": {
+    "configurations": [
+      "jogger_essential_5seat_ecog120_manual",
+      "jogger_extreme_5seat_ecog120_manual",
+      "jogger_extreme_7seat_ecog120_manual",
+      "jogger_extreme_5seat_hybrid155_automatic",
+      "jogger_extreme_7seat_hybrid155_automatic",
+      "jogger_expression_5seat_ecog120_automatic",
+      "jogger_expression_7seat_ecog120_automatic"
+    ],
+    "remaining_missing_technical": 9,
+    "remaining_missing_equipment": 0,
+    "technical_slots": [
+      {
+        "configuration_code": "jogger_essential_5seat_ecog120_manual",
+        "attribute_code": "infotainment_screen_size",
+        "fuel_type_code": ""
+      },
+      {
+        "configuration_code": "jogger_extreme_5seat_ecog120_manual",
+        "attribute_code": "key_count",
+        "fuel_type_code": ""
+      },
+      {
+        "configuration_code": "jogger_extreme_7seat_ecog120_manual",
+        "attribute_code": "key_count",
+        "fuel_type_code": ""
+      },
+      {
+        "configuration_code": "jogger_extreme_5seat_hybrid155_automatic",
+        "attribute_code": "key_count",
+        "fuel_type_code": ""
+      },
+      {
+        "configuration_code": "jogger_extreme_7seat_hybrid155_automatic",
+        "attribute_code": "key_count",
+        "fuel_type_code": ""
+      },
+      {
+        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
+        "attribute_code": "elasticity_80_120",
+        "fuel_type_code": "lpg"
+      },
+      {
+        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
+        "attribute_code": "elasticity_80_120",
+        "fuel_type_code": "petrol"
+      },
+      {
+        "configuration_code": "jogger_expression_7seat_ecog120_automatic",
+        "attribute_code": "elasticity_80_120",
+        "fuel_type_code": "lpg"
+      },
+      {
+        "configuration_code": "jogger_expression_7seat_ecog120_automatic",
+        "attribute_code": "elasticity_80_120",
+        "fuel_type_code": "petrol"
+      }
+    ]
+  },
+  "source_inventory": {
+    "official_source": "Dacia Poland Jogger MY26 price list effective 2026-12-08",
+    "source_sha256": "80ec9c34596011521d115ce32345615fdd19902fb3b0541c88e7f7fef48824da",
+    "page_count": 9,
+    "changed_pages_vs_2026_11_02": [
+      1,
+      9
+    ],
+    "reused_identical_pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "page_evidence": [
+      {
+        "pages": [
+          3,
+          4
+        ],
+        "scope": "standard equipment and option matrices",
+        "status": "reused_existing_review"
+      },
+      {
+        "pages": [
+          5
+        ],
+        "scope": "technical table",
+        "status": "reused_existing_review"
+      },
+      {
+        "pages": [
+          9
+        ],
+        "scope": "new page text and performance/options",
+        "status": "reviewed_in_2026_12_08_reconciliation"
+      }
+    ],
+    "prior_reconciliation": "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json"
+  },
+  "reconciliation": {
+    "classification": "source_exhausted_not_stated",
+    "resolved_unique_slots": 0,
+    "remaining_unique_slots": 9,
+    "remaining_slots": [
+      {
+        "configuration_code": "jogger_essential_5seat_ecog120_manual",
+        "attribute_code": "infotainment_screen_size",
+        "fuel_type_code": "",
+        "reason": "not_stated_in_applicable_cennik_equipment_or_technical_tables"
+      },
+      {
+        "configuration_code": "jogger_extreme_5seat_ecog120_manual",
+        "attribute_code": "key_count",
+        "fuel_type_code": "",
+        "reason": "not_stated_in_applicable_cennik_equipment_or_technical_tables"
+      },
+      {
+        "configuration_code": "jogger_extreme_7seat_ecog120_manual",
+        "attribute_code": "key_count",
+        "fuel_type_code": "",
+        "reason": "not_stated_in_applicable_cennik_equipment_or_technical_tables"
+      },
+      {
+        "configuration_code": "jogger_extreme_5seat_hybrid155_automatic",
+        "attribute_code": "key_count",
+        "fuel_type_code": "",
+        "reason": "not_stated_in_applicable_cennik_equipment_or_technical_tables"
+      },
+      {
+        "configuration_code": "jogger_extreme_7seat_hybrid155_automatic",
+        "attribute_code": "key_count",
+        "fuel_type_code": "",
+        "reason": "not_stated_in_applicable_cennik_equipment_or_technical_tables"
+      },
+      {
+        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
+        "attribute_code": "elasticity_80_120",
+        "fuel_type_code": "lpg",
+        "reason": "explicitly_not_stated_in_current_cennik; Eco-G 100/manual brochure values are not transferable"
+      },
+      {
+        "configuration_code": "jogger_expression_5seat_ecog120_automatic",
+        "attribute_code": "elasticity_80_120",
+        "fuel_type_code": "petrol",
+        "reason": "explicitly_not_stated_in_current_cennik; Eco-G 100/manual brochure values are not transferable"
+      },
+      {
+        "configuration_code": "jogger_expression_7seat_ecog120_automatic",
+        "attribute_code": "elasticity_80_120",
+        "fuel_type_code": "lpg",
+        "reason": "explicitly_not_stated_in_current_cennik; Eco-G 100/manual brochure values are not transferable"
+      },
+      {
+        "configuration_code": "jogger_expression_7seat_ecog120_automatic",
+        "attribute_code": "elasticity_80_120",
+        "fuel_type_code": "petrol",
+        "reason": "explicitly_not_stated_in_current_cennik; Eco-G 100/manual brochure values are not transferable"
+      }
+    ],
+    "boundary": "The applicable Polish Jogger MY26 cennik has already been reconciled. The 2026-12-08 capture changes pages 1 and 9; pages 2–8 are text-identical to the retained 2026-11-02 capture, so existing page 3–5 evidence was reused without re-rendering or re-extraction. The remaining nine slots are not stated in the applicable cennik. The four Eco-G 120 automatic elasticity slots are explicitly documented as not stated; the other five are absent from the cennik's applicable equipment/technical tables. These are source gaps, not evidence of unavailability or non-applicability."
+  },
+  "next_source_direction": "Do not repeat the Jogger cennik review. Continue with the current official Polish configurator/R-PLUG for current equipment and exact configuration facts, and official brochures/technical documentation for technical specifications. Keep every unresolved slot tied to its exact seat count, grade, powertrain, fuel and transmission."
+}
