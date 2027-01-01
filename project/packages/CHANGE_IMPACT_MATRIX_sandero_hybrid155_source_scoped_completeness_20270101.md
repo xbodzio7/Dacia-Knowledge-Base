@@ -54,7 +54,7 @@
 
 | Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
-| Initial comparison-bundle and release regression runs failed because the expanded Sandero scope omitted the legacy top-level/per-configuration `source_code` consumed by price-comparison tooling | brittle test / compatibility contract | artifact: `data/reporting/sandero_hybrid155_automatic_completeness.json`; artifacts: `tools/reporting/configuration_scope.py`, `tools/reporting/configuration_comparison_bundle.py` | Retain the August source code at the scope root and on each configuration reference while keeping the new independent dated `source_scopes` for completeness assessment | Fix committed; exact-head reruns pending |
+| Initial comparison-bundle/release regression runs exposed two legacy scope-contract requirements: non-empty top-level/per-configuration `source_code` and schema `version: 1` | brittle test / compatibility contract | artifact: `data/reporting/sandero_hybrid155_automatic_completeness.json`; artifacts: `tools/reporting/configuration_scope.py`, `tools/_configuration_comparison_base.py` | Preserve the legacy `version: 1`, root/per-configuration August `source_code` fields, and the new independent dated `source_scopes` used only by the full-portfolio assessment | Compatibility fixes committed; exact-head reruns pending |
 
 ## Closure
 
