@@ -1,0 +1,171 @@
+{
+  "report_metadata": {
+    "report_id": "exact_configurator_residual_facts_20270101_001",
+    "package_id": "exact_configurator_residual_facts_20270101_001",
+    "report_type": "package_completion_receipt",
+    "generated_on": "2027-01-01",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "base_sha": "ede4c0e70326c1147fc18f672349b60a3905769f",
+    "pull_request": 1356,
+    "impact_matrix": "project/packages/CHANGE_IMPACT_MATRIX_exact_configurator_residual_facts_20270101.md"
+  },
+  "status": "complete",
+  "summary": {
+    "configuration_values_added": 8,
+    "availability_records_added": 10,
+    "source_scoped_completeness_slots_added": 3,
+    "remaining_jogger_manual_technical_gaps": 7,
+    "existing_missing_data_analysis_metadata_status": "needs_review",
+    "verified_pdf_candidate_reconciliation_status": "needs_review",
+    "new_analytical_reports_created": 0,
+    "pdf_pages_reextracted": 0,
+    "new_source_registrations": 0,
+    "new_configuration_mappings": 0
+  },
+  "configurations": [
+    {
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_manual",
+      "value_records": [
+        {
+          "id": 9355,
+          "attribute_code": "centre_console_variant",
+          "value": "storage with armrest",
+          "source_code": "src_pl_cfgpdf_sandero_stepway_iii_extreme_ecog120_manual_20260809",
+          "page": 3
+        },
+        {
+          "id": 9356,
+          "attribute_code": "particulate_filter",
+          "value": true,
+          "source_code": "src_pl_cfgpdf_sandero_stepway_iii_extreme_ecog120_manual_20260809",
+          "page": 4
+        }
+      ],
+      "completeness_scope": "data/reporting/configuration_completeness.json"
+    },
+    {
+      "configuration_code": "jogger_extreme_5seat_ecog120_manual",
+      "value_records": [
+        {
+          "id": 9357,
+          "attribute_code": "centre_console_variant",
+          "value": "storage with armrest",
+          "source_code": "src_pl_cfgpdf_jogger_extreme_5seat_ecog120_manual_20260809",
+          "page": 3
+        },
+        {
+          "id": 9358,
+          "attribute_code": "steering_wheel_material",
+          "value": "eco_leather",
+          "source_code": "src_pl_cfgpdf_jogger_extreme_5seat_ecog120_manual_20260809",
+          "page": 3
+        },
+        {
+          "id": 9359,
+          "attribute_code": "particulate_filter",
+          "value": true,
+          "source_code": "src_pl_cfgpdf_jogger_extreme_5seat_ecog120_manual_20260809",
+          "page": 4
+        }
+      ],
+      "availability_records": [
+        {
+          "id": 11389,
+          "attribute_code": "alcohol_interlock_preparation",
+          "status": "standard"
+        },
+        {
+          "id": 11390,
+          "attribute_code": "seat_belt_reminder",
+          "status": "standard"
+        },
+        {
+          "id": 11391,
+          "attribute_code": "driver_seat_belt_height_adjustment",
+          "status": "not_available"
+        },
+        {
+          "id": 11392,
+          "attribute_code": "rear_three_point_seat_belts",
+          "status": "standard"
+        },
+        {
+          "id": 11393,
+          "attribute_code": "automatic_door_locking",
+          "status": "standard"
+        }
+      ],
+      "completeness_scope": "data/reporting/jogger_ecog120_manual_completeness.json"
+    },
+    {
+      "configuration_code": "jogger_extreme_7seat_ecog120_manual",
+      "value_records": [
+        {
+          "id": 9360,
+          "attribute_code": "centre_console_variant",
+          "value": "storage with armrest",
+          "source_code": "src_pl_cfgpdf_jogger_extreme_7seat_ecog120_manual_20260809",
+          "page": 3
+        },
+        {
+          "id": 9361,
+          "attribute_code": "steering_wheel_material",
+          "value": "eco_leather",
+          "source_code": "src_pl_cfgpdf_jogger_extreme_7seat_ecog120_manual_20260809",
+          "page": 3
+        },
+        {
+          "id": 9362,
+          "attribute_code": "particulate_filter",
+          "value": true,
+          "source_code": "src_pl_cfgpdf_jogger_extreme_7seat_ecog120_manual_20260809",
+          "page": 4
+        }
+      ],
+      "availability_records": [
+        {
+          "id": 11394,
+          "attribute_code": "alcohol_interlock_preparation",
+          "status": "standard"
+        },
+        {
+          "id": 11395,
+          "attribute_code": "seat_belt_reminder",
+          "status": "standard"
+        },
+        {
+          "id": 11396,
+          "attribute_code": "driver_seat_belt_height_adjustment",
+          "status": "not_available"
+        },
+        {
+          "id": 11397,
+          "attribute_code": "rear_three_point_seat_belts",
+          "status": "standard"
+        },
+        {
+          "id": 11398,
+          "attribute_code": "automatic_door_locking",
+          "status": "standard"
+        }
+      ],
+      "completeness_scope": "data/reporting/jogger_ecog120_manual_completeness.json"
+    }
+  ],
+  "evidence": {
+    "page_ledger": "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json",
+    "source_codes": [
+      "src_pl_cfgpdf_sandero_stepway_iii_extreme_ecog120_manual_20260809",
+      "src_pl_cfgpdf_jogger_extreme_5seat_ecog120_manual_20260809",
+      "src_pl_cfgpdf_jogger_extreme_7seat_ecog120_manual_20260809"
+    ],
+    "scope_review": "Existing exact source/configuration registrations were reused. The 5-seat and 7-seat Jogger PDFs were assessed independently."
+  },
+  "unresolved": [
+    "Jogger Extreme 5-seat and 7-seat key_count remains unreported; Keyless Entry does not establish the number of supplied keys.",
+    "Jogger Rescue Code and glass_sunroof remain unconfirmed.",
+    "Emergency stop signal is not stated in the saved exact Jogger configurator PDFs and was not inferred.",
+    "Jogger Expression centre_console_variant and steering_wheel_material remain unresolved; no values were transferred from Extreme.",
+    "Duster was unchanged because the selected scoped values and availability slots were already populated."
+  ]
+}
