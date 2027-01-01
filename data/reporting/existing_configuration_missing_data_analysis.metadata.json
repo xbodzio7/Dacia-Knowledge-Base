@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "report_id": "existing_configuration_missing_data_analysis",
-  "generated_at": "2027-01-01T11:05:40+00:00",
+  "generated_at": "2027-01-01T20:21:40+00:00",
   "repository": "xbodzio7/Dacia-Knowledge-Base",
-  "base_commit_sha": "33340e13fdde7ecbfa22cf470facee4fc07c9ae8",
+  "base_commit_sha": "4af536ae5541ccbc3bc756186227133938ee50fb",
   "input_files": [
     {
       "path": "data/master/configuration_attribute_availability.csv",
@@ -17,8 +17,8 @@
     },
     {
       "path": "data/master/configuration_attribute_values.csv",
-      "git_blob_sha": "0f6239678e3eddeff90a20f9959942bd88a3e036",
-      "sha256": "9574bb578f19cd8e6c5851b43fc1cd36e6db144c225295ed450ff2311b2e4dcf"
+      "git_blob_sha": "02c3af2af1d776726c7584476a6b79ccdca619ec",
+      "sha256": "fcb3135051c99efe490a79790057507ce85eb5804e4b58aecfaa2d814f0604d1"
     },
     {
       "path": "data/master/configurations.csv",
@@ -47,8 +47,8 @@
     },
     {
       "path": "data/reporting/bigster_mildhybridg140_4x2_automatic_completeness.json",
-      "git_blob_sha": "e0c849feffdd1641e90d8d56528f03345f3cfebd",
-      "sha256": "cf2d9a2823719e260a5dfd23a566761939fb8d73939d65d1805b71688a74fa00"
+      "git_blob_sha": "1aae5c6bec4895fb3934c639878401357356b769",
+      "sha256": "8171247c6e4cde0707371ccb68d843e13871757d473362c2eca3359bc21f0b3b"
     },
     {
       "path": "data/reporting/bigster_mildhybridg140_4x2_manual_completeness.json",
@@ -62,8 +62,8 @@
     },
     {
       "path": "data/reporting/bigster_tribrid150_4x4_automatic_completeness.json",
-      "git_blob_sha": "c8c514862f16cdc77b28effdc06f2ef673aa5cdc",
-      "sha256": "13be9ce9d63b44fc70cbdc84d77983487e4fa50b6b0161d698cd7dc0bf90f6a4"
+      "git_blob_sha": "633a273d26237d079dc526d4a144d75a6e490412",
+      "sha256": "215ed92dce716c92034102652f986b3074869ae70f11c5b3fd7cde2b85174095"
     },
     {
       "path": "data/reporting/configuration_completeness.json",

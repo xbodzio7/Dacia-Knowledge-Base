@@ -21,12 +21,12 @@
       "sandero_stepway_iii_extreme_hybrid155_automatic"
     ],
     "unique_scoped_configuration_count": 86,
-    "unique_missing_technical_slot_count": 27,
+    "unique_missing_technical_slot_count": 23,
     "unique_missing_equipment_slot_count": 10,
     "active_configuration_count": 86,
     "completeness_scope_count": 25,
     "scoped_configuration_count": 93,
-    "missing_technical_count": 27,
+    "missing_technical_count": 23,
     "missing_equipment_count": 12,
     "classified_not_applicable_count": 26,
     "candidate_count": 8,
@@ -884,19 +884,8 @@
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_expression_ecog120_automatic_completeness.json",
       "expected_technical": 54,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -908,19 +897,8 @@
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_expression_ecog120_automatic_completeness.json",
       "expected_technical": 54,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "lpg",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "elasticity_80_120",
-          "fuel_type_code": "petrol",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1416,16 +1394,6 @@
   ],
   "ranked_candidates": [
     {
-      "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20261208",
-      "configuration_count": 13,
-      "missing_technical": 9,
-      "missing_equipment": 0,
-      "weighted_impact": 27,
-      "selection_status": "source_exhausted_not_stated",
-      "source_review_path": "jogger_current_cennik_20261208_source_gap_review.json"
-    },
-    {
       "model_code": "sandero",
       "source_code": "src_pl_sandero_official_web_configurations_20260723",
       "configuration_count": 2,
@@ -1434,6 +1402,16 @@
       "weighted_impact": 26,
       "selection_status": "source_exhausted_not_stated",
       "source_review_path": "sandero_official_web_source_gap_review.json"
+    },
+    {
+      "model_code": "jogger",
+      "source_code": "src_pl_jogger_price_my26_20261208",
+      "configuration_count": 13,
+      "missing_technical": 5,
+      "missing_equipment": 0,
+      "weighted_impact": 15,
+      "selection_status": "source_exhausted_not_stated",
+      "source_review_path": "jogger_current_cennik_20261208_source_gap_review.json"
     },
     {
       "model_code": "sandero",

@@ -44,7 +44,7 @@ class JoggerElasticityCompletenessContextTest(unittest.TestCase):
             slot_count += len(slots)
         self.assertEqual(slot_count, 6)
 
-    def test_all_32_jogger_observations_are_historically_source_scoped(self) -> None:
+    def test_original_historical_scope_and_four_later_exact_rows(self) -> None:
         later_configurations = {
             "jogger_expression_5seat_ecog120_automatic",
             "jogger_expression_7seat_ecog120_automatic",
@@ -55,19 +55,36 @@ class JoggerElasticityCompletenessContextTest(unittest.TestCase):
             encoding="utf-8-sig", newline=""
         ) as handle:
             all_rows = list(csv.DictReader(handle))
-        unsupported_later_variants = [
-            row for row in all_rows
-            if row["source_code"] == source_code
-            and row["attribute_code"] == "elasticity_80_120"
-            and row["configuration_code"] in later_configurations
-        ]
-        self.assertEqual(unsupported_later_variants, [])
         observations = [
             row for row in all_rows
             if row["source_code"] == source_code
             and row["attribute_code"] == "elasticity_80_120"
         ]
-        self.assertEqual(len(observations), 32)
+        historical_observations = [
+            row for row in observations
+            if row["configuration_code"] not in later_configurations
+        ]
+        imported_later = [
+            row for row in observations
+            if row["configuration_code"] in later_configurations
+        ]
+        self.assertEqual(len(historical_observations), 32)
+        self.assertEqual(len(imported_later), 4)
+        expected_later = {
+            ("jogger_expression_5seat_ecog120_automatic", "lpg", "4"): ("8.3", "9371"),
+            ("jogger_expression_5seat_ecog120_automatic", "petrol", "4"): ("9.2", "9372"),
+            ("jogger_expression_7seat_ecog120_automatic", "lpg", "4"): ("8.7", "9373"),
+            ("jogger_expression_7seat_ecog120_automatic", "petrol", "4"): ("9.5", "9374"),
+        }
+        self.assertEqual(
+            {
+                (row["configuration_code"], row["fuel_type_code"], row["gear_number"]):
+                (row["value"], row["id"])
+                for row in imported_later
+            },
+            expected_later,
+        )
+        self.assertTrue(all(row["observation_date"] == source_date for row in imported_later))
 
         with (ROOT / "data/master/configurations.csv").open(
             encoding="utf-8-sig", newline=""
@@ -80,6 +97,7 @@ class JoggerElasticityCompletenessContextTest(unittest.TestCase):
                 row["configuration_code"]
                 for row in csv.DictReader(handle)
                 if row["source_code"] == source_code
+                and row["configuration_code"] not in later_configurations
             }
         historically_available = {
             code
@@ -87,12 +105,12 @@ class JoggerElasticityCompletenessContextTest(unittest.TestCase):
             if code in configurations
             and is_available_on_source_date(configurations[code], source_date)
         }
-        observed_configurations = {row["configuration_code"] for row in observations}
+        observed_configurations = {
+            row["configuration_code"] for row in historical_observations
+        }
         self.assertEqual(len(observed_configurations), 22)
         self.assertTrue(observed_configurations <= historically_available)
-        self.assertTrue(
-            all(row["gear_number"] == "4" for row in observations)
-        )
+        self.assertTrue(all(row["gear_number"] == "4" for row in observations))
         self.assertTrue(
             all(row["fuel_type_code"] in {"lpg", "petrol"} for row in observations)
         )

@@ -20,7 +20,7 @@ SPEC_PATH = (
 
 
 class JoggerExpressionEcoG120AutomaticElasticityTests(unittest.TestCase):
-    def test_exact_four_source_backed_slots_are_missing_and_plan_only(self) -> None:
+    def test_exact_four_source_backed_rows_are_already_imported(self) -> None:
         spec = importer.load_spec(SPEC_PATH)
 
         self.assertEqual(spec.attribute_code, "elasticity_80_120")
@@ -67,11 +67,18 @@ class JoggerExpressionEcoG120AutomaticElasticityTests(unittest.TestCase):
         plan = importer.plan_import(ROOT, spec)
 
         self.assertEqual(len(plan.expected_rows), 4)
-        self.assertEqual(plan.existing_rows, ())
-        self.assertEqual(len(plan.missing_rows), 4)
+        self.assertEqual(len(plan.existing_rows), 4)
+        self.assertEqual(plan.missing_rows, ())
         self.assertEqual(
-            [row["id"] for row in plan.missing_rows],
+            [row["id"] for row in plan.existing_rows],
             ["9371", "9372", "9373", "9374"],
+        )
+        self.assertEqual(
+            {
+                (row["configuration_code"], row["fuel_type_code"], row["gear_number"]): row["value"]
+                for row in plan.existing_rows
+            },
+            expected,
         )
 
 
