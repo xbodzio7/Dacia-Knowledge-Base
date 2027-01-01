@@ -234,3 +234,14 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - The Jogger MY26 2026-12-08 cennik has been recorded as exhausted for its nine remaining missing slots. Do not repeat cennik or PDF extraction; continue with current configurator/R-PLUG for current equipment and official brochures/technical documents for technical facts.
 - Remaining special scope work: define expected slots for the four Sandero Hybrid 155 configurations; establish technical completeness for six Bigster automatic configurations while preserving the unresolved HDC applicability decision; then continue resolving the 27 technical and 10 unique equipment gaps in the 86 scoped configurations.
 - Keep 1.22.0 paused until the full audit is complete. Public release still requires separate explicit owner approval.
+
+## PR #1360 merged — Bigster automatic completeness scope closed — 2027-01-01
+
+- PR #1360 was squash-merged to `main` as `354284795f5f8c92202dbed031f971df7f289559`; final PR head: `54af60d1a594938c7b96c71374d2de6566085a93`.
+- All six required checks passed on that exact final head: Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, and Repository state / project-state --check. The final compare before merge showed the PR targeted the then-current main SHA `7ceea4185f18ae85b9bfc120cce4a6ee42b6f0a4`, was zero commits behind, and was mergeable. Squash merge used the expected-head SHA guard.
+- The two existing Bigster completeness scopes now define 37 exact technical slots (34 distinct attributes) and 94 equipment attributes for each of the six active automatic configurations. Each configuration reconciles 37/37 source-linked technical slots and 94/94 equipment attributes against the existing Polish MY26 cennik source `src_pl_bigster_price_my26_20261001`.
+- No master-data observations, availability records, source registrations, mappings, attributes or configurations were added. The existing HDC applicability question remains a separate unresolved boundary; no HDC value or applicability was inferred.
+- The required package-specific change-impact matrix was added after the initial Quality run identified its absence. All checks were rerun on the resulting final PR head before merge.
+- The canonical `project/state.json` checkpoint records PR #1360 as complete. The generated `project/STATE_SUMMARY.md` remains semantically unchanged because portfolio/master-data baseline counts and package headings did not change.
+- Next: define source-backed expected technical/equipment slots for the four Sandero Hybrid 155 configurations by reconciling already-retained observations, exact source mappings and evidence. Do not repeat cennik/PDF extraction and do not infer a selected configuration from a default configurator state. Then resume the 27 technical and 10 unique equipment gaps in the 86 source-scoped configurations. Keep 1.22.0 paused.
+
