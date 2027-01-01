@@ -191,3 +191,15 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - Essential remains `not_available` per the printed dash. No new source, technical attribute, configuration observation, analytical report or release asset is added.
 - PR #1354 initially failed the mandatory change-impact-matrix gate; the required single package-specific matrix is now included. Preserve all six required checks and merge only after they pass on the exact final head.
 - After merge, verify the published comparator in Opera; do not claim click-testing. Stable release tagging remains blocked on explicit owner approval.
+
+
+## Owner-approved one-off configurator residual closure — 2027-01-01
+
+- The owner gave a newer, narrowly scoped instruction to re-check the remaining missing parameter cells and write back only exact source-confirmed facts for the existing Sandero Stepway Extreme Eco-G 120 manual and Jogger Extreme Eco-G 120 manual 5/7-seat configurations. This is a one-off exception; it does not reopen general data assimilation.
+- Reused the retained exact-configuration page text in `project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json`; no PDF was re-rendered or re-extracted.
+- Added 8 scalar values: `centre_console_variant` for Stepway and both Jogger seat counts; `steering_wheel_material=eco_leather` for both Jogger seat counts; and `particulate_filter=true` for Stepway and both Jogger seat counts.
+- Added 10 Jogger availability records, five per seat-count configuration: alcohol-interlock preparation standard, seat-belt reminder standard, driver belt-height adjustment not available, rear three-point belts standard, and automatic door locking standard.
+- Existing source registrations and source-to-configuration relations were reused. No new attributes, configurations, sources, source mappings, import specifications or reports were added.
+- Duster remained unchanged because its scoped technical/equipment slots were already populated, including particulate-filter=true.
+- Do not infer a key count from Keyless Entry. The saved PDFs do not state Rescue Code or a glass sunroof for Jogger; emergency-stop signal is not imported from the saved PDFs. Keep these unresolved unless exact current configuration evidence is registered.
+- After this package is validated and merged, return to the stable release candidate. No further data additions are authorized without a new owner instruction; stable release tagging still requires explicit owner approval.
