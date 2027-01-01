@@ -26,7 +26,7 @@ class JoggerExpressionEcoG120AutomaticElasticityTests(unittest.TestCase):
         self.assertEqual(spec.attribute_code, "elasticity_80_120")
         self.assertEqual(spec.observation_date, "2025-12-17")
         self.assertEqual(spec.source_page, 19)
-        self.assertEqual(spec.id_start, 9355)
+        self.assertEqual(spec.id_start, 9363)
         self.assertEqual(len(spec.rows), 4)
 
         expected = {
