@@ -3,7 +3,7 @@
 ## Package identity
 
 - Package: `sandero_hybrid155_source_scoped_completeness_20270101`
-- PR: pending creation
+- PR: #1362 — https://github.com/xbodzio7/Dacia-Knowledge-Base/pull/1362
 - Base SHA: `f01a5506ebdd751eec604b67891c0ffb29263e0b`
 - Candidate head SHA: pending exact-head validation
 - Change owner: project owner-authorized full portfolio missing-value audit
