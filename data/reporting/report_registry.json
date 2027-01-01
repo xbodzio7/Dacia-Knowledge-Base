@@ -138,11 +138,9 @@
     {
       "report_id": "exact_configurator_residual_facts_20270101_001",
       "json_path": "project/packages/COMPLETION_RECEIPT_exact_configurator_residual_facts_20270101.json",
-      "report_paths": [
-        "project/packages/COMPLETION_RECEIPT_exact_configurator_residual_facts_20270101.json"
-      ],
       "depends_on": [],
-      "depends_on_paths": []
+      "depends_on_paths": [],
+      "markdown_path": "data/reporting/exact_configurator_residual_facts_completion_20270101.md"
     },
     {
       "report_id": "existing_configuration_missing_data_analysis",
