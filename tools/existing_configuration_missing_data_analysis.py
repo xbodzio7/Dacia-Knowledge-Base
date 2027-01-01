@@ -245,62 +245,162 @@ def portfolio_scope_assessments(
                 )
                 if code not in unscoped_configuration_codes:
                     continue
-                value_rows = [
-                    row for row in scalar_rows
-                    if row.get("configuration_code") == code
-                ]
-                availability = [
-                    row for row in availability_rows
-                    if row.get("configuration_code") == code
-                    and (
-                        not row.get("observation_date")
-                        or row.get("observation_date", "") <= scope_as_of_value
+                source_results: list[dict[str, object]] = []
+                for source_scope in (
+                    ref.get("source_scopes", []) if isinstance(ref, dict) else []
+                ):
+                    source = str(source_scope.get("source_code", ""))
+                    source_date = str(source_scope.get("effective_from", ""))
+                    if source_date and source_date > scope_as_of_value:
+                        continue
+                    technical_slots = {
+                        (
+                            str(item.get("attribute_code", "")),
+                            str(item.get("fuel_type_code", "")),
+                        )
+                        for item in source_scope.get("technical_slots", [])
+                    }
+                    technical_rows = [
+                        row for row in scalar_rows
+                        if row.get("configuration_code") == code
+                        and row.get("source_code", "") == source
+                        and (
+                            not row.get("observation_date")
+                            or row.get("observation_date", "") <= scope_as_of_value
+                        )
+                    ]
+                    matched_technical = {
+                        (
+                            row.get("attribute_code", ""),
+                            row.get("fuel_type_code", ""),
+                        )
+                        for row in technical_rows
+                    }
+                    missing_technical = sorted(technical_slots - matched_technical)
+                    equipment_attributes = {
+                        str(item) for item in source_scope.get("equipment_attributes", [])
+                    }
+                    exact_availability = [
+                        row for row in availability_rows
+                        if row.get("configuration_code") == code
+                        and row.get("source_code", "") == source
+                        and (
+                            not row.get("observation_date")
+                            or row.get("observation_date", "") <= scope_as_of_value
+                        )
+                    ]
+                    matched_equipment = {
+                        row.get("attribute_code", "") for row in exact_availability
+                    }
+                    missing_equipment = sorted(equipment_attributes - matched_equipment)
+                    source_results.append(
+                        {
+                            "source_code": source,
+                            "effective_from": source_date,
+                            "technical_value_rows": len(technical_rows),
+                            "expected_technical_slots": len(technical_slots),
+                            "source_matched_technical_slots": len(
+                                technical_slots.intersection(matched_technical)
+                            ),
+                            "missing_technical_slots": [
+                                {
+                                    "attribute_code": attribute,
+                                    "fuel_type_code": fuel,
+                                    "source_code": source,
+                                }
+                                for attribute, fuel in missing_technical
+                            ],
+                            "expected_equipment_attributes": len(equipment_attributes),
+                            "source_matched_equipment_attributes": len(
+                                equipment_attributes.intersection(matched_equipment)
+                            ),
+                            "missing_equipment_attributes": [
+                                {"attribute_code": attribute, "source_code": source}
+                                for attribute in missing_equipment
+                            ],
+                        }
                     )
-                ]
-                ranges = [
-                    row for row in range_rows
-                    if row.get("configuration_code") == code
-                ]
-                by_source = Counter(
-                    str(row.get("source_code", "")) for row in availability
-                )
                 sandero_items.append(
                     {
                         "configuration_code": code,
                         "model_code": all_active_configurations[code].get(
                             "model_code", code.split("_")[0]
                         ),
-                        "source_code": (
-                            "" if isinstance(ref, str)
-                            else str(ref.get("source_code", ""))
+                        "source_scopes": source_results,
+                        "expected_technical_slots": sum(
+                            int(item["expected_technical_slots"])
+                            for item in source_results
                         ),
-                        "scalar_value_rows": len(value_rows),
-                        "distinct_scalar_attributes": len(
-                            {row.get("attribute_code", "") for row in value_rows}
+                        "source_matched_technical_slots": sum(
+                            int(item["source_matched_technical_slots"])
+                            for item in source_results
                         ),
-                        "equipment_availability_rows": len(availability),
-                        "availability_rows_by_source": dict(sorted(by_source.items())),
-                        "value_range_rows": len(ranges),
+                        "missing_technical_slots": [
+                            slot
+                            for item in source_results
+                            for slot in item["missing_technical_slots"]
+                        ],
+                        "expected_equipment_attributes": sum(
+                            int(item["expected_equipment_attributes"])
+                            for item in source_results
+                        ),
+                        "source_matched_equipment_attributes": sum(
+                            int(item["source_matched_equipment_attributes"])
+                            for item in source_results
+                        ),
+                        "missing_equipment_attributes": [
+                            attribute
+                            for item in source_results
+                            for attribute in item["missing_equipment_attributes"]
+                        ],
                     }
                 )
             if sandero_items:
+                deferred_dimensions = sandero_scope.get(
+                    "deferred_source_evidence", {}
+                )
                 assessments.append(
                     {
-                        "assessment_id": "sandero_hybrid155_empty_scope",
-                        "status": "scope_placeholder_without_expected_slots",
+                        "assessment_id": "sandero_hybrid155_source_scoped",
+                        "status": "source_scoped_with_deferred_dimension_review",
                         "scope_file": sandero_scope_path.name,
-                        "effective_from": effective_from,
-                        "expected_technical_slots": len(
-                            sandero_scope.get("technical_slots", [])
-                        ),
-                        "expected_equipment_attributes": len(
-                            sandero_scope.get("equipment_attributes", [])
-                        ),
                         "configurations": sandero_items,
+                        "expected_technical_slots": sum(
+                            int(item["expected_technical_slots"])
+                            for item in sandero_items
+                        ),
+                        "source_matched_technical_slots": sum(
+                            int(item["source_matched_technical_slots"])
+                            for item in sandero_items
+                        ),
+                        "missing_technical_slots": [
+                            slot
+                            for item in sandero_items
+                            for slot in item["missing_technical_slots"]
+                        ],
+                        "expected_equipment_attributes": sum(
+                            int(item["expected_equipment_attributes"])
+                            for item in sandero_items
+                        ),
+                        "source_matched_equipment_attributes": sum(
+                            int(item["source_matched_equipment_attributes"])
+                            for item in sandero_items
+                        ),
+                        "missing_equipment_attributes": [
+                            attribute
+                            for item in sandero_items
+                            for attribute in item["missing_equipment_attributes"]
+                        ],
+                        "deferred_source_evidence": deferred_dimensions,
                         "disposition": (
-                            "Observed rows are retained as evidence, but missing "
-                            "counts are undefined until exact expected-slot lists "
-                            "are authored from applicable official sources."
+                            "The exact 2026-08-11 and 2026-11-02 source scopes are "
+                            "reconciled independently for each Hybrid 155 configuration. "
+                            "All declared source-scoped technical and equipment slots "
+                            "must match observations from the same source. The retained "
+                            "2026-08-11 page-6 model-level dimension diagrams remain a "
+                            "separate deferred mapping decision; their values are not "
+                            "silently transferred to Hybrid 155 configurations or counted "
+                            "as complete in this mapped-slot assessment."
                         ),
                     }
                 )
