@@ -370,7 +370,7 @@
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "scope_file": "configuration_completeness.json",
-      "expected_technical": 85,
+      "expected_technical": 86,
       "missing_technical": 1,
       "missing_technical_slots": [
         {
@@ -872,7 +872,7 @@
       "model_code": "jogger",
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_manual_completeness.json",
-      "expected_technical": 90,
+      "expected_technical": 91,
       "missing_technical": 1,
       "missing_technical_slots": [
         {
@@ -891,7 +891,7 @@
       "model_code": "jogger",
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_manual_completeness.json",
-      "expected_technical": 90,
+      "expected_technical": 91,
       "missing_technical": 1,
       "missing_technical_slots": [
         {
