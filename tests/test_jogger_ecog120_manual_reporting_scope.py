@@ -51,7 +51,7 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
             "optional": 27, "recorded": 297, "standard": 217, "unknown": 3,
         })
         self.assertEqual(self.completeness["gaps"]["equipment"], [])
-        self.assertEqual(len(self.completeness["gaps"]["technical"]), 7)
+        self.assertEqual(len(self.completeness["gaps"]["technical"]), 3)
 
     def test_source_coverage_exposes_the_three_unresolved_manual_slots(self) -> None:
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
