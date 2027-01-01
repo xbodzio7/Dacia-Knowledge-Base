@@ -167,8 +167,8 @@
     },
     {
       "path": "data/reporting/sandero_hybrid155_automatic_completeness.json",
-      "git_blob_sha": "6b9ae6c5645a0c20e4aab2ccc661c8828e5cfab3",
-      "sha256": "617d55241ef883e414e48fbb68a06fc8274a791311b758e8df21182ac31895f8"
+      "git_blob_sha": "7f02f7b68e4a2d5e5f3068909f8b40f9ee670ec2",
+      "sha256": "05d14148437afac64e40fefd8aed45c43fcd81036f273ab092f360d7ee34a7e0"
     },
     {
       "path": "data/reporting/sandero_journey_source_gap_review.json",
