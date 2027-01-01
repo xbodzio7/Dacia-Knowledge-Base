@@ -8,12 +8,12 @@
 - Explicitly excluded configurations: 6
 - Active configurations without a completeness scope: 4
 - Unique scoped configurations: 86
-- Unique missing technical slots: 27
+- Unique missing technical slots: 23
 - Unique missing equipment slots: 10
 - Active configurations in source-scoped queue: 86
 - Completeness scopes: 25
 - Configuration entries across completeness scopes: 93
-- Missing technical slots: 27
+- Missing technical slots: 23
 - Missing equipment slots: 12
 - Explicitly classified not applicable: 26
 - Candidates excluded from selection after an exhausted-source review: 8
@@ -54,8 +54,8 @@
 
 ## Ranked source-backed candidates
 
-1. `jogger` / `src_pl_jogger_price_my26_20261208` — technical 9, equipment 0, weighted impact 27 — excluded from selection by `jogger_current_cennik_20261208_source_gap_review.json`.
-2. `sandero` / `src_pl_sandero_official_web_configurations_20260723` — technical 6, equipment 8, weighted impact 26 — excluded from selection by `sandero_official_web_source_gap_review.json`.
+1. `sandero` / `src_pl_sandero_official_web_configurations_20260723` — technical 6, equipment 8, weighted impact 26 — excluded from selection by `sandero_official_web_source_gap_review.json`.
+2. `jogger` / `src_pl_jogger_price_my26_20261208` — technical 5, equipment 0, weighted impact 15 — excluded from selection by `jogger_current_cennik_20261208_source_gap_review.json`.
 3. `sandero` / `src_pl_sandero_journey_ecog120_mt_20260626` — technical 4, equipment 0, weighted impact 12 — excluded from selection by `sandero_journey_source_gap_review.json`.
 4. `sandero` / `src_pl_sandero_expression_ecog120_mt_20260626` — technical 3, equipment 0, weighted impact 9 — excluded from selection by `sandero_expression_source_gap_review.json`.
 5. `sandero` / `src_pl_sandero_stepway_extreme_ecog120_at_20260626` — technical 2, equipment 2, weighted impact 8 — excluded from selection by `sandero_stepway_extreme_auto_source_gap_review.json`.
