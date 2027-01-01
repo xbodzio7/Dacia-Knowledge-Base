@@ -8,11 +8,11 @@
 - Default branch: `main`
 - Source of truth: repository
 - Main SHA tracking: dynamic
-- State updated: 2026-12-31
+- State updated: 2027-01-01
 
 ## Phase
 
-**Buyer Comparator Duplicate Parameter Correction — published and browser verified**
+**Jogger Expression 7-seat Eco-G 120 Automatic — live configurator evidence added**
 
 ## Reference delivery
 
@@ -25,12 +25,12 @@
 
 - Tests: 2233
 - Master CSV files: 49
-- Master rows: 24922
-- Configuration values: 9318
+- Master rows: 24926
+- Configuration values: 9319
 - Configuration import specifications: 278
 - Configuration value ranges: 490
 - Configuration range import specifications: 28
-- Availability records: 11387
+- Availability records: 11388
 - Canonical attributes: 422
 - Attribute categories: 30
 
