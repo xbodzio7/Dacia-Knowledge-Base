@@ -167,8 +167,8 @@
     },
     {
       "path": "data/reporting/sandero_hybrid155_automatic_completeness.json",
-      "git_blob_sha": "0a03c61fa4acc0545ae40aaba5dcd2330107ef4c",
-      "sha256": "b6acaeb4c0977103b78e18e0139ea97068cdd0796b496c6f05f72297aab18ec5"
+      "git_blob_sha": "6b9ae6c5645a0c20e4aab2ccc661c8828e5cfab3",
+      "sha256": "617d55241ef883e414e48fbb68a06fc8274a791311b758e8df21182ac31895f8"
     },
     {
       "path": "data/reporting/sandero_journey_source_gap_review.json",
@@ -237,8 +237,8 @@
     },
     {
       "path": "tools/existing_configuration_missing_data_analysis.py",
-      "git_blob_sha": "73bc9c68f7fb9d7d3386eb610a9448e147d13620",
-      "sha256": "cff4a23f6063f7a76d82b4b46999d0049fc0dd49ff64e98fc270bdfddf2977d3"
+      "git_blob_sha": "89f9a5616e827b33249c00bf3798c2a26be637c9",
+      "sha256": "dd3a63e65d1df69a7aeb619297f41392483a88fb784ef617e53d98233bba96a4"
     }
   ],
   "scope": "Source-scoped completeness through 2027-01-01, with explicit review-only assessments for active configurations outside the historical source-scoped selection and source-gap review receipts.",
