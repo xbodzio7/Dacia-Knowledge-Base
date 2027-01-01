@@ -129,6 +129,28 @@
         3
       ],
       "basis": "Exact saved configurator PDF page 3: kierownica pokryta skórą ekologiczną; canonical value record ID 9361."
+    },
+    {
+      "configuration_code": "jogger_extreme_5seat_ecog120_manual",
+      "attribute_code": "particulate_filter",
+      "classification": "found",
+      "reason_code": "exact_saved_configurator_pdf_evidence",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_5seat_ecog120_manual_20260809",
+      "reviewed_pages": [
+        4
+      ],
+      "basis": "Exact saved configurator PDF page 4: filtr cząstek stałych; canonical value record ID 9359."
+    },
+    {
+      "configuration_code": "jogger_extreme_7seat_ecog120_manual",
+      "attribute_code": "particulate_filter",
+      "classification": "found",
+      "reason_code": "exact_saved_configurator_pdf_evidence",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_7seat_ecog120_manual_20260809",
+      "reviewed_pages": [
+        4
+      ],
+      "basis": "Exact saved configurator PDF page 4: filtr cząstek stałych; canonical value record ID 9362."
     }
   ],
   "version": 1
