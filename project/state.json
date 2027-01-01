@@ -42,7 +42,8 @@
       "completed_on": "2027-01-01",
       "configuration_values_added": 8,
       "availability_records_added": 10,
-      "result": "Added source-backed centre-console, steering-wheel-material and particulate-filter values plus five explicit availability facts for each Jogger Extreme seat-count configuration. Existing source registrations and mappings reused; no new attributes, sources, reports or PDF extraction. Duster remained unchanged because its selected slots were already populated. Existing missing-data report output was synchronized to the updated canonical counts; its metadata remains needs_review. The separate PDF candidate reconciliation also remains needs_review. The two existing technical completeness scopes were narrowly extended with source/date-scoped particulate_filter slots for the exact Stepway Extreme manual and Jogger Extreme 5/7-seat manual configurations; no other configuration inherited these slots."
+      "result": "Added source-backed centre-console, steering-wheel-material and particulate-filter values plus five explicit availability facts for each Jogger Extreme seat-count configuration. Existing source registrations and mappings reused; no new attributes, sources, reports or PDF extraction. Duster remained unchanged because its selected slots were already populated. Existing missing-data report output was synchronized to the updated canonical counts; its metadata remains needs_review. The separate PDF candidate reconciliation also remains needs_review. The two existing technical completeness scopes were narrowly extended with source/date-scoped particulate_filter slots for the exact Stepway Extreme manual and Jogger Extreme 5/7-seat manual configurations; no other configuration inherited these slots.",
+      "pull_request": 1356
     }
   },
   "next_package": {
@@ -856,7 +857,8 @@
         "data/reporting/configuration_completeness.json",
         "data/reporting/jogger_ecog120_manual_completeness.json"
       ]
-    }
+    },
+    "pull_request": 1356
   },
   "prepared_branch": "policy/official-brochure-import-source-root-20261227",
   "preparation_pull_request": 1312,
