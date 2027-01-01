@@ -71,32 +71,51 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
             item["assessment_id"]: item
             for item in self.payload["portfolio_scope_assessments"]
         }
-        sandero = assessments["sandero_hybrid155_empty_scope"]
+        sandero = assessments["sandero_hybrid155_source_scoped"]
         self.assertEqual(
             sandero["status"],
-            "scope_placeholder_without_expected_slots",
+            "source_scoped_with_deferred_dimension_review",
         )
-        self.assertEqual(sandero["expected_technical_slots"], 0)
-        self.assertEqual(sandero["expected_equipment_attributes"], 0)
         self.assertEqual(len(sandero["configurations"]), 4)
+        self.assertEqual(sandero["expected_technical_slots"], 100)
+        self.assertEqual(sandero["source_matched_technical_slots"], 100)
+        self.assertEqual(sandero["missing_technical_slots"], [])
+        self.assertEqual(sandero["expected_equipment_attributes"], 285)
+        self.assertEqual(sandero["source_matched_equipment_attributes"], 285)
+        self.assertEqual(sandero["missing_equipment_attributes"], [])
         self.assertEqual(
-            {item["scalar_value_rows"] for item in sandero["configurations"]},
-            {26, 36},
+            sandero["deferred_source_evidence"]["status"],
+            "deferred_exact_configuration_mapping_review",
         )
-        self.assertTrue(
-            all(
-                item["distinct_scalar_attributes"] == item["scalar_value_rows"]
-                for item in sandero["configurations"]
+        sandero_by_code = {
+            item["configuration_code"]: item
+            for item in sandero["configurations"]
+        }
+        expected_scopes = {
+            "sandero_iii_expression_hybrid155_automatic": (30, 72),
+            "sandero_iii_journey_hybrid155_automatic": (30, 70),
+            "sandero_stepway_iii_expression_hybrid155_automatic": (20, 73),
+            "sandero_stepway_iii_extreme_hybrid155_automatic": (20, 70),
+        }
+        for code, (technical_count, equipment_count) in expected_scopes.items():
+            item = sandero_by_code[code]
+            self.assertEqual(item["expected_technical_slots"], technical_count)
+            self.assertEqual(item["source_matched_technical_slots"], technical_count)
+            self.assertEqual(item["missing_technical_slots"], [])
+            self.assertEqual(item["expected_equipment_attributes"], equipment_count)
+            self.assertEqual(item["source_matched_equipment_attributes"], equipment_count)
+            self.assertEqual(item["missing_equipment_attributes"], [])
+            self.assertEqual(len(item["source_scopes"]), 2)
+            self.assertEqual(
+                [scope["effective_from"] for scope in item["source_scopes"]],
+                ["2026-08-11", "2026-11-02"],
             )
-        )
-        self.assertTrue(
-            all(item["equipment_availability_rows"] >= 70
-                for item in sandero["configurations"])
-        )
-        self.assertTrue(
-            all(item["value_range_rows"] == 0
-                for item in sandero["configurations"])
-        )
+            self.assertTrue(
+                all(not scope["missing_technical_slots"] for scope in item["source_scopes"])
+            )
+            self.assertTrue(
+                all(not scope["missing_equipment_attributes"] for scope in item["source_scopes"])
+            )
 
         bigster = assessments["bigster_20261001_automatic_exclusions"]
         self.assertEqual(bigster["status"], "separate_review_only")
