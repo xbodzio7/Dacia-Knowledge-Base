@@ -233,7 +233,7 @@ jobs:
               key = (row["configuration_code"], row["fuel_type_code"])
               if row["attribute_code"] != "elasticity_80_120" or row["gear_number"] != "4":
                   raise SystemExit("Refusing report fingerprint refresh: unexpected attribute or gear.")
-              if key in actual or row["id"] not in {"9354", "9355", "9356", "9357"}:
+              if key in actual or row["id"] not in {"9371", "9372", "9373", "9374"}:
                   raise SystemExit("Refusing report fingerprint refresh: duplicate or unexpected row identity.")
               actual[key] = row["value"]
           if actual != expected:
@@ -253,6 +253,7 @@ jobs:
           report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print("PASS: cennik report fingerprint refreshed after exact four-row, out-of-scope elasticity delta verification.")
           PY
+          python tools/existing_configuration_missing_data_analysis.py --reports-only
           python tools/dkb.py project-state --apply
           python tools/dkb.py documentation-baseline --apply
           python -m unittest -q tests.test_configuration_value_import_specs tests.test_configuration_price_import_specs tests.test_configuration_attribute_availability_import_specs tests.test_configuration_value_ranges
@@ -279,7 +280,7 @@ jobs:
               print(target)
           PY
           mapfile -t master_paths < "$RUNNER_TEMP/dkb-ae-writeback/master-paths.txt"
-          git add "${master_paths[@]}" README.md CHANGELOG.md project/state.json project/STATE_SUMMARY.md project/SESSION_STATE.md project/ROADMAP.md data/reporting/dacia_my26_current_cennik_page_evidence_reconciliation.json
+          git add "${master_paths[@]}" README.md CHANGELOG.md project/state.json project/STATE_SUMMARY.md project/SESSION_STATE.md project/ROADMAP.md data/reporting/dacia_my26_current_cennik_page_evidence_reconciliation.json data/reporting/existing_configuration_missing_data_analysis.json data/reporting/existing_configuration_missing_data_analysis.md data/reporting/existing_configuration_missing_data_analysis.metadata.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Verified import produced no repository changes; refusing to create an empty PR."
