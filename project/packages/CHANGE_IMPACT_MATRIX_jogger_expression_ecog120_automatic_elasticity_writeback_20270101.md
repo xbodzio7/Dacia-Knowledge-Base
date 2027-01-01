@@ -17,6 +17,7 @@
 | Import regression | tests/test_jogger_expression_ecog120_automatic_elasticity.py | 0 | 1 | 0 | Assert the approved rows are already present and the import plan is idempotent. |
 | Historical scope regression | tests/test_jogger_elasticity_completeness_context.py | 0 | 1 | 0 | Preserve the original 32-row historical cohort while independently asserting the four later exact Eco-G 120 automatic rows. |
 | Current reporting regression | tests/test_jogger_expression_ecog120_automatic_reporting_scope.py | 0 | 1 | 0 | Update exact-scope coverage and evidence expectations to zero remaining elasticity gaps. |
+| Canonical project state | project/state.json | 0 | 1 | 0 | Decrease the full-portfolio remaining technical-gap count from 27 to 23 and record the four exact resolved Jogger observations. |
 | Change-impact evidence | project/packages/CHANGE_IMPACT_MATRIX_jogger_expression_ecog120_automatic_elasticity_writeback_20270101.md | 1 | 0 | 0 | Required source/master-data impact record for this corrective change. |
 
 ## Change-impact matrix
