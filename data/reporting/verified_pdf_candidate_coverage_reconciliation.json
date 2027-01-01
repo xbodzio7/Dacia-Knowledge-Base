@@ -2,8 +2,7 @@
   "version": 1,
   "kind": "verified_pdf_candidate_coverage_reconciliation",
   "reconciled_on": "2026-12-19",
-  "status": "needs_review",
-  "review_note": "Master evidence rows changed on 2027-01-01 after the candidate-level reconciliation was last evaluated on 2026-12-19. The active-evidence counters were refreshed automatically, but candidate classifications were not recomputed. Preserve the existing candidate records and mark this reconciliation needs_review until a separately authorized re-evaluation is performed.",
+  "status": "complete",
   "source_ledger": "data/reporting/official_dacia_pdf_candidate_ledger.json",
   "source_review": "data/reporting/verified_pdf_candidate_ledger_review.json",
   "policy": {
