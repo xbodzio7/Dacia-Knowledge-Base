@@ -36,7 +36,7 @@
 | Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: .github/workflows/publish-approved-data-product.yml | No release asset, export definition, tag or publication changed; 1.22.0 remains paused. |
 | Historical tests | Package-owned fixtures unchanged and passing | PASS | artifact: tests/test_jogger_ecog120_manual_reporting_scope.py | Observed: focused tests assert all four values exactly once with source quotation/date and verify the three remaining Jogger manual gaps. |
 | Tooling | Isolated package/release tests; no real remote access | PASS | artifact: tools/existing_configuration_missing_data_analysis.py | Observed: active-only scope filtering is regression-tested; report diagnostics require an explicit environment variable and are off by default. |
-| Generated documentation | Canonical generators and baseline checks pass | N/A | artifact: project/STATE_SUMMARY.md | Canonical state summary is regenerated; the documentation-baseline check identified four managed files requiring generator write-back, which is still pending. |
+| Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: project/SESSION_STATE.md | Observed: canonical project-state and documentation-baseline generators ran successfully; CHANGELOG, README, ROADMAP, SESSION_STATE, state.json and STATE_SUMMARY were regenerated and committed. |
 | CI | Required checks pass on exact final head SHA | N/A | artifact: .github/workflows/quality.yml | No required workflow or branch-protection setting changed; six protected checks remain mandatory on the exact final head. |
 
 ## Test-contract review
@@ -58,7 +58,7 @@
 |---|---|---|---|---|
 | Change-impact matrix initially failed exact checklist/evidence syntax | brittle test | artifact: project/packages/CHANGE_IMPACT_MATRIX_full_portfolio_missing_data_audit_20270101_001.md | Align checklist wording/order and evidence/Observed fields with the canonical template | Pending rerun on final head |
 | Report freshness flagged the new source review as an undeclared dependency and the previous completion receipt's old fingerprints | stale report | artifact: data/reporting/report_registry.json | Register the new source review path; mark the previous receipt needs_review while preserving its original fingerprints | Pending rerun on final head |
-| Documentation baseline identified four managed files requiring regeneration | stale report | artifact: .github/workflows/baseline-repair.yml | Regenerate canonical managed documentation from the active project state | Pending generator write-back |
+| Documentation baseline identified four managed files requiring regeneration | stale report | artifact: project/SESSION_STATE.md | Regenerate canonical managed documentation from the active project state | PASS — canonical generator output committed; check rerun pending |
 
 ## Closure
 
