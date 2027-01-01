@@ -15,7 +15,7 @@ Scope: Owner-authorized exact configurator residual facts for Sandero Stepway Ex
 
 ## Completed scope
 
-- Added 8 exact-configuration scalar values.
+- Added 8 exact-configuration scalar values and re-used 1 already-present Stepway steering-wheel-material value without duplicating it.
 - Added 10 Jogger Extreme availability records, five per seat-count configuration.
 - Added 3 source/date-scoped completeness slots for particulate filter: Stepway Extreme manual and Jogger Extreme manual 5/7-seat.
 - Reused the three existing source registrations and source-to-configuration mappings.
