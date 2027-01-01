@@ -1498,67 +1498,186 @@
   ],
   "portfolio_scope_assessments": [
     {
-      "assessment_id": "sandero_hybrid155_empty_scope",
-      "status": "scope_placeholder_without_expected_slots",
+      "assessment_id": "sandero_hybrid155_source_scoped",
+      "status": "source_scoped_with_deferred_dimension_review",
       "scope_file": "sandero_hybrid155_automatic_completeness.json",
-      "effective_from": "2026-08-11",
-      "expected_technical_slots": 0,
-      "expected_equipment_attributes": 0,
       "configurations": [
         {
           "configuration_code": "sandero_iii_expression_hybrid155_automatic",
           "model_code": "sandero",
-          "source_code": "src_pl_sandero_stepway_price_my26_20260811",
-          "scalar_value_rows": 36,
-          "distinct_scalar_attributes": 36,
-          "equipment_availability_rows": 72,
-          "availability_rows_by_source": {
-            "src_pl_sandero_stepway_price_my26_20260811": 66,
-            "src_pl_sandero_stepway_price_my26_20261102": 6
-          },
-          "value_range_rows": 0
+          "source_scopes": [
+            {
+              "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+              "effective_from": "2026-08-11",
+              "technical_value_rows": 16,
+              "expected_technical_slots": 16,
+              "source_matched_technical_slots": 16,
+              "missing_technical_slots": [],
+              "expected_equipment_attributes": 66,
+              "source_matched_equipment_attributes": 66,
+              "missing_equipment_attributes": []
+            },
+            {
+              "source_code": "src_pl_sandero_stepway_price_my26_20261102",
+              "effective_from": "2026-11-02",
+              "technical_value_rows": 14,
+              "expected_technical_slots": 14,
+              "source_matched_technical_slots": 14,
+              "missing_technical_slots": [],
+              "expected_equipment_attributes": 6,
+              "source_matched_equipment_attributes": 6,
+              "missing_equipment_attributes": []
+            }
+          ],
+          "technical_value_rows": 30,
+          "distinct_technical_attributes": 30,
+          "expected_technical_slots": 30,
+          "source_matched_technical_slots": 30,
+          "missing_technical_slots": [],
+          "expected_equipment_attributes": 72,
+          "source_matched_equipment_attributes": 72,
+          "missing_equipment_attributes": []
         },
         {
           "configuration_code": "sandero_iii_journey_hybrid155_automatic",
           "model_code": "sandero",
-          "source_code": "src_pl_sandero_stepway_price_my26_20260811",
-          "scalar_value_rows": 36,
-          "distinct_scalar_attributes": 36,
-          "equipment_availability_rows": 70,
-          "availability_rows_by_source": {
-            "src_pl_sandero_stepway_price_my26_20260811": 63,
-            "src_pl_sandero_stepway_price_my26_20261102": 7
-          },
-          "value_range_rows": 0
+          "source_scopes": [
+            {
+              "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+              "effective_from": "2026-08-11",
+              "technical_value_rows": 16,
+              "expected_technical_slots": 16,
+              "source_matched_technical_slots": 16,
+              "missing_technical_slots": [],
+              "expected_equipment_attributes": 63,
+              "source_matched_equipment_attributes": 63,
+              "missing_equipment_attributes": []
+            },
+            {
+              "source_code": "src_pl_sandero_stepway_price_my26_20261102",
+              "effective_from": "2026-11-02",
+              "technical_value_rows": 14,
+              "expected_technical_slots": 14,
+              "source_matched_technical_slots": 14,
+              "missing_technical_slots": [],
+              "expected_equipment_attributes": 7,
+              "source_matched_equipment_attributes": 7,
+              "missing_equipment_attributes": []
+            }
+          ],
+          "technical_value_rows": 30,
+          "distinct_technical_attributes": 30,
+          "expected_technical_slots": 30,
+          "source_matched_technical_slots": 30,
+          "missing_technical_slots": [],
+          "expected_equipment_attributes": 70,
+          "source_matched_equipment_attributes": 70,
+          "missing_equipment_attributes": []
         },
         {
           "configuration_code": "sandero_stepway_iii_expression_hybrid155_automatic",
           "model_code": "sandero",
-          "source_code": "src_pl_sandero_stepway_price_my26_20260811",
-          "scalar_value_rows": 26,
-          "distinct_scalar_attributes": 26,
-          "equipment_availability_rows": 73,
-          "availability_rows_by_source": {
-            "src_pl_sandero_stepway_price_my26_20260811": 67,
-            "src_pl_sandero_stepway_price_my26_20261102": 6
-          },
-          "value_range_rows": 0
+          "source_scopes": [
+            {
+              "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+              "effective_from": "2026-08-11",
+              "technical_value_rows": 16,
+              "expected_technical_slots": 16,
+              "source_matched_technical_slots": 16,
+              "missing_technical_slots": [],
+              "expected_equipment_attributes": 67,
+              "source_matched_equipment_attributes": 67,
+              "missing_equipment_attributes": []
+            },
+            {
+              "source_code": "src_pl_sandero_stepway_price_my26_20261102",
+              "effective_from": "2026-11-02",
+              "technical_value_rows": 4,
+              "expected_technical_slots": 4,
+              "source_matched_technical_slots": 4,
+              "missing_technical_slots": [],
+              "expected_equipment_attributes": 6,
+              "source_matched_equipment_attributes": 6,
+              "missing_equipment_attributes": []
+            }
+          ],
+          "technical_value_rows": 20,
+          "distinct_technical_attributes": 20,
+          "expected_technical_slots": 20,
+          "source_matched_technical_slots": 20,
+          "missing_technical_slots": [],
+          "expected_equipment_attributes": 73,
+          "source_matched_equipment_attributes": 73,
+          "missing_equipment_attributes": []
         },
         {
           "configuration_code": "sandero_stepway_iii_extreme_hybrid155_automatic",
           "model_code": "sandero",
-          "source_code": "src_pl_sandero_stepway_price_my26_20260811",
-          "scalar_value_rows": 26,
-          "distinct_scalar_attributes": 26,
-          "equipment_availability_rows": 70,
-          "availability_rows_by_source": {
-            "src_pl_sandero_stepway_price_my26_20260811": 62,
-            "src_pl_sandero_stepway_price_my26_20261102": 8
-          },
-          "value_range_rows": 0
+          "source_scopes": [
+            {
+              "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+              "effective_from": "2026-08-11",
+              "technical_value_rows": 16,
+              "expected_technical_slots": 16,
+              "source_matched_technical_slots": 16,
+              "missing_technical_slots": [],
+              "expected_equipment_attributes": 62,
+              "source_matched_equipment_attributes": 62,
+              "missing_equipment_attributes": []
+            },
+            {
+              "source_code": "src_pl_sandero_stepway_price_my26_20261102",
+              "effective_from": "2026-11-02",
+              "technical_value_rows": 4,
+              "expected_technical_slots": 4,
+              "source_matched_technical_slots": 4,
+              "missing_technical_slots": [],
+              "expected_equipment_attributes": 8,
+              "source_matched_equipment_attributes": 8,
+              "missing_equipment_attributes": []
+            }
+          ],
+          "technical_value_rows": 20,
+          "distinct_technical_attributes": 20,
+          "expected_technical_slots": 20,
+          "source_matched_technical_slots": 20,
+          "missing_technical_slots": [],
+          "expected_equipment_attributes": 70,
+          "source_matched_equipment_attributes": 70,
+          "missing_equipment_attributes": []
         }
       ],
-      "disposition": "Observed rows are retained as evidence, but missing counts are undefined until exact expected-slot lists are authored from applicable official sources."
+      "expected_technical_slots": 100,
+      "source_matched_technical_slots": 100,
+      "missing_technical_slots": [],
+      "expected_equipment_attributes": 285,
+      "source_matched_equipment_attributes": 285,
+      "missing_equipment_attributes": [],
+      "deferred_source_evidence": {
+        "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+        "source_section": "Page 6 model-level dimension diagrams",
+        "status": "deferred_exact_configuration_mapping_review",
+        "note": "The retained complete extract contains 14 dimensions for Sandero and 14 for Sandero Stepway. Eleven map to active canonical dimension attributes; three interior-width callouts have no matching canonical attribute. These values are not silently counted as complete or transferred to the four Hybrid 155 configurations in this scope. The 2026-11-02 source separately materializes ten Sandero dimension slots, including front_overhang=833 mm versus 835 mm in the August extract; Stepway receives no November dimension slots. A separate exact model/configuration applicability and temporal reconciliation is required before importing the retained August diagram values.",
+        "canonical_dimension_candidates": [
+          "overall_length",
+          "wheelbase",
+          "ground_clearance",
+          "overall_height",
+          "height_with_tailgate_open",
+          "overall_width",
+          "overall_width_with_mirrors",
+          "front_track",
+          "rear_track",
+          "front_overhang",
+          "rear_overhang"
+        ],
+        "unmapped_interior_callouts": [
+          "interior_width_front",
+          "interior_width_rear",
+          "interior_cargo_width"
+        ]
+      },
+      "disposition": "The exact 2026-08-11 and 2026-11-02 source scopes are reconciled independently for each Hybrid 155 configuration. All declared source-scoped technical and equipment slots must match observations from the same source. The retained 2026-08-11 page-6 model-level dimension diagrams remain a separate deferred mapping decision; their values are not silently transferred to Hybrid 155 configurations or counted as complete in this mapped-slot assessment."
     },
     {
       "assessment_id": "bigster_20261001_automatic_exclusions",
