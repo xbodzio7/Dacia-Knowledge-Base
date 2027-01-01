@@ -42,7 +42,7 @@
       "completed_on": "2027-01-01",
       "configuration_values_added": 8,
       "availability_records_added": 10,
-      "result": "Added source-backed centre-console, steering-wheel-material and particulate-filter values plus five explicit availability facts for each Jogger Extreme seat-count configuration. Existing source registrations and mappings reused; no new attributes, sources, reports or PDF extraction. Duster remained unchanged because its selected slots were already populated."
+      "result": "Added source-backed centre-console, steering-wheel-material and particulate-filter values plus five explicit availability facts for each Jogger Extreme seat-count configuration. Existing source registrations and mappings reused; no new attributes, sources, reports or PDF extraction. Duster remained unchanged because its selected slots were already populated. Existing missing-data report output was synchronized to the updated canonical counts; its metadata remains needs_review. The separate PDF candidate reconciliation also remains needs_review."
     }
   },
   "next_package": {
@@ -573,7 +573,8 @@
   "package_replanning": {
     "from_package_id": "stable_buyer_comparator_release_candidate_20261230_001",
     "to_package_id": "exact_configurator_residual_facts_20270101_001",
-    "reason": "The owner explicitly requested a narrowly scoped audit and write-back of existing missing parameter cells using exact retained configurator evidence before returning to stable-release closure."
+    "reason": "The owner explicitly requested a narrowly scoped audit and write-back of existing missing parameter cells using exact retained configurator evidence before returning to stable-release closure.",
+    "decision_ref": "owner_instruction_2027-01-01_exact_configurator_residual_gap_closure"
   },
   "next_action": "The one-off exact-configurator residual closure is complete in this package. Validate and merge it after all six required checks pass on the exact head; then await explicit owner approval before creating a stable release tag.",
   "local_ollama_worker": {
@@ -849,7 +850,8 @@
         "jogger_extreme_7seat_ecog120_manual"
       ],
       "no_new_sources": true,
-      "no_pdf_reextraction": true
+      "no_pdf_reextraction": true,
+      "report_status": "existing_analysis_output_synchronized_metadata_needs_review"
     }
   },
   "prepared_branch": "policy/official-brochure-import-source-root-20261227",
