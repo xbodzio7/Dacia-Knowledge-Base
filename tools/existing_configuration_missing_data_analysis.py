@@ -1008,6 +1008,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.reports_only:
         apply(ROOT, update_project_state=False)
+        if os.environ.get("DKB_REPORT_DEBUG_OUTPUT") == "1":
+            for label, path in (
+                ("JSON", OUT_JSON),
+                ("MARKDOWN", OUT_MD),
+                ("METADATA", OUT_METADATA),
+            ):
+                print(f"@@BEGIN_{label}@@")
+                print((ROOT / path).read_text(encoding="utf-8"), end="")
+                print(f"@@END_{label}@@")
         print(
             "Completeness analysis reports and provenance sidecar regenerated; project state and package metadata unchanged."
         )
