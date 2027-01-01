@@ -234,3 +234,12 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - The Jogger MY26 2026-12-08 cennik has been recorded as exhausted for its nine remaining missing slots. Do not repeat cennik or PDF extraction; continue with current configurator/R-PLUG for current equipment and official brochures/technical documents for technical facts.
 - Remaining special scope work: define expected slots for the four Sandero Hybrid 155 configurations; establish technical completeness for six Bigster automatic configurations while preserving the unresolved HDC applicability decision; then continue resolving the 27 technical and 10 unique equipment gaps in the 86 scoped configurations.
 - Keep 1.22.0 paused until the full audit is complete. Public release still requires separate explicit owner approval.
+
+
+## Full portfolio audit progress — Jogger Expression automatic elasticity, 2027-01-01
+
+- Applied the previously approved package `jogger_expression_ecog120_automatic_elasticity_20261227_001` without invoking the AE workflow or repeating PDF extraction. The existing official brochure registration and exact configuration mappings were reused.
+- Added four scalar observations from the distinct Eco-G 120 automatic column on brochure page 19: 5-seat LPG 8.3 s and petrol 9.2 s; 7-seat LPG 8.7 s and petrol 9.5 s, all in 4th gear. The source record and mappings now explicitly distinguish these values from non-transferable Eco-G100 data.
+- The full-portfolio source-scoped technical gap count decreases from 27 to **23**; the 10 unique equipment gaps are unchanged. The two Jogger Expression automatic configurations now have no missing elasticity slots.
+- The existing missing-data JSON and Markdown were synchronized. Its metadata sidecar remains `needs_review` pending a fresh fingerprinted regeneration during the wider audit.
+- Continue with the six Bigster automatic technical scopes and four Sandero Hybrid 155 placeholders. Keep 1.22.0 paused and do not publish without separate approval.
