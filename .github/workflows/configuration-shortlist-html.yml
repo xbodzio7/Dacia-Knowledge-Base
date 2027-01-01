@@ -39,6 +39,10 @@ jobs:
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
           node-version: "24"
+      - name: Regenerate and expose the existing missing-data analysis for audit
+        env:
+          DKB_REPORT_DEBUG_OUTPUT: "1"
+        run: python tools/existing_configuration_missing_data_analysis.py --reports-only
       - name: Verify Python and browser filter parity
         run: python -m unittest -v tests.test_configuration_shortlist_html
       - name: Verify version 1.1 compatibility contract
