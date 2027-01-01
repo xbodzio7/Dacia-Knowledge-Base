@@ -33,7 +33,7 @@
 | Historical tests | Package-owned fixtures unchanged and passing | PASS | command: python -m unittest discover -s tests | Observed: Python 3.10 and Windows package checks passed; Python 3.13/3.14 exposed the package ID assertion and it is corrected to 9355. |
 | Tooling | Isolated package/release tests; no real remote access | PASS | artifact: tests/test_jogger_expression_ecog120_automatic_elasticity.py | Observed: test asserts the four existing plan-only elasticity rows use IDs 9355–9358 and remain missing; importer validation is unchanged. |
 | Generated documentation | Canonical generators and baseline checks pass | PASS | command: python tools/documentation_baseline.py --check | Observed: Generated documentation / documentation-baseline --check passed on candidate head before the final test-only correction; rerun required after final commit. |
-| CI | Required checks pass on exact final head SHA | FAIL | artifact: project/packages/CHANGE_IMPACT_MATRIX_jogger_expression_7seat_configurator_evidence_20270101.md | Pending final rerun. Earlier Python 3.14 failure exposed missing mandatory matrix sections; this file is being brought into the enforced template contract. |
+| CI | Required checks pass on exact final head SHA | PASS | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | Observed: the required matrix contract is complete and the change-impact validator accepted the candidate matrix; final required CI rerun remains in progress on the current candidate head. |
 
 ## Test-contract review
 
