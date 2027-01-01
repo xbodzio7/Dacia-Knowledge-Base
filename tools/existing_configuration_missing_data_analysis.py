@@ -320,6 +320,17 @@ def portfolio_scope_assessments(
         if effective_from and effective_from > scope_as_of_value:
             continue
         bigster_scope_files.append(name)
+        technical_slots = [
+            {
+                "attribute_code": str(item.get("attribute_code", "")),
+                "fuel_type_code": str(item.get("fuel_type_code", "")),
+            }
+            for item in scope.get("technical_slots", [])
+        ]
+        expected_technical = {
+            (item["attribute_code"], item["fuel_type_code"])
+            for item in technical_slots
+        }
         expected_equipment = [str(item) for item in scope.get("equipment_attributes", [])]
         for ref in scope.get("configurations", []):
             code = (
@@ -349,6 +360,16 @@ def portfolio_scope_assessments(
             matched = {
                 row.get("attribute_code", "") for row in exact_availability
             }
+            source_matched_technical = {
+                (
+                    row.get("attribute_code", ""),
+                    row.get("fuel_type_code", ""),
+                )
+                for row in technical
+            }
+            missing_technical = sorted(
+                expected_technical - source_matched_technical
+            )
             bigster_items.append(
                 {
                     "configuration_code": code,
@@ -361,6 +382,17 @@ def portfolio_scope_assessments(
                     "distinct_technical_attributes": len(
                         {row.get("attribute_code", "") for row in technical}
                     ),
+                    "expected_technical_slots": len(expected_technical),
+                    "source_matched_technical_slots": len(
+                        expected_technical.intersection(source_matched_technical)
+                    ),
+                    "missing_technical_slots": [
+                        {
+                            "attribute_code": attribute,
+                            "fuel_type_code": fuel,
+                        }
+                        for attribute, fuel in missing_technical
+                    ],
                     "expected_equipment_attributes": len(expected_equipment),
                     "source_matched_equipment_attributes": len(
                         matched.intersection(expected_equipment)
@@ -400,9 +432,12 @@ def portfolio_scope_assessments(
                     key=lambda item: str(item["configuration_code"]),
                 ),
                 "disposition": (
-                    "The declared equipment scope is checked against exact-source "
-                    "availability. Keep these configurations separate from the "
-                    "historical scoped queue; preserve the unresolved HDC decision."
+                    "The 37-slot technical scope (34 distinct attributes, including "
+                    "separate petrol/LPG slots for CO2, combined fuel consumption and "
+                    "fuel-tank capacity) and 94-attribute equipment scope are checked "
+                    "against exact-source observations for all six configurations. "
+                    "All technical and equipment slots are source-matched. Preserve "
+                    "the unresolved HDC applicability decision as a separate review boundary."
                 ),
             }
         )
@@ -814,13 +849,17 @@ def render_markdown(payload: dict[str, object]) -> str:
                 )
         else:
             lines.append(
-                "| Configuration | Technical rows | Distinct technical attributes | "
-                "Equipment scope | Exact-source matches | Missing equipment |"
+                "| Configuration | Technical slots | Exact-source matches | Missing technical | "
+                "Technical rows | Distinct attributes | Equipment scope | "
+                "Equipment matches | Missing equipment |"
             )
-            lines.append("|---|---:|---:|---:|---:|---:|")
+            lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
             for item in assessment["configurations"]:
                 lines.append(
                     f"| `{item['configuration_code']}` | "
+                    f"{item['expected_technical_slots']} | "
+                    f"{item['source_matched_technical_slots']} | "
+                    f"{len(item['missing_technical_slots'])} | "
                     f"{item['technical_value_rows']} | "
                     f"{item['distinct_technical_attributes']} | "
                     f"{item['expected_equipment_attributes']} | "

@@ -1577,6 +1577,9 @@
           "scope_file": "bigster_mildhybridg140_4x2_automatic_completeness.json",
           "technical_value_rows": 37,
           "distinct_technical_attributes": 34,
+          "expected_technical_slots": 37,
+          "source_matched_technical_slots": 37,
+          "missing_technical_slots": [],
           "expected_equipment_attributes": 94,
           "source_matched_equipment_attributes": 94,
           "missing_equipment_attributes": []
@@ -1588,6 +1591,9 @@
           "scope_file": "bigster_tribrid150_4x4_automatic_completeness.json",
           "technical_value_rows": 37,
           "distinct_technical_attributes": 34,
+          "expected_technical_slots": 37,
+          "source_matched_technical_slots": 37,
+          "missing_technical_slots": [],
           "expected_equipment_attributes": 94,
           "source_matched_equipment_attributes": 94,
           "missing_equipment_attributes": []
@@ -1599,6 +1605,9 @@
           "scope_file": "bigster_mildhybridg140_4x2_automatic_completeness.json",
           "technical_value_rows": 37,
           "distinct_technical_attributes": 34,
+          "expected_technical_slots": 37,
+          "source_matched_technical_slots": 37,
+          "missing_technical_slots": [],
           "expected_equipment_attributes": 94,
           "source_matched_equipment_attributes": 94,
           "missing_equipment_attributes": []
@@ -1610,6 +1619,9 @@
           "scope_file": "bigster_tribrid150_4x4_automatic_completeness.json",
           "technical_value_rows": 37,
           "distinct_technical_attributes": 34,
+          "expected_technical_slots": 37,
+          "source_matched_technical_slots": 37,
+          "missing_technical_slots": [],
           "expected_equipment_attributes": 94,
           "source_matched_equipment_attributes": 94,
           "missing_equipment_attributes": []
@@ -1621,6 +1633,9 @@
           "scope_file": "bigster_mildhybridg140_4x2_automatic_completeness.json",
           "technical_value_rows": 37,
           "distinct_technical_attributes": 34,
+          "expected_technical_slots": 37,
+          "source_matched_technical_slots": 37,
+          "missing_technical_slots": [],
           "expected_equipment_attributes": 94,
           "source_matched_equipment_attributes": 94,
           "missing_equipment_attributes": []
@@ -1632,12 +1647,15 @@
           "scope_file": "bigster_tribrid150_4x4_automatic_completeness.json",
           "technical_value_rows": 37,
           "distinct_technical_attributes": 34,
+          "expected_technical_slots": 37,
+          "source_matched_technical_slots": 37,
+          "missing_technical_slots": [],
           "expected_equipment_attributes": 94,
           "source_matched_equipment_attributes": 94,
           "missing_equipment_attributes": []
         }
       ],
-      "disposition": "The declared equipment scope is checked against exact-source availability. Keep these configurations separate from the historical scoped queue; preserve the unresolved HDC decision."
+      "disposition": "The 37-slot technical scope (34 distinct attributes, including separate petrol/LPG slots for CO2, combined fuel consumption and fuel-tank capacity) and 94-attribute equipment scope are checked against exact-source observations for all six configurations. All technical and equipment slots are source-matched. Preserve the unresolved HDC applicability decision as a separate review boundary."
     }
   ],
   "selected_next_package": null
