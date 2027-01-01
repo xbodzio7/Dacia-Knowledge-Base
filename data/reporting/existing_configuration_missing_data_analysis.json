@@ -26,12 +26,12 @@
       "sandero_stepway_iii_extreme_hybrid155_automatic"
     ],
     "unique_scoped_configuration_count": 92,
-    "unique_missing_technical_slot_count": 36,
+    "unique_missing_technical_slot_count": 31,
     "unique_missing_equipment_slot_count": 10,
     "active_configuration_count": 92,
     "completeness_scope_count": 26,
     "scoped_configuration_count": 99,
-    "missing_technical_count": 36,
+    "missing_technical_count": 31,
     "missing_equipment_count": 12,
     "classified_not_applicable_count": 32,
     "candidate_count": 8,
@@ -371,13 +371,8 @@
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "scope_file": "configuration_completeness.json",
       "expected_technical": 85,
-      "missing_technical": 2,
+      "missing_technical": 1,
       "missing_technical_slots": [
-        {
-          "attribute_code": "centre_console_variant",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
         {
           "attribute_code": "key_count",
           "fuel_type_code": "",
@@ -878,20 +873,10 @@
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_manual_completeness.json",
       "expected_technical": 90,
-      "missing_technical": 3,
+      "missing_technical": 1,
       "missing_technical_slots": [
         {
-          "attribute_code": "centre_console_variant",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
           "attribute_code": "key_count",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "steering_wheel_material",
           "fuel_type_code": "",
           "gear_number": ""
         }
@@ -907,20 +892,10 @@
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_manual_completeness.json",
       "expected_technical": 90,
-      "missing_technical": 3,
+      "missing_technical": 1,
       "missing_technical_slots": [
         {
-          "attribute_code": "centre_console_variant",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
           "attribute_code": "key_count",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "steering_wheel_material",
           "fuel_type_code": "",
           "gear_number": ""
         }
@@ -1549,9 +1524,9 @@
       "model_code": "jogger",
       "source_code": "src_pl_jogger_price_my26_20261208",
       "configuration_count": 13,
-      "missing_technical": 17,
+      "missing_technical": 13,
       "missing_equipment": 0,
-      "weighted_impact": 51,
+      "weighted_impact": 39,
       "selection_status": "eligible",
       "source_review_path": ""
     },
@@ -1597,16 +1572,6 @@
     },
     {
       "model_code": "sandero",
-      "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
-      "configuration_count": 2,
-      "missing_technical": 2,
-      "missing_equipment": 0,
-      "weighted_impact": 6,
-      "selection_status": "source_exhausted_not_stated",
-      "source_review_path": "sandero_stepway_extreme_source_gap_review.json"
-    },
-    {
-      "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "configuration_count": 2,
       "missing_technical": 1,
@@ -1624,6 +1589,16 @@
       "weighted_impact": 3,
       "selection_status": "source_exhausted_not_stated",
       "source_review_path": "sandero_stepway_expression_source_gap_review.json"
+    },
+    {
+      "model_code": "sandero",
+      "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
+      "configuration_count": 2,
+      "missing_technical": 1,
+      "missing_equipment": 0,
+      "weighted_impact": 3,
+      "selection_status": "source_exhausted_not_stated",
+      "source_review_path": "sandero_stepway_extreme_source_gap_review.json"
     }
   ],
   "portfolio_scope_assessments": [
