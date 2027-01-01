@@ -7,7 +7,7 @@
     "source_of_truth": "repository",
     "main_sha_tracking": "dynamic"
   },
-  "phase": "Exact Configurator Residual Facts — Sandero Stepway and Jogger Eco-G 120 Manual",
+  "phase": "Full Portfolio Missing-Value Audit — all 96 active comparator configurations",
   "reference_delivery": {
     "name": "Sandero Stepway Full Modal Evidence Boundary",
     "pull_request": 638,
@@ -44,7 +44,7 @@
       "availability_records_added": 10,
       "result": "Added source-backed centre-console, steering-wheel-material and particulate-filter values plus five explicit availability facts for each Jogger Extreme seat-count configuration. Existing source registrations and mappings reused; no new attributes, sources, reports or PDF extraction. Duster remained unchanged because its selected slots were already populated. Existing missing-data report output was synchronized to the updated canonical counts; its metadata remains needs_review. The separate PDF candidate reconciliation also remains needs_review. The two existing technical completeness scopes were narrowly extended with source/date-scoped particulate_filter slots for the exact Stepway Extreme manual and Jogger Extreme 5/7-seat manual configurations; no other configuration inherited these slots. The Jogger missing-evidence spec now lists only the seven still-unresolved technical slots; six populated slots were removed from the missing-scope decisions. A machine-readable package completion receipt was registered under project/packages for canonical state-transition validation; no new analytical report was created.",
       "pull_request": 1356,
-      "package_commit_sha": "63d45ee1b911651d2bfcdb1fcd2828d42b6aee32",
+      "package_commit_sha": "71ee5598dc41fb2313eebc3c6924066968a1c1b7",
       "report_path": "project/packages/COMPLETION_RECEIPT_exact_configurator_residual_facts_20270101.json"
     },
     "report_path": "project/packages/COMPLETION_RECEIPT_exact_configurator_residual_facts_20270101.json",
@@ -54,12 +54,30 @@
     "report_id": "exact_configurator_residual_facts_20270101_001"
   },
   "next_package": {
-    "package_id": "stable_buyer_comparator_release_candidate_20261230_001",
-    "kind": "stable_release_candidate",
-    "name": "Stable Buyer Comparator Release Candidate and Exact-Commit Validation",
+    "package_id": "full_portfolio_missing_data_audit_20270101_001",
+    "kind": "configuration_gap_audit",
+    "name": "Full Portfolio Missing-Value Audit and Source-Appropriate Gap Closure",
     "status": "planned",
-    "goal": "Prepare and validate a stable release tied to an exact main commit only after explicit owner approval. Do not create a release tag, publish a stable release or start unrelated work before that approval; no further data additions are authorized beyond the completed one-off residual closure.",
-    "next_action": "The narrowly scoped configurator residual closure is complete. Await explicit owner approval before creating a stable release tag; no further data work is authorized."
+    "goal": "Recompute missing comparison values and equipment states for all 96 active comparator configurations using the current canonical master data and retained evidence. Close supported gaps with the best source for each fact type and temporal target; reuse already-read cenniki, brochures, PDFs and configurator evidence without repeating completed extraction. Preserve exact configuration applicability, observation date and provenance. Keep 1.22.0 paused until the audit is complete.",
+    "next_action": "Start from the current main CSVs and the existing missing-data analysis (as_of 2026-12-23, therefore stale). Recompute the gap inventory for all 96 active configurations, then resolve each candidate with current official configurator evidence for current equipment/availability gaps and official brochures/technical documentation where they are better for technical facts. Use cenniki for prices, versions and facts explicitly stated there; do not repeat the already completed cennik extraction.",
+    "selection_evidence": {
+      "reviewed_report_ids": [
+        "existing_configuration_missing_data_analysis"
+      ],
+      "reviewed_evidence_paths": [
+        "data/reporting/existing_configuration_missing_data_analysis.json",
+        "data/master/configurations.csv",
+        "data/master/attributes.csv",
+        "data/master/configuration_attribute_values.csv",
+        "data/master/configuration_attribute_availability.csv",
+        "data/master/sources.csv",
+        "data/master/source_configurations.csv",
+        "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json",
+        "project/SOURCE_ASSIMILATION_STANDARD.md",
+        "project/SOURCE_FIRST_EXTRACTION_WORKFLOW.md"
+      ],
+      "residual_scope": "The existing missing-data analysis is dated 2026-12-23 and predates the 2027-01-01 Jogger Expression and Stepway/Jogger Extreme residual write-backs. Recompute from current main for all 96 active comparator configurations, including configurations previously unscoped or excluded by the stale report. Identify every comparison cell with no supported value or availability state, reuse retained source evidence, and resolve only with exact configuration evidence. Current configurator is the preferred source for current equipment/availability gaps; brochures/technical documentation are preferred where more precise for technical facts; cenniki remain authoritative for prices, commercial versions and facts they explicitly contain. Do not re-extract already reviewed PDFs/cenniki or infer not_available from omission."
+    }
   },
   "autonomy": {
     "mode": "autonomous_until_action_required",
@@ -576,15 +594,15 @@
     "next_package_selection": "Continue latest_official_cennik_current_state_reconciliation_20261215_001; validate and merge PR #1303, then verify the post-merge canonical six-family report-refresh workflow and generated report registry.",
     "rationale": "The run-51999034361 receipt consumer and canonical report generation are implemented. The canonical baseline-repair automation synchronized the state summary after the state checkpoint update. GitHub marks workflow runs on the latest bot-generated commit action_required; the branch must receive a user-authored checkpoint commit and then complete all six exact-head checks before merge."
   },
-  "next_package_selection": "On 2027-01-01 the owner authorized a one-off audit and write-back of explicitly missing parameter values for the existing Stepway and Jogger Extreme Eco-G 120 manual configurations, using retained exact-configuration configurator evidence. This narrow exception is complete; the only next package is the stable release candidate, still gated on explicit owner approval.",
-  "rationale": "The owner gave a specific one-off instruction to close residual missing values using cennik, brochure and configurator evidence. The exact configurator page ledger resolved eight scalar values and ten Jogger availability records without adding sources or re-extracting PDFs. This does not reopen general data assimilation; stable release publication remains separately gated on explicit approval.",
+  "next_package_selection": "On 2027-01-01 the owner explicitly re-authorized a full missing-value audit and source-backed gap closure for all 96 active comparator configurations. The source hierarchy is fact-specific and temporal: current official configurator for current configuration/equipment gaps, official brochures/technical documentation where more precise for technical specifications, and cenniki for prices, commercial versions and facts explicitly stated. The cennik pass is already complete and must not be repeated.",
+  "rationale": "The current missing-data report is stale (as_of 2026-12-23) and does not include the latest 2027-01-01 write-backs. The owner has now authorized the full portfolio audit before a new 1.22.0 candidate is considered. This supersedes the earlier one-off-only restriction; the latest owner instruction is controlling.",
   "package_replanning": {
     "from_package_id": "stable_buyer_comparator_release_candidate_20261230_001",
-    "to_package_id": "exact_configurator_residual_facts_20270101_001",
-    "reason": "The owner explicitly requested a narrowly scoped audit and write-back of existing missing parameter cells using exact retained configurator evidence before returning to stable-release closure.",
-    "decision_ref": "owner_instruction_2027-01-01_exact_configurator_residual_gap_closure"
+    "to_package_id": "full_portfolio_missing_data_audit_20270101_001",
+    "reason": "The owner re-authorized the full 96-configuration missing-value audit and source-backed gap closure before any new release candidate is prepared.",
+    "decision_ref": "owner_instruction_2027-01-01_full_portfolio_missing_value_audit_and_fact_specific_source_hierarchy"
   },
-  "next_action": "The one-off exact-configurator residual closure is complete in this package. Validate and merge it after all six required checks pass on the exact head; then await explicit owner approval before creating a stable release tag.",
+  "next_action": "Begin the full 96-configuration missing-value audit from current main. Recalculate the gap inventory after PR #1356, then use the fact-specific source hierarchy; do not prepare or publish 1.22.0 until the audit is complete.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -732,33 +750,34 @@
   },
   "product_closure_plan": {
     "accepted_on": "2026-12-29",
-    "status": "published_and_browser_verified_release_tag_pending_owner_approval",
-    "goal": "Finish Dacia Knowledge Base as a reliable, published buyer-facing comparison product using only the data already present in the repository.",
+    "status": "published_and_browser_verified_release_candidate_paused_for_full_gap_audit",
+    "goal": "Complete and maintain a reliable buyer-facing Dacia comparator with a fully audited source-backed data baseline before stable release.",
     "sequence": [
-      "Finish the existing buyer-facing comparator using only data already present; clearly identify the data snapshot, per-source dates and unresolved gaps.",
-      "Enable browser publication with the minimum required repository configuration.",
-      "Verify that the public comparator loads and works in a browser.",
-      "Prepare a stable release and run required validation on the exact release commit."
+      "Audit missing values across all 96 active configurations using the current canonical master and retained source evidence.",
+      "Close supported gaps with exact configuration provenance and update the existing gap analysis/ledger without creating redundant reports.",
+      "Rebuild and validate a fresh data-product candidate tied to an exact main commit.",
+      "Publish a stable release only after separate explicit owner approval."
     ],
     "definition_of_done": [
-      "The existing buyer-facing comparator works in a browser without Python and clearly identifies its data snapshot, source dates and unresolved gaps.",
-      "The public site is reachable and its main comparison functions work.",
-      "The product has a stable, validated release tied to an exact repository commit."
+      "All 96 active comparator configurations have been checked for missing comparison values and equipment states.",
+      "Every resolved value has exact source, date and configuration provenance; unresolved gaps remain explicit and are not inferred.",
+      "The buyer-facing comparator builds and renders from the audited current master data.",
+      "A stable release is validated against an exact repository commit and is published only after explicit owner approval."
     ],
     "operating_constraints": [
-      "The only data-addition exception is the completed one-off exact-configurator residual closure for the named existing configurations; no general data work is reopened.",
-      "Use only exact source-backed facts and preserve configuration boundaries, dates and provenance.",
-      "Use only the minimum changes required to finish, publish, verify and release the existing comparator.",
-      "Groups D, R and C remain out of scope except the minimum publication work.",
+      "Use the fact-specific source hierarchy recorded in project/SOURCE_ASSIMILATION_STANDARD.md and project/SOURCE_FIRST_EXTRACTION_WORKFLOW.md.",
+      "Reuse retained source evidence and do not repeat completed cennik or PDF extraction.",
+      "Do not transfer facts between configurations or interpret omission as not_available.",
+      "Keep groups D, R and C out of scope except the minimum changes required for the audit, documentation and release validation.",
       "Preserve main branch protection and all six required checks.",
       "Do not use TinyFish."
     ],
-    "immediate_next_action": "Merge the narrowly scoped residual closure only after all six required checks pass on the exact final head. Then await explicit owner approval before creating a stable release tag; no further data work is authorized.",
+    "immediate_next_action": "Recompute the missing-value inventory for all 96 active configurations from current main and continue the source-backed gap audit. Do not create a release tag or publish 1.22.0 before the audit and separate owner approval.",
     "original_audit_findings_matrix": "project/reviews/ORIGINAL_AUDIT_FINDINGS_STATUS_20261226.md",
     "priority_order": [
-      "Finish existing buyer-facing comparator.",
-      "Browser publication and public verification.",
-      "Stable release and exact-commit validation."
+      "Full missing-value audit and source-backed gap closure across all 96 active configurations.",
+      "Rebuild and validate a fresh comparator release candidate from the post-audit main commit.",
+      "Public stable release only after separate explicit owner approval."
     ]
   },
   "repository_handoff": {
@@ -879,23 +898,23 @@
   "expected_manifest_sha256": "22be49fd28c3f604357b987bf45cac2899719e0571514df302e8470912d2cba1",
   "scope_change": {
     "accepted_on": "2027-01-01",
-    "owner_decision": "One-off exception: audit and write back only the source-confirmed residual values for the existing Sandero Stepway Extreme Eco-G 120 manual and Jogger Extreme Eco-G 120 manual 5/7-seat configurations. This does not reopen general data additions.",
+    "owner_decision": "The owner re-authorized a full missing-value audit and source-backed gap closure across all 96 active comparator configurations. Use the current official Polish configurator/R-PLUG for current configuration, equipment, package and availability facts missing from the already-reviewed cenniki; use official brochures and technical documentation where they are the more precise source for technical specifications; use cenniki for prices, commercial versions and facts explicitly stated there. Select sources by fact type, exact configuration and temporal target rather than a rigid global ranking. Preserve exact provenance and do not infer unavailability from omission. The 1.22.0 release candidate remains paused until the audit is complete; public release still requires separate explicit approval.",
     "removed_groups": {
-      "D": "Infrastructure and automation expansion, except the minimum changes strictly required to publish the comparator.",
-      "R": "Additional reports, report polish and reporting infrastructure.",
+      "D": "Infrastructure and automation expansion, except the minimum changes strictly required to publish or validate the comparator.",
+      "R": "Additional reports and report polish except updating the existing gap analysis/ledger where required to close this owner-authorized audit.",
       "C": "Repository cleanup and cosmetic/non-blocking cleanup."
     },
     "retained_priorities": [
-      "Complete only the named source-confirmed residual parameter/equipment gaps.",
-      "Return to the stable release candidate and exact-commit validation.",
-      "Do not create a stable release tag before explicit owner approval."
+      "Audit missing values across all 96 active comparator configurations and close every gap supported by exact source evidence.",
+      "Reuse existing source captures, page ledgers and prior extraction; do not repeat completed cennik or PDF work.",
+      "Rebuild and validate a fresh release candidate only after the full audit; do not publish without separate explicit owner approval."
     ],
-    "rule": "No further master-data records, source additions, evidence assimilation or imports are authorized beyond this one-off residual closure. Do not infer missing values or transfer facts between configurations."
+    "rule": "The current owner authorization covers the full 96-configuration missing-value audit and source-backed gap closure. Every fact must match the exact configuration and retain source/date provenance. Missing mention is not not_available. Do not publish 1.22.0 before audit closure or create a public release without separate explicit approval."
   },
   "priority_order": [
-    "Finish existing buyer-facing comparator.",
-    "Browser publication and public verification.",
-    "Stable release and exact-commit validation."
+    "Full missing-value audit and source-backed gap closure across all 96 active configurations.",
+    "Rebuild and validate a fresh comparator release candidate from the post-audit main commit.",
+    "Public stable release only after separate explicit owner approval."
   ],
   "public_delivery_verification": {
     "date": "2026-12-30",

@@ -12,7 +12,7 @@
 
 ## Phase
 
-**Exact Configurator Residual Facts — Sandero Stepway and Jogger Eco-G 120 Manual**
+**Full Portfolio Missing-Value Audit — all 96 active comparator configurations**
 
 ## Reference delivery
 
@@ -42,9 +42,9 @@ Close only the remaining source-confirmed parameter and equipment gaps for the e
 
 ## Next package
 
-**Stable Buyer Comparator Release Candidate and Exact-Commit Validation** — `planned`
+**Full Portfolio Missing-Value Audit and Source-Appropriate Gap Closure** — `planned`
 
-Prepare and validate a stable release tied to an exact main commit only after explicit owner approval. Do not create a release tag, publish a stable release or start unrelated work before that approval; no further data additions are authorized beyond the completed one-off residual closure.
+Recompute missing comparison values and equipment states for all 96 active comparator configurations using the current canonical master data and retained evidence. Close supported gaps with the best source for each fact type and temporal target; reuse already-read cenniki, brochures, PDFs and configurator evidence without repeating completed extraction. Preserve exact configuration applicability, observation date and provenance. Keep 1.22.0 paused until the audit is complete.
 
 ## Autonomy
 
