@@ -42,6 +42,32 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
         )
         self.assertEqual(summary["separately_assessed_configuration_count"], 10)
         self.assertEqual(summary["portfolio_scope_assessment_count"], 2)
+        self.assertEqual(summary["portfolio_active_configuration_count"], 96)
+        self.assertEqual(summary["excluded_active_configuration_count"], 6)
+        self.assertEqual(summary["unscoped_active_configuration_count"], 4)
+        self.assertEqual(
+            summary["unique_scoped_configuration_count"]
+            + summary["unscoped_active_configuration_count"]
+            + summary["excluded_active_configuration_count"],
+            summary["portfolio_active_configuration_count"],
+        )
+        self.assertEqual(
+            set(summary["unscoped_active_configuration_codes"]),
+            {
+                "sandero_iii_expression_hybrid155_automatic",
+                "sandero_iii_journey_hybrid155_automatic",
+                "sandero_stepway_iii_expression_hybrid155_automatic",
+                "sandero_stepway_iii_extreme_hybrid155_automatic",
+            },
+        )
+        active_codes = {
+            row["code"]
+            for row in analysis.rows(ROOT / "data" / "master" / "configurations.csv")
+            if row.get("status") == "active"
+        }
+        self.assertTrue(
+            all(item["configuration_code"] in active_codes for item in self.payload["configurations"])
+        )
 
         assessments = {
             item["assessment_id"]: item
