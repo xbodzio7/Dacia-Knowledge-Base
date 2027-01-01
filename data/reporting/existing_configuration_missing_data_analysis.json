@@ -1749,9 +1749,9 @@
     "model_code": "jogger",
     "source_code": "src_pl_jogger_price_my26_20261208",
     "configuration_count": 13,
-    "missing_technical": 17,
+    "missing_technical": 13,
     "missing_equipment": 0,
-    "weighted_impact": 51,
+    "weighted_impact": 39,
     "selection_status": "eligible",
     "source_review_path": ""
   }
