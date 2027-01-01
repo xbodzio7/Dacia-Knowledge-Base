@@ -1,23 +1,776 @@
 {
-  "version": 1,
-  "effective_from": "2026-08-11",
+  "version": 2,
   "configuration_status": "active",
+  "scope_methodology": "Exact source-scoped expected slots for the four active Hybrid 155 configurations. Each source/date is assessed independently; only technical facts already materialized with that exact source and equipment attributes explicitly mapped from that source's reviewed equipment matrix are counted. The August 2026 source contributes 16 technical-table slots and its exact per-grade equipment matrix. The November 2026 source contributes four Hybrid 155 technical slots for every grade, plus ten page-6 dimension slots for the two Sandero grades; Stepway does not inherit Sandero dimension slots.",
   "configurations": [
     {
       "configuration_code": "sandero_iii_expression_hybrid155_automatic",
-      "source_code": "src_pl_sandero_stepway_price_my26_20260811"
+      "source_scopes": [
+        {
+          "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+          "effective_from": "2026-08-11",
+          "technical_slots": [
+            {
+              "attribute_code": "emission_standard",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "engine_displacement",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "cylinder_count",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "total_valve_count",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "engine_power",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "engine_torque",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "max_torque_rpm",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "traction_motor_power",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "starter_generator_power",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "top_speed",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "fuel_tank_capacity",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "number_of_seats",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "gearbox_source_description",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "cargo_volume_vda",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "fuel_consumption_combined",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "co2_emissions",
+              "fuel_type_code": ""
+            }
+          ],
+          "equipment_attributes": [
+            "360_camera_system",
+            "adjustable_boot_floor",
+            "alcohol_interlock_preparation",
+            "anti_lock_braking_system",
+            "automatic_door_locking",
+            "automatic_emergency_braking",
+            "automatic_headlights",
+            "blind_spot_monitoring",
+            "bluetooth_connectivity",
+            "boot_compartment_lighting",
+            "central_locking",
+            "cruise_control",
+            "curtain_airbags",
+            "driver_attention_monitoring",
+            "driver_front_airbag",
+            "driver_seat_height_adjustment",
+            "eco_leather_steering_wheel",
+            "electronic_parking_brake",
+            "electronic_stability_control",
+            "emergency_call_ecall",
+            "extended_grip",
+            "fog_lights",
+            "front_centre_armrest",
+            "front_parking_sensors",
+            "front_side_airbags",
+            "front_windows_power",
+            "glass_sunroof",
+            "heated_steering_wheel",
+            "high_beam_assist",
+            "hill_start_assist",
+            "instrument_cluster_colour_7",
+            "instrument_cluster_tft_3_5",
+            "keyless_entry",
+            "lane_departure_warning",
+            "lane_keep_assist",
+            "led_daytime_running_lights",
+            "led_headlights",
+            "manual_air_conditioning",
+            "media_control_system",
+            "media_display_system",
+            "modular_roof_rails",
+            "my_safety_button",
+            "onboard_computer",
+            "one_touch_windows",
+            "passenger_front_airbag",
+            "rain_sensing_wipers",
+            "rear_parking_sensors",
+            "rear_seat_folding",
+            "rear_usb_c_ports",
+            "rear_windows_power",
+            "rescue_code",
+            "roof_rails",
+            "shark_fin_antenna",
+            "side_mirrors_electric_adjustment",
+            "side_mirrors_folding",
+            "side_mirrors_heated",
+            "speed_limiter",
+            "steering_wheel_height_adjustment",
+            "steering_wheel_reach_adjustment",
+            "touchscreen",
+            "traffic_sign_recognition",
+            "tyre_pressure_monitoring_system",
+            "tyre_repair_kit",
+            "wireless_charging",
+            "wireless_smartphone_replication",
+            "youclip_phone_holder"
+          ]
+        },
+        {
+          "source_code": "src_pl_sandero_stepway_price_my26_20261102",
+          "effective_from": "2026-11-02",
+          "technical_slots": [
+            {
+              "attribute_code": "injection_type",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "acceleration_0_100",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "electric_motor_torque",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "electric_motor_torque_rpm",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "overall_length",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "overall_width",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "overall_width_with_mirrors",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "overall_height",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "front_track",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "rear_track",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "front_overhang",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "rear_overhang",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "wheelbase",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "ground_clearance",
+              "fuel_type_code": ""
+            }
+          ],
+          "equipment_attributes": [
+            "automatic_climate_control",
+            "front_seat_belt_pretensioners",
+            "heated_front_seats",
+            "isofix_rear",
+            "rear_seat_belt_pretensioners",
+            "rear_view_camera"
+          ]
+        }
+      ]
     },
     {
       "configuration_code": "sandero_iii_journey_hybrid155_automatic",
-      "source_code": "src_pl_sandero_stepway_price_my26_20260811"
+      "source_scopes": [
+        {
+          "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+          "effective_from": "2026-08-11",
+          "technical_slots": [
+            {
+              "attribute_code": "emission_standard",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "engine_displacement",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "cylinder_count",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "total_valve_count",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "engine_power",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "engine_torque",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "max_torque_rpm",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "traction_motor_power",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "starter_generator_power",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "top_speed",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "fuel_tank_capacity",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "number_of_seats",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "gearbox_source_description",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "cargo_volume_vda",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "fuel_consumption_combined",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "co2_emissions",
+              "fuel_type_code": ""
+            }
+          ],
+          "equipment_attributes": [
+            "adjustable_boot_floor",
+            "alcohol_interlock_preparation",
+            "anti_lock_braking_system",
+            "automatic_climate_control",
+            "automatic_door_locking",
+            "automatic_emergency_braking",
+            "automatic_headlights",
+            "blind_spot_monitoring",
+            "bluetooth_connectivity",
+            "boot_compartment_lighting",
+            "central_locking",
+            "cruise_control",
+            "curtain_airbags",
+            "driver_attention_monitoring",
+            "driver_front_airbag",
+            "driver_seat_height_adjustment",
+            "eco_leather_steering_wheel",
+            "electronic_parking_brake",
+            "electronic_stability_control",
+            "emergency_call_ecall",
+            "extended_grip",
+            "fog_lights",
+            "front_centre_armrest",
+            "front_parking_sensors",
+            "front_side_airbags",
+            "front_windows_power",
+            "glass_sunroof",
+            "hill_start_assist",
+            "instrument_cluster_colour_7",
+            "instrument_cluster_tft_3_5",
+            "keyless_entry",
+            "lane_departure_warning",
+            "lane_keep_assist",
+            "led_daytime_running_lights",
+            "led_headlights",
+            "manual_air_conditioning",
+            "media_control_system",
+            "media_display_system",
+            "modular_roof_rails",
+            "my_safety_button",
+            "onboard_computer",
+            "one_touch_windows",
+            "passenger_front_airbag",
+            "rain_sensing_wipers",
+            "rear_parking_sensors",
+            "rear_seat_folding",
+            "rear_usb_c_ports",
+            "rear_view_camera",
+            "rear_windows_power",
+            "rescue_code",
+            "roof_rails",
+            "shark_fin_antenna",
+            "side_mirrors_electric_adjustment",
+            "side_mirrors_heated",
+            "speed_limiter",
+            "steering_wheel_height_adjustment",
+            "steering_wheel_reach_adjustment",
+            "touchscreen",
+            "traffic_sign_recognition",
+            "tyre_pressure_monitoring_system",
+            "tyre_repair_kit",
+            "wireless_smartphone_replication",
+            "youclip_phone_holder"
+          ]
+        },
+        {
+          "source_code": "src_pl_sandero_stepway_price_my26_20261102",
+          "effective_from": "2026-11-02",
+          "technical_slots": [
+            {
+              "attribute_code": "injection_type",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "acceleration_0_100",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "electric_motor_torque",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "electric_motor_torque_rpm",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "overall_length",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "overall_width",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "overall_width_with_mirrors",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "overall_height",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "front_track",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "rear_track",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "front_overhang",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "rear_overhang",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "wheelbase",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "ground_clearance",
+              "fuel_type_code": ""
+            }
+          ],
+          "equipment_attributes": [
+            "360_camera_system",
+            "front_seat_belt_pretensioners",
+            "heated_front_seats",
+            "heated_steering_wheel",
+            "isofix_rear",
+            "manual_air_conditioning",
+            "rear_seat_belt_pretensioners"
+          ]
+        }
+      ]
     },
     {
       "configuration_code": "sandero_stepway_iii_expression_hybrid155_automatic",
-      "source_code": "src_pl_sandero_stepway_price_my26_20260811"
+      "source_scopes": [
+        {
+          "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+          "effective_from": "2026-08-11",
+          "technical_slots": [
+            {
+              "attribute_code": "emission_standard",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "engine_displacement",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "cylinder_count",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "total_valve_count",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "engine_power",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "engine_torque",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "max_torque_rpm",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "traction_motor_power",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "starter_generator_power",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "top_speed",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "fuel_tank_capacity",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "number_of_seats",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "gearbox_source_description",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "cargo_volume_vda",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "fuel_consumption_combined",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "co2_emissions",
+              "fuel_type_code": ""
+            }
+          ],
+          "equipment_attributes": [
+            "360_camera_system",
+            "adjustable_boot_floor",
+            "alcohol_interlock_preparation",
+            "anti_lock_braking_system",
+            "automatic_door_locking",
+            "automatic_emergency_braking",
+            "automatic_headlights",
+            "blind_spot_monitoring",
+            "bluetooth_connectivity",
+            "boot_compartment_lighting",
+            "central_locking",
+            "cruise_control",
+            "curtain_airbags",
+            "driver_attention_monitoring",
+            "driver_front_airbag",
+            "driver_seat_height_adjustment",
+            "eco_leather_steering_wheel",
+            "electronic_parking_brake",
+            "electronic_stability_control",
+            "emergency_call_ecall",
+            "extended_grip",
+            "fog_lights",
+            "front_centre_armrest",
+            "front_parking_sensors",
+            "front_side_airbags",
+            "front_windows_power",
+            "glass_sunroof",
+            "heated_steering_wheel",
+            "high_beam_assist",
+            "hill_start_assist",
+            "instrument_cluster_colour_7",
+            "instrument_cluster_tft_3_5",
+            "keyless_entry",
+            "lane_departure_warning",
+            "lane_keep_assist",
+            "led_daytime_running_lights",
+            "led_headlights",
+            "manual_air_conditioning",
+            "media_control_system",
+            "media_display_system",
+            "modular_roof_rails",
+            "my_safety_button",
+            "onboard_computer",
+            "one_touch_windows",
+            "passenger_front_airbag",
+            "rain_sensing_wipers",
+            "rear_parking_sensors",
+            "rear_seat_folding",
+            "rear_usb_c_ports",
+            "rear_view_camera",
+            "rear_windows_power",
+            "rescue_code",
+            "roof_rails",
+            "shark_fin_antenna",
+            "side_mirrors_electric_adjustment",
+            "side_mirrors_folding",
+            "side_mirrors_heated",
+            "speed_limiter",
+            "steering_wheel_height_adjustment",
+            "steering_wheel_reach_adjustment",
+            "touchscreen",
+            "traffic_sign_recognition",
+            "tyre_pressure_monitoring_system",
+            "tyre_repair_kit",
+            "wireless_charging",
+            "wireless_smartphone_replication",
+            "youclip_phone_holder"
+          ]
+        },
+        {
+          "source_code": "src_pl_sandero_stepway_price_my26_20261102",
+          "effective_from": "2026-11-02",
+          "technical_slots": [
+            {
+              "attribute_code": "injection_type",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "acceleration_0_100",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "electric_motor_torque",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "electric_motor_torque_rpm",
+              "fuel_type_code": ""
+            }
+          ],
+          "equipment_attributes": [
+            "automatic_climate_control",
+            "electronic_parking_brake",
+            "front_seat_belt_pretensioners",
+            "heated_front_seats",
+            "isofix_rear",
+            "rear_seat_belt_pretensioners"
+          ]
+        }
+      ]
     },
     {
       "configuration_code": "sandero_stepway_iii_extreme_hybrid155_automatic",
-      "source_code": "src_pl_sandero_stepway_price_my26_20260811"
+      "source_scopes": [
+        {
+          "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+          "effective_from": "2026-08-11",
+          "technical_slots": [
+            {
+              "attribute_code": "emission_standard",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "engine_displacement",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "cylinder_count",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "total_valve_count",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "engine_power",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "engine_torque",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "max_torque_rpm",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "traction_motor_power",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "starter_generator_power",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "top_speed",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "fuel_tank_capacity",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "number_of_seats",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "gearbox_source_description",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "cargo_volume_vda",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "fuel_consumption_combined",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "co2_emissions",
+              "fuel_type_code": ""
+            }
+          ],
+          "equipment_attributes": [
+            "adjustable_boot_floor",
+            "alcohol_interlock_preparation",
+            "anti_lock_braking_system",
+            "automatic_climate_control",
+            "automatic_door_locking",
+            "automatic_emergency_braking",
+            "automatic_headlights",
+            "blind_spot_monitoring",
+            "bluetooth_connectivity",
+            "boot_compartment_lighting",
+            "central_locking",
+            "cruise_control",
+            "curtain_airbags",
+            "driver_attention_monitoring",
+            "driver_front_airbag",
+            "driver_seat_height_adjustment",
+            "eco_leather_steering_wheel",
+            "electronic_parking_brake",
+            "electronic_stability_control",
+            "emergency_call_ecall",
+            "extended_grip",
+            "fog_lights",
+            "front_centre_armrest",
+            "front_parking_sensors",
+            "front_side_airbags",
+            "front_windows_power",
+            "hill_start_assist",
+            "instrument_cluster_colour_7",
+            "instrument_cluster_tft_3_5",
+            "keyless_entry",
+            "lane_departure_warning",
+            "lane_keep_assist",
+            "led_daytime_running_lights",
+            "led_headlights",
+            "manual_air_conditioning",
+            "media_control_system",
+            "media_display_system",
+            "modular_roof_rails",
+            "my_safety_button",
+            "onboard_computer",
+            "one_touch_windows",
+            "passenger_front_airbag",
+            "rain_sensing_wipers",
+            "rear_parking_sensors",
+            "rear_seat_folding",
+            "rear_usb_c_ports",
+            "rear_view_camera",
+            "rear_windows_power",
+            "rescue_code",
+            "roof_rails",
+            "shark_fin_antenna",
+            "side_mirrors_electric_adjustment",
+            "side_mirrors_heated",
+            "speed_limiter",
+            "steering_wheel_height_adjustment",
+            "steering_wheel_reach_adjustment",
+            "touchscreen",
+            "traffic_sign_recognition",
+            "tyre_pressure_monitoring_system",
+            "tyre_repair_kit",
+            "wireless_smartphone_replication",
+            "youclip_phone_holder"
+          ]
+        },
+        {
+          "source_code": "src_pl_sandero_stepway_price_my26_20261102",
+          "effective_from": "2026-11-02",
+          "technical_slots": [
+            {
+              "attribute_code": "injection_type",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "acceleration_0_100",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "electric_motor_torque",
+              "fuel_type_code": ""
+            },
+            {
+              "attribute_code": "electric_motor_torque_rpm",
+              "fuel_type_code": ""
+            }
+          ],
+          "equipment_attributes": [
+            "360_camera_system",
+            "front_seat_belt_pretensioners",
+            "glass_sunroof",
+            "heated_front_seats",
+            "heated_steering_wheel",
+            "isofix_rear",
+            "manual_air_conditioning",
+            "rear_seat_belt_pretensioners"
+          ]
+        }
+      ]
     }
   ],
   "technical_slots": [],
@@ -25,5 +778,29 @@
   "not_applicable": {
     "technical": [],
     "equipment": []
+  },
+  "deferred_source_evidence": {
+    "source_code": "src_pl_sandero_stepway_price_my26_20260811",
+    "source_section": "Page 6 model-level dimension diagrams",
+    "status": "deferred_exact_configuration_mapping_review",
+    "note": "The retained complete extract contains 14 dimensions for Sandero and 14 for Sandero Stepway. Eleven map to active canonical dimension attributes; three interior-width callouts have no matching canonical attribute. These values are not silently counted as complete or transferred to the four Hybrid 155 configurations in this scope. The 2026-11-02 source separately materializes ten Sandero dimension slots, including front_overhang=833 mm versus 835 mm in the August extract; Stepway receives no November dimension slots. A separate exact model/configuration applicability and temporal reconciliation is required before importing the retained August diagram values.",
+    "canonical_dimension_candidates": [
+      "overall_length",
+      "wheelbase",
+      "ground_clearance",
+      "overall_height",
+      "height_with_tailgate_open",
+      "overall_width",
+      "overall_width_with_mirrors",
+      "front_track",
+      "rear_track",
+      "front_overhang",
+      "rear_overhang"
+    ],
+    "unmapped_interior_callouts": [
+      "interior_width_front",
+      "interior_width_rear",
+      "interior_cargo_width"
+    ]
   }
 }
