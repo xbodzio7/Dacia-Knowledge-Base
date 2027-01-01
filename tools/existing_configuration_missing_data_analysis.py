@@ -41,13 +41,15 @@ REPORT_REVIEW_NOTE = (
     "remain visible and no automatic import is authorized."
 )
 REPORT_DEFERRAL = (
-    "The four Sandero Hybrid 155 configurations have a registered placeholder "
+    "Four active Sandero Hybrid 155 configurations have a registered placeholder "
     "scope with no expected technical or equipment slots, so their missing counts "
-    "cannot be calculated. Six Bigster automatic configurations are assessed "
-    "separately; their declared 94-item equipment scope is source-covered, while "
-    "the HDC applicability interpretation remains Do sprawdzenia. The report "
-    "remains needs_review until the complete portfolio scope and all residual "
-    "groups receive current evidence review."
+    "cannot be calculated. Six active Bigster automatic configurations are assessed "
+    "separately; their declared 94-item equipment scope is source-covered, but no "
+    "technical denominator is declared and the HDC applicability interpretation "
+    "remains Do sprawdzenia. Inactive configurations referenced by historical "
+    "scope files are excluded from the current active-portfolio counts. The report "
+    "remains needs_review until these residual scope boundaries receive current "
+    "evidence review."
 )
 
 
@@ -503,7 +505,10 @@ def collect(
                 and ref_effective_from > scope_as_of_value
             ):
                 continue
-            if code not in configurations:
+            # This report audits the current active comparator portfolio.
+            # Historical completeness files can retain inactive configurations;
+            # do not count those as current unscoped/covered configurations.
+            if code not in all_active_configurations or code in excluded_configurations:
                 continue
             for source in ref_sources:
                 source_date = source_document_dates.get(source, "") if source else ""
@@ -543,7 +548,8 @@ def collect(
             code = ref if isinstance(ref, str) else str(ref.get("configuration_code", ""))
             scoped_configuration_codes.add(code)
     unscoped_active_configuration_codes = sorted(
-        set(configurations) - scoped_configuration_codes
+        (set(all_active_configurations) - set(excluded_active_configuration_codes))
+        - scoped_configuration_codes
     )
     configurations = {
         code: row for code, row in configurations.items()
@@ -760,9 +766,9 @@ def render_markdown(payload: dict[str, object]) -> str:
         f"- Unique scoped configurations: {summary['unique_scoped_configuration_count']}",
         f"- Unique missing technical slots: {summary['unique_missing_technical_slot_count']}",
         f"- Unique missing equipment slots: {summary['unique_missing_equipment_slot_count']}",
-        f"- Active configurations: {summary['active_configuration_count']}",
+        f"- Active configurations in source-scoped queue: {summary['active_configuration_count']}",
         f"- Completeness scopes: {summary['completeness_scope_count']}",
-        f"- Scoped configurations: {summary['scoped_configuration_count']}",
+        f"- Configuration entries across completeness scopes: {summary['scoped_configuration_count']}",
         f"- Missing technical slots: {summary['missing_technical_count']}",
         f"- Missing equipment slots: {summary['missing_equipment_count']}",
         f"- Explicitly classified not applicable: {summary['classified_not_applicable_count']}",
