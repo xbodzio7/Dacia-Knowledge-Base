@@ -59,7 +59,7 @@
     "name": "Full Portfolio Missing-Value Audit and Source-Appropriate Gap Closure",
     "status": "active",
     "goal": "Recompute missing comparison values and equipment states for all 96 active comparator configurations using the current canonical master data and retained evidence. Close supported gaps with the best source for each fact type and temporal target; reuse already-read cenniki, brochures, PDFs and configurator evidence without repeating completed extraction. Preserve exact configuration applicability, observation date and provenance. Keep 1.22.0 paused until the audit is complete.",
-    "next_action": "First establish exact source-backed expected-slot scopes for the four Sandero Hybrid 155 configurations by inspecting already-retained observations, source mappings and evidence. Do not repeat cennik/PDF extraction and do not infer a selected configuration from the engine list/default state. Then resolve the remaining 27 technical and 10 unique equipment gaps in the 86 source-scoped configurations using the documented fact-specific source hierarchy. Keep 1.22.0 paused.",
+    "next_action": "The four Sandero Hybrid 155 configurations now have exact source/date-scoped technical and equipment slots; all 100 technical slots and 285 equipment observations reconcile to their exact sources. First reconcile the deferred 2026-08-11 page-6 model-level dimension diagrams and their applicability/temporal differences against the 2026-11-02 Sandero dimensions; do not transfer facts between configurations or infer unrecorded applicability. Then resolve the remaining 27 technical and 10 unique equipment gaps in the 86 source-scoped configurations using the documented fact-specific source hierarchy. Keep 1.22.0 paused.",
     "selection_evidence": {
       "reviewed_report_ids": [
         "existing_configuration_missing_data_analysis"
@@ -79,9 +79,15 @@
         "data/reporting/jogger_current_cennik_20261208_source_gap_review.json",
         "data/reporting/jogger_ecog120_manual_completeness.json",
         "data/reporting/jogger_ecog120_manual_gap_evidence.spec",
-        "project/sources/dacia-pl-jogger-expression-current-web-evidence-20270101.md"
+        "project/sources/dacia-pl-jogger-expression-current-web-evidence-20270101.md",
+        "data/reporting/sandero_hybrid155_automatic_completeness.json",
+        "data/reporting/sandero_hybrid155_automatic_materialization_20260919.json",
+        "data/reporting/sandero_hybrid155_automatic_gap_evidence_20260920.json",
+        "data/reporting/sandero_hybrid155_configurator_capture_20260920.json",
+        "project/sources/sandero_stepway_price_my26_20260811_full_extract.json",
+        "project/sources/sandero_stepway_price_my26_20261102_import_spec.json"
       ],
-      "residual_scope": "The 2027-01-01 report accounts for all 96 active configurations: 86 source-scoped configurations, four Sandero Hybrid 155 configurations awaiting a source-backed expected-slot definition, and six Bigster automatic configurations now scoped at 37 exact technical slots (34 attributes) and 94 equipment attributes each. All six Bigsters reconcile 37/37 technical and 94/94 equipment observations from the existing 2026-10-01 Polish cennik source. HDC applicability remains a separate unresolved boundary. The 86 source-scoped configurations retain 27 technical slots and 10 unique equipment gaps. All eight existing source-selection candidates are exhausted; do not repeat cennik/PDF extraction."
+      "residual_scope": "The 2027-01-01 report accounts for all 96 active configurations: 86 source-scoped configurations, four Sandero Hybrid 155 configurations separately assessed with exact source/date scopes, and six Bigster automatic configurations separately assessed. The four Sandero Hybrid 155 configurations reconcile 100/100 mapped technical slots and 285/285 source-specific equipment observations across the existing 2026-08-11 and 2026-11-02 Polish cennik sources. The retained 2026-08-11 page-6 model-level dimension diagrams remain a deferred applicability/mapping review; they are not silently transferred or counted as complete. All six Bigsters reconcile 37/37 technical and 94/94 equipment observations from the existing 2026-10-01 Polish cennik source. HDC applicability remains unresolved. The 86 source-scoped configurations retain 27 technical slots and 10 unique equipment gaps. All eight existing source-selection candidates are exhausted; do not repeat cennik/PDF extraction."
     },
     "progress": {
       "as_of": "2027-01-01",
@@ -89,12 +95,13 @@
       "portfolio": {
         "active_configurations": 96,
         "source_scoped_active_configurations": 86,
-        "sandero_hybrid155_placeholder_configurations": 4,
+        "sandero_hybrid155_placeholder_configurations": 0,
         "bigster_automatic_separately_assessed_configurations": 6,
         "remaining_source_scoped_technical_slots": 27,
         "remaining_unique_equipment_slots": 10,
         "eligible_cennik_candidates": 0,
-        "exhausted_source_candidates": 8
+        "exhausted_source_candidates": 8,
+        "sandero_hybrid155_separately_assessed_configurations": 4
       },
       "completed": [
         "Recomputed the existing missing-data analysis from current main at 2027-01-01 and corrected active-only scope accounting; inactive configurations retained in historical scopes no longer count as current portfolio gaps.",
@@ -102,10 +109,11 @@
         "Added four exact configuration values: centre_console_variant and steering_wheel_material for each Jogger Expression manual seat count.",
         "Removed the four resolved Jogger Expression manual slots from the missing-evidence spec; three Jogger manual technical gaps remain in that scope.",
         "Recorded the already-reviewed Jogger MY26 2026-12-08 cennik as exhausted for nine residual slots; no cennik or PDF extraction was repeated.",
-        "Merged PR #1360 (head 54af60d1a594938c7b96c71374d2de6566085a93; merge 354284795f5f8c92202dbed031f971df7f289559): declared 37 exact technical slots (34 attributes) for each of six Bigster automatic configurations; all six reconcile 37/37 technical and 94/94 equipment. No master-data observations or source registrations were added. HDC applicability remains unresolved."
+        "Merged PR #1360 (head 54af60d1a594938c7b96c71374d2de6566085a93; merge 354284795f5f8c92202dbed031f971df7f289559): declared 37 exact technical slots (34 attributes) for each of six Bigster automatic configurations; all six reconcile 37/37 technical and 94/94 equipment. No master-data observations or source registrations were added. HDC applicability remains unresolved.",
+        "Defined exact per-configuration, per-source/date completeness scopes for the four Sandero Hybrid 155 configurations using retained 2026-08-11 and 2026-11-02 cennik evidence. All 100 mapped technical slots and 285 source-specific equipment observations match exact-source master records; no new master observations or PDF extraction. The retained 2026-08-11 page-6 model-level dimension diagrams remain a separately documented applicability/mapping boundary."
       ],
       "remaining": [
-        "Define source-backed expected technical and equipment slots for the four active Sandero Hybrid 155 configurations by reconciling existing retained source observations and exact mappings; do not repeat cennik/PDF extraction or infer values from a default configuration.",
+        "Reconcile the deferred 2026-08-11 page-6 model-level dimension diagrams (11 canonical dimension candidates and three unmapped interior callouts) against exact Hybrid 155 applicability and the later 2026-11-02 Sandero dimensions. Preserve conflicting dated observations; do not infer cross-configuration applicability or repeat extraction.",
         "Resolve the remaining 27 technical and 10 unique equipment gaps in the 86 source-scoped active configurations using current configurator evidence or official technical documentation as appropriate."
       ]
     }
@@ -633,7 +641,7 @@
     "reason": "The owner re-authorized the full 96-configuration missing-value audit and source-backed gap closure before any new release candidate is prepared.",
     "decision_ref": "owner_instruction_2027-01-01_full_portfolio_missing_value_audit_and_fact_specific_source_hierarchy"
   },
-  "next_action": "Continue the full 96-configuration audit. First define source-backed expected technical/equipment slots for the four Sandero Hybrid 155 configurations from already-retained observations and exact source mappings; no cennik/PDF re-extraction and no default-configuration inference. Then close the 27 technical and 10 unique equipment gaps in the remaining 86 scoped configurations. Keep 1.22.0 paused.",
+  "next_action": "Continue the full 96-configuration audit. The four Sandero Hybrid 155 configurations now have exact source/date-scoped mapped completeness (100/100 technical and 285/285 equipment matches); first resolve the deferred August 2026 model-level dimension applicability/mapping boundary, then close the 27 technical and 10 unique equipment gaps in the remaining 86 source-scoped configurations. Keep 1.22.0 paused.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
