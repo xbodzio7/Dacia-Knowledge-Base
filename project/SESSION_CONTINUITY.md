@@ -248,6 +248,7 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 
 ## Sandero Hybrid 155 source-scoped completeness — 2027-01-01
 
+- PR #1362 is open from branch `data/sandero-hybrid155-source-scoped-completeness-20270101`; final exact-head validation is pending. Do not start the next audit package until this PR closes.
 - The four active Hybrid 155 configurations now have exact per-configuration, per-source/date expected-slot definitions in `data/reporting/sandero_hybrid155_automatic_completeness.json`. The audit reuses the retained official Polish cennik evidence dated 2026-08-11 and 2026-11-02; no cennik/PDF was re-extracted.
 - Each configuration is checked independently against the exact source that supports its observations:
   - Sandero Expression: 30/30 mapped technical slots and 72/72 source-specific equipment attributes.
