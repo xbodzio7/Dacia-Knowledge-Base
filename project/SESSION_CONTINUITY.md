@@ -260,3 +260,14 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - The existing missing-data report was refreshed in place and retains `needs_review` status. The 86 source-scoped configurations still have 27 technical slots and 10 unique equipment gaps; all eight source-selection candidates remain exhausted. The six Bigster automatic configurations remain separately assessed at 37/37 technical and 94/94 equipment, with HDC applicability unresolved.
 - No release assets or tags were changed. Version 1.22.0 remains paused.
 - Next: reconcile the deferred August page-6 dimension applicability/mapping boundary from retained evidence, then continue the 27 technical and 10 unique equipment gaps across the 86 source-scoped configurations. Keep current configurator evidence distinct from dated historical cennik observations.
+
+
+## Sandero MY26 dimension applicability review — 2027-01-01
+
+- PR #1362 merged as `005e4dbe2fdb7399d61a6efaa8f83dadecc8cc2c`. All six required checks passed on its exact final head `73b29e6442bdb10af6004fb5f13aee783bd9ed29`.
+- The retained 2026-08-11 full cennik extract contains separate model-level diagrams for Sandero and Sandero Stepway, each with 14 measurements. Eleven measurements map one-to-one to existing canonical attributes: overall length, wheelbase, ground clearance, overall height, height with tailgate open, overall width, width with mirrors, front/rear track, and front/rear overhang.
+- Three interior callouts (front width 1408 mm, rear width 1406 mm, cargo width 1026 mm) have no semantically equivalent canonical attribute. Do not collapse them into the generic `interior_width` field or create attributes in this package.
+- Although the August source is linked to listed Sandero and Stepway configurations, those are document-level links, not dimension-specific applicability. The retained extract explicitly prohibits cross-grade, cross-powertrain and cross-model-year inference. The August model-level dimensions therefore cannot be transferred to individual Hybrid 155 or other configurations without further explicit applicability evidence.
+- The 2026-11-02 source already records ten Sandero dimensions for the two Sandero Hybrid 155 configurations; it has no Stepway dimension slots. Preserve front overhang 833 mm (November Sandero) separately from 835 mm (August model-level diagrams); do not overwrite either.
+- No master data, source mappings, reports, counts or comparator values were changed; no PDF was re-extracted. The detailed decision is in `project/sources/sandero_dimension_applicability_review_20270101.md`.
+- Next: resolve the remaining 27 technical and 10 unique equipment gaps across the 86 source-scoped active configurations using the fact-specific source hierarchy and retained evidence. Keep version 1.22.0 paused.
