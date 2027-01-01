@@ -44,7 +44,7 @@
       "availability_records_added": 10,
       "result": "Added source-backed centre-console, steering-wheel-material and particulate-filter values plus five explicit availability facts for each Jogger Extreme seat-count configuration. Existing source registrations and mappings reused; no new attributes, sources, reports or PDF extraction. Duster remained unchanged because its selected slots were already populated. Existing missing-data report output was synchronized to the updated canonical counts; its metadata remains needs_review. The separate PDF candidate reconciliation also remains needs_review. The two existing technical completeness scopes were narrowly extended with source/date-scoped particulate_filter slots for the exact Stepway Extreme manual and Jogger Extreme 5/7-seat manual configurations; no other configuration inherited these slots. The Jogger missing-evidence spec now lists only the seven still-unresolved technical slots; six populated slots were removed from the missing-scope decisions. A machine-readable package completion receipt was registered under project/packages for canonical state-transition validation; no new analytical report was created.",
       "pull_request": 1356,
-      "package_commit_sha": "63d45ee1b911651d2bfcdb1fcd2828d42b6aee32",
+      "package_commit_sha": "71ee5598dc41fb2313eebc3c6924066968a1c1b7",
       "report_path": "project/packages/COMPLETION_RECEIPT_exact_configurator_residual_facts_20270101.json"
     },
     "report_path": "project/packages/COMPLETION_RECEIPT_exact_configurator_residual_facts_20270101.json",
