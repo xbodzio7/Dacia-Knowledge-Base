@@ -39,10 +39,10 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(scope["equipment_attributes"], 60)
         self.assertEqual(scope["sources"], 1)
 
-    def test_completeness_preserves_seven_unresolved_technical_slots_with_explicit_seat_applicability(self) -> None:
+    def test_completeness_preserves_three_unresolved_technical_slots_with_explicit_seat_applicability(self) -> None:
         self.assertEqual(self.completeness["technical"], {
-            "applicable": 464, "coverage_percent": "98.49", "denominator": 467,
-            "missing": 7, "not_applicable": 3, "present": 457,
+            "applicable": 464, "coverage_percent": "99.35", "denominator": 467,
+            "missing": 3, "not_applicable": 3, "present": 461,
         })
         self.assertEqual(self.completeness["equipment"], {
             "applicable": 297, "coverage_percent": "100.00", "denominator": 300,
@@ -52,7 +52,7 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(self.completeness["gaps"]["equipment"], [])
         self.assertEqual(len(self.completeness["gaps"]["technical"]), 7)
 
-    def test_source_coverage_exposes_the_seven_unresolved_manual_slots(self) -> None:
+    def test_source_coverage_exposes_the_three_unresolved_manual_slots(self) -> None:
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
         areas = self.coverage["areas"]
         self.assertEqual(
@@ -70,13 +70,9 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         for area in ("technical", "equipment", "prices"):
             records = self.coverage["records"][area]
             self.assertEqual(records["present"] + records["missing"], records["expected"])
-            self.assertEqual(records["missing"], 7 if area == "technical" else 0)
+            self.assertEqual(records["missing"], 3 if area == "technical" else 0)
         expected = {
             ("jogger_essential_5seat_ecog120_manual", "infotainment_screen_size"),
-            ("jogger_expression_5seat_ecog120_manual", "centre_console_variant"),
-            ("jogger_expression_5seat_ecog120_manual", "steering_wheel_material"),
-            ("jogger_expression_7seat_ecog120_manual", "centre_console_variant"),
-            ("jogger_expression_7seat_ecog120_manual", "steering_wheel_material"),
             ("jogger_extreme_5seat_ecog120_manual", "key_count"),
             ("jogger_extreme_7seat_ecog120_manual", "key_count"),
         }
@@ -118,7 +114,7 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
 
     def test_only_unfilled_technical_slots_remain_explicitly_unresolved(self) -> None:
         self.assertEqual(self.comparison["evidence_summary"], {
-            "total": 7, "ambiguous": 7, "found": 0, "not_stated": 0, "out_of_scope": 0,
+            "total": 3, "ambiguous": 3, "found": 0, "not_stated": 0, "out_of_scope": 0,
         })
 
 
