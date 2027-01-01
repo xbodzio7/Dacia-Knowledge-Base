@@ -12,7 +12,7 @@
 
 ## Phase
 
-**Jogger Expression 7-seat Eco-G 120 Automatic — live configurator evidence added**
+**Exact Configurator Residual Facts — Sandero Stepway and Jogger Eco-G 120 Manual**
 
 ## Reference delivery
 
@@ -23,28 +23,28 @@
 
 ## Verified baseline
 
-- Tests: 2233
+- Tests: 2234
 - Master CSV files: 49
-- Master rows: 24926
-- Configuration values: 9319
+- Master rows: 24944
+- Configuration values: 9327
 - Configuration import specifications: 278
 - Configuration value ranges: 490
 - Configuration range import specifications: 28
-- Availability records: 11388
+- Availability records: 11398
 - Canonical attributes: 422
 - Attribute categories: 30
 
 ## Current package
 
-**Sandero Brochure Remaining Rendered-Page Inventory and Source-to-Master Closure** — `complete`
+**Exact Configurator Residual Facts — Sandero Stepway and Jogger Eco-G 120 Manual** — `complete`
 
-Complete remaining rendered-page evidence and source-to-master classification for the archived 21-page Sandero hatchback brochure; reuse every valid existing page artifact and review only pages lacking valid evidence, without repeating the 12 completed imports.
+Close only the remaining source-confirmed parameter and equipment gaps for the existing Sandero Stepway Extreme Eco-G 120 manual and Jogger Extreme Eco-G 120 manual 5/7-seat configurations. Reuse retained exact-configuration configurator PDF page text; do not re-extract pages or transfer facts between configurations.
 
 ## Next package
 
 **Stable Buyer Comparator Release Candidate and Exact-Commit Validation** — `planned`
 
-Prepare and validate a stable release tied to an exact main commit only after explicit owner approval. Do not create a release tag, publish a stable release, add data, or start unrelated work before that approval.
+Prepare and validate a stable release tied to an exact main commit only after explicit owner approval. Do not create a release tag, publish a stable release or start unrelated work before that approval; no further data additions are authorized beyond the completed one-off residual closure.
 
 ## Autonomy
 

@@ -35,6 +35,38 @@
       "depends_on_paths": []
     },
     {
+      "report_id": "dacia_my26_current_cennik_live_master_inventory_20261226_001",
+      "json_path": "data/reporting/dacia_my26_current_cennik_live_master_inventory_20261226_001.json",
+      "markdown_path": "data/reporting/dacia_my26_current_cennik_live_master_inventory_20261226_001.md",
+      "depends_on": [],
+      "depends_on_paths": []
+    },
+    {
+      "report_id": "dacia_my26_current_cennik_page_evidence_reconciliation",
+      "json_path": "data/reporting/dacia_my26_current_cennik_page_evidence_reconciliation.json",
+      "markdown_path": "data/reporting/dacia_my26_current_cennik_page_evidence_reconciliation.md",
+      "depends_on": [
+        "bigster_my26_20261102_hybrid155_voltage_import_20261212_001",
+        "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
+        "jogger_current_cennik_20261208_reconciliation_20261218_001",
+        "jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001",
+        "striker_my26_equipment_page3_5_matrix_import_20261209_001",
+        "striker_my26_priced_options_packages_matrix_20261124_001",
+        "striker_my26_technical_data_review_20261124_001"
+      ],
+      "depends_on_paths": [
+        "data/reporting/bigster_my26_20261102_hybrid155_voltage_impact_revalidation_20261216_001.json",
+        "data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json",
+        "data/reporting/bigster_price_list_20261001_20261102_commercial_matrix_reconciliation.json",
+        "data/reporting/bigster_price_list_20261102_price_import.json",
+        "data/reporting/duster_price_list_20261102_commercial_reconciliation.json",
+        "data/reporting/sandero_stepway_price_my26_20261102_reconciliation.json",
+        "data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.json",
+        "data/reporting/striker_my26_catalogue_price_import_20261122_001.json",
+        "data/reporting/striker_my26_pages_2_8_existing_text_artifact_review_20261216_001.json"
+      ]
+    },
+    {
       "report_id": "dacia_portfolio_missing_data_backlog_refresh_20261211_001",
       "json_path": "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.json",
       "markdown_path": "data/reporting/dacia_portfolio_missing_data_backlog_refresh_20261211_001.md",
@@ -104,6 +136,16 @@
       ]
     },
     {
+      "report_id": "exact_configurator_residual_facts_20270101_001",
+      "json_path": "project/packages/COMPLETION_RECEIPT_exact_configurator_residual_facts_20270101.json",
+      "depends_on": [],
+      "depends_on_paths": [
+        "data/reporting/configuration_completeness.json",
+        "data/reporting/jogger_ecog120_manual_completeness.json"
+      ],
+      "markdown_path": "data/reporting/exact_configurator_residual_facts_completion_20270101.md"
+    },
+    {
       "report_id": "existing_configuration_missing_data_analysis",
       "json_path": "data/reporting/existing_configuration_missing_data_analysis.json",
       "markdown_path": "data/reporting/existing_configuration_missing_data_analysis.md",
@@ -126,6 +168,29 @@
         "data/reporting/*_completeness.json"
       ],
       "metadata_path": "data/reporting/existing_configuration_missing_data_analysis.metadata.json"
+    },
+    {
+      "report_id": "jogger_brochure_residual_reconciliation_20261218_001",
+      "json_path": "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json",
+      "markdown_path": "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.md",
+      "depends_on": [
+        "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
+        "official_dacia_brochure_portfolio_readiness_refresh_20261214_001"
+      ],
+      "depends_on_paths": [
+        "data/reporting/official_dacia_pdf_candidate_ledger.json"
+      ]
+    },
+    {
+      "report_id": "jogger_current_cennik_20261208_reconciliation_20261218_001",
+      "json_path": "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json",
+      "markdown_path": "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.md",
+      "depends_on": [
+        "official_polish_cennik_cross_model_residual_review_20261114_001"
+      ],
+      "depends_on_paths": [
+        "data/reporting/jogger_expression_ecog120_automatic_completeness.json"
+      ]
     },
     {
       "report_id": "jogger_my26_20261001_paint_and_heated_seat_applicability_review_20261119_001",
@@ -153,6 +218,21 @@
       ],
       "markdown_path": "data/reporting/official_bigster_brochure_full_assimilation_20261125.md",
       "legacy": true
+    },
+    {
+      "report_id": "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
+      "json_path": "data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json",
+      "markdown_path": "data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.md",
+      "depends_on": [
+        "sandero_brochure_gap_closure_20261212_001",
+        "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
+        "official_bigster_brochure_full_assimilation_20261125",
+        "spring_my26_brochure_full_source_to_master_reconciliation_20261125",
+        "duster_mini_speaker_count_import_20261211_001"
+      ],
+      "depends_on_paths": [
+        "data/reporting/official_dacia_pdf_candidate_ledger.json"
+      ]
     },
     {
       "report_id": "official_dacia_brochure_portfolio_readiness_review_20261126",
@@ -203,6 +283,19 @@
         "data/reporting/sandero_ecog120_automatic_gap_evidence.json",
         "data/reporting/sandero_ecog120_manual_completeness.json",
         "data/reporting/sandero_ecog120_manual_gap_evidence.json"
+      ]
+    },
+    {
+      "report_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
+      "json_path": "data/reporting/sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001.json",
+      "markdown_path": "data/reporting/sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001.md",
+      "depends_on": [
+        "sandero_brochure_gap_closure_20261212_001"
+      ],
+      "depends_on_paths": [
+        "data/reporting/sandero_brochure_pages_8_10_source_to_master_reconciliation_20261214_001.json",
+        "data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json",
+        "data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json"
       ]
     },
     {
@@ -373,89 +466,6 @@
         "striker_my26_matrix_marker_semantics_correction_20261124_001"
       ],
       "depends_on_paths": []
-    },
-    {
-      "report_id": "official_dacia_brochure_portfolio_readiness_refresh_20261214_001",
-      "json_path": "data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.json",
-      "markdown_path": "data/reporting/official_dacia_brochure_portfolio_readiness_refresh_20261214_001.md",
-      "depends_on": [
-        "sandero_brochure_gap_closure_20261212_001",
-        "sandero_stepway_remaining_brochure_visual_semantic_reconciliation_20261208",
-        "official_bigster_brochure_full_assimilation_20261125",
-        "spring_my26_brochure_full_source_to_master_reconciliation_20261125",
-        "duster_mini_speaker_count_import_20261211_001"
-      ],
-      "depends_on_paths": [
-        "data/reporting/official_dacia_pdf_candidate_ledger.json"
-      ]
-    },
-    {
-      "report_id": "sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001",
-      "json_path": "data/reporting/sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001.json",
-      "markdown_path": "data/reporting/sandero_brochure_visual_inventory_and_source_to_master_reconciliation_20261214_001.md",
-      "depends_on": [
-        "sandero_brochure_gap_closure_20261212_001"
-      ],
-      "depends_on_paths": [
-        "data/reporting/sandero_brochure_pages_8_10_source_to_master_reconciliation_20261214_001.json",
-        "data/reporting/sandero_render_artifact_verification_receipt_20261214_001.json",
-        "data/reporting/sandero_residual_pages_8_10_verification_receipt_20261214_001.json"
-      ]
-    },
-    {
-      "report_id": "jogger_brochure_residual_reconciliation_20261218_001",
-      "json_path": "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.json",
-      "markdown_path": "data/reporting/jogger_brochure_residual_reconciliation_20261218_001.md",
-      "depends_on": [
-        "dacia_my26_cennik_residual_coverage_refresh_20261210_001",
-        "official_dacia_brochure_portfolio_readiness_refresh_20261214_001"
-      ],
-      "depends_on_paths": [
-        "data/reporting/official_dacia_pdf_candidate_ledger.json"
-      ]
-    },
-    {
-      "report_id": "jogger_current_cennik_20261208_reconciliation_20261218_001",
-      "json_path": "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.json",
-      "markdown_path": "data/reporting/jogger_current_cennik_20261208_reconciliation_20261218_001.md",
-      "depends_on": [
-        "official_polish_cennik_cross_model_residual_review_20261114_001"
-      ],
-      "depends_on_paths": [
-        "data/reporting/jogger_expression_ecog120_automatic_completeness.json"
-      ]
-    },
-    {
-      "report_id": "dacia_my26_current_cennik_live_master_inventory_20261226_001",
-      "json_path": "data/reporting/dacia_my26_current_cennik_live_master_inventory_20261226_001.json",
-      "markdown_path": "data/reporting/dacia_my26_current_cennik_live_master_inventory_20261226_001.md",
-      "depends_on": [],
-      "depends_on_paths": []
-    },
-    {
-      "report_id": "dacia_my26_current_cennik_page_evidence_reconciliation",
-      "json_path": "data/reporting/dacia_my26_current_cennik_page_evidence_reconciliation.json",
-      "markdown_path": "data/reporting/dacia_my26_current_cennik_page_evidence_reconciliation.md",
-      "depends_on": [
-        "bigster_my26_20261102_hybrid155_voltage_import_20261212_001",
-        "dacia_my26_cennik_technical_equipment_residual_coverage_assessment_20261121_001",
-        "jogger_current_cennik_20261208_reconciliation_20261218_001",
-        "jogger_my26_20261102_source_registration_and_paint_reconciliation_20261121_001",
-        "striker_my26_equipment_page3_5_matrix_import_20261209_001",
-        "striker_my26_priced_options_packages_matrix_20261124_001",
-        "striker_my26_technical_data_review_20261124_001"
-      ],
-      "depends_on_paths": [
-        "data/reporting/bigster_my26_20261102_hybrid155_voltage_impact_revalidation_20261216_001.json",
-        "data/reporting/bigster_my26_20261102_remaining_pages_2_3_7_8_evidence_20261216_001.json",
-        "data/reporting/bigster_price_list_20261001_20261102_commercial_matrix_reconciliation.json",
-        "data/reporting/bigster_price_list_20261102_price_import.json",
-        "data/reporting/duster_price_list_20261102_commercial_reconciliation.json",
-        "data/reporting/sandero_stepway_price_my26_20261102_reconciliation.json",
-        "data/reporting/spring_my26_price_commercial_matrix_reconciliation_20261116.json",
-        "data/reporting/striker_my26_catalogue_price_import_20261122_001.json",
-        "data/reporting/striker_my26_pages_2_8_existing_text_artifact_review_20261216_001.json"
-      ]
     }
   ]
 }
