@@ -1579,7 +1579,10 @@
           "distinct_technical_attributes": 34,
           "expected_equipment_attributes": 94,
           "source_matched_equipment_attributes": 94,
-          "missing_equipment_attributes": []
+          "missing_equipment_attributes": [],
+          "expected_technical_slots": 37,
+          "source_matched_technical_slots": 37,
+          "missing_technical_slots": []
         },
         {
           "configuration_code": "bigster_expression_tribrid150_4x4_automatic",
@@ -1590,7 +1593,10 @@
           "distinct_technical_attributes": 34,
           "expected_equipment_attributes": 94,
           "source_matched_equipment_attributes": 94,
-          "missing_equipment_attributes": []
+          "missing_equipment_attributes": [],
+          "expected_technical_slots": 37,
+          "source_matched_technical_slots": 37,
+          "missing_technical_slots": []
         },
         {
           "configuration_code": "bigster_extreme_mildhybridg140_4x2_automatic",
@@ -1601,7 +1607,10 @@
           "distinct_technical_attributes": 34,
           "expected_equipment_attributes": 94,
           "source_matched_equipment_attributes": 94,
-          "missing_equipment_attributes": []
+          "missing_equipment_attributes": [],
+          "expected_technical_slots": 37,
+          "source_matched_technical_slots": 37,
+          "missing_technical_slots": []
         },
         {
           "configuration_code": "bigster_extreme_tribrid150_4x4_automatic",
@@ -1612,7 +1621,10 @@
           "distinct_technical_attributes": 34,
           "expected_equipment_attributes": 94,
           "source_matched_equipment_attributes": 94,
-          "missing_equipment_attributes": []
+          "missing_equipment_attributes": [],
+          "expected_technical_slots": 37,
+          "source_matched_technical_slots": 37,
+          "missing_technical_slots": []
         },
         {
           "configuration_code": "bigster_journey_mildhybridg140_4x2_automatic",
@@ -1623,7 +1635,10 @@
           "distinct_technical_attributes": 34,
           "expected_equipment_attributes": 94,
           "source_matched_equipment_attributes": 94,
-          "missing_equipment_attributes": []
+          "missing_equipment_attributes": [],
+          "expected_technical_slots": 37,
+          "source_matched_technical_slots": 37,
+          "missing_technical_slots": []
         },
         {
           "configuration_code": "bigster_journey_tribrid150_4x4_automatic",
@@ -1634,10 +1649,13 @@
           "distinct_technical_attributes": 34,
           "expected_equipment_attributes": 94,
           "source_matched_equipment_attributes": 94,
-          "missing_equipment_attributes": []
+          "missing_equipment_attributes": [],
+          "expected_technical_slots": 37,
+          "source_matched_technical_slots": 37,
+          "missing_technical_slots": []
         }
       ],
-      "disposition": "The declared equipment scope is checked against exact-source availability. Keep these configurations separate from the historical scoped queue; preserve the unresolved HDC decision."
+      "disposition": "The 37-slot technical scope (34 distinct attributes, including separate petrol/LPG slots for CO2, combined fuel consumption and fuel-tank capacity) and 94-attribute equipment scope are checked against exact-source observations for all six configurations. All technical and equipment slots are source-matched. Preserve the unresolved HDC applicability decision as a separate review boundary."
     }
   ],
   "selected_next_package": null
