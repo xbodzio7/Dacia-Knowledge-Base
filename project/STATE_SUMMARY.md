@@ -25,8 +25,8 @@
 
 - Tests: 2235
 - Master CSV files: 49
-- Master rows: 24952
-- Configuration values: 9331
+- Master rows: 24956
+- Configuration values: 9335
 - Configuration import specifications: 278
 - Configuration value ranges: 490
 - Configuration range import specifications: 28

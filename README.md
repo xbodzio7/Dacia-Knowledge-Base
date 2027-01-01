@@ -54,10 +54,10 @@ Licencja MIT obejmuje wyłącznie autorski kod i dokumentację. Nie obejmuje zna
 ## Stan repozytorium
 
 <!-- dkb:documentation-baseline:readme:start -->
-Zweryfikowany model obejmuje 2235 testów, 49 pliki CSV, 24952 rekordów
-danych, 51 relacje między tabelami, 9331 wartości konfiguracji, 278 skalarnych specyfikacji importu, 490 zakresów konfiguracji i 28
+Zweryfikowany model obejmuje 2235 testów, 49 pliki CSV, 24956 rekordów
+danych, 51 relacje między tabelami, 9335 wartości konfiguracji, 278 skalarnych specyfikacji importu, 490 zakresów konfiguracji i 28
 specyfikacji zakresów oraz 11398 rekordów dostępności wyposażenia.
 Katalog zawiera 422 kanonicznych atrybutów i 30 kategorii atrybutów. Baza
-SQLite obejmuje 49 tabele i 24952 rekordów, pozostaje zgodna z CSV, a wszystkie
+SQLite obejmuje 49 tabele i 24956 rekordów, pozostaje zgodna z CSV, a wszystkie
 źródłowe pliki CSV są zapisane jako UTF-8.
 <!-- dkb:documentation-baseline:readme:end -->
