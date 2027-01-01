@@ -61,11 +61,13 @@
       "configuration_code": "jogger_extreme_5seat_ecog120_manual",
       "attribute_code": "centre_console_variant",
       "fuel_type_code": "",
-      "classification": "ambiguous",
-      "reason_code": "manual_source_review_required",
-      "source_code": "src_pl_jogger_price_my26_20261208",
-      "reviewed_pages": [],
-      "basis": null
+      "classification": "found",
+      "reason_code": "exact_saved_configurator_pdf_evidence",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_5seat_ecog120_manual_20260809",
+      "reviewed_pages": [
+        3
+      ],
+      "basis": "Exact saved configurator PDF page 3: środkowa konsola ze schowkiem i podłokietnikiem; canonical value record ID 9357."
     },
     {
       "domain": "technical",
@@ -83,22 +85,26 @@
       "configuration_code": "jogger_extreme_5seat_ecog120_manual",
       "attribute_code": "steering_wheel_material",
       "fuel_type_code": "",
-      "classification": "ambiguous",
-      "reason_code": "manual_source_review_required",
-      "source_code": "src_pl_jogger_price_my26_20261208",
-      "reviewed_pages": [],
-      "basis": null
+      "classification": "found",
+      "reason_code": "exact_saved_configurator_pdf_evidence",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_5seat_ecog120_manual_20260809",
+      "reviewed_pages": [
+        3
+      ],
+      "basis": "Exact saved configurator PDF page 3: kierownica pokryta skórą ekologiczną; canonical value record ID 9358."
     },
     {
       "domain": "technical",
       "configuration_code": "jogger_extreme_7seat_ecog120_manual",
       "attribute_code": "centre_console_variant",
       "fuel_type_code": "",
-      "classification": "ambiguous",
-      "reason_code": "manual_source_review_required",
-      "source_code": "src_pl_jogger_price_my26_20261208",
-      "reviewed_pages": [],
-      "basis": null
+      "classification": "found",
+      "reason_code": "exact_saved_configurator_pdf_evidence",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_7seat_ecog120_manual_20260809",
+      "reviewed_pages": [
+        3
+      ],
+      "basis": "Exact saved configurator PDF page 3: środkowa konsola ze schowkiem i podłokietnikiem; canonical value record ID 9360."
     },
     {
       "domain": "technical",
@@ -116,11 +122,13 @@
       "configuration_code": "jogger_extreme_7seat_ecog120_manual",
       "attribute_code": "steering_wheel_material",
       "fuel_type_code": "",
-      "classification": "ambiguous",
-      "reason_code": "manual_source_review_required",
-      "source_code": "src_pl_jogger_price_my26_20261208",
-      "reviewed_pages": [],
-      "basis": null
+      "classification": "found",
+      "reason_code": "exact_saved_configurator_pdf_evidence",
+      "source_code": "src_pl_cfgpdf_jogger_extreme_7seat_ecog120_manual_20260809",
+      "reviewed_pages": [
+        3
+      ],
+      "basis": "Exact saved configurator PDF page 3: kierownica pokryta skórą ekologiczną; canonical value record ID 9361."
     }
   ],
   "version": 1
