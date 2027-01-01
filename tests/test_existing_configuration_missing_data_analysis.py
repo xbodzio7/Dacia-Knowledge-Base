@@ -35,11 +35,9 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
             + summary["eligible_candidate_count"],
         )
         self.assertGreaterEqual(summary["exhausted_source_candidate_count"], 1)
-        self.assertGreaterEqual(summary["eligible_candidate_count"], 1)
-        self.assertEqual(
-            self.payload["selected_next_package"]["source_code"],
-            "src_pl_jogger_price_my26_20261208",
-        )
+        self.assertEqual(summary["eligible_candidate_count"], 0)
+        self.assertEqual(summary["exhausted_source_candidate_count"], summary["candidate_count"])
+        self.assertIsNone(self.payload["selected_next_package"])
         self.assertEqual(summary["separately_assessed_configuration_count"], 10)
         self.assertEqual(summary["portfolio_scope_assessment_count"], 2)
         self.assertEqual(summary["portfolio_active_configuration_count"], 96)
@@ -170,13 +168,12 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
             official_web["source_review_path"],
             "sandero_official_web_source_gap_review.json",
         )
-        selected = self.payload["selected_next_package"]
-        self.assertIsNotNone(selected)
+        self.assertIsNone(self.payload["selected_next_package"])
+        self.assertEqual(self.payload["summary"]["eligible_candidate_count"], 0)
         self.assertEqual(
-            selected["source_code"],
-            "src_pl_jogger_price_my26_20261208",
+            self.payload["summary"]["exhausted_source_candidate_count"],
+            self.payload["summary"]["candidate_count"],
         )
-        self.assertEqual(self.payload["summary"]["eligible_candidate_count"], 1)
 
     def test_technical_slots_already_present_in_availability_are_not_missing(self) -> None:
         with (ROOT / "data/master/configuration_attribute_availability.csv").open(
