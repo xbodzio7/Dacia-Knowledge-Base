@@ -15,16 +15,8 @@
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626"
     },
     {
-      "configuration_code": "sandero_stepway_iii_expression_ecog120_automatic",
-      "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626"
-    },
-    {
       "configuration_code": "sandero_stepway_iii_expression_ecog120_manual",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626"
-    },
-    {
-      "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
-      "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626"
     },
     {
       "configuration_code": "sandero_stepway_iii_extreme_ecog120_manual",
@@ -548,15 +540,6 @@
   ],
   "not_applicable": {
     "technical": [],
-    "equipment": [
-      {
-        "configuration_code": "sandero_stepway_iii_expression_ecog120_automatic",
-        "attribute_code": "gear_shift_indicator"
-      },
-      {
-        "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
-        "attribute_code": "gear_shift_indicator"
-      }
-    ]
+    "equipment": []
   }
 }
