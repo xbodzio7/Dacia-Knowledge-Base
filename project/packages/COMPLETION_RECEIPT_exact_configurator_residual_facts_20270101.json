@@ -58,11 +58,12 @@
       }
     ],
     "scope": "Owner-authorized exact configurator residual facts for Sandero Stepway Extreme Eco-G 120 manual and Jogger Extreme Eco-G 120 manual 5/7-seat configurations; source/date-scoped completeness only; no new analytical report.",
-    "status": "current",
+    "status": "needs_review",
     "package_id": "exact_configurator_residual_facts_20270101_001",
     "report_type": "package_completion_receipt",
     "pull_request": 1356,
-    "impact_matrix": "project/packages/CHANGE_IMPACT_MATRIX_exact_configurator_residual_facts_20270101.md"
+    "impact_matrix": "project/packages/CHANGE_IMPACT_MATRIX_exact_configurator_residual_facts_20270101.md",
+    "freshness_note": "Historical completion receipt for the exact configurator residual-facts package, completed at the recorded package snapshot. Subsequent owner-authorized master-data additions in the full portfolio audit changed the input fingerprints; preserve the original fingerprints and do not rebase this receipt. Revalidate only if the historical package findings are reused as current evidence."
   },
   "status": "complete",
   "summary": {

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "report_id": "existing_configuration_missing_data_analysis",
-  "generated_at": "2026-12-23T07:27:08+00:00",
+  "generated_at": "2027-01-01T11:05:40+00:00",
   "repository": "xbodzio7/Dacia-Knowledge-Base",
-  "base_commit_sha": "626e259169fe9a43c3f5f28042bb96a25713688c",
+  "base_commit_sha": "33340e13fdde7ecbfa22cf470facee4fc07c9ae8",
   "input_files": [
     {
       "path": "data/master/configuration_attribute_availability.csv",
-      "git_blob_sha": "0ab7d73354da2825c47c75d77d1f80decf760f40",
-      "sha256": "0858841c289df4d47b2f7137ce0b677923963a1fbb91cc7f5a5cb8b23b2c71c2"
+      "git_blob_sha": "6a41d58fb414cfa093e3c0b6177c65d93f615b4c",
+      "sha256": "13653ee608eefde4dc971be51335b219026ab84e6938d03a3887bb1b180e4bb9"
     },
     {
       "path": "data/master/configuration_attribute_value_ranges.csv",
@@ -17,8 +17,8 @@
     },
     {
       "path": "data/master/configuration_attribute_values.csv",
-      "git_blob_sha": "b08815694a2560878997b374429e3895412b485e",
-      "sha256": "01965e601c685d4082a69c7b0b7cf4031ecac5b5462d5cc8f1bb0c8728568c28"
+      "git_blob_sha": "0f6239678e3eddeff90a20f9959942bd88a3e036",
+      "sha256": "9574bb578f19cd8e6c5851b43fc1cd36e6db144c225295ed450ff2311b2e4dcf"
     },
     {
       "path": "data/master/configurations.csv",
@@ -27,8 +27,8 @@
     },
     {
       "path": "data/master/sources.csv",
-      "git_blob_sha": "67c37eaf1a264af0eb491bbfb43d9ac3580777d6",
-      "sha256": "8c1dc3298b88f4a7bc7f2dd96804952d9ef2473186620ec1a49a57a79ad966df"
+      "git_blob_sha": "76a6910a38890e2c454c65baefd8258a62a09154",
+      "sha256": "e836299c9d1c787907a777babed9dfb7179d9e30e9e42373f5ab9eba29684388"
     },
     {
       "path": "data/reporting/bigster_hybrid155_4x2_automatic_completeness.json",
@@ -67,8 +67,8 @@
     },
     {
       "path": "data/reporting/configuration_completeness.json",
-      "git_blob_sha": "04953368cd7892833d74c3f04c7b9a8da1e4e1b0",
-      "sha256": "d266db99b37ed63bbda558f5a6a57739686f933064498971f81587d6a0dee371"
+      "git_blob_sha": "6f6f4059bcb6f2d2dffec4a57899071e1bd40a8a",
+      "sha256": "dbe9088e34734207e0071c3ea345eae085e78c54bf04e8c6ecc54240b528752f"
     },
     {
       "path": "data/reporting/duster_ecog100_completeness.json",
@@ -121,14 +121,19 @@
       "sha256": "79d73d5250f0ba495eb699a438f370cc169877cbdaa1dce0d844e0809c1ee595"
     },
     {
+      "path": "data/reporting/jogger_current_cennik_20261208_source_gap_review.json",
+      "git_blob_sha": "894d1d732648ff4de1fd3af781048bf4cf0bf8ae",
+      "sha256": "04ca9ee16ed89cd865d96098e7538414d526f49eb1a1cdd4ca4d0cdae38505a7"
+    },
+    {
       "path": "data/reporting/jogger_ecog120_automatic_completeness.json",
       "git_blob_sha": "3856e665e69e72be4d8eb6ab1e8407eb136ee45d",
       "sha256": "93633dd40a4bb97940c7512b0dd8674fc5f679e2cb831f44afa88bb648208d41"
     },
     {
       "path": "data/reporting/jogger_ecog120_manual_completeness.json",
-      "git_blob_sha": "b93738fbe366d70e2f4f875a543165227ad6eb37",
-      "sha256": "5d171be28331ac38ad169a5d504ff2b4356222f1c92f4b7e1a30dc4723f2bfd0"
+      "git_blob_sha": "fdd82451587cff4017f925cfdcb2aced6e11d71a",
+      "sha256": "172b55085bd5950faa004b1e646f9565a451452662d6439eab51b422c9167d67"
     },
     {
       "path": "data/reporting/jogger_expression_ecog120_automatic_completeness.json",
@@ -232,12 +237,12 @@
     },
     {
       "path": "tools/existing_configuration_missing_data_analysis.py",
-      "git_blob_sha": "dd6220bd7eb4a9cd754b4191fd8b4a7f924e7fe4",
-      "sha256": "25a9a8fade33d836a9381109184be3ff0a83f2d4961bc7129830dc77aa7c6a5c"
+      "git_blob_sha": "73bc9c68f7fb9d7d3386eb610a9448e147d13620",
+      "sha256": "cff4a23f6063f7a76d82b4b46999d0049fc0dd49ff64e98fc270bdfddf2977d3"
     }
   ],
-  "scope": "Source-scoped completeness through 2026-12-23, with explicit review-only assessments for active configurations outside the historical source-scoped selection and source-gap review receipts.",
+  "scope": "Source-scoped completeness through 2027-01-01, with explicit review-only assessments for active configurations outside the historical source-scoped selection and source-gap review receipts.",
   "status": "needs_review",
   "review_note": "This report separates source-scoped missing slots from active configurations whose completeness contracts are empty or explicitly excluded. Observed rows are not treated as proof of full completeness; unresolved source semantics remain visible and no automatic import is authorized.",
-  "deferral": "The four Sandero Hybrid 155 configurations have a registered placeholder scope with no expected technical or equipment slots, so their missing counts cannot be calculated. Six Bigster automatic configurations are assessed separately; their declared 94-item equipment scope is source-covered, while the HDC applicability interpretation remains Do sprawdzenia. The report remains needs_review until the complete portfolio scope and all residual groups receive current evidence review."
+  "deferral": "Four active Sandero Hybrid 155 configurations have a registered placeholder scope with no expected technical or equipment slots, so their missing counts cannot be calculated. Six active Bigster automatic configurations are assessed separately; their declared 94-item equipment scope is source-covered, but no technical denominator is declared and the HDC applicability interpretation remains Do sprawdzenia. Inactive configurations referenced by historical scope files are excluded from the current active-portfolio counts. The report remains needs_review until these residual scope boundaries receive current evidence review."
 }

@@ -1,7 +1,7 @@
 Report ID: exact_configurator_residual_facts_20270101_001
 Generated: 2027-01-01T01:22:00+01:00
 Analysed commit: ede4c0e70326c1147fc18f672349b60a3905769f
-Status: current
+Status: needs_review
 Scope: Owner-authorized exact configurator residual facts for Sandero Stepway Extreme Eco-G 120 manual and Jogger Extreme Eco-G 120 manual 5/7-seat configurations; source/date-scoped completeness only; no new analytical report.
 
 # Completion receipt — Exact configurator residual facts

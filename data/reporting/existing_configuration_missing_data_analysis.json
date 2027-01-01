@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "as_of": "2026-12-23",
+  "as_of": "2027-01-01",
   "kind": "existing_configuration_missing_data_analysis",
   "summary": {
     "portfolio_active_configuration_count": 96,
@@ -13,30 +13,25 @@
       "bigster_journey_mildhybridg140_4x2_automatic",
       "bigster_journey_tribrid150_4x4_automatic"
     ],
-    "unscoped_active_configuration_count": 9,
+    "unscoped_active_configuration_count": 4,
     "unscoped_active_configuration_codes": [
-      "jogger_essential_7seat_ecog120_manual",
-      "jogger_journey_5seat_ecog120_automatic",
-      "jogger_journey_5seat_hybrid155_automatic",
-      "jogger_journey_7seat_ecog120_automatic",
-      "jogger_journey_7seat_hybrid155_automatic",
       "sandero_iii_expression_hybrid155_automatic",
       "sandero_iii_journey_hybrid155_automatic",
       "sandero_stepway_iii_expression_hybrid155_automatic",
       "sandero_stepway_iii_extreme_hybrid155_automatic"
     ],
-    "unique_scoped_configuration_count": 92,
-    "unique_missing_technical_slot_count": 31,
+    "unique_scoped_configuration_count": 86,
+    "unique_missing_technical_slot_count": 27,
     "unique_missing_equipment_slot_count": 10,
-    "active_configuration_count": 92,
-    "completeness_scope_count": 26,
-    "scoped_configuration_count": 99,
-    "missing_technical_count": 31,
+    "active_configuration_count": 86,
+    "completeness_scope_count": 25,
+    "scoped_configuration_count": 93,
+    "missing_technical_count": 27,
     "missing_equipment_count": 12,
-    "classified_not_applicable_count": 32,
+    "classified_not_applicable_count": 26,
     "candidate_count": 8,
-    "exhausted_source_candidate_count": 7,
-    "eligible_candidate_count": 1,
+    "exhausted_source_candidate_count": 8,
+    "eligible_candidate_count": 0,
     "separately_assessed_configuration_count": 10,
     "portfolio_scope_assessment_count": 2
   },
@@ -825,19 +820,8 @@
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_manual_completeness.json",
       "expected_technical": 90,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "centre_console_variant",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "steering_wheel_material",
-          "fuel_type_code": "",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -849,19 +833,8 @@
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_manual_completeness.json",
       "expected_technical": 90,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "centre_console_variant",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "steering_wheel_material",
-          "fuel_type_code": "",
-          "gear_number": ""
-        }
-      ],
+      "missing_technical": 0,
+      "missing_technical_slots": [],
       "expected_equipment": 59,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
@@ -1016,84 +989,6 @@
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
       "classified_not_applicable": 2
-    },
-    {
-      "configuration_code": "jogger_expression_5seat_tce110_manual",
-      "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
-      "scope_file": "jogger_tce110_manual_completeness.json",
-      "expected_technical": 48,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 59,
-      "missing_equipment": 0,
-      "missing_equipment_attributes": [],
-      "classified_not_applicable": 1
-    },
-    {
-      "configuration_code": "jogger_extreme_5seat_tce110_manual",
-      "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
-      "scope_file": "jogger_tce110_manual_completeness.json",
-      "expected_technical": 48,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 59,
-      "missing_equipment": 0,
-      "missing_equipment_attributes": [],
-      "classified_not_applicable": 1
-    },
-    {
-      "configuration_code": "jogger_journey_5seat_tce110_manual",
-      "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
-      "scope_file": "jogger_tce110_manual_completeness.json",
-      "expected_technical": 48,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 59,
-      "missing_equipment": 0,
-      "missing_equipment_attributes": [],
-      "classified_not_applicable": 1
-    },
-    {
-      "configuration_code": "jogger_expression_7seat_tce110_manual",
-      "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
-      "scope_file": "jogger_tce110_manual_completeness.json",
-      "expected_technical": 48,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 59,
-      "missing_equipment": 0,
-      "missing_equipment_attributes": [],
-      "classified_not_applicable": 1
-    },
-    {
-      "configuration_code": "jogger_extreme_7seat_tce110_manual",
-      "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
-      "scope_file": "jogger_tce110_manual_completeness.json",
-      "expected_technical": 48,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 59,
-      "missing_equipment": 0,
-      "missing_equipment_attributes": [],
-      "classified_not_applicable": 1
-    },
-    {
-      "configuration_code": "jogger_journey_7seat_tce110_manual",
-      "model_code": "jogger",
-      "source_code": "src_pl_jogger_price_my26_20260703",
-      "scope_file": "jogger_tce110_manual_completeness.json",
-      "expected_technical": 48,
-      "missing_technical": 0,
-      "missing_technical_slots": [],
-      "expected_equipment": 59,
-      "missing_equipment": 0,
-      "missing_equipment_attributes": [],
-      "classified_not_applicable": 1
     },
     {
       "configuration_code": "sandero_iii_expression_ecog120_automatic",
@@ -1524,11 +1419,11 @@
       "model_code": "jogger",
       "source_code": "src_pl_jogger_price_my26_20261208",
       "configuration_count": 13,
-      "missing_technical": 13,
+      "missing_technical": 9,
       "missing_equipment": 0,
-      "weighted_impact": 39,
-      "selection_status": "eligible",
-      "source_review_path": ""
+      "weighted_impact": 27,
+      "selection_status": "source_exhausted_not_stated",
+      "source_review_path": "jogger_current_cennik_20261208_source_gap_review.json"
     },
     {
       "model_code": "sandero",
@@ -1745,14 +1640,5 @@
       "disposition": "The declared equipment scope is checked against exact-source availability. Keep these configurations separate from the historical scoped queue; preserve the unresolved HDC decision."
     }
   ],
-  "selected_next_package": {
-    "model_code": "jogger",
-    "source_code": "src_pl_jogger_price_my26_20261208",
-    "configuration_count": 13,
-    "missing_technical": 13,
-    "missing_equipment": 0,
-    "weighted_impact": 39,
-    "selection_status": "eligible",
-    "source_review_path": ""
-  }
+  "selected_next_package": null
 }

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import sys
 import unittest
 from collections import Counter
@@ -39,10 +40,10 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         self.assertEqual(scope["equipment_attributes"], 60)
         self.assertEqual(scope["sources"], 1)
 
-    def test_completeness_preserves_seven_unresolved_technical_slots_with_explicit_seat_applicability(self) -> None:
+    def test_completeness_preserves_three_unresolved_technical_slots_with_explicit_seat_applicability(self) -> None:
         self.assertEqual(self.completeness["technical"], {
-            "applicable": 464, "coverage_percent": "98.49", "denominator": 467,
-            "missing": 7, "not_applicable": 3, "present": 457,
+            "applicable": 464, "coverage_percent": "99.35", "denominator": 467,
+            "missing": 3, "not_applicable": 3, "present": 461,
         })
         self.assertEqual(self.completeness["equipment"], {
             "applicable": 297, "coverage_percent": "100.00", "denominator": 300,
@@ -50,9 +51,9 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
             "optional": 27, "recorded": 297, "standard": 217, "unknown": 3,
         })
         self.assertEqual(self.completeness["gaps"]["equipment"], [])
-        self.assertEqual(len(self.completeness["gaps"]["technical"]), 7)
+        self.assertEqual(len(self.completeness["gaps"]["technical"]), 3)
 
-    def test_source_coverage_exposes_the_seven_unresolved_manual_slots(self) -> None:
+    def test_source_coverage_exposes_the_three_unresolved_manual_slots(self) -> None:
         self.assertEqual(self.coverage["source_registration"]["missing"], 0)
         areas = self.coverage["areas"]
         self.assertEqual(
@@ -70,13 +71,9 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         for area in ("technical", "equipment", "prices"):
             records = self.coverage["records"][area]
             self.assertEqual(records["present"] + records["missing"], records["expected"])
-            self.assertEqual(records["missing"], 7 if area == "technical" else 0)
+            self.assertEqual(records["missing"], 3 if area == "technical" else 0)
         expected = {
             ("jogger_essential_5seat_ecog120_manual", "infotainment_screen_size"),
-            ("jogger_expression_5seat_ecog120_manual", "centre_console_variant"),
-            ("jogger_expression_5seat_ecog120_manual", "steering_wheel_material"),
-            ("jogger_expression_7seat_ecog120_manual", "centre_console_variant"),
-            ("jogger_expression_7seat_ecog120_manual", "steering_wheel_material"),
             ("jogger_extreme_5seat_ecog120_manual", "key_count"),
             ("jogger_extreme_7seat_ecog120_manual", "key_count"),
         }
@@ -85,6 +82,63 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
             expected,
         )
         self.assertTrue(all(gap["area"] == "technical" and gap["state"] == "record_missing" for gap in self.coverage["gaps"]))
+
+    def test_current_web_evidence_is_registered_for_exact_expression_seat_counts(self) -> None:
+        source_codes = {
+            "jogger_expression_5seat_ecog120_manual":
+                "src_pl_dacia_shop_jogger_expression_5seat_ecog120_manual_20270101",
+            "jogger_expression_7seat_ecog120_manual":
+                "src_pl_dacia_configurator_jogger_expression_7seat_ecog120_manual_20270101",
+        }
+        with (REPOSITORY / "data/master/sources.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as handle:
+            sources = {row["code"]: row for row in csv.DictReader(handle)}
+        with (REPOSITORY / "data/master/source_configurations.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as handle:
+            mappings = list(csv.DictReader(handle))
+        with (REPOSITORY / "data/master/configuration_attribute_values.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as handle:
+            values = list(csv.DictReader(handle))
+
+        expected = {
+            ("jogger_expression_5seat_ecog120_manual", "centre_console_variant"):
+                ("storage with armrest", "środkowa konsola ze schowkiem i podłokietnikiem"),
+            ("jogger_expression_5seat_ecog120_manual", "steering_wheel_material"):
+                ("eco_leather", "kierownica pokryta skórą ekologiczną"),
+            ("jogger_expression_7seat_ecog120_manual", "centre_console_variant"):
+                ("storage with armrest", "środkowa konsola ze schowkiem i podłokietnikiem"),
+            ("jogger_expression_7seat_ecog120_manual", "steering_wheel_material"):
+                ("eco_leather", "kierownica pokryta skórą ekologiczną"),
+        }
+        for configuration_code, source_code in source_codes.items():
+            self.assertIn(source_code, sources)
+            self.assertEqual(sources[source_code]["status"], "active")
+            self.assertEqual(sources[source_code]["market"], "PL")
+            self.assertEqual(sources[source_code]["document_date"], AS_OF)
+            self.assertEqual(
+                [
+                    row["configuration_code"]
+                    for row in mappings
+                    if row["source_code"] == source_code
+                ],
+                [configuration_code],
+            )
+        observed = {
+            (row["configuration_code"], row["attribute_code"]): row
+            for row in values
+            if row["source_code"] in set(source_codes.values())
+        }
+        self.assertEqual(set(observed), set(expected))
+        for key, (canonical_value, source_quote) in expected.items():
+            self.assertEqual(observed[key]["value"], canonical_value)
+            self.assertIn(source_quote, observed[key]["notes"])
+            self.assertEqual(observed[key]["observation_date"], AS_OF)
+        self.assertTrue(
+            (REPOSITORY / "project/sources/dacia-pl-jogger-expression-current-web-evidence-20270101.md").is_file()
+        )
 
     def test_comparisons_cover_all_ten_pairs(self) -> None:
         pairs = self.comparison["pairs"]
@@ -118,7 +172,7 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
 
     def test_only_unfilled_technical_slots_remain_explicitly_unresolved(self) -> None:
         self.assertEqual(self.comparison["evidence_summary"], {
-            "total": 7, "ambiguous": 7, "found": 0, "not_stated": 0, "out_of_scope": 0,
+            "total": 3, "ambiguous": 3, "found": 0, "not_stated": 0, "out_of_scope": 0,
         })
 
 

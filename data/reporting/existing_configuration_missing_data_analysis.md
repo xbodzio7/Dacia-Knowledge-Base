@@ -1,23 +1,23 @@
 # Existing Configuration Missing-Data Analysis
 
-- Scope cutoff: 2026-12-23
+- Scope cutoff: 2027-01-01
 
 ## Summary
 
 - Active portfolio configurations: 96
 - Explicitly excluded configurations: 6
-- Active configurations without a completeness scope: 9
-- Unique scoped configurations: 92
-- Unique missing technical slots: 31
+- Active configurations without a completeness scope: 4
+- Unique scoped configurations: 86
+- Unique missing technical slots: 27
 - Unique missing equipment slots: 10
-- Active configurations: 92
-- Completeness scopes: 26
-- Scoped configurations: 99
-- Missing technical slots: 31
+- Active configurations in source-scoped queue: 86
+- Completeness scopes: 25
+- Configuration entries across completeness scopes: 93
+- Missing technical slots: 27
 - Missing equipment slots: 12
-- Explicitly classified not applicable: 32
-- Candidates excluded from selection after an exhausted-source review: 7
-- Eligible candidates: 1
+- Explicitly classified not applicable: 26
+- Candidates excluded from selection after an exhausted-source review: 8
+- Eligible candidates: 0
 - Separately assessed configurations: 10
 - Portfolio scope assessments: 2
 
@@ -54,7 +54,7 @@
 
 ## Ranked source-backed candidates
 
-1. `jogger` / `src_pl_jogger_price_my26_20261208` — technical 13, equipment 0, weighted impact 39 — eligible.
+1. `jogger` / `src_pl_jogger_price_my26_20261208` — technical 9, equipment 0, weighted impact 27 — excluded from selection by `jogger_current_cennik_20261208_source_gap_review.json`.
 2. `sandero` / `src_pl_sandero_official_web_configurations_20260723` — technical 6, equipment 8, weighted impact 26 — excluded from selection by `sandero_official_web_source_gap_review.json`.
 3. `sandero` / `src_pl_sandero_journey_ecog120_mt_20260626` — technical 4, equipment 0, weighted impact 12 — excluded from selection by `sandero_journey_source_gap_review.json`.
 4. `sandero` / `src_pl_sandero_expression_ecog120_mt_20260626` — technical 3, equipment 0, weighted impact 9 — excluded from selection by `sandero_expression_source_gap_review.json`.
@@ -65,4 +65,4 @@
 
 ## Selection
 
-Selected `jogger` with source `src_pl_jogger_price_my26_20261208` as the highest-impact eligible follow-up. Candidates documented as `source_exhausted_not_stated` remain visible in the ranking but cannot be selected again. The next sprint must verify exact source rows before importing values and must not infer missing data.
+No eligible source-scoped missing slots remain. Exhausted-source candidates, when present, remain visible for audit only.
