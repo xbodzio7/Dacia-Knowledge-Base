@@ -18,7 +18,7 @@ class ApprovedWritebackRegistryContractTests(unittest.TestCase):
         self.assertIn('  push:', workflow)
         self.assertIn('      - "project/packages/**/import-approval.json"', workflow)
         self.assertIn('EVENT_NAME: ${{ github.event_name }}', workflow)
-        self.assertIn('git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA"', workflow)
+        self.assertIn('git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA^1" "$GITHUB_SHA"', workflow)
         self.assertIn('receipt["approval"] != f"APPLY:{package_id}:{digest}"', workflow)
         self.assertIn('MANIFEST_PATH: ${{ steps.approval.outputs.manifest_path }}', workflow)
         self.assertIn('APPROVAL: ${{ steps.approval.outputs.approval }}', workflow)
