@@ -71,7 +71,7 @@ class JoggerExpressionEcoG120AutomaticElasticityTests(unittest.TestCase):
         self.assertEqual(len(plan.missing_rows), 4)
         self.assertEqual(
             [row["id"] for row in plan.missing_rows],
-            ["9355", "9356", "9357", "9358"],
+            ["9363", "9364", "9365", "9366"],
         )
 
 
