@@ -75,7 +75,9 @@
     "new_analytical_reports_created": 0,
     "pdf_pages_reextracted": 0,
     "new_source_registrations": 0,
-    "new_configuration_mappings": 0
+    "new_configuration_mappings": 0,
+    "configuration_values_verified": 9,
+    "existing_value_records_reused": 1
   },
   "configurations": [
     {
@@ -96,7 +98,16 @@
           "page": 4
         }
       ],
-      "completeness_scope": "data/reporting/configuration_completeness.json"
+      "completeness_scope": "data/reporting/configuration_completeness.json",
+      "existing_value_records_reused": [
+        {
+          "id": 9037,
+          "attribute_code": "steering_wheel_material",
+          "value": "eco_leather",
+          "source_code": "src_pl_cfgpdf_sandero_stepway_iii_extreme_ecog120_manual_20260809",
+          "page": 3
+        }
+      ]
     },
     {
       "configuration_code": "jogger_extreme_5seat_ecog120_manual",
