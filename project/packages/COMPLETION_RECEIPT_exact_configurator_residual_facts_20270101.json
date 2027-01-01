@@ -1,11 +1,66 @@
 {
   "report_metadata": {
+    "schema_version": 1,
     "report_id": "exact_configurator_residual_facts_20270101_001",
+    "generated_at": "2027-01-01T01:22:00+01:00",
+    "repository": "xbodzio7/Dacia-Knowledge-Base",
+    "base_commit_sha": "ede4c0e70326c1147fc18f672349b60a3905769f",
+    "input_files": [
+      {
+        "path": "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json",
+        "git_blob_sha": "1b858cb654616c54d530f9663f40664ae284934d",
+        "sha256": "511fb733a3e5b200426372319be44c45111d9704de40a0b9dcbdd3217a387806"
+      },
+      {
+        "path": "data/master/configuration_attribute_values.csv",
+        "git_blob_sha": "9829c34bef6b6e27815a4201379f16adc416842f",
+        "sha256": "80e715160150309099641ba96f2e22b6237958047b15949449134ae5ab78bbb2"
+      },
+      {
+        "path": "data/master/configuration_attribute_availability.csv",
+        "git_blob_sha": "6a41d58fb414cfa093e3c0b6177c65d93f615b4c",
+        "sha256": "13653ee608eefde4dc971be51335b219026ab84e6938d03a3887bb1b180e4bb9"
+      },
+      {
+        "path": "data/master/sources.csv",
+        "git_blob_sha": "11fb70d54b13271b846690cae152851fc3c9bb1d",
+        "sha256": "9a9ad3be979cbd6180c9ff8943ec38a49e29fb96275f429d75baf9220e9af887"
+      },
+      {
+        "path": "data/master/source_configurations.csv",
+        "git_blob_sha": "a32da1f793a5927b7ffdace8796b3d25f6620772",
+        "sha256": "e44632297c98876dcbb81a8a147b6faff3613a68081a0cf3c8a1b79b0e1d04dd"
+      },
+      {
+        "path": "data/master/attributes.csv",
+        "git_blob_sha": "2f2bf95be9f238a3eb166091f61db6648b11070d",
+        "sha256": "6f04311840de00cf33fac8661c3a5ed336bf7c119e696e69cd38b3da042ec568"
+      },
+      {
+        "path": "data/reporting/configuration_completeness.json",
+        "git_blob_sha": "6f6f4059bcb6f2d2dffec4a57899071e1bd40a8a",
+        "sha256": "dbe9088e34734207e0071c3ea345eae085e78c54bf04e8c6ecc54240b528752f"
+      },
+      {
+        "path": "data/reporting/jogger_ecog120_manual_completeness.json",
+        "git_blob_sha": "fdd82451587cff4017f925cfdcb2aced6e11d71a",
+        "sha256": "172b55085bd5950faa004b1e646f9565a451452662d6439eab51b422c9167d67"
+      },
+      {
+        "path": "data/reporting/jogger_ecog120_manual_gap_evidence.spec",
+        "git_blob_sha": "9a0adbde26b6e0f9907b8feef136e27af9530cf3",
+        "sha256": "1f4c52f1ada867eb193027936c81a0d6216141bbf149dce263c26a8f61686987"
+      },
+      {
+        "path": "project/packages/CHANGE_IMPACT_MATRIX_exact_configurator_residual_facts_20270101.md",
+        "git_blob_sha": "06f924f6ef5b2478a6d557501344785c7903656b",
+        "sha256": "4d8516de55b2664dbb5b87b14b88fdb94653145005054b8aa787e8ee5f6bf62f"
+      }
+    ],
+    "scope": "Owner-authorized exact configurator residual facts for Sandero Stepway Extreme Eco-G 120 manual and Jogger Extreme Eco-G 120 manual 5/7-seat configurations; source/date-scoped completeness only; no new analytical report.",
+    "status": "current",
     "package_id": "exact_configurator_residual_facts_20270101_001",
     "report_type": "package_completion_receipt",
-    "generated_on": "2027-01-01",
-    "repository": "xbodzio7/Dacia-Knowledge-Base",
-    "base_sha": "ede4c0e70326c1147fc18f672349b60a3905769f",
     "pull_request": 1356,
     "impact_matrix": "project/packages/CHANGE_IMPACT_MATRIX_exact_configurator_residual_facts_20270101.md"
   },
