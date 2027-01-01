@@ -209,19 +209,19 @@ jobs:
               destination.parent.mkdir(parents=True, exist_ok=True)
               shutil.copy2(artifact_file, destination)
           PY
-          # Refresh the cennik report fingerprint only after proving the import delta is exactly four out-of-scope elasticity rows.
+          # Prove the imported delta is exactly four approved out-of-scope elasticity rows.
+          # Keep the retained cennik reconciliation report and its needs_review provenance
+          # untouched: its original analytical inputs were not re-reviewed by this write-back.
           python - <<'PY'
-          import csv, hashlib, io, json, pathlib, subprocess
+          import csv, io, pathlib, subprocess
           path = "data/master/configuration_attribute_values.csv"
-          report_path = pathlib.Path("data/reporting/dacia_my26_current_cennik_page_evidence_reconciliation.json")
           old_bytes = subprocess.run(["git", "show", "HEAD:" + path], check=True, capture_output=True).stdout
           new_bytes = pathlib.Path(path).read_bytes()
           def rows(data):
               return list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline="")))
           before, after = rows(old_bytes), rows(new_bytes)
           if len(after) - len(before) != 4 or after[:len(before)] != before:
-              raise SystemExit("Refusing report fingerprint refresh: master delta is not exactly four appended rows.")
-          added = after[len(before):]
+              raise SystemExit("Refusing write-back: master delta is not exactly four appended rows.")
           expected = {
               ("jogger_expression_5seat_ecog120_automatic", "lpg"): "8.3",
               ("jogger_expression_5seat_ecog120_automatic", "petrol"): "9.2",
@@ -229,29 +229,16 @@ jobs:
               ("jogger_expression_7seat_ecog120_automatic", "petrol"): "9.5",
           }
           actual = {}
-          for row in added:
+          for row in after[len(before):]:
               key = (row["configuration_code"], row["fuel_type_code"])
               if row["attribute_code"] != "elasticity_80_120" or row["gear_number"] != "4":
-                  raise SystemExit("Refusing report fingerprint refresh: unexpected attribute or gear.")
+                  raise SystemExit("Refusing write-back: unexpected attribute or gear.")
               if key in actual or row["id"] not in {"9371", "9372", "9373", "9374"}:
-                  raise SystemExit("Refusing report fingerprint refresh: duplicate or unexpected row identity.")
+                  raise SystemExit("Refusing write-back: duplicate or unexpected row identity.")
               actual[key] = row["value"]
           if actual != expected:
-              raise SystemExit("Refusing report fingerprint refresh: unexpected values " + repr(actual))
-          digest = hashlib.sha256(new_bytes).hexdigest()
-          blob = subprocess.run(["git", "hash-object", path], check=True, capture_output=True, text=True).stdout.strip()
-          report = json.loads(report_path.read_text(encoding="utf-8"))
-          matches = [item for item in report.get("current_master_input_fingerprints", []) if item.get("path") == path]
-          if len(matches) != 1:
-              raise SystemExit("Expected exactly one current-master fingerprint in retained cennik report.")
-          matches[0]["sha256"], matches[0]["git_blob_sha"] = digest, blob
-          inputs = [item for item in report.get("report_metadata", {}).get("input_files", []) if item.get("path") == path]
-          if len(inputs) != 1:
-              raise SystemExit("Expected exactly one report metadata fingerprint for the master table.")
-          inputs[0]["sha256"], inputs[0]["git_blob_sha"] = digest, blob
-          report["report_metadata"]["status"] = "current"
-          report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print("PASS: cennik report fingerprint refreshed after exact four-row, out-of-scope elasticity delta verification.")
+              raise SystemExit("Refusing write-back: unexpected values " + repr(actual))
+          print("PASS: exact four-row Jogger elasticity delta verified; retained cennik report provenance left unchanged.")
           PY
           python tools/existing_configuration_missing_data_analysis.py --reports-only
           python tools/dkb.py project-state --apply
