@@ -23,7 +23,7 @@
 
 ## Verified baseline
 
-- Tests: 2234
+- Tests: 2233
 - Master CSV files: 49
 - Master rows: 24944
 - Configuration values: 9327
