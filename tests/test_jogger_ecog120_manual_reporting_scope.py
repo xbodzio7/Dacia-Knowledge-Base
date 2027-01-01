@@ -35,14 +35,14 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
         scope = self.completeness["scope"]
         self.assertEqual(set(scope["reporting_configuration_codes"]), CONFIGURATIONS)
         self.assertEqual(scope["reporting_configurations"], 5)
-        self.assertEqual(scope["technical_slots"], 93)
+        self.assertEqual(scope["technical_slots"], 95)
         self.assertEqual(scope["equipment_attributes"], 60)
         self.assertEqual(scope["sources"], 1)
 
     def test_completeness_preserves_seven_unresolved_technical_slots_with_explicit_seat_applicability(self) -> None:
         self.assertEqual(self.completeness["technical"], {
-            "applicable": 462, "coverage_percent": "98.48", "denominator": 465,
-            "missing": 7, "not_applicable": 3, "present": 455,
+            "applicable": 464, "coverage_percent": "98.49", "denominator": 467,
+            "missing": 7, "not_applicable": 3, "present": 457,
         })
         self.assertEqual(self.completeness["equipment"], {
             "applicable": 297, "coverage_percent": "100.00", "denominator": 300,
@@ -118,7 +118,7 @@ class JoggerEcoG120ManualReportingScopeTests(unittest.TestCase):
 
     def test_only_unfilled_technical_slots_remain_explicitly_unresolved(self) -> None:
         self.assertEqual(self.comparison["evidence_summary"], {
-            "total": 11, "ambiguous": 7, "found": 4, "not_stated": 0, "out_of_scope": 0,
+            "total": 13, "ambiguous": 7, "found": 6, "not_stated": 0, "out_of_scope": 0,
         })
 
 
