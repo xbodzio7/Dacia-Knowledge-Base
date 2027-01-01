@@ -245,3 +245,17 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - The canonical `project/state.json` checkpoint records PR #1360 as complete. The generated `project/STATE_SUMMARY.md` remains semantically unchanged because portfolio/master-data baseline counts and package headings did not change.
 - Next: define source-backed expected technical/equipment slots for the four Sandero Hybrid 155 configurations by reconciling already-retained observations, exact source mappings and evidence. Do not repeat cennik/PDF extraction and do not infer a selected configuration from a default configurator state. Then resume the 27 technical and 10 unique equipment gaps in the 86 source-scoped configurations. Keep 1.22.0 paused.
 
+
+## Sandero Hybrid 155 source-scoped completeness — 2027-01-01
+
+- The four active Hybrid 155 configurations now have exact per-configuration, per-source/date expected-slot definitions in `data/reporting/sandero_hybrid155_automatic_completeness.json`. The audit reuses the retained official Polish cennik evidence dated 2026-08-11 and 2026-11-02; no cennik/PDF was re-extracted.
+- Each configuration is checked independently against the exact source that supports its observations:
+  - Sandero Expression: 30/30 mapped technical slots and 72/72 source-specific equipment attributes.
+  - Sandero Journey: 30/30 mapped technical slots and 70/70 source-specific equipment attributes.
+  - Sandero Stepway Expression: 20/20 mapped technical slots and 73/73 source-specific equipment attributes.
+  - Sandero Stepway Extreme: 20/20 mapped technical slots and 70/70 source-specific equipment attributes.
+- Portfolio total for this separate assessment: 100/100 mapped technical slots and 285/285 source-specific equipment observations. The existing master values/availability records and source mappings were reused; no master-data observations, availability rows, source registrations, mappings, attributes or configurations were added or changed.
+- The 2026-08-11 full retained extract also contains page-6 model-level dimension diagrams for Sandero and Sandero Stepway. Eleven dimensions map to existing canonical attributes; three interior-width callouts have no matching canonical attribute. These values are deliberately not counted as complete or transferred to Hybrid 155 configurations in this scope pending a dedicated exact-applicability/temporal reconciliation. The 2026-11-02 source separately materializes ten Sandero dimension slots; it does not add Stepway dimension slots. A retained discrepancy includes front overhang 835 mm in the August extract versus 833 mm in the November Sandero observations. Preserve both dated source facts; do not overwrite or infer.
+- The existing missing-data report was refreshed in place and retains `needs_review` status. The 86 source-scoped configurations still have 27 technical slots and 10 unique equipment gaps; all eight source-selection candidates remain exhausted. The six Bigster automatic configurations remain separately assessed at 37/37 technical and 94/94 equipment, with HDC applicability unresolved.
+- No release assets or tags were changed. Version 1.22.0 remains paused.
+- Next: reconcile the deferred August page-6 dimension applicability/mapping boundary from retained evidence, then continue the 27 technical and 10 unique equipment gaps across the 86 source-scoped configurations. Keep current configurator evidence distinct from dated historical cennik observations.
