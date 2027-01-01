@@ -221,3 +221,5 @@ Publish the recovered ChatGPT shortlist alongside the existing Claude comparator
 - Reuse already-read cennik, brochure, PDF and configurator evidence. Do not repeat completed extraction. Every value must match the exact model/version/engine/fuel/transmission/seat configuration and retain source/date provenance. Omission is not `not_available`.
 - The hierarchy has been added to `project/SOURCE_ASSIMILATION_STANDARD.md` and `project/SOURCE_FIRST_EXTRACTION_WORKFLOW.md` in the current documentation PR.
 - Keep the 1.22.0 release candidate paused until the full audit is complete. A public stable release still requires separate explicit owner approval. Preserve all six required checks and protected `main`.
+
+- State-transition validation follow-up: PR #1356 was squash-merged, so its original package branch commit `63d45ee1b911651d2bfcdb1fcd2828d42b6aee32` is not an ancestor of current `main`. The canonical completion anchor in `project/state.json` is therefore the actual merge commit `71ee5598dc41fb2313eebc3c6924066968a1c1b7`, which contains the completed package. The package receipt and source evidence remain unchanged.
