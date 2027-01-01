@@ -139,7 +139,9 @@
       "reviewed_pages": [
         4
       ],
-      "basis": "Exact saved configurator PDF page 4: filtr cząstek stałych; canonical value record ID 9359."
+      "basis": "Exact saved configurator PDF page 4: filtr cząstek stałych; canonical value record ID 9359.",
+      "domain": "technical",
+      "fuel_type_code": ""
     },
     {
       "configuration_code": "jogger_extreme_7seat_ecog120_manual",
@@ -150,7 +152,9 @@
       "reviewed_pages": [
         4
       ],
-      "basis": "Exact saved configurator PDF page 4: filtr cząstek stałych; canonical value record ID 9362."
+      "basis": "Exact saved configurator PDF page 4: filtr cząstek stałych; canonical value record ID 9362.",
+      "domain": "technical",
+      "fuel_type_code": ""
     }
   ],
   "version": 1
