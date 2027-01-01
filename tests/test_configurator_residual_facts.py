@@ -44,6 +44,12 @@ class ConfiguratorResidualFactsTests(unittest.TestCase):
     def test_exact_saved_configurator_residual_facts_and_provenance(self) -> None:
         values = read_rows(VALUE_PATH)
         availability = read_rows(AVAILABILITY_PATH)
+        value_sources = {expected[1] for expected in EXPECTED_VALUES.values()}
+        value_attributes = {attribute for _, attribute in EXPECTED_VALUES}
+        scoped_values = [row for row in values if row["source_code"] in value_sources and row["attribute_code"] in value_attributes]
+        self.assertEqual(len(scoped_values), len(EXPECTED_VALUES))
+        self.assertEqual({(row["configuration_code"], row["attribute_code"]) for row in scoped_values}, set(EXPECTED_VALUES))
+
         for (configuration, attribute), (expected_value, source, note) in EXPECTED_VALUES.items():
             matches = [
                 row for row in values
@@ -55,6 +61,12 @@ class ConfiguratorResidualFactsTests(unittest.TestCase):
                 and row["notes"] == note
             ]
             self.assertEqual(len(matches), 1, (configuration, attribute, matches))
+        availability_sources = {expected[1] for expected in EXPECTED_AVAILABILITY.values()}
+        availability_attributes = {attribute for _, attribute in EXPECTED_AVAILABILITY}
+        scoped_availability = [row for row in availability if row["source_code"] in availability_sources and row["attribute_code"] in availability_attributes]
+        self.assertEqual(len(scoped_availability), len(EXPECTED_AVAILABILITY))
+        self.assertEqual({(row["configuration_code"], row["attribute_code"]) for row in scoped_availability}, set(EXPECTED_AVAILABILITY))
+
         for (configuration, attribute), (status, source, phrase) in EXPECTED_AVAILABILITY.items():
             matches = [
                 row for row in availability
