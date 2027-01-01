@@ -54,7 +54,7 @@
 
 | Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
-| No CI result available yet | environment / pending validation | artifact: `.github/workflows/quality.yml` | Run all six required checks on the final exact PR head; repair only in-scope failures | Pending |
+| Initial comparison-bundle and release regression runs failed because the expanded Sandero scope omitted the legacy top-level/per-configuration `source_code` consumed by price-comparison tooling | brittle test / compatibility contract | artifact: `data/reporting/sandero_hybrid155_automatic_completeness.json`; artifacts: `tools/reporting/configuration_scope.py`, `tools/reporting/configuration_comparison_bundle.py` | Retain the August source code at the scope root and on each configuration reference while keeping the new independent dated `source_scopes` for completeness assessment | Fix committed; exact-head reruns pending |
 
 ## Closure
 
