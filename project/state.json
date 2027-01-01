@@ -44,13 +44,14 @@
       "availability_records_added": 10,
       "result": "Added source-backed centre-console, steering-wheel-material and particulate-filter values plus five explicit availability facts for each Jogger Extreme seat-count configuration. Existing source registrations and mappings reused; no new attributes, sources, reports or PDF extraction. Duster remained unchanged because its selected slots were already populated. Existing missing-data report output was synchronized to the updated canonical counts; its metadata remains needs_review. The separate PDF candidate reconciliation also remains needs_review. The two existing technical completeness scopes were narrowly extended with source/date-scoped particulate_filter slots for the exact Stepway Extreme manual and Jogger Extreme 5/7-seat manual configurations; no other configuration inherited these slots. The Jogger missing-evidence spec now lists only the seven still-unresolved technical slots; six populated slots were removed from the missing-scope decisions.",
       "pull_request": 1356,
-      "package_commit_sha": "19785be86387b42881b2ba570771018c1ca5ee40",
-      "report_path": "project/packages/CHANGE_IMPACT_MATRIX_exact_configurator_residual_facts_20270101.md"
+      "package_commit_sha": "63d45ee1b911651d2bfcdb1fcd2828d42b6aee32",
+      "report_path": "project/packages/COMPLETION_RECEIPT_exact_configurator_residual_facts_20270101.json"
     },
-    "report_path": "project/packages/CHANGE_IMPACT_MATRIX_exact_configurator_residual_facts_20270101.md",
+    "report_path": "project/packages/COMPLETION_RECEIPT_exact_configurator_residual_facts_20270101.json",
     "source_paths": [
       "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json"
-    ]
+    ],
+    "report_id": "exact_configurator_residual_facts_20270101_001"
   },
   "next_package": {
     "package_id": "stable_buyer_comparator_release_candidate_20261230_001",
@@ -866,11 +867,12 @@
       "unresolved_jogger_gap_slots": 7
     },
     "pull_request": 1356,
-    "package_commit_sha": "19785be86387b42881b2ba570771018c1ca5ee40",
-    "report_path": "project/packages/CHANGE_IMPACT_MATRIX_exact_configurator_residual_facts_20270101.md",
+    "package_commit_sha": "63d45ee1b911651d2bfcdb1fcd2828d42b6aee32",
+    "report_path": "project/packages/COMPLETION_RECEIPT_exact_configurator_residual_facts_20270101.json",
     "source_paths": [
       "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json"
-    ]
+    ],
+    "report_id": "exact_configurator_residual_facts_20270101_001"
   },
   "prepared_branch": "policy/official-brochure-import-source-root-20261227",
   "preparation_pull_request": 1312,
