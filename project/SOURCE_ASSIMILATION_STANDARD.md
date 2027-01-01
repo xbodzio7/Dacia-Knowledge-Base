@@ -250,12 +250,12 @@ These states describe evidence workflow progress; they must not be written into 
 
 For every model/year/market, select one current cennik edition using the source priority manifest `data/source_intake/official_cennik_source_priority_20261215.json`. This temporal role is independent of the source registry lifecycle status.
 
-- `current`: latest verified dated cennik selected for the exact model-year and market; primary basis for the present product state.
+- `current`: latest verified dated cennik selected for the exact model-year and market; primary basis for prices, commercial versions and other facts explicitly stated by that edition within its validity scope. It is not a blanket override for current configurator-only availability or configuration dependencies.
 - `historical`: an earlier edition retained for price history, product-change analysis and provenance. It must not block current-edition completion merely because its archive/hash/page receipt is incomplete.
-- A newer cennik may repeat unchanged prices or technical tables. Reuse existing master facts rather than creating duplicates, but record that the newer source explicitly confirms the current value and date.
+- A newer cennik may repeat unchanged prices or technical tables. Reuse existing master facts rather than creating duplicates, but record that the newer source explicitly confirms the value and date. For current equipment or configuration state not covered by the cennik, use the fact-specific current-configurator rule above.
 - If the newer cennik states that its technical table is valid as of an earlier date, retain that section-level date and reuse the matching earlier technical source; do not assign the cover date to every fact.
 - Historical observations and source files are never deleted or overwritten merely because a newer edition exists.
 
 **Important schema distinction:** `data/master/sources.csv.status` is a lifecycle field and its allowed value is `active` only. It does not mean the source is the newest edition. Never set it to `historical`; temporal roles belong in the priority manifest. A historical source with missing SHA-256 is retained as historical and non-blocking when the selected current edition has verified bytes.
 
-The current source selector is tested by `tests/test_official_cennik_source_priority.py`. When a new official cennik is registered, update the selector and test in the same PR.
+The current source selector is tested by `tests/test_official_cennik_source_priority.py`. When a new official cennik is registered, update the selector and test in the same PR. This selector establishes the current cennik edition only; it does not demote the current official configurator as the preferred source for current configuration/equipment facts absent from that cennik.
