@@ -59,7 +59,7 @@
     "name": "Full Portfolio Missing-Value Audit and Source-Appropriate Gap Closure",
     "status": "active",
     "goal": "Recompute missing comparison values and equipment states for all 96 active comparator configurations using the current canonical master data and retained evidence. Close supported gaps with the best source for each fact type and temporal target; reuse already-read cenniki, brochures, PDFs and configurator evidence without repeating completed extraction. Preserve exact configuration applicability, observation date and provenance. Keep 1.22.0 paused until the audit is complete.",
-    "next_action": "Continue the full 96-configuration audit from the refreshed 2027-01-01 inventory. First establish exact expected-slot scopes and inspect current official configurator evidence for the four Sandero Hybrid 155 configurations and six Bigster automatic configurations; then close the remaining 27 source-scoped technical slots and 10 unique equipment slots using the documented fact-specific source hierarchy. Do not repeat cennik/PDF extraction or infer not_available. Keep 1.22.0 paused.",
+    "next_action": "First establish exact source-backed expected-slot scopes for the four Sandero Hybrid 155 configurations by inspecting already-retained observations, source mappings and evidence. Do not repeat cennik/PDF extraction and do not infer a selected configuration from the engine list/default state. Then resolve the remaining 27 technical and 10 unique equipment gaps in the 86 source-scoped configurations using the documented fact-specific source hierarchy. Keep 1.22.0 paused.",
     "selection_evidence": {
       "reviewed_report_ids": [
         "existing_configuration_missing_data_analysis"
@@ -81,7 +81,7 @@
         "data/reporting/jogger_ecog120_manual_gap_evidence.spec",
         "project/sources/dacia-pl-jogger-expression-current-web-evidence-20270101.md"
       ],
-      "residual_scope": "The refreshed 2027-01-01 report accounts for all 96 active configurations: 86 have non-empty source-scoped completeness definitions, four Sandero Hybrid 155 configurations remain in an empty expected-slot placeholder, and six Bigster automatic configurations are separately assessed (94 equipment attributes source-covered, technical denominator undeclared, HDC remains Do sprawdzenia). The 86 source-scoped configurations have 27 remaining technical slots and 10 unique equipment gaps. All eight existing source-selection candidates are now explicitly exhausted; there is no eligible cennik candidate. Do not repeat cennik/PDF extraction. Continue with current official configurator/R-PLUG for current equipment/availability gaps and official brochures/technical documentation for technical facts, preserving exact configuration applicability."
+      "residual_scope": "The 2027-01-01 report accounts for all 96 active configurations: 86 source-scoped configurations, four Sandero Hybrid 155 configurations awaiting a source-backed expected-slot definition, and six Bigster automatic configurations now scoped at 37 exact technical slots (34 attributes) and 94 equipment attributes each. All six Bigsters reconcile 37/37 technical and 94/94 equipment observations from the existing 2026-10-01 Polish cennik source. HDC applicability remains a separate unresolved boundary. The 86 source-scoped configurations retain 27 technical slots and 10 unique equipment gaps. All eight existing source-selection candidates are exhausted; do not repeat cennik/PDF extraction."
     },
     "progress": {
       "as_of": "2027-01-01",
@@ -101,11 +101,11 @@
         "Registered exact 2027-01-01 official Dacia Poland web evidence for Jogger Expression Eco-G 120 manual 5-seat and 7-seat configurations.",
         "Added four exact configuration values: centre_console_variant and steering_wheel_material for each Jogger Expression manual seat count.",
         "Removed the four resolved Jogger Expression manual slots from the missing-evidence spec; three Jogger manual technical gaps remain in that scope.",
-        "Recorded the already-reviewed Jogger MY26 2026-12-08 cennik as exhausted for nine residual slots; no cennik or PDF extraction was repeated."
+        "Recorded the already-reviewed Jogger MY26 2026-12-08 cennik as exhausted for nine residual slots; no cennik or PDF extraction was repeated.",
+        "Merged PR #1360 (head 54af60d1a594938c7b96c71374d2de6566085a93; merge 354284795f5f8c92202dbed031f971df7f289559): declared 37 exact technical slots (34 attributes) for each of six Bigster automatic configurations; all six reconcile 37/37 technical and 94/94 equipment. No master-data observations or source registrations were added. HDC applicability remains unresolved."
       ],
       "remaining": [
-        "Define source-backed expected technical and equipment slots for the four active Sandero Hybrid 155 configurations; the current completeness file is only an empty placeholder despite retained source rows.",
-        "Resolve technical-scope boundaries for six active Bigster automatic configurations; 94 equipment attributes are source-covered, but technical denominator remains undeclared and HDC applicability is still Do sprawdzenia.",
+        "Define source-backed expected technical and equipment slots for the four active Sandero Hybrid 155 configurations by reconciling existing retained source observations and exact mappings; do not repeat cennik/PDF extraction or infer values from a default configuration.",
         "Resolve the remaining 27 technical and 10 unique equipment gaps in the 86 source-scoped active configurations using current configurator evidence or official technical documentation as appropriate."
       ]
     }
@@ -633,7 +633,7 @@
     "reason": "The owner re-authorized the full 96-configuration missing-value audit and source-backed gap closure before any new release candidate is prepared.",
     "decision_ref": "owner_instruction_2027-01-01_full_portfolio_missing_value_audit_and_fact_specific_source_hierarchy"
   },
-  "next_action": "Continue the active full portfolio audit. Establish exact expected-slot scopes and inspect current official configurator evidence for four Sandero Hybrid 155 and six Bigster automatic configurations, then close the remaining source-scoped gaps. No repeat cennik/PDF extraction; no 1.22.0 publication.",
+  "next_action": "Continue the full 96-configuration audit. First define source-backed expected technical/equipment slots for the four Sandero Hybrid 155 configurations from already-retained observations and exact source mappings; no cennik/PDF re-extraction and no default-configuration inference. Then close the 27 technical and 10 unique equipment gaps in the remaining 86 scoped configurations. Keep 1.22.0 paused.",
   "local_ollama_worker": {
     "initial_task_seed": "not required: the package builder already places agent-inbox/striker-my26.json in the package",
     "existing_task_policy": "the installer leaves the packaged task inbox untouched; the agent discovers *.json tasks in agent-inbox",
@@ -893,36 +893,29 @@
     ]
   },
   "last_completed_package": {
-    "package_id": "exact_configurator_residual_facts_20270101_001",
+    "package_id": "bigster_automatic_completeness_scope_20270101_001",
     "status": "complete",
     "completed_on": "2027-01-01",
     "result": {
-      "master_file_values": "data/master/configuration_attribute_values.csv",
-      "values_added": 8,
-      "availability_file": "data/master/configuration_attribute_availability.csv",
-      "availability_added": 10,
-      "source_ledger": "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json",
-      "configurations": [
-        "sandero_stepway_iii_extreme_ecog120_manual",
-        "jogger_extreme_5seat_ecog120_manual",
-        "jogger_extreme_7seat_ecog120_manual"
+      "configurations": 6,
+      "configurations_with_technical_scope": 6,
+      "technical_slots_per_configuration": 37,
+      "distinct_technical_attributes": 34,
+      "technical_slots_matched_per_configuration": 37,
+      "equipment_attributes_per_configuration": 94,
+      "equipment_scope_source": "src_pl_bigster_price_my26_20261001",
+      "technical_scope_files": [
+        "data/reporting/bigster_mildhybridg140_4x2_automatic_completeness.json",
+        "data/reporting/bigster_tribrid150_4x4_automatic_completeness.json"
       ],
-      "no_new_sources": true,
-      "no_pdf_reextraction": true,
-      "report_status": "existing_analysis_output_synchronized_metadata_needs_review",
-      "scope_files_changed": [
-        "data/reporting/configuration_completeness.json",
-        "data/reporting/jogger_ecog120_manual_completeness.json"
-      ],
-      "unresolved_jogger_gap_slots": 7
-    },
-    "pull_request": 1356,
-    "package_commit_sha": "63d45ee1b911651d2bfcdb1fcd2828d42b6aee32",
-    "report_path": "project/packages/COMPLETION_RECEIPT_exact_configurator_residual_facts_20270101.json",
-    "source_paths": [
-      "project/sources/dacia-pl-configurator-native-pdf-page-ledger-20260809.json"
-    ],
-    "report_id": "exact_configurator_residual_facts_20270101_001"
+      "unresolved": "HDC applicability remains Do sprawdzenia; no inference or new observation was made.",
+      "master_data_changes": 0,
+      "pull_request": 1360,
+      "pull_request_head_sha": "54af60d1a594938c7b96c71374d2de6566085a93",
+      "merge_commit_sha": "354284795f5f8c92202dbed031f971df7f289559",
+      "required_checks": "6/6 passed on exact final PR head",
+      "change_impact_matrix": "project/packages/CHANGE_IMPACT_MATRIX_bigster_automatic_completeness_scope_20270101.md"
+    }
   },
   "prepared_branch": "policy/official-brochure-import-source-root-20261227",
   "preparation_pull_request": 1312,
