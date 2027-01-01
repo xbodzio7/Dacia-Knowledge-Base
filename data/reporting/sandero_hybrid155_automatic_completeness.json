@@ -214,7 +214,8 @@
             "rear_view_camera"
           ]
         }
-      ]
+      ],
+      "source_code": "src_pl_sandero_stepway_price_my26_20260811"
     },
     {
       "configuration_code": "sandero_iii_journey_hybrid155_automatic",
@@ -425,7 +426,8 @@
             "rear_seat_belt_pretensioners"
           ]
         }
-      ]
+      ],
+      "source_code": "src_pl_sandero_stepway_price_my26_20260811"
     },
     {
       "configuration_code": "sandero_stepway_iii_expression_hybrid155_automatic",
@@ -599,7 +601,8 @@
             "rear_seat_belt_pretensioners"
           ]
         }
-      ]
+      ],
+      "source_code": "src_pl_sandero_stepway_price_my26_20260811"
     },
     {
       "configuration_code": "sandero_stepway_iii_extreme_hybrid155_automatic",
@@ -770,7 +773,8 @@
             "rear_seat_belt_pretensioners"
           ]
         }
-      ]
+      ],
+      "source_code": "src_pl_sandero_stepway_price_my26_20260811"
     }
   ],
   "technical_slots": [],
@@ -802,5 +806,6 @@
       "interior_width_rear",
       "interior_cargo_width"
     ]
-  }
+  },
+  "source_code": "src_pl_sandero_stepway_price_my26_20260811"
 }
