@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "report_id": "existing_configuration_missing_data_analysis",
-  "generated_at": "2027-01-01T20:21:40+00:00",
+  "generated_at": "2027-01-01T23:58:22+00:00",
   "repository": "xbodzio7/Dacia-Knowledge-Base",
-  "base_commit_sha": "4af536ae5541ccbc3bc756186227133938ee50fb",
+  "base_commit_sha": "55b2bef0b00eefd096c5df6215acdf5de0b5ba9c",
   "input_files": [
     {
       "path": "data/master/configuration_attribute_availability.csv",
@@ -67,8 +67,8 @@
     },
     {
       "path": "data/reporting/configuration_completeness.json",
-      "git_blob_sha": "6f6f4059bcb6f2d2dffec4a57899071e1bd40a8a",
-      "sha256": "dbe9088e34734207e0071c3ea345eae085e78c54bf04e8c6ecc54240b528752f"
+      "git_blob_sha": "91182de62fb07bcc0308183c1777939220db2d28",
+      "sha256": "8634cc2fdeba6b4ca035c6319a03ac8cd475f68e0fedf9e614e39baa08a45c1e"
     },
     {
       "path": "data/reporting/duster_ecog100_completeness.json",
@@ -182,8 +182,8 @@
     },
     {
       "path": "data/reporting/sandero_stepway_ecog120_automatic_completeness.json",
-      "git_blob_sha": "8b666ff6e37f7e0b71967c5075051546037aeadc",
-      "sha256": "bc857cae6d595a3523b404b2112d8f2606729a985f542bd5d686cd385f4e17d8"
+      "git_blob_sha": "c3b0d35f59f50c3a9278b0eeaa1b7404128921f3",
+      "sha256": "031f498b78baa0476f39d1176777e41beddbeacd71f896815b4763a15a29d07e"
     },
     {
       "path": "data/reporting/sandero_stepway_essential_source_gap_review.json",

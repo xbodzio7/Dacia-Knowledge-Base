@@ -234,6 +234,48 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
                 item["missing_equipment"],
             )
 
+    def test_configuration_specific_not_applicable_applies_across_overlapping_scopes(
+        self,
+    ) -> None:
+        target_codes = {
+            "sandero_stepway_iii_expression_ecog120_automatic",
+            "sandero_stepway_iii_extreme_ecog120_automatic",
+        }
+        rows = [
+            item for item in self.payload["configurations"]
+            if item["configuration_code"] in target_codes
+        ]
+        global_rows = [
+            item for item in rows
+            if item["scope_file"] == "configuration_completeness.json"
+        ]
+        automatic_rows = [
+            item for item in rows
+            if item["scope_file"] == "sandero_stepway_ecog120_automatic_completeness.json"
+        ]
+        self.assertEqual(len(global_rows), 2)
+        self.assertEqual(len(automatic_rows), 2)
+        for item in global_rows + automatic_rows:
+            self.assertEqual(item["expected_equipment"], 68)
+            self.assertEqual(item["classified_not_applicable"], 1)
+            self.assertNotIn("gear_shift_indicator", item["missing_equipment_attributes"])
+
+        manual_row = next(
+            item for item in self.payload["configurations"]
+            if item["configuration_code"] == "sandero_stepway_iii_expression_ecog120_manual"
+            and item["scope_file"] == "configuration_completeness.json"
+        )
+        self.assertEqual(manual_row["expected_equipment"], 69)
+        self.assertEqual(manual_row["classified_not_applicable"], 0)
+
+        self.assertEqual(
+            self.payload["summary"]["classified_not_applicable_count"],
+            sum(
+                item["classified_not_applicable"]
+                for item in self.payload["configurations"]
+            ),
+        )
+
     def test_future_striker_price_only_scope_is_excluded_from_historical_analysis(self) -> None:
         scope_path = ROOT / "data/reporting/striker_my26_catalogue_completeness.json"
         scope = json.loads(scope_path.read_text(encoding="utf-8"))

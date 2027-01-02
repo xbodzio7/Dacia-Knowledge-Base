@@ -710,21 +710,53 @@ def collect(
         if code in scoped_configuration_codes
     }
 
+    # Configuration-specific not-applicable declarations apply to that exact
+    # configuration across overlapping completeness scopes. This lets a
+    # dedicated automatic-transmission scope suppress a generic-scope gap
+    # without removing the configuration from the shared comparison scope.
+    configuration_technical_na: dict[str, set[tuple[str, str]]] = {}
+    configuration_equipment_na: dict[str, set[str]] = {}
+    for scope_path in scope_files:
+        scope_payload = json.loads(scope_path.read_text(encoding="utf-8"))
+        scope_na = scope_payload.get("not_applicable", {})
+        if not isinstance(scope_na, dict):
+            continue
+        for item in scope_na.get("technical", []):
+            if isinstance(item, dict) and item.get("configuration_code"):
+                code = str(item["configuration_code"])
+                configuration_technical_na.setdefault(code, set()).add(slot_key(item))
+        for item in scope_na.get("equipment", []):
+            if isinstance(item, dict) and item.get("configuration_code"):
+                code = str(item["configuration_code"])
+                configuration_equipment_na.setdefault(code, set()).add(slot_key(item)[0])
+
     for path in scope_files:
         payload = json.loads(path.read_text(encoding="utf-8"))
         technical_slots = payload.get("technical_slots", [])
         equipment = [str(item) for item in payload.get("equipment_attributes", [])]
         not_applicable = payload.get("not_applicable", {})
-        technical_na = na_keys(
-            not_applicable.get("technical", []) if isinstance(not_applicable, dict) else []
+        technical_na_items = (
+            not_applicable.get("technical", [])
+            if isinstance(not_applicable, dict)
+            else []
         )
-        equipment_na = {
+        equipment_na_items = (
+            not_applicable.get("equipment", [])
+            if isinstance(not_applicable, dict)
+            else []
+        )
+        # Entries without configuration_code remain local to this scope file;
+        # explicit configuration-scoped entries are applied by exact code.
+        technical_na_scope = na_keys([
+            item for item in technical_na_items
+            if not isinstance(item, dict) or not item.get("configuration_code")
+        ])
+        equipment_na_scope = {
             item[0]
-            for item in na_keys(
-                not_applicable.get("equipment", [])
-                if isinstance(not_applicable, dict)
-                else []
-            )
+            for item in na_keys([
+                item for item in equipment_na_items
+                if not isinstance(item, dict) or not item.get("configuration_code")
+            ])
         }
         for ref in scoped_configuration_refs(payload):
             if isinstance(ref, str):
@@ -732,6 +764,8 @@ def collect(
             else:
                 code = str(ref.get("configuration_code", ""))
                 source = str(ref.get("source_code", ""))
+            technical_na = set(technical_na_scope) | configuration_technical_na.get(code, set())
+            equipment_na = set(equipment_na_scope) | configuration_equipment_na.get(code, set())
             # A technical slot may be source-specific. Count it only against
             # the exact source named by this configuration reference.
             applicable_technical = sorted({

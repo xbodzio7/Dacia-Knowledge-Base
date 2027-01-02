@@ -22,13 +22,13 @@
     ],
     "unique_scoped_configuration_count": 86,
     "unique_missing_technical_slot_count": 23,
-    "unique_missing_equipment_slot_count": 10,
+    "unique_missing_equipment_slot_count": 8,
     "active_configuration_count": 86,
     "completeness_scope_count": 25,
     "scoped_configuration_count": 93,
     "missing_technical_count": 23,
-    "missing_equipment_count": 12,
-    "classified_not_applicable_count": 26,
+    "missing_equipment_count": 8,
+    "classified_not_applicable_count": 18,
     "candidate_count": 8,
     "exhausted_source_candidate_count": 8,
     "eligible_candidate_count": 0,
@@ -308,12 +308,10 @@
           "gear_number": ""
         }
       ],
-      "expected_equipment": 69,
-      "missing_equipment": 1,
-      "missing_equipment_attributes": [
-        "gear_shift_indicator"
-      ],
-      "classified_not_applicable": 0
+      "expected_equipment": 68,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 1
     },
     {
       "configuration_code": "sandero_stepway_iii_expression_ecog120_manual",
@@ -353,12 +351,10 @@
           "gear_number": ""
         }
       ],
-      "expected_equipment": 69,
-      "missing_equipment": 1,
-      "missing_equipment_attributes": [
-        "gear_shift_indicator"
-      ],
-      "classified_not_applicable": 0
+      "expected_equipment": 68,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 1
     },
     {
       "configuration_code": "sandero_stepway_iii_extreme_ecog120_manual",
@@ -787,13 +783,13 @@
       "model_code": "jogger",
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_automatic_completeness.json",
-      "expected_technical": 88,
+      "expected_technical": 89,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 59,
+      "expected_equipment": 60,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 2
+      "classified_not_applicable": 0
     },
     {
       "configuration_code": "jogger_essential_5seat_ecog120_manual",
@@ -832,13 +828,13 @@
       "model_code": "jogger",
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_manual_completeness.json",
-      "expected_technical": 90,
+      "expected_technical": 91,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 59,
+      "expected_equipment": 60,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 2
+      "classified_not_applicable": 0
     },
     {
       "configuration_code": "jogger_extreme_5seat_ecog120_manual",
@@ -864,7 +860,7 @@
       "model_code": "jogger",
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_ecog120_manual_completeness.json",
-      "expected_technical": 90,
+      "expected_technical": 91,
       "missing_technical": 1,
       "missing_technical_slots": [
         {
@@ -873,10 +869,10 @@
           "gear_number": ""
         }
       ],
-      "expected_equipment": 59,
+      "expected_equipment": 60,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 2
+      "classified_not_applicable": 0
     },
     {
       "configuration_code": "jogger_expression_5seat_ecog120_automatic",
@@ -896,13 +892,13 @@
       "model_code": "jogger",
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_expression_ecog120_automatic_completeness.json",
-      "expected_technical": 54,
+      "expected_technical": 55,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 59,
+      "expected_equipment": 60,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 2
+      "classified_not_applicable": 0
     },
     {
       "configuration_code": "jogger_expression_5seat_hybrid155_automatic",
@@ -941,20 +937,20 @@
       "model_code": "jogger",
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_hybrid155_automatic_completeness.json",
-      "expected_technical": 89,
+      "expected_technical": 90,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 59,
+      "expected_equipment": 60,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 2
+      "classified_not_applicable": 0
     },
     {
       "configuration_code": "jogger_extreme_7seat_hybrid155_automatic",
       "model_code": "jogger",
       "source_code": "src_pl_jogger_price_my26_20261208",
       "scope_file": "jogger_hybrid155_automatic_completeness.json",
-      "expected_technical": 89,
+      "expected_technical": 90,
       "missing_technical": 1,
       "missing_technical_slots": [
         {
@@ -963,10 +959,10 @@
           "gear_number": ""
         }
       ],
-      "expected_equipment": 59,
+      "expected_equipment": 60,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 2
+      "classified_not_applicable": 0
     },
     {
       "configuration_code": "sandero_iii_expression_ecog120_automatic",
@@ -1109,12 +1105,10 @@
       "expected_technical": 63,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 69,
-      "missing_equipment": 1,
-      "missing_equipment_attributes": [
-        "gear_shift_indicator"
-      ],
-      "classified_not_applicable": 0
+      "expected_equipment": 68,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 1
     },
     {
       "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
@@ -1124,12 +1118,10 @@
       "expected_technical": 63,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 69,
-      "missing_equipment": 1,
-      "missing_equipment_attributes": [
-        "gear_shift_indicator"
-      ],
-      "classified_not_applicable": 0
+      "expected_equipment": 68,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 1
     },
     {
       "configuration_code": "sandero_iii_essential_tce100_manual",
@@ -1438,8 +1430,8 @@
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "configuration_count": 2,
       "missing_technical": 2,
-      "missing_equipment": 2,
-      "weighted_impact": 8,
+      "missing_equipment": 0,
+      "weighted_impact": 6,
       "selection_status": "source_exhausted_not_stated",
       "source_review_path": "sandero_stepway_extreme_auto_source_gap_review.json"
     },
@@ -1448,8 +1440,8 @@
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "configuration_count": 2,
       "missing_technical": 1,
-      "missing_equipment": 2,
-      "weighted_impact": 5,
+      "missing_equipment": 0,
+      "weighted_impact": 3,
       "selection_status": "source_exhausted_not_stated",
       "source_review_path": "sandero_stepway_expression_auto_source_gap_review.json"
     },
