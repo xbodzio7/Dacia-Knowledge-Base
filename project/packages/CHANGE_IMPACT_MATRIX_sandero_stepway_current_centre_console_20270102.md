@@ -59,7 +59,7 @@
 
 ## Closure
 
-- Final tested head SHA: `cfb37ddd7ee9f4a52370ee6094473740d52e6bc1`
-- Required checks: 6/6 passed on the exact tested head (Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check).
+- Final tested head SHA: pending the final required-check run after the report-reconciliation documentation commits; the latest PR head is authoritative.
+- Required checks: the previous data head passed 6/6; all six required checks must pass again on the same latest final head SHA (Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check).
 - Unresolved findings: `key_count` remains missing for Stepway Extreme Eco-G 120 automatic; do not infer a key quantity from Keyless Entry. No other gap is introduced or inferred by this package.
-- Merge decision and evidence: the exact tested head is green and the PR was observed open, mergeable and based on current main (0 commits behind). Re-fetch PR/base/checks immediately before squash merge and use expected-head SHA guard.
+- Merge decision and evidence: do not merge until the latest head is tested 6/6 and PR #1371 is re-fetched as open, mergeable, clean and zero commits behind current main. Use the expected-head SHA guard.
