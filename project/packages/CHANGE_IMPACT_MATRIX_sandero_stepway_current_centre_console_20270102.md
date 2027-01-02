@@ -29,11 +29,11 @@
 | Configuration inventory | Active/inactive classification and source-backed applicability | PASS | artifact: data/master/source_configurations.csv | Observed: two new documents relations target only the existing Stepway Expression and Extreme Eco-G 120 automatic configurations. |
 | Portfolio summaries | Derived counts reconcile with emitted records | N/A | artifact: project/state.json | No model, version, configuration-inventory or portfolio-membership count changed; the two new scalar observations affect canonical baseline counters only, which require the separate baseline-repair workflow before merge. |
 | Comparison scopes | Supported inclusion and reconciled pair/scope totals | N/A | artifact: data/reporting/configuration_completeness.json | No configuration, completeness-slot or comparison-scope membership changed. |
-| Reports | Direct/transitive consumers reviewed; findings re-evaluated | N/A | artifact: data/reporting/existing_configuration_missing_data_analysis.json | No report definition or completeness scope changed. The existing derived report is dated 2027-01-01 and intentionally excludes the two 2027-01-02 observations; canonical regeneration and exact two-slot reconciliation remain a merge prerequisite. |
+| Reports | Direct/transitive consumers reviewed; findings re-evaluated | PASS | artifact: data/reporting/existing_configuration_missing_data_analysis.json; workflow: Quality run 53277823931 (Python 3.13/3.14 regeneration and freshness validation) | Canonical report regenerated at cutoff 2027-01-02. Missing technical slots decreased 23 → 21; missing equipment slots remain 8; candidate count decreased 8 → 7. Both Stepway automatic centre-console slots are resolved. Stepway Extreme automatic still has only `key_count` missing; Keyless Entry is not evidence of key quantity. |
 | Exports and release assets | Model/version/configuration coverage and deterministic outputs | N/A | artifact: data/master/configuration_attribute_values.csv | No release asset or export definition changed; release remains paused. |
 | Historical tests | Package-owned fixtures unchanged and passing | N/A | artifact: tests/test_existing_configuration_missing_data_analysis.py | No historical fixture or frozen package contract changed; full test execution remains part of required CI. |
 | Tooling | Isolated package/release tests; no real remote access | N/A | artifact: tools/existing_configuration_missing_data_analysis.py | No generator, importer or runtime code changed. |
-| Generated documentation | Canonical generators and baseline checks pass | N/A | artifact: project/STATE_SUMMARY.md | No generated documentation was hand-edited; the canonical baseline repair workflow must refresh counters and documentation before merge. |
+| Generated documentation | Canonical generators and baseline checks pass | PASS | artifact: project/STATE_SUMMARY.md; Repository Baselines run 53277824048 | Generated documentation baseline check passed on the exact tested head. The committed summary matches the canonical project-state baseline; no generated documentation was hand-edited. |
 | CI | Required checks pass on exact final head SHA | N/A | artifact: .github/workflows/quality.yml | No CI workflow configuration changed; the six mandatory checks remain independent merge gates and must all pass on the same final head SHA. |
 
 ## Test-contract review
@@ -53,13 +53,13 @@
 
 | Failure | Category (product / stale report / brittle test / fixture leak / environment / external service) | Evidence inspected | Corrective action | Re-run result |
 |---|---|---|---|---|
-| Change-impact validator rejected the initial abbreviated matrix | brittle test | command: python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD | Replaced the abbreviated note with the complete enforced template and all ten checked contract items | Re-run pending |
-| Project-state baseline differs after two new configuration values and associated registry rows | stale report | command: python tools/dkb.py project-state --check | Apply canonical project-state and documentation baseline generators; do not hand-edit generated blocks | Repair pending |
-| Missing-data analysis still has the 2027-01-01 cutoff | stale report | artifact: data/reporting/existing_configuration_missing_data_analysis.json | Regenerate at the current cutoff and confirm exactly two technical slots close | Regeneration pending |
+| Initial abbreviated matrix failed the enforced template validation | brittle test | command: `python tools/change_impact_matrix.py --base-ref origin/main --head-ref HEAD` | Replaced it with the complete template and all ten checked test-contract items | PASS on exact tested head; Python 3.14 job 164993367284 |
+| Canonical project-state and documentation baselines needed refresh after two new configuration values | stale report | artifacts: `project/state.json`, `project/STATE_SUMMARY.md` | Applied canonical baseline refresh; no generated blocks were hand-edited | PASS; Repository Baselines run 53277824048, jobs 164993381196 and 164993381471 |
+| Missing-data analysis was stale at cutoff 2027-01-01 | stale report | artifact: `data/reporting/existing_configuration_missing_data_analysis.json` | Regenerated with the canonical generator at cutoff 2027-01-02 and committed the exact generated output plus refreshed provenance | PASS; Quality run 53277823931, Python 3.13 and Python 3.14 jobs |
 
 ## Closure
 
-- Final tested head SHA: pending
-- Required checks: all six required checks must pass on the same final head SHA
-- Unresolved findings: report regeneration and canonical project-state/documentation baseline repair are pending; no key-count inference is permitted
-- Merge decision and evidence: do not merge until generated outputs are current and all six required checks pass on the exact final head SHA
+- Final tested head SHA: `cfb37ddd7ee9f4a52370ee6094473740d52e6bc1`
+- Required checks: 6/6 passed on the exact tested head (Python 3.10, Python 3.13, Python 3.14, Package workflow / Windows, Generated documentation / documentation-baseline --check, Repository state / project-state --check).
+- Unresolved findings: `key_count` remains missing for Stepway Extreme Eco-G 120 automatic; do not infer a key quantity from Keyless Entry. No other gap is introduced or inferred by this package.
+- Merge decision and evidence: the exact tested head is green and the PR was observed open, mergeable and based on current main (0 commits behind). Re-fetch PR/base/checks immediately before squash merge and use expected-head SHA guard.
