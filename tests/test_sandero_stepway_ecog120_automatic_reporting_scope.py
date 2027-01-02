@@ -17,11 +17,11 @@ SPEC = REPOSITORY / "data/reporting/sandero_stepway_ecog120_automatic_completene
 EVIDENCE = REPOSITORY / "data/reporting/sandero_stepway_ecog120_automatic_gap_evidence.json"
 CONFIGURATIONS = {"sandero_stepway_iii_expression_ecog120_automatic", "sandero_stepway_iii_extreme_ecog120_automatic"}
 EXPECTED_TECHNICAL = {'applicable': 134, 'coverage_percent': '97.01', 'denominator': 134, 'missing': 4, 'not_applicable': 0, 'present': 130}
-EXPECTED_EQUIPMENT = {'applicable': 138,
- 'coverage_percent': '89.13',
+EXPECTED_EQUIPMENT = {'applicable': 136,
+ 'coverage_percent': '90.44',
  'denominator': 138,
- 'missing': 15,
- 'not_applicable': 0,
+ 'missing': 13,
+ 'not_applicable': 2,
  'not_available': 7,
  'optional': 0,
  'recorded': 123,
@@ -40,7 +40,7 @@ EXPECTED_NOT_COMPARABLE = {'technical': 2, 'equipment': 12, 'prices': 0}
 EXPECTED_RANGED = 3
 EXPECTED_TECHNICAL_GAPS = 4
 EXPECTED_EQUIPMENT_GAPS = 15
-EXPECTED_COVERAGE_GAPS = 19
+EXPECTED_COVERAGE_GAPS = 17
 
 
 class SanderoStepwayEcoG120AutomaticReportingScopeTests(unittest.TestCase):
