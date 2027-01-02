@@ -1050,35 +1050,6 @@
       "triage_key": "equipment|src_pl_sandero_stepway_expression_ecog120_at_20260626|sandero_stepway_iii_expression_ecog120_automatic|Driving Systems|blind_spot_monitoring|none"
     },
     {
-      "attribute_code": "gear_shift_indicator",
-      "attribute_contract": null,
-      "auto_import": false,
-      "candidate_value": "",
-      "category": "Driving Systems",
-      "classification": "out_of_scope",
-      "configuration_code": "sandero_stepway_iii_expression_ecog120_automatic",
-      "document_date": "2026-06-26",
-      "domain": "equipment",
-      "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY expression stepway Eco-G 120 auto f.pdf",
-      "fuel_type_code": "",
-      "package_id": "",
-      "requires_data_change": false,
-      "requires_model_change": false,
-      "requires_source_review": false,
-      "resolution_note": "No source-backed data change is planned because the evidence decision is explicitly out of scope.",
-      "resolution_route": "none",
-      "resolution_state": "closed_out_of_scope",
-      "reviewed_pages": [],
-      "sequence": 34,
-      "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
-      "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
-      "source_page": null,
-      "source_section": "",
-      "source_text": "",
-      "suggested_spec_path": "",
-      "triage_key": "equipment|src_pl_sandero_stepway_expression_ecog120_at_20260626|sandero_stepway_iii_expression_ecog120_automatic|Driving Systems|gear_shift_indicator|none"
-    },
-    {
       "attribute_code": "automatic_climate_control",
       "attribute_contract": null,
       "auto_import": false,
@@ -1100,7 +1071,7 @@
       "reviewed_pages": [
         4
       ],
-      "sequence": 35,
+      "sequence": 34,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": 4,
@@ -1132,7 +1103,7 @@
         3,
         4
       ],
-      "sequence": 36,
+      "sequence": 35,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": null,
@@ -1163,7 +1134,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 37,
+      "sequence": 36,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": 3,
@@ -1194,7 +1165,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 38,
+      "sequence": 37,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": 3,
@@ -1226,7 +1197,7 @@
         3,
         4
       ],
-      "sequence": 39,
+      "sequence": 38,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": null,
@@ -1258,7 +1229,7 @@
         3,
         4
       ],
-      "sequence": 40,
+      "sequence": 39,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -1290,7 +1261,7 @@
         3,
         4
       ],
-      "sequence": 41,
+      "sequence": 40,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -1322,7 +1293,7 @@
         3,
         4
       ],
-      "sequence": 42,
+      "sequence": 41,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -1354,7 +1325,7 @@
         3,
         4
       ],
-      "sequence": 43,
+      "sequence": 42,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -1385,7 +1356,7 @@
       "reviewed_pages": [
         4
       ],
-      "sequence": 44,
+      "sequence": 43,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": 4,
@@ -1417,7 +1388,7 @@
         3,
         4
       ],
-      "sequence": 45,
+      "sequence": 44,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -1448,7 +1419,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 46,
+      "sequence": 45,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": 3,
@@ -1479,7 +1450,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 47,
+      "sequence": 46,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": 3,
@@ -1511,7 +1482,7 @@
         3,
         4
       ],
-      "sequence": 48,
+      "sequence": 47,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -1519,35 +1490,6 @@
       "source_text": "",
       "suggested_spec_path": "",
       "triage_key": "equipment|src_pl_sandero_stepway_expression_ecog120_mt_20260626|sandero_stepway_iii_expression_ecog120_manual|Mirrors|front_parking_sensors|none"
-    },
-    {
-      "attribute_code": "gear_shift_indicator",
-      "attribute_contract": null,
-      "auto_import": false,
-      "candidate_value": "",
-      "category": "Driving Systems",
-      "classification": "out_of_scope",
-      "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
-      "document_date": "2026-06-26",
-      "domain": "equipment",
-      "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY extreme stepway Eco-G 120 auto f.pdf",
-      "fuel_type_code": "",
-      "package_id": "",
-      "requires_data_change": false,
-      "requires_model_change": false,
-      "requires_source_review": false,
-      "resolution_note": "No source-backed data change is planned because the evidence decision is explicitly out of scope.",
-      "resolution_route": "none",
-      "resolution_state": "closed_out_of_scope",
-      "reviewed_pages": [],
-      "sequence": 49,
-      "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
-      "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
-      "source_page": null,
-      "source_section": "",
-      "source_text": "",
-      "suggested_spec_path": "",
-      "triage_key": "equipment|src_pl_sandero_stepway_extreme_ecog120_at_20260626|sandero_stepway_iii_extreme_ecog120_automatic|Driving Systems|gear_shift_indicator|none"
     },
     {
       "attribute_code": "hill_start_assist",
@@ -1572,7 +1514,7 @@
         3,
         4
       ],
-      "sequence": 50,
+      "sequence": 48,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": null,
@@ -1603,7 +1545,7 @@
       "reviewed_pages": [
         4
       ],
-      "sequence": 51,
+      "sequence": 49,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": 4,
@@ -1635,7 +1577,7 @@
         3,
         4
       ],
-      "sequence": 52,
+      "sequence": 50,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": null,
@@ -1666,7 +1608,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 53,
+      "sequence": 51,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": 3,
@@ -1697,7 +1639,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 54,
+      "sequence": 52,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": 3,
@@ -1729,7 +1671,7 @@
         3,
         4
       ],
-      "sequence": 55,
+      "sequence": 53,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": null,
@@ -1760,7 +1702,7 @@
       "reviewed_pages": [
         4
       ],
-      "sequence": 56,
+      "sequence": 54,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": 4,
@@ -1792,7 +1734,7 @@
         3,
         4
       ],
-      "sequence": 57,
+      "sequence": 55,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": null,
@@ -1823,7 +1765,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 58,
+      "sequence": 56,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": 3,
@@ -1854,7 +1796,7 @@
       "reviewed_pages": [
         3
       ],
-      "sequence": 59,
+      "sequence": 57,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": 3,
@@ -1885,7 +1827,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 60,
+      "sequence": 58,
       "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "source_page": null,
@@ -1916,7 +1858,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 61,
+      "sequence": 59,
       "sha256": "14dbd68fc58d63bc81595f64784e37089ef25ed0103e2a74768477e602b29ea1",
       "source_code": "src_pl_sandero_stepway_essential_ecog120_mt_20260626",
       "source_page": null,
@@ -1947,7 +1889,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 62,
+      "sequence": 60,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": null,
@@ -1978,7 +1920,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 63,
+      "sequence": 61,
       "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
       "source_page": null,
@@ -2009,7 +1951,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 64,
+      "sequence": 62,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -2040,7 +1982,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 65,
+      "sequence": 63,
       "sha256": "7cbca5f16e74c5bce10cdf1d099573b6ace40e905d79325676fdd5753d14f130",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
       "source_page": null,
@@ -2071,7 +2013,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 66,
+      "sequence": 64,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": null,
@@ -2102,7 +2044,7 @@
       "reviewed_pages": [
         2
       ],
-      "sequence": 67,
+      "sequence": 65,
       "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
       "source_page": null,
@@ -2134,7 +2076,7 @@
         3,
         4
       ],
-      "sequence": 68,
+      "sequence": 66,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": null,
@@ -2166,7 +2108,7 @@
         3,
         4
       ],
-      "sequence": 69,
+      "sequence": 67,
       "sha256": "fe7e4012bce170eceecb993af473e6eebb8c1d5c10b33f3edfc222e59c80a115",
       "source_code": "src_pl_sandero_stepway_extreme_ecog120_mt_20260626",
       "source_page": null,
