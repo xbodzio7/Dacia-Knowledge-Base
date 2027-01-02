@@ -21,16 +21,16 @@
       "sandero_stepway_iii_extreme_hybrid155_automatic"
     ],
     "unique_scoped_configuration_count": 86,
-    "unique_missing_technical_slot_count": 23,
-    "unique_missing_equipment_slot_count": 10,
+    "unique_missing_technical_slot_count": 20,
+    "unique_missing_equipment_slot_count": 8,
     "active_configuration_count": 86,
     "completeness_scope_count": 25,
-    "scoped_configuration_count": 93,
-    "missing_technical_count": 23,
-    "missing_equipment_count": 12,
-    "classified_not_applicable_count": 26,
-    "candidate_count": 8,
-    "exhausted_source_candidate_count": 8,
+    "scoped_configuration_count": 91,
+    "missing_technical_count": 20,
+    "missing_equipment_count": 8,
+    "classified_not_applicable_count": 28,
+    "candidate_count": 6,
+    "exhausted_source_candidate_count": 6,
     "eligible_candidate_count": 0,
     "separately_assessed_configuration_count": 10,
     "portfolio_scope_assessment_count": 2
@@ -295,27 +295,6 @@
       "classified_not_applicable": 0
     },
     {
-      "configuration_code": "sandero_stepway_iii_expression_ecog120_automatic",
-      "model_code": "sandero",
-      "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
-      "scope_file": "configuration_completeness.json",
-      "expected_technical": 85,
-      "missing_technical": 1,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "centre_console_variant",
-          "fuel_type_code": "",
-          "gear_number": ""
-        }
-      ],
-      "expected_equipment": 69,
-      "missing_equipment": 1,
-      "missing_equipment_attributes": [
-        "gear_shift_indicator"
-      ],
-      "classified_not_applicable": 0
-    },
-    {
       "configuration_code": "sandero_stepway_iii_expression_ecog120_manual",
       "model_code": "sandero",
       "source_code": "src_pl_sandero_stepway_expression_ecog120_mt_20260626",
@@ -332,32 +311,6 @@
       "expected_equipment": 69,
       "missing_equipment": 0,
       "missing_equipment_attributes": [],
-      "classified_not_applicable": 0
-    },
-    {
-      "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
-      "model_code": "sandero",
-      "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
-      "scope_file": "configuration_completeness.json",
-      "expected_technical": 85,
-      "missing_technical": 2,
-      "missing_technical_slots": [
-        {
-          "attribute_code": "centre_console_variant",
-          "fuel_type_code": "",
-          "gear_number": ""
-        },
-        {
-          "attribute_code": "key_count",
-          "fuel_type_code": "",
-          "gear_number": ""
-        }
-      ],
-      "expected_equipment": 69,
-      "missing_equipment": 1,
-      "missing_equipment_attributes": [
-        "gear_shift_indicator"
-      ],
       "classified_not_applicable": 0
     },
     {
@@ -1432,26 +1385,6 @@
       "weighted_impact": 9,
       "selection_status": "source_exhausted_not_stated",
       "source_review_path": "sandero_expression_source_gap_review.json"
-    },
-    {
-      "model_code": "sandero",
-      "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
-      "configuration_count": 2,
-      "missing_technical": 2,
-      "missing_equipment": 2,
-      "weighted_impact": 8,
-      "selection_status": "source_exhausted_not_stated",
-      "source_review_path": "sandero_stepway_extreme_auto_source_gap_review.json"
-    },
-    {
-      "model_code": "sandero",
-      "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
-      "configuration_count": 2,
-      "missing_technical": 1,
-      "missing_equipment": 2,
-      "weighted_impact": 5,
-      "selection_status": "source_exhausted_not_stated",
-      "source_review_path": "sandero_stepway_expression_auto_source_gap_review.json"
     },
     {
       "model_code": "sandero",
