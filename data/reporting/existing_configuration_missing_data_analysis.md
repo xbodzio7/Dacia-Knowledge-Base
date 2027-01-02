@@ -1,6 +1,6 @@
 # Existing Configuration Missing-Data Analysis
 
-- Scope cutoff: 2027-01-01
+- Scope cutoff: 2027-01-02
 
 ## Summary
 
@@ -8,15 +8,15 @@
 - Explicitly excluded configurations: 6
 - Active configurations without a completeness scope: 4
 - Unique scoped configurations: 86
-- Unique missing technical slots: 23
+- Unique missing technical slots: 21
 - Unique missing equipment slots: 8
 - Active configurations in source-scoped queue: 86
 - Completeness scopes: 25
 - Configuration entries across completeness scopes: 93
-- Missing technical slots: 23
+- Missing technical slots: 21
 - Missing equipment slots: 8
 - Explicitly classified not applicable: 18
-- Candidates excluded from selection after an exhausted-source review: 8
+- Candidates excluded from selection after an exhausted-source review: 7
 - Eligible candidates: 0
 - Separately assessed configurations: 10
 - Portfolio scope assessments: 2
@@ -58,10 +58,9 @@
 2. `jogger` / `src_pl_jogger_price_my26_20261208` — technical 5, equipment 0, weighted impact 15 — excluded from selection by `jogger_current_cennik_20261208_source_gap_review.json`.
 3. `sandero` / `src_pl_sandero_journey_ecog120_mt_20260626` — technical 4, equipment 0, weighted impact 12 — excluded from selection by `sandero_journey_source_gap_review.json`.
 4. `sandero` / `src_pl_sandero_expression_ecog120_mt_20260626` — technical 3, equipment 0, weighted impact 9 — excluded from selection by `sandero_expression_source_gap_review.json`.
-5. `sandero` / `src_pl_sandero_stepway_extreme_ecog120_at_20260626` — technical 2, equipment 0, weighted impact 6 — excluded from selection by `sandero_stepway_extreme_auto_source_gap_review.json`.
-6. `sandero` / `src_pl_sandero_stepway_expression_ecog120_at_20260626` — technical 1, equipment 0, weighted impact 3 — excluded from selection by `sandero_stepway_expression_auto_source_gap_review.json`.
-7. `sandero` / `src_pl_sandero_stepway_expression_ecog120_mt_20260626` — technical 1, equipment 0, weighted impact 3 — excluded from selection by `sandero_stepway_expression_source_gap_review.json`.
-8. `sandero` / `src_pl_sandero_stepway_extreme_ecog120_mt_20260626` — technical 1, equipment 0, weighted impact 3 — excluded from selection by `sandero_stepway_extreme_source_gap_review.json`.
+5. `sandero` / `src_pl_sandero_stepway_expression_ecog120_mt_20260626` — technical 1, equipment 0, weighted impact 3 — excluded from selection by `sandero_stepway_expression_source_gap_review.json`.
+6. `sandero` / `src_pl_sandero_stepway_extreme_ecog120_at_20260626` — technical 1, equipment 0, weighted impact 3 — excluded from selection by `sandero_stepway_extreme_auto_source_gap_review.json`.
+7. `sandero` / `src_pl_sandero_stepway_extreme_ecog120_mt_20260626` — technical 1, equipment 0, weighted impact 3 — excluded from selection by `sandero_stepway_extreme_source_gap_review.json`.
 
 ## Selection
 
