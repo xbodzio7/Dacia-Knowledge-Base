@@ -1062,12 +1062,10 @@
       "expected_technical": 63,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 69,
-      "missing_equipment": 1,
-      "missing_equipment_attributes": [
-        "gear_shift_indicator"
-      ],
-      "classified_not_applicable": 0
+      "expected_equipment": 68,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 1
     },
     {
       "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
@@ -1077,12 +1075,10 @@
       "expected_technical": 63,
       "missing_technical": 0,
       "missing_technical_slots": [],
-      "expected_equipment": 69,
-      "missing_equipment": 1,
-      "missing_equipment_attributes": [
-        "gear_shift_indicator"
-      ],
-      "classified_not_applicable": 0
+      "expected_equipment": 68,
+      "missing_equipment": 0,
+      "missing_equipment_attributes": [],
+      "classified_not_applicable": 1
     },
     {
       "configuration_code": "sandero_iii_essential_tce100_manual",
