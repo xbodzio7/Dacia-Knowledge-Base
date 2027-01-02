@@ -59,7 +59,7 @@
     "name": "Full Portfolio Missing-Value Audit and Source-Appropriate Gap Closure",
     "status": "active",
     "goal": "Recompute missing comparison values and equipment states for all 96 active comparator configurations using the current canonical master data and retained evidence. Close supported gaps with the best source for each fact type and temporal target; reuse already-read cenniki, brochures, PDFs and configurator evidence without repeating completed extraction. Preserve exact configuration applicability, observation date and provenance. Keep 1.22.0 paused until the audit is complete.",
-    "next_action": "The retained 2026-08-11 page-6 Sandero and Sandero Stepway dimension diagrams have been reconciled. They contain 11 canonical candidates and three interior callouts without safe canonical mappings, but their model-level presentation and general document-to-configuration links do not establish exact grade/powertrain applicability; the extract explicitly prohibits cross-grade/powertrain inference. Do not import or transfer these values. Preserve the 835 mm August and 833 mm November Sandero front-overhang observations as separate dated facts; the November source has no Stepway dimension slots. Next resolve the remaining 23 technical and 10 unique equipment gaps in the 86 source-scoped configurations using the documented fact-specific source hierarchy. Keep 1.22.0 paused.",
+    "next_action": "The retained 2026-08-11 page-6 Sandero and Sandero Stepway dimension diagrams have been reconciled. They contain 11 canonical candidates and three interior callouts without safe canonical mappings, but their model-level presentation and general document-to-configuration links do not establish exact grade/powertrain applicability; the extract explicitly prohibits cross-grade/powertrain inference. Do not import or transfer these values. Preserve the 835 mm August and 833 mm November Sandero front-overhang observations as separate dated facts; the November source has no Stepway dimension slots. Next resolve the remaining 21 technical and 10 unique equipment gaps in the 86 source-scoped configurations using the documented fact-specific source hierarchy. Keep 1.22.0 paused.",
     "selection_evidence": {
       "reviewed_report_ids": [
         "existing_configuration_missing_data_analysis"
@@ -90,14 +90,14 @@
       "residual_scope": "The 2027-01-01 report accounts for all 96 active configurations: 86 source-scoped configurations, four Sandero Hybrid 155 configurations separately assessed with exact source/date scopes, and six Bigster automatic configurations separately assessed. The four Sandero Hybrid 155 configurations reconcile 100/100 mapped technical slots and 285/285 source-specific equipment observations across the existing 2026-08-11 and 2026-11-02 Polish cennik sources. The retained 2026-08-11 page-6 model-level dimension diagrams were reconciled in a separate review: eleven values map to existing attributes, three interior callouts do not, and no exact grade/powertrain applicability is established. The explicit no-cross-grade/no-cross-powertrain policy therefore prevents importing them. The 835 mm August and 833 mm November Sandero front-overhang observations remain distinct dated facts. All six Bigsters reconcile 37/37 technical and 94/94 equipment observations from the existing 2026-10-01 Polish cennik source. HDC applicability remains unresolved. The 86 source-scoped configurations retain 23 technical slots and 10 unique equipment gaps. All eight existing source-selection candidates are exhausted; do not repeat cennik/PDF extraction."
     },
     "progress": {
-      "as_of": "2027-01-01",
+      "as_of": "2027-01-02",
       "status": "in_progress",
       "portfolio": {
         "active_configurations": 96,
         "source_scoped_active_configurations": 86,
         "sandero_hybrid155_placeholder_configurations": 0,
         "bigster_automatic_separately_assessed_configurations": 6,
-        "remaining_source_scoped_technical_slots": 23,
+        "remaining_source_scoped_technical_slots": 21,
         "remaining_unique_equipment_slots": 10,
         "eligible_cennik_candidates": 0,
         "exhausted_source_candidates": 8,
@@ -112,10 +112,11 @@
         "Merged PR #1360 (head 54af60d1a594938c7b96c71374d2de6566085a93; merge 354284795f5f8c92202dbed031f971df7f289559): declared 37 exact technical slots (34 attributes) for each of six Bigster automatic configurations; all six reconcile 37/37 technical and 94/94 equipment. No master-data observations or source registrations were added. HDC applicability remains unresolved.",
         "Defined exact per-configuration, per-source/date completeness scopes for the four Sandero Hybrid 155 configurations using retained 2026-08-11 and 2026-11-02 cennik evidence. All 100 mapped technical slots and 285 source-specific equipment observations match exact-source master records; no new master observations or PDF extraction. The retained 2026-08-11 page-6 model-level dimension diagrams remain a separately documented applicability/mapping boundary.",
         "Reconciled the retained 2026-08-11 page-6 Sandero and Stepway dimension diagrams against canonical attributes, source-to-configuration links and the 2026-11-02 cennik. Eleven dimensions map to existing attributes; three interior-width callouts have no safe canonical mapping. Because the August extract explicitly prohibits cross-grade/powertrain inference and its general document links do not establish dimension-specific applicability, no August dimension values were transferred or imported. The 835 mm August and 833 mm November Sandero front-overhang observations remain separate dated facts; the November source has no Stepway dimension slots.",
-        "Imported the four exact Jogger Expression Eco-G 120 automatic elasticity observations from the retained 2025-12-17 official brochure page-19 Eco-G 120 auto column (IDs 9371–9374); the full-portfolio missing technical-slot count decreased from 27 to 23 without repeating PDF extraction."
+        "Imported the four exact Jogger Expression Eco-G 120 automatic elasticity observations from the retained 2025-12-17 official brochure page-19 Eco-G 120 auto column (IDs 9371–9374); the full-portfolio missing technical-slot count decreased from 27 to 23 without repeating PDF extraction.",
+        "Added exact 2027-01-02 official Dacia Shop standard-equipment evidence for centre_console_variant on Sandero Stepway Expression and Extreme Eco-G 120 automatic; two existing technical gaps are expected to close after the canonical report is regenerated. No cross-configuration transfer or historical overwrite."
       ],
       "remaining": [
-        "Resolve the remaining 23 technical and 10 unique equipment gaps in the 86 source-scoped active configurations using current configurator evidence or official technical documentation as appropriate."
+        "Resolve the remaining 21 technical and 10 unique equipment gaps in the 86 source-scoped active configurations using current configurator evidence or official technical documentation as appropriate."
       ]
     }
   },
