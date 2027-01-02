@@ -18,7 +18,7 @@
     {
       "path": "data/master/configuration_attribute_values.csv",
       "git_blob_sha": "54092a6f362d5cd8339719e7b4d3c8da5b387733",
-      "sha256": "6b73a80bff2e91ee214d495692d2127e7cec1892796ac6b7434a4e155c241f6d"
+      "sha256": "43a5b3bab773d8bbccf3ebe65c2f4fa09ad7b6aa6847c4712072e4f6d55d3167"
     },
     {
       "path": "data/master/configurations.csv",
@@ -28,7 +28,7 @@
     {
       "path": "data/master/sources.csv",
       "git_blob_sha": "a084cdcf0c08fc967f4ad09830b6ac6040ae9319",
-      "sha256": "b9c3af8549b67c2b3aa2d36054af4dcad414729bdc2d506243b2b373a9bc5968"
+      "sha256": "bfabcaaf2dcd138e0ac4117e16a0937f69202ed2b8e7d6f660204d5310c060c2"
     },
     {
       "path": "data/reporting/bigster_hybrid155_4x2_automatic_completeness.json",
