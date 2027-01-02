@@ -730,7 +730,6 @@ def collect(
                 code = str(item["configuration_code"])
                 configuration_equipment_na.setdefault(code, set()).add(slot_key(item)[0])
 
-    unique_not_applicable_slots: set[tuple[str, str, str, str]] = set()
     for path in scope_files:
         payload = json.loads(path.read_text(encoding="utf-8"))
         technical_slots = payload.get("technical_slots", [])
@@ -767,11 +766,6 @@ def collect(
                 source = str(ref.get("source_code", ""))
             technical_na = set(technical_na_scope) | configuration_technical_na.get(code, set())
             equipment_na = set(equipment_na_scope) | configuration_equipment_na.get(code, set())
-            for attribute, fuel in technical_na:
-                unique_not_applicable_slots.add((code, "technical", attribute, fuel))
-            for attribute in equipment_na:
-                unique_not_applicable_slots.add((code, "equipment", attribute, ""))
-
             # A technical slot may be source-specific. Count it only against
             # the exact source named by this configuration reference.
             applicable_technical = sorted({
@@ -924,7 +918,9 @@ def collect(
         "missing_equipment_count": sum(
             int(item["missing_equipment"]) for item in config_results
         ),
-        "classified_not_applicable_count": len(unique_not_applicable_slots),
+        "classified_not_applicable_count": sum(
+            int(item["classified_not_applicable"]) for item in config_results
+        ),
         "candidate_count": len(ranked),
         "exhausted_source_candidate_count": exhausted_count,
         "eligible_candidate_count": len(ranked) - exhausted_count,

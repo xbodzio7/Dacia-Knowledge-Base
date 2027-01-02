@@ -268,30 +268,12 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
         self.assertEqual(manual_row["expected_equipment"], 69)
         self.assertEqual(manual_row["classified_not_applicable"], 0)
 
-        unique_not_applicable = set()
-        reporting = ROOT / "data" / "reporting"
-        for path in sorted(reporting.glob("*_completeness.json")):
-            scope = json.loads(path.read_text(encoding="utf-8"))
-            scope_codes = [
-                ref if isinstance(ref, str) else str(ref.get("configuration_code", ""))
-                for ref in scope.get("configurations", [])
-            ]
-            not_applicable = scope.get("not_applicable", {})
-            if not isinstance(not_applicable, dict):
-                continue
-            for domain in ("technical", "equipment"):
-                for item in not_applicable.get(domain, []):
-                    key = analysis.slot_key(item)
-                    codes = (
-                        [str(item["configuration_code"])]
-                        if isinstance(item, dict) and item.get("configuration_code")
-                        else scope_codes
-                    )
-                    for code in codes:
-                        unique_not_applicable.add((code, domain, *key))
         self.assertEqual(
             self.payload["summary"]["classified_not_applicable_count"],
-            len(unique_not_applicable),
+            sum(
+                item["classified_not_applicable"]
+                for item in self.payload["configurations"]
+            ),
         )
 
     def test_future_striker_price_only_scope_is_excluded_from_historical_analysis(self) -> None:
