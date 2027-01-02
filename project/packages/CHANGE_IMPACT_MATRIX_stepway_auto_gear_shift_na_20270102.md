@@ -60,3 +60,5 @@
 - Required checks: all six required checks must pass on one exact final head SHA.
 - Unresolved findings: all other missing values remain unchanged; no current configurator facts are inferred or imported.
 - Merge decision: pending exact-head validation; 1.22.0 remains paused.
+
+Final canonical output from the latest Quality run: 23 missing technical slots, 8 missing equipment slots, 18 explicitly not-applicable classifications and 8 exhausted-source candidates. The two Stepway automatic configurations have no missing equipment slot for `gear_shift_indicator`; their remaining technical gaps are retained.
