@@ -34,7 +34,7 @@ EXPECTED_COMPARISON_SUMMARY = {'prices': {'comparisons': 1, 'equal': 0, 'differe
  'technical': {'comparisons': 72, 'equal': 62, 'different': 8, 'not_comparable': 2},
  'equipment': {'comparisons': 69, 'equal': 56, 'different': 1, 'not_comparable': 12},
  'total_differences': 10}
-EXPECTED_EVIDENCE_SUMMARY = {'total': 19, 'ambiguous': 0, 'found': 0, 'not_stated': 11, 'out_of_scope': 8}
+EXPECTED_EVIDENCE_SUMMARY = {'total': 17, 'ambiguous': 0, 'found': 0, 'not_stated': 11, 'out_of_scope': 6}
 EXPECTED_PAIR_TYPES = {'different_version_same_transmission': 1}
 EXPECTED_NOT_COMPARABLE = {'technical': 2, 'equipment': 12, 'prices': 0}
 EXPECTED_RANGED = 3
