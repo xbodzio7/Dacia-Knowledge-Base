@@ -94,6 +94,34 @@
       "triage_key": "equipment|src_pl_sandero_stepway_expression_ecog120_at_20260626|sandero_stepway_iii_expression_ecog120_automatic|Driving Systems|blind_spot_monitoring|none"
     },
     {
+      "attribute_code": "gear_shift_indicator",
+      "auto_import": false,
+      "basis": {
+        "attribute_description": "Driver display provides gear-change recommendations",
+        "field": "transmission_type",
+        "type": "configuration_field",
+        "value": "automatic"
+      },
+      "candidate_value": "",
+      "category": "Driving Systems",
+      "classification": "out_of_scope",
+      "configuration_code": "sandero_stepway_iii_expression_ecog120_automatic",
+      "document_date": "2026-06-26",
+      "domain": "equipment",
+      "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY expression stepway Eco-G 120 auto f.pdf",
+      "fuel_type_code": "",
+      "manual_source_review_required": false,
+      "reason_code": "automatic_transmission_scope",
+      "review_note": "The canonical attribute describes gear-change recommendations and the configuration has an automatic transmission.",
+      "reviewed_pages": [],
+      "sha256": "385409e33a0932e48cbd901b5805f873831ec005c6451cd6ed1623a06fa15667",
+      "source_code": "src_pl_sandero_stepway_expression_ecog120_at_20260626",
+      "source_page": null,
+      "source_section": "",
+      "source_text": "",
+      "triage_key": "equipment|src_pl_sandero_stepway_expression_ecog120_at_20260626|sandero_stepway_iii_expression_ecog120_automatic|Driving Systems|gear_shift_indicator|none"
+    },
+    {
       "attribute_code": "automatic_climate_control",
       "auto_import": false,
       "basis": {
@@ -246,6 +274,34 @@
       "source_section": "",
       "source_text": "",
       "triage_key": "equipment|src_pl_sandero_stepway_expression_ecog120_at_20260626|sandero_stepway_iii_expression_ecog120_automatic|Mirrors|front_parking_sensors|none"
+    },
+    {
+      "attribute_code": "gear_shift_indicator",
+      "auto_import": false,
+      "basis": {
+        "attribute_description": "Driver display provides gear-change recommendations",
+        "field": "transmission_type",
+        "type": "configuration_field",
+        "value": "automatic"
+      },
+      "candidate_value": "",
+      "category": "Driving Systems",
+      "classification": "out_of_scope",
+      "configuration_code": "sandero_stepway_iii_extreme_ecog120_automatic",
+      "document_date": "2026-06-26",
+      "domain": "equipment",
+      "file_path": "PDF/Cenniki/NOWE SANDERO STEPWAY extreme stepway Eco-G 120 auto f.pdf",
+      "fuel_type_code": "",
+      "manual_source_review_required": false,
+      "reason_code": "automatic_transmission_scope",
+      "review_note": "The canonical attribute describes gear-change recommendations and the configuration has an automatic transmission.",
+      "reviewed_pages": [],
+      "sha256": "a519c2002231cd28f92999c2d8af76fb5c58e6129ac6d5521c6436e471349aff",
+      "source_code": "src_pl_sandero_stepway_extreme_ecog120_at_20260626",
+      "source_page": null,
+      "source_section": "",
+      "source_text": "",
+      "triage_key": "equipment|src_pl_sandero_stepway_extreme_ecog120_at_20260626|sandero_stepway_iii_extreme_ecog120_automatic|Driving Systems|gear_shift_indicator|none"
     },
     {
       "attribute_code": "hill_start_assist",
