@@ -234,7 +234,9 @@ class ExistingConfigurationMissingDataAnalysisTests(unittest.TestCase):
                 item["missing_equipment"],
             )
 
-    def test_configuration_specific_not_applicable_applies_across_overlapping_scopes(self) -> None:
+    def test_configuration_specific_not_applicable_applies_across_overlapping_scopes(
+        self,
+    ) -> None:
         target_codes = {
             "sandero_stepway_iii_expression_ecog120_automatic",
             "sandero_stepway_iii_extreme_ecog120_automatic",
